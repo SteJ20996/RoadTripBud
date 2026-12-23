@@ -23,6 +23,8 @@ const WARNING = { features: [{ properties: { event: 'Winter Storm Warning', stat
 const FORECAST = { properties: { timeseries: Array.from({ length: 96 }, (_, i) => ({ time: new Date(Math.floor(Date.now() / 864e5) * 864e5 + i * 36e5).toISOString(),
   data: { instant: { details: { air_temperature: i % 24 - 5, wind_speed: 14 } }, next_1_hours: { summary: { symbol_code: 'lightsnow' }, details: { precipitation_amount: 0.2 } } } })) } };
 
+// Most tests begin with a trip. `state: null` is a first visit, which has none.
+const TRIP = { rangeSet: false, origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'], states: ['CA', 'NV', 'UT', 'AZ'] };
 async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CLOSED, weather = true, tilesUpTo = 99 } = {}) {
   const ctx = await browser.newContext({ locale, ...(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } }) });
   ctx.setDefaultTimeout(8000);
@@ -41,9 +43,9 @@ async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CL
     if (weather && u.includes('api.weather.gov')) return r.fulfill({ json: WARNING, headers: { 'access-control-allow-origin': '*' } });
     return r.abort();
   });
-  if (state) await page.addInitScript(s => { if (!localStorage.sjrt01_state) localStorage.sjrt01_state = JSON.stringify(s); }, state);
+  if (state) await page.addInitScript(s => { if (!localStorage.sjrt01_state) localStorage.sjrt01_state = JSON.stringify(s); }, { ...TRIP, ...state });
   await page.goto(PAGE);
-  await page.waitForSelector('.day', { state: 'attached' });
+  await page.waitForSelector('#dayList > *', { state: 'attached' });
   t.after(async () => { await ctx.close(); assert.deepEqual(errors, []); });
   page.urls = urls;
   return page;
@@ -165,6 +167,9 @@ test('browser', opts, async s => {
       const figures = async p => [+await text(p, '#figDays'), +await text(p, '#figStops')];
       // a trip the planner picked: same days, other stops
       const p = await open(t, { state: null, locale: 'zh-TW' });
+      await p.click('[data-field=planOrigin]');
+      await p.fill('#originSearch', '洛杉磯');
+      await p.keyboard.press('Enter');
       await p.click('#planApply');
       await p.click('#tab-prefs');
       await slide(p, 4);
@@ -384,11 +389,18 @@ test('browser', opts, async s => {
       assert.ok(await p.locator('#planDialog').isVisible());
       assert.ok(await p.locator('#planMore').isHidden());
       assert.equal(await p.locator('#planDialog .field:visible').count(), 2);
+      assert.equal(await p.locator('#planDialog .field.unset').count(), 1, 'no city is suggested as the start');
+      assert.ok(await p.isDisabled('#planApply'));
+      assert.equal(await p.locator('#leafletMap .pin').count() + await p.locator('.day').count(), 0, 'and no route is shown behind the questions');
       for (const [locale, lang] of [['zh-CN', 'zh-CN'], ['zh-HK', 'zh-TW'], ['es-ES', 'es-MX'], ['de-DE', 'en']]) assert.equal(await (await open(t, { state: null, locale })).inputValue('#planLang'), lang);
       assert.equal(await text(p, '#planTitle'), 'Set up your trip');
       await p.reload();
       assert.ok(await p.locator('#planDialog').isVisible(), 'nothing chosen yet, so it asks again');
       await p.selectOption('#planLang', 'en');
+      await p.click('[data-field=planOrigin]');
+      await p.fill('#originSearch', 'los angeles');
+      await p.keyboard.press('Enter');
+      assert.ok(await p.isEnabled('#planApply'));
       await p.click('[data-field=planEnd]');
       await p.fill('#originSearch', 'san francisco');
       await p.keyboard.press('Enter');
@@ -407,6 +419,64 @@ test('browser', opts, async s => {
       assert.ok(await p.isChecked('#travelRv'));
       await p.reload();
       assert.ok(await p.locator('#planDialog').isHidden(), 'a returning visitor goes straight to the trip');
+    }),
+
+    s.test('a map without a start: look around, then begin from any place', async t => {
+      const p = await open(t, { state: null });
+      await p.click('#planLook');
+      assert.ok(await p.locator('#planDialog').isHidden());
+      assert.equal(await text(p, '#originName'), 'Choose');
+      assert.match(await text(p, '#dayList'), /No start yet/);
+      for (const tab of ['places', 'prefs', 'trip']) await p.click(`#tab-${tab}`);
+      await p.click('#overviewBtn');
+      await p.click('#resetBtn');
+      // an end alone opens the questions with that end filled in
+      await p.click('#endBtn');
+      await p.fill('#originSearch', 'kyoto');
+      await p.keyboard.press('Enter');
+      assert.equal(await p.locator('#planDialog .field.unset').count(), 1);
+      assert.match(await text(p, '#planPlaces'), /Kyoto/);
+      await p.click('#planDialog [data-close]');
+      await p.reload();
+      assert.equal(await text(p, '#originName'), 'Choose', 'still nothing chosen for the traveller');
+      await p.click('#tab-places');
+      await p.fill('#placeSearch', 'nikko');
+      await p.click('#placeList [data-pick=nikko]');
+      assert.equal(await text(p, '#originName'), 'Nikko');
+      await p.fill('#placeSearch', 'kamakura');
+      await p.click('#placeList [data-pick=kamakura]');
+      assert.equal(await text(p, '#figStops'), '2');
+      // whoever only ever saw the old example from Los Angeles did not choose it
+      const { rangeSet, ...old } = TRIP;
+      const back = await open(t, { state: { ...old, rangeSet: undefined, started: true, lang: 'en' } });
+      assert.equal(await text(back, '#originName'), 'Choose');
+      const kept = await open(t, { state: { ...old, rangeSet: undefined, started: true, lang: 'en', selected: ['la', 'lv'] } });
+      assert.equal(await text(kept, '#originName'), 'Los Angeles');
+    }),
+    s.test('a planned trip lasts as long as was asked for, and says when nothing changed', async t => {
+      const p = await open(t, { state: { origin: 'beijing', selected: ['beijing', 'xian', 'shanghai'], end: 'shanghai', started: true, group: 'EA', states: [], mixPct: 20, idealHours: 8.5 } });
+      const days = v => p.$eval('#planDaysSlider', (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+      await p.click('[data-tool=plan]');
+      await days(8);
+      assert.match(await text(p, '#planReplaces'), /會取代/);
+      await p.click('#planApply');
+      assert.equal(await text(p, '#figDays'), '8');
+      assert.equal(await p.locator('#dayList .day').count(), 8);
+      assert.match(await text(p, '#dayList'), /玩一天，不開長途/);
+      await p.click('[data-tool=plan]');
+      assert.match(await text(p, '#planReplaces'), /和目前的行程一樣/);
+      await p.click('#planApply');
+      assert.match(await p.locator('#toast').textContent(), /和剛才一樣/);
+      // a range set by hand is kept, with a way back
+      await p.click('[data-tool=plan]');
+      await p.click('#planMoreBtn');
+      await p.$eval('#planRadiusSlider', el => { el.value = el.min; el.dispatchEvent(new Event('input', { bubbles: true })); });
+      const narrow = await text(p, '#planPreview');
+      assert.doesNotMatch(narrow, /已加大/);
+      if (await p.locator('#planDialog [data-auto]').count()) {
+        await p.click('#planDialog [data-auto]');
+        assert.notEqual(await text(p, '#planPreview'), narrow);
+      }
     }),
 
     s.test('weather and time to allow: averages, forecast, warnings, and a fallback', async t => {

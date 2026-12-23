@@ -1344,7 +1344,7 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
     <p id="planSummary" role="status"></p>
     <div id="planPreview"></div>
   </div>
-  <footer><button type="button" class="wide primary" id="planApply" data-t="planApply"></button><p class="hint" id="planReplaces" data-t="planReplaces"></p><button type="button" class="link" id="planExample" data-close data-t="planExample" hidden></button></footer>
+  <footer><button type="button" class="wide primary" id="planApply" data-t="planApply"></button><p class="hint" id="planReplaces"></p><button type="button" class="link" id="planLook" data-close data-t="planLook" hidden></button></footer>
 </dialog>
 
 <dialog id="engineDialog" aria-labelledby="engineTitle">
@@ -1782,7 +1782,8 @@ function createCore(DATA) {
   // opts: { origin, end, selectedIds, idealHours, limitHours, originPlay, colorMode, days, reverse, route }
   // reverse drives a loop the other way round; route is a finished order that is used as it is.
   // No driving day exceeds limitHours; a longer road leg is split with overnight stops en route.
-  // days spreads a short trip over that many days; it never squeezes a long one.
+  // days spreads a short trip over that many days; it never squeezes a long one. Days that are still left are spent
+  // at the stops with the most to see, unless rest is false. `driving` counts the days before those.
   function buildItinerary(opts) {
     const ideal = opts.idealHours, limit = Math.max(opts.idealHours, opts.limitHours);
     const route = opts.route || optimizeRoute(opts.selectedIds, opts.origin, opts.end || opts.origin);
@@ -1808,7 +1809,9 @@ function createCore(DATA) {
       return { legs: list, miles: sum('miles'), driveHours: sum('hours', l => !l.sea), seaHours: sum('hours', l => l.sea) };
     });
     const empty = { legs: [], miles: 0, driveHours: 0, seaHours: 0 };
-    if (opts.originPlay) days.unshift({ ...empty, originPlay: true });
+    if (opts.originPlay) days.unshift({ ...empty, stay: opts.origin });
+    const driving = days.length;
+    if (opts.rest !== false && driving < (opts.days || 0)) restDays(days, opts.days - driving, opts.originPlay ? '' : opts.origin);
     if (!days.length) days.push({ ...empty });
 
     const palette = opts.colorMode === 'week' ? WEEK_COLORS : DAY_COLORS;
@@ -1816,7 +1819,28 @@ function createCore(DATA) {
       d.color = palette[(opts.colorMode === 'week' ? Math.floor(i / 7) : i) % palette.length];
       d.overIdeal = d.driveHours > ideal + 0.05;
     });
-    return { route, days };
+    return { route, days, driving };
+  }
+  // Whole days a stop is worth beyond the hours a driving day leaves for it: what its sources suggest, or for a city
+  // one day for every five sights we list.
+  const SIGHTS = DATA.CITY_ATTRACTIONS || {}, REST_MOST = 2;
+  const restRoom = id => Math.min(REST_MOST, STAYS[id] ? Math.round(((STAYS[id].max || STAYS[id].min) - planStay(id)) / 8)
+    : POIS[id].type === 'city' ? Math.floor((SIGHTS[id] || []).length / 5) : 0);
+  // Puts up to `spare` days without driving after the days that end at a stop. Nobody needs a day off at home.
+  function restDays(days, spare, home) {
+    const room = new Map(), extra = new Map(), share = ([id, left]) => left / (1 + (extra.get(id) || 0)); // spread over the stops
+    const at = d => d.stay || (d.legs.length && d.legs[d.legs.length - 1].part === d.legs[d.legs.length - 1].parts ? d.legs[d.legs.length - 1].to : '');
+    for (const d of days) if (at(d) && at(d) !== home && !room.has(at(d))) room.set(at(d), restRoom(at(d)) - (d.stay ? 1 : 0));
+    for (; spare > 0; spare--) {
+      const [id] = [...room].filter(([x, left]) => left > (extra.get(x) || 0)).reduce((a, b) => share(b) > share(a) ? b : a, ['', 0]);
+      if (!id) break;
+      extra.set(id, (extra.get(id) || 0) + 1);
+    }
+    for (let i = days.length - 1; i >= 0; i--) {
+      const id = at(days[i]), n = extra.get(id);
+      if (!n || days.findIndex(d => at(d) === id) !== i) continue;
+      days.splice(i + 1, 0, ...Array.from({ length: n }, () => ({ legs: [], miles: 0, driveHours: 0, seaHours: 0, stay: id })));
+    }
   }
   // As few days as the ideal hours allow. Each part of a split leg starts a new day.
   function fillDays(legs, ideal, limit) {
@@ -1917,7 +1941,7 @@ function createCore(DATA) {
       const day = base + i * DAY_MS, weekday = opts.startDate ? new Date(day).getUTCDay() : null;
       const rec = { day, weekday, stops: [], morning: null };
       days.push(rec);
-      if (!d.legs.length) return;
+      if (!d.legs.length) { nextMorning = null; return; } // a day at the stop leaves time for what was shut last night
       const local = (id, t) => t + zoneOffset(id, day);
       const peak = (id, t) => isBigCity(id) && weekday !== 0 && weekday !== 6 && PEAKS.some(([a, b]) => local(id, t) >= a && local(id, t) < b);
       const flag = (kind, id, extra) => issues.push({ kind, id, dayIndex: i, ...extra });
@@ -2102,13 +2126,23 @@ function createCore(DATA) {
   // Picks stops for a trip of a given length.
   // opts: { origin, end, via, days, radius, idealHours, limitHours, originPlay, safetyWeight, mixPct }
   // A loop stays within `radius` miles of the start; a one-way trip within `radius` of the line to its end.
+  // With `widest`, the radius grows up to that when the places inside it do not fill the days, but never across water.
   const DAY_STOPS = 4, DAY_EXTRA = 4; // most stops in a day, and hours at stops on top of the ideal driving
   function planTrip(opts) {
-    const { origin, days } = opts, end = opts.end || origin;
+    let best = planWithin(opts);
+    for (const step of [1.35, 1.8, 2.4, 3.2]) {
+      if (!opts.widest || best.minDays > opts.days || best.driving >= opts.days || opts.radius * step / 1.35 >= opts.widest) break;
+      const more = planWithin({ ...opts, roadOnly: true, radius: Math.min(opts.widest, Math.round(opts.radius * step / 25) * 25) });
+      if (more.driving > best.driving) best = more;
+    }
+    return best;
+  }
+  function planWithin(opts) {
+    const { origin, days, radius } = opts, end = opts.end || origin;
     const fixed = opts.via && opts.via !== origin && opts.via !== end ? [opts.via] : [];
-    const build = (stops, spread) => buildItinerary({ ...opts, end, selectedIds: stops, days: spread });
+    const build = (stops, spread, rest = false) => buildItinerary({ ...opts, end, selectedIds: stops, days: spread, rest });
     const minDays = build(fixed).days.length;
-    if (minDays > days) return { stops: fixed, minDays, ...build(fixed) };
+    if (minDays > days) return { stops: fixed, minDays, radius, ...build(fixed) };
 
     const memo = new Map();
     const hop = (a, b) => {
@@ -2125,7 +2159,7 @@ function createCore(DATA) {
       // North American borders need papers and often other insurance, so crossing one is the traveller's call
       (continentOf(p) !== 'NA' || countries.has(countryOf(p))));
     const byRoad = near.filter(p => !seaLegType(origin, p.id) || !seaLegType(end, p.id));
-    let pool = byRoad.length >= 4 ? byRoad : near;
+    let pool = opts.roadOnly || byRoad.length >= 4 ? byRoad : near;
 
     const weight = opts.safetyWeight / 100, stops = [...fixed];
     const worth = p => {
@@ -2158,9 +2192,9 @@ function createCore(DATA) {
       pool = ranked.slice(next + 1); // what does not fit now never will
     }
     // Of the two ways round a loop, take the one that meets fewer closed gates and rush hours.
-    const plan = build(stops, days), back = end === origin && stops.length > 1 && buildItinerary({ ...opts, days, route: [...plan.route].reverse() });
+    const plan = build(stops, days, true), back = end === origin && stops.length > 1 && buildItinerary({ ...opts, days, route: [...plan.route].reverse() });
     const reverse = !!back && fits(back) && clock(back, opts).score < clock(plan, opts).score;
-    return { stops, minDays, reverse, ...(reverse ? back : plan) };
+    return { stops, minDays, reverse, radius, ...(reverse ? back : plan) };
   }
   // Within `miles` of the straight line from a to b, and not a drive back past either end.
   function nearLine(a, b, p, miles) {
@@ -2223,6 +2257,7 @@ const STRINGS = {
   ferryLeg: ['渡輪', 'Ferry', '페리', 'フェリー', 'Ferry', 'Ferry'],
   mainRoads: ['沿主要公路', 'Main roads', '주요 도로 이용', '主要道路経由', 'Routes principales', 'Carreteras principales'],
   estimatedRoad: ['估算路線', 'Estimated route', '추정 경로', '推定ルート', 'Itinéraire estimé', 'Ruta estimada'],
+  emptyStart: ['還沒有起點。按「規劃新行程」，或在地圖上點一站，設為起點。', 'No start yet. Plan a new trip, or tap a place on the map and set it as the start.', '아직 출발지가 없습니다. 새 일정을 짜거나, 지도에서 장소를 눌러 출발지로 정하세요.', '出発地がまだありません。新しい行程を組むか、地図の場所を出発地にしてください。', 'Pas encore de départ. Préparez un trajet, ou touchez un lieu sur la carte.', 'Aún no hay salida. Planea un viaje o toca un lugar en el mapa.'],
   emptyTrip: ['還沒有停靠站。到「選站」加入，或點地圖上的任一站。', 'No stops yet. Add some under Stops, or tap any place on the map.', '아직 경유지가 없습니다. 경유지 탭이나 지도에서 추가하세요.', '立ち寄り先がありません。「立ち寄り先」か地図から追加してください。', 'Aucune étape. Ajoutez-en dans Étapes ou touchez un lieu sur la carte.', 'Aún no hay paradas. Agrégalas en Paradas o toca un lugar en el mapa.'],
 
   originTitle: ['選擇起點', 'Choose a start', '출발지 선택', '出発地を選ぶ', 'Choisir le départ', 'Elegir la salida'],
@@ -2254,7 +2289,7 @@ const STRINGS = {
   planMoreNow: ['每天約開 {h}，{mix}，{r}', 'About {h} a day, {mix}, {r}', '하루 약 {h}, {mix}, {r}', '1 日約 {h}、{mix}、{r}', 'Env. {h} par jour, {mix}, {r}', 'Unas {h} al día, {mix}, {r}'],
   planWithin: ['離起點 {d}內', 'within {d} of the start', '출발지에서 {d} 이내', '出発地から {d} 以内', 'à moins de {d} du départ', 'a menos de {d} de la salida'],
   planOffLine: ['偏離路徑 {d}內', 'within {d} of the direct line', '직선 경로에서 {d} 이내', '経路から {d} 以内', 'à moins de {d} du trajet direct', 'a menos de {d} de la línea directa'],
-  planExample: ['先看範例行程', 'See an example first', '예시 일정 먼저 보기', '先に例を見る', 'Voir d’abord un exemple', 'Ver primero un ejemplo'],
+  planLook: ['先看地圖', 'Look at the map first', '지도 먼저 보기', '先に地図を見る', 'Voir d’abord la carte', 'Ver primero el mapa'],
   planIdeal: ['每天理想開車時數', 'Ideal driving a day', '하루 권장 운전 시간', '1 日の理想の運転時間', 'Conduite idéale par jour', 'Manejo ideal por día'],
   planLimit: ['每天最多開車時數', 'Most driving a day', '하루 최대 운전 시간', '1 日の運転時間の上限', 'Conduite maximale par jour', 'Manejo máximo por día'],
   planLoop: ['環線，回到起點', 'Loop back to start', '순환, 출발지 복귀', '周遊して出発地へ', 'Boucle, retour au départ', 'Circuito, volver al inicio'],
@@ -2269,6 +2304,11 @@ const STRINGS = {
   planLine: ['直線 {d}', '{d} straight line', '직선 {d}', '直線 {d}', '{d} à vol d’oiseau', '{d} en línea recta'],
   planSum: ['{days}，{n} 站，開車 {h}，{d}', '{days}, {n} stops, {h} driving, {d}', '{days}, {n}곳, 운전 {h}, {d}', '{days}・{n} か所・運転 {h}・{d}', '{days}, {n} étapes, {h} de route, {d}', '{days}, {n} paradas, {h} al volante, {d}'],
   planFar: ['最遠到{name}，離起點 {d}', 'Farthest stop: {name}, {d} from the start', '가장 먼 곳: {name}, 출발지에서 {d}', '最も遠い場所は{name}、出発地から {d}', 'Étape la plus lointaine : {name}, à {d} du départ', 'Parada más lejana: {name}, a {d} de la salida'],
+  planShortAll: ['這一帶的站玩完只要 {days}。', 'The places around here fill only {days}.', '이 일대의 장소는 {days}이면 다 봅니다.', 'この一帯の場所は {days} で回れます。', 'Les lieux de cette région ne remplissent que {days}.', 'Los lugares de esta zona solo llenan {days}.'],
+  planWidened: ['為了玩滿 {days}，範圍已加大到 {d}。', 'To fill {days}, the range was widened to {d}.', '{days}을 채우기 위해 범위를 {d}까지 넓혔습니다.', '{days} を楽しめるよう、範囲を {d} まで広げました。', 'Pour remplir {days}, la distance a été portée à {d}.', 'Para llenar {days}, el rango se amplió a {d}.'],
+  planAuto: ['自動加大範圍', 'Widen it for me', '자동으로 넓히기', '自動で広げる', 'Élargir automatiquement', 'Ampliar automáticamente'],
+  planPickStart: ['先選起點，就會排出沿途的站。', 'Choose a start and the stops appear here.', '출발지를 고르면 경유지가 나옵니다.', '出発地を選ぶと、立ち寄り先が出ます。', 'Choisissez le départ pour voir les étapes.', 'Elige la salida para ver las paradas.'],
+  planSame: ['和目前的行程一樣。改天數、範圍或偏好，才會換站。', 'This is the trip you already have. Change the days, range or preferences for other stops.', '지금 일정과 같습니다. 일수, 범위, 취향을 바꾸면 경유지가 달라집니다.', '今の行程と同じです。日数、範囲、好みを変えると立ち寄り先が変わります。', 'C’est déjà votre trajet. Changez les jours, la distance ou les préférences.', 'Es el viaje que ya tienes. Cambia los días, el rango o las preferencias.'],
   planShort: ['這個範圍的站走完只要 {days}。想玩滿天數，可以加大範圍。', 'The places in range fill only {days}. Widen the range to use every day.', '이 범위의 장소는 {days}이면 다 봅니다. 범위를 넓혀 보세요.', 'この範囲の場所は {days} で回れます。範囲を広げると日数いっぱい楽しめます。', 'Les lieux à portée ne remplissent que {days}. Élargissez la distance.', 'Los lugares dentro del rango solo llenan {days}. Amplía la distancia.'],
   planLong: ['光是開這段路就要 {days}。', 'The drive alone takes {days}.', '이동에만 {days} 걸립니다.', '移動だけで {days} かかります。', 'Le trajet seul prend {days}.', 'Solo el trayecto toma {days}.'],
   planUseDays: ['改成 {days}', 'Make it {days}', '{days}로 변경', '{days} に変更', 'Passer à {days}', 'Cambiar a {days}'],
@@ -2604,6 +2644,7 @@ const STRINGS = {
   toastLoop: ['改成環線，最後回到起點', 'Now a loop back to the start', '출발지로 돌아오는 순환 일정으로 변경', '出発地に戻る周遊に変えました', 'Boucle : retour au départ', 'Ahora es un circuito con regreso al inicio'],
   toastEndLocked: ['終點不能移除。先換一個終點。', 'The end can’t be removed. Choose another end first.', '도착지는 제거할 수 없습니다. 먼저 도착지를 바꾸세요.', '到着地は削除できません。先に到着地を変更してください。', 'L’arrivée ne peut pas être retirée. Choisissez-en une autre d’abord.', 'El destino no se puede quitar. Elige otro primero.'],
   toastHours: ['每天開 {h}：{days}、{n} 站、{d}', '{h} a day: {days}, {n} stops, {d}', '하루 {h}: {days}, {n}곳, {d}', '1 日 {h}：{days}、{n} か所、{d}', '{h} par jour : {days}, {n} étapes, {d}', '{h} al día: {days}, {n} paradas, {d}'],
+  toastPlanSame: ['行程和剛才一樣，沒有變動', 'Same trip as before, nothing changed', '일정이 이전과 같습니다', '行程は前と同じです', 'Même trajet qu’avant, rien n’a changé', 'Es el mismo viaje, nada cambió'],
   toastPlanned: ['已排好 {days} 的行程', 'Your {days} trip is ready', '{days} 일정이 준비됐습니다', '{days} の行程ができました', 'Votre trajet de {days} est prêt', 'Tu viaje de {days} está listo'],
   toastOriginLocked: ['起點不能移除。先換一個起點。', 'The start can’t be removed. Choose another start first.', '출발지는 제거할 수 없습니다. 먼저 출발지를 바꾸세요.', '出発地は削除できません。先に出発地を変更してください。', 'Le départ ne peut pas être retiré. Choisissez-en un autre d’abord.', 'La salida no se puede quitar. Elige otra primero.'],
   toastTiles: ['底圖載入失敗，請檢查網路。路線與站點仍可使用。', 'The base map didn’t load. Check your connection; routes and stops still work.', '배경 지도를 불러오지 못했습니다. 네트워크를 확인하세요. 경로와 장소는 사용할 수 있습니다.', '背景地図を読み込めません。接続を確認してください。ルートと地点は使えます。', 'Le fond de carte n’a pas chargé. Vérifiez la connexion ; trajets et étapes restent utilisables.', 'El mapa base no cargó. Revisa tu conexión; rutas y paradas siguen funcionando.'],
@@ -2685,13 +2726,14 @@ const store = {
 };
 const DEFAULTS = {
   lang: 'zh-TW', labelMode: 'sys', base: 'roadmap',
-  origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'],
+  origin: '', selected: [], // nobody has a start until they choose one
   originPlay: false, idealHours: 6.5, limitHours: 9, colorMode: 'day',
   safetyWeight: 75, mixPct: 30, flexPct: 150,
   travel: 'car', rvType: 'motor', rvFt: 25, camps: false,
-  group: 'NA', states: ['CA', 'NV', 'UT', 'AZ'], recent: [],
+  group: 'NA', states: [], recent: [],
   end: '', // empty for a loop
-  tripDays: 0, radius: 300, detour: 150, reverse: false, timed: false, startDate: '', departHour: 9,
+  tripDays: 0, radius: 300, detour: 150, rangeSet: false, // rangeSet: the traveller chose the range, so it is not widened
+  reverse: false, timed: false, startDate: '', departHour: 9,
   uniQs: false, uniUs: false, // whether the universities of each ranking are shown
   planned: false, via: '', // whether the planner picked the stops, and the place it had to include
   trips: [], // earlier routes, newest first
@@ -2699,6 +2741,17 @@ const DEFAULTS = {
 };
 // Settings that belong to one particular set of stops; a new set starts without them.
 const FRESH = { tripDays: 0, reverse: false, timed: false, planned: false, via: '' };
+// The part of the world the clock is set to, only to decide what the map and the lists open on.
+function homeGroup() {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  if (/^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(zone)) return 'EU';
+  if (/^Asia\/(Shanghai|Chongqing|Urumqi|Hong_Kong|Macau|Taipei|Tokyo|Seoul|Pyongyang)/.test(zone)) return 'EA';
+  if (/^(Australia|Pacific\/(Auckland|Chatham))/.test(zone)) return 'OC';
+  if (/^(Africa|Asia\/(Dubai|Riyadh|Qatar|Istanbul|Jerusalem|Amman|Beirut|Kuwait|Baghdad|Tehran))/.test(zone)) return 'MEA';
+  if (/^(Asia|Indian)/.test(zone)) return 'SEA';
+  if (/^America\/(Argentina|Sao_Paulo|Santiago|Lima|Bogota|La_Paz|Montevideo|Asuncion|Caracas|Guayaquil|Bahia|Fortaleza|Manaus|Punta_Arenas)/.test(zone)) return 'SA';
+  return 'NA';
+}
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 // A first visit starts in the browser's language when it is one of the seven, otherwise in English.
 function browserLang() {
@@ -2713,10 +2766,15 @@ const state = { ...DEFAULTS, engine: 'leaflet', tab: 'trip', type: 'all', preset
 try {
   const saved = JSON.parse(store.get(STORE) || '{}');
   for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === typeof DEFAULTS[k] && Array.isArray(saved[k]) === Array.isArray(DEFAULTS[k])) state[k] = saved[k];
-  if (!store.get(STORE)) state.lang = browserLang();
+  if (!store.get(STORE)) Object.assign(state, { lang: browserLang(), group: homeGroup() });
   else if (saved.started === undefined) state.started = true; // visitors from before the questions existed
+  // Until now everyone began with an example from Los Angeles. Whoever never changed it did not choose it.
+  const example = ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'];
+  if (saved.lang && saved.rangeSet === undefined && state.origin === 'la' && !state.end && !state.planned && String(state.selected) === String(example)) {
+    Object.assign(state, { origin: '', selected: [], states: [], group: homeGroup() });
+  }
 } catch { /* unreadable state: start fresh */ }
-if (!POIS[state.origin]) state.origin = DEFAULTS.origin;
+if (!POIS[state.origin]) state.origin = '';
 if (!LANG_COL.hasOwnProperty(state.lang)) state.lang = DEFAULTS.lang;
 state.selected = state.selected.filter(id => POIS[id]);
 if (!POIS[state.end] || state.end === state.origin) state.end = '';
@@ -2788,7 +2846,7 @@ const presetName = r => state.lang.startsWith('zh') ? content(noEmoji(r.label)) 
 const unitFmt = (n, unit, digits) => new Intl.NumberFormat(state.lang, { style: 'unit', unit, unitDisplay: 'short', maximumFractionDigits: digits }).format(n);
 const hoursText = h => unitFmt(h, 'hour', 1), minutesText = m => unitFmt(m, 'minute', 0);
 // Distances follow the road signs where the trip starts.
-const usesMiles = (id = state.origin) => ['US', 'GB'].includes(core.countryOf(POIS[id]));
+const usesMiles = (id = state.origin) => id ? ['US', 'GB'].includes(core.countryOf(POIS[id])) : /^en-(US|GB)$/i.test(navigator.language);
 // Arrival times are estimates, so they are shown to the nearest five minutes.
 const timeText = h => new Intl.DateTimeFormat(state.lang, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).format(Math.round(h * 12) * 3e5);
 const dateText = ms => new Intl.DateTimeFormat(state.lang, { month: 'short', day: 'numeric', weekday: 'short', timeZone: 'UTC' }).format(ms);
@@ -2835,6 +2893,7 @@ const tripOpts = change => ({
 // Reordering tries many variants, so very long trips keep the shortest route.
 const canRetime = () => state.selected.length <= 30;
 function solve(opts, timed) {
+  if (!opts.origin) return { route: [], days: [], driving: 0, clock: { days: [], issues: [], score: 0 } };
   const p = timed && canRetime() ? core.retime(opts) : core.buildItinerary(opts);
   return Object.assign(p, { clock: core.clock(p, opts) });
 }
@@ -2866,6 +2925,7 @@ function travelChanged() {
   engine().tidy();
 }
 function toggleStop(id) {
+  if (!state.origin) return setOrigin(id); // the first place on an empty map is where the trip starts
   if (id === state.origin) return toast(t('toastOriginLocked'));
   if (id === state.end) return toast(t('toastEndLocked'));
   const had = state.selected.includes(id);
@@ -2875,7 +2935,7 @@ function toggleStop(id) {
   toast(t(had ? 'toastRemoved' : 'toastAdded', { name: nameOf(POIS[id]) }));
 }
 function rememberStart(next) {
-  state.recent = [state.origin, ...state.recent].filter((x, i, a) => x !== next && a.indexOf(x) === i).slice(0, 4);
+  state.recent = [state.origin, ...state.recent].filter((x, i, a) => x && x !== next && a.indexOf(x) === i).slice(0, 4);
 }
 function setEnd(id) {
   Object.assign(state, { end: id, reverse: false, planned: false });
@@ -2907,6 +2967,7 @@ function statesOfGroup(g) {
 }
 const scopeStates = () => state.states.length ? state.states : statesOfGroup(state.group);
 function autoSelect() {
+  if (!state.origin) return;
   const scope = scopeStates();
   if (scope.length && !scope.includes(POIS[state.origin].state)) {
     const pool = core.poisInStates(scope);
@@ -2925,8 +2986,8 @@ function renderSummary() {
   const sum = k => plan.days.reduce((s, d) => s + d[k], 0);
   const ids = [...order.keys()];
   const miles = sum('miles'), sea = sum('seaHours');
-  $('originName').textContent = nameOf(POIS[state.origin]);
-  $('originPlace').textContent = stateName(POIS[state.origin].state);
+  $('originName').textContent = state.origin ? nameOf(POIS[state.origin]) : t('planPick');
+  $('originPlace').textContent = state.origin ? stateName(POIS[state.origin].state) : '';
   $('endName').textContent = state.end ? nameOf(POIS[state.end]) : t('endLoop');
   $('endPlace').textContent = state.end ? stateName(POIS[state.end].state) : '';
   $('figDays').textContent = plan.days.length;
@@ -2976,7 +3037,7 @@ function renderTools() {
       html += `<p>${esc(t('retimeOffer', { n: better.clock.issues.length, h: hoursText(Math.max(0, better.extraHours)) }))} <button type="button" class="link" data-tool="timed">${esc(t('retimeDo'))}</button></p>`;
     }
   }
-  html += `<p class="hint">${esc(t('clockNote', { t: timeText(state.departHour) }))} <button type="button" class="link" data-tool="clock">${esc(t('clockSet'))}</button></p>`;
+  if (state.origin) html += `<p class="hint">${esc(t('clockNote', { t: timeText(state.departHour) }))} <button type="button" class="link" data-tool="clock">${esc(t('clockSet'))}</button></p>`;
   $('tripTools').innerHTML = html;
 }
 function nightRow() { return `<li class="stop night">${esc(t('overnight'))}</li>`; }
@@ -2999,7 +3060,7 @@ const campsAround = id => {
 };
 // Where to sleep after a day's last stop: campgrounds for an RV, green zones for everyone else.
 function nightHtml(d) {
-  const last = d.legs.at(-1), id = d.originPlay ? state.origin : last && last.part === last.parts && last.to;
+  const last = d.legs.at(-1), id = d.stay || last && last.part === last.parts && last.to;
   if (!id) return '';
   if (!isRv()) {
     const green = (CITY_MICRO[id]?.zones || []).filter(z => z.tier === 'safe').sort((a, b) => b.score - a.score).slice(0, 2);
@@ -3014,14 +3075,14 @@ function nightHtml(d) {
 }
 function renderTrip() {
   renderTools();
-  if (plan.route.length < 2 && !state.originPlay) {
-    $('dayList').innerHTML = `<p class="empty">${esc(t('emptyTrip'))}</p>`;
+  if (!state.origin || plan.route.length < 2 && !state.originPlay) {
+    $('dayList').innerHTML = `<p class="empty">${esc(t(state.origin ? 'emptyTrip' : 'emptyStart'))}</p>`;
     return;
   }
   $('dayList').innerHTML = plan.days.map((d, i) => {
     let rows;
-    if (d.originPlay) {
-      rows = stopRow(state.origin) + `<li class="leg none">${esc(t('originPlayDay', { name: nameOf(POIS[state.origin]) }))}</li>`;
+    if (d.stay) {
+      rows = stopRow(d.stay) + `<li class="leg none">${esc(t('originPlayDay', { name: nameOf(POIS[d.stay]) }))}</li>`;
     } else if (!d.legs.length) {
       return '';
     } else {
@@ -3038,7 +3099,7 @@ function renderTrip() {
         d.legs.map((l, k) => legRow(l) + shutLeg(l) + (l.part < l.parts ? nightRow() : stopRow(l.to, timeText(rec.stops[k]), [...bad.filter(x => x.id === l.to && !leaving(x)), ...shutAt(l.to),
           ...(l === last && tomorrow === l.to ? [{ info: true, text: t('nextMorning') }] : [])]))).join('');
     }
-    const totals = d.originPlay ? '' : `<span>${dots(distText(d.miles), hoursText(d.driveHours + d.seaHours))}</span>`;
+    const totals = d.stay ? '' : `<span>${dots(distText(d.miles), hoursText(d.driveHours + d.seaHours))}</span>`;
     return `<section class="day" style="--c:${d.color}">
       <button type="button" class="day-head" data-day="${i}" title="${esc(t('showDay', { n: i + 1 }))}"><b>${esc(t('dayN', { n: i + 1 }))}</b>${state.startDate ? `<span>${esc(dateText(plan.clock.days[i].day))}</span>` : ''}${totals}${d.overIdeal ? `<em>${esc(t('overIdeal'))}</em>` : ''}</button>
       <ol class="strip" style="--c:${d.color}">${rows}</ol>${i < plan.days.length - 1 ? nightHtml(d) : ''}
@@ -3127,7 +3188,7 @@ function applyPreset(id) {
 function useListed() {
   const list = listedPlaces();
   keepRoute();
-  if (!list.some(p => p.state === POIS[state.origin].state)) state.origin = (list.find(p => p.type === 'city') || list[0]).id;
+  if (!state.origin || !list.some(p => p.state === POIS[state.origin].state)) state.origin = (list.find(p => p.type === 'city') || list[0]).id;
   state.selected = [...new Set([state.origin, ...list.map(p => p.id)])];
   Object.assign(state, FRESH, { preset: '' });
   if (!state.selected.includes(state.end)) state.end = '';
@@ -3151,7 +3212,8 @@ const pickerStart = () => picker.kind.startsWith('plan') ? draft.origin : state.
 
 function openPicker(kind, far = '') {
   Object.assign(picker, { kind, area: '', q: '', far });
-  picker.group = core.continentOf(POIS[PICKS[kind].value() || pickerStart()]);
+  const near = POIS[PICKS[kind].value() || pickerStart()];
+  picker.group = near ? core.continentOf(near) : state.group === 'ALL' ? homeGroup() : state.group;
   $('originSearch').value = '';
   renderOrigin();
   $('originDialog').showModal();
@@ -3163,10 +3225,10 @@ function showOrigin(change) {
   $('originBody').scrollTop = 0;
   $('originTitle').focus();
 }
-const nearestStop = id => Math.min(...[state.origin, ...state.selected].filter(x => x !== id).map(x => core.straightMiles(POIS[id], POIS[x])));
+const nearestStop = id => Math.min(...[state.origin, ...state.selected].filter(x => x && x !== id).map(x => core.straightMiles(POIS[id], POIS[x])));
 // Changing one end alone would leave a trip on another continent, so ask first.
 function askIfFar(kind, id) {
-  if (nearestStop(id) <= FAR_MILES) return false;
+  if (!state.origin || nearestStop(id) <= FAR_MILES) return false;
   picker.kind = kind;
   $('originDialog').open ? showOrigin({ far: id }) : openPicker(kind, id);
   return true;
@@ -3177,6 +3239,7 @@ function chooseOrigin(id) {
   if (id !== state.origin) setOrigin(id);
 }
 function chooseEnd(id) {
+  if (!state.origin) { $('originDialog').close(); return openPlan({ end: id, loop: !id }); } // an end alone is no trip yet
   if (id === state.origin) id = '';
   if (id && id !== state.end && askIfFar('end', id)) return;
   $('originDialog').close();
@@ -3239,7 +3302,7 @@ function renderOrigin() {
     return `<button type="button" ${only ? `data-origin="${only.id}"` : `data-area="${s}"`}${here ? ' aria-current="true"' : ''}><b>${esc(stateName(s))}</b><small>${esc(only ? nameOf(only) : t('placesN', { n: list.length }))}</small></button>`;
   };
   const isStart = pick.title === 'originTitle';
-  const quick = isStart ? state.recent.filter(id => POIS[id]) : core.nearbyIds(pickerStart()).filter(id => POIS[id].type === 'city').slice(0, 8);
+  const quick = isStart ? state.recent.filter(id => POIS[id]) : !pickerStart() ? [] : core.nearbyIds(pickerStart()).filter(id => POIS[id].type === 'city').slice(0, 8);
   $('originBody').innerHTML = (pick.none ? `<button type="button" class="wide none" data-origin=""${now ? '' : ' aria-current="true"'}>${esc(t(pick.none))}</button>` : '') +
     (quick.length ? `<h3>${esc(t(isStart ? 'recentStarts' : 'nearStart'))}</h3><div class="chips small">${quick.map(id => `<button type="button" data-origin="${id}">${esc(nameOf(POIS[id]))}</button>`).join('')}</div>` : '') +
     Object.keys(sections).sort((a, b) => rank(a) - rank(b)).map(title =>
@@ -3248,11 +3311,12 @@ function renderOrigin() {
 
 // ===================================================================== plan by days and distance
 const daysText = n => new Intl.NumberFormat(state.lang, { style: 'unit', unit: 'day', unitDisplay: 'long' }).format(n);
+const WIDEST_LOOP = 1000, WIDEST_LINE = 400; // miles: as far as the planner looks by itself
 const roundUp = mi => Math.ceil(mi / 25) * 25;
 const PLAN_PREFS = ['idealHours', 'limitHours', 'mixPct', 'safetyWeight', 'travel', 'startDate', 'departHour', 'originPlay'];
 // The first visit starts here with three questions; everything else waits behind the advanced button.
 function openPlan(change = {}) {
-  Object.assign(draft, { origin: state.origin, end: state.end, loop: !state.end, via: '', days: Math.min(21, state.tripDays || (plan.route.length > 1 ? plan.days.length : 5)), radius: state.radius, detour: state.detour, more: false,
+  Object.assign(draft, { origin: state.origin, end: state.end, loop: !state.end, via: '', days: Math.min(21, state.tripDays || (plan.route.length > 1 ? plan.days.length : 5)), radius: state.radius, detour: state.detour, rangeSet: state.rangeSet, more: false,
     prefs: Object.fromEntries(PLAN_PREFS.map(k => [k, state[k]])) }, change);
   renderPlan();
   $('planDialog').showModal();
@@ -3263,26 +3327,27 @@ function setDraft(change) {
   Object.assign(draft, change);
   if (draft.end === draft.origin) draft.end = '';
   if (draft.via === draft.origin || draft.via === draft.end) draft.via = '';
-  if (draft.via) draft.radius = Math.max(draft.radius, roundUp(core.straightMiles(POIS[draft.origin], POIS[draft.via])));
+  if (draft.via && draft.origin) draft.radius = Math.max(draft.radius, roundUp(core.straightMiles(POIS[draft.origin], POIS[draft.via])));
   renderPlan();
   $('planPlaces').querySelector(`[data-field=${{ origin: 'planOrigin', end: 'planEnd', via: 'planVia' }[Object.keys(change)[0]]}]`)?.focus();
 }
 function renderPlan() {
   const { origin, end, via, loop, days, prefs, first } = draft, miles = usesMiles(origin), d = mi => distText(mi, origin);
   press('#planShape button', 'shape', loop ? 'loop' : 'oneway');
-  const row = (field, label, id, none) => `<button type="button" class="field" data-field="${field}"><span>${esc(t(label))}</span><b>${esc(id ? nameOf(POIS[id]) : t(none))}</b></button>`;
-  $('planPlaces').innerHTML = row('planOrigin', 'originLabel', origin) + row('planEnd', 'endLabel', loop ? '' : end, loop ? 'endLoop' : 'planPick');
+  const row = (field, label, id, none) => `<button type="button" class="field${id || none !== 'planPick' ? '' : ' unset'}" data-field="${field}"><span>${esc(t(label))}</span><b>${esc(id ? nameOf(POIS[id]) : t(none))}</b></button>`;
+  $('planPlaces').innerHTML = row('planOrigin', 'originLabel', origin, 'planPick') + row('planEnd', 'endLabel', loop ? '' : end, loop ? 'endLoop' : 'planPick');
   $('planMust').innerHTML = row('planVia', 'planVia', via, 'planAny');
   $('planTitle').textContent = t(first ? 'planWelcome' : 'planOpen');
-  $('planHello').hidden = $('planExample').hidden = $('planLang').hidden = !first;
-  $('planReplaces').hidden = first;
+  $('planHello').hidden = $('planLook').hidden = $('planLang').hidden = !first;
   $('planLang').value = state.lang;
   $('planDaysSlider').value = days;
   $('planDaysOut').textContent = daysText(days);
 
+  const start = loop ? draft.radius : draft.detour, ready = origin && (loop || end);
+  const r = draft.result = !ready ? null : core.planTrip({ ...tripOpts(), ...prefs, origin, end: loop ? '' : end, via, days, radius: start, widest: draft.rangeSet ? 0 : loop ? WIDEST_LOOP : WIDEST_LINE });
   // The slider moves in round numbers of the unit the traveller reads.
-  const range = $('planRadiusSlider'), unit = miles ? 1 : 1.609344, step = miles ? 25 : 50, value = loop ? draft.radius : draft.detour;
-  const least = loop ? via ? roundUp(core.straightMiles(POIS[origin], POIS[via])) : 50 : 25, most = loop ? Math.max(1000, least + 500) : 400;
+  const range = $('planRadiusSlider'), unit = miles ? 1 : 1.609344, step = miles ? 25 : 50, value = r ? r.radius : start;
+  const least = loop ? via && origin ? roundUp(core.straightMiles(POIS[origin], POIS[via])) : 50 : 25, most = loop ? Math.max(WIDEST_LOOP, least + 500) : WIDEST_LINE;
   const snap = mi => Math.round(mi * unit / step) * step;
   Object.assign(range, { step, min: snap(least), max: snap(most) });
   range.value = snap(value);
@@ -3298,12 +3363,14 @@ function renderPlan() {
   press('#planTravel button', 'travel', prefs.travel);
   for (const [id, text] of [['planIdealOut', hoursText(prefs.idealHours)], ['planLimitOut', hoursText(prefs.limitHours)], ['planMixOut', mix], ['planSafetyOut', `${prefs.safetyWeight}%`], ['planDepartOut', timeText(prefs.departHour)]]) $(id).textContent = text;
 
-  const r = draft.result = !loop && !end ? null : core.planTrip({ ...tripOpts(), ...prefs, origin, end: loop ? '' : end, via, days, radius: value });
   const say = html => { $('planSummary').innerHTML = html; };
   const use = !!r && r.route.length > 1 && r.minDays <= days;
+  const same = use && state.origin === origin && String(r.route) === String(plan.route) && r.days.length === plan.days.length;
   $('planApply').disabled = !use;
+  $('planReplaces').hidden = !use || first || plan.route.length < 2;
+  $('planReplaces').textContent = t(same ? 'planSame' : 'planReplaces');
   $('planPreview').innerHTML = '';
-  if (!r) return say(esc(t('planPickEnd')));
+  if (!r) return say(esc(t(origin ? 'planPickEnd' : 'planPickStart')));
   if (r.minDays > days) {
     return say(`${esc(t('planLong', { days: daysText(r.minDays) }))} ${r.minDays <= 21 ? `<button type="button" class="link" data-days="${r.minDays}">${esc(t('planUseDays', { days: daysText(r.minDays) }))}</button>` : ''}`);
   }
@@ -3311,25 +3378,28 @@ function renderPlan() {
   const sum = k => r.days.reduce((s, x) => s + x[k], 0), ids = new Set(r.route);
   say(`<b>${esc(t('planSum', { days: daysText(r.days.length), n: ids.size, h: hoursText(sum('driveHours')), d: d(sum('miles')) }))}</b>`);
   const far = loop && [...ids].map(id => [core.straightMiles(POIS[origin], POIS[id]), id]).sort((a, b) => b[0] - a[0])[0];
-  $('planPreview').innerHTML = `${r.days.length < days ? `<p>${esc(t('planShort', { days: daysText(r.days.length) }))}</p>` : ''}
+  const short = r.days.length < days, note = short ? t(draft.rangeSet ? 'planShort' : 'planShortAll', { days: daysText(r.days.length) })
+    : r.radius > start ? t('planWidened', { days: daysText(days), d: d(r.radius) }) : '';
+  $('planPreview').innerHTML = `${note ? `<p>${esc(note)}${short && draft.rangeSet ? ` <button type="button" class="link" data-auto>${esc(t('planAuto'))}</button>` : ''}</p>` : ''}
     ${far ? `<p class="hint">${esc(t('planFar', { name: nameOf(POIS[far[1]]), d: d(far[0]) }))}</p>` : ''}
     <ol>${r.days.map((x, i) => {
-      const stops = x.originPlay ? [t('originPlayDay', { name: nameOf(POIS[origin]) })]
+      const stops = x.stay ? [t('originPlayDay', { name: nameOf(POIS[x.stay]) })]
         : [...(x.legs[0].part > 1 ? [t('overnight')] : [nameOf(POIS[x.legs[0].from])]), ...x.legs.map(l => l.part < l.parts ? t('overnight') : nameOf(POIS[l.to]))];
       return `<li><b>${esc(t('dayN', { n: i + 1 }))}</b><span>${stops.map(esc).join(' <i>→</i> ')}</span></li>`;
     }).join('')}</ol>${core.continentOf(POIS[origin]) === 'NA' ? `<p class="hint">${esc(t('planBorder'))}</p>` : ''}`;
 }
 function applyPlan() {
-  const { origin, end, via, loop, days, radius, detour, result } = draft;
+  const { origin, end, via, loop, days, radius, detour, rangeSet, result } = draft, before = `${plan.route} ${plan.days.length}`;
   keepRoute();
   if (origin !== state.origin) rememberStart(origin);
-  Object.assign(state, FRESH, draft.prefs, { origin, end: loop ? '' : end, via, tripDays: days, radius, detour, preset: '', planned: true });
+  Object.assign(state, FRESH, draft.prefs, { origin, end: loop ? '' : end, via, tripDays: days, radius, detour, rangeSet, preset: '', planned: true });
   takePlan(result);
   $('planDialog').close();
   renderPrefs();
   tripChanged({ fit: true });
   showTab('trip');
-  toast(t('toastPlanned', { days: daysText(plan.days.length) }));
+  if (isPhone()) openSheet(true); // the new days are what was asked for
+  toast(t(before === `${plan.route} ${plan.days.length}` ? 'toastPlanSame' : 'toastPlanned', { days: daysText(plan.days.length) }));
 }
 
 function takePlan(r) {
@@ -3337,7 +3407,8 @@ function takePlan(r) {
 }
 // Stops the planner picked are picked again when a preference changes, for the same number of days.
 function repick() {
-  const r = core.planTrip({ ...tripOpts(), safetyWeight: state.safetyWeight, mixPct: state.mixPct, via: state.via, radius: state.end ? state.detour : state.radius });
+  const r = core.planTrip({ ...tripOpts(), safetyWeight: state.safetyWeight, mixPct: state.mixPct, via: state.via, radius: state.end ? state.detour : state.radius,
+    widest: state.rangeSet ? 0 : state.end ? WIDEST_LINE : WIDEST_LOOP });
   if (r.route.length > 1) takePlan(r); // nothing close enough: keep the stops and let the days grow
 }
 // Longer or shorter days must show on the map. Stops chosen by hand stay, so there the number of days follows the hours.
@@ -3354,11 +3425,11 @@ function hoursSettled() {
 // ===================================================================== recent routes and starting over
 // A route is kept when another takes its place. Adding or removing one stop is still the same route.
 const KEPT_ROUTES = 5;
-const ROUTE_KEYS = ['origin', 'end', 'selected', ...Object.keys(FRESH), 'radius', 'detour', ...PLAN_PREFS];
+const ROUTE_KEYS = ['origin', 'end', 'selected', ...Object.keys(FRESH), 'radius', 'detour', 'rangeSet', ...PLAN_PREFS];
 const routeKey = r => [r.origin, r.end, r.tripDays, ...[...r.selected].sort()].join(' ');
 const recentRoutes = () => state.trips.filter(r => routeKey(r) !== routeKey(state)).slice(0, KEPT_ROUTES);
 function keepRoute() {
-  if (!state.started || plan.route.length < 2) return; // the example behind the first questions is nobody's route
+  if (plan.route.length < 2) return;
   const now = { ...Object.fromEntries(ROUTE_KEYS.map(k => [k, state[k]])), days: plan.days.length, stops: order.size, at: Date.now() };
   // one more than is shown, because the route on the map may be among them
   state.trips = [now, ...state.trips.filter(r => routeKey(r) !== routeKey(now))].slice(0, KEPT_ROUTES + 1);
@@ -3390,16 +3461,16 @@ function reopenRoute(i) {
 }
 // Back to a clean map: no stops, filters or map settings. The start, the preferences and the language stay.
 function resetMap() {
-  const had = plan.route.length > 1, { lat, lon } = POIS[state.origin];
+  const had = plan.route.length > 1, at = POIS[state.origin];
   keepRoute();
-  Object.assign(state, FRESH, { selected: [state.origin], end: '', preset: '', group: core.continentOf(POIS[state.origin]), states: [], type: 'all', query: '',
+  Object.assign(state, FRESH, { selected: at ? [state.origin] : [], end: '', preset: '', group: at ? core.continentOf(at) : state.group, states: [], type: 'all', query: '',
     labelMode: DEFAULTS.labelMode, base: DEFAULTS.base, camps: isRv() });
   $('placeSearch').value = $('flySelect').value = '';
   if (state.card) closeCard();
   showTab('trip');
   engine().setBase();
   tripChanged();
-  engine().setView({ lat, lon, zoom: 6 });
+  if (at) engine().setView({ lat: at.lat, lon: at.lon, zoom: 6 }); else fitRoute();
   toast(t(had ? 'toastResetKept' : 'toastReset'));
 }
 
@@ -4323,12 +4394,17 @@ function zoomChanged(z) {
 }
 // Stops must not end up behind the buttons along the top of the map.
 const underTop = () => document.querySelector('.map-top').getBoundingClientRect().bottom - $('stage').getBoundingClientRect().top + 16;
+const OPEN_ON = { NA: [40, -98, 4], EU: [50, 10, 4], EA: [35, 118, 4], OC: [-29, 148, 4], SEA: [10, 108, 4], MEA: [18, 30, 3], SA: [-22, -62, 3] };
 function fitRoute() {
+  if (!order.size) {
+    const [lat, lon, zoom] = OPEN_ON[state.group] || OPEN_ON[homeGroup()];
+    return engine().setView({ lat, lon, zoom: isPhone() ? zoom - 1 : zoom });
+  }
   engine().fit([...order.keys()].map(id => [POIS[id].lat, POIS[id].lon]));
 }
 function fitDay(i) {
   const d = plan.days[i];
-  engine().fit(d.originPlay ? [[POIS[state.origin].lat, POIS[state.origin].lon]]
+  engine().fit(d.stay ? [[POIS[d.stay].lat, POIS[d.stay].lon]]
     : d.legs.flatMap(l => l.sea ? [l.from, l.to].map(id => [POIS[id].lat, POIS[id].lon]) : core.slicePath(core.roadPath(l.from, l.to), l.fracFrom, l.fracTo)));
   if (isPhone()) openSheet(false);
 }
@@ -4491,6 +4567,7 @@ on('planDialog', 'click', e => {
   else if (b.dataset.travel) { draft.prefs.travel = b.dataset.travel; renderPlan(); }
   else if (b.dataset.shape) { draft.loop = b.dataset.shape === 'loop'; renderPlan(); }
   else if (b.dataset.field) openPicker(b.dataset.field);
+  else if ('auto' in b.dataset) { Object.assign(draft, { rangeSet: false, radius: DEFAULTS.radius, detour: DEFAULTS.detour }); renderPlan(); $('planApply').focus(); }
   else if (b.dataset.days) { draft.days = +b.dataset.days; renderPlan(); $('planDaysSlider').focus(); }
   else if (b.id === 'planApply') applyPlan();
 });
@@ -4505,7 +4582,7 @@ on('planMore', 'input', e => {
 on('planLang', 'change', e => { $('langSelect').value = e.target.value; $('langSelect').dispatchEvent(new Event('change')); renderPlan(); });
 on('planDialog', 'close', () => { state.started = true; save(); });
 on('planDaysSlider', 'input', e => { draft.days = +e.target.value; renderPlan(); });
-on('planRadiusSlider', 'input', e => { draft[draft.loop ? 'radius' : 'detour'] = e.target.value / (usesMiles(draft.origin) ? 1 : 1.609344); renderPlan(); });
+on('planRadiusSlider', 'input', e => { draft.rangeSet = true; draft[draft.loop ? 'radius' : 'detour'] = e.target.value / (usesMiles(draft.origin) ? 1 : 1.609344); renderPlan(); });
 pickFrom('tripTools', 'dir', v => { state.reverse = v === '1'; tripChanged(); $('tripTools').querySelector(`[data-dir="${v}"]`)?.focus(); });
 pickFrom('tripTools', 'tool', v => ({
   plan: () => openPlan(), swap: swapEnds, timed: () => { state.timed = !state.timed; tripChanged(); },

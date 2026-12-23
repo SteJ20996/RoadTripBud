@@ -289,6 +289,28 @@ test('planning by days keeps to the days, the radius and the border', () => {
   assert.ok(core.planTrip({ origin: 'la', end: 'nyc', days: 2, radius: 100, idealHours: 6, limitHours: 9, safetyWeight: 60, mixPct: 50 }).minDays > 2);
 });
 
+test('the days asked for are filled: first with a wider range, then with days at the stops', () => {
+  const ask = { idealHours: 8.5, limitHours: 9, safetyWeight: 75, mixPct: 20 };
+  // free days depend on how long the sources say to stay, and on the sights of each city
+  const all = addSights({ ...D, CITY_ATTRACTIONS: { ...D.CITY_ATTRACTIONS }, STAYS: JSON.parse(read('data/stays.json')) }, JSON.parse(read('data/city_sights.json')));
+  const core = new Function(read('src/core.js') + ';return createCore')()(all);
+  const at = d => d.stay || d.legs.at(-1).to;
+  for (const [origin, end, days, extra] of [['beijing', 'shanghai', 8], ['beijing', 'shanghai', 8, { originPlay: true }], ['seoul', 'busan', 7], ['paris', '', 9], ['la', 'sf', 12]]) {
+    const near = core.planTrip({ ...ask, ...extra, origin, end, days, radius: 150 }), r = core.planTrip({ ...ask, ...extra, origin, end, days, radius: 150, widest: end ? 400 : 1000 });
+    assert.ok(r.driving >= near.driving && r.radius >= near.radius);
+    assert.equal(r.days.length, days, `${origin} ${end}`);
+    assert.equal(r.days.filter(d => !d.stay).length, r.driving - (extra ? 1 : 0));
+    const own = r.days.filter((d, i) => d.stay && !(extra && i === 0));
+    r.days.forEach((d, i) => { if (own.includes(d)) assert.equal(at(d), at(r.days[i - 1]), 'a free day follows the night spent there'); });
+    for (const id of new Set(own.map(at))) assert.ok(own.filter(d => at(d) === id).length <= 2, id);
+    if (!extra) assert.ok(own.every(d => at(d) !== origin), 'no day off at home');
+    if (r.radius > 150) for (const id of r.route) assert.ok(!core.seaLegType(origin, id) || end && !core.seaLegType(end, id), `${id} is across the water`);
+  }
+  // free days are time to see what was shut the evening before
+  const plan = core.planTrip({ ...ask, origin: 'beijing', end: 'shanghai', days: 8, radius: 150, widest: 400 }), c = core.clock(plan, { today: '2027-05-03', departHour: 9 });
+  plan.days.forEach((d, i) => { if (d.stay) assert.equal(c.days[i].morning, null); });
+});
+
 test('a road driven the other way is named the other way', () => {
   for (const [there, back] of [
     ['SR-60 E ➔ I-15 N (推薦走 60 號接 I-15)', 'I-15 S ➔ SR-60 W'], ['US-101 N (文圖拉海岸)', 'US-101 S (文圖拉海岸)'],
