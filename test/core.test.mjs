@@ -424,7 +424,7 @@ test('universities: both rankings are complete and every entry is usable', () =>
     assert.match(u.name, /^[^A-Za-z]*\p{Script=Han}/u, id);
     assert.ok(u.name.endsWith(u.latin) && u.why && u.town && /^https?:/.test(u.url), id);
     assert.ok(u.sources.length && u.sources.every(s => s.title && /^https?:/.test(s.url)), id);
-    assert.ok(!u.enter || ['open', 'book', 'limited'].includes(u.enter), id);
+    assert.ok(!u.enter || ['open', 'id', 'book', 'limited'].includes(u.enter), id);
     assert.ok(!('safety' in u), `${id} must not carry a made-up safety score`);
     if (/^[A-Z]{2}$/.test(u.state)) assert.match(u.zone, /^(America|Pacific)\//, id);
     new Intl.DateTimeFormat('en', { timeZone: u.zone });

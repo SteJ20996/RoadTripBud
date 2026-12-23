@@ -188,6 +188,7 @@ const STRINGS = {
   uniEnter: ['進校園與導覽', 'Visiting the campus', '캠퍼스 방문', 'キャンパス見学', 'Visiter le campus', 'Visitar el campus'],
   enter_open: ['校園可以自由走進去', 'The grounds are open to walk around', '캠퍼스를 자유롭게 걸을 수 있습니다', 'キャンパスは自由に歩けます', 'Le campus est en accès libre', 'El campus es de acceso libre'],
   enter_book: ['要先登記或預約才能進校園', 'Everyone must register or book to enter', '사전 등록이나 예약을 해야 들어갈 수 있습니다', '入構には事前の登録か予約が必要です', 'Inscription ou réservation obligatoire pour entrer', 'Hay que registrarse o reservar para entrar'],
+  enter_id: ['在門口出示證件就能進，不用預約', 'Show ID at the gate; no booking needed', '입구에서 신분증을 보여주면 들어갈 수 있으며 예약은 필요 없습니다', '門で身分証を見せれば入れます。予約は不要です', 'Entrée sur présentation d’une pièce d’identité, sans réservation', 'Se entra mostrando un documento de identidad, sin reserva'],
   enter_limited: ['平時不對外開放，只有導覽或開放日能進', 'Closed to the public except on tours or open days', '투어나 개방일에만 들어갈 수 있습니다', '一般公開は見学ツアーかオープンキャンパスのみです', 'Fermé au public hors visites guidées et journées portes ouvertes', 'Cerrado al público salvo visitas guiadas o jornadas abiertas'],
   enter_unknown: ['沒有查到訪客入校規定，去之前請先看官網', 'No visitor rule was found; check the official site first', '방문객 출입 규정을 찾지 못했습니다. 공식 사이트를 먼저 확인하세요', '来訪者の入構ルールは確認できませんでした。先に公式サイトをご確認ください', 'Aucune règle d’accès trouvée ; vérifiez d’abord le site officiel', 'No se encontró la norma de acceso; consulta antes el sitio oficial'],
   uniRank: ['排名', 'Rankings', '순위', 'ランキング', 'Classements', 'Clasificaciones'],

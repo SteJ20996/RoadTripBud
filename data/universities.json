@@ -192,9 +192,26 @@
    "lat": 1.29556,
    "lon": 103.77667,
    "qs": 10,
-   "town": "",
+   "town": "新加坡",
    "zone": "Asia/Singapore",
-   "url": "https://nus.edu.sg",
+   "why": "肯特崗校區有展出恐龍骨架的李光前自然歷史博物館、大學博物館，以及草坪開闊的大學城。",
+   "enter": "open",
+   "tour": "可依訪客守則自行參觀；學生導覽只收領牌旅行社團體，旺季可能要求預約。",
+   "url": "https://uci.nus.edu.sg/campus-tour/",
+   "sources": [
+    {
+     "title": "NUS Campus Tour FAQ",
+     "url": "https://uci.nus.edu.sg/wp-content/uploads/2024/12/2024-24-12-FAQ_CampusTour.pdf"
+    },
+    {
+     "title": "VnExpress: Singapore universities' campus controls",
+     "url": "https://e.vnexpress.net/news/travel/tourist-crowds-ease-at-singapore-top-universities-after-stricter-campus-controls-5019843.html"
+    },
+    {
+     "title": "Lee Kong Chian Natural History Museum: Plan your visit",
+     "url": "https://lkcnhm.nus.edu.sg/plan-your-visit/"
+    }
+   ],
    "i18n": {
     "ko": "싱가포르 국립 대학",
     "ja": "シンガポール国立大学",
@@ -210,9 +227,26 @@
    "lat": 22.28417,
    "lon": 114.13778,
    "qs": 11,
-   "town": "",
+   "town": "香港",
    "zone": "Asia/Hong_Kong",
-   "url": "https://hku.hk",
+   "why": "本部大樓有1910年奠基的拱廊與庭院，荷花池邊立著孫中山像，般咸道旁的馮平山樓是大學美術博物館。",
+   "enter": "book",
+   "tour": "平日8時至18時30分遊客須先上網預約，每節兩小時；導覽另行登記，不收費。",
+   "url": "https://www.hku.hk/visitors/visiting-hku.html",
+   "sources": [
+    {
+     "title": "Visiting HKU",
+     "url": "https://www.hku.hk/visitors/visiting-hku.html"
+    },
+    {
+     "title": "HKU Campus Tour",
+     "url": "https://intlaffairs.hku.hk/backend/?p=6034"
+    },
+    {
+     "title": "Wikipedia: University of Hong Kong",
+     "url": "https://en.wikipedia.org/wiki/University_of_Hong_Kong"
+    }
+   ],
    "i18n": {
     "ko": "홍콩 대학",
     "ja": "香港大学",
@@ -228,9 +262,26 @@
    "lat": 1.34472,
    "lon": 103.68139,
    "qs": 12,
-   "town": "",
+   "town": "新加坡",
    "zone": "Asia/Singapore",
-   "url": "https://ntu.edu.sg",
+   "why": "有蜂巢狀的教學樓、綠屋頂的藝術學院，舊南洋大學行政樓改成華裔館，面對雲南園。",
+   "enter": "open",
+   "tour": "可用免費數位指南自走校園藝術路線；旅行社團體須先申請並付入場費。",
+   "url": "https://www.ntu.edu.sg/life-at-ntu/museum/campus-art-trail",
+   "sources": [
+    {
+     "title": "NTU Museum: Campus Art Trail",
+     "url": "https://www.ntu.edu.sg/life-at-ntu/museum/campus-art-trail"
+    },
+    {
+     "title": "Mothership: NTU tour registration policy",
+     "url": "https://mothership.sg/2024/02/ntu-tour-registration-policy-2024"
+    },
+    {
+     "title": "Wikipedia: Nanyang Technological University",
+     "url": "https://en.wikipedia.org/wiki/Nanyang_Technological_University"
+    }
+   ],
    "i18n": {
     "ko": "난양 이공대학",
     "ja": "南洋理工大学",
@@ -246,9 +297,30 @@
    "lat": 39.98972,
    "lon": 116.30528,
    "qs": 13,
-   "town": "",
+   "town": "北京",
    "zone": "Asia/Shanghai",
-   "url": "https://english.pku.edu.cn",
+   "why": "燕園保留中國園林格局，從西門沿中軸線走到未名湖，湖邊立著博雅塔，園內還有燕南園與百年講堂。",
+   "enter": "book",
+   "tour": "「參觀北大」小程序實名預約，可提前7日即時約或提前8日抽籤，東側門入校，免費。",
+   "url": "https://www.pku.edu.cn/visit.html",
+   "sources": [
+    {
+     "title": "北京大學：訪客（預約參觀）",
+     "url": "https://www.pku.edu.cn/visit.html"
+    },
+    {
+     "title": "京報網：北大暑期校園參觀首日探訪",
+     "url": "https://news.bjd.com.cn/2026/07/13/11861546.shtml"
+    },
+    {
+     "title": "新京報：北大2026年暑期研學導覽預約",
+     "url": "https://www.bjnews.com.cn/detail-1783396131168154.html"
+    },
+    {
+     "title": "維基百科：北京大学",
+     "url": "https://zh.wikipedia.org/wiki/%E5%8C%97%E4%BA%AC%E5%A4%A7%E5%AD%A6"
+    }
+   ],
    "i18n": {
     "ko": "베이징 대학",
     "ja": "北京大学",
@@ -264,9 +336,30 @@
    "lat": 40.0,
    "lon": 116.32667,
    "qs": 14,
-   "town": "",
+   "town": "北京",
    "zone": "Asia/Shanghai",
-   "url": "https://www.tsinghua.edu.cn",
+   "why": "二校門、大禮堂與清華學堂一線是早期校園，旁有水木清華池塘；藝術博物館可另購票參觀。",
+   "enter": "book",
+   "tour": "在「清華大學」公眾號「參觀清華」實名預約，持證件從西門入校，週一不開放，免費。",
+   "url": "https://www.tsinghua.edu.cn/zjqh/syxx/xycg.htm",
+   "sources": [
+    {
+     "title": "清華大學：校園參觀公告",
+     "url": "https://www.tsinghua.edu.cn/zjqh/syxx/xycg.htm"
+    },
+    {
+     "title": "鳳凰網：2026國慶參觀清華指南",
+     "url": "https://i.ifeng.com/c/8wq7oUrqCil"
+    },
+    {
+     "title": "光明網：清華大學開放暑期參觀",
+     "url": "https://m.gmw.cn/2026-07/06/content_1304521680.htm"
+    },
+    {
+     "title": "維基百科：清华大学",
+     "url": "https://zh.wikipedia.org/wiki/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6"
+    }
+   ],
    "i18n": {
     "ko": "칭화 대학",
     "ja": "清華大学",
@@ -339,9 +432,22 @@
    "lat": 22.41972,
    "lon": 114.20679,
    "qs": 18,
-   "town": "",
+   "town": "香港",
    "zone": "Asia/Hong_Kong",
-   "url": "https://cuhk.edu.hk",
+   "why": "沙田山坡上的校園可眺望吐露港，有合一亭、未圓湖、文物館與賽馬會氣候變化博物館。",
+   "enter": "id",
+   "tour": "個人在入口保安櫃檯出示證件登記即可；團體須至少5個工作天前申請。",
+   "url": "https://www.cuhk.edu.hk/en/campus/",
+   "sources": [
+    {
+     "title": "CUHK: Campus and visitor information",
+     "url": "https://www.cuhk.edu.hk/en/campus/"
+    },
+    {
+     "title": "維基百科：香港中文大學",
+     "url": "https://zh.wikipedia.org/wiki/%E9%A6%99%E6%B8%AF%E4%B8%AD%E6%96%87%E5%A4%A7%E5%AD%B8"
+    }
+   ],
    "i18n": {
     "ko": "홍콩 중문 대학",
     "ja": "香港中文大学",
@@ -357,9 +463,30 @@
    "lat": -33.91692,
    "lon": 151.23251,
    "qs": 19,
-   "town": "",
+   "town": "雪梨",
    "zone": "Australia/Sydney",
-   "url": "https://www.unsw.edu.au/",
+   "why": "坎辛頓校區散布公共雕塑，老主樓入口有湯姆·巴斯超過14公尺高的浮雕《馴鷹人》，輕軌可直達。",
+   "enter": "open",
+   "tour": "學生大使帶隊的導覽須上網登記，有週六場；也有360度線上導覽。",
+   "url": "https://www.unsw.edu.au/study/discover/campus/campus-tours",
+   "sources": [
+    {
+     "title": "UNSW: Campus tours",
+     "url": "https://www.unsw.edu.au/study/discover/campus/campus-tours"
+    },
+    {
+     "title": "UNSW: Our campuses",
+     "url": "https://unsw.edu.au/about-us/our-story/our-campuses"
+    },
+    {
+     "title": "UNSW: Explore our campus",
+     "url": "https://www.unsw.edu.au/estate/about-us/explore-our-campus"
+    },
+    {
+     "title": "UNSW: Public art on campus",
+     "url": "https://www.unsw.edu.au/estate/about-us/public-art"
+    }
+   ],
    "i18n": {
     "ko": "뉴사우스웨일스 대학교",
     "ja": "ニューサウスウェールズ大学",
@@ -431,9 +558,30 @@
    "lat": -37.7963,
    "lon": 144.9614,
    "qs": 22,
-   "town": "",
+   "town": "墨爾本",
    "zone": "Australia/Melbourne",
-   "url": "https://www.unimelb.edu.au/",
+   "why": "1850年代的舊方院是哥德復興式石造建築，附近有南草坪、格蘭傑博物館與波特美術館。",
+   "enter": "open",
+   "tour": "學生大使帶隊60分鐘導覽免費，須登記；也可下載自助導覽地圖。",
+   "url": "https://www.unimelb.edu.au/campustour",
+   "sources": [
+    {
+     "title": "University of Melbourne: Guided campus tours",
+     "url": "https://www.unimelb.edu.au/campustour/guided-campus-tours"
+    },
+    {
+     "title": "University of Melbourne: Self-guided campus tour",
+     "url": "https://www.unimelb.edu.au/campustour/self-guided"
+    },
+    {
+     "title": "Eventbrite: Parkville campus tour",
+     "url": "https://eventbrite.com.au/e/parkville-campus-tour-tickets-885379894097"
+    },
+    {
+     "title": "Wikipedia: University of Melbourne",
+     "url": "https://en.wikipedia.org/wiki/University_of_Melbourne"
+    }
+   ],
    "i18n": {
     "ko": "멜버른 대학교",
     "ja": "メルボルン大学",
@@ -486,9 +634,22 @@
    "lat": 31.29889,
    "lon": 121.49917,
    "qs": 26,
-   "town": "",
+   "town": "上海",
    "zone": "Asia/Shanghai",
-   "url": "https://www.fudan.edu.cn",
+   "why": "邯鄲校區有1925年落成的子彬院、草坪旁的相輝堂，以及百年校慶時啟用的雙塔光華樓。",
+   "enter": "book",
+   "tour": "前一天在「復旦信息辦」公眾號「進校服務」登記上午或下午時段，刷身分證入校。",
+   "url": "https://www.fudan.edu.cn/410/list.htm",
+   "sources": [
+    {
+     "title": "上觀新聞：滬上高校參觀攻略",
+     "url": "https://www.shobserver.cn/sgh/detail?id=4031142"
+    },
+    {
+     "title": "維基百科：复旦大学",
+     "url": "https://zh.wikipedia.org/wiki/%E5%A4%8D%E6%97%A6%E5%A4%A7%E5%AD%A6"
+    }
+   ],
    "i18n": {
     "ko": "푸단 대학",
     "ja": "復旦大学",
@@ -523,9 +684,26 @@
    "lat": -33.8875,
    "lon": 151.19,
    "qs": 28,
-   "town": "",
+   "town": "雪梨",
    "zone": "Australia/Sydney",
-   "url": "https://www.sydney.edu.au/",
+   "why": "砂岩方院的鐘樓裡有大型鐘琴，附近的周澤榮博物館有埃及展廳與古文明文物，免費參觀。",
+   "enter": "open",
+   "tour": "校園導覽與鐘琴導覽免費但須預約；方院歷史導覽25澳元。",
+   "url": "https://www.sydney.edu.au/engage/visit/campus-tours.html",
+   "sources": [
+    {
+     "title": "University of Sydney: Campus tours",
+     "url": "https://www.sydney.edu.au/engage/visit/campus-tours.html"
+    },
+    {
+     "title": "University of Sydney: Visit",
+     "url": "https://www.sydney.edu.au/engage/visit.html"
+    },
+    {
+     "title": "Chau Chak Wing Museum: Exhibitions",
+     "url": "https://www.sydney.edu.au/museum/whats-on/exhibitions.html"
+    }
+   ],
    "i18n": {
     "ko": "시드니 대학교",
     "ja": "シドニー大学",
@@ -541,9 +719,26 @@
    "lat": -35.2778,
    "lon": 149.1205,
    "qs": 29,
-   "town": "",
+   "town": "坎培拉",
    "zone": "Australia/Sydney",
-   "url": "https://www.anu.edu.au/",
+   "why": "蘇利文溪穿過校園，溪邊的坎布里是學生中心，由舊操練廳改成的演習廳畫廊免費參觀。",
+   "enter": "open",
+   "tour": "隔週六有一小時免費導覽，須訂位；上班時間也可自行參觀。",
+   "url": "https://study.anu.edu.au/events/future-student-campus-tour",
+   "sources": [
+    {
+     "title": "ANU: Future student campus tour",
+     "url": "https://study.anu.edu.au/events/future-student-campus-tour"
+    },
+    {
+     "title": "Drill Hall Gallery: Visit",
+     "url": "https://dhg.anu.edu.au/visit"
+    },
+    {
+     "title": "Wikipedia: Australian National University",
+     "url": "https://en.wikipedia.org/wiki/Australian_National_University"
+    }
+   ],
    "i18n": {
     "ko": "오스트레일리아 국립 대학교",
     "ja": "オーストラリア国立大学",
@@ -559,9 +754,30 @@
    "lat": 45.505,
    "lon": -73.5775,
    "qs": 30,
-   "town": "",
+   "town": "蒙特婁",
    "zone": "America/Toronto",
-   "url": "https://www.mcgill.ca/",
+   "why": "從羅迪克門走進市中心校園，林蔭道通往1840年代的文學院大樓，旁邊是雷德帕斯博物館。",
+   "enter": "open",
+   "tour": "導覽從歡迎中心出發，須預約；中心休息時可下載手冊自行參觀。",
+   "url": "https://www.mcgill.ca/undergraduate-admissions/visits/campus-tours",
+   "sources": [
+    {
+     "title": "McGill: Campus tours",
+     "url": "https://www.mcgill.ca/undergraduate-admissions/visits/campus-tours"
+    },
+    {
+     "title": "McGill Self-Guided Tour 2026",
+     "url": "https://www.mcgill.ca/undergraduate-admissions/files/undergraduate-admissions/mcgill_self-guided_tour_2026.pdf"
+    },
+    {
+     "title": "Redpath Museum: Visit",
+     "url": "https://www.mcgill.ca/redpath/visit"
+    },
+    {
+     "title": "Wikipedia: McGill University",
+     "url": "https://en.wikipedia.org/wiki/McGill_University"
+    }
+   ],
    "i18n": {
     "ko": "맥길 대학교",
     "ja": "マギル大学",
@@ -577,9 +793,30 @@
    "lat": -37.90833,
    "lon": 145.13806,
    "qs": 31,
-   "town": "",
+   "town": "墨爾本",
    "zone": "Australia/Melbourne",
-   "url": "https://www.monash.edu/",
+   "why": "克萊頓校區的羅伯特·布萊克伍德音樂廳西牆有巨大圓形彩繪玻璃，校園各處散布公共藝術與花園。",
+   "enter": "open",
+   "tour": "給未來學生的90分鐘導覽免費，須報名；也有自助導覽。",
+   "url": "https://www.monash.edu/discover/resources/self-guided-tours",
+   "sources": [
+    {
+     "title": "Monash: Self-guided tours",
+     "url": "https://www.monash.edu/discover/resources/self-guided-tours"
+    },
+    {
+     "title": "Monash University Collection: Leonard French",
+     "url": "https://www.monash.edu/muma/collection/100-works-of-the-monash-university-collection/100-works/leonard-french"
+    },
+    {
+     "title": "Monash: Clayton Campus Tour",
+     "url": "https://www.monash.edu/news/events/clayton-campus-tour"
+    },
+    {
+     "title": "Monash: Gardens at Clayton",
+     "url": "https://www.monash.edu/international/our-locations/clayton-campus/gardens-at-clayton/garden-locations-map"
+    }
+   ],
    "i18n": {
     "ko": "모나시 대학교",
     "ja": "モナシュ大学",
@@ -595,9 +832,30 @@
    "lat": 43.66292,
    "lon": -79.39575,
    "qs": 32,
-   "town": "",
+   "town": "多倫多",
    "zone": "America/Toronto",
-   "url": "https://www.utoronto.ca/",
+   "why": "聖喬治校區有哥德式的哈特館、士兵塔與大學學院，圍著國王學院圓環草坪。",
+   "enter": "open",
+   "tour": "學生帶隊約2小時，平日11時、14時及週六場，須上網登記。",
+   "url": "https://future.utoronto.ca/visit/campus-tours/st-george/",
+   "sources": [
+    {
+     "title": "University of Toronto: St. George campus tours",
+     "url": "https://future.utoronto.ca/visit/campus-tours/st-george/"
+    },
+    {
+     "title": "U of T Self-Guided Tour",
+     "url": "https://radonc.utoronto.ca/sites/default/files/Self-Guided%20Tour_2018.pdf"
+    },
+    {
+     "title": "Nomado: University of Toronto St. George",
+     "url": "https://www.nomadotravel.app/en/attractions/university-of-toronto-st-george"
+    },
+    {
+     "title": "OUInfo: Toronto St. George events",
+     "url": "https://ouinfo.ca/universities/toronto-st-george/events/78"
+    }
+   ],
    "i18n": {
     "ko": "토론토 대학교",
     "ja": "トロント大学",
@@ -613,9 +871,26 @@
    "lat": 22.3375,
    "lon": 114.263,
    "qs": 33,
-   "town": "",
+   "town": "香港",
    "zone": "Asia/Hong_Kong",
-   "url": "https://hkust.edu.hk",
+   "why": "校園依清水灣山坡而建，廣場上有紅鳥日晷雕塑，可俯瞰海灣，山坡下有逸夫演藝中心。",
+   "enter": "open",
+   "tour": "戶外區域每日對外開放；廣場旁有訪客中心，不定期的免費導覽須先登記。",
+   "url": "https://hkust.edu.hk/visit",
+   "sources": [
+    {
+     "title": "Visit HKUST",
+     "url": "https://hkust.edu.hk/visit"
+    },
+    {
+     "title": "HKUST Campus Access",
+     "url": "https://cmo.hkust.edu.hk/node/3493"
+    },
+    {
+     "title": "Wikipedia: Hong Kong University of Science and Technology",
+     "url": "https://en.wikipedia.org/wiki/Hong_Kong_University_of_Science_and_Technology"
+    }
+   ],
    "i18n": {
     "ko": "홍콩 과학 기술 대학",
     "ja": "香港科技大学",
@@ -661,9 +936,26 @@
    "lat": 31.02539,
    "lon": 121.43635,
    "qs": 36,
-   "town": "",
+   "town": "上海",
    "zone": "Asia/Shanghai",
-   "url": "https://en.sjtu.edu.cn/",
+   "why": "閔行校區可走思源湖、包玉剛圖書館、程及美術館與校史博物館；徐匯老校區有1919年紅磚老圖書館。",
+   "enter": "book",
+   "tour": "在「上海交通大學」公眾號「參觀交大」實名預約，免費；12歲以下由家長陪同免約。",
+   "url": "https://www.sjtu.edu.cn/",
+   "sources": [
+    {
+     "title": "上觀新聞：滬上高校參觀攻略",
+     "url": "https://www.shobserver.cn/sgh/detail?id=4031142"
+    },
+    {
+     "title": "鳳凰網：上海交通大學校園參觀",
+     "url": "https://news.ifeng.com/c/8Z4FxXRGxnm"
+    },
+    {
+     "title": "維基百科：上海交通大学",
+     "url": "https://zh.wikipedia.org/wiki/%E4%B8%8A%E6%B5%B7%E4%BA%A4%E9%80%9A%E5%A4%A7%E5%AD%A6"
+    }
+   ],
    "i18n": {
     "ko": "상하이 자오퉁 대학",
     "ja": "上海交通大学",
@@ -697,9 +989,30 @@
    "lat": 37.46,
    "lon": 126.9525,
    "qs": 38,
-   "town": "",
+   "town": "首爾",
    "zone": "Asia/Seoul",
-   "url": "https://www.snu.ac.kr",
+   "why": "冠岳山下的冠岳校區有大學博物館、美術館，以及收藏朝鮮王室典籍的奎章閣。",
+   "enter": "open",
+   "tour": "個人可自由入校；學生大使導覽限平日，須兩週前上網申請。",
+   "url": "https://oga.snu.ac.kr/about-us/campus-tour/overview/",
+   "sources": [
+    {
+     "title": "SNU: Campus Tours Overview",
+     "url": "https://oga.snu.ac.kr/about-us/campus-tour/overview/"
+    },
+    {
+     "title": "SNU: Campus Tours",
+     "url": "https://en.snu.ac.kr/about/tour"
+    },
+    {
+     "title": "冠岳區廳：Seoul National University",
+     "url": "https://gwanak.go.kr/site/eng/03/10303050000002016080206.jsp"
+    },
+    {
+     "title": "Wikipedia: Seoul National University",
+     "url": "https://en.wikipedia.org/wiki/Seoul_National_University"
+    }
+   ],
    "i18n": {
     "ko": "서울대학교",
     "ja": "ソウル大学校",
@@ -715,9 +1028,30 @@
    "lat": 35.71339,
    "lon": 139.76232,
    "qs": 39,
-   "town": "",
+   "town": "東京",
    "zone": "Asia/Tokyo",
-   "url": "https://www.u-tokyo.ac.jp/en/index.html",
+   "why": "本鄉校區原是加賀藩前田家宅邸，留有赤門，往裡走是安田講堂、三四郎池與綜合研究博物館。",
+   "enter": "open",
+   "tour": "可自行參觀；學生帶隊的導覽免費，約2小時，有日語與英語，須上網預約。",
+   "url": "https://www.u-tokyo.ac.jp/en/general/visit_campuses.html",
+   "sources": [
+    {
+     "title": "The University of Tokyo: Visiting Campuses",
+     "url": "https://www.u-tokyo.ac.jp/en/general/visit_campuses.html"
+    },
+    {
+     "title": "The University of Tokyo: Campus Tours",
+     "url": "https://www.u-tokyo.ac.jp/en/general/campus_tours.html"
+    },
+    {
+     "title": "東京大學校園導覽",
+     "url": "https://campustour.pr.u-tokyo.ac.jp/"
+    },
+    {
+     "title": "維基百科（日語）：東京大学の建造物",
+     "url": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E5%A4%A7%E5%AD%A6%E3%81%AE%E5%BB%BA%E9%80%A0%E7%89%A9"
+    }
+   ],
    "i18n": {
     "ko": "도쿄 대학",
     "ja": "東京大学",
@@ -751,9 +1085,26 @@
    "lat": -27.49722,
    "lon": 153.01306,
    "qs": 40,
-   "town": "",
+   "town": "布里斯本",
    "zone": "Australia/Brisbane",
-   "url": "https://www.uq.edu.au",
+   "why": "砂岩大中庭的迴廊上刻著怪面石像，校園臨布里斯本河，有大學湖與藍花楹，還有三間對外博物館。",
+   "enter": "open",
+   "tour": "聖盧西亞校區有學生導覽，須預約；也可用校園地圖應用程式自行參觀。",
+   "url": "https://study.uq.edu.au/university-life/campus-tours",
+   "sources": [
+    {
+     "title": "UQ: Campus tours",
+     "url": "https://study.uq.edu.au/university-life/campus-tours"
+    },
+    {
+     "title": "UQ: St Lucia campus",
+     "url": "https://about.uq.edu.au/campuses-locations/st-lucia"
+    },
+    {
+     "title": "UQ Art Museum: Visit",
+     "url": "https://art-museum.uq.edu.au/node/3126"
+    }
+   ],
    "i18n": {
     "ko": "퀸즐랜드 대학교",
     "ja": "クイーンズランド大学",
@@ -769,9 +1120,30 @@
    "lat": 37.56028,
    "lon": 126.93694,
    "qs": 42,
-   "town": "",
+   "town": "首爾",
    "zone": "Asia/Seoul",
-   "url": "https://www.yonsei.ac.kr/",
+   "why": "從正門沿白楊路直走，盡頭是石造的安德伍德館與創辦人安德伍德銅像。",
+   "enter": "open",
+   "tour": "平日有免預約導覽，英語12時、韓語13時與16時；團體須先申請，免費。",
+   "url": "https://www.yonsei.ac.kr/en_sc/1826/subview.do",
+   "sources": [
+    {
+     "title": "Yonsei University: Campus Tour",
+     "url": "https://www.yonsei.ac.kr/en_sc/1826/subview.do"
+    },
+    {
+     "title": "延世大學：2026學年度新村校區參觀說明",
+     "url": "https://yonsei.ac.kr/bbs/sc/56/942339/artclView.do"
+    },
+    {
+     "title": "Yonsei University: Campus tour notice",
+     "url": "https://yonsei.ac.kr/bbs/en_sc/193/942360/artclView.do"
+    },
+    {
+     "title": "Korea Trip Tips：延世大學",
+     "url": "https://www.ktriptips.com/kor/tourspot/252533"
+    }
+   ],
    "i18n": {
     "ko": "연세대학교",
     "ja": "延世大学校",
@@ -842,9 +1214,30 @@
    "lat": 49.26472,
    "lon": -123.25278,
    "qs": 45,
-   "town": "",
+   "town": "溫哥華",
    "zone": "America/Vancouver",
-   "url": "https://www.ubc.ca/",
+   "why": "校區在海岬上，有人類學博物館、貝蒂生物多樣性博物館的藍鯨骨架、新渡戶日本庭園與玫瑰園。",
+   "enter": "open",
+   "tour": "歡迎中心有免費步行導覽，3月中至10月中為週六場，須上網登記。",
+   "url": "https://visit.ubc.ca/campus-tours/",
+   "sources": [
+    {
+     "title": "Visit UBC",
+     "url": "https://visit.ubc.ca/"
+    },
+    {
+     "title": "UBC: Campus Tours",
+     "url": "https://visit.ubc.ca/campus-tours/"
+    },
+    {
+     "title": "UBC Self-Guided Walking Tour",
+     "url": "https://visit.ubc.ca/wp-content/uploads/2019/08/UBC_SelfGuidedWalkingTour_CampusHighlights.pdf"
+    },
+    {
+     "title": "UBC Vancouver campus",
+     "url": "https://www.ubc.ca/our-campuses/vancouver/"
+    }
+   ],
    "i18n": {
     "ko": "브리티시컬럼비아 대학교",
     "ja": "ブリティッシュコロンビア大学",
@@ -857,12 +1250,33 @@
    "latin": "Zhejiang University",
    "cn": "浙江大学",
    "state": "EA-CN",
-   "lat": 30.26361,
-   "lon": 120.12083,
+   "lat": 30.30607,
+   "lon": 120.08128,
    "qs": 47,
-   "town": "",
+   "town": "杭州",
    "zone": "Asia/Shanghai",
-   "url": "https://www.zju.edu.cn",
+   "why": "紫金港主校區有啟真湖，西南角的藝術與考古博物館長期展出「中國歷代繪畫大系」。",
+   "enter": "book",
+   "tour": "最早前一天在「浙江大學」公眾號「訪客服務」預約，憑身分證步行入校。",
+   "url": "https://www.zju.edu.cn/",
+   "sources": [
+    {
+     "title": "鳳凰網：國慶杭州可參觀的大學",
+     "url": "https://i.ifeng.com/c/8wvL7H0ixds"
+    },
+    {
+     "title": "潮新聞：浙江高校入校方式",
+     "url": "https://tidenews.com.cn/news.html?id=3444622"
+    },
+    {
+     "title": "新華網：中國歷代繪畫大系展",
+     "url": "https://www.news.cn/culture/20251016/b373f88c9ef643e1962fa3c1d6cc4faa/c.html"
+    },
+    {
+     "title": "維基百科：浙江大学紫金港校区",
+     "url": "https://zh.wikipedia.org/wiki/%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A6%E7%B4%AB%E9%87%91%E6%B8%AF%E6%A0%A1%E5%8C%BA"
+    }
+   ],
    "i18n": {
     "ko": "저장 대학",
     "ja": "浙江大学",
@@ -915,9 +1329,26 @@
    "lat": 22.305,
    "lon": 114.18,
    "qs": 50,
-   "town": "",
+   "town": "香港",
    "zone": "Asia/Hong_Kong",
-   "url": "https://polyu.edu.hk",
+   "why": "紅磚樓群以平台相連，另一頭是札哈·哈蒂設計、外形流動的賽馬會創新樓。",
+   "enter": "limited",
+   "tour": "學生導覽約1.5小時，每人100港元，至少5個工作天前上網報名，限6歲以上。",
+   "url": "https://www.polyu.edu.hk/sao/student-resources-and-support-section/polyu-campus-tour/",
+   "sources": [
+    {
+     "title": "PolyU Campus Tour",
+     "url": "https://www.polyu.edu.hk/sao/student-resources-and-support-section/polyu-campus-tour/"
+    },
+    {
+     "title": "PolyU: Access to Campus and Premises",
+     "url": "https://www.polyu.edu.hk/en/cfso/informationhub/access-to-campus-and-premises"
+    },
+    {
+     "title": "Wikipedia: Hong Kong Polytechnic University",
+     "url": "https://en.wikipedia.org/wiki/Hong_Kong_Polytechnic_University"
+    }
+   ],
    "i18n": {
     "ko": "홍콩 폴리테크닉 대학교",
     "ja": "香港理工大学",
@@ -952,9 +1383,30 @@
    "lat": 22.33642,
    "lon": 114.17299,
    "qs": 52,
-   "town": "",
+   "town": "香港",
    "zone": "Asia/Hong_Kong",
-   "url": "https://cityu.edu.hk",
+   "why": "有李伯斯金設計、量體傾斜的邵逸夫創意媒體中心，主校園內設班哥藝術館。",
+   "enter": "book",
+   "tour": "至少三個工作天前上網登記取得QR碼，憑證件入校；藝術館也可在入口現場登記。",
+   "url": "https://www.cityu.edu.hk/en/visit/visit-cityu",
+   "sources": [
+    {
+     "title": "Visit CityUHK",
+     "url": "https://www.cityu.edu.hk/en/visit/visit-cityu"
+    },
+    {
+     "title": "CityUHK: Banga Gallery visits",
+     "url": "https://www.cityu.edu.hk/bgvisits/"
+    },
+    {
+     "title": "CityUHK Campus",
+     "url": "https://www.cityu.edu.hk/en/about/campus"
+    },
+    {
+     "title": "Wikipedia: City University of Hong Kong",
+     "url": "https://en.wikipedia.org/wiki/City_University_of_Hong_Kong"
+    }
+   ],
    "i18n": {
     "ko": "홍콩 시립 대학",
     "ja": "香港城市大学",
@@ -970,9 +1422,30 @@
    "lat": 37.58917,
    "lon": 127.0325,
    "qs": 52,
-   "town": "",
+   "town": "首爾",
    "zone": "Asia/Seoul",
-   "url": "http://www.korea.ac.kr/",
+   "why": "1934年的新哥德式本館像座城堡，附近有1937年的石造圖書館與老虎石像，另有大學博物館。",
+   "enter": "open",
+   "tour": "個人可報名公告的定期導覽，20人以上團體可申請指定日期。",
+   "url": "https://www.korea.ac.kr/en/998/subview.do",
+   "sources": [
+    {
+     "title": "Korea University: Campus Tour",
+     "url": "https://www.korea.ac.kr/en/998/subview.do"
+    },
+    {
+     "title": "Visit Seoul: Korea University Main Hall & Old Main Library",
+     "url": "https://english.visitseoul.net/attractions/Korea-University-Main-Hall--Old-Main-Library/ENP002962"
+    },
+    {
+     "title": "Creatrip: Korea University campus",
+     "url": "https://creatrip.com/en/blog/14731"
+    },
+    {
+     "title": "Korea University Museum",
+     "url": "https://www.korea.ac.kr/en/1099/subview.do"
+    }
+   ],
    "i18n": {
     "ko": "고려대학교",
     "ja": "高麗大学校",
@@ -988,9 +1461,26 @@
    "lat": 25.01682,
    "lon": 121.53846,
    "qs": 54,
-   "town": "",
+   "town": "台北",
    "zone": "Asia/Taipei",
-   "url": "https://www.ntu.edu.tw",
+   "why": "椰林大道中央掛著傅鐘，校門旁是傅園，往裡走有醉月湖；校內共有11間博物館。",
+   "enter": "open",
+   "tour": "訪客中心不接受個人導覽，可下載手冊自行參觀；團體須三週前以電郵預約。",
+   "url": "https://visitorcenter.ntu.edu.tw/",
+   "sources": [
+    {
+     "title": "臺大訪客中心",
+     "url": "https://webpageprodvm.ntu.edu.tw/visitorcenteren"
+    },
+    {
+     "title": "臺大校園參觀資訊",
+     "url": "https://uptogo.com.tw/?p=289958"
+    },
+    {
+     "title": "維基百科：國立臺灣大學",
+     "url": "https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8"
+    }
+   ],
    "i18n": {
     "ko": "국립대만대학교",
     "ja": "国立台湾大学",
@@ -1025,9 +1515,29 @@
    "lat": 3.12083,
    "lon": 101.65639,
    "qs": 56,
-   "town": "",
+   "town": "吉隆坡",
    "zone": "Asia/Kuala_Lumpur",
-   "url": "https://www.um.edu.my/",
+   "why": "校內有亞洲藝術博物館，收藏四千年間的文物約八千件，另有熱帶植物園與東姑禮堂。",
+   "tour": "亞洲藝術博物館免費，平日開放；植物園上班時間對外開放。",
+   "url": "https://museum.um.edu.my/",
+   "sources": [
+    {
+     "title": "UM Museum of Asian Art: Contact",
+     "url": "https://museum.um.edu.my/contact-us"
+    },
+    {
+     "title": "UM: Botanical Gardens",
+     "url": "https://um.edu.my/botanical-gardens"
+    },
+    {
+     "title": "culture360: Museum of Asian Art",
+     "url": "https://culture360.asef.org/resources/museum-of-asian-art-university-of-malaya-malaysia/"
+    },
+    {
+     "title": "Wikipedia: University of Malaya",
+     "url": "https://en.wikipedia.org/wiki/University_of_Malaya"
+    }
+   ],
    "i18n": {
     "ko": "말라야 대학교",
     "ja": "マラヤ大学",
@@ -1152,9 +1662,18 @@
    "lat": 26.30972,
    "lon": 50.14389,
    "qs": 63,
-   "town": "",
+   "town": "達蘭",
    "zone": "Asia/Riyadh",
-   "url": "http://www.kfupm.edu.sa",
+   "why": "校舍造型呼應周圍沙漠地景，參觀行程可進入老街區的校史博物館。",
+   "enter": "limited",
+   "tour": "一般參觀導覽每月兩次，人人可參加，須上網登記。",
+   "url": "https://kfupm.edu.sa/about-us/discover/visit-kfupm",
+   "sources": [
+    {
+     "title": "KFUPM: Visit KFUPM",
+     "url": "https://kfupm.edu.sa/about-us/discover/visit-kfupm"
+    }
+   ],
    "i18n": {
     "fr": "université du Roi Fahd du Pétrole et des Mines"
    }
@@ -1167,9 +1686,18 @@
    "lat": 35.02621,
    "lon": 135.78084,
    "qs": 64,
-   "town": "",
+   "town": "京都",
    "zone": "Asia/Tokyo",
-   "url": "http://kyoto-u.ac.jp/zh-cn",
+   "why": "吉田校區正門內是百周年時計台記念館，附近的綜合博物館展出標本與考古藏品。",
+   "enter": "open",
+   "tour": "個人自由參觀免聯絡，校方不提供導覽；20人以上團體須先聯絡；博物館400日圓。",
+   "url": "https://www.kyoto-u.ac.jp/ja/access/map1r-2",
+   "sources": [
+    {
+     "title": "京都大學：吉田校區參觀注意事項",
+     "url": "https://www.kyoto-u.ac.jp/ja/access/map1r-2"
+    }
+   ],
    "i18n": {
     "ko": "교토 대학",
     "ja": "京都大学",
@@ -1180,14 +1708,31 @@
   "u_39949": {
    "name": "韓國科學技術院 KAIST",
    "latin": "KAIST",
-   "cn": "韩国高等科技学院",
+   "cn": "韩国科学技术院",
    "state": "EA-KR",
    "lat": 36.372,
    "lon": 127.363,
    "qs": 65,
-   "town": "",
+   "town": "大田",
    "zone": "Asia/Seoul",
-   "url": "https://kaist.ac.kr",
+   "why": "校內鴨子池住著成群的鵝與鴨，過馬路時車輛都要停下，另有平日免費開放的美術館。",
+   "enter": "open",
+   "tour": "未滿20人的定期導覽須預約並付保證金；團體20至100人，兩週前申請。",
+   "url": "https://kaist.ac.kr/kr/html/kaist/011002.html",
+   "sources": [
+    {
+     "title": "韓國科學技術院：參觀說明",
+     "url": "https://news.kaist.ac.kr/kr/html/kaist/011002.html"
+    },
+    {
+     "title": "KAIST Admissions: Campus",
+     "url": "https://admission.kaist.ac.kr/intl-undergraduate/about/campus"
+    },
+    {
+     "title": "韓國科學技術院美術館2026年展覽",
+     "url": "https://news.kaist.ac.kr/news/html/news/?mode=V&mng_no=58830"
+    }
+   ],
    "i18n": {
     "ko": "한국과학기술원",
     "ja": "KAIST",
@@ -1222,10 +1767,31 @@
    "lat": -36.8502,
    "lon": 174.76949,
    "qs": 67,
-   "town": "",
+   "town": "奧克蘭",
    "isle": "auckland",
    "zone": "Pacific/Auckland",
-   "url": "https://www.auckland.ac.nz/en.html",
+   "why": "1926年落成的鐘樓在2026年完成整修，附近有1856年舊總督府與亞伯特軍營城牆遺跡。",
+   "enter": "open",
+   "tour": "城市校區導覽在特定日期舉行，須填表預約；也有自助歷史步道。",
+   "url": "https://www.auckland.ac.nz/en/on-campus/our-campuses/visiting-our-campuses.html",
+   "sources": [
+    {
+     "title": "University of Auckland: Visiting our campuses",
+     "url": "https://www.auckland.ac.nz/en/on-campus/our-campuses/visiting-our-campuses.html"
+    },
+    {
+     "title": "University of Auckland: Heritage and cultural highlights",
+     "url": "https://www.auckland.ac.nz/en/on-campus/our-campuses/landmarks-facilities/heritage-cultural-highlights.html"
+    },
+    {
+     "title": "Auckland Council: University Heritage Trail",
+     "url": "https://www.aucklandcouncil.govt.nz/en/arts-culture-heritage/heritage-walks-places/university-heritage-trail.html"
+    },
+    {
+     "title": "Wikipedia: University of Auckland",
+     "url": "https://en.wikipedia.org/wiki/University_of_Auckland"
+    }
+   ],
    "i18n": {
     "ko": "오클랜드 대학교",
     "ja": "オークランド大学",
@@ -1406,9 +1972,26 @@
    "lat": -31.98028,
    "lon": 115.81861,
    "qs": 77,
-   "town": "",
+   "town": "伯斯",
    "zone": "Australia/Perth",
-   "url": "https://www.uwa.edu.au/",
+   "why": "溫斯洛普大廳的鐘樓是地標，旁有下沉花園與仿伊莉莎白時期的新財富劇場，校內養著孔雀。",
+   "enter": "open",
+   "tour": "官網有約一小時的語音自助導覽，共15個地點，附中文地圖。",
+   "url": "https://www.uwa.edu.au/study/campus-tours",
+   "sources": [
+    {
+     "title": "UWA: Campus tours",
+     "url": "https://www.uwa.edu.au/study/campus-tours"
+    },
+    {
+     "title": "UWA Self-guided tour",
+     "url": "https://study.uwa.edu.au/study/-/media/uwafs/docs/campus-tour/self-guided-tour.pdf"
+    },
+    {
+     "title": "Wikipedia: University of Western Australia",
+     "url": "https://en.wikipedia.org/wiki/University_of_Western_Australia"
+    }
+   ],
    "i18n": {
     "ko": "웨스턴오스트레일리아 대학교",
     "ja": "西オーストラリア大学",
@@ -1435,16 +2018,37 @@
    }
   },
   "u_123125135": {
-   "name": "阿德莱德大学 (2026年) Adelaide University",
+   "name": "阿德雷德大學 Adelaide University",
    "latin": "Adelaide University",
-   "cn": "阿德雷德大学",
+   "cn": "阿德莱德大学",
    "state": "OC-AU",
    "lat": -34.9204,
    "lon": 138.6068,
    "qs": 79,
-   "town": "",
+   "town": "阿德雷德",
    "zone": "Australia/Adelaide",
-   "url": "https://adelaide.edu.au/",
+   "why": "北台大街上有1882年米契爾樓、1936年博尼森禮堂與艾爾德音樂廳，緊鄰南澳博物館與美術館。",
+   "enter": "open",
+   "tour": "有自助導覽手冊；開放日的校園導覽須先預約。",
+   "url": "https://adelaide.edu.au/life-at-adelaide/campuses/adelaide-city-campus/",
+   "sources": [
+    {
+     "title": "Adelaide University: Adelaide City Campus",
+     "url": "https://adelaide.edu.au/life-at-adelaide/campuses/adelaide-city-campus/"
+    },
+    {
+     "title": "University of Adelaide campus walking tour",
+     "url": "https://www.adelaide.edu.au/publications/ua/media/264/tour.pdf"
+    },
+    {
+     "title": "Questo: The University of Adelaide",
+     "url": "https://questoapp.com/adelaide/places-to-visit/the-university-of-adelaide"
+    },
+    {
+     "title": "Wikipedia: University of Adelaide",
+     "url": "https://en.wikipedia.org/wiki/University_of_Adelaide"
+    }
+   ],
    "i18n": {
     "ja": "アデレード大学 (2026-)"
    }
@@ -1638,9 +2242,26 @@
    "lat": 32.05611,
    "lon": 118.775,
    "qs": 90,
-   "town": "",
+   "town": "南京",
    "zone": "Asia/Shanghai",
-   "url": "https://www.nju.edu.cn/main.htm",
+   "why": "鼓樓校區有爬滿藤蔓的北大樓、賽珍珠故居，以及設有紀念館的拉貝故居。",
+   "enter": "book",
+   "tour": "週末與假日開放，最早7天前在「南京大學」公眾號「開放日預約」登記，免費。",
+   "url": "https://www.nju.edu.cn/",
+   "sources": [
+    {
+     "title": "澎湃：南大繼續開放，預約入校",
+     "url": "https://m.thepaper.cn/baijiahao_30230900"
+    },
+    {
+     "title": "揚子晚報：南京高校校園參觀",
+     "url": "https://www.yzwb.net/news/jy/202607/t20260727_376622.html"
+    },
+    {
+     "title": "維基百科：南京大學",
+     "url": "https://zh.wikipedia.org/wiki/%E5%8D%97%E4%BA%AC%E5%A4%A7%E5%AD%B8"
+    }
+   ],
    "i18n": {
     "ko": "난징 대학",
     "ja": "南京大学",
@@ -1727,12 +2348,25 @@
    "latin": "University of Osaka",
    "cn": "大阪大学",
    "state": "EA-JP",
-   "lat": 34.81917,
-   "lon": 135.52667,
+   "lat": 34.80735,
+   "lon": 135.44907,
    "qs": 95,
-   "town": "",
+   "town": "豐中",
    "zone": "Asia/Tokyo",
-   "url": "https://www.osaka-u.ac.jp/ja",
+   "why": "豐中校區的待兼山修學館是1931年老建築，如今是大學博物館，展出1964年在校內出土的待兼鱷化石。",
+   "enter": "open",
+   "tour": "博物館免費入館，10時30分至17時，最後入館16時30分，週日與假日休館。",
+   "url": "https://www.museum.osaka-u.ac.jp/",
+   "sources": [
+    {
+     "title": "大阪大學綜合學術博物館",
+     "url": "https://www.museum.osaka-u.ac.jp/"
+    },
+    {
+     "title": "OSAKA-INFO：大阪大學綜合學術博物館",
+     "url": "https://osaka-info.jp/spot/museum-osaka-university/"
+    }
+   ],
    "i18n": {
     "ko": "오사카 대학",
     "ja": "大阪大学",
@@ -1766,9 +2400,26 @@
    "lat": 35.6066,
    "lon": 139.6838,
    "qs": 97,
-   "town": "",
+   "town": "東京",
    "zone": "Asia/Tokyo",
-   "url": "https://www.isct.ac.jp/",
+   "why": "大岡山校區正門進去是16棵老染井吉野櫻與木棧平台，正對登錄文化財的本館，旁有博物館。",
+   "enter": "open",
+   "tour": "公共區域可自行參觀，不提供校園導覽；博物館平日10時30分至16時30分開放。",
+   "url": "https://admissions.isct.ac.jp/en/001/student-life-and-careers/campus-intro/campus-visit",
+   "sources": [
+    {
+     "title": "Science Tokyo: Campus Visit",
+     "url": "https://admissions.isct.ac.jp/en/001/student-life-and-careers/campus-intro/campus-visit"
+    },
+    {
+     "title": "Tokyo Tech: Cherry blossom viewing",
+     "url": "https://www.titech.ac.jp/english/public-relations/about/campus-maps/campus-highlights/cherry-blossom-viewing/"
+    },
+    {
+     "title": "Tokyo Tech: Campus highlights",
+     "url": "https://www.titech.ac.jp/english/public-relations/about/campus-maps/campus-highlights"
+    }
+   ],
    "i18n": {
     "ko": "도쿄 과학대학",
     "ja": "東京科学大学",
@@ -1875,9 +2526,22 @@
    "lat": 38.25417,
    "lon": 140.87361,
    "qs": 102,
-   "town": "",
+   "town": "仙台",
    "zone": "Asia/Tokyo",
-   "url": "http://www.tohoku.ac.jp/",
+   "why": "片平校區保存1904年的木造階梯教室，魯迅曾在這裡上課，旁有魯迅資料展示。",
+   "enter": "open",
+   "tour": "校園可自由走；魯迅階梯教室每週只開放兩天，須先填網路申請表再到櫃檯報到。",
+   "url": "https://www.tohoku.ac.jp/en/about/facilities/museums/36_luxun_lecture_hall.html",
+   "sources": [
+    {
+     "title": "Tohoku University: Lu Xun Lecture Hall",
+     "url": "https://www.tohoku.ac.jp/en/about/facilities/museums/36_luxun_lecture_hall.html"
+    },
+    {
+     "title": "Tohoku University: Sakura light-up on Katahira Campus",
+     "url": "https://www.tohoku.ac.jp/en/news/university_news/sakura_light_up_on_katahira_campus.html"
+    }
+   ],
    "i18n": {
     "ko": "도호쿠 대학",
     "ja": "東北大学",
@@ -1947,9 +2611,22 @@
    "lat": 36.01088,
    "lon": 129.32267,
    "qs": 106,
-   "town": "",
+   "town": "浦項",
    "zone": "Asia/Seoul",
-   "url": "http://www.postech.edu/",
+   "why": "中央廣場留著給未來韓國科學家的空雕像座，另有諾貝爾花園、朴泰俊學術資訊館與校史展館。",
+   "enter": "open",
+   "tour": "個人與家庭不提供導覽，可照官網路線自行走；10人以上團體可申請。",
+   "url": "https://postech.ac.kr/eng/about/campus_info.do",
+   "sources": [
+    {
+     "title": "POSTECH: Campus Information",
+     "url": "https://postech.ac.kr/eng/about/campus_info.do"
+    },
+    {
+     "title": "Wikipedia: Pohang University of Science and Technology",
+     "url": "https://en.wikipedia.org/wiki/Pohang_University_of_Science_and_Technology"
+    }
+   ],
    "i18n": {
     "ko": "포항공과대학교",
     "ja": "浦項工科大学校",
@@ -1983,9 +2660,26 @@
    "lat": 37.58722,
    "lon": 126.99417,
    "qs": 108,
-   "town": "",
+   "town": "首爾",
    "zone": "Asia/Seoul",
-   "url": "https://www.skku.edu/",
+   "why": "校門旁就是朝鮮時代的成均館，明倫堂前有約600年的銀杏樹，隔壁是祭孔的文廟。",
+   "enter": "open",
+   "tour": "明倫堂免費，3至10月9時至18時、11至2月到17時；校園導覽在入學處網站申請。",
+   "url": "https://admission.skku.edu/admission/html/high/tour.html",
+   "sources": [
+    {
+     "title": "Visit Seoul: Sungkyunkwan Myeongnyundang",
+     "url": "https://english.visitseoul.net/attractions/Sungkyunkwan-Universitys-Myeongryundang-Lecture-Hall/ENP003176"
+    },
+    {
+     "title": "The Soul of Seoul: Sungkyunkwan and Munmyo",
+     "url": "https://thesoulofseoul.net/sungkyunkwan-and-munmyo-shrine-seoul/"
+    },
+    {
+     "title": "成均館大學入學處：校園導覽申請",
+     "url": "https://admission.skku.edu/admission/html/high/tour.html"
+    }
+   ],
    "i18n": {
     "ko": "성균관대학교",
     "ja": "成均館大学校",
@@ -2443,9 +3137,20 @@
    "lat": 31.84167,
    "lon": 117.25889,
    "qs": 134,
-   "town": "",
+   "town": "合肥",
    "zone": "Asia/Shanghai",
-   "url": "https://ustc.edu.cn",
+   "why": "東校區的櫻花大道在三月底、四月初開花，合肥市民會來拍照，校區還留有老北門。",
+   "url": "https://ustc.edu.cn/",
+   "sources": [
+    {
+     "title": "鳳凰網：中國科技大學櫻花綻放",
+     "url": "https://news.ifeng.com/c/7fdQr0vZeE5"
+    },
+    {
+     "title": "維基百科：中国科学技术大学",
+     "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A6"
+    }
+   ],
    "i18n": {
     "ko": "중국과학기술대학",
     "ja": "中国科学技術大学",
@@ -2588,9 +3293,33 @@
    "lat": 24.79361,
    "lon": 120.99278,
    "qs": 142,
-   "town": "",
+   "town": "新竹",
    "zone": "Asia/Taipei",
-   "url": "https://nthu-en.site.nthu.edu.tw/",
+   "why": "成功湖有660公尺環湖步道與親水碼頭，後山梅園是校長梅貽琦墓園，冬末梅花開時可俯瞰校園。",
+   "enter": "open",
+   "url": "https://www.nthu.edu.tw/entrance/visitor",
+   "sources": [
+    {
+     "title": "國立清華大學：訪客入口",
+     "url": "https://www.nthu.edu.tw/entrance/visitor"
+    },
+    {
+     "title": "國立清華大學：門禁管制時間表",
+     "url": "https://guard.site.nthu.edu.tw/p/412-1168-554.php?Lang=zh-tw"
+    },
+    {
+     "title": "聯合新聞網：清大成功湖整治後成熱點",
+     "url": "https://udn.com/news/story/6928/8178272"
+    },
+    {
+     "title": "聯合新聞網：清大梅園",
+     "url": "https://udn.com/news/story/6928/8509200"
+    },
+    {
+     "title": "維基百科：國立清華大學",
+     "url": "https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E6%B8%85%E8%8F%AF%E5%A4%A7%E5%AD%B8"
+    }
+   ],
    "i18n": {
     "ko": "국립 칭화 대학",
     "ja": "国立清華大学",
@@ -2640,9 +3369,34 @@
    "lat": 31.2827,
    "lon": 121.50663,
    "qs": 146,
-   "town": "",
+   "town": "上海",
    "zone": "Asia/Shanghai",
-   "url": "https://de.tongji.edu.cn/",
+   "why": "四平路校區有1954年建成的文遠樓，常被視為中國第一座現代主義建築，另有大禮堂與春天的櫻花大道。",
+   "enter": "id",
+   "tour": "憑身分證或護照在校門登記即可進；櫻花季（2026年為3/27至4/10）須預約。",
+   "url": "https://www.tongji.edu.cn/index/xglj/fk.htm",
+   "sources": [
+    {
+     "title": "同濟大學：訪客",
+     "url": "https://www.tongji.edu.cn/index/xglj/fk.htm"
+    },
+    {
+     "title": "同濟大學保衛處：櫻花季入校公告",
+     "url": "https://baowei.tongji.edu.cn/9a/6d/c3060a367213/page.htm"
+    },
+    {
+     "title": "上觀新聞：滬上高校參觀攻略",
+     "url": "https://www.shobserver.cn/sgh/detail?id=4031142"
+    },
+    {
+     "title": "維基百科：文远楼",
+     "url": "https://zh.wikipedia.org/wiki/%E6%96%87%E8%BF%9C%E6%A5%BC"
+    },
+    {
+     "title": "同濟大學基建處：四平路校區特色建築",
+     "url": "https://jjc.tongji.edu.cn/tsjz/splxq.htm"
+    }
+   ],
    "i18n": {
     "ko": "통지 대학",
     "ja": "同済大学",
@@ -2801,9 +3555,30 @@
    "lat": 37.55639,
    "lon": 127.04444,
    "qs": 155,
-   "town": "",
+   "town": "首爾",
    "zone": "Asia/Seoul",
-   "url": "https://hanyang.ac.kr",
+   "why": "地鐵站出口就是獅子像與登錄文化財的石造舊本館，2.6公里的校園步道串起八個觀景點。",
+   "enter": "open",
+   "tour": "官方導覽只收20人以上高中團體；個人可自走步道，博物館免費，週日休。",
+   "url": "https://www.hanyang.ac.kr/web/eng/hanyang-trail-doollehgil",
+   "sources": [
+    {
+     "title": "Hanyang University: Hanyang Trail",
+     "url": "https://www.hanyang.ac.kr/web/eng/hanyang-trail-doollehgil"
+    },
+    {
+     "title": "Hanyang University: Seoul Campus Tour",
+     "url": "https://hanyang.ac.kr/web/eng/seoul_tour"
+    },
+    {
+     "title": "Hanyang University Museum: Visitor Information",
+     "url": "https://museumuf.hanyang.ac.kr/front/en/introduction"
+    },
+    {
+     "title": "Creatrip: Hanyang University campus",
+     "url": "https://creatrip.com/en/blog/14718"
+    }
+   ],
    "i18n": {
     "ko": "한양대학교",
     "ja": "漢陽大学校",
@@ -2819,9 +3594,30 @@
    "lat": 35.1525,
    "lon": 136.96861,
    "qs": 156,
-   "town": "",
+   "town": "名古屋",
    "zone": "Asia/Tokyo",
-   "url": "https://cn.nagoya-u.ac.jp",
+   "why": "槙文彥設計的豐田講堂是校園地標，校內有大學博物館與諾貝爾獎相關展示，步行一圈約25分鐘。",
+   "enter": "open",
+   "tour": "國際學程的學生導覽約90分鐘，須事先登記；博物館免費，週日、週一休館。",
+   "url": "https://admissions.g30.nagoya-u.ac.jp/?p=1450",
+   "sources": [
+    {
+     "title": "Nagoya University G30: Campus Tour",
+     "url": "https://admissions.g30.nagoya-u.ac.jp/?p=1450"
+    },
+    {
+     "title": "名古屋大學：參觀地圖",
+     "url": "https://www.nagoya-u.ac.jp/social/upload_images/kengakumap2024.pdf"
+    },
+    {
+     "title": "名古屋觀光情報：名古屋大學博物館",
+     "url": "https://www.nagoya-info.jp/spot/detail/258/"
+    },
+    {
+     "title": "Wikipedia: Nagoya University",
+     "url": "https://en.wikipedia.org/wiki/Nagoya_University"
+    }
+   ],
    "i18n": {
     "ko": "나고야 대학",
     "ja": "名古屋大学",
@@ -2999,9 +3795,26 @@
    "lat": 30.54083,
    "lon": 114.36111,
    "qs": 165,
-   "town": "",
+   "town": "武漢",
    "zone": "Asia/Shanghai",
-   "url": "http://www.whu.edu.cn",
+   "why": "珞珈山上的老圖書館與老齋舍是民國建築，齋舍前就是櫻花大道，另有萬林藝術博物館。",
+   "enter": "id",
+   "tour": "2026年5月起免預約，憑身分證從珞珈門、弘毅門步行入校。",
+   "url": "https://www.whu.edu.cn/",
+   "sources": [
+    {
+     "title": "新京報：武漢大學取消進校預約",
+     "url": "https://m.bjnews.com.cn/detail/1778756314169673.html"
+    },
+    {
+     "title": "極目新聞：高校入校方式",
+     "url": "https://www.ctdsb.net/c1673_202605/2741938.html"
+    },
+    {
+     "title": "維基百科：武漢大學",
+     "url": "https://zh.wikipedia.org/wiki/%E6%AD%A6%E6%BC%A2%E5%A4%A7%E5%AD%B8"
+    }
+   ],
    "i18n": {
     "ko": "우한 대학",
     "ja": "武漢大学",
@@ -3090,9 +3903,26 @@
    "lat": 33.59572,
    "lon": 130.21778,
    "qs": 171,
-   "town": "",
+   "town": "福岡",
    "zone": "Asia/Tokyo",
-   "url": "https://www.kyushu-u.ac.jp/en/",
+   "why": "伊都校區建在丘陵上，中央區有椎木講堂與中央圖書館，學生食堂對外開放。",
+   "enter": "open",
+   "tour": "10人以下自行參觀免登記；週末有學生帶的免費日語導覽，須上網預約。",
+   "url": "https://www.kyushu-u.ac.jp/en/university/facility/campus-visit",
+   "sources": [
+    {
+     "title": "Kyushu University: Campus visit",
+     "url": "https://www.kyushu-u.ac.jp/en/university/facility/campus-visit"
+    },
+    {
+     "title": "Kyushu University: Self-guided visit",
+     "url": "https://www.kyushu-u.ac.jp/en/university/facility/campus-visit/freewalk"
+    },
+    {
+     "title": "Kyushu University: Ito Campus tour",
+     "url": "https://www.kyushu-u.ac.jp/en/university/facility/campus-visit/campus-tour"
+    }
+   ],
    "i18n": {
     "ko": "규슈 대학",
     "ja": "九州大学",
@@ -3213,14 +4043,22 @@
   "u_85877927": {
    "name": "國立陽明交通大學 National Yang Ming Chiao Tung University",
    "latin": "National Yang Ming Chiao Tung University",
-   "cn": "台湾阳明交通大学",
+   "cn": "国立阳明交通大学",
    "state": "EA-TW",
    "lat": 24.78671,
    "lon": 120.99829,
    "qs": 177,
-   "town": "",
+   "town": "新竹",
    "zone": "Asia/Taipei",
-   "url": "https://en.nycu.edu.tw/",
+   "why": "光復校區的竹湖建於1978年，是附近居民散步的地方，湖外還有浩然圖書資訊中心。",
+   "enter": "open",
+   "url": "https://www.nycu.edu.tw/",
+   "sources": [
+    {
+     "title": "維基百科：國立陽明交通大學",
+     "url": "https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E9%99%BD%E6%98%8E%E4%BA%A4%E9%80%9A%E5%A4%A7%E5%AD%B8"
+    }
+   ],
    "i18n": {
     "ko": "국립 양명 자오퉁 대학",
     "ja": "国立陽明交通大学",
@@ -3254,10 +4092,31 @@
    "lat": 43.07472,
    "lon": 141.34083,
    "qs": 179,
-   "town": "",
+   "town": "札幌",
    "isle": "sapporo",
    "zone": "Asia/Tokyo",
-   "url": "https://www.global.hokudai.ac.jp/",
+   "why": "有白楊林蔭道與約380公尺、70棵樹的銀杏大道，十月底轉黃；綜合博物館展出猛獁象骨架。",
+   "enter": "open",
+   "tour": "正門內的遊客中心可拿地圖；綜合博物館免費，10時至17時，週一休館。",
+   "url": "https://www.global.hokudai.ac.jp/about/gardens-and-parks/",
+   "sources": [
+    {
+     "title": "Hokkaido University: Gardens and Parks",
+     "url": "https://www.global.hokudai.ac.jp/about/gardens-and-parks/"
+    },
+    {
+     "title": "Sapporo Travel: Hokkaido University",
+     "url": "https://www.sapporo.travel/en/spot/facility/hokkaido_university/"
+    },
+    {
+     "title": "Sapporo Travel: Hokkaido University feature",
+     "url": "https://www.sapporo.travel/special/feature_article/hokkaido-university/?lang=en"
+    },
+    {
+     "title": "北海道大學綜合博物館摺頁",
+     "url": "https://www.museum.hokudai.ac.jp/wp-content/uploads/2026/04/leaflet_jp_202604.pdf"
+    }
+   ],
    "i18n": {
     "ko": "홋카이도 대학",
     "ja": "北海道大学",
@@ -3437,9 +4296,30 @@
    "lat": 45.747,
    "lon": 126.63069,
    "qs": 190,
-   "town": "",
+   "town": "哈爾濱",
    "zone": "Asia/Shanghai",
-   "url": "http://en.hit.edu.cn",
+   "why": "一校區有高聳的主樓與航天館，公司街的土木樓旁另設校史博物館。",
+   "enter": "book",
+   "tour": "在官方公眾號「校園參觀預約」登記，可約7天內，免費；校外的博物館另外預約。",
+   "url": "https://www.hit.edu.cn/",
+   "sources": [
+    {
+     "title": "新浪：哈工大2026年暑期參觀攻略",
+     "url": "https://finance.sina.cn/2026-07-08/detail-inihaxzw8052171.d.html?vt=4"
+    },
+    {
+     "title": "中國新聞周刊（轉載）：高校入校政策梳理",
+     "url": "https://wenxuecity.com/news/2026/05/21/126656659.html"
+    },
+    {
+     "title": "人民日報客戶端：哈工大參觀攻略",
+     "url": "https://www.peopleapp.com/article/7304912/7142447"
+    },
+    {
+     "title": "維基百科：哈尔滨工业大学",
+     "url": "https://zh.wikipedia.org/wiki/%E5%93%88%E5%B0%94%E6%BB%A8%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6"
+    }
+   ],
    "i18n": {
     "ko": "하얼빈 공업대학",
     "ja": "ハルビン工業大学",
@@ -3455,9 +4335,30 @@
    "lat": 23.0,
    "lon": 120.21667,
    "qs": 191,
-   "town": "",
+   "town": "台南",
    "zone": "Asia/Taipei",
-   "url": "https://www.ncku.edu.tw/",
+   "why": "光復校區榕園有1923年種下的老榕樹，旁邊是1912年日軍步兵第二聯隊營舍，校內還有清代小西門。",
+   "enter": "open",
+   "tour": "榕園與成功湖全年免費開放；博物館導覽須兩週前申請，但本館現正整修停開。",
+   "url": "https://museum.ncku.edu.tw/index.php?inter=visit&id=1",
+   "sources": [
+    {
+     "title": "NCKU: Free public access to open and green spaces",
+     "url": "https://en.sdg.ncku.edu.tw/hightlight-107.html"
+    },
+    {
+     "title": "成大博物館：參觀須知",
+     "url": "https://museum.ncku.edu.tw/index.php?inter=visit&id=1"
+    },
+    {
+     "title": "台灣英文新聞：成大榕園",
+     "url": "https://www.taiwannews.com.tw/zh/news/4872058"
+    },
+    {
+     "title": "維基百科：國立成功大學",
+     "url": "https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E6%88%90%E5%8A%9F%E5%A4%A7%E5%AD%B8"
+    }
+   ],
    "i18n": {
     "ko": "국립 쳉공 대학",
     "ja": "国立成功大学",
