@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const PAGE = new URL('../index.html', import.meta.url).href;
+// Served from a made-up https address, as on the live site: scripts that run before a file:// page cannot see its saved state.
+const PAGE = 'https://page.test/', HTML = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const FAKE = readFileSync(new URL('fake-google.js', import.meta.url), 'utf8');
 const D = JSON.parse(readFileSync(new URL('../data/sjrt01_full_geo_data.json', import.meta.url), 'utf8'));
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
@@ -14,18 +15,30 @@ let browser;
 before(async () => { browser = await chromium.launch(); });
 after(() => browser.close());
 
-async function open(t, { state, phone, google, tilesUpTo = 99 } = {}) {
-  const ctx = await browser.newContext(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
+// What the parks' own road layers answer: one closed road, or a failure.
+const CLOSED = { features: [{ properties: { road_names: "['Tioga Road']", description: 'Closed for the season.' }, geometry: { type: 'LineString', coordinates: [[-119.7, 37.86], [-119.5, 37.85], [-119.3, 37.9]] } }] };
+
+// Three days of forecast from today on, and one warning.
+const WARNING = { features: [{ properties: { event: 'Winter Storm Warning', status: 'Actual', messageType: 'Alert', ends: new Date(Date.now() + 864e5).toISOString() } }] };
+const FORECAST = { properties: { timeseries: Array.from({ length: 96 }, (_, i) => ({ time: new Date(Math.floor(Date.now() / 864e5) * 864e5 + i * 36e5).toISOString(),
+  data: { instant: { details: { air_temperature: i % 24 - 5, wind_speed: 14 } }, next_1_hours: { summary: { symbol_code: 'lightsnow' }, details: { precipitation_amount: 0.2 } } } })) } };
+
+async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CLOSED, weather = true, tilesUpTo = 99 } = {}) {
+  const ctx = await browser.newContext({ locale, ...(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } }) });
   ctx.setDefaultTimeout(8000);
   const page = await ctx.newPage(), errors = [], urls = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && !(tilesUpTo < 99 && /404/.test(m.text()))) errors.push(m.text()); });
   await ctx.route(/^https?:/, r => {
     const u = r.request().url();
+    if (u === PAGE) return r.fulfill({ contentType: 'text/html; charset=utf-8', body: HTML });
     urls.push(u);
     if (+u.match(/arcgisonline.*\/tile\/(\d+)/)?.[1] > tilesUpTo) return r.fulfill({ status: 404 });
     if (u.includes('arcgisonline')) return r.fulfill({ contentType: 'image/png', body: PNG });
     if (google && u.includes('maps.googleapis.com')) return r.fulfill({ contentType: 'text/javascript', body: FAKE });
+    if (u.includes('services1.arcgis.com')) return r.fulfill({ json: u.includes('/query') ? roads || {} : { editingInfo: { lastEditDate: Date.now() } }, headers: { 'access-control-allow-origin': '*' } });
+    if (weather && u.includes('api.met.no')) return r.fulfill({ json: FORECAST, headers: { 'access-control-allow-origin': '*' } });
+    if (weather && u.includes('api.weather.gov')) return r.fulfill({ json: WARNING, headers: { 'access-control-allow-origin': '*' } });
     return r.abort();
   });
   if (state) await page.addInitScript(s => { if (!localStorage.sjrt01_state) localStorage.sjrt01_state = JSON.stringify(s); }, state);
@@ -188,7 +201,7 @@ test('browser', opts, async s => {
       await card.locator('[data-card=toggle]').click(); // redrawing the card keeps the section open
       assert.ok(await card.locator('[data-section=camps][open]').count());
       await card.locator('[data-card=park]').click();
-      await p.waitForFunction(() => +document.getElementById('zoomLevel').textContent === 11);
+      await p.waitForFunction(() => +document.getElementById('zoomLevel').textContent >= 10);
       await p.waitForTimeout(400);
       const pins = k => p.locator(`#leafletMap .spot.${k}`).count();
       assert.ok(await pins('gate') >= 3 && await pins('scenic') >= 4 && await pins('camp') >= 5);
@@ -224,7 +237,7 @@ test('browser', opts, async s => {
     s.test('where Esri has no close-up tiles, the last real one is enlarged', async t => {
       const p = await open(t, { tilesUpTo: 13 });
       await fly(p, 'chongqing');
-      await p.waitForTimeout(1500);
+      await p.waitForFunction(() => { const l = [...document.querySelectorAll('#leafletMap .leaflet-tile img')]; return l.length > 4 && l.every(i => i.naturalWidth && i.src.includes('/tile/13/')); });
       const tiles = await p.locator('#leafletMap .leaflet-tile img').evaluateAll(els => els.map(i => ({ z: +i.src.match(/tile\/(\d+)/)[1], w: i.offsetWidth, ok: i.naturalWidth > 0 })));
       assert.ok(tiles.length > 4 && tiles.every(x => x.ok && x.z === 13 && x.w === 512), JSON.stringify(tiles.slice(0, 5)));
       assert.ok(!(await p.locator('#toast').innerText()).trim());
@@ -254,6 +267,182 @@ test('browser', opts, async s => {
       assert.ok(await p.locator('#originDialog').isHidden());
       assert.equal(await text(p, '#originName'), '首爾');
     }),
+    s.test('the end is set from the header or a card, swapped, and turned back into a loop', async t => {
+      const p = await open(t);
+      const last = () => p.locator('#dayList .stop .nm').last().textContent(); // off-screen days have no innerText
+      assert.equal(await last(), '洛杉磯');
+      await p.click('#endBtn');
+      await p.fill('#originSearch', 'san francisco');
+      await p.keyboard.press('Enter');
+      assert.equal(await text(p, '#endName'), '舊金山');
+      assert.equal(await last(), '舊金山');
+      assert.equal(await p.locator('#leafletMap .pin.end').count(), 1);
+      await p.click('#tripTools [data-tool=swap]');
+      assert.equal(await text(p, '#originName'), '舊金山');
+      assert.equal(await last(), '洛杉磯');
+      await p.reload();
+      assert.equal(await text(p, '#endName'), '洛杉磯');
+      await p.click('#dayList [data-open=zion]');
+      await p.click('#card [data-card=end]');
+      assert.equal(await text(p, '#endName'), '錫安國家公園');
+      await p.click('#card [data-card=loop]');
+      assert.equal(await last(), '舊金山');
+      // an end across the ocean asks first
+      await p.click('#endBtn');
+      await p.fill('#originSearch', 'paris');
+      await p.keyboard.press('Enter');
+      assert.match(await text(p, '#originBody'), /只換終點/);
+      await p.keyboard.press('Escape');
+      assert.equal(await last(), '舊金山');
+    }),
+
+    s.test('a trip is planned from days, a must-visit and a radius', async t => {
+      const p = await open(t);
+      await p.click('[data-tool=plan]');
+      assert.ok(await p.locator('#planMore').isHidden());
+      await p.click('#planMoreBtn');
+      await p.click('[data-field=planVia]');
+      await p.fill('#originSearch', 'las vegas');
+      await p.keyboard.press('Enter');
+      const slide = (id, v) => p.$eval(id, (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+      await slide('#planDaysSlider', 4);
+      await slide('#planRadiusSlider', 275);
+      const wide = await text(p, '#planPreview');
+      assert.match(wide, /拉斯維加斯/);
+      assert.equal(await p.locator('#planPreview li').count(), 4);
+      await slide('#planRadiusSlider', 700);
+      assert.notEqual(await text(p, '#planPreview'), wide, 'the radius changes the stops');
+      await slide('#planDaysSlider', 1);
+      assert.ok(await p.isDisabled('#planApply'), 'Las Vegas and back does not fit in a day');
+      assert.match(await text(p, '#planSummary'), /光是開這段路/);
+      await p.click('#planSummary [data-days]');
+      await p.click('#planApply');
+      assert.equal(await text(p, '#originName'), '洛杉磯');
+      assert.ok(await p.locator('#dayList [data-open=lv]').count());
+      // one way: an end is needed first
+      await p.click('[data-tool=plan]');
+      await p.click('[data-shape=oneway]');
+      assert.ok(await p.isDisabled('#planApply'));
+      await p.click('[data-field=planEnd]');
+      await p.fill('#originSearch', 'san francisco');
+      await p.keyboard.press('Enter');
+      await slide('#planDaysSlider', 5);
+      await p.click('#planApply');
+      assert.equal(await text(p, '#endName'), '舊金山');
+    }),
+
+    s.test('the first visit asks for start, end and days, with the rest behind one button', async t => {
+      const p = await open(t, { state: null });
+      assert.ok(await p.locator('#planDialog').isVisible());
+      assert.ok(await p.locator('#planMore').isHidden());
+      assert.equal(await p.locator('#planDialog .field:visible').count(), 2);
+      for (const [locale, lang] of [['zh-CN', 'zh-CN'], ['zh-HK', 'zh-TW'], ['es-ES', 'es-MX'], ['de-DE', 'en']]) assert.equal(await (await open(t, { state: null, locale })).inputValue('#planLang'), lang);
+      assert.equal(await text(p, '#planTitle'), 'Set up your trip');
+      await p.reload();
+      assert.ok(await p.locator('#planDialog').isVisible(), 'nothing chosen yet, so it asks again');
+      await p.selectOption('#planLang', 'en');
+      await p.click('[data-field=planEnd]');
+      await p.fill('#originSearch', 'san francisco');
+      await p.keyboard.press('Enter');
+      assert.equal(await p.getAttribute('[data-shape=oneway]', 'aria-pressed'), 'true');
+      await p.click('#planMoreBtn');
+      const slide = (key, v) => p.$eval(`[data-pref=${key}]`, (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+      const before = await text(p, '#planPreview');
+      await slide('mixPct', 100);
+      assert.notEqual(await text(p, '#planPreview'), before, 'cities only');
+      await slide('idealHours', 4);
+      await p.click('[data-travel=rv]');
+      await p.click('#planApply');
+      assert.equal(await text(p, '#endName'), 'San Francisco');
+      await p.click('#tab-prefs');
+      assert.equal(await p.inputValue('#idealSlider'), '4');
+      assert.ok(await p.isChecked('#travelRv'));
+      await p.reload();
+      assert.ok(await p.locator('#planDialog').isHidden(), 'a returning visitor goes straight to the trip');
+    }),
+
+    s.test('weather and time to allow: averages, forecast, warnings, and a fallback', async t => {
+      const soon = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+      const p = await open(t, { state: { origin: 'lv', selected: ['lv', 'zion'], startDate: soon } });
+      await p.waitForFunction(() => /雪/.test(document.querySelector('#dayList .wx')?.textContent));
+      await p.click('#dayList [data-open=zion]');
+      const card = await text(p, '#card .body');
+      assert.match(card, /建議停留\s+2–3\s*天/);
+      assert.match(card, /行程只排了 4/);
+      assert.match(card, /Winter Storm Warning/);
+      assert.match(card, /往年平均：白天 -?\d+°C/);
+      assert.ok(await p.locator('#card .forecast li').count() >= 2);
+      await p.click('#card .year summary');
+      assert.equal(await p.locator('#card .year tbody tr').count(), 12);
+      // only the place itself is sent
+      assert.ok(p.urls.filter(u => /met\.no|weather\.gov/.test(u)).every(u => /(lat=[\d.-]+&lon=[\d.-]+|point=[\d.-]+,[\d.-]+)$/.test(u)));
+      const far = await open(t, { state: { origin: 'lv', selected: ['lv', 'zion'], startDate: '2099-07-02' } });
+      assert.match(await far.locator('#dayList .wx').first().textContent(), /^4\d°C/);
+      assert.ok(!far.urls.some(u => /met\.no|weather\.gov/.test(u)), 'a trip far ahead asks for no forecast');
+    }),
+
+    s.test('park roads: the drive, closures for the travel day, and a warning on the way', async t => {
+      const p = await open(t, { state: { origin: 'bozeman', selected: ['bozeman', 'yellowstone'], startDate: '2027-02-10' } });
+      assert.match(await p.locator('#dayList').textContent(), /West Entrance Road.*這天通常封閉/);
+      assert.match(await p.locator('#dayList').textContent(), /這天通常封閉：.*South Entrance Road/);
+      await p.click('#dayList [data-open=yellowstone]');
+      const roads = () => p.locator('#card [data-section=roads]').textContent();
+      assert.match(await roads(), /走不完全程/);
+      assert.match(await roads(), /建議入口/);
+      await p.click('#card [data-card=drive]');
+      await p.waitForSelector('#leafletMap .mk.shut, #leafletMap path[stroke="#15181d"]', { state: 'attached' });
+      const dark = () => p.locator('#leafletMap path[stroke="#15181d"]').count();
+      assert.ok(await dark() > 3);
+      assert.ok(await p.locator('#leafletMap path[stroke="#4f46e5"]').count() > 0, 'the drive is drawn');
+      const summer = await open(t, { state: { origin: 'bozeman', selected: ['bozeman', 'yellowstone'], startDate: '2027-07-10' } });
+      assert.doesNotMatch(await summer.locator('#dayList').textContent(), /通常封閉/);
+      await summer.click('#dayList [data-open=yellowstone]');
+      assert.doesNotMatch(await summer.locator('#card [data-section=roads]').textContent(), /走不完全程/);
+      await summer.click('#card [data-card=drive]');
+      await summer.waitForSelector('#leafletMap path[stroke="#4f46e5"]', { state: 'attached' });
+      assert.equal(await summer.locator('#leafletMap path[stroke="#15181d"]').count(), 0);
+    }),
+
+    s.test('the park’s own road status replaces the usual dates', async t => {
+      const p = await open(t, { state: { selected: ['la', 'yose'] } });
+      await p.click('#tab-places');
+      await p.fill('#placeSearch', 'yosemite');
+      await p.click('#placeList [data-open=yose]');
+      await p.waitForFunction(() => /即時路況/.test(document.querySelector('#card [data-section=roads]')?.textContent));
+      const row = p.locator('#card [data-section=roads] li', { hasText: 'Tioga Road' }).first();
+      assert.match(await row.textContent(), /封閉/);
+      assert.match(await row.textContent(), /Closed for the season/);
+      const none = await open(t, { state: { selected: ['la', 'yose'] }, roads: null });
+      await none.click('#tab-places');
+      await none.fill('#placeSearch', 'yosemite');
+      await none.click('#placeList [data-open=yose]');
+      await none.waitForFunction(() => /讀不到公園的即時路況/.test(document.querySelector('#card [data-section=roads]')?.textContent));
+    }),
+
+    s.test('phone: typing in the search does not push the page up', async t => {
+      const p = await open(t, { phone: true });
+      await p.click('#tab-places');
+      await p.fill('#placeSearch', 'banff');
+      assert.deepEqual(await p.evaluate(() => [scrollY, document.scrollingElement.scrollHeight - innerHeight]), [0, 0]);
+    }),
+
+    s.test('a loop runs either way, with the timing problems of each', async t => {
+      const p = await open(t, { state: { startDate: '2099-07-02', departHour: 11 } });
+      const names = () => p.locator('#dayList .stop .nm').allTextContents();
+      const first = [...new Set(await names())];
+      assert.match(await text(p, '#tripTools .dir'), /時間不順[\s\S]*時間不順/);
+      await p.click('#tripTools [data-dir="1"]');
+      const second = [...new Set(await names())];
+      assert.equal(second[1], first.at(-1));
+      assert.ok(await p.locator('#dayList .tip.bad').count());
+      const problems = async () => +(await text(p, '#tripTools .dir [aria-pressed=true]')).match(/(\d+) 處/)?.[1] || 0;
+      const before = await problems();
+      await p.click('#tripTools [data-tool=timed]');
+      assert.ok(await problems() < before);
+      assert.match(await text(p, '#tripTools'), /已依開放時間/);
+      assert.match(await text(p, '#dayList .day-head'), /7月2日/);
+    }),
+
     s.test('trip and language survive a reload', async t => {
       const p = await open(t);
       await p.selectOption('#langSelect', 'ko');

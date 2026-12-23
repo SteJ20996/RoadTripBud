@@ -125,7 +125,8 @@ function createCore(DATA) {
     const straight = straightMiles(a, b);
     if (sea === 'flight') return { sea, miles: Math.round(straight), hours: straight / FLIGHT_MPH + FLIGHT_OVERHEAD_H };
     if (sea === 'ferry') return { sea, miles: Math.round(straight), hours: straight / FERRY_MPH + FERRY_OVERHEAD_H };
-    const miles = straight * ROAD_FACTOR;
+    const road = roadBetween(aId, bId);
+    const miles = road ? road.miles : straight * ROAD_FACTOR;
     return { sea: null, miles: Math.round(miles), hours: miles / ROAD_MPH };
   }
 
@@ -134,11 +135,116 @@ function createCore(DATA) {
     const fwd = HWY_CORRIDORS[`${aId}|${bId}`];
     if (fwd) return { hwy: fwd.hwy, pts: fwd.pts };
     const rev = HWY_CORRIDORS[`${bId}|${aId}`];
-    return rev ? { hwy: rev.hwy, pts: [...rev.pts].reverse() } : null;
+    return rev ? { hwy: reverseHwy(rev.hwy), pts: [...rev.pts].reverse() } : null;
+  }
+  // Each corridor is stored one way only. Driven the other way the roads come in the opposite order and
+  // N/S and E/W swap; remarks that describe the original direction are dropped.
+  const OPPOSITE = { N: 'S', S: 'N', E: 'W', W: 'E' };
+  function reverseHwy(text) {
+    const [, roads, , note = ''] = text.match(/^(.*?)(\s*[(（]([^()（）]*)[)）])?$/);
+    const flip = s => s.split(/ ?(➔|→) ?/).reverse().map(x => /^[➔→]$/.test(x) ? ` ${x} ` : x).join('')
+      .replace(/(\d\w*(?:\(\w\))? |Cuota )([NSEW])(?![\w'’])/g, (_, road, way) => road + OPPOSITE[way])
+      .replace('Ruta 5 Norte', 'Ruta 5 Sur').replace('南下', '北上');
+    return flip(roads) + (note && !/[達下赴進接遊]|西行|上雪山| to /.test(note) ? ` (${flip(note)})` : '');
   }
 
-  // Preset corridor if there is one, otherwise a gentle bend that is only an estimate.
+  // ---------------------------------------------------------------- real roads
+  // Lines traced along a public road map: one for most corridors, and a network for every other pair.
+  const LINES = DATA.ROAD_LINES || { corridors: {}, roads: [] };
+  const ABROAD = 5; // a road through a third country counts as this many times longer
+  const network = new Map(); // junction or stop -> [{ to, miles, minutes, land, name, row, back }]
+  for (const row of LINES.roads) {
+    const [a, b, miles, minutes, land, name] = row.split(' ', 6);
+    const edge = { miles: +miles, minutes: +minutes, land, name: name === '-' ? '' : name.replace('_', ' '), row };
+    for (const [from, to, back] of [[a, b, false], [b, a, true]]) {
+      if (!network.has(from)) network.set(from, []);
+      network.get(from).push({ ...edge, to, back });
+    }
+  }
+  // Quickest way from one stop to every other, given the countries the trip may use. Kept for later calls.
+  const waysFrom = new Map();
+  function ways(from, lands) {
+    const key = `${from} ${lands.join()}`;
+    if (waysFrom.has(key)) return waysFrom.get(key);
+    const best = new Map([[from, { minutes: 0 }]]), heap = [[0, from]];
+    const push = item => {
+      let i = heap.push(item) - 1;
+      for (let up; i && heap[up = (i - 1) >> 1][0] > item[0]; i = up) heap[i] = heap[up];
+      heap[i] = item;
+    };
+    const pop = () => {
+      const top = heap[0], last = heap.pop(), n = heap.length;
+      if (n) {
+        let i = 0;
+        for (let k; (k = 2 * i + 1) < n; i = k) {
+          if (k + 1 < n && heap[k + 1][0] < heap[k][0]) k++;
+          if (heap[k][0] >= last[0]) break;
+          heap[i] = heap[k];
+        }
+        heap[i] = last;
+      }
+      return top;
+    };
+    while (heap.length) {
+      const [minutes, at] = pop();
+      if (minutes > best.get(at).minutes) continue;
+      for (const e of network.get(at) || []) {
+        const m = minutes + e.minutes * (e.land === '-' || lands.includes(e.land) ? 1 : ABROAD);
+        if (best.has(e.to) && best.get(e.to).minutes <= m) continue;
+        best.set(e.to, { minutes: m, from: at, edge: e });
+        push([m, e.to]);
+      }
+    }
+    waysFrom.set(key, best);
+    return best;
+  }
+  // { miles, names, pts() } along real roads, or null when the road map has no sensible way.
+  const roadsKnown = new Map();
+  function roadBetween(aId, bId) {
+    if (aId > bId) {
+      const r = roadBetween(bId, aId);
+      return r && { miles: r.miles, names: [...r.names].reverse(), pts: () => r.pts().reverse() };
+    }
+    const key = `${aId}|${bId}`;
+    if (!roadsKnown.has(key)) roadsKnown.set(key, findRoad(aId, bId));
+    return roadsKnown.get(key);
+  }
+  function findRoad(aId, bId) {
+    if (seaLegType(aId, bId)) return null;
+    const known = LINES.corridors[`${aId}|${bId}`], turned = LINES.corridors[`${bId}|${aId}`];
+    if (known || turned) {
+      const [miles, line] = (known || turned).split(' ');
+      return { miles: +miles, names: [], pts: () => known ? decodeAt(line, 1e4) : decodeAt(line, 1e4).reverse() };
+    }
+    if (corridor(aId, bId)) return null; // a corridor that could not be traced keeps its own line
+    const a = POIS[aId], b = POIS[bId];
+    const best = ways(aId, [countryOf(a), countryOf(b)]);
+    if (!best.has(bId)) return null;
+    const edges = [];
+    for (let at = bId; at !== aId; at = best.get(at).from) edges.unshift(best.get(at).edge);
+    const miles = edges.reduce((s, e) => s + e.miles, 0);
+    // Grand Canyon to Zion really is 250 miles round for 99 across; much more than that is a gap in the road map.
+    if (miles > straightMiles(a, b) * 5 + 40) return null;
+    const runs = [];
+    for (const e of edges) {
+      const last = runs[runs.length - 1];
+      if (last && last.name === e.name) last.miles += e.miles; else runs.push({ name: e.name, miles: e.miles });
+    }
+    let least = Math.max(8, miles * 0.08), names;
+    do {
+      names = runs.filter(r => r.name && r.miles >= least).map(r => r.name).filter((n, i, all) => n !== all[i - 1]);
+      least *= 1.3;
+    } while (names.length > 4);
+    return { miles, names, pts: () => edges.flatMap((e, i) => {
+      const pts = decodeAt(e.row.slice(e.row.lastIndexOf(' ') + 1), 1e4);
+      return (e.back ? pts.reverse() : pts).slice(i ? 1 : 0);
+    }) };
+  }
+
+  // The real road if it is known, then the preset corridor, otherwise a gentle bend that is only an estimate.
   function roadPath(aId, bId) {
+    const road = roadBetween(aId, bId);
+    if (road) return road.pts();
     const c = corridor(aId, bId);
     if (c) return c.pts;
     const a = POIS[aId], b = POIS[bId];
@@ -197,9 +303,13 @@ function createCore(DATA) {
   }
 
   // ---------------------------------------------------------------- stop order (nearest neighbour + 2-opt)
-  function optimizeLoop(ids, originId) {
-    const nodes = [originId, ...new Set(ids.filter(id => id !== originId && POIS[id]))];
-    const n = nodes.length;
+  // Ends at endId; without one the route is a loop back to the start.
+  function optimizeRoute(ids, originId, endId = originId) {
+    const loop = endId === originId;
+    const nodes = [originId, ...new Set(ids.filter(id => id !== originId && id !== endId && POIS[id]))];
+    const stops = nodes.length - 1;
+    if (!loop) nodes.push(endId);
+    const n = nodes.length, last = loop ? 0 : n - 1;
     if (n === 1) return [originId];
     const cost = Array.from({ length: n }, () => new Float64Array(n));
     for (let i = 0; i < n; i++) {
@@ -208,16 +318,28 @@ function createCore(DATA) {
           (seaLegType(nodes[i], nodes[j]) ? SEA_PENALTY_MI : 0);
       }
     }
-    const tour = [0];
-    const left = new Set(Array.from({ length: n - 1 }, (_, i) => i + 1));
-    while (left.size) {
-      const last = tour[tour.length - 1];
-      let best = -1;
-      for (const c of left) if (best < 0 || cost[last][c] < cost[last][best]) best = c;
-      tour.push(best);
-      left.delete(best);
+    const nearestFirst = (first, final) => {
+      const tour = [first];
+      const left = new Set(Array.from({ length: stops }, (_, i) => i + 1));
+      while (left.size) {
+        const at = tour[tour.length - 1];
+        let best = -1;
+        for (const c of left) if (best < 0 || cost[at][c] < cost[at][best]) best = c;
+        tour.push(best);
+        left.delete(best);
+      }
+      return [...tour, final];
+    };
+    const length = tour => tour.reduce((s, x, i) => i ? s + cost[tour[i - 1]][x] : 0, 0);
+    let tour = twoOpt(nearestFirst(0, last), cost);
+    if (!loop) { // a one-way route built from its start can strand stops; try from the end as well
+      const back = twoOpt(nearestFirst(last, 0).reverse(), cost);
+      if (length(back) < length(tour)) tour = back;
     }
-    tour.push(0);
+    return tour.map(i => nodes[i]);
+  }
+  // The first and last places never move.
+  function twoOpt(tour, cost) {
     for (let improved = true, guard = 0; improved && guard < 120; guard++) {
       improved = false;
       for (let i = 1; i < tour.length - 2; i++) {
@@ -231,51 +353,41 @@ function createCore(DATA) {
         }
       }
     }
-    return tour.map(i => nodes[i]);
+    return tour;
   }
 
   // ---------------------------------------------------------------- day planning
-  // opts: { origin, selectedIds, idealHours, limitHours, originPlay, colorMode }
+  // opts: { origin, end, selectedIds, idealHours, limitHours, originPlay, colorMode, days, reverse, route }
+  // reverse drives a loop the other way round; route is a finished order that is used as it is.
   // No driving day exceeds limitHours; a longer road leg is split with overnight stops en route.
+  // days spreads a short trip over that many days; it never squeezes a long one.
   function buildItinerary(opts) {
     const ideal = opts.idealHours, limit = Math.max(opts.idealHours, opts.limitHours);
-    const route = optimizeLoop(opts.selectedIds, opts.origin);
-    const days = [];
-    const newDay = () => ({ legs: [], miles: 0, driveHours: 0, seaHours: 0 });
-    let cur = newDay();
-    const hoursOf = d => d.driveHours + d.seaHours;
-    const close = () => { if (cur.legs.length) { days.push(cur); cur = newDay(); } };
-    const add = leg => {
-      cur.legs.push(leg);
-      cur.miles += leg.miles;
-      cur[leg.sea ? 'seaHours' : 'driveHours'] += leg.hours;
-    };
-
-    if (opts.originPlay) days.push({ ...newDay(), originPlay: true });
+    const route = opts.route || optimizeRoute(opts.selectedIds, opts.origin, opts.end || opts.origin);
+    if (opts.reverse && !opts.route && route[0] === route[route.length - 1]) route.reverse();
+    const legs = [];
     for (let i = 0; i < route.length - 1; i++) {
       const from = route[i], to = route[i + 1];
       const info = legInfo(from, to);
-      const c = info.sea ? null : corridor(from, to);
-      const base = { from, to, sea: info.sea, hwy: c ? c.hwy : '', estimated: !info.sea && !c };
-
-      if (!info.sea && info.hours > limit) {
-        close();
-        const parts = Math.max(Math.ceil(info.hours / limit), Math.round(info.hours / ideal));
-        for (let p = 0; p < parts; p++) {
-          if (p) close();
-          add({ ...base, miles: Math.round(info.miles / parts), hours: info.hours / parts,
-            part: p + 1, parts, fracFrom: p / parts, fracTo: (p + 1) / parts });
-        }
-        continue;
+      const c = info.sea ? null : corridor(from, to), road = info.sea ? null : roadBetween(from, to);
+      const parts = !info.sea && info.hours > limit ? Math.max(Math.ceil(info.hours / limit), Math.round(info.hours / ideal)) : 1;
+      for (let p = 0; p < parts; p++) {
+        legs.push({ from, to, sea: info.sea, hwy: c ? c.hwy : road ? road.names.join(' ➔ ') : '', estimated: !info.sea && !c && !road,
+          miles: parts > 1 ? Math.round(info.miles / parts) : info.miles, hours: info.hours / parts,
+          part: p + 1, parts, fracFrom: p / parts, fracTo: (p + 1) / parts });
       }
-      const now = hoursOf(cur), then = now + info.hours;
-      // Go past the ideal only if that lands closer to it than stopping here would.
-      const fits = then <= ideal || (then <= limit && then - ideal < ideal - now);
-      if (cur.legs.length && !fits) close();
-      add({ ...base, miles: info.miles, hours: info.hours, part: 1, parts: 1, fracFrom: 0, fracTo: 1 });
     }
-    close();
-    if (!days.length) days.push(newDay());
+    let groups = fillDays(legs, ideal, limit);
+    const want = Math.min(legs.length, (opts.days || 0) - (opts.originPlay ? 1 : 0));
+    if (want && want >= groups.length) groups = spreadDays(legs, want, ideal, limit);
+
+    const days = groups.map(list => {
+      const sum = (key, keep = () => true) => list.reduce((s, l) => keep(l) ? s + l[key] : s, 0);
+      return { legs: list, miles: sum('miles'), driveHours: sum('hours', l => !l.sea), seaHours: sum('hours', l => l.sea) };
+    });
+    const empty = { legs: [], miles: 0, driveHours: 0, seaHours: 0 };
+    if (opts.originPlay) days.unshift({ ...empty, originPlay: true });
+    if (!days.length) days.push({ ...empty });
 
     const palette = opts.colorMode === 'week' ? WEEK_COLORS : DAY_COLORS;
     days.forEach((d, i) => {
@@ -283,6 +395,234 @@ function createCore(DATA) {
       d.overIdeal = d.driveHours > ideal + 0.05;
     });
     return { route, days };
+  }
+  // As few days as the ideal hours allow. Each part of a split leg starts a new day.
+  function fillDays(legs, ideal, limit) {
+    const groups = [];
+    let now = 0;
+    for (const l of legs) {
+      const then = now + l.hours;
+      // Go past the ideal only if that lands closer to it than stopping here would.
+      const fits = then <= ideal || (then <= limit && then - ideal < ideal - now);
+      if (groups.length && l.parts === 1 && fits) {
+        groups[groups.length - 1].push(l);
+        now = then;
+      } else {
+        groups.push([l]);
+        now = l.hours;
+      }
+    }
+    return groups;
+  }
+  // Exactly `count` days, as even as possible, counting time at the stops as well as the driving.
+  const STOP_HOURS = 1.5, STAY_MOST = 4; // unknown stays, and the most one stop may take out of a driving day
+  // Hours a plan keeps for a stop: the middle of what its sources suggest.
+  const STAYS = DATA.STAYS?.stops || {};
+  const planStay = id => STAYS[id] ? Math.min(STAY_MOST, Math.max(0.5, (STAYS[id].min + (STAYS[id].max || STAYS[id].min)) / 2)) : STOP_HOURS;
+  const stayAfter = l => l.part < l.parts ? 0 : planStay(l.to);
+  function spreadDays(legs, count, ideal, limit) {
+    const n = legs.length, share = legs.reduce((s, l) => s + l.hours + stayAfter(l), 0) / count;
+    const best = Array.from({ length: count + 1 }, () => new Float64Array(n + 1).fill(Infinity)), cut = best.map(() => []);
+    best[0][0] = 0;
+    for (let d = 1; d <= count; d++) {
+      for (let from = d - 1; from < n; from++) {
+        if (best[d - 1][from] === Infinity) continue;
+        for (let to = from + 1, h = 0, stay = 0; to <= n; to++) {
+          h += legs[to - 1].hours;
+          stay += stayAfter(legs[to - 1]);
+          if (to - from > 1 && (h > limit || legs[to - 1].parts > 1)) break;
+          const total = best[d - 1][from] + (h + stay - share) ** 2 + 9 * Math.max(0, h - ideal) ** 2;
+          if (total < best[d][to]) { best[d][to] = total; cut[d][to] = from; }
+        }
+      }
+    }
+    const groups = [];
+    for (let d = count, to = n; d; to = cut[d--][to]) groups.unshift(legs.slice(cut[d][to], to));
+    return groups;
+  }
+
+  // ---------------------------------------------------------------- the clock: opening hours and rush hours
+  const HOURS = DATA.VISIT_HOURS || {}, ZONES = DATA.ZONES || {};
+  const DAY_MS = 864e5;
+  const utcDay = iso => Date.parse(iso + 'T00:00:00Z');
+  const zoneParts = new Map(), zoneCache = new Map();
+  // Hours ahead of UTC at midday, so daylight saving is right for the date.
+  function zoneOffset(id, day) {
+    const zone = ZONES[id];
+    if (!zone) return Math.round(POIS[id].lon / 15);
+    const key = zone + day;
+    if (!zoneCache.has(key)) {
+      if (!zoneParts.has(zone)) zoneParts.set(zone, new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }));
+      const p = Object.fromEntries(zoneParts.get(zone).formatToParts(day + DAY_MS / 2).map(x => [x.type, +x.value]));
+      zoneCache.set(key, (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - day - DAY_MS / 2) / 36e5);
+    }
+    return zoneCache.get(key);
+  }
+  // Clock time of sunrise or sunset, good to a few minutes. Null when the sun does not rise or set.
+  function sunTime(id, day, rising) {
+    const { lat, lon } = POIS[id], rad = Math.PI / 180;
+    const n = (day - Date.UTC(new Date(day).getUTCFullYear(), 0, 0)) / DAY_MS, b = 2 * Math.PI * (n - 81) / 365;
+    const minutes = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b), tilt = 23.45 * Math.sin(b) * rad;
+    const cos = (Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(tilt)) / (Math.cos(lat * rad) * Math.cos(tilt));
+    if (Math.abs(cos) > 1) return null;
+    return 12 - minutes / 60 - lon / 15 + zoneOffset(id, day) + (rising ? -1 : 1) * Math.acos(cos) / rad / 15;
+  }
+  // { opens, until, kind } in local hours, or null when the stop is open all day or its hours are not known.
+  function visitHours(id, day) {
+    const month = new Date(day).getUTCMonth() + 1;
+    const row = (HOURS[id] || []).find(r => !r.months || (r.months[0] <= r.months[1] ? month >= r.months[0] && month <= r.months[1] : month >= r.months[0] || month <= r.months[1]));
+    if (!row) return null;
+    const at = v => v === 'sr' || v === 'ss' ? sunTime(id, day, v === 'sr') : v;
+    const opens = at(row.opens), until = at(row.until);
+    return opens === null || until === null ? null : { opens, until, last: row.kind.endsWith('c') ? until - 1 : until, kind: row.kind };
+  }
+  // Morning and evening peaks. INRIX counts 3-6 PM; TomTom's 2026 index sees the evening build from 3-4 PM until 6 PM
+  // and a morning peak spread around 7-9 AM.
+  const PEAKS = [[7, 9], [15, 18]];
+  const isBigCity = id => POIS[id].type === 'city' && !!CITY_MICRO[id];
+  // Jams that depend on the direction. Las Vegas Sun, 1 Aug 2021: Southern Californians driving home bring I-15 south
+  // of Las Vegas to a near standstill on Sundays.
+  const JAMS = [{ from: ['lv', 'rrc', 'hoover', 'vof'], to: ['la', 'sd'], weekday: 0, hours: [10, 19], key: 'jamI15' }];
+
+  // Walks through a plan hour by hour. opts: { origin, startDate: 'YYYY-MM-DD' or '', today, departHour }
+  // Without a start date every day counts as a weekday, and the sun is today's.
+  function clock(plan, opts) {
+    const base = utcDay(opts.startDate || opts.today || new Date().toISOString().slice(0, 10));
+    const issues = [], days = [];
+    const loop = plan.route[0] === plan.route[plan.route.length - 1];
+    let nextMorning = null;
+    plan.days.forEach((d, i) => {
+      const day = base + i * DAY_MS, weekday = opts.startDate ? new Date(day).getUTCDay() : null;
+      const rec = { day, weekday, stops: [], morning: null };
+      days.push(rec);
+      if (!d.legs.length) return;
+      const local = (id, t) => t + zoneOffset(id, day);
+      const peak = (id, t) => isBigCity(id) && weekday !== 0 && weekday !== 6 && PEAKS.some(([a, b]) => local(id, t) >= a && local(id, t) < b);
+      const flag = (kind, id, extra) => issues.push({ kind, id, dayIndex: i, ...extra });
+      let t = (opts.departHour ?? 9) - zoneOffset(d.legs[0].from, day); // hours after midnight UTC
+      if (nextMorning) {
+        const w = visitHours(nextMorning, day);
+        t = Math.max(t, w ? w.opens - zoneOffset(nextMorning, day) : t) + planStay(nextMorning);
+        rec.morning = nextMorning;
+        nextMorning = null;
+      }
+      rec.start = local(d.legs[0].from, t);
+      if (d.legs[0].part === 1 && !d.legs[0].sea && peak(d.legs[0].from, t)) flag('rushOut', d.legs[0].from, { at: rec.start });
+      d.legs.forEach((l, k) => {
+        const jam = !l.sea && weekday !== null && JAMS.find(j => j.weekday === weekday && j.from.includes(l.from) && j.to.includes(l.to) &&
+          local(l.from, t) < j.hours[1] && local(l.from, t + l.hours) > j.hours[0]);
+        if (jam) flag('jam', l.to, { key: jam.key });
+        t += l.hours;
+        if (l.part < l.parts) return rec.stops.push(null);
+        const id = l.to, at = local(id, t), lastOfDay = k === d.legs.length - 1, tripOver = lastOfDay && i === plan.days.length - 1;
+        rec.stops.push(at);
+        const w = loop && tripOver ? null : visitHours(id, day);
+        if (w && at > w.last) {
+          if (lastOfDay) { if (!tripOver) nextMorning = id; } else flag('late', id, { at, until: w.until, visit: w.kind });
+        } else if (w && at < w.opens && !lastOfDay) {
+          if (w.opens - at > 0.5) flag('early', id, { at, opens: w.opens, visit: w.kind });
+          t += w.opens - at;
+        }
+        const rushIn = !l.sea && peak(id, t);
+        if (rushIn) flag('rushIn', id, { at });
+        if (lastOfDay) return at >= 22 ? flag('night', id, { at }) : undefined;
+        t += planStay(id);
+        if (!rushIn && !d.legs[k + 1].sea && peak(id, t)) flag('rushOut', id, { at: local(id, t) });
+      });
+    });
+    const WEIGHT = { late: 3, jam: 2, night: 2, early: 1, rushIn: 1, rushOut: 1 };
+    return { days, issues, score: issues.reduce((s, x) => s + WEIGHT[x.kind], 0) };
+  }
+
+  // Moves the stops that cause trouble a few places earlier or later when that helps more than the extra driving costs.
+  function retime(opts) {
+    const plan = r => buildItinerary({ ...opts, route: r });
+    const drive = p => p.days.reduce((s, d) => s + d.driveHours + d.seaHours, 0);
+    let best = buildItinerary(opts), time = clock(best, opts);
+    const start = drive(best), most = start + Math.max(1.5, start * 0.1);
+    const cost = (p, c) => c.score + (drive(p) - start);
+    for (let round = 0; round < 8 && time.score; round++) {
+      let found = null;
+      const last = best.route.length - 1;
+      for (const id of new Set(time.issues.map(x => x.id))) {
+        const from = best.route.indexOf(id);
+        if (from < 1 || from >= last) continue;
+        for (let to = Math.max(1, from - 5); to <= Math.min(last - 1, from + 5); to++) {
+          if (to === from) continue;
+          const route = [...best.route];
+          route.splice(to, 0, ...route.splice(from, 1));
+          const p = plan(route);
+          if (drive(p) > most || p.days.length > best.days.length) continue;
+          const c = clock(p, opts), v = cost(p, c);
+          if (v < (found ? found.v : cost(best, time)) - 0.25) found = { p, c, v };
+        }
+      }
+      if (!found) break;
+      best = found.p;
+      time = found.c;
+    }
+    return { ...best, extraHours: drive(best) - start };
+  }
+
+  // ---------------------------------------------------------------- roads inside parks
+  // A closure is stored as the yearly period from MM-DD to MM-DD, which may run over New Year.
+  // Returns the period that covers this day, or else the next one.
+  function roadSpan(road, day) {
+    if (road.from === '01-01' && road.to === '12-31') return { shut: !road.year || new Date(day).getUTCFullYear() === road.year, allYear: true };
+    const over = road.from > road.to, y = new Date(day).getUTCFullYear();
+    for (const start of road.year ? [road.year] : [y - 1, y, y + 1]) {
+      const from = utcDay(`${start}-${road.from}`), to = utcDay(`${start + over}-${road.to}`);
+      if (day <= to) return { shut: day >= from, from, to };
+    }
+    return { shut: false }; // one-off work that is finished
+  }
+  // Google's encoded polyline format. Park roads keep five decimals, the road network four.
+  const decodeLine = text => decodeAt(text, 1e5); // takes one argument, so it is safe to hand to map()
+  function decodeAt(text, scale) {
+    const pts = [];
+    let i = 0, lat = 0, lon = 0;
+    const next = () => {
+      let shift = 0, value = 0, c;
+      do { c = text.charCodeAt(i++) - 63; value |= (c & 31) << shift; shift += 5; } while (c >= 32);
+      return value & 1 ? ~(value >> 1) : value >> 1;
+    };
+    while (i < text.length) pts.push([(lat += next()) / scale, (lon += next()) / scale]);
+    return pts;
+  }
+
+  // True when the way from one stop to the next follows this line for about 8 km. Both come from different maps, so 1.5 km apart still counts.
+  function followsRoad(from, to, line) {
+    const way = roadPath(from, to), k = Math.cos(line[0][0] * Math.PI / 180) * 111.32, flat = ([lat, lon]) => [lon * k, lat * 111.32];
+    const box = line.map(flat), xs = box.map(p => p[0]), ys = box.map(p => p[1]);
+    const near = [Math.min(...xs) - 2, Math.min(...ys) - 2, Math.max(...xs) + 2, Math.max(...ys) + 2];
+    let run = 0, last = null;
+    for (const [i, p] of box.entries()) {
+      if (!i) continue;
+      const step = Math.hypot(p[0] - box[i - 1][0], p[1] - box[i - 1][1]);
+      last ||= way.map(flat).map((q, j, all) => [all[j - 1] || q, q]).filter(([a, b]) => Math.max(a[0], b[0]) > near[0] && Math.min(a[0], b[0]) < near[2] && Math.max(a[1], b[1]) > near[1] && Math.min(a[1], b[1]) < near[3]);
+      const on = last.some(([a, b]) => {
+        const dx = b[0] - a[0], dy = b[1] - a[1], n = dx * dx + dy * dy, u = n ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / n)) : 0;
+        return Math.hypot(p[0] - a[0] - u * dx, p[1] - a[1] - u * dy) < 1.5;
+      });
+      if (on && (run += step) >= 8) return true;
+    }
+    return false;
+  }
+
+  // True when two lines share a stretch: at least three points of one lie within 60 m of the other.
+  function sharesRoad(line, other) {
+    const k = Math.cos(line[0][0] * Math.PI / 180) * 111320, flat = ([lat, lon]) => [lon * k, lat * 111320];
+    const b = other.map(flat);
+    let near = 0;
+    for (const p of line.map(flat)) {
+      for (let i = 1; i < b.length; i++) {
+        const dx = b[i][0] - b[i - 1][0], dy = b[i][1] - b[i - 1][1], n = dx * dx + dy * dy;
+        const u = n ? Math.max(0, Math.min(1, ((p[0] - b[i - 1][0]) * dx + (p[1] - b[i - 1][1]) * dy) / n)) : 0;
+        if (Math.hypot(p[0] - b[i - 1][0] - u * dx, p[1] - b[i - 1][1] - u * dy) < 60) { near++; break; }
+      }
+      if (near >= 3) return true;
+    }
+    return false;
   }
 
   // ---------------------------------------------------------------- choosing stops
@@ -335,6 +675,79 @@ function createCore(DATA) {
     return [opts.origin, ...chosen.map(p => p.id)];
   }
 
+  // Picks stops for a trip of a given length.
+  // opts: { origin, end, via, days, radius, idealHours, limitHours, originPlay, safetyWeight, mixPct }
+  // A loop stays within `radius` miles of the start; a one-way trip within `radius` of the line to its end.
+  const DAY_STOPS = 4, DAY_EXTRA = 4; // most stops in a day, and hours at stops on top of the ideal driving
+  function planTrip(opts) {
+    const { origin, days } = opts, end = opts.end || origin;
+    const fixed = opts.via && opts.via !== origin && opts.via !== end ? [opts.via] : [];
+    const build = (stops, spread) => buildItinerary({ ...opts, end, selectedIds: stops, days: spread });
+    const minDays = build(fixed).days.length;
+    if (minDays > days) return { stops: fixed, minDays, ...build(fixed) };
+
+    const memo = new Map();
+    const hop = (a, b) => {
+      const key = a < b ? a + b : b + a;
+      if (!memo.has(key)) memo.set(key, legInfo(a, b).hours);
+      return memo.get(key);
+    };
+    const given = [origin, ...fixed, end], countries = new Set(given.map(id => countryOf(POIS[id])));
+    const inReach = end === origin ? p => straightMiles(POIS[origin], p) <= opts.radius
+      : p => given.slice(1).some((b, i) => nearLine(POIS[given[i]], POIS[b], p, opts.radius));
+    const near = Object.values(POIS).filter(p => !given.includes(p.id) && inReach(p) &&
+      (p.type === 'city' ? opts.mixPct > 0 : opts.mixPct < 100) &&
+      // North American borders need papers and often other insurance, so crossing one is the traveller's call
+      (continentOf(p) !== 'NA' || countries.has(countryOf(p))));
+    const byRoad = near.filter(p => !seaLegType(origin, p.id) || !seaLegType(end, p.id));
+    let pool = byRoad.length >= 4 ? byRoad : near;
+
+    const weight = opts.safetyWeight / 100, stops = [...fixed];
+    const worth = p => {
+      const cities = stops.filter(id => POIS[id].type === 'city').length, short = cities < stops.length * opts.mixPct / 100;
+      return (1 - weight + weight * Math.max(0.1, (p.safety - 40) / 50) + (CITY_MICRO[p.id] ? 0.15 : 0)) * ((p.type === 'city') === short ? 1.4 : 1);
+    };
+    const fits = plan => plan.days.length <= days && plan.days.every(d => d.legs.length < 2 ||
+      (d.legs.length <= DAY_STOPS && d.driveHours + d.seaHours + d.legs.reduce((s, l) => s + stayAfter(l), 0) <= opts.idealHours + DAY_EXTRA));
+    // A loop first picks its far point, so a wider radius is a longer trip. With a must-visit place, the far point lies beyond it.
+    if (end === origin) {
+      const away = p => straightMiles(POIS[origin], p), via = stops.length ? POIS[stops[0]] : null;
+      const round = p => hop(origin, via ? via.id : p.id) + (via ? hop(via.id, p.id) : 0) + hop(p.id, origin);
+      for (const band of [0.65, 0.55, 0.45, 0.35, 0.25]) {
+        if (via && opts.radius * band < away(via) * 1.1) break;
+        const far = pool.filter(p => away(p) >= opts.radius * band && round(p) <= 0.75 * days * opts.idealHours && fits(build([...stops, p.id], days)))
+          .sort((a, b) => (via ? worth(b) / round(b) - worth(a) / round(a) : 0) || worth(b) - worth(a) || away(b) - away(a))[0];
+        if (!far) continue;
+        stops.push(far.id);
+        pool = pool.filter(p => p !== far);
+        break;
+      }
+    }
+    while (pool.length) {
+      const route = optimizeRoute(stops, origin, end);
+      const detour = p => Math.min(...(route.length > 1 ? route.slice(1).map((b, i) => hop(route[i], p.id) + hop(p.id, b) - hop(route[i], b)) : [2 * hop(origin, p.id)]));
+      const ranked = pool.map(p => ({ p, v: worth(p) / (1 + detour(p)) })).sort((a, b) => b.v - a.v).map(x => x.p);
+      const next = ranked.findIndex(p => fits(build([...stops, p.id], days)));
+      if (next < 0) break;
+      stops.push(ranked[next].id);
+      pool = ranked.slice(next + 1); // what does not fit now never will
+    }
+    // Of the two ways round a loop, take the one that meets fewer closed gates and rush hours.
+    const plan = build(stops, days), back = end === origin && stops.length > 1 && buildItinerary({ ...opts, days, route: [...plan.route].reverse() });
+    const reverse = !!back && fits(back) && clock(back, opts).score < clock(plan, opts).score;
+    return { stops, minDays, reverse, ...(reverse ? back : plan) };
+  }
+  // Within `miles` of the straight line from a to b, and not a drive back past either end.
+  function nearLine(a, b, p, miles) {
+    if (straightMiles(a, p) + straightMiles(p, b) - straightMiles(a, b) > miles) return false;
+    const n = Math.max(1, Math.ceil(straightMiles(a, b) / 25));
+    const turn = ((b.lon - a.lon + 540) % 360 + 360) % 360 - 180; // the short way round
+    for (let k = 0; k <= n; k++) {
+      if (straightMiles({ lat: a.lat + (b.lat - a.lat) * k / n, lon: a.lon + turn * k / n }, p) <= miles) return true;
+    }
+    return false;
+  }
+
   // Colour of a station's own score. The standard leaves 40-44 and 70-79 undefined;
   // both are read the cautious way. Zones always use the tier stored in the data.
   function scoreTier(score) {
@@ -343,7 +756,7 @@ function createCore(DATA) {
 
   return {
     REGION_PRESETS, continentOf, countryOf, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
-    legInfo, corridor, roadPath, slicePath, seaPaths, optimizeLoop, buildItinerary, poisInStates,
+    legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, optimizeRoute, buildItinerary, planTrip, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
     presetStops, nearbyIds, autoSelect, scoreTier
   };
 }

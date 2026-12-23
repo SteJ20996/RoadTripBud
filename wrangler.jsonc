@@ -5,5 +5,7 @@
   "assets": { "directory": "./" },
   // Connects the domain on deploy. The workers.dev address stays on for checking.
   "routes": [{ "pattern": "roadtripbutler.com", "custom_domain": true }],
-  "workers_dev": true
+  "workers_dev": true,
+  // Lets Cloudflare build a preview of each pull request. Empty is fine, but the preview command stops when it is missing.
+  "previews": {}
 }

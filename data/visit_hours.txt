@@ -1,0 +1,53 @@
+# When a stop can be visited. Read from the hours and cutoff texts of the original catalogue (sjrt01_full_geo_data.json).
+# Only stops that shut as a whole, or whose main sight (kind starts with m) does. A stop that is not listed is open all
+# day or its text gives no usable time, and then nothing is checked. Months the text does not cover are left out,
+# except where the stricter time is used.
+# id|opens|until|kind|months      kind: e = last entry, c = closing time      sr / ss = sunrise / sunset
+hb|sr|ss|c|
+ac|08:00|16:00|e|4-10
+ac|08:00|15:00|e|11-3
+mv|07:00|16:30|e|5-9
+mv|08:00|14:30|e|10-4
+fourcorners|08:00|19:45|e|6-7
+fourcorners|08:00|16:45|e|8-5
+petrified|08:00|17:00|c|
+saguaro|05:00|20:30|c|
+vof|sr|ss|c|
+rrc|06:00|17:00|c|11-2
+rrc|06:00|19:00|c|3-3
+rrc|06:00|20:00|c|4-9
+rrc|06:00|19:00|c|10-10
+hoover|05:00|21:00|c|
+multnomah|05:00|22:00|c|
+shoshone|07:00|21:00|c|
+gardengods|05:00|21:00|c|
+whitesands|07:00|ss|e|
+carlsbad|08:00|15:30|e|
+stlouis|09:00|18:00|c|
+teotihuacan|08:00|16:30|e|
+tulum|08:00|15:30|e|
+chichenitza|08:00|16:00|e|
+valledeguadalupe|11:00|17:00|mc|
+montstmichel|09:00|18:00|me|5-8
+montstmichel|09:30|17:00|me|9-4
+neuschwanstein|09:00|18:00|mc|4-9
+neuschwanstein|10:00|16:00|mc|10-3
+granada|08:30|18:00|mc|
+plitvice|07:00|20:00|c|6-8
+plitvice|08:00|18:00|c|4-5
+plitvice|08:00|18:00|c|9-10
+nikko|09:00|17:00|mc|4-10
+nikko|09:00|16:00|mc|11-3
+kamakura|08:00|17:30|mc|
+taroko|sr|18:00|c|
+zhangjiajie|07:00|17:00|mc|
+dunhuang|08:00|18:00|mc|
+lhasa|09:00|15:40|mc|
+jiufen|10:00|20:00|c|
+uluru|05:00|21:00|c|
+milfordsound|09:00|15:30|me|
+siemreap|05:00|18:00|mc|
+petra|06:00|18:00|c|
+serengeti|06:00|18:00|c|
+elcalafate|08:00|18:00|mc|
+iguazu|08:00|18:00|c|
