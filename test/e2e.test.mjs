@@ -23,8 +23,8 @@ const WARNING = { features: [{ properties: { event: 'Winter Storm Warning', stat
 const FORECAST = { properties: { timeseries: Array.from({ length: 96 }, (_, i) => ({ time: new Date(Math.floor(Date.now() / 864e5) * 864e5 + i * 36e5).toISOString(),
   data: { instant: { details: { air_temperature: i % 24 - 5, wind_speed: 14 } }, next_1_hours: { summary: { symbol_code: 'lightsnow' }, details: { precipitation_amount: 0.2 } } } })) } };
 
-async function open(t, { state = {}, phone, google, roads = CLOSED, weather = true, tilesUpTo = 99 } = {}) {
-  const ctx = await browser.newContext(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
+async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CLOSED, weather = true, tilesUpTo = 99 } = {}) {
+  const ctx = await browser.newContext({ locale, ...(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } }) });
   ctx.setDefaultTimeout(8000);
   const page = await ctx.newPage(), errors = [], urls = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -36,7 +36,7 @@ async function open(t, { state = {}, phone, google, roads = CLOSED, weather = tr
     if (+u.match(/arcgisonline.*\/tile\/(\d+)/)?.[1] > tilesUpTo) return r.fulfill({ status: 404 });
     if (u.includes('arcgisonline')) return r.fulfill({ contentType: 'image/png', body: PNG });
     if (google && u.includes('maps.googleapis.com')) return r.fulfill({ contentType: 'text/javascript', body: FAKE });
-    if (u.includes('services1.arcgis.com')) return r.fulfill({ json: u.includes('/query') ? roads : { editingInfo: { lastEditDate: Date.now() } }, headers: { 'access-control-allow-origin': '*' } });
+    if (u.includes('services1.arcgis.com')) return r.fulfill({ json: u.includes('/query') ? roads || {} : { editingInfo: { lastEditDate: Date.now() } }, headers: { 'access-control-allow-origin': '*' } });
     if (weather && u.includes('api.met.no')) return r.fulfill({ json: FORECAST, headers: { 'access-control-allow-origin': '*' } });
     if (weather && u.includes('api.weather.gov')) return r.fulfill({ json: WARNING, headers: { 'access-control-allow-origin': '*' } });
     return r.abort();
@@ -336,7 +336,7 @@ test('browser', opts, async s => {
       assert.ok(await p.locator('#planDialog').isVisible());
       assert.ok(await p.locator('#planMore').isHidden());
       assert.equal(await p.locator('#planDialog .field:visible').count(), 2);
-      await p.selectOption('#planLang', 'en');
+      for (const [locale, lang] of [['zh-CN', 'zh-CN'], ['zh-HK', 'zh-TW'], ['es-ES', 'es-MX'], ['de-DE', 'en']]) assert.equal(await (await open(t, { state: null, locale })).inputValue('#planLang'), lang);
       assert.equal(await text(p, '#planTitle'), 'Set up your trip');
       await p.reload();
       assert.ok(await p.locator('#planDialog').isVisible(), 'nothing chosen yet, so it asks again');
@@ -379,6 +379,51 @@ test('browser', opts, async s => {
       const far = await open(t, { state: { origin: 'lv', selected: ['lv', 'zion'], startDate: '2099-07-02' } });
       assert.match(await far.locator('#dayList .wx').first().textContent(), /^4\d°C/);
       assert.ok(!far.urls.some(u => /met\.no|weather\.gov/.test(u)), 'a trip far ahead asks for no forecast');
+    }),
+
+    s.test('park roads: the drive, closures for the travel day, and a warning on the way', async t => {
+      const p = await open(t, { state: { origin: 'bozeman', selected: ['bozeman', 'yellowstone'], startDate: '2027-02-10' } });
+      assert.match(await p.locator('#dayList').textContent(), /West Entrance Road.*這天通常封閉/);
+      assert.match(await p.locator('#dayList').textContent(), /這天通常封閉：.*South Entrance Road/);
+      await p.click('#dayList [data-open=yellowstone]');
+      const roads = () => p.locator('#card [data-section=roads]').textContent();
+      assert.match(await roads(), /走不完全程/);
+      assert.match(await roads(), /建議入口/);
+      await p.click('#card [data-card=drive]');
+      await p.waitForSelector('#leafletMap .mk.shut, #leafletMap path[stroke="#15181d"]', { state: 'attached' });
+      const dark = () => p.locator('#leafletMap path[stroke="#15181d"]').count();
+      assert.ok(await dark() > 3);
+      assert.ok(await p.locator('#leafletMap path[stroke="#4f46e5"]').count() > 0, 'the drive is drawn');
+      const summer = await open(t, { state: { origin: 'bozeman', selected: ['bozeman', 'yellowstone'], startDate: '2027-07-10' } });
+      assert.doesNotMatch(await summer.locator('#dayList').textContent(), /通常封閉/);
+      await summer.click('#dayList [data-open=yellowstone]');
+      assert.doesNotMatch(await summer.locator('#card [data-section=roads]').textContent(), /走不完全程/);
+      await summer.click('#card [data-card=drive]');
+      await summer.waitForSelector('#leafletMap path[stroke="#4f46e5"]', { state: 'attached' });
+      assert.equal(await summer.locator('#leafletMap path[stroke="#15181d"]').count(), 0);
+    }),
+
+    s.test('the park’s own road status replaces the usual dates', async t => {
+      const p = await open(t, { state: { selected: ['la', 'yose'] } });
+      await p.click('#tab-places');
+      await p.fill('#placeSearch', 'yosemite');
+      await p.click('#placeList [data-open=yose]');
+      await p.waitForFunction(() => /即時路況/.test(document.querySelector('#card [data-section=roads]')?.textContent));
+      const row = p.locator('#card [data-section=roads] li', { hasText: 'Tioga Road' }).first();
+      assert.match(await row.textContent(), /封閉/);
+      assert.match(await row.textContent(), /Closed for the season/);
+      const none = await open(t, { state: { selected: ['la', 'yose'] }, roads: null });
+      await none.click('#tab-places');
+      await none.fill('#placeSearch', 'yosemite');
+      await none.click('#placeList [data-open=yose]');
+      await none.waitForFunction(() => /讀不到公園的即時路況/.test(document.querySelector('#card [data-section=roads]')?.textContent));
+    }),
+
+    s.test('phone: typing in the search does not push the page up', async t => {
+      const p = await open(t, { phone: true });
+      await p.click('#tab-places');
+      await p.fill('#placeSearch', 'banff');
+      assert.deepEqual(await p.evaluate(() => [scrollY, document.scrollingElement.scrollHeight - innerHeight]), [0, 0]);
     }),
 
     s.test('a loop runs either way, with the timing problems of each', async t => {

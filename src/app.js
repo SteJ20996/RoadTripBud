@@ -30,11 +30,21 @@ const DEFAULTS = {
 // Settings that belong to one particular set of stops; a new set starts without them.
 const FRESH = { tripDays: 0, reverse: false, timed: false };
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+// A first visit starts in the browser's language when it is one of the seven, otherwise in English.
+function browserLang() {
+  for (const l of navigator.languages || []) {
+    if (/^zh/i.test(l)) return /hant|-(tw|hk|mo)\b/i.test(l) ? 'zh-TW' : 'zh-CN';
+    const id = Object.keys(LANG_COL).find(x => x.slice(0, 2) === l.slice(0, 2).toLowerCase());
+    if (id) return id;
+  }
+  return 'en';
+}
 const state = { ...DEFAULTS, engine: 'leaflet', tab: 'trip', type: 'all', preset: '', query: '', card: null, zoom: 5 };
 try {
   const saved = JSON.parse(store.get(STORE) || '{}');
   for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === typeof DEFAULTS[k] && Array.isArray(saved[k]) === Array.isArray(DEFAULTS[k])) state[k] = saved[k];
-  if (store.get(STORE) && saved.started === undefined) state.started = true; // visitors from before the questions existed
+  if (!store.get(STORE)) state.lang = browserLang();
+  else if (saved.started === undefined) state.started = true; // visitors from before the questions existed
 } catch { /* unreadable state: start fresh */ }
 if (!POIS[state.origin]) state.origin = DEFAULTS.origin;
 if (!LANG_COL.hasOwnProperty(state.lang)) state.lang = DEFAULTS.lang;
@@ -803,7 +813,7 @@ const roadState = r => `<em class="st ${r.shut ? r.kind : 'open'}">${esc(t(!r.sh
 function roadFacts(r) {
   if (r.extra) return r.note ? `<span lang="en">${esc(r.note)}</span>` : '';
   const s = r.span.allYear ? t('spanAll') : r.span.from ? t(r.fixed ? 'spanFixed' : 'spanUsual', { a: roadDay(r.span.from, r.year), b: roadDay(r.span.to, r.year) }) : '';
-  return `${r.stretch ? `<span>${esc(content(r.stretch))}</span>` : ''}${s ? `<span>${esc(t(r.kind === 'limited' ? 'whenLimited' : 'whenShut', { s }))}</span>` : ''}
+  return `${r.stretch ? `<span>${esc(content(r.stretch))}</span>` : ''}${s ? `<span>${esc(r.open ? t('spanOpen') : t(r.kind === 'limited' ? 'whenLimited' : 'whenShut', { s }))}</span>` : ''}
     <span>${esc(content(r.how))}</span>${r.note ? `<span class="dim" lang="en">${esc(r.note)}</span>` : ''}${unreadNote(r)}<span>${outLink(r.url, t('moreInfo'))}</span>`;
 }
 const midPoint = lines => { const l = [...lines].sort((a, b) => b.length - a.length)[0]; return l?.[l.length >> 1]; };
@@ -825,18 +835,20 @@ function roadsHtml(id) {
   html += roads.length ? `<ul>${roads.map(row).join('')}</ul>` : `<p>${esc(t('noRoads'))}</p>`;
   return section('roads', 0, html);
 }
-// Lines drawn inside a park at street zooms: the recommended drive, then roads closed or restricted that day.
+// Lines drawn inside a park at street zooms, from the bottom up: restricted roads, the recommended drive, roads closed that day.
 function parkLines(parks) {
   return parks.flatMap(id => {
     const g = ROADS.parks[id];
     if (!g) return [];
     const drive = (g.drive?.line || []).map(l => ({ kind: 'drive', pts: core.decodeLine(l), popup: `<div class="zone-pop"><b>${esc(guideName(g.drive.name))}</b><span>${esc(content(g.drive.note))}</span></div>` }));
-    return [...drive, ...parkRoads(id).filter(r => r.shut).flatMap(r => r.lines.map(pts => ({ kind: r.kind, pts, popup: roadPopup(r) })))];
+    const shut = parkRoads(id).filter(r => r.shut).flatMap(r => r.lines.map(pts => ({ kind: r.kind, pts, popup: roadPopup(r) })));
+    return [...shut.filter(l => l.kind === 'limited'), ...drive, ...shut.filter(l => l.kind === 'shut')];
   });
 }
-// Seasonal park roads that a drive between two stops depends on.
-const shutOnLeg = (l, day) => l.sea ? [] : Object.values(ROADS.parks).flatMap(g => g.roads)
-  .filter(r => r.legs?.some(k => k === `${l.from}|${l.to}` || k === `${l.to}|${l.from}`) && core.roadSpan(r, day).shut);
+// Seasonal park roads that also carry through traffic, and whether a drive between two stops follows them.
+const THROUGH = [...new Map(Object.values(ROADS.parks).flatMap(g => g.roads).filter(r => r.through).map(r => [r.name, r])).values()], followed = {}; // two parks may share a road
+const shutOnLeg = (l, day) => l.sea ? [] : THROUGH.filter(r => core.roadSpan(r, day).shut &&
+  (followed[`${r.name}|${[l.from, l.to].sort()}`] ??= r.line.some(x => core.followsRoad(l.from, l.to, core.decodeLine(x)))));
 const listText = names => new Intl.ListFormat(state.lang, { type: 'conjunction' }).format(names);
 const roadPopup = r => `<div class="zone-pop"><b>${esc(r.extra ? r.name : guideName(r.name))}</b> ${roadState(r)}${roadFacts(r)}</div>`;
 // Drawing order and look of those lines. Routes keep to the blue-violet range and red is left to safety zones, so closures are dark with a broken white centre.

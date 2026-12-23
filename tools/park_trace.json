@@ -1,0 +1,218 @@
+{
+ "acadia": {
+  "Park Loop Road & Cadillac Summit Road": {"match": "^(Park Loop|Cadillac Summit) Road"},
+  "Paved side roads": {"match": "^(Beech Hill Road|Duck Brook Road|Great Meadow Drive|Kebo Street|Stanley Brook Road|West Street Ext)"},
+  "Unpaved roads": {"match": "^(Seal Cove Road|Western Mountain Road|Long Pond Fire Road|Lurvey Spring Road)"},
+  "Cadillac Summit Road reservations": {"match": "^Cadillac Summit"},
+  "Cadillac Summit Road size limit": {"match": "^Cadillac Summit"},
+  "Lighthouse Road": {"match": "^Lighthouse Road"},
+  "Schoodic Loop Road": {"match": "^(Schoodic Loop|Arey Cove)"}
+ },
+ "algonquin": {
+  "Centennial Ridges Road": {"match": "^Centennial"},
+  "Opeongo Road": {"match": "^Opeongo Lake"},
+  "Arowhon Road": {"match": "^Arowhon Road"},
+  "Rock Lake Road": {"match": "^Rock Lake Road"},
+  "Achray Road": {"match": "^Achray Road"}
+ },
+ "banff": {
+  "Moraine Lake Road (private cars)": {"match": "^Moraine Lake Road"},
+  "Moraine Lake Road winter closure": {"match": "^Moraine Lake Road"},
+  "Bow Valley Parkway (Hwy 1A)": {"match": "^Bow Valley Parkway", "box": [51.1, -115.843, 51.3, -115.6]},
+  "Bow Valley Parkway spring vehicle-free": {"match": "^Bow Valley Parkway", "box": [51.1, -115.843, 51.3, -115.6]},
+  "Bow Valley Parkway fall vehicle-free": {"match": "^Bow Valley Parkway", "box": [51.1, -115.843, 51.3, -115.6]},
+  "Minnewanka Loop Road, western section": {"match": "^Minnewanka Loop Road"},
+  "Banff Springs Golf Course Road": {"match": "^(Banff Springs )?Golf Course"},
+  "Icefields Parkway (93N) winter tyres": {"match": "^Icefields Parkway"}
+ },
+ "bigbend": {
+  "Chisos Basin Road": {"match": "^Chisos Basin Road"},
+  "Black Gap Road": {"match": "^Black Gap Road"}
+ },
+ "canyonlands": {
+  "Grand View Point Road": {"path": [[38.3155, -109.857], [38.3107, -109.8567]]}
+ },
+ "capitolreef": {
+  "Scenic Drive (Reef Ride Bike Day)": {"match": "^Capitol Reef Scenic Drive"},
+  "Grand Wash / Capitol Gorge Roads": {"match": "^(Grand Wash|Capitol Gorge) Road"}
+ },
+ "craterlake": {
+  "North Entrance Road": {"path": [[43.0868, -122.1155], [42.979, -122.149]]},
+  "West Rim Drive": {"match": "^West Rim"},
+  "East Rim Drive": {"match": "^(East )?Rim Drive"},
+  "Pinnacles Road": {"path": [[42.9144, -122.0711], [42.84999, -122.00706]]},
+  "Ride the Rim": {"match": "^(East )?Rim Drive"}
+ },
+ "denali": {
+  "Denali Park Road, Mile 3–13": {"match": "^Denali Park Road", "box": [63.3, -149.232, 63.8, -148.967]},
+  "Denali Park Road, Mile 13–15": {"match": "^Denali Park Road", "box": [63.3, -149.3, 63.8, -149.2315]},
+  "Denali Park Road beyond Mile 15": {"match": "^(Denali Park Road|Kantishna Road)", "box": [63.3, -151.2, 63.8, -149.3]}
+ },
+ "dv": {
+  "Artists Drive": {"match": "^Artists Drive"},
+  "Badwater Road (CA-178)": {"match": "^Badwater Road", "box": [35.9, -116.86, 36.229, -116.6]},
+  "Titus Canyon Road": {"match": "^Titus Canyon"},
+  "Bonnie Clare Road / Scotty's Castle": {"match": "^(Bonnie Clare|Scotty.?s Castle) Road"},
+  "Dantes View / Emigrant Canyon Roads": {"match": "^(Dantes View|Emigrant Canyon) Road"}
+ },
+ "fundy": {
+  "Point Wolfe Road": {"match": "^Point Wolfe Road"},
+  "Herring Cove Road": {"match": "^Herring Cove"},
+  "Laverty Road & Hastings Road": {"match": "Laverty|^Hastings"}
+ },
+ "gc": {
+  "Hermit Road": {"path": [[36.0565, -112.1445], [36.0615, -112.2115]]},
+  "Yaki Point Road": {"match": "^Yaki Point Road"},
+  "North Rim roads (AZ-67)": {"match": "AZ 67|^Cape Royal|^Point Imperial Road", "box": [36.1, -112.13, 36.335, -111.9]}
+ },
+ "glacier": {
+  "Going-to-the-Sun Road": {"match": "^Going-to-the-Sun Road$|^Going-to-the-Sun Road \\|", "box": [48.4, -113.82, 48.8, -113.519]},
+  "Going-to-the-Sun Road size limit": {"match": "^Going-to-the-Sun Road", "box": [48.4, -113.82, 48.8, -113.519]},
+  "Two Medicine Road": {"match": "^Two Medicine Road"},
+  "Many Glacier Road": {"match": "^Many Glacier Road", "box": [48.7, -113.7, 48.9, -113.53]},
+  "North Fork Roads": {"match": "^(Bowman Lake|Kintla Lake|Inside North Fork|Glacier Route 7)"}
+ },
+ "grandteton": {
+  "Teton Park Road": {"match": "^Teton Park Road", "box": [43.693, -110.75, 43.843, -110.5]},
+  "Jenny Lake Scenic Drive": {"match": "^(North |South )?Jenny Lake (Road|Loop|Drive|Scenic)"},
+  "Moose-Wilson Road": {"match": "Moose-Wilson Road", "box": [43.612, -110.81, 43.6415, -110.71]},
+  "Moose-Wilson Road Phase II": {"match": "Moose-Wilson Road", "box": [43.627, -110.781, 43.662, -110.71]},
+  "Moose-Wilson Road size limit": {"match": "Moose-Wilson Road", "box": [43.607, -110.81, 43.662, -110.71]},
+  "Death Canyon Road": {"path": [[43.6413, -110.7575], [43.6555, -110.781]]},
+  "Signal Mountain Summit Road": {"match": "^Signal Mountain Road"}
+ },
+ "greatsanddunes": {
+  "Medano Pass Primitive Road": {"match": "^Medano Pass"}
+ },
+ "haleakala": {
+  "Haleakalā Highway, Summit District": {"path": [[20.7686, -156.2372], [20.7097, -156.2533]]}
+ },
+ "hawaiivolcanoes": {
+  "Chain of Craters Road & Crater Rim Drive East": {"match": "^Chain of Craters Road"},
+  "Old Crater Rim Drive": {"match": "^Crater Rim Drive", "box": [19.39, -155.3, 19.4185, -155.2545]},
+  "Hilina Pali Road": {"match": "^Hilina Pali"},
+  "Mauna Loa Road": {"match": "^Mauna Loa Road"}
+ },
+ "jasper": {
+  "Cavell Road": {"match": "^(Mount Edith )?Cavell Road"},
+  "Highway 93A (Wabasso Road)": {"match": "^Highway 93A"},
+  "Highway 93A construction": {"match": "^Highway 93A", "box": [52.797, -118.1, 52.83, -117.8]},
+  "Toe of the Glacier Road": {"path": [[52.2195, -117.2245], [52.2105, -117.23]]},
+  "Miette Road": {"match": "^Miette (Hot Springs )?Road"},
+  "Lake Annette & Lake Edith Road": {"match": "^Lake (Edith|Annette)"},
+  "Old Fort Point Road": {"match": "^Old Fort Point"},
+  "Pyramid Lake Road": {"match": "^Pyramid Lake Road", "box": [52.915, -118.12, 52.94, -118.05]},
+  "Moab Lake Road": {"match": "^Moab Lake"},
+  "Icefields Parkway (93N) winter tyres": {"match": "^Icefields Parkway"}
+ },
+ "kenaifjords": {
+  "Exit Glacier Road (Herman Leirer Road)": {"match": "^(Exit Glacier|Herman Leirer) Road"},
+  "DRIVE": {"path": [[60.155, -149.422], [60.1785, -149.651]]}
+ },
+ "kings": {
+  "Highway 180 to Cedar Grove": {"match": "^Kings Canyon Scenic Byway", "box": [36.7, -118.905, 36.84, -118.5]},
+  "Generals Highway": {"match": "^Generals Highway", "box": [36.61, -118.97, 36.73, -118.79]}
+ },
+ "lassen": {
+  "Lassen Park Highway (CA-89)": {"match": "^Lassen (Peak Highway|Park Road|Volcanic)", "box": [40.437, -121.565, 40.57, -121.4]},
+  "Butte Lake Road": {"match": "^Butte Lake Road"},
+  "Juniper Lake Road": {"match": "^Juniper Lake"},
+  "Warner Valley Road": {"match": "Warner Valley Road"}
+ },
+ "mesaverde": {
+  "Wetherill Mesa Road": {"match": "^Wetherill Mesa Road"}
+ },
+ "newrivergorge": {
+  "Cunard Road": {"path": [[37.9905, -81.0385], [37.998, -81.025]]},
+  "Glade Creek Road": {"match": "^Glade Creek Road"},
+  "Fayette Station Road": {"match": "^Fayette Station"}
+ },
+ "northcascades": {
+  "SR-20 North Cascades Highway": {"match": "SR 20", "box": [48.4, -121.0635, 48.76, -120.5]},
+  "Cascade River Road": {"match": "^Cascade River Road", "box": [48.46, -121.135, 48.55, -121.0]}
+ },
+ "olympic": {
+  "Hurricane Ridge Road": {"match": "^Hurricane Ridge Road", "box": [47.96, -123.53, 48.0365, -123.37]},
+  "Obstruction Point Road": {"match": "^Obstruction"},
+  "Sol Duc Road": {"match": "^Sol Duc Hot Springs Road"},
+  "Olympic Hot Springs Road": {"match": "^Olympic Hot", "box": [47.98, -123.66, 48.0415, -123.57]},
+  "Graves Creek Road": {"match": "^Graves Creek Road"}
+ },
+ "rainier": {
+  "Longmire to Paradise Road": {"match": "^Longmire-to"},
+  "Stevens Canyon Road": {"match": "^Stevens Canyon Road"},
+  "Sunrise Road": {"match": "^Sunrise Park Road"},
+  "SR-410 Chinook Pass": {"match": "SR 410", "box": [46.8, -121.6, 46.985, -121.4]},
+  "SR-123 Cayuse Pass": {"match": "SR 123"},
+  "SR-165 Carbon River / Mowich Lake": {"match": "^(Mowich Lake|Carbon River) Road"}
+ },
+ "redwood": {
+  "Newton B. Drury Scenic Parkway": {"match": "^Newton B Drury"},
+  "Davison Road": {"match": "^Davison Road"},
+  "Howland Hill Road": {"match": "^Howland Hill"},
+  "Coastal Drive Loop": {"match": "^Coastal Drive", "box": [41.507, -124.1, 41.54, -124.04]},
+  "Coastal Drive (south of Alder Camp)": {"match": "^Coastal Drive", "box": [41.45, -124.1, 41.503, -124.04]},
+  "Cal-Barrel Road": {"match": "^Cal Barrel"}
+ },
+ "rmnp": {
+  "Trail Ridge Road (US-34)": {"match": "^Trail Ridge Road", "box": [40.3, -105.87, 40.45, -105.63]},
+  "Old Fall River Road": {"match": "^Old Fall River Road"}
+ },
+ "seq": {
+  "Generals Highway": {"match": "^Generals Highway", "box": [36.61, -118.97, 36.73, -118.79]},
+  "Generals Highway (vehicle length)": {"match": "^Generals Highway", "box": [36.516, -118.81, 36.566, -118.76]},
+  "Mineral King Road": {"match": "^Mineral King Road", "box": [36.4, -118.8, 36.48, -118.6]},
+  "Mineral King Road (construction)": {"match": "^Mineral King Road", "box": [36.4, -118.79, 36.48, -118.6]},
+  "Crescent Meadow / Moro Rock Road": {"match": "^(Crescent Meadow Road|Moro Rock Loop)"},
+  "Crystal Cave Road": {"match": "^Crystal Cave Road"}
+ },
+ "smokies": {
+  "Kuwohi Road": {"match": "^Kuwohi Access"},
+  "Cades Cove Loop Road": {"match": "^Cades Cove Loop Road"},
+  "Roaring Fork Motor Nature Trail": {"match": "^Roaring Fork Motor"},
+  "Rich Mountain Road": {"match": "^Rich Mountain Road", "box": [35.6, -83.84, 35.65, -83.79]},
+  "Parson Branch Road": {"match": "^Parson Branch"},
+  "Heintooga Ridge Road": {"match": "^Heintooga Ridge"},
+  "Little Greenbrier Road": {"match": "^Little Greenbri[ae]r Road"},
+  "Wear Cove Road": {"match": "^Wear Cove Gap"}
+ },
+ "tofino": {
+  "Highway 4 winter tyres": {"match": "BC 4"}
+ },
+ "waterton": {
+  "Akamina Parkway": {"match": "^Akamina", "box": [49.0, -114.1, 49.1, -113.965]},
+  "Red Rock Parkway": {"match": "^Red Rock"},
+  "Bison Paddock Loop Road": {"match": "^Bison Paddock"},
+  "Chief Mountain Highway": {"match": "^Highway 6 ", "box": [48.9975, -113.8, 49.075, -113.6]}
+ },
+ "yellowstone": {
+  "West Entrance Road / Grand Loop": {"path": [[44.6585, -111.095], [44.6457, -110.858], [44.4595, -110.8285]]},
+  "Madison–Norris–Canyon–Mammoth": {"path": [[44.6457, -110.858], [44.7275, -110.697], [44.7352, -110.4935], [44.7275, -110.697], [44.973, -110.7]]},
+  "East Entrance Road (Sylvan Pass)": {"path": [[44.4885, -110.003], [44.5665, -110.383], [44.7352, -110.4935], [44.5665, -110.383], [44.5345, -110.437]]},
+  "Craig Pass South Entrance Road": {"path": [[44.1345, -110.666], [44.4165, -110.573], [44.4595, -110.8285], [44.4165, -110.573], [44.5555, -110.4]]},
+  "Tower-Roosevelt to Tower Fall": {"path": [[44.9165, -110.4165], [44.8935, -110.387]]},
+  "Dunraven Pass": {"path": [[44.7352, -110.4935], [44.8935, -110.387]]},
+  "Firehole Canyon Drive": {"match": "^Firehole Canyon"}
+ },
+ "yoho": {
+  "Yoho Valley Road": {"match": "^Yoho Valley Road"},
+  "Yoho Valley Road size limit": {"match": "^Yoho Valley Road"},
+  "Lake O'Hara Road": {"path": [[51.447, -116.325], [51.3585, -116.337]]},
+  "Wapta Falls Road": {"match": "^Wapta Falls Road"},
+  "Trans-Canada Highway winter tyres": {"match": "^Trans-Canada"}
+ },
+ "yose": {
+  "Tioga Road (CA-120)": {"match": "^Tioga (Pass )?Road", "box": [37.7, -119.81, 37.95, -119.258]},
+  "Glacier Point Road": {"match": "^Glacier Point Road", "box": [37.6, -119.664, 37.74, -119.56]},
+  "Glacier Point Road (vehicle length)": {"match": "^Glacier Point Road", "box": [37.71, -119.6, 37.74, -119.56]},
+  "Mariposa Grove Road": {"match": "^Mariposa Grove Road"},
+  "Mariposa Grove Road (private cars)": {"match": "^Mariposa Grove Road"},
+  "Hetch Hetchy Road": {"match": "^Hetch Hetchy Road", "box": [37.892, -119.85, 37.95, -119.78]}
+ },
+ "zion": {
+  "Zion-Mount Carmel Highway (UT-9)": {"match": "^Zion.Mount Carmel Highway"},
+  "Zion Canyon Scenic Drive": {"match": "^Zion Canyon Scenic Drive"},
+  "Zion Canyon Scenic Drive (year-end holidays)": {"match": "^Zion Canyon Scenic Drive"},
+  "Kolob Terrace Road": {"match": "^(Kolob Terrace|Lava Point) Road", "box": [37.38, -113.2, 37.5, -113.0]}
+ }
+}

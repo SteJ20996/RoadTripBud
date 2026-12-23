@@ -5,6 +5,7 @@ Writes data/park_roads.json. Road shapes come from OpenStreetMap (ODbL).
 
 trace.json tells which OSM ways belong to a closure, because the research names roads in words:
   { parkId: { "<English road name>": { "match": "regex on name or ref", "box": [s, w, n, e], "path": [[lat, lon], ...] } } }
+"DRIVE" in place of a road name gives the points of a recommended drive whose stops are reached on foot.
 "match" takes every way with that name (inside the box, if given); "path" drives from point to point instead.
 """
 import heapq, json, math, re, sys
@@ -64,6 +65,21 @@ class Roads:
             seen |= group
             best.append((sum(self.nearest(p, pool=group) is not None for p in stops), len(group), group))
         return max(best, key=lambda b: b[:2])[2]
+
+    def bridge(self, p, pool, gap=2500):
+        n = self.nearest(p)
+        if not n: return None
+        group, todo = {n}, [n]
+        while todo:
+            for m, _ in self.next[todo.pop()]:
+                if m not in group: group.add(m); todo.append(m)
+        grid = {}
+        for q in pool: grid.setdefault((round(q[0] * 40), round(q[1] * 40)), []).append(q)
+        near = lambda a: (q for i in (-1, 0, 1) for j in (-1, 0, 1) for q in grid.get((round(a[0] * 40) + i, round(a[1] * 40) + j), []))
+        d, a, b = min(((metres(a, q), a, q) for a in group for q in near(a)), default=(9e9, 0, 0))
+        if d <= gap:
+            self.next[a].append((b, d)); self.next[b].append((a, d))
+        return n
 
 def once(paths):
     """Drops stretches that are driven a second time, so nothing is drawn twice."""
@@ -179,7 +195,11 @@ def main(osm, research, trace, out):
             if r.get('gate') and r['gate']['name'] in spot: stops.insert(0, spot[r['gate']['name']])
             pool = roads.network(stops)
             nodes = [roads.nearest(p, pool=pool) for p in stops]
-            if None in nodes: report.append(f'{park}: too far from a road: {[n for n, x in zip(["gate"] * (len(stops) - len(d["stops"])) + d["stops"], nodes) if x is None]}')
+            # a stop on a road that a town or the edge of the download cuts off is joined across the gap
+            nodes = [n or roads.bridge(p, pool) for n, p in zip(nodes, stops)]
+            by_hand = trace.get(park, {}).get('DRIVE')
+            if by_hand: nodes = [roads.nearest(p) for p in by_hand['path']]
+            elif None in nodes: report.append(f'{park}: too far from a road: {[n for n, x in zip(["gate"] * (len(stops) - len(d["stops"])) + d["stops"], nodes) if x is None]}')
             nodes = [n for n in nodes if n]
             paths = [roads.path(a, b) or (roads.path(b, a) or [])[::-1] for a, b in zip(nodes, nodes[1:]) if a != b]
             d['line'], miles = pack(once([p for p in paths if p]))

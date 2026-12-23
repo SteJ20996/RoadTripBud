@@ -335,3 +335,36 @@ test('road lines: real roads between stops, and estimates only where the road ma
     assert.ok(core.roadPath(a, b).length >= 2);
   }
 });
+
+test('park roads: dates, names and lines hold together', () => {
+  const G = JSON.parse(read('data/parks.json')).parks, R = JSON.parse(read('data/park_roads.json'));
+  assert.deepEqual(Object.keys(R.parks).sort(), Object.keys(G).sort());
+  const day = s => Date.parse(s), winter = { from: '11-15', to: '05-31' };
+  assert.equal(core.roadSpan(winter, day('2027-01-10')).shut, true);
+  assert.equal(core.roadSpan(winter, day('2027-07-10')).shut, false);
+  assert.equal(core.roadSpan(winter, day('2027-07-10')).from, day('2027-11-15'));
+  assert.equal(core.roadSpan({ from: '03-01', to: '06-30', year: 2027 }, day('2028-04-01')).shut, false);
+  for (const [id, g] of Object.entries(R.parks)) {
+    const box = [...G[id].entrances, ...G[id].viewpoints], near = ([lat, lon]) => box.some(p => Math.abs(p.lat - lat) < 0.7 && Math.abs(p.lon - lon) < 1);
+    for (const r of g.roads) {
+      assert.match(r.from, /^\d\d-\d\d$/); assert.match(r.to, /^\d\d-\d\d$/);
+      assert.ok(!Number.isNaN(day(`2027-${r.from}`)) && !Number.isNaN(day(`2027-${r.to}`)), `${id} ${r.name}`);
+      assert.ok(['shut', 'limited'].includes(r.kind) && r.how && /^https:/.test(r.url), `${id} ${r.name}`);
+      for (const l of r.line || []) assert.ok(core.decodeLine(l).every(near), `${id} ${r.name} is far from the park`);
+      if (r.through) assert.ok(r.line?.length, `${id} ${r.name}`);
+    }
+    if (g.gate) assert.ok(G[id].entrances.some(e => e.name === g.gate.name), `${id} ${g.gate.name}`);
+    if (g.drive) {
+      assert.ok(g.drive.stops.length && g.drive.stops.every(n => G[id].viewpoints.some(v => v.name === n)), id);
+      assert.ok(g.drive.line?.length && g.drive.line.every(l => core.decodeLine(l).every(near)), `${id} drive`);
+    }
+  }
+  // the year is the one a closure starts in
+  const titus = R.parks.dv.roads.find(r => r.name.includes('Titus'));
+  assert.deepEqual(['2027-01-15', '2027-07-15', '2027-12-15'].map(d => core.roadSpan(titus, day(d)).shut), [true, false, false]);
+  // map() hands over an index as well, which must not change the scale
+  assert.deepEqual([R.parks.glacier.drive.line[0]].map(core.decodeLine)[0], core.decodeLine(R.parks.glacier.drive.line[0]));
+  const sun = R.parks.glacier.roads.find(r => r.name.endsWith('Going-to-the-Sun Road'));
+  assert.ok(sun.line.some(l => core.followsRoad('glacier', 'waterton', core.decodeLine(l))));
+  assert.ok(!sun.line.some(l => core.followsRoad('la', 'lv', core.decodeLine(l))));
+});

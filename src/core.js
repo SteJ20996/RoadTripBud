@@ -214,7 +214,7 @@ function createCore(DATA) {
     const known = LINES.corridors[`${aId}|${bId}`], turned = LINES.corridors[`${bId}|${aId}`];
     if (known || turned) {
       const [miles, line] = (known || turned).split(' ');
-      return { miles: +miles, names: [], pts: () => known ? decodeLine(line, 1e4) : decodeLine(line, 1e4).reverse() };
+      return { miles: +miles, names: [], pts: () => known ? decodeAt(line, 1e4) : decodeAt(line, 1e4).reverse() };
     }
     if (corridor(aId, bId)) return null; // a corridor that could not be traced keeps its own line
     const a = POIS[aId], b = POIS[bId];
@@ -236,7 +236,7 @@ function createCore(DATA) {
       least *= 1.3;
     } while (names.length > 4);
     return { miles, names, pts: () => edges.flatMap((e, i) => {
-      const pts = decodeLine(e.row.slice(e.row.lastIndexOf(' ') + 1), 1e4);
+      const pts = decodeAt(e.row.slice(e.row.lastIndexOf(' ') + 1), 1e4);
       return (e.back ? pts.reverse() : pts).slice(i ? 1 : 0);
     }) };
   }
@@ -576,8 +576,9 @@ function createCore(DATA) {
     }
     return { shut: false }; // one-off work that is finished
   }
-  // Google's encoded polyline format, five decimals.
-  function decodeLine(text, scale = 1e5) {
+  // Google's encoded polyline format. Park roads keep five decimals, the road network four.
+  const decodeLine = text => decodeAt(text, 1e5); // takes one argument, so it is safe to hand to map()
+  function decodeAt(text, scale) {
     const pts = [];
     let i = 0, lat = 0, lon = 0;
     const next = () => {
@@ -587,6 +588,25 @@ function createCore(DATA) {
     };
     while (i < text.length) pts.push([(lat += next()) / scale, (lon += next()) / scale]);
     return pts;
+  }
+
+  // True when the way from one stop to the next follows this line for about 8 km. Both come from different maps, so 1.5 km apart still counts.
+  function followsRoad(from, to, line) {
+    const way = roadPath(from, to), k = Math.cos(line[0][0] * Math.PI / 180) * 111.32, flat = ([lat, lon]) => [lon * k, lat * 111.32];
+    const box = line.map(flat), xs = box.map(p => p[0]), ys = box.map(p => p[1]);
+    const near = [Math.min(...xs) - 2, Math.min(...ys) - 2, Math.max(...xs) + 2, Math.max(...ys) + 2];
+    let run = 0, last = null;
+    for (const [i, p] of box.entries()) {
+      if (!i) continue;
+      const step = Math.hypot(p[0] - box[i - 1][0], p[1] - box[i - 1][1]);
+      last ||= way.map(flat).map((q, j, all) => [all[j - 1] || q, q]).filter(([a, b]) => Math.max(a[0], b[0]) > near[0] && Math.min(a[0], b[0]) < near[2] && Math.max(a[1], b[1]) > near[1] && Math.min(a[1], b[1]) < near[3]);
+      const on = last.some(([a, b]) => {
+        const dx = b[0] - a[0], dy = b[1] - a[1], n = dx * dx + dy * dy, u = n ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / n)) : 0;
+        return Math.hypot(p[0] - a[0] - u * dx, p[1] - a[1] - u * dy) < 1.5;
+      });
+      if (on && (run += step) >= 8) return true;
+    }
+    return false;
   }
 
   // True when two lines share a stretch: at least three points of one lie within 60 m of the other.
@@ -736,7 +756,7 @@ function createCore(DATA) {
 
   return {
     REGION_PRESETS, continentOf, countryOf, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
-    legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, optimizeRoute, buildItinerary, planTrip, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, poisInStates,
+    legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, optimizeRoute, buildItinerary, planTrip, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
     presetStops, nearbyIds, autoSelect, scoreTier
   };
 }
