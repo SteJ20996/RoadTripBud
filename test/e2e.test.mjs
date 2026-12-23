@@ -14,7 +14,10 @@ let browser;
 before(async () => { browser = await chromium.launch(); });
 after(() => browser.close());
 
-async function open(t, { state, phone, google, tilesUpTo = 99 } = {}) {
+// What the parks' own road layers answer: one closed road, or a failure.
+const CLOSED = { features: [{ properties: { road_names: "['Tioga Road']", description: 'Closed for the season.' }, geometry: { type: 'LineString', coordinates: [[-119.7, 37.86], [-119.5, 37.85], [-119.3, 37.9]] } }] };
+
+async function open(t, { state, phone, google, roads = CLOSED, tilesUpTo = 99 } = {}) {
   const ctx = await browser.newContext(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
   ctx.setDefaultTimeout(8000);
   const page = await ctx.newPage(), errors = [], urls = [];
@@ -26,6 +29,7 @@ async function open(t, { state, phone, google, tilesUpTo = 99 } = {}) {
     if (+u.match(/arcgisonline.*\/tile\/(\d+)/)?.[1] > tilesUpTo) return r.fulfill({ status: 404 });
     if (u.includes('arcgisonline')) return r.fulfill({ contentType: 'image/png', body: PNG });
     if (google && u.includes('maps.googleapis.com')) return r.fulfill({ contentType: 'text/javascript', body: FAKE });
+    if (u.includes('services1.arcgis.com')) return r.fulfill({ json: u.includes('/query') ? roads : { editingInfo: { lastEditDate: Date.now() } }, headers: { 'access-control-allow-origin': '*' } });
     return r.abort();
   });
   if (state) await page.addInitScript(s => { if (!localStorage.sjrt01_state) localStorage.sjrt01_state = JSON.stringify(s); }, state);
@@ -188,7 +192,7 @@ test('browser', opts, async s => {
       await card.locator('[data-card=toggle]').click(); // redrawing the card keeps the section open
       assert.ok(await card.locator('[data-section=camps][open]').count());
       await card.locator('[data-card=park]').click();
-      await p.waitForFunction(() => +document.getElementById('zoomLevel').textContent === 11);
+      await p.waitForFunction(() => +document.getElementById('zoomLevel').textContent >= 10);
       await p.waitForTimeout(400);
       const pins = k => p.locator(`#leafletMap .spot.${k}`).count();
       assert.ok(await pins('gate') >= 3 && await pins('scenic') >= 4 && await pins('camp') >= 5);
@@ -254,6 +258,85 @@ test('browser', opts, async s => {
       assert.ok(await p.locator('#originDialog').isHidden());
       assert.equal(await text(p, '#originName'), '首爾');
     }),
+    s.test('the end is set from the header or a card, swapped, and turned back into a loop', async t => {
+      const p = await open(t);
+      const last = () => p.locator('#dayList .stop .nm').last().textContent(); // off-screen days have no innerText
+      assert.equal(await last(), '洛杉磯');
+      await p.click('#endBtn');
+      await p.fill('#originSearch', 'san francisco');
+      await p.keyboard.press('Enter');
+      assert.equal(await text(p, '#endName'), '舊金山');
+      assert.equal(await last(), '舊金山');
+      assert.equal(await p.locator('#leafletMap .pin.end').count(), 1);
+      await p.click('#tripTools [data-tool=swap]');
+      assert.equal(await text(p, '#originName'), '舊金山');
+      assert.equal(await last(), '洛杉磯');
+      await p.reload();
+      assert.equal(await text(p, '#endName'), '洛杉磯');
+      await p.click('#dayList [data-open=zion]');
+      await p.click('#card [data-card=end]');
+      assert.equal(await text(p, '#endName'), '錫安國家公園');
+      await p.click('#card [data-card=loop]');
+      assert.equal(await last(), '舊金山');
+      // an end across the ocean asks first
+      await p.click('#endBtn');
+      await p.fill('#originSearch', 'paris');
+      await p.keyboard.press('Enter');
+      assert.match(await text(p, '#originBody'), /只換終點/);
+      await p.keyboard.press('Escape');
+      assert.equal(await last(), '舊金山');
+    }),
+
+    s.test('a trip is planned from days, a must-visit and a radius', async t => {
+      const p = await open(t);
+      await p.click('[data-tool=plan]');
+      await p.click('[data-field=planVia]');
+      await p.fill('#originSearch', 'las vegas');
+      await p.keyboard.press('Enter');
+      const slide = (id, v) => p.$eval(id, (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+      await slide('#planDaysSlider', 4);
+      await slide('#planRadiusSlider', 275);
+      const wide = await text(p, '#planPreview');
+      assert.match(wide, /拉斯維加斯/);
+      assert.equal(await p.locator('#planPreview li').count(), 4);
+      await slide('#planRadiusSlider', 700);
+      assert.notEqual(await text(p, '#planPreview'), wide, 'the radius changes the stops');
+      await slide('#planDaysSlider', 1);
+      assert.ok(await p.isDisabled('#planApply'), 'Las Vegas and back does not fit in a day');
+      assert.match(await text(p, '#planSummary'), /光是開這段路/);
+      await p.click('#planSummary [data-days]');
+      await p.click('#planApply');
+      assert.equal(await text(p, '#originName'), '洛杉磯');
+      assert.ok(await p.locator('#dayList [data-open=lv]').count());
+      // one way: an end is needed first
+      await p.click('[data-tool=plan]');
+      await p.click('[data-shape=oneway]');
+      assert.ok(await p.isDisabled('#planApply'));
+      await p.click('[data-field=planEnd]');
+      await p.fill('#originSearch', 'san francisco');
+      await p.keyboard.press('Enter');
+      await slide('#planDaysSlider', 5);
+      await p.click('#planApply');
+      assert.equal(await text(p, '#endName'), '舊金山');
+    }),
+
+    s.test('a loop runs either way, with the timing problems of each', async t => {
+      const p = await open(t, { state: { startDate: '2099-07-02', departHour: 11 } });
+      const names = () => p.locator('#dayList .stop .nm').allTextContents();
+      const first = [...new Set(await names())];
+      assert.match(await text(p, '#tripTools .dir'), /時間不順[\s\S]*時間不順/);
+      await p.click('#tripTools [data-dir="1"]');
+      const second = [...new Set(await names())];
+      assert.equal(second[1], first.at(-1));
+      assert.ok(await p.locator('#dayList .tip.bad').count());
+      const problems = async () => +(await text(p, '#tripTools .dir [aria-pressed=true]')).match(/(\d+) 處/)?.[1] || 0;
+      const before = await problems();
+      await p.click('#tripTools [data-tool=timed]');
+      assert.ok(await problems() < before);
+      assert.match(await text(p, '#tripTools'), /已依開放時間/);
+      assert.match(await text(p, '#dayList .day-head'), /7月2日/);
+    }),
+
     s.test('trip and language survive a reload', async t => {
       const p = await open(t);
       await p.selectOption('#langSelect', 'ko');

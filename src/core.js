@@ -125,7 +125,8 @@ function createCore(DATA) {
     const straight = straightMiles(a, b);
     if (sea === 'flight') return { sea, miles: Math.round(straight), hours: straight / FLIGHT_MPH + FLIGHT_OVERHEAD_H };
     if (sea === 'ferry') return { sea, miles: Math.round(straight), hours: straight / FERRY_MPH + FERRY_OVERHEAD_H };
-    const miles = straight * ROAD_FACTOR;
+    const road = roadBetween(aId, bId);
+    const miles = road ? road.miles : straight * ROAD_FACTOR;
     return { sea: null, miles: Math.round(miles), hours: miles / ROAD_MPH };
   }
 
@@ -147,8 +148,103 @@ function createCore(DATA) {
     return flip(roads) + (note && !/[達下赴進接遊]|西行|上雪山| to /.test(note) ? ` (${flip(note)})` : '');
   }
 
-  // Preset corridor if there is one, otherwise a gentle bend that is only an estimate.
+  // ---------------------------------------------------------------- real roads
+  // Lines traced along a public road map: one for most corridors, and a network for every other pair.
+  const LINES = DATA.ROAD_LINES || { corridors: {}, roads: [] };
+  const ABROAD = 5; // a road through a third country counts as this many times longer
+  const network = new Map(); // junction or stop -> [{ to, miles, minutes, land, name, row, back }]
+  for (const row of LINES.roads) {
+    const [a, b, miles, minutes, land, name] = row.split(' ', 6);
+    const edge = { miles: +miles, minutes: +minutes, land, name: name === '-' ? '' : name.replace('_', ' '), row };
+    for (const [from, to, back] of [[a, b, false], [b, a, true]]) {
+      if (!network.has(from)) network.set(from, []);
+      network.get(from).push({ ...edge, to, back });
+    }
+  }
+  // Quickest way from one stop to every other, given the countries the trip may use. Kept for later calls.
+  const waysFrom = new Map();
+  function ways(from, lands) {
+    const key = `${from} ${lands.join()}`;
+    if (waysFrom.has(key)) return waysFrom.get(key);
+    const best = new Map([[from, { minutes: 0 }]]), heap = [[0, from]];
+    const push = item => {
+      let i = heap.push(item) - 1;
+      for (let up; i && heap[up = (i - 1) >> 1][0] > item[0]; i = up) heap[i] = heap[up];
+      heap[i] = item;
+    };
+    const pop = () => {
+      const top = heap[0], last = heap.pop(), n = heap.length;
+      if (n) {
+        let i = 0;
+        for (let k; (k = 2 * i + 1) < n; i = k) {
+          if (k + 1 < n && heap[k + 1][0] < heap[k][0]) k++;
+          if (heap[k][0] >= last[0]) break;
+          heap[i] = heap[k];
+        }
+        heap[i] = last;
+      }
+      return top;
+    };
+    while (heap.length) {
+      const [minutes, at] = pop();
+      if (minutes > best.get(at).minutes) continue;
+      for (const e of network.get(at) || []) {
+        const m = minutes + e.minutes * (e.land === '-' || lands.includes(e.land) ? 1 : ABROAD);
+        if (best.has(e.to) && best.get(e.to).minutes <= m) continue;
+        best.set(e.to, { minutes: m, from: at, edge: e });
+        push([m, e.to]);
+      }
+    }
+    waysFrom.set(key, best);
+    return best;
+  }
+  // { miles, names, pts() } along real roads, or null when the road map has no sensible way.
+  const roadsKnown = new Map();
+  function roadBetween(aId, bId) {
+    if (aId > bId) {
+      const r = roadBetween(bId, aId);
+      return r && { miles: r.miles, names: [...r.names].reverse(), pts: () => r.pts().reverse() };
+    }
+    const key = `${aId}|${bId}`;
+    if (!roadsKnown.has(key)) roadsKnown.set(key, findRoad(aId, bId));
+    return roadsKnown.get(key);
+  }
+  function findRoad(aId, bId) {
+    if (seaLegType(aId, bId)) return null;
+    const known = LINES.corridors[`${aId}|${bId}`], turned = LINES.corridors[`${bId}|${aId}`];
+    if (known || turned) {
+      const [miles, line] = (known || turned).split(' ');
+      return { miles: +miles, names: [], pts: () => known ? decodeLine(line, 1e4) : decodeLine(line, 1e4).reverse() };
+    }
+    if (corridor(aId, bId)) return null; // a corridor that could not be traced keeps its own line
+    const a = POIS[aId], b = POIS[bId];
+    const best = ways(aId, [countryOf(a), countryOf(b)]);
+    if (!best.has(bId)) return null;
+    const edges = [];
+    for (let at = bId; at !== aId; at = best.get(at).from) edges.unshift(best.get(at).edge);
+    const miles = edges.reduce((s, e) => s + e.miles, 0);
+    // Grand Canyon to Zion really is 250 miles round for 99 across; much more than that is a gap in the road map.
+    if (miles > straightMiles(a, b) * 5 + 40) return null;
+    const runs = [];
+    for (const e of edges) {
+      const last = runs[runs.length - 1];
+      if (last && last.name === e.name) last.miles += e.miles; else runs.push({ name: e.name, miles: e.miles });
+    }
+    let least = Math.max(8, miles * 0.08), names;
+    do {
+      names = runs.filter(r => r.name && r.miles >= least).map(r => r.name).filter((n, i, all) => n !== all[i - 1]);
+      least *= 1.3;
+    } while (names.length > 4);
+    return { miles, names, pts: () => edges.flatMap((e, i) => {
+      const pts = decodeLine(e.row.slice(e.row.lastIndexOf(' ') + 1), 1e4);
+      return (e.back ? pts.reverse() : pts).slice(i ? 1 : 0);
+    }) };
+  }
+
+  // The real road if it is known, then the preset corridor, otherwise a gentle bend that is only an estimate.
   function roadPath(aId, bId) {
+    const road = roadBetween(aId, bId);
+    if (road) return road.pts();
     const c = corridor(aId, bId);
     if (c) return c.pts;
     const a = POIS[aId], b = POIS[bId];
@@ -273,10 +369,10 @@ function createCore(DATA) {
     for (let i = 0; i < route.length - 1; i++) {
       const from = route[i], to = route[i + 1];
       const info = legInfo(from, to);
-      const c = info.sea ? null : corridor(from, to);
+      const c = info.sea ? null : corridor(from, to), road = info.sea ? null : roadBetween(from, to);
       const parts = !info.sea && info.hours > limit ? Math.max(Math.ceil(info.hours / limit), Math.round(info.hours / ideal)) : 1;
       for (let p = 0; p < parts; p++) {
-        legs.push({ from, to, sea: info.sea, hwy: c ? c.hwy : '', estimated: !info.sea && !c,
+        legs.push({ from, to, sea: info.sea, hwy: c ? c.hwy : road ? road.names.join(' ➔ ') : '', estimated: !info.sea && !c && !road,
           miles: parts > 1 ? Math.round(info.miles / parts) : info.miles, hours: info.hours / parts,
           part: p + 1, parts, fracFrom: p / parts, fracTo: (p + 1) / parts });
       }
@@ -463,6 +559,47 @@ function createCore(DATA) {
     return { ...best, extraHours: drive(best) - start };
   }
 
+  // ---------------------------------------------------------------- roads inside parks
+  // A closure is stored as the yearly period from MM-DD to MM-DD, which may run over New Year.
+  // Returns the period that covers this day, or else the next one.
+  function roadSpan(road, day) {
+    if (road.from === '01-01' && road.to === '12-31') return { shut: !road.year || new Date(day).getUTCFullYear() === road.year, allYear: true };
+    const over = road.from > road.to, y = new Date(day).getUTCFullYear();
+    for (const start of road.year ? [road.year] : [y - 1, y, y + 1]) {
+      const from = utcDay(`${start}-${road.from}`), to = utcDay(`${start + over}-${road.to}`);
+      if (day <= to) return { shut: day >= from, from, to };
+    }
+    return { shut: false }; // one-off work that is finished
+  }
+  // Google's encoded polyline format, five decimals.
+  function decodeLine(text, scale = 1e5) {
+    const pts = [];
+    let i = 0, lat = 0, lon = 0;
+    const next = () => {
+      let shift = 0, value = 0, c;
+      do { c = text.charCodeAt(i++) - 63; value |= (c & 31) << shift; shift += 5; } while (c >= 32);
+      return value & 1 ? ~(value >> 1) : value >> 1;
+    };
+    while (i < text.length) pts.push([(lat += next()) / scale, (lon += next()) / scale]);
+    return pts;
+  }
+
+  // True when two lines share a stretch: at least three points of one lie within 60 m of the other.
+  function sharesRoad(line, other) {
+    const k = Math.cos(line[0][0] * Math.PI / 180) * 111320, flat = ([lat, lon]) => [lon * k, lat * 111320];
+    const b = other.map(flat);
+    let near = 0;
+    for (const p of line.map(flat)) {
+      for (let i = 1; i < b.length; i++) {
+        const dx = b[i][0] - b[i - 1][0], dy = b[i][1] - b[i - 1][1], n = dx * dx + dy * dy;
+        const u = n ? Math.max(0, Math.min(1, ((p[0] - b[i - 1][0]) * dx + (p[1] - b[i - 1][1]) * dy) / n)) : 0;
+        if (Math.hypot(p[0] - b[i - 1][0] - u * dx, p[1] - b[i - 1][1] - u * dy) < 60) { near++; break; }
+      }
+      if (near >= 3) return true;
+    }
+    return false;
+  }
+
   // ---------------------------------------------------------------- choosing stops
   function poisInStates(states) {
     const all = Object.values(POIS);
@@ -547,12 +684,14 @@ function createCore(DATA) {
     };
     const fits = plan => plan.days.length <= days && plan.days.every(d => d.legs.length < 2 ||
       (d.legs.length <= DAY_STOPS && d.driveHours + d.seaHours + d.legs.length * STOP_HOURS <= opts.idealHours + DAY_EXTRA));
-    // A loop with nowhere in particular to go first picks its far point, so a wider radius is a longer trip.
-    if (end === origin && !stops.length) {
-      const away = p => straightMiles(POIS[origin], p);
-      for (const band of [0.65, 0.45, 0.25]) {
-        const far = pool.filter(p => away(p) >= opts.radius * band && 2 * hop(origin, p.id) <= 0.75 * days * opts.idealHours && fits(build([p.id], days)))
-          .sort((a, b) => worth(b) - worth(a) || away(b) - away(a))[0];
+    // A loop first picks its far point, so a wider radius is a longer trip. With a must-visit place, the far point lies beyond it.
+    if (end === origin) {
+      const away = p => straightMiles(POIS[origin], p), via = stops.length ? POIS[stops[0]] : null;
+      const round = p => hop(origin, via ? via.id : p.id) + (via ? hop(via.id, p.id) : 0) + hop(p.id, origin);
+      for (const band of [0.65, 0.55, 0.45, 0.35, 0.25]) {
+        if (via && opts.radius * band < away(via) * 1.1) break;
+        const far = pool.filter(p => away(p) >= opts.radius * band && round(p) <= 0.75 * days * opts.idealHours && fits(build([...stops, p.id], days)))
+          .sort((a, b) => (via ? worth(b) / round(b) - worth(a) / round(a) : 0) || worth(b) - worth(a) || away(b) - away(a))[0];
         if (!far) continue;
         stops.push(far.id);
         pool = pool.filter(p => p !== far);
@@ -570,7 +709,7 @@ function createCore(DATA) {
     }
     // Of the two ways round a loop, take the one that meets fewer closed gates and rush hours.
     const plan = build(stops, days), back = end === origin && stops.length > 1 && buildItinerary({ ...opts, days, route: [...plan.route].reverse() });
-    const reverse = !!back && clock(back, opts).score < clock(plan, opts).score;
+    const reverse = !!back && fits(back) && clock(back, opts).score < clock(plan, opts).score;
     return { stops, minDays, reverse, ...(reverse ? back : plan) };
   }
   // Within `miles` of the straight line from a to b, and not a drive back past either end.
@@ -592,7 +731,7 @@ function createCore(DATA) {
 
   return {
     REGION_PRESETS, continentOf, countryOf, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
-    legInfo, corridor, roadPath, slicePath, seaPaths, optimizeRoute, buildItinerary, planTrip, clock, retime, reverseHwy, visitHours, sunTime, poisInStates,
+    legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, optimizeRoute, buildItinerary, planTrip, clock, retime, reverseHwy, visitHours, sunTime, roadSpan, decodeLine, sharesRoad, poisInStates,
     presetStops, nearbyIds, autoSelect, scoreTier
   };
 }

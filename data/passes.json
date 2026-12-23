@@ -1,0 +1,1328 @@
+{
+ "checked": "2026-12-23",
+ "atb": {
+  "resident": 80,
+  "nonresident": 250,
+  "year": 2026,
+  "url": "https://www.nps.gov/planyourvisit/passes.htm",
+  "sources": [
+   {
+    "title": "U.S. Department of the Interior, November 2025",
+    "url": "https://www.doi.gov/node/64056"
+   },
+   {
+    "title": "NPS Nonresident Fees",
+    "url": "https://www.nps.gov/aboutus/nonresident-fees.htm"
+   }
+  ]
+ },
+ "passes": {
+  "parkscan": {
+   "name": "Parks Canada Discovery Pass",
+   "price": "CA$83.50 成人／CA$71.50 65 歲以上／CA$167.50 家庭或同車最多 7 人，效期 12 個月",
+   "covers": "可進入 80 多處 Parks Canada 國家公園與國家史蹟；只抵入園費，17 歲以下本來就免費。",
+   "url": "https://parks.canada.ca/voyage-travel/admission"
+  },
+  "canadastrong": {
+   "name": "Canada Strong Pass（2027 夏季免費入園）",
+   "price": "免費，2027/6/18–9/6",
+   "covers": "只限加拿大公民與永久居民，不必申請即可免費進入 Parks Canada 管理的地點；外國旅客照常付費。",
+   "url": "https://parks.canada.ca/voyage-travel/conseils-tips/choisis-canada-choose/admission"
+  },
+  "parkscan_single": {
+   "name": "Parks Canada single-location annual or seasonal pass",
+   "price": "成人 CA$60.50（年票）或 CA$48.25（Fundy、Cape Breton 季票）",
+   "covers": "只在購票的那一座國家公園有效，抵一年或一季的入園費。",
+   "url": "https://parks.canada.ca/voyage-travel/admission"
+  },
+  "ca_explorer": {
+   "name": "California Explorer Vehicle Day Use Annual Pass",
+   "price": "US$195 a year",
+   "covers": "一輛車進入 134 座加州州立公園的日間停車入園費。",
+   "url": "https://www.parks.ca.gov/?page_id=1049"
+  },
+  "ca_poppy": {
+   "name": "Golden Poppy Vehicle Day Use Annual Pass",
+   "price": "US$125 a year",
+   "covers": "一輛車進入 112 座加州州立公園的日間停車入園費。",
+   "url": "https://www.parks.ca.gov/?page_id=1049"
+  },
+  "ca_tahoe": {
+   "name": "California State Parks Tahoe Regional Annual Pass",
+   "price": "US$75 a year",
+   "covers": "一輛車進入太浩湖一帶的加州州立公園，含 Emerald Bay 與 D.L. Bliss。",
+   "url": "https://www.parks.ca.gov/?page_id=1049"
+  },
+  "pfeiffer_pmc": {
+   "name": "Parks Management Company Annual Pass（Pfeiffer Beach）",
+   "price": "US$50 a year",
+   "covers": "抵 Pfeiffer Beach 的日間停車費；聯邦年票在此不適用。",
+   "url": "https://www.fs.usda.gov/r05/lospadres/recreation/pfeiffer-beach-day-use",
+   "unread": true
+  },
+  "nv_dayuse": {
+   "name": "Nevada State Parks Annual Day Use Permit",
+   "price": "US$100 a year",
+   "covers": "12 個月內免付所有內華達州立公園的入園費；露營、遊艇與特殊活動另計。",
+   "url": "https://parks.nv.gov/fees/annual-permits"
+  },
+  "rrc_annual": {
+   "name": "Red Rock Canyon NCA Annual Support Pass",
+   "price": "US$50 a year",
+   "covers": "抵 Red Rock Canyon 景觀道一年的入場費，預約時段仍要另訂。",
+   "url": "https://www.blm.gov/programs/national-conservation-lands/nevada/red-rock-canyon-national-conservation-area/planning-your-visit"
+  },
+  "or_parking": {
+   "name": "Oregon State Parks 12-month parking permit",
+   "price": "2027 數位版 US$60（州民）／US$75（州外），實體吊牌另加 US$10",
+   "covers": "抵奧勒岡收費州立公園 12 個月的日間停車費。",
+   "url": "https://stateparks.oregon.gov/index.cfm?do=visit.parking"
+  },
+  "shoshone_season": {
+   "name": "Shoshone Falls / Dierkes Lake season pass",
+   "price": "US$25 a season（2026）",
+   "covers": "抵 Shoshone Falls 與 Dierkes Lake 一季的車輛入場費。",
+   "url": "https://www.tfid.org/309/Shoshone-Falls"
+  },
+  "maroon_season": {
+   "name": "Maroon Bells vehicle season pass",
+   "price": "2026 為 US$25；2027 郡政府提案 US$75，未見定案",
+   "covers": "一輛車一季的日間入場費；停車預約仍要另訂。",
+   "url": "https://pitkincounty.com/DocumentCenter/View/36585/Ordinance"
+  },
+  "ny_empire": {
+   "name": "New York State Empire Pass",
+   "price": "US$80（2027 年度，有效至 2027/12/31）",
+   "covers": "抵多數紐約州立公園的日間車輛入園費，一次限一輛車。",
+   "url": "https://parks.ny.gov/visit/passes/empire-pass"
+  },
+  "vt_vehicle": {
+   "name": "Vermont State Parks Vehicle Season Pass",
+   "price": "US$105 a season（2026 所列）",
+   "covers": "一輛車最多 8 人，一季內不限次數進入佛蒙特州立公園日間區。",
+   "url": "https://www.vtstateparks.com/fees",
+   "unread": true
+  },
+  "vt_individual": {
+   "name": "Vermont State Parks Individual Season Pass",
+   "price": "US$40 a season（2026 所列）",
+   "covers": "一人一季內不限次數進入佛蒙特州立公園日間區。",
+   "url": "https://www.vtstateparks.com/fees",
+   "unread": true
+  },
+  "wmnf_annual": {
+   "name": "White Mountain National Forest Annual Recreation Pass",
+   "price": "US$30 a year（一輛車）／US$40（同戶兩輛車），訂購單未標日期",
+   "covers": "抵白山國家森林收費日間停車點；民間代管的地點除外。",
+   "url": "https://www.fs.usda.gov/r09/whitemountain/passes",
+   "unread": true
+  },
+  "on_annual": {
+   "name": "Ontario Parks Annual Vehicle Permit",
+   "price": "CA$111.87 含稅（2027）；夏季版 CA$84.75",
+   "covers": "一輛車在安大略各省立公園日間入園不限次數，但客滿時不保證能進。",
+   "url": "https://www.ontarioparks.ca/fees/dayuse/2027"
+  },
+  "qc_sepaq": {
+   "name": "Sépaq Parcs Québec annual card (network)",
+   "price": "約 CA$93 成人（2026，官網搜尋結果所示，另一頁寫 CA$86）",
+   "covers": "12 個月內進入所有魁北克省國家公園；17 歲以下免費。",
+   "url": "https://www.sepaq.com/en/reservation/national-parks/annual-card?type=reseau",
+   "unread": true
+  },
+  "niagara_parking": {
+   "name": "Niagara Parks All Lot Annual Parking Pass",
+   "price": "CA$50（2027，有效至 2027/12/31）",
+   "covers": "只賣給安大略居民；可停幾乎所有 Niagara Parks 停車場，同戶最多兩輛車，租來的車不能用。",
+   "url": "https://www.niagaraparks.com/parking-and-transportation/annual-parking-pass/"
+  },
+  "niagara_attraction": {
+   "name": "Niagara Parks Annual Pass",
+   "price": "CA$209 成人／CA$140 兒童（3–12 歲）",
+   "covers": "一年內不限次數進入 Niagara Parks 各景點並搭 WEGO 公車；停車不在包含項目內。",
+   "url": "https://www.niagaraparks.com/annual-pass/"
+  },
+  "ab_history": {
+   "name": "Experience Alberta's History Annual Pass",
+   "price": "CA$55 成人／CA$125 家庭，效期一年",
+   "covers": "亞伯達省營博物館與史蹟一年不限次數的一般門票，含 Royal Tyrrell Museum。",
+   "url": "https://www.alberta.ca/historic-sites-museums"
+  },
+  "tasHoliday": {
+   "name": "Holiday Pass (Parks and Wildlife Service Tasmania)",
+   "price": "A$98.35 per vehicle, or A$49.20 per person, up to 2 months (from 1 July 2026)",
+   "covers": "塔斯馬尼亞所有國家公園，一車最多8人、最長兩個月，不含搖籃山接駁車。",
+   "url": "https://parks.tas.gov.au/explore-our-parks/know-before-you-go/park-passes-and-entry-fees",
+   "unread": true
+  },
+  "tasAnnual": {
+   "name": "Annual All Parks Pass (Parks and Wildlife Service Tasmania)",
+   "price": "A$104.75 a year (from 1 July 2026)",
+   "covers": "塔斯馬尼亞所有國家公園，一年內不限次數，一車最多8人，不含搖籃山接駁車。",
+   "url": "https://parks.tas.gov.au/explore-our-parks/know-before-you-go/park-passes-and-entry-fees",
+   "unread": true
+  },
+  "uluruAnnual": {
+   "name": "Uluru-Kata Tjuta National Park annual pass",
+   "price": "A$50 a year",
+   "covers": "一名成人一年內進出烏魯魯與卡塔丘塔國家公園，只限這一座公園。",
+   "url": "https://uluru.gov.au/plan/passes/"
+  },
+  "waHoliday": {
+   "name": "Holiday Pass (Parks and Wildlife Service WA)",
+   "price": "A$32 for 5 days, A$52 for 14 days, A$72 for 4 weeks",
+   "covers": "西澳所有收入園費的公園，一車最多12人，不含露營與部分洞穴等景點。",
+   "url": "https://shop.dbca.wa.gov.au/products/holiday-pass"
+  },
+  "waAnnual": {
+   "name": "All Parks Pass (Parks and Wildlife Service WA)",
+   "price": "A$135 a year",
+   "covers": "西澳所有收入園費的公園，一車最多12人、一年有效，租車也能登記，不含露營與部分洞穴等景點。",
+   "url": "https://shop.dbca.wa.gov.au/products/all-parks-pass"
+  },
+  "docParking": {
+   "name": "DOC annual general parking permit",
+   "price": "NZ$60 a year",
+   "covers": "一輛車在一處指定的紐西蘭保育部（DOC）停車場一年內不限次停車，只管停車、不能過夜。",
+   "url": "https://www.doc.govt.nz/paid-parking"
+  },
+  "wildCard": {
+   "name": "SANParks Wild Card, International All Parks Cluster",
+   "price": "R5,265 individual, R8,225 couple, R9,840 family, valid 365 days",
+   "covers": "外籍旅客一年內免付南非80多處公園與保護區的每日保育費，包括桌山國家公園收費點。",
+   "url": "https://www.sanparks.org/rewards/wild-card/types-pricing",
+   "unread": true
+  },
+  "jordanPass": {
+   "name": "Jordan Pass",
+   "price": "JOD 70 (1 day in Petra), 75 (2 days), 80 (3 days)",
+   "covers": "佩特拉、瓦迪拉姆、傑拉什等40多處景點；入境前買好並住滿兩晚，可免觀光簽證費。",
+   "url": "https://www.jordanpass.jo/Contents/Prices.aspx"
+  },
+  "passionMonuments": {
+   "name": "Passion Monuments (Centre des monuments nationaux)",
+   "price": "from €49 a year",
+   "covers": "26歲以上個人一年內不限次進入法國80多處國家古蹟，包括聖米歇爾山修道院。",
+   "url": "https://www.monuments-nationaux.fr/en/passion-monuments-membership",
+   "unread": true
+  },
+  "passionMsm": {
+   "name": "Passion monuments - Abbaye du Mont-Saint-Michel",
+   "price": "€29 solo, €50 duo, 365 days (price in an October 2025 document)",
+   "covers": "只限聖米歇爾山修道院，一年內不限次白天自由參觀，不必預約。",
+   "url": "https://abbaye-mont-saint-michel.monuments-nationaux.fr/content/download/9918893/file/Passion%20monuments%20abbaye%20MSM_FAQ.pdf?version=3&inLanguage=fre-FR"
+  },
+  "granadaCard": {
+   "name": "Granada Card (48h / 72h)",
+   "price": "€55 for 48h, €60 for 72h (from 13 November 2025)",
+   "covers": "阿爾罕布拉宮日間一般門票，包括納塞瑞斯宮，加上格拉納達市區多處古蹟。",
+   "url": "https://turismo.granada.org/en/what-does-granada-card-include-types-and-prices",
+   "unread": true
+  },
+  "bavariaAnnual": {
+   "name": "Bavarian Palace Administration annual season ticket (Jahreskarte)",
+   "price": "€55 single, €100 family or partners, one year from first visit",
+   "covers": "巴伐利亞邦所屬的城堡與宮殿一年內不限次參觀，包括新天鵝堡。",
+   "url": "https://www.schloesser.bayern.de/englisch/palace/objects/jahresk.htm"
+  },
+  "bavaria14": {
+   "name": "Bavarian Palace Administration 14-day ticket (Mehrtagesticket)",
+   "price": "€40 single, €80 family or partners",
+   "covers": "從第一次參觀起14天內，可進巴伐利亞邦所屬的城堡與宮殿，包括新天鵝堡。",
+   "url": "https://www.schloesser.bayern.de/englisch/palace/objects/jahresk.htm"
+  },
+  "jungfrauPass": {
+   "name": "Jungfrau Travel Pass",
+   "price": "CHF 220 for 3 days to CHF 355 for 8 days (13 Dec 2026 to 11 Nov 2027)",
+   "covers": "少女峰地區鐵路、纜車與巴士連續3至8天不限次搭乘，最後一段上少女峰站要另購票。",
+   "url": "https://www.jungfrau.ch/en-gb/specials-and-offers/jungfrau-travel-pass/"
+  },
+  "peakPass": {
+   "name": "Zermatt Peak Pass",
+   "price": "from CHF 190 (sold for dates to 30 April 2027)",
+   "covers": "連續數日不限次搭策馬特登山鐵路與纜車，包括Gornergrat與馬特洪峰冰川天堂。",
+   "url": "https://zermatt.swiss/en/p/peak-pass-01tVj000004sMjEIAU"
+  },
+  "mbMultipass": {
+   "name": "MONT BLANC MultiPass (summer)",
+   "price": "2026: from €95.60 for 1 day, from €113 for 3 days, €533 season",
+   "covers": "夏季不限次搭霞慕尼谷地主要纜車與登山火車，包括南針峰與蒙坦維冰海。",
+   "url": "https://www.montblancnaturalresort.com/en/ticketing/montblanc-multipass"
+  },
+  "superSummer": {
+   "name": "Dolomiti Supersummer Card",
+   "price": "2026: €67 day, €145 for 3 days in 4, €185 for 5 days in 7, €415 season",
+   "covers": "夏季搭乘多洛米蒂約130條纜車與吊椅，可帶腳踏車。",
+   "url": "https://www.valgardena.it/en/summer-holidays-dolomites/mobility-val-gardena/dolomiti-supersummer-card/"
+  },
+  "cinqueTrek": {
+   "name": "Cinque Terre Trekking Card",
+   "price": "€10 for 1 day, €17 for 2, €23.50 for 3 (peak days €15, €26.70, €37.50)",
+   "covers": "收費的藍色步道、愛之路與村內巴士，不含火車。",
+   "url": "https://www.parconazionale5terre.it/page.php?id=157"
+  },
+  "cinqueTrain": {
+   "name": "Cinque Terre Treno MS Card",
+   "price": "2026 season: €22 to €35 for 1 day; €17.30 from 2 November to 31 December 2026",
+   "covers": "步道卡的全部內容，加上Levanto到La Spezia之間二等區間車不限次搭乘。",
+   "url": "https://www.parconazionale5terre.it/page.php?id=158"
+  },
+  "argAnual": {
+   "name": "Pase Anual, Parques Nacionales Argentina",
+   "price": "ARS 300,000 a year (from 1 June 2026)",
+   "covers": "阿根廷所有國家公園12個月內不限次入園，不論居住地都能買。",
+   "url": "https://www.argentina.gob.ar/parquesnacionales/tarifas"
+  },
+  "argFlexi": {
+   "name": "Flexipass, Parques Nacionales Argentina",
+   "price": "General rate: Iguazú ARS 120,000 (3 days) / 210,000 (7 days); Los Glaciares ARS 100,000 / 175,500",
+   "covers": "同一座阿根廷國家公園的3日或7日票。",
+   "url": "https://www.argentina.gob.ar/parquesnacionales/tarifas"
+  },
+  "angkorPass": {
+   "name": "Angkor Pass (3-day / 7-day)",
+   "price": "US$62 for 3 days, US$72 for 7 days",
+   "covers": "吳哥遺址公園50多座寺廟；3日票10天內、7日票30天內用完。",
+   "url": "https://www.angkorenterprise.gov.kh/en/available-tickets"
+  }
+ },
+ "stops": {
+  "gc": {
+   "atb": "yes",
+   "park": "grca",
+   "car": 35,
+   "own": 70,
+   "nonresident": 100,
+   "url": "https://www.nps.gov/grca/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "zion": {
+   "atb": "yes",
+   "park": "zion",
+   "car": 35,
+   "own": 70,
+   "nonresident": 100,
+   "url": "https://www.nps.gov/zion/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "bryce": {
+   "atb": "yes",
+   "park": "brca",
+   "car": 35,
+   "own": 70,
+   "nonresident": 100,
+   "url": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "arches": {
+   "atb": "yes",
+   "park": "arch",
+   "car": 30,
+   "own": 55,
+   "url": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "canyonlands": {
+   "atb": "yes",
+   "park": "cany",
+   "car": 30,
+   "own": 55,
+   "url": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "capitolreef": {
+   "atb": "yes",
+   "park": "care",
+   "car": 20,
+   "own": 35,
+   "url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "petrified": {
+   "atb": "yes",
+   "park": "pefo",
+   "car": 25,
+   "own": 45,
+   "url": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "saguaro": {
+   "atb": "yes",
+   "park": "sagu",
+   "car": 25,
+   "own": 45,
+   "url": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "greatbasin": {
+   "atb": "free",
+   "park": "grba",
+   "note": "入園免費；雷曼洞穴導覽另外買票",
+   "url": "https://www.nps.gov/grba/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "jt": {
+   "atb": "yes",
+   "park": "jotr",
+   "car": 30,
+   "own": 55,
+   "url": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "dv": {
+   "atb": "yes",
+   "park": "deva",
+   "car": 30,
+   "own": 55,
+   "url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "yose": {
+   "atb": "yes",
+   "park": "yose",
+   "car": 35,
+   "own": 70,
+   "nonresident": 100,
+   "url": "https://www.nps.gov/yose/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "seq": {
+   "atb": "yes",
+   "park": "seki",
+   "car": 35,
+   "own": 70,
+   "nonresident": 100,
+   "url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "kings": {
+   "atb": "yes",
+   "park": "seki",
+   "car": 35,
+   "own": 70,
+   "nonresident": 100,
+   "url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "pinnacles": {
+   "atb": "yes",
+   "park": "pinn",
+   "car": 30,
+   "own": 55,
+   "url": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "redwood": {
+   "atb": "part",
+   "park": "redw",
+   "note": "國家公園和州立公園的道路都免費；部分日間區收費，聯邦年票和加州州立公園年票都可抵",
+   "url": "https://www.nps.gov/redw/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "lassen": {
+   "atb": "yes",
+   "park": "lavo",
+   "car": 30,
+   "own": 55,
+   "note": "冬季每車 US$10",
+   "url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "craterlake": {
+   "atb": "yes",
+   "park": "crla",
+   "car": 30,
+   "own": 55,
+   "note": "冬季每車 US$20；本園年票也能用於 Lassen、Lava Beds 與 Whiskeytown",
+   "url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "olympic": {
+   "atb": "yes",
+   "park": "olym",
+   "car": 30,
+   "own": 55,
+   "url": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "rainier": {
+   "atb": "yes",
+   "park": "mora",
+   "car": 30,
+   "own": 55,
+   "url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "northcascades": {
+   "atb": "free",
+   "park": "noca",
+   "note": "入園免費，用不到年票",
+   "url": "https://www.nps.gov/noca/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "cratersmoon": {
+   "atb": "yes",
+   "park": "crmo",
+   "car": 20,
+   "own": 35,
+   "url": "https://www.nps.gov/crmo/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "glacier": {
+   "atb": "yes",
+   "park": "glac",
+   "car": 35,
+   "own": 70,
+   "nonresident": 100,
+   "url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "yellowstone": {
+   "atb": "yes",
+   "park": "yell",
+   "car": 35,
+   "own": 70,
+   "nonresident": 100,
+   "url": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "grandteton": {
+   "atb": "yes",
+   "park": "grte",
+   "car": 35,
+   "own": 70,
+   "nonresident": 100,
+   "url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "devilstower": {
+   "atb": "yes",
+   "park": "deto",
+   "car": 25,
+   "own": 45,
+   "url": "https://www.nps.gov/deto/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "rmnp": {
+   "atb": "yes",
+   "park": "romo",
+   "car": 35,
+   "own": 70,
+   "nonresident": 100,
+   "note": "一日票每車 US$30、七日票 US$35；限時入園另外預約",
+   "url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "mesaverde": {
+   "atb": "yes",
+   "park": "meve",
+   "car": 30,
+   "own": 55,
+   "note": "冬季每車 US$20；懸崖居所導覽另外買票",
+   "url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "greatsanddunes": {
+   "atb": "yes",
+   "park": "grsa",
+   "car": 25,
+   "own": 45,
+   "url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "blackcanyon": {
+   "atb": "yes",
+   "park": "blca",
+   "car": 30,
+   "own": 55,
+   "url": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "whitesands": {
+   "atb": "yes",
+   "park": "whsa",
+   "car": 25,
+   "own": 45,
+   "url": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "carlsbad": {
+   "atb": "yes",
+   "park": "cave",
+   "person": 15,
+   "note": "每人收費；另外要先訂進洞時段（US$1），年票不能抵",
+   "url": "https://www.nps.gov/cave/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "bigbend": {
+   "atb": "yes",
+   "park": "bibe",
+   "car": 30,
+   "own": 55,
+   "url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "badlands": {
+   "atb": "yes",
+   "park": "badl",
+   "car": 30,
+   "own": 55,
+   "url": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "windcave": {
+   "atb": "free",
+   "park": "wica",
+   "note": "風洞入園免費，洞穴導覽另外買票，聯邦年票不能抵；拉什莫爾山停車每車 US$10，也不能抵",
+   "url": "https://www.nps.gov/wica/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "theodoreroosevelt": {
+   "atb": "yes",
+   "park": "thro",
+   "car": 30,
+   "own": 55,
+   "url": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "stlouis": {
+   "atb": "part",
+   "park": "jeff",
+   "note": "進博物館免費；搭電車登頂或看電影的票含 US$3 入園費，持聯邦年票可免這 US$3",
+   "url": "https://www.nps.gov/jeff/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "cleveland": {
+   "atb": "free",
+   "park": "cuva",
+   "note": "入園免費，用不到年票",
+   "url": "https://www.nps.gov/cuva/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "hotsprings": {
+   "atb": "free",
+   "park": "hosp",
+   "note": "入園免費，用不到年票",
+   "url": "https://www.nps.gov/hosp/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "smokies": {
+   "atb": "no",
+   "park": "grsm",
+   "note": "不收入園費，但停車超過 15 分鐘要買停車證；聯邦年票不能抵，也沒有折扣",
+   "url": "https://www.nps.gov/grsm/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "mammothcave": {
+   "atb": "free",
+   "park": "maca",
+   "note": "入園免費；洞穴導覽另外買票，一般年票不能抵，Senior 與 Access 年票持卡人半價",
+   "url": "https://www.nps.gov/maca/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "newrivergorge": {
+   "atb": "free",
+   "park": "neri",
+   "note": "入園免費，用不到年票",
+   "url": "https://www.nps.gov/neri/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "shenandoah": {
+   "atb": "yes",
+   "park": "shen",
+   "car": 30,
+   "own": 55,
+   "url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "congaree": {
+   "atb": "free",
+   "park": "cong",
+   "note": "入園免費，用不到年票",
+   "url": "https://www.nps.gov/cong/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "everglades": {
+   "atb": "yes",
+   "park": "ever",
+   "car": 35,
+   "own": 70,
+   "nonresident": 100,
+   "url": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "acadia": {
+   "atb": "yes",
+   "park": "acad",
+   "car": 35,
+   "own": 70,
+   "nonresident": 100,
+   "note": "夏季開車上 Cadillac 山頂要另訂時段（每車 US$6），年票不能抵",
+   "url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "denali": {
+   "atb": "yes",
+   "park": "dena",
+   "person": 15,
+   "own": 45,
+   "note": "年票可抵持卡人和同行最多 3 位成人；園內巴士票另外買",
+   "url": "https://www.nps.gov/dena/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "glacierbay": {
+   "atb": "free",
+   "park": "glba",
+   "note": "入園免費，用不到年票",
+   "url": "https://www.nps.gov/glba/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "haleakala": {
+   "atb": "yes",
+   "park": "hale",
+   "car": 30,
+   "own": 55,
+   "note": "看日出要另訂時段（US$1），年票不能抵；夏威夷三園年票在這裡也能用",
+   "url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "hawaiivolcanoes": {
+   "atb": "yes",
+   "park": "havo",
+   "car": 30,
+   "note": "夏威夷三園年票可用於火山、哈雷阿卡拉與避難之城三處",
+   "url": "https://www.nps.gov/havo/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "asheville": {
+   "atb": "free",
+   "park": "blri",
+   "note": "藍嶺大道免費；露營另外付費",
+   "url": "https://www.nps.gov/blri/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "kenaifjords": {
+   "atb": "free",
+   "park": "kefj",
+   "note": "入園免費，用不到年票",
+   "url": "https://www.nps.gov/kefj/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "keywest": {
+   "atb": "yes",
+   "park": "drto",
+   "person": 15,
+   "note": "年票抵的是海龜國家公園（Dry Tortugas）；過去的渡輪或水上飛機另外買票",
+   "url": "https://www.nps.gov/drto/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "hb": {
+   "atb": "no",
+   "note": "市府停車場，每車 US$10、機車 US$5，不收國家公園年票",
+   "url": "https://horseshoebend.co/",
+   "title": "Horseshoe Bend | Official Site",
+   "more": [
+    "https://www.nps.gov/glca/planyourvisit/horseshoe-bend.htm"
+   ]
+  },
+  "ac": {
+   "atb": "no",
+   "note": "部落公園，不收國家公園年票；門票每人 US$15，另須參加導覽團（團費另計）",
+   "url": "https://navajonationparks.org/guided-tour-operators/",
+   "title": "Guided Tours in Navajo Nation | Navajo Nation Parks & Recreation",
+   "more": [
+    "https://navajonationparks.org/tribal-parks/lake-powell/"
+   ]
+  },
+  "mv": {
+   "atb": "no",
+   "note": "部落公園，不收國家公園年票；每人每日 US$10，每車另收 US$15",
+   "url": "https://navajonationparks.org/entry-fee/",
+   "title": "Monument Valley Entry Fee | Navajo Nation Parks & Recreation",
+   "more": [
+    "https://navajonationparks.org/tribal-parks/monument-valley/"
+   ]
+  },
+  "fourcorners": {
+   "atb": "no",
+   "note": "部落公園，不收國家公園年票；官網列每人每處 US$8，以現場公告為準",
+   "url": "https://navajonationparks.org/entry-fee/",
+   "title": "Monument Valley Entry Fee | Navajo Nation Parks & Recreation"
+  },
+  "vof": {
+   "atb": "no",
+   "passes": [
+    "nv_dayuse"
+   ],
+   "note": "州立公園，聯邦年票不適用；每車 US$15（內華達車牌 US$10）",
+   "url": "https://parks.nv.gov/parks/valley-of-fire",
+   "title": "Valley of Fire State Park | State Parks",
+   "more": [
+    "https://store.usgs.gov/frequent-questions"
+   ]
+  },
+  "rrc": {
+   "atb": "yes",
+   "passes": [
+    "rrc_annual"
+   ],
+   "note": "聯邦年票可抵每車 US$20 入場費；10/1–5/31 的 8–17 時仍須另外預約時段",
+   "url": "https://www.recreation.gov/timed-entry/10075177",
+   "title": "Red Rock Canyon Scenic Drive Timed Entry - Recreation.gov",
+   "more": [
+    "https://www.blm.gov/programs/national-conservation-lands/nevada/red-rock-canyon-national-conservation-area/planning-your-visit"
+   ],
+   "car": 20
+  },
+  "hoover": {
+   "atb": "no",
+   "note": "不收聯邦年票；車庫停車 US$10、遊客中心 US$15、導覽 US$25 或 40",
+   "url": "https://www.usbr.gov/lc/hooverdam/service/index.html",
+   "title": "Hoover Dam | Bureau of Reclamation"
+  },
+  "bonn": {
+   "atb": "free",
+   "note": "平常參觀免費，用不到年票；賽事期間深入鹽灘可能要付賽事門票",
+   "url": "https://www.blm.gov/visit/bonneville-salt-flats",
+   "title": "Bonneville Salt Flats Special Recreation Management Area (SRMA) - Utah | Bureau of Land Management"
+  },
+  "bigsur": {
+   "atb": "no",
+   "passes": [
+    "ca_explorer",
+    "ca_poppy",
+    "pfeiffer_pmc"
+   ],
+   "unread": true,
+   "note": "州立公園每車 US$10，聯邦年票不適用；Pfeiffer Beach 民營，US$15，也不收",
+   "url": "https://www.parks.ca.gov/?page_id=29838",
+   "title": "FEES and INFORMATION for Big Sur State Parks | California State Parks",
+   "more": [
+    "https://www.fs.usda.gov/r05/lospadres/recreation/pfeiffer-beach-day-use",
+    "https://store.usgs.gov/frequent-questions"
+   ]
+  },
+  "tahoe": {
+   "atb": "no",
+   "passes": [
+    "ca_explorer",
+    "ca_poppy",
+    "ca_tahoe"
+   ],
+   "note": "不收聯邦年票；每車每日 US$10，Emerald Bay 可付 US$3 停 1 小時",
+   "url": "https://www.parks.ca.gov/?page_id=506",
+   "title": "Emerald Bay State Park",
+   "more": [
+    "https://www.parks.ca.gov/?page_id=505"
+   ]
+  },
+  "multnomah": {
+   "atb": "unknown",
+   "unread": true,
+   "note": "夏季 9–18 時停 I-84 停車場須先訂時段許可（US$2）；查不到年票能否抵",
+   "url": "https://www.recreation.gov/timed-entry/10089144",
+   "title": "Multnomah Falls (I-84) Timed Use Permit - Recreation.gov",
+   "more": [
+    "https://www.oregon.gov/odot/waterfall-corridor-permits/pages/default.aspx"
+   ]
+  },
+  "cannonbeach": {
+   "atb": "no",
+   "passes": [
+    "or_parking"
+   ],
+   "note": "不收聯邦年票；每車每日 US$12（奧勒岡居民 US$10），可用州立停車年證",
+   "url": "https://stateparks.oregon.gov/index.cfm?do=visit.parking",
+   "title": "Day-use Parking Permits - Oregon State Parks",
+   "more": [
+    "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=136"
+   ]
+  },
+  "shoshone": {
+   "atb": "no",
+   "passes": [
+    "shoshone_season"
+   ],
+   "note": "市立公園，聯邦年票不適用；3 月到秋季每車 US$5（2026 價）",
+   "url": "https://www.tfid.org/309/Shoshone-Falls",
+   "title": "Shoshone Falls Scenic Attraction | Twin Falls, ID - Official Website",
+   "more": [
+    "https://store.usgs.gov/frequent-questions"
+   ]
+  },
+  "aspen": {
+   "atb": "unknown",
+   "passes": [
+    "maroon_season"
+   ],
+   "note": "聯邦年票 2026 可用但仍須預約；2027 改由郡政府管理，可能不再收，車輛費擬漲到 US$30",
+   "url": "https://www.aspenpublicradio.org/outdoors/2026-09-10/pitkin-county-moves-closer-to-managing-maroon-bells-scenic-area",
+   "title": "Pitkin County moves closer to managing Maroon Bells Scenic Area | Aspen Public Radio",
+   "more": [
+    "https://pitkincounty.com/DocumentCenter/View/36585/Ordinance",
+    "https://www.aspensnowmass.com/visit/activities/summer/maroon-bells/getting-here"
+   ]
+  },
+  "gardengods": {
+   "atb": "free",
+   "note": "市立公園，入園與遊客中心都免費，用不到年票",
+   "url": "https://coloradosprings.gov/gog",
+   "title": "Garden of the Gods | City of Colorado Springs"
+  },
+  "buffalo": {
+   "atb": "no",
+   "passes": [
+    "ny_empire"
+   ],
+   "note": "聯邦年票不適用；停車每車 US$10，2026 夏季週五到週日 US$15",
+   "url": "https://www.niagarafallsstatepark.com/park-information/parking/",
+   "title": "Niagara Falls Parking - Niagara Falls State Park",
+   "more": [
+    "https://store.usgs.gov/frequent-questions"
+   ]
+  },
+  "montpelier": {
+   "atb": "no",
+   "passes": [
+    "vt_vehicle",
+    "vt_individual"
+   ],
+   "unread": true,
+   "note": "州立公園，聯邦年票不適用；日間入園成人 US$5、4–13 歲 US$2",
+   "url": "https://www.vtstateparks.com/fees",
+   "title": "Fees and Passes",
+   "more": [
+    "https://store.usgs.gov/frequent-questions"
+   ]
+  },
+  "concord": {
+   "atb": "yes",
+   "passes": [
+    "wmnf_annual"
+   ],
+   "unread": true,
+   "note": "收費停車點接受聯邦年票，沒有的話日票 US$5；民間代管的地點不收",
+   "url": "https://www.fs.usda.gov/r09/whitemountain/passes",
+   "title": "White Mountain National Forest passes"
+  },
+  "kauai": {
+   "atb": "no",
+   "note": "聯邦年票不適用；非居民每人 US$5、停車 US$10，Hāʻena 須事先預約",
+   "url": "https://dlnr.hawaii.gov/dsp/parks/kauai/haena-state-park/",
+   "title": "Hāʻena State Park – Division of State Parks",
+   "more": [
+    "https://store.usgs.gov/frequent-questions",
+    "https://dlnr.hawaii.gov/dsp/parks/kauai/waimea-canyon-state-park/"
+   ]
+  },
+  "maui": {
+   "atb": "no",
+   "note": "聯邦年票不適用；非居民每人 US$5、每車停車 US$10，須事先預約",
+   "url": "https://dlnr.hawaii.gov/dsp/parks/maui/waianapanapa-state-park/",
+   "title": "Waiʻānapanapa State Park – Division of State Parks",
+   "more": [
+    "https://store.usgs.gov/frequent-questions"
+   ]
+  },
+  "banff": {
+   "passes": [
+    "parkscan",
+    "canadastrong"
+   ],
+   "note": "只抵入園；夢蓮湖接駁 CA$12.75 加預約費、露易絲湖停車 CA$42（2026）另付",
+   "url": "https://parks.canada.ca/pn-np/ab/banff/visit/tarifs-fees",
+   "title": "Fees - Banff National Park",
+   "more": [
+    "https://parks.canada.ca/pn-np/ab/banff/visit/parkbus/louise"
+   ]
+  },
+  "jasper": {
+   "passes": [
+    "parkscan",
+    "canadastrong"
+   ],
+   "note": "只抵入園；Miette 溫泉、露營和預約費另付",
+   "url": "https://parks.canada.ca/pn-np/ab/jasper/visit/tarifs-fees",
+   "title": "Fees - Jasper National Park"
+  },
+  "yoho": {
+   "passes": [
+    "parkscan",
+    "canadastrong"
+   ],
+   "note": "只抵入園；Lake O'Hara 接駁每人 CA$25.50 須預約，另付",
+   "url": "https://parks.canada.ca/pn-np/bc/yoho/visit/tarifs-fees",
+   "title": "Fees - Yoho National Park"
+  },
+  "waterton": {
+   "passes": [
+    "parkscan",
+    "canadastrong",
+    "parkscan_single"
+   ],
+   "note": "只抵入園，露營另付；單日成人 CA$12.25",
+   "url": "https://parks.canada.ca/pn-np/ab/waterton/visit/tarifs-fees",
+   "title": "Fees - Waterton Lakes National Park"
+  },
+  "fundy": {
+   "passes": [
+    "parkscan",
+    "canadastrong",
+    "parkscan_single"
+   ],
+   "note": "只抵入園；泳池、高爾夫、露營另付；單日成人 CA$10",
+   "url": "https://parks.canada.ca/pn-np/nb/fundy/visit/tarifs-fees",
+   "title": "Fees - Fundy National Park"
+  },
+  "capebreton": {
+   "passes": [
+    "parkscan",
+    "canadastrong",
+    "parkscan_single"
+   ],
+   "note": "只抵入園；Skyline 步道 2027/6/18–10/24 須預約停車，網路訂 CA$13",
+   "url": "https://parks.canada.ca/pn-np/ns/cbreton/visit/tarifs-fees",
+   "title": "Fees - Cape Breton Highlands National Park",
+   "more": [
+    "https://parks.canada.ca/pn-np/ns/cbreton/activ/randonnee-hiking/skyline"
+   ]
+  },
+  "grosmorne": {
+   "passes": [
+    "parkscan",
+    "canadastrong",
+    "parkscan_single"
+   ],
+   "note": "只抵入園；露營和長程縱走許可另付；單日成人 CA$12.25",
+   "url": "https://parks.canada.ca/pn-np/nl/grosmorne/visit/tarifs-fees",
+   "title": "Fees - Gros Morne National Park"
+  },
+  "tofino": {
+   "passes": [
+    "parkscan",
+    "canadastrong",
+    "parkscan_single"
+   ],
+   "note": "只抵入園；露營和西海岸步道許可另付；單日成人 CA$12.25",
+   "url": "https://parks.canada.ca/pn-np/bc/pacificrim/visit/tarifs-fees",
+   "title": "Fees - Pacific Rim National Park Reserve"
+  },
+  "algonquin": {
+   "passes": [
+    "on_annual"
+   ],
+   "note": "安大略季票可用，但客滿不保證入園，最早可提前 5 天預約；單日每車 CA$21",
+   "url": "https://algonquinpark.on.ca/visit/general_park_info/fees-day-use.php",
+   "title": "Day Use Fees | Algonquin Provincial Park | The Friends of Algonquin Park",
+   "more": [
+    "https://www.ontarioparks.ca/fees/dayuse/2027"
+   ]
+  },
+  "monttremblant": {
+   "passes": [
+    "qc_sepaq"
+   ],
+   "unread": true,
+   "note": "魁北克省立公園，可用 Sépaq 年卡；Canada Strong 免費入園不適用",
+   "url": "https://www.sepaq.com/en/destinations/national-parks/entry-fee-pricing",
+   "title": "Sépaq entry fee pricing",
+   "more": [
+    "https://parks.canada.ca/voyage-travel/conseils-tips/choisis-canada-choose/admission"
+   ]
+  },
+  "whistler": {
+   "note": "省立公園，旺季須先上網領免費的日間通行證；2027 夏季日期還沒公布",
+   "url": "https://bcparks.ca/reservations/day-use-passes/",
+   "title": "Day-use passes | BC Parks"
+  },
+  "niagara_ca": {
+   "passes": [
+    "niagara_parking",
+    "niagara_attraction"
+   ],
+   "note": "停車和景點分開收費；停車年票只賣安大略居民，南北兩端有免費停車區",
+   "url": "https://www.niagaraparks.com/parking-and-transportation/niagara-parks-parking/",
+   "title": "Niagara Parks Parking | Niagara Parks Transportation"
+  },
+  "drumheller": {
+   "passes": [
+    "ab_history"
+   ],
+   "note": "Royal Tyrrell 博物館成人 CA$25，可用亞伯達歷史年票，但仍須先訂票",
+   "url": "https://www.tyrrellmuseum.com/visit/hours_admission",
+   "title": "Hours & Admission | Royal Tyrrell Museum"
+  },
+  "cradlemountain": {
+   "passes": [
+    "tasHoliday",
+    "tasAnnual"
+   ],
+   "note": "通票不含接駁車，72小時票每人A$15.50；只去搖籃山可買單日票A$30.70，含接駁",
+   "url": "https://parks.tas.gov.au/explore-our-parks/know-before-you-go/park-passes-and-entry-fees",
+   "title": "Park passes and entry fees",
+   "unread": true
+  },
+  "uluru": {
+   "passes": [
+    "uluruAnnual"
+   ],
+   "note": "3日票成人A$38，未滿18歲免費；停留超過3天，買A$50年票較划算",
+   "url": "https://uluru.gov.au/plan/passes/",
+   "title": "Passes | Uluru-Kata Tjuta National Park"
+  },
+  "ningaloo": {
+   "passes": [
+    "waHoliday",
+    "waAnnual"
+   ],
+   "note": "Cape Range國家公園單次每車A$18，可用州通票；露營與出海行程另付",
+   "url": "https://exploreparks.dbca.wa.gov.au/park-entry-fees",
+   "title": "Park entry fees | Explore Parks WA",
+   "unread": true
+  },
+  "margaretriver": {
+   "passes": [
+    "waHoliday",
+    "waAnnual"
+   ],
+   "note": "Cape Le Grand每車A$18，可用州通票；瑪格麗特河一帶的國家公園免入園費，洞穴另購票",
+   "url": "https://exploreparks.dbca.wa.gov.au/park-entry-fees",
+   "title": "Park entry fees | Explore Parks WA",
+   "unread": true
+  },
+  "greatoceanroad": {
+   "note": "十二門徒岩須預約，2027/4/12起成人A$23、家庭A$58，之前免費；吉布森階梯不受影響",
+   "url": "https://www.greatoceanroadauthority.vic.gov.au/Stay-and-Explore/Keerray-Woorroong-Visitor-Centre-Twelve-Apostles",
+   "title": "Keerray Woorroong Visitor Centre - Twelve Apostles"
+  },
+  "tongariro": {
+   "note": "目前不收入園費，越嶺步道預約也免費；10月底至5月中登山口限停4小時",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/central-north-island/places/tongariro-national-park/things-to-do/tracks/tongariro-alpine-crossing/",
+   "title": "Tongariro Alpine Crossing"
+  },
+  "mtcook": {
+   "passes": [
+    "docParking"
+   ],
+   "note": "目前不收入園費；White Horse Hill停車每30分鐘NZ$2.50、一日NZ$25",
+   "url": "https://www.doc.govt.nz/paid-parking",
+   "title": "Paid car parking: Know before you go"
+  },
+  "milfordsound": {
+   "note": "目前不收入園費；Deepwater Basin停車每30分鐘NZ$3.50、一日NZ$35，NZ$60停車證不適用",
+   "url": "https://www.doc.govt.nz/paid-parking",
+   "title": "Paid car parking: Know before you go"
+  },
+  "abeltasman": {
+   "note": "亞伯塔斯曼入園與單日健行都免費；山屋、營地要另外訂位付費",
+   "url": "https://www.doc.govt.nz/abeltasmantrack",
+   "title": "Abel Tasman Coast Track"
+  },
+  "capetown": {
+   "passes": [
+    "wildCard"
+   ],
+   "note": "桌山纜車另外收費；不買卡時，外籍成人好望角R592、企鵝灘R282（至2027/10/31）",
+   "url": "https://www.sanparks.org/parks/table-mountain/rates-entry-fees",
+   "title": "Rates & Entry Fees | Table Mountain National Park",
+   "unread": true
+  },
+  "petra": {
+   "passes": [
+    "jordanPass"
+   ],
+   "note": "含佩特拉與瓦迪拉姆；要在入境前買並住滿兩晚才免簽證費，耶穌受洗地加購8 JOD",
+   "url": "https://www.jordanpass.jo/Contents/Prices.aspx",
+   "title": "Jordan Pass - Prices"
+  },
+  "plitvice": {
+   "note": "有一日票與連續兩日票，查不到年票；成人單日至2027/3底€10，6至9月€40（2026年價）",
+   "url": "https://np-plitvicka-jezera.hr/en/plan-your-visit/istrazite-jezera/price-list/",
+   "title": "Price list - Nacionalni park \"Plitvička jezera\"",
+   "unread": true
+  },
+  "montstmichel": {
+   "passes": [
+    "passionMsm",
+    "passionMonuments"
+   ],
+   "note": "年卡不含停車與專家導覽；修道院單次€13，4至9月€16（2027年4月後票價未公布）",
+   "url": "https://abbaye-mont-saint-michel.monuments-nationaux.fr/en/visit/practical-information",
+   "title": "Practical information | Abbaye du Mont-Saint-Michel"
+  },
+  "granada": {
+   "passes": [
+    "granadaCard"
+   ],
+   "note": "買卡時就要選定進宮日期與時段，之後不能改；24小時卡只含納塞瑞斯宮夜間場",
+   "url": "https://turismo.granada.org/en/what-does-granada-card-include-types-and-prices",
+   "title": "What does the GRANADA CARD include? Types and prices",
+   "unread": true
+  },
+  "neuschwanstein": {
+   "passes": [
+    "bavariaAnnual",
+    "bavaria14"
+   ],
+   "note": "持票仍要先拿免費的入場時段票，建議提早上網訂；旁邊的舊天鵝堡不能用",
+   "url": "https://www.schloesser.bayern.de/englisch/palace/objects/jahresk.htm",
+   "title": "Annual season tickets and 14-day tickets"
+  },
+  "interlaken": {
+   "passes": [
+    "jungfrauPass"
+   ],
+   "note": "上少女峰站要另購接續票，2026年為CHF 63起、5至10月CHF 89起",
+   "url": "https://www.jungfrau.ch/en-gb/jungfrau-travel-pass/connecting-ticket-to-jungfrau-travel-pass/",
+   "title": "Connecting ticket to Jungfrau Travel Pass"
+  },
+  "zermatt": {
+   "passes": [
+    "peakPass"
+   ],
+   "note": "含Gornergrat與Täsch接駁火車；Swiss Travel Pass搭Gornergrat只打五折，不是免費",
+   "url": "https://zermatt.swiss/en/p/peak-pass-01tVj000004sMjEIAU",
+   "title": "Peak Pass | Zermatt"
+  },
+  "chamonix": {
+   "passes": [
+    "mbMultipass"
+   ],
+   "note": "含南針峰，不含往Helbronner的全景纜車；2026年賣到11/30，2027年票價未公布",
+   "url": "https://en.chamonix.com/multipass-lifts-pass-summer",
+   "title": "Multipass - summer lift pass"
+  },
+  "dolomites": {
+   "passes": [
+    "superSummer"
+   ],
+   "note": "只管夏季纜車，Seceda上山纜車不能用；三尖峰收費道路要另外預約付費",
+   "url": "https://www.valgardena.it/en/summer-holidays-dolomites/mobility-val-gardena/dolomiti-supersummer-card/",
+   "title": "Dolomiti Supersummer Card | Val Gardena"
+  },
+  "cinqueterre": {
+   "passes": [
+    "cinqueTrek",
+    "cinqueTrain"
+   ],
+   "note": "只走步道買步道卡，要搭區間車就買火車卡；都是1至3日票，2027年票價未公布",
+   "url": "https://www.parconazionale5terre.it/page.php?id=158",
+   "title": "Cinque Terre Train Card"
+  },
+  "reykjavik": {
+   "note": "辛格維勒停車費小客車每日ISK 1,000，園內停車場當日通用；官網沒提到年票",
+   "url": "https://www.thingvellir.is/en/service/parking-service",
+   "title": "Parking Service | Þingvellir"
+  },
+  "teotihuacan": {
+   "note": "外籍單次票MXN 210，含園內各博物館；外籍旅客能不能買年票，查不到官方說明",
+   "url": "https://visitateotihuacan.inah.gob.mx/en/visit/",
+   "title": "INAH: visit Teotihuacan",
+   "unread": true
+  },
+  "tulum": {
+   "note": "外籍單次票MXN 265，含遺址與自然保護區；能不能買年票，查不到官方說明",
+   "url": "https://www.gob.mx/presidencia/prensa/plan-tulum-renace-presidenta-anuncia-entrada-gratuita-al-parque-del-jaguar-reduccion-de-tarifas-en-zona-arqueologica-y-anp?idiom=es",
+   "title": "Plan Tulum Renace"
+  },
+  "chichenitza": {
+   "note": "外籍單次共MXN 697（INAH 105＋州政府592）；能不能買年票，查不到官方說明",
+   "url": "https://www.inah.gob.mx/zonas/146-zona-arqueologica-de-chichen-itza",
+   "title": "Zona Arqueológica de Chichén Itzá"
+  },
+  "patagonia_cl": {
+   "note": "官網只提到單日或最長連續10天的票，沒提到年票；2027年票價調整中，12月起開賣",
+   "url": "https://www.pasesparques.cl/es/torres-del-paine-300/parque-nacional-torres-del-paine-3412",
+   "title": "Parque Nacional Torres del Paine | Pases Parques"
+  },
+  "elcalafate": {
+   "passes": [
+    "argAnual",
+    "argFlexi"
+   ],
+   "note": "冰川國家公園一般單日票ARS 50,000；北區El Chaltén入口只收線上刷卡，不收現金",
+   "url": "https://www.argentina.gob.ar/parquesnacionales/losglaciares/tarifas",
+   "title": "Tarifas | Parque Nacional Los Glaciares"
+  },
+  "iguazu": {
+   "passes": [
+    "argAnual",
+    "argFlexi"
+   ],
+   "note": "只適用阿根廷側，巴西側要另外買票；阿根廷側一般單日票ARS 60,000",
+   "url": "https://www.argentina.gob.ar/parquesnacionales/tarifas",
+   "title": "Derechos de acceso a Parques Nacionales"
+  },
+  "galapagos": {
+   "note": "外籍旅客入島費US$200，12歲以下US$100；另要買旅客通行卡TCT，約US$20",
+   "url": "https://www.gobiernogalapagos.gob.ec/galapagos-fee/",
+   "title": "Galapagos fee | Consejo de Gobierno de Galápagos"
+  },
+  "siemreap": {
+   "passes": [
+    "angkorPass"
+   ],
+   "note": "一日票US$37；Koh Ker另購US$15，只去崩密列單買US$10",
+   "url": "https://www.angkorenterprise.gov.kh/en/available-tickets",
+   "title": "Available Tickets | Angkor Enterprise"
+  },
+  "taroko": {
+   "note": "入園免費，只有錐麓古道收費，每人NT$200，要先申請入園",
+   "url": "https://www.taroko.gov.tw/en/cp.aspx?n=7971",
+   "title": "Fees | Taroko National Park",
+   "unread": true
+  },
+  "sunmoonlake": {
+   "note": "阿里山門票外籍NT$300、本國籍NT$200，小型車停車NT$100；票價頁沒提到年票",
+   "url": "https://www.forest.gov.tw/0000184",
+   "title": "阿里山國家森林遊樂區"
+  },
+  "kenting": {
+   "note": "鵝鑾鼻公園全票NT$60，小型車停車每次NT$40；收費標準沒提到年票",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070228",
+   "title": "墾丁國家公園鵝鑾鼻公園收費標準"
+  },
+  "zhangjiajie": {
+   "note": "2027年卡¥399不限國籍，但只賣到2026/12/23；沒買到就買4日有效的門票",
+   "url": "https://hunan.voc.com.cn/news/202612/34455348.html",
+   "title": "张家界国家森林公园推出399元旅游年卡"
+  },
+  "huangshan": {
+   "note": "門票從首次入園起連續3天可多次進出；2026年旺季¥190，2027年票價未查到，纜車另付",
+   "url": "https://m.gmw.cn/2025-12/19/content_1304270257.htm",
+   "title": "黄山风景区门票政策（黄山市人民政府发布）"
+  },
+  "chengdu": {
+   "note": "九寨溝門票與觀光車票只限當日有效，旺季¥190＋¥90，要先上網實名預約",
+   "url": "https://www.jiuzhai.com/news/notice/10589-2025-22121",
+   "title": "九寨沟景区2025年暑期出游温馨提示"
+  },
+  "mtfuji": {
+   "note": "國立公園不收入園費；登富士山每人每次¥4,000（2026年），每爬一次付一次",
+   "url": "https://www.fujisan-climb.jp/en/faq/",
+   "title": "FAQ | Official Website for Mt. Fuji Climbing"
+  },
+  "nikko": {
+   "note": "國立公園不收入園費；東照宮等寺社與華嚴瀑布電梯要另外買票",
+   "url": "https://www.japan.travel/national-parks/plan-your-visit/good-to-know/faqs/",
+   "title": "FAQs | National Parks of Japan"
+  },
+  "takayama": {
+   "note": "上高地所在的國立公園不收入園費；自用車全年禁入，要付停車費與巴士或計程車車資",
+   "url": "https://www.japan.travel/national-parks/plan-your-visit/good-to-know/faqs/",
+   "title": "FAQs | National Parks of Japan"
+  },
+  "sokcho": {
+   "note": "韓國國立公園免入園費；雪嶽山停車與纜車要另外付費",
+   "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=136575",
+   "title": "Korea's BEST 5 Mountains and Temples in Fall : VISITKOREA",
+   "unread": true
+  },
+  "jeju": {
+   "note": "漢拏山免入園費；小客車停車第一小時₩1,000，一日最多₩13,000",
+   "url": "https://jeju.go.kr/hallasan/notice/faq.htm",
+   "title": "자주하는 질문 - 한라산국립공원관리소",
+   "unread": true
+  }
+ }
+}

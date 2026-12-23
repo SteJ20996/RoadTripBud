@@ -70,9 +70,10 @@ a { color: var(--act); text-underline-offset: 3px; }
 
 /* ---- itinerary strip: the same cased line the map draws ---- */
 .day { content-visibility: auto; contain-intrinsic-size: auto 190px; padding-bottom: 18px; }
-.day-head { display: flex; align-items: baseline; gap: 10px; width: 100%; text-align: left; padding: 6px 0; margin-bottom: 4px; }
+.day-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; width: 100%; text-align: left; padding: 6px 0; margin-bottom: 4px; }
 .day-head:hover b { text-decoration: underline; text-underline-offset: 4px; }
 .day-head b { font-size: 17px; font-weight: 750; }
+.day-head > * { white-space: nowrap; }
 .day-head span { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .day-head em { margin-left: auto; font-style: normal; font-size: 13px; color: var(--ink); border: 1px solid var(--line); border-radius: 99px; padding: 1px 9px; }
 .strip { list-style: none; --c: #38bdf8; }
@@ -185,7 +186,7 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 #engineBtn:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---- place card ---- */
-#card { position: absolute; top: 66px; left: 12px; width: 404px; max-width: calc(100% - 24px); max-height: calc(100% - 66px - 90px); z-index: 3; display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; outline: 0; }
+#card { position: absolute; top: 66px; left: 12px; width: 404px; max-width: calc(100% - 24px); max-height: calc(100% - 66px - 34px - var(--foot, 56px)); z-index: 3; display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; outline: 0; }
 #card > header { display: flex; align-items: flex-start; gap: 8px; padding: 16px 8px 12px 18px; border-bottom: 1px solid var(--line); }
 #card > header div { flex: 1; }
 #card h2 { font-size: 21px; font-weight: 750; line-height: 1.2; text-wrap: balance; }
@@ -395,6 +396,38 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 .guide em { font-style: normal; color: var(--muted); font-weight: 650; }
 .acts a + a { margin-left: 14px; }
 .guide details > p + .lines { margin-top: -8px; }
-.guide .lines li { border: 0; padding: 2px 0 2px 14px; position: relative; }
-.guide .lines li::before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 2px; background: var(--muted); }
+.lines { list-style: none; }
+.lines li { border: 0; padding: 2px 0 2px 14px; position: relative; }
+.lines li::before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 2px; background: var(--muted); }
 .guide .lines + p { padding-top: 4px; }
+
+/* fees and annual passes */
+.atb::before { content: "–"; display: inline-block; width: 19px; height: 19px; margin-right: 7px; border-radius: 50%; background: var(--sunk); color: var(--ink); font: 800 12px/19px Overpass, sans-serif; text-align: center; }
+.atb.yes::before { content: "✓"; background: var(--sign); color: #fff; }
+.atb.no::before { content: "×"; background: var(--ink); color: var(--bg); }
+.atb.unknown::before { content: "?"; }
+.passes { list-style: none; margin-top: 6px; }
+.passes li { padding: 8px 0; border-top: 1px solid var(--line); }
+.passes span { display: block; font-size: 14px; }
+.deal { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.deal p, .deal ul { margin-top: 6px; }
+
+/* roads inside parks */
+.guide h4 { margin: 14px 12px 2px; font-size: 14px; }
+.guide h4:first-of-type { margin-top: 0; }
+.guide [data-section=roads] > p { padding-bottom: 3px; }
+.guide [data-section=roads] > .cut { margin: 6px 12px; padding: 8px 12px; }
+.guide .drive { margin: 4px 0; padding-left: 34px; }
+.guide .drive li { display: list-item; border: 0; padding: 2px 0; }
+.st { font-style: normal; font-size: 12.5px; font-weight: 650; padding: 1px 7px; border-radius: 4px; background: var(--sunk); white-space: nowrap; }
+.st.shut { background: var(--ink); color: var(--bg); }
+.st.limited { box-shadow: inset 0 0 0 1px var(--ink); }
+.spot.gate.best { width: 30px; height: 30px; }
+.spot.gate.best::before { width: 20px; height: 20px; border-radius: 4px; content: "★"; display: grid; place-items: center; color: #fff; font: 700 12px/1 Overpass, sans-serif; outline: 2px solid var(--park); }
+.spot.scenic.step { width: 22px; height: 22px; border-radius: 50%; background: var(--park); border: 2px solid #fff; color: #fff; font: 750 12px/1 Overpass, sans-serif; box-shadow: 0 0 3px rgb(0 0 0 / .5); }
+.spot.scenic.step::before { content: none; }
+.spot.noentry { width: 22px; height: 22px; border-radius: 50%; background: #15181d; border: 2px solid #fff; box-shadow: 0 0 3px rgb(0 0 0 / .5); }
+.spot.noentry::before { rotate: 0deg; width: 11px; height: 4px; border: 0; border-radius: 1px; background: #fff; box-shadow: none; }
+#legend .ln.drive { background: #4f46e5; }
+#legend .ln.shut { background: repeating-linear-gradient(90deg, #15181d 0 6px, #fff 6px 9px); }
+#planRadiusOut { grid-column: 1 / -1; text-align: left; }

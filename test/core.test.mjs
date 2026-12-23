@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const D = JSON.parse(read('data/sjrt01_full_geo_data.json'));
+D.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 const core = new Function(read('src/core.js') + ';return createCore')()(D);
 const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LANG_COL }')();
 const P = Object.values(D.POIS);
@@ -209,7 +210,128 @@ test('slicing a path keeps its ends and joins up', () => {
   assert.ok(Math.abs(b.at(-1)[0] - pts.at(-1)[0]) < 1e-9);
 });
 
-test('an unlisted road leg is marked as an estimate', () => {
-  const { days } = core.buildItinerary({ origin: 'nyc', selectedIds: ['boston'], idealHours: 6.5, limitHours: 9, colorMode: 'day' });
-  assert.ok(days.flatMap(d => d.legs).every(l => l.estimated && !l.hwy));
+test('a leg without a preset corridor names its main roads, and is an estimate only without a road map', () => {
+  const opts = { origin: 'nyc', selectedIds: ['boston'], idealHours: 6.5, limitHours: 9, colorMode: 'day' };
+  const legs = c => c.buildItinerary(opts).days.flatMap(d => d.legs);
+  assert.ok(legs(core).every(l => !l.estimated && /I-95|I-84|I-90/.test(l.hwy)));
+  const bare = new Function(read('src/core.js') + ';return createCore')()({ ...D, ROAD_LINES: undefined });
+  assert.ok(legs(bare).every(l => l.estimated && !l.hwy));
+});
+
+const table = f => read(f).trim().split('\n').filter(l => l[0] !== '#').map(l => l.split('|'));
+// The same tables build.mjs puts into the page.
+const zones = Object.fromEntries(table('data/timezones.txt').flatMap(([z, ids]) => ids.split(',').map(id => [id, z])));
+const num = v => v.includes(':') ? +v.slice(0, 2) + v.slice(3) / 60 : v;
+const hours = {};
+for (const [id, opens, until, kind, months] of table('data/visit_hours.txt')) (hours[id] ||= []).push({ opens: num(opens), until: num(until), kind, ...(months && { months: months.split('-').map(Number) }) });
+const timed = new Function(read('src/core.js') + ';return createCore')()({ ...D, ZONES: zones, VISIT_HOURS: hours });
+const west = { origin: 'la', selectedIds: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'], idealHours: 6.5, limitHours: 9, departHour: 9 };
+
+test('a trip can end somewhere else, and visits every stop once', () => {
+  for (const [a, b] of [['la', 'sf'], ['seattle', 'denver'], ['london', 'paris'], ['tokyo', 'kyoto']]) {
+    const near = core.nearbyIds(a).slice(0, 7), ids = [...new Set([a, ...near, b])];
+    const route = core.optimizeRoute(ids, a, b);
+    assert.equal(route[0], a);
+    assert.equal(route.at(-1), b);
+    assert.deepEqual([...route].sort(), [...ids].sort());
+    const plan = core.buildItinerary({ origin: a, end: b, selectedIds: ids, idealHours: 6, limitHours: 9 });
+    assert.equal(plan.days.at(-1).legs.at(-1).to, b);
+  }
+  const loop = core.buildItinerary(west), back = core.buildItinerary({ ...west, reverse: true });
+  assert.deepEqual(back.route, [...loop.route].reverse());
+});
+
+test('planning by days keeps to the days, the radius and the border', () => {
+  for (const origin of ['la', 'denver', 'miami', 'sandiego', 'vancouver', 'paris', 'osaka', 'sydney'].filter(id => D.POIS[id])) for (const days of [2, 4, 9]) for (const radius of [150, 400]) {
+    const r = core.planTrip({ origin, days, radius, idealHours: 6, limitHours: 9, safetyWeight: 60, mixPct: 50 });
+    if (r.route.length < 2) continue;
+    assert.ok(r.days.length <= days, `${origin} ${days}`);
+    for (const id of r.route) {
+      assert.ok(core.straightMiles(D.POIS[origin], D.POIS[id]) <= radius + 1, `${origin} ${id}`);
+      if (core.continentOf(D.POIS[origin]) === 'NA') assert.equal(core.countryOf(D.POIS[id]), core.countryOf(D.POIS[origin]), `${origin} ${id}`);
+    }
+  }
+  const vegas = core.planTrip({ origin: 'la', via: 'lv', days: 4, radius: 275, idealHours: 6, limitHours: 9, safetyWeight: 60, mixPct: 50 });
+  assert.ok(vegas.route.includes('lv') && vegas.route[0] === 'la' && vegas.route.at(-1) === 'la');
+  assert.ok(core.planTrip({ origin: 'la', end: 'nyc', days: 2, radius: 100, idealHours: 6, limitHours: 9, safetyWeight: 60, mixPct: 50 }).minDays > 2);
+});
+
+test('a road driven the other way is named the other way', () => {
+  for (const [there, back] of [
+    ['SR-60 E ➔ I-15 N (推薦走 60 號接 I-15)', 'I-15 S ➔ SR-60 W'], ['US-101 N (文圖拉海岸)', 'US-101 S (文圖拉海岸)'],
+    ['I-10 E (Casa Grande ➔ 土桑)', 'I-10 W (土桑 ➔ Casa Grande)'], ['M1 → A1(M) N', 'A1(M) S → M1'], ['Mex 180D Cuota W', 'Mex 180D Cuota E'],
+    ['W Gates Pass / Kinney Rd (土桑 ➔ 仙人掌國家公園)', 'W Gates Pass / Kinney Rd (仙人掌國家公園 ➔ 土桑)']
+  ]) assert.equal(core.reverseHwy(there), back);
+  for (const c of Object.values(D.HWY_CORRIDORS)) assert.doesNotMatch(core.reverseHwy(c.hwy), /undefined|➔\s*$|^\s*➔/, c.hwy);
+});
+
+test('sunrise, sunset and time zones are right to a few minutes', () => {
+  const at = (id, y, m, d, rise) => timed.sunTime(id, Date.UTC(y, m - 1, d), rise);
+  for (const [got, want] of [[at('la', 2026, 6, 21, false), 20 + 8 / 60], [at('la', 2026, 12, 21, false), 16 + 48 / 60], [at('london', 2026, 6, 21, true), 4 + 43 / 60], [at('sydney', 2026, 12, 21, false), 20 + 5 / 60]]) {
+    assert.ok(Math.abs(got - want) < 0.1, `${got} ${want}`);
+  }
+  assert.deepEqual(Object.keys(zones).sort(), P.map(p => p.id).sort());
+  for (const id of ['ac', 'hb', 'gc', 'phx']) assert.equal(zones[id], 'America/Phoenix'); // the canyon tours run on Arizona time
+  for (const id of Object.keys(hours)) assert.ok(D.POIS[id], id);
+});
+
+test('the clock finds closed gates and rush hours, and a new order can fix them', () => {
+  const opts = { ...west, today: '2026-12-23', departHour: 11 }, plain = core.buildItinerary(opts), back = core.buildItinerary({ ...opts, reverse: true });
+  const a = timed.clock(plain, opts), b = timed.clock(back, opts);
+  assert.ok(b.issues.some(x => x.kind === 'late' && x.id === 'hb'), 'Horseshoe Bend is closed by evening');
+  assert.ok(b.score > a.score, 'one way round is smoother than the other');
+  const better = timed.retime({ ...opts, reverse: true });
+  assert.ok(timed.clock(better, opts).score < b.score);
+  assert.deepEqual([...better.route].sort(), [...back.route].sort());
+  assert.ok(better.days.length <= back.days.length);
+  // 2027-01-03 is a Sunday: no weekday rush, but the drive home from Las Vegas jams
+  const vegas = { origin: 'la', selectedIds: ['la', 'lv'], idealHours: 6, limitHours: 9, departHour: 11, startDate: '2027-01-02' };
+  const kinds = timed.clock(core.buildItinerary(vegas), vegas).issues.map(x => x.kind);
+  assert.deepEqual(kinds, ['jam']);
+});
+
+test('fees and passes name a source for every stop', () => {
+  const S = JSON.parse(read('data/passes.json'));
+  assert.match(S.checked, /^\d{4}-\d\d-\d\d$/);
+  for (const [id, p] of Object.entries(S.stops)) {
+    assert.ok(D.POIS[id], id);
+    assert.match(p.url, /^https:\/\//, id);
+    if (p.atb) assert.ok(['yes', 'no', 'part', 'free', 'unknown'].includes(p.atb), id);
+    if (core.countryOf(D.POIS[id]) !== 'US') assert.ok(!p.atb, `${id} is not in the U.S.`);
+    for (const k of p.passes || []) assert.ok(S.passes[k], `${id} ${k}`);
+  }
+  for (const [k, p] of Object.entries(S.passes)) assert.ok(p.name && p.price && p.covers && /^https:/.test(p.url), k);
+  // the eleven parks with a surcharge for visitors from abroad (Sequoia and Kings Canyon count as one)
+  assert.deepEqual(Object.keys(S.stops).filter(id => S.stops[id].nonresident).sort(),
+    ['acadia', 'bryce', 'everglades', 'gc', 'glacier', 'grandteton', 'kings', 'rmnp', 'seq', 'yellowstone', 'yose', 'zion']);
+});
+
+test('road lines: real roads between stops, and estimates only where the road map ends', () => {
+  const { roadBetween, legInfo, straightMiles } = core;
+  // published driving distances, within 7 %
+  for (const [a, b, miles] of [['la', 'lv', 270], ['la', 'phx', 373], ['nyc', 'boston', 215], ['denver', 'slc', 520], ['tokyo', 'kyoto', 283]]) {
+    assert.ok(Math.abs(legInfo(a, b).miles / miles - 1) < 0.07, `${a}-${b} is ${legInfo(a, b).miles}, expected ${miles}`);
+    assert.equal(legInfo(a, b).miles, legInfo(b, a).miles);
+  }
+  assert.deepEqual(roadBetween('miami', 'nyc').names, ['I-95']);
+  const ids = Object.keys(D.POIS);
+  let known = 0, all = 0;
+  for (const a of ids.filter((_, i) => i % 4 === 0)) for (const b of ids) {
+    if (a === b || core.seaLegType(a, b)) { if (a !== b) assert.equal(roadBetween(a, b), null); continue; }
+    all++;
+    const road = roadBetween(a, b);
+    if (!road) continue;
+    known++;
+    const pts = road.pts(), at = ([lat, lon]) => ({ lat, lon });
+    assert.ok(straightMiles(at(pts[0]), D.POIS[a]) < 0.2 && straightMiles(at(pts.at(-1)), D.POIS[b]) < 0.2, `${a}-${b} ends elsewhere`);
+    assert.ok(road.miles >= straightMiles(D.POIS[a], D.POIS[b]) * 0.98, `${a}-${b} is shorter than a straight line`);
+    assert.ok(road.names.length <= 4);
+  }
+  assert.ok(known / all > 0.9, `only ${known} of ${all} pairs follow roads`);
+  // every preset corridor still has its own names and line
+  for (const [key, c] of Object.entries(D.HWY_CORRIDORS)) {
+    const [a, b] = key.split('|');
+    assert.equal(core.corridor(a, b).hwy, c.hwy);
+    assert.ok(core.roadPath(a, b).length >= 2);
+  }
 });

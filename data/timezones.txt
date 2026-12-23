@@ -10,7 +10,7 @@ America/Argentina/Rio_Gallegos|elcalafate
 America/Boise|boise,cratersmoon,shoshone
 America/Cancun|cancun,tulum,bacalar
 America/Chicago|austin,houston,dallas,bigbend,okc,wichita,omaha,minneapolis,desmoines,stlouis,kansascity,chicago,milwaukee,hotsprings,neworleans,jackson_ms,montgomery,nashville,mammothcave
-America/Denver|slc,parkcity,zion,bryce,arches,canyonlands,capitolreef,ac,mv,fourcorners,bonn,glacier,bozeman,helena,yellowstone,grandteton,devilstower,denver,rmnp,mesaverde,greatsanddunes,blackcanyon,gardengods,santafe,abq,whitesands,carlsbad,badlands,windcave,theodoreroosevelt,jacksonhole,aspen
+America/Denver|slc,parkcity,zion,bryce,arches,canyonlands,capitolreef,mv,fourcorners,bonn,glacier,bozeman,helena,yellowstone,grandteton,devilstower,denver,rmnp,mesaverde,greatsanddunes,blackcanyon,gardengods,santafe,abq,whitesands,carlsbad,badlands,windcave,theodoreroosevelt,jacksonhole,aspen
 America/Detroit|detroit
 America/Edmonton|banff,jasper,calgary,yoho,waterton,drumheller
 America/Glace_Bay|capebreton
@@ -27,7 +27,7 @@ America/Mexico_City|guadalajara,guanajuato,cdmx,teotihuacan,oaxaca,sanmiguel,pue
 America/Moncton|fundy,fredericton
 America/Monterrey|monterrey
 America/New_York|cleveland,columbus,smokies,newrivergorge,shenandoah,charlotte,congaree,atlanta,savannah,miami,orlando,everglades,dc,baltimore,dover,philadelphia,pittsburgh,jerseycity,nyc,buffalo,hartford,providence,boston,montpelier,concord,acadia,keywest,charleston,asheville
-America/Phoenix|phx,sedona,flag,tucson,gc,hb,petrified,saguaro
+America/Phoenix|ac,phx,sedona,flag,tucson,gc,hb,petrified,saguaro
 America/Punta_Arenas|patagonia_cl
 America/Regina|saskatoon,regina
 America/Santiago|atacama,santiago

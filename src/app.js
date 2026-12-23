@@ -186,6 +186,12 @@ function setEnd(id) {
   tripChanged({ fit: true });
   toast(id ? t('toastEnd', { name: nameOf(POIS[id]) }) : t('toastLoop'));
 }
+function showDate() {
+  showTab('prefs');
+  if (isPhone()) { closeCard(); openSheet(true); }
+  $('startDate').scrollIntoView({ block: 'center' });
+  $('startDate').focus();
+}
 function swapEnds() {
   [state.origin, state.end] = [state.end, state.origin];
   if (!state.selected.includes(state.origin)) state.selected = [state.origin, ...state.selected];
@@ -278,9 +284,9 @@ function renderTools() {
 }
 function nightRow() { return `<li class="stop night">${esc(t('overnight'))}</li>`; }
 function legRow(l) {
-  const road = l.sea ? t(l.sea === 'ferry' ? 'ferryLeg' : 'flightLeg') : l.hwy ? content(l.hwy) : t('estimatedRoad');
+  const road = l.sea ? t(l.sea === 'ferry' ? 'ferryLeg' : 'flightLeg') : l.hwy ? content(l.hwy) : t(l.estimated ? 'estimatedRoad' : 'mainRoads');
   const part = l.parts > 1 ? t('partOf', { part: l.part, parts: l.parts }) : '';
-  return `<li class="leg${l.sea ? ' sea' : ''}">${l.estimated ? esc(road) : `<b>${esc(road)}</b>`}<span>${dots(distText(l.miles), hoursText(l.hours), part)}</span></li>`;
+  return `<li class="leg${l.sea ? ' sea' : ''}">${l.estimated || !l.sea && !l.hwy ? esc(road) : `<b>${esc(road)}</b>`}<span>${dots(distText(l.miles), hoursText(l.hours), part)}</span></li>`;
 }
 // Every known RV campground near a stop, whichever station lists it, so the distance is honest.
 const NIGHT_MILES = 50;
@@ -325,8 +331,14 @@ function renderTrip() {
       const rec = plan.clock.days[i], bad = plan.clock.issues.filter(x => x.dayIndex === i).map(x => ({ ...x, text: issueText(x) }));
       const first = d.legs[0].from, leaving = x => x.kind === 'rushOut' && x.id === first;
       const last = d.legs.at(-1), tomorrow = plan.clock.days[i + 1]?.morning;
+      // Roads that are shut on this date. Told only when there is a date to judge by.
+      const shutAt = id => {
+        const names = state.startDate ? parkRoads(id, rec.day).filter(r => r.shut && r.kind === 'shut' && !r.extra).map(r => guideName(r.name)) : [];
+        return names.length ? [{ text: t('tipShut', { list: listText(names) }) }] : [];
+      };
+      const shutLeg = l => state.startDate && l.part === 1 ? shutOnLeg(l, rec.day).map(r => `<li class="tip bad">${esc(t('tipLeg', { road: guideName(r.name) }))}</li>`).join('') : '';
       rows = (d.legs[0].part > 1 ? nightRow() : stopRow(first, t('leaveAt', { t: timeText(rec.start) }), bad.filter(leaving))) +
-        d.legs.map((l, k) => legRow(l) + (l.part < l.parts ? nightRow() : stopRow(l.to, timeText(rec.stops[k]), [...bad.filter(x => x.id === l.to && !leaving(x)),
+        d.legs.map((l, k) => legRow(l) + shutLeg(l) + (l.part < l.parts ? nightRow() : stopRow(l.to, timeText(rec.stops[k]), [...bad.filter(x => x.id === l.to && !leaving(x)), ...shutAt(l.to),
           ...(l === last && tomorrow === l.to ? [{ info: true, text: t('nextMorning') }] : [])]))).join('');
     }
     const totals = d.originPlay ? '' : `<span>${dots(distText(d.miles), hoursText(d.driveHours + d.seaHours))}</span>`;
@@ -334,7 +346,7 @@ function renderTrip() {
       <button type="button" class="day-head" data-day="${i}" title="${esc(t('showDay', { n: i + 1 }))}"><b>${esc(t('dayN', { n: i + 1 }))}</b>${state.startDate ? `<span>${esc(dateText(plan.clock.days[i].day))}</span>` : ''}${totals}${d.overIdeal ? `<em>${esc(t('overIdeal'))}</em>` : ''}</button>
       <ol class="strip" style="--c:${d.color}">${rows}</ol>${i < plan.days.length - 1 ? nightHtml(d) : ''}
     </section>`;
-  }).join('');
+  }).join('') + passDeal();
 }
 
 // ===================================================================== panel: places
@@ -707,7 +719,114 @@ function campHtml(c) {
 const viewFacts = v => `<span>${dots(t('reach_' + v.reach) + (v.walk ? ` ${content(v.walk)}` : ''), t('rv_' + v.rv), v.light && t(v.light))}</span>${approxNote(v)}`;
 const entranceFacts = e => `<span>${dots(content(e.road), content(e.season))}</span>${e.note ? `<span>${esc(content(e.note))}</span>` : ''}${approxNote(e)}`;
 
-const openSections = new Set(['access', 'wildlife', ...(state.travel === 'rv' ? ['rules', 'camps'] : [])]);
+// ---------------------------------------------------------------- roads inside a park: best way in, best drive, what is closed
+const ROADS = DATA.PARK_ROADS;
+const utcToday = () => Date.parse(today());
+// These parks publish their road status as an open map layer and edit it themselves. Read only when someone looks at the park.
+const NPS_LAYERS = 'https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/';
+const LIVE_ROADS = {
+  yose: { layer: 'YOSE_TRANS_Road_Incidents/FeatureServer/0', where: "vehicle_impact='all-lanes-closed'", name: p => (p.road_names || '').replace(/[[\]']/g, ''), note: p => p.description },
+  dv: { layer: 'DEVA_Trans_Road_Status_WebsiteView_ln/FeatureServer/0', where: "RoadStatus='Closed'", name: p => p.RoadName, note: p => p.Notes },
+  grandteton: { layer: 'GRTE_MajorRoadStatus_(PublicView)/FeatureServer/0', where: 'CurrentStatus>=3', name: p => p.RDNAME, note: p => p.NOTES || p.SEASDESC },
+  rainier: { layer: 'MORA_Road_Status_v/FeatureServer/2', where: "Road_Status LIKE 'Closed%'", name: p => p.Name, note: p => p.Comments },
+  jt: { layer: 'JOTR_Rd_Closures_2026/FeatureServer/0', where: "RDSTATUS='Closed'", name: p => [p.RDNAME, p.SUFFIX].filter(Boolean).join(' '), note: () => '' },
+  denali: { layer: 'DENA_Park_Road_Segments/FeatureServer/0', where: "public_='closed'", name: p => p.name, note: () => '' }
+};
+const LIVE_MINUTES = 15, LIVE_DAYS = 2; // how long a reading is kept, and how far ahead it still says something
+const live = {}; // park id -> { at, edited, roads: [{ name, note, lines }] }, or { at, failed: true }
+let roadsVersion = 0;
+async function loadLive(id) {
+  const src = LIVE_ROADS[id];
+  if (!src || live[id] && Date.now() - live[id].at < LIVE_MINUTES * 6e4) return;
+  live[id] = { ...live[id], at: Date.now() };
+  const get = url => fetch(url, { signal: AbortSignal.timeout(15000) }).then(r => r.json());
+  try {
+    const url = NPS_LAYERS + src.layer;
+    const [info, found] = await Promise.all([get(`${url}?f=json`),
+      get(`${url}/query?where=${encodeURIComponent(src.where)}&outFields=*&outSR=4326&geometryPrecision=5&maxAllowableOffset=0.0002&f=geojson`)]);
+    const roads = {};
+    for (const { properties: p, geometry: g } of found.features) {
+      const name = String(src.name(p) || '').trim();
+      if (!name || !g) continue;
+      const road = roads[name] ||= { name, note: String(src.note(p) || '').trim(), lines: [] };
+      (g.type === 'LineString' ? [g.coordinates] : g.coordinates).forEach(l => road.lines.push(l.map(([lon, lat]) => [lat, lon])));
+    }
+    live[id] = { at: Date.now(), edited: info.editingInfo?.dataLastEditDate || info.editingInfo?.lastEditDate, roads: Object.values(roads) };
+  } catch {
+    live[id] = { at: Date.now(), failed: true };
+  }
+  roadsVersion++;
+  engine().refreshMicro();
+  if (state.card?.id === id) renderCard();
+}
+// The day to judge a park's roads by: the day the trip gets there, the first day of the trip, or today.
+function parkDay(id) {
+  if (!state.startDate) return utcToday();
+  const i = plan.days.findIndex(d => d.legs.some(l => l.to === id && l.part === l.parts) || d.legs[0]?.from === id);
+  return i < 0 ? Date.parse(state.startDate) : plan.clock.days[i].day;
+}
+const plainName = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+// Every road worth naming on that day. A reading from the park itself replaces the usual dates for the roads it covers.
+function parkRoads(id, day = parkDay(id)) {
+  const now = live[id]?.roads && day - utcToday() <= LIVE_DAYS * 864e5 ? live[id].roads : null;
+  const named = new Set();
+  const usual = (ROADS.parks[id]?.roads || []).map(r => {
+    const span = core.roadSpan(r, day), match = now && r.live ? now.filter(x => r.live.some(n => plainName(x.name).includes(plainName(n)))) : [];
+    match.forEach(x => named.add(x));
+    return { ...r, span, shut: now && r.live ? match.length > 0 : span.shut, note: match[0]?.note, lines: match.length ? match.flatMap(x => x.lines) : (r.line || []).map(core.decodeLine) };
+  });
+  const extra = (now || []).filter(x => !named.has(x)).map(x => ({ ...x, kind: 'shut', shut: true, extra: true }));
+  return [...usual, ...extra].sort((a, b) => b.shut - a.shut || (a.kind === 'limited') - (b.kind === 'limited'));
+}
+const roadDay = (ms, year) => new Intl.DateTimeFormat(state.lang, { month: 'short', day: 'numeric', year: year ? 'numeric' : undefined, timeZone: 'UTC' }).format(ms);
+const roadState = r => `<em class="st ${r.shut ? r.kind : 'open'}">${esc(t(!r.shut ? 'stOpen' : r.kind === 'limited' ? 'stLimited' : 'stShut'))}</em>`;
+function roadFacts(r) {
+  if (r.extra) return r.note ? `<span lang="en">${esc(r.note)}</span>` : '';
+  const s = r.span.allYear ? t('spanAll') : r.span.from ? t(r.fixed ? 'spanFixed' : 'spanUsual', { a: roadDay(r.span.from, r.year), b: roadDay(r.span.to, r.year) }) : '';
+  return `${r.stretch ? `<span>${esc(content(r.stretch))}</span>` : ''}${s ? `<span>${esc(t(r.kind === 'limited' ? 'whenLimited' : 'whenShut', { s }))}</span>` : ''}
+    <span>${esc(content(r.how))}</span>${r.note ? `<span class="dim" lang="en">${esc(r.note)}</span>` : ''}${unreadNote(r)}<span>${outLink(r.url, t('moreInfo'))}</span>`;
+}
+const midPoint = lines => { const l = [...lines].sort((a, b) => b.length - a.length)[0]; return l?.[l.length >> 1]; };
+function roadsHtml(id) {
+  const g = ROADS.parks[id];
+  if (!g) return '';
+  const day = parkDay(id), roads = parkRoads(id, day), spot = (list, name) => list.find(x => x.name === name), park = GUIDES[id];
+  const small = roads.filter(r => r.extra).length > 8; // a long list from the park is kept to names
+  const row = r => `<li>${midPoint(r.lines) ? goTo({ lat: midPoint(r.lines)[0], lon: midPoint(r.lines)[1] }, r.extra ? r.name : guideName(r.name)) : `<b>${esc(r.extra ? r.name : guideName(r.name))}</b>`} ${roadState(r)}${small && r.extra && !r.note ? '' : roadFacts(r)}</li>`;
+  let html = '';
+  if (g.gate) html += `<h4>${esc(t('bestGate'))}</h4><p>${goTo(spot(park.entrances, g.gate.name), guideName(g.gate.name))}<br>${esc(content(g.gate.why))}${g.gate.avoid ? `<br>${esc(content(g.gate.avoid))}` : ''}</p><p>${unreadNote(g.gate)} ${outLink(g.gate.url, t('moreInfo'))}</p>`;
+  if (g.drive) html += `<h4>${esc(t('bestDrive'))}</h4><p><b>${esc(guideName(g.drive.name))}</b><br>${esc(content(g.drive.note))}</p>
+    ${roads.some(r => r.shut && r.kind === 'shut' && r.lines.some(l => g.drive.line.some(d => core.sharesRoad(core.decodeLine(d), l)))) ? `<p class="cut">${esc(t('driveShut'))}</p>` : ''}<ol class="drive">${g.drive.stops.map(n => `<li>${goTo(spot(park.viewpoints, n), guideName(n))}</li>`).join('')}</ol>
+    <p>${unreadNote(g.drive)}<button type="button" class="link" data-card="drive">${esc(t('viewDrive'))}</button><i class="sep"></i>${outLink(g.drive.url, t('moreInfo'))}</p>`;
+  const l = live[id], recent = day - utcToday() <= LIVE_DAYS * 864e5;
+  html += `<h4>${esc(t('roadsOn', { d: roadDay(day) }))}</h4>${state.startDate ? '' : `<p><button type="button" class="link" data-card="date">${esc(t('clockSet'))}</button></p>`}`;
+  if (recent && l?.roads) html += `<p class="hint">${outLink(NPS_LAYERS + LIVE_ROADS[id].layer, t('liveRoads', { d: roadDay(l.edited) }))}${l.roads.length ? '' : `<br>${esc(t('liveNone'))}`}</p>`;
+  else if (recent && l?.failed) html += `<p class="hint">${esc(t('liveFail'))}</p>`;
+  html += roads.length ? `<ul>${roads.map(row).join('')}</ul>` : `<p>${esc(t('noRoads'))}</p>`;
+  return section('roads', 0, html);
+}
+// Lines drawn inside a park at street zooms: the recommended drive, then roads closed or restricted that day.
+function parkLines(parks) {
+  return parks.flatMap(id => {
+    const g = ROADS.parks[id];
+    if (!g) return [];
+    const drive = (g.drive?.line || []).map(l => ({ kind: 'drive', pts: core.decodeLine(l), popup: `<div class="zone-pop"><b>${esc(guideName(g.drive.name))}</b><span>${esc(content(g.drive.note))}</span></div>` }));
+    return [...drive, ...parkRoads(id).filter(r => r.shut).flatMap(r => r.lines.map(pts => ({ kind: r.kind, pts, popup: roadPopup(r) })))];
+  });
+}
+// Seasonal park roads that a drive between two stops depends on.
+const shutOnLeg = (l, day) => l.sea ? [] : Object.values(ROADS.parks).flatMap(g => g.roads)
+  .filter(r => r.legs?.some(k => k === `${l.from}|${l.to}` || k === `${l.to}|${l.from}`) && core.roadSpan(r, day).shut);
+const listText = names => new Intl.ListFormat(state.lang, { type: 'conjunction' }).format(names);
+const roadPopup = r => `<div class="zone-pop"><b>${esc(r.extra ? r.name : guideName(r.name))}</b> ${roadState(r)}${roadFacts(r)}</div>`;
+// Drawing order and look of those lines. Routes keep to the blue-violet range and red is left to safety zones, so closures are dark with a broken white centre.
+const PARK_LINE = {
+  drive: [{ color: '#ffffff', weight: 8, opacity: 0.95 }, { color: '#4f46e5', weight: 4.5, opacity: 0.95 }],
+  shut: [{ color: '#ffffff', weight: 9, opacity: 0.95 }, { color: '#15181d', weight: 6, opacity: 1 }, { color: '#ffffff', weight: 2, opacity: 1, dash: [7, 8] }],
+  limited: [{ color: '#ffffff', weight: 7, opacity: 0.95 }, { color: '#5b6470', weight: 4, opacity: 1 }]
+};
+
+const openSections = new Set(['access', 'roads', 'wildlife', ...(state.travel === 'rv' ? ['rules', 'camps'] : [])]);
 function section(key, n, html) {
   return `<details data-section="${key}"${openSections.has(key) ? ' open' : ''}><summary>${esc(t(key))}${n ? `<small>${n}</small>` : ''}</summary>${html}</details>`;
 }
@@ -721,6 +840,7 @@ function parkHtml(id) {
   if (g?.access) {
     const lines = g.access.note.match(/[^。]+。?/g);
     html += section('access', 0, `<p><b>${esc(t('need_' + g.access.need))}</b></p><ul class="lines">${lines.map(x => `<li>${esc(content(x))}</li>`).join('')}</ul><p>${outLink(g.access.url, t('officialSite'))}<br><small>${esc(t('checkedOn', { d: dayText(g.checked) }))}. ${esc(t('roadsChange'))}</small></p>`);
+    html += roadsHtml(id);
     html += section('wildlife', g.wildlife.length, rows(g.wildlife, w => `<b>${esc(content(w.name))}${w.distance_m ? ` <em>${esc(t('keepAway', { d: awayText(w) }))}</em>` : ''}</b><span>${esc(content(w.note))}</span>`));
     if (g.hazards.length) html += section('hazards', g.hazards.length, rows(g.hazards, h => `<b>${esc(content(h.name))}</b><span>${esc(content(h.note))}</span>`));
     html += section('entrances', g.entrances.length, rows(g.entrances, e => goTo(e, guideName(e.name)) + entranceFacts(e)));
@@ -730,11 +850,38 @@ function parkHtml(id) {
   return `${html}</div>${g ? sourceHtml(g) : ''}${g?.access ? `<p class="hint">${esc(t('olderData'))}</p>` : ''}`;
 }
 
+// ---------------------------------------------------------------- entrance fees and annual passes
+const { PASSES } = DATA;
+function passHtml(id) {
+  const p = PASSES.stops[id];
+  if (!p) return '';
+  const lines = [p.car && t('feeCar', { n: p.car }), p.person && t('feePerson', { n: p.person }), p.own && t('ownPass', { n: p.own }), p.nonresident && t('feeForeign', { n: p.nonresident })].filter(Boolean);
+  const others = (p.passes || []).map(k => PASSES.passes[k]);
+  return `<h3>${esc(t('passes'))}</h3>${p.atb ? `<p><b class="atb ${p.atb}">${esc(t('atb_' + p.atb))}</b></p>` : ''}
+    ${lines.length ? `<ul class="lines">${lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${p.note ? `<p>${esc(content(p.note))}</p>` : ''}
+    ${others.length ? `<ul class="passes">${others.map(o => `<li><b>${outLink(o.url, o.name)}</b><span>${esc(content(o.price))}</span><span>${esc(content(o.covers))}</span>${unreadNote(o)}</li>`).join('')}</ul>` : ''}
+    ${p.atb === 'yes' ? `<p class="hint">${esc(t('passCovers'))}</p>` : ''}${unreadNote(p)}${sourceHtml({ checked: PASSES.checked, sources: [{ title: p.title || t('officialSite'), url: p.url }, ...(p.more || []).map(url => ({ title: new URL(url).hostname.replace(/^www\./, ''), url }))] })}`;
+}
+// Adds up what one car would pay on this trip, and sets it against the price of the pass.
+function passDeal() {
+  const seen = new Set(), parks = [...order.keys()].map(id => [id, PASSES.stops[id]]).filter(([id, p]) => {
+    if (p?.atb !== 'yes' || !(p.car || p.person) || seen.has(p.park || id)) return false; // Sequoia and Kings Canyon share one fee
+    return seen.add(p.park || id);
+  }).map(([, p]) => p);
+  if (parks.length < 2) return '';
+  const sum = parks.reduce((s, p) => s + (p.car || p.person), 0), extra = parks.filter(p => p.nonresident).length;
+  const { resident, nonresident, year, url } = PASSES.atb;
+  const verdict = d => t(d >= 0 ? 'passSaves' : 'passCosts', { n: Math.abs(d) });
+  return `<section class="deal"><h2>${esc(t('passDeal'))}</h2><p>${esc(t('passSum', { n: parks.length, s: sum }))}</p>
+    <ul class="lines"><li>${esc(t('passHome', { p: resident, v: verdict(sum - resident) }))}</li><li>${esc(t('passAway', { p: nonresident, v: verdict(sum + extra * 100 - nonresident) }))}</li></ul>
+    ${extra ? `<p>${esc(t('passForeign', { n: extra }))}</p>` : ''}<p class="hint">${esc(t('passYear', { y: year }))} ${outLink(url, t('officialSite'))}</p></section>`;
+}
+
 function poiCard(id) {
   const p = POIS[id], micro = CITY_MICRO[id], sights = CITY_ATTRACTIONS[id] || [];
   const notice = DATA.NOTICES?.[id];
   let body = notice ? `<div class="cut"><h3>${esc(t('notice'))}</h3><p>${esc(content(notice.text))}</p>${sourceHtml(notice)}</div>` : '';
-  body += `<p>${esc(content(p.summary))}</p>${parkHtml(id)}`;
+  body += `<p>${esc(content(p.summary))}</p>${passHtml(id)}${parkHtml(id)}`;
   body += `<h3>${esc(t('truth'))}</h3><p><b>${esc(content(noEmoji(p.truth.badge)))}</b><br>${esc(content(p.truth.fact))}</p>`;
   body += factsHtml(p);
   if (micro) {
@@ -773,6 +920,7 @@ let cardOpener = null;
 function openCard(id, sight = null) {
   if (!state.card) cardOpener = document.activeElement;
   state.card = { id, sight };
+  loadLive(id);
   renderCard();
   $('card').querySelector('.body').scrollTop = 0;
   $('card').focus({ preventScroll: true });
@@ -831,20 +979,35 @@ function nearby(center) {
   const cities = center && isMicro() ? microCities(center) : [], parks = center && isMicro() ? microParks(center) : [];
   // the zone colours need explaining only when zones are near enough to see
   const zones = cities.some(id => Math.abs(CITY_MICRO[id].center[0] - center[0]) < 0.5 && Math.abs(CITY_MICRO[id].center[1] - center[1]) < 0.8);
-  return { cities, parks, zones, key: `${cities}|${parks}|${zones}|${parks.length && [state.camps, state.travel, state.rvType, state.rvFt]}` };
+  return { cities, parks, zones, key: `${cities}|${parks}|${zones}|${parks.length && [state.camps, state.travel, state.rvType, state.rvFt, state.startDate, roadsVersion]}` };
 }
 function parkItems(parks) {
   const items = [], seen = new Set();
-  const pin = (o, kind, name, prio, html, off) => {
+  const pin = (o, kind, name, prio, html, off, text = '') => {
     const key = `${kind} ${o.lat},${o.lon}`; // neighbouring parks can list the same campground
     if (seen.has(key)) return;
     seen.add(key);
-    items.push({ lat: o.lat, lon: o.lon, z: 250, title: name, popup: `<div class="zone-pop"><b>${esc(name)}</b>${html}</div>`, html: `<div class="item spot ${kind}${off ? ' off' : ''}"></div>${label('near', name, prio)}` });
+    items.push({ lat: o.lat, lon: o.lon, z: 250, title: name, popup: `<div class="zone-pop"><b>${esc(name)}</b>${html}</div>`, html: `<div class="item spot ${kind}${off ? ' off' : ''}">${text}</div>${label('near', name, prio)}` });
   };
   for (const id of parks) {
-    const g = GUIDES[id];
-    g?.entrances?.forEach(e => pin(e, 'gate', guideName(e.name), 8, `${entranceFacts(e)}<span class="acts">${directions(e)}</span>`));
-    g?.viewpoints?.forEach(v => pin(v, 'scenic', guideName(v.name), 9, `<span>${esc(content(v.note))}</span>${viewFacts(v)}<span class="acts">${directions(v)}</span>`));
+    const g = GUIDES[id], r = ROADS.parks[id], steps = r?.drive?.stops || [];
+    loadLive(id);
+    g?.entrances?.forEach(e => {
+      const best = r?.gate?.name === e.name;
+      pin(e, best ? 'gate best' : 'gate', best ? `${t('bestGate')}: ${guideName(e.name)}` : guideName(e.name), best ? 6 : 8,
+        `${best ? `<span>${esc(content(r.gate.why))}</span>` : ''}${entranceFacts(e)}<span class="acts">${directions(e)}</span>`);
+    });
+    g?.viewpoints?.forEach(v => {
+      const n = steps.indexOf(v.name) + 1;
+      pin(v, n ? 'scenic step' : 'scenic', guideName(v.name), 9, `<span>${esc(content(v.note))}</span>${viewFacts(v)}<span class="acts">${directions(v)}</span>`, false, n || '');
+    });
+    const shut = new Set(); // one sign per road, however many pieces it is drawn in
+    parkRoads(id).filter(x => x.shut && x.kind === 'shut' && midPoint(x.lines)).slice(0, 20).forEach(x => {
+      const [lat, lon] = midPoint(x.lines), name = x.extra ? x.name : guideName(x.name);
+      if (shut.has(name)) return;
+      shut.add(name);
+      items.push({ lat, lon, z: 260, title: name, popup: roadPopup(x), html: `<div class="item spot noentry"></div>${label('near', `${name} ${t('stShut')}`, 7)}` });
+    });
     if (state.camps) campsOf(id).forEach(c => pin(c, 'camp', c.name, c.rv ? 13 : 14, campHtml(c), isRv() && campFit(c) === 2));
   }
   return items;
@@ -990,9 +1153,12 @@ const leafletEngine = {
     this.cityKey = key;
     this.micro.clearLayers();
     microZones(cities).forEach(z => L.polygon(z.coords, { pane: 'zones', color: TIER_COLOR[z.tier], weight: 2, fillOpacity: 0.28 }).bindPopup(zonePopup(z), { maxWidth: 290 }).addTo(this.micro));
+    parkLines(parks).forEach(l => PARK_LINE[l.kind].forEach(({ dash, ...s }, i) =>
+      L.polyline(l.pts, { ...s, dashArray: dash?.join(' '), lineCap: dash ? 'butt' : 'round', interactive: !i }).bindPopup(l.popup, { maxWidth: 290 }).addTo(this.micro)));
     [...microItems(cities), ...parkItems(parks)].forEach(it => this.marker(it).addTo(this.micro));
     renderLegend(zones, parks);
   },
+  refreshMicro() { if (this.map) { this.drawMicro(); this.tidy(); } },
   tidy() { declutter($('leafletMap')); },
   onZoom() { this.styleLines(); this.drawMicro(); }
 };
@@ -1112,9 +1278,17 @@ const googleEngine = {
       poly.addListener('click', ev => this.popup(zonePopup(z), ev.latLng));
       return poly;
     });
+    parkLines(parks).forEach(l => PARK_LINE[l.kind].forEach((s, i) => {
+      const line = new google.maps.Polyline({ path: l.pts.map(c => this.pos(c[0], c[1])), clickable: !i, zIndex: 3 + i, map: this.map, strokeColor: s.color, strokeWeight: s.weight,
+        strokeOpacity: s.dash ? 0 : s.opacity,
+        icons: s.dash && [{ icon: { path: `M 0,0 0,${s.dash[0]}`, strokeColor: s.color, strokeOpacity: s.opacity, strokeWeight: s.weight, scale: 1 }, offset: '0', repeat: `${s.dash[0] + s.dash[1]}px` }] });
+      if (!i) line.addListener('click', ev => this.popup(l.popup, ev.latLng));
+      this.polys.push(line);
+    }));
     this.micro.set([...microItems(cities), ...parkItems(parks)]);
     renderLegend(zones, parks);
   },
+  refreshMicro() { if (this.map) this.drawMicro(); },
   tidy() { cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(() => declutter($('googleMap'))); },
   onZoom() { this.styleLines(); this.drawMicro(); }
 };
@@ -1147,8 +1321,26 @@ function flyToPark(id) {
   // Parks can be wider than the screen: open on the spot with the most places around it.
   const around = p => pts.filter(q => Math.abs(q.lat - p.lat) < 0.14 && Math.abs(q.lon - p.lon) < 0.2);
   const group = pts.map(around).sort((a, b) => b.length - a.length)[0];
-  const mid = k => (Math.max(...group.map(p => p[k])) + Math.min(...group.map(p => p[k]))) / 2;
-  goToPoint(mid('lat'), mid('lon'), 11);
+  const v = frame(group.map(p => [p.lat, p.lon]), 12);
+  goToPoint(v.lat, v.lon, Math.max(v.zoom, MICRO_ZOOM));
+}
+// The view that shows all these points beside the open card, or above the sheet on a phone.
+function frame(pts, maxZoom) {
+  const box = $('stage').getBoundingClientRect(), phone = isPhone();
+  const left = !phone && state.card ? $('card').getBoundingClientRect().right - box.left : 0, bottom = phone ? 230 : 0;
+  const y = lat => { const s = Math.sin(lat * Math.PI / 180); return 128 - 128 * Math.atanh(s) / Math.PI; };
+  const xs = pts.map(p => (p[1] + 180) / 360 * 256), ys = pts.map(p => y(p[0]));
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const fits = (px, size) => size > 0 ? Math.log2(px / size) : maxZoom;
+  const zoom = Math.min(maxZoom, Math.floor(Math.min(fits(box.width - left - 110, x1 - x0), fits(box.height - bottom - 110, y1 - y0))));
+  const px = 2 ** zoom, cx = (x0 + x1) / 2 - left / 2 / px, cy = (y0 + y1) / 2 + bottom / 2 / px;
+  return { lat: Math.atan(Math.sinh(Math.PI * (1 - cy / 128))) * 180 / Math.PI, lon: cx / 256 * 360 - 180, zoom };
+}
+function flyToDrive(id) {
+  const v = frame(ROADS.parks[id].drive.line.flatMap(core.decodeLine), 14);
+  if (v.zoom < MICRO_ZOOM) return flyToPark(id); // too long to see at once: open on its busiest part
+  engine().setView(v, true);
+  if (isPhone()) { openSheet(false); closeCard(); }
 }
 function goToPoint(lat, lon, zoom = 14) {
   engine().setView({ lat, lon, zoom }, true);
@@ -1158,6 +1350,7 @@ function renderLegend(zones, parks) {
   $('legend').innerHTML = !isMicro() ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li></ul><p>${esc(t('legZoomHint'))}</p>`
     : (zones || !parks.length ? `<ul>${[['safe', 'legSafe'], ['warn', 'legWarn'], ['danger', 'legDanger']].map(([k, s]) => `<li class="t-${k}"><i class="box"></i>${esc(t(s))}</li>`).join('')}</ul><p>${esc(t('legApprox'))}</p>` : '')
     + (parks.length ? `<ul>${[['gate', 'entrances'], ['scenic', 'viewpoints']].map(([k, s]) => `<li><i class="spot ${k}"></i>${esc(t(s))}</li>`).join('')}
+      ${parks.some(id => ROADS.parks[id]) ? `<li><i class="ln drive"></i>${esc(t('bestDrive'))}</li><li><i class="ln shut"></i>${esc(t('legShut'))}</li>` : ''}
       <li><label><input type="checkbox" id="campToggle"${state.camps ? ' checked' : ''}><i class="spot camp"></i>${esc(t('showCamps'))}</label></li></ul>` : '');
 }
 function renderMapUi() {
@@ -1270,7 +1463,7 @@ on('planRadiusSlider', 'input', e => { draft[draft.loop ? 'radius' : 'detour'] =
 pickFrom('tripTools', 'dir', v => { state.reverse = v === '1'; tripChanged(); $('tripTools').querySelector(`[data-dir="${v}"]`)?.focus(); });
 pickFrom('tripTools', 'tool', v => ({
   plan: () => openPlan(), swap: swapEnds, timed: () => { state.timed = !state.timed; tripChanged(); },
-  clock: () => { showTab('prefs'); $('startDate').scrollIntoView({ block: 'center' }); $('startDate').focus(); }
+  clock: showDate
 })[v]());
 on('startDate', 'change', e => { state.startDate = e.target.value >= today() ? e.target.value : ''; tripChanged(); });
 document.querySelector('.tabs').addEventListener('click', e => {
@@ -1338,7 +1531,7 @@ on('card', 'click', e => {
   const { id } = state.card;
   if (b.dataset.sight) return openCard(id, b.dataset.sight);
   if (b.dataset.go) return goToPoint(...b.dataset.go.split(',').map(Number));
-  ({ close: closeCard, back: () => openCard(id), toggle: () => toggleStop(id), origin: () => chooseOrigin(id), end: () => chooseEnd(id), loop: () => setEnd(''), fly: () => flyToCity(id), park: () => flyToPark(id) })[b.dataset.card]();
+  ({ close: closeCard, back: () => openCard(id), toggle: () => toggleStop(id), origin: () => chooseOrigin(id), end: () => chooseEnd(id), loop: () => setEnd(''), fly: () => flyToCity(id), park: () => flyToPark(id), drive: () => flyToDrive(id), date: showDate })[b.dataset.card]();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.card && !document.querySelector('dialog[open]')) closeCard(); });
 
@@ -1356,6 +1549,8 @@ on('legend', 'change', e => {
 });
 on('flySelect', 'change', e => { if (e.target.value) flyToCity(e.target.value); });
 on('overviewBtn', 'click', fitRoute);
+// the card stops above the legend, however many lines that takes
+new ResizeObserver(([e]) => $('stage').style.setProperty('--foot', `${e.target.offsetHeight}px`)).observe($('legend').parentElement);
 on('zoomIn', 'click', () => engine().zoomBy(1));
 on('zoomOut', 'click', () => engine().zoomBy(-1));
 pickFrom('labelDock', 'label', m => { state.labelMode = m; save(); engine().setBase(); drawMap(); });

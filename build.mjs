@@ -28,6 +28,9 @@ for (const [o, key, from, to] of [
 
 // Park guides and campgrounds. Stations with neither simply show no park section.
 data.GUIDES = JSON.parse(read('data/parks.json')).parks;
+data.PARK_ROADS = JSON.parse(read('data/park_roads.json'));
+data.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
+data.PASSES = JSON.parse(read('data/passes.json'));
 for (const [id, city] of Object.entries(JSON.parse(read('data/rv_cities.json')).cities)) {
   if (data.GUIDES[id]) throw new Error(`${id} has both a park guide and a city RV guide`);
   data.GUIDES[id] = city;
