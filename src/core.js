@@ -415,18 +415,23 @@ function createCore(DATA) {
     return groups;
   }
   // Exactly `count` days, as even as possible, counting time at the stops as well as the driving.
-  const STOP_HOURS = 1.5;
+  const STOP_HOURS = 1.5, STAY_MOST = 4; // unknown stays, and the most one stop may take out of a driving day
+  // Hours a plan keeps for a stop: the middle of what its sources suggest.
+  const STAYS = DATA.STAYS?.stops || {};
+  const planStay = id => STAYS[id] ? Math.min(STAY_MOST, Math.max(0.5, (STAYS[id].min + (STAYS[id].max || STAYS[id].min)) / 2)) : STOP_HOURS;
+  const stayAfter = l => l.part < l.parts ? 0 : planStay(l.to);
   function spreadDays(legs, count, ideal, limit) {
-    const n = legs.length, share = legs.reduce((s, l) => s + l.hours + STOP_HOURS, 0) / count;
+    const n = legs.length, share = legs.reduce((s, l) => s + l.hours + stayAfter(l), 0) / count;
     const best = Array.from({ length: count + 1 }, () => new Float64Array(n + 1).fill(Infinity)), cut = best.map(() => []);
     best[0][0] = 0;
     for (let d = 1; d <= count; d++) {
       for (let from = d - 1; from < n; from++) {
         if (best[d - 1][from] === Infinity) continue;
-        for (let to = from + 1, h = 0; to <= n; to++) {
+        for (let to = from + 1, h = 0, stay = 0; to <= n; to++) {
           h += legs[to - 1].hours;
+          stay += stayAfter(legs[to - 1]);
           if (to - from > 1 && (h > limit || legs[to - 1].parts > 1)) break;
-          const total = best[d - 1][from] + (h + (to - from) * STOP_HOURS - share) ** 2 + 9 * Math.max(0, h - ideal) ** 2;
+          const total = best[d - 1][from] + (h + stay - share) ** 2 + 9 * Math.max(0, h - ideal) ** 2;
           if (total < best[d][to]) { best[d][to] = total; cut[d][to] = from; }
         }
       }
@@ -497,7 +502,7 @@ function createCore(DATA) {
       let t = (opts.departHour ?? 9) - zoneOffset(d.legs[0].from, day); // hours after midnight UTC
       if (nextMorning) {
         const w = visitHours(nextMorning, day);
-        t = Math.max(t, w ? w.opens - zoneOffset(nextMorning, day) : t) + STOP_HOURS;
+        t = Math.max(t, w ? w.opens - zoneOffset(nextMorning, day) : t) + planStay(nextMorning);
         rec.morning = nextMorning;
         nextMorning = null;
       }
@@ -521,7 +526,7 @@ function createCore(DATA) {
         const rushIn = !l.sea && peak(id, t);
         if (rushIn) flag('rushIn', id, { at });
         if (lastOfDay) return at >= 22 ? flag('night', id, { at }) : undefined;
-        t += STOP_HOURS;
+        t += planStay(id);
         if (!rushIn && !d.legs[k + 1].sea && peak(id, t)) flag('rushOut', id, { at: local(id, t) });
       });
     });
@@ -683,7 +688,7 @@ function createCore(DATA) {
       return (1 - weight + weight * Math.max(0.1, (p.safety - 40) / 50) + (CITY_MICRO[p.id] ? 0.15 : 0)) * ((p.type === 'city') === short ? 1.4 : 1);
     };
     const fits = plan => plan.days.length <= days && plan.days.every(d => d.legs.length < 2 ||
-      (d.legs.length <= DAY_STOPS && d.driveHours + d.seaHours + d.legs.length * STOP_HOURS <= opts.idealHours + DAY_EXTRA));
+      (d.legs.length <= DAY_STOPS && d.driveHours + d.seaHours + d.legs.reduce((s, l) => s + stayAfter(l), 0) <= opts.idealHours + DAY_EXTRA));
     // A loop first picks its far point, so a wider radius is a longer trip. With a must-visit place, the far point lies beyond it.
     if (end === origin) {
       const away = p => straightMiles(POIS[origin], p), via = stops.length ? POIS[stops[0]] : null;
@@ -731,7 +736,7 @@ function createCore(DATA) {
 
   return {
     REGION_PRESETS, continentOf, countryOf, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
-    legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, optimizeRoute, buildItinerary, planTrip, clock, retime, reverseHwy, visitHours, sunTime, roadSpan, decodeLine, sharesRoad, poisInStates,
+    legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, optimizeRoute, buildItinerary, planTrip, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, poisInStates,
     presetStops, nearbyIds, autoSelect, scoreTier
   };
 }

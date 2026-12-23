@@ -431,3 +431,24 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 #legend .ln.drive { background: #4f46e5; }
 #legend .ln.shut { background: repeating-linear-gradient(90deg, #15181d 0 6px, #fff 6px 9px); }
 #planRadiusOut { grid-column: 1 / -1; text-align: left; }
+#planLang { margin-left: auto; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; }
+#planHello { margin: 0 0 12px; font-size: 14px; }
+#planMoreBtn { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; margin-top: 16px; text-align: left; }
+#planMoreBtn small { grid-column: 1; color: var(--muted); font-size: 13px; font-weight: 400; }
+#planMoreBtn::after { content: ''; grid-area: 1 / 2 / 3; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; }
+#planMoreBtn[aria-expanded=true]::after { rotate: 225deg; translate: 0 2px; }
+#planMore { padding: 2px 14px 10px; margin-top: 8px; background: var(--sunk); border-radius: 10px; }
+#planMore .segmented { margin-top: 14px; background: var(--bg); }
+#planMore .segmented [aria-pressed=true] { background: var(--act); color: var(--act-ink); }
+.stop .wx { font-style: normal; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.forecast { list-style: none; padding: 0; margin: 6px 0 10px; }
+.forecast li { display: grid; grid-template-columns: 5.5em 1fr auto; gap: 0 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.forecast li.on b { color: var(--act); }
+.forecast small { grid-column: 2 / -1; color: var(--muted); font-size: 13px; }
+.forecast small:empty { display: none; }
+.year summary { cursor: pointer; color: var(--act); padding: 6px 0; }
+.year table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.year th, .year td { padding: 4px 6px; text-align: right; border-bottom: 1px solid var(--line); font-weight: 400; }
+.year th:first-child { text-align: left; }
+.year thead th { color: var(--muted); font-size: 13px; }
+.year .on > * { font-weight: 700; color: var(--act); }

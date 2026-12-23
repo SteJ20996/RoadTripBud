@@ -166,19 +166,35 @@
 </dialog>
 
 <dialog id="planDialog" class="picker" aria-labelledby="planTitle">
-  <header><h2 id="planTitle" tabindex="-1" data-t="planOpen"></h2><button type="button" class="x" data-close data-aria="close">×</button></header>
+  <header><h2 id="planTitle" tabindex="-1"></h2><select id="planLang" data-aria="langLabel" hidden></select><button type="button" class="x" data-close data-aria="close">×</button></header>
   <div class="scroll">
+    <p id="planHello" class="hint" data-t="planWelcomeHint" hidden></p>
     <div id="planShape" class="segmented">
       <button type="button" data-shape="loop" data-t="planLoop"></button>
       <button type="button" data-shape="oneway" data-t="planOneWay"></button>
     </div>
     <div id="planPlaces"></div>
     <label class="slider"><span data-t="planDays"></span><output id="planDaysOut"></output><input type="range" id="planDaysSlider" min="1" max="21" step="1"></label>
-    <label class="slider"><span id="planRadiusLabel"></span><output id="planRadiusOut"></output><input type="range" id="planRadiusSlider"></label>
+    <button type="button" class="wide" id="planMoreBtn" aria-controls="planMore"><b data-t="planMore"></b><small id="planMoreNow"></small></button>
+    <div id="planMore" hidden>
+      <label class="slider"><span id="planRadiusLabel"></span><output id="planRadiusOut"></output><input type="range" id="planRadiusSlider"></label>
+      <div id="planMust"></div>
+      <label class="slider"><span data-t="planIdeal"></span><output id="planIdealOut"></output><input type="range" data-pref="idealHours" min="3" max="10" step="0.5"></label>
+      <label class="slider"><span data-t="planLimit"></span><output id="planLimitOut"></output><input type="range" data-pref="limitHours" min="4" max="14" step="0.5"></label>
+      <label class="slider"><span data-t="mix"></span><output id="planMixOut"></output><input type="range" data-pref="mixPct" min="0" max="100" step="10"></label>
+      <label class="slider"><span data-t="safetyWeight"></span><output id="planSafetyOut"></output><input type="range" data-pref="safetyWeight" min="0" max="100" step="5"></label>
+      <div id="planTravel" class="segmented">
+        <button type="button" data-travel="car" data-t="travelCar"></button>
+        <button type="button" data-travel="rv" data-t="travelRv"></button>
+      </div>
+      <label class="field-row"><span data-t="startDate"></span><input type="date" data-pref="startDate"></label>
+      <label class="slider"><span data-t="departHour"></span><output id="planDepartOut"></output><input type="range" data-pref="departHour" min="5" max="12" step="0.5"></label>
+      <label class="choice"><input type="checkbox" data-pref="originPlay"><span data-t="startTourist"></span></label>
+    </div>
     <p id="planSummary" role="status"></p>
     <div id="planPreview"></div>
   </div>
-  <footer><button type="button" class="wide primary" id="planApply" data-t="planApply"></button><p class="hint" data-t="planReplaces"></p></footer>
+  <footer><button type="button" class="wide primary" id="planApply" data-t="planApply"></button><p class="hint" id="planReplaces" data-t="planReplaces"></p><button type="button" class="link" id="planExample" data-close data-t="planExample" hidden></button></footer>
 </dialog>
 
 <dialog id="engineDialog" aria-labelledby="engineTitle">

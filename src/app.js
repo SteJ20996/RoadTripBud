@@ -24,7 +24,8 @@ const DEFAULTS = {
   travel: 'car', rvType: 'motor', rvFt: 25, camps: false,
   group: 'NA', states: ['CA', 'NV', 'UT', 'AZ'], recent: [],
   end: '', // empty for a loop
-  tripDays: 0, radius: 300, detour: 150, reverse: false, timed: false, startDate: '', departHour: 9
+  tripDays: 0, radius: 300, detour: 150, reverse: false, timed: false, startDate: '', departHour: 9,
+  started: false // true once the first questions have been answered or put aside
 };
 // Settings that belong to one particular set of stops; a new set starts without them.
 const FRESH = { tripDays: 0, reverse: false, timed: false };
@@ -33,6 +34,7 @@ const state = { ...DEFAULTS, engine: 'leaflet', tab: 'trip', type: 'all', preset
 try {
   const saved = JSON.parse(store.get(STORE) || '{}');
   for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === typeof DEFAULTS[k] && Array.isArray(saved[k]) === Array.isArray(DEFAULTS[k])) state[k] = saved[k];
+  if (store.get(STORE) && saved.started === undefined) state.started = true; // visitors from before the questions existed
 } catch { /* unreadable state: start fresh */ }
 if (!POIS[state.origin]) state.origin = DEFAULTS.origin;
 if (!LANG_COL.hasOwnProperty(state.lang)) state.lang = DEFAULTS.lang;
@@ -95,7 +97,7 @@ function placeLine(p) {
 const presetName = r => state.lang.startsWith('zh') ? content(noEmoji(r.label)) : PRESET_NAMES[r.id][LANG_COL[state.lang] - 1];
 
 const unitFmt = (n, unit, digits) => new Intl.NumberFormat(state.lang, { style: 'unit', unit, unitDisplay: 'short', maximumFractionDigits: digits }).format(n);
-const hoursText = h => unitFmt(h, 'hour', 1);
+const hoursText = h => unitFmt(h, 'hour', 1), minutesText = m => unitFmt(m, 'minute', 0);
 // Distances follow the road signs where the trip starts.
 const usesMiles = (id = state.origin) => ['US', 'GB'].includes(core.countryOf(POIS[id]));
 // Arrival times are estimates, so they are shown to the nearest five minutes.
@@ -159,6 +161,7 @@ function tripChanged({ fit = false } = {}) {
   renderCard();
   drawMap();
   if (fit) fitRoute();
+  loadTripWeather();
 }
 // The route stays the same; only what is shown about nights and campgrounds changes.
 function travelChanged() {
@@ -248,8 +251,8 @@ function pinHtml(id, tag = 'i') {
 }
 const FLAG = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 15V2m0 0h9l-2.2 3.2L13 8.5H4" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 function stopRow(id, time = '', notes = []) {
-  const p = POIS[id];
-  return `<li class="stop">${pinHtml(id)}<button type="button" data-open="${id}"><span class="nm">${esc(nameOf(p))}</span>${time ? `<small>${esc(time)}</small>` : ''}${score(p.safety)}</button></li>` +
+  const p = POIS[id], w = state.startDate && weatherOn(id, parkDay(id));
+  return `<li class="stop">${pinHtml(id)}<button type="button" data-open="${id}"><span class="nm">${esc(nameOf(p))}</span>${w ? `<i class="wx">${w.forecast ? esc(t(skyKey(w.sky))) + ' ' : ''}${degrees(w.hi, id)} / ${degrees(w.lo, id)}</i>` : ''}${time ? `<small>${esc(time)}</small>` : ''}${score(p.safety)}</button></li>` +
     notes.map(n => `<li class="tip${n.info ? '' : ' bad'}">${esc(n.text)}</li>`).join('');
 }
 function issueText(x) {
@@ -421,7 +424,7 @@ const PICKS = {
   start: { title: 'originTitle', now: 'currentStart', keep: 'farKeep', value: () => state.origin, choose: id => chooseOrigin(id) },
   end: { title: 'endTitle', now: 'currentEnd', keep: 'farKeepEnd', none: 'endLoop', value: () => state.end, choose: id => chooseEnd(id) },
   planOrigin: { title: 'originTitle', now: 'currentStart', value: () => draft.origin, choose: id => setDraft({ origin: id }) },
-  planEnd: { title: 'endTitle', now: 'currentEnd', value: () => draft.end, choose: id => setDraft({ end: id }) },
+  planEnd: { title: 'endTitle', now: 'currentEnd', value: () => draft.end, choose: id => setDraft({ end: id, loop: false }) },
   planVia: { title: 'viaTitle', now: 'currentVia', none: 'planAny', value: () => draft.via, choose: id => setDraft({ via: id }) }
 };
 const byName = (a, b) => a.localeCompare(b, state.lang);
@@ -526,8 +529,11 @@ function renderOrigin() {
 // ===================================================================== plan by days and distance
 const daysText = n => new Intl.NumberFormat(state.lang, { style: 'unit', unit: 'day', unitDisplay: 'long' }).format(n);
 const roundUp = mi => Math.ceil(mi / 25) * 25;
+const PLAN_PREFS = ['idealHours', 'limitHours', 'mixPct', 'safetyWeight', 'travel', 'startDate', 'departHour', 'originPlay'];
+// The first visit starts here with three questions; everything else waits behind the advanced button.
 function openPlan(change = {}) {
-  Object.assign(draft, { origin: state.origin, end: state.end, loop: !state.end, via: '', days: Math.min(21, state.tripDays || plan.days.length), radius: state.radius, detour: state.detour }, change);
+  Object.assign(draft, { origin: state.origin, end: state.end, loop: !state.end, via: '', days: Math.min(21, state.tripDays || plan.days.length), radius: state.radius, detour: state.detour, more: false,
+    prefs: Object.fromEntries(PLAN_PREFS.map(k => [k, state[k]])) }, change);
   renderPlan();
   $('planDialog').showModal();
   $('planTitle').focus();
@@ -542,10 +548,15 @@ function setDraft(change) {
   $('planPlaces').querySelector(`[data-field=${{ origin: 'planOrigin', end: 'planEnd', via: 'planVia' }[Object.keys(change)[0]]}]`)?.focus();
 }
 function renderPlan() {
-  const { origin, end, via, loop, days } = draft, miles = usesMiles(origin), d = mi => distText(mi, origin);
+  const { origin, end, via, loop, days, prefs, first } = draft, miles = usesMiles(origin), d = mi => distText(mi, origin);
   press('#planShape button', 'shape', loop ? 'loop' : 'oneway');
   const row = (field, label, id, none) => `<button type="button" class="field" data-field="${field}"><span>${esc(t(label))}</span><b>${esc(id ? nameOf(POIS[id]) : t(none))}</b></button>`;
-  $('planPlaces').innerHTML = row('planOrigin', 'originLabel', origin) + (loop ? '' : row('planEnd', 'endLabel', end, 'planPick')) + row('planVia', 'planVia', via, 'planAny');
+  $('planPlaces').innerHTML = row('planOrigin', 'originLabel', origin) + row('planEnd', 'endLabel', loop ? '' : end, loop ? 'endLoop' : 'planPick');
+  $('planMust').innerHTML = row('planVia', 'planVia', via, 'planAny');
+  $('planTitle').textContent = t(first ? 'planWelcome' : 'planOpen');
+  $('planHello').hidden = $('planExample').hidden = $('planLang').hidden = !first;
+  $('planReplaces').hidden = first;
+  $('planLang').value = state.lang;
   $('planDaysSlider').value = days;
   $('planDaysOut').textContent = daysText(days);
 
@@ -558,8 +569,16 @@ function renderPlan() {
   $('planRadiusLabel').textContent = t(loop ? 'planRadius' : 'planDetour');
   $('planRadiusOut').textContent = loop ? t('planDrive', { d: d(value), h: hoursText(value * 1.24 / 58) }) : t('planLine', { d: d(value) });
 
-  const r = draft.result = !loop && !end ? null : core.planTrip({ ...tripOpts(), origin, end: loop ? '' : end, via, days, radius: value,
-    safetyWeight: state.safetyWeight, mixPct: state.mixPct });
+  const mix = t('mixValue', { p: 100 - prefs.mixPct, c: prefs.mixPct });
+  $('planMoreBtn').setAttribute('aria-expanded', draft.more);
+  $('planMore').hidden = !draft.more;
+  $('planMoreNow').textContent = t('planMoreNow', { h: hoursText(prefs.idealHours), mix, r: t(loop ? 'planWithin' : 'planOffLine', { d: d(value) }) });
+  for (const el of $('planMore').querySelectorAll('[data-pref]')) el[el.type === 'checkbox' ? 'checked' : 'value'] = prefs[el.dataset.pref];
+  $('planMore').querySelector('[type=date]').min = today();
+  press('#planTravel button', 'travel', prefs.travel);
+  for (const [id, text] of [['planIdealOut', hoursText(prefs.idealHours)], ['planLimitOut', hoursText(prefs.limitHours)], ['planMixOut', mix], ['planSafetyOut', `${prefs.safetyWeight}%`], ['planDepartOut', timeText(prefs.departHour)]]) $(id).textContent = text;
+
+  const r = draft.result = !loop && !end ? null : core.planTrip({ ...tripOpts(), ...prefs, origin, end: loop ? '' : end, via, days, radius: value });
   const say = html => { $('planSummary').innerHTML = html; };
   const use = !!r && r.route.length > 1 && r.minDays <= days;
   $('planApply').disabled = !use;
@@ -583,9 +602,10 @@ function renderPlan() {
 function applyPlan() {
   const { origin, end, loop, days, radius, detour, result: r } = draft;
   if (origin !== state.origin) rememberStart(origin);
-  Object.assign(state, FRESH, { origin, end: loop ? '' : end, selected: [origin, ...r.stops], tripDays: days, radius, detour, reverse: r.reverse,
+  Object.assign(state, FRESH, draft.prefs, { origin, end: loop ? '' : end, selected: [origin, ...r.stops], tripDays: days, radius, detour, reverse: r.reverse,
     preset: '', group: core.continentOf(POIS[origin]), states: [...new Set(r.route.map(id => POIS[id].state))] });
   $('planDialog').close();
+  renderPrefs();
   tripChanged({ fit: true });
   showTab('trip');
   toast(t('toastPlanned', { days: daysText(plan.days.length) }));
@@ -877,11 +897,109 @@ function passDeal() {
     ${extra ? `<p>${esc(t('passForeign', { n: extra }))}</p>` : ''}<p class="hint">${esc(t('passYear', { y: year }))} ${outLink(url, t('officialSite'))}</p></section>`;
 }
 
+// ===================================================================== how long to stay
+// Sources speak of half days (4 h), full days (8 h) and several days.
+function stayText({ min, max }) {
+  const unit = h => h >= 8 ? daysText(Math.round(h / 4) / 2) : h < 1 ? minutesText(Math.round(h * 60)) : hoursText(h);
+  if (!max || max === min) return t(max ? 'stayAbout' : 'stayLeast', { h: unit(min) });
+  const same = (min >= 8) === (max >= 8) && (min < 1) === (max < 1);
+  if (!same) return t('stayRange', { a: unit(min), b: unit(max) });
+  const number = h => (h >= 8 ? Math.round(h / 4) / 2 : h < 1 ? Math.round(h * 60) : h).toLocaleString(state.lang, { maximumFractionDigits: 2 });
+  return unit(max).replace(number(max), `${number(min)}–${number(max)}`);
+}
+function stayHtml(s, id) {
+  if (!s) return '';
+  const short = id && s.min > core.planStay(id) ? `<p class="hint">${esc(t('stayShort', { h: hoursText(core.planStay(id)) }))}</p>` : '';
+  return `<h3>${esc(t('stay'))}</h3><p><b>${esc(stayText(s))}</b>${s.note ? `<br>${esc(content(s.note))}` : ''}</p>${short}${unreadNote(s)}${sourceHtml({ checked: DATA.STAYS.checked, sources: [{ title: s.title, url: s.url }] })}`;
+}
+
+// ===================================================================== weather
+// Usual weather is stored for every month. A forecast comes from MET Norway for the next nine days, and official
+// warnings from the U.S. National Weather Service; both are asked for from the visitor's browser, only for places looked at
+// and for the stops of a trip that starts soon.
+const CLIMATE = DATA.CLIMATE, FORECAST_DAYS = 9, weather = {};
+async function loadWeather(id) {
+  const c = CLIMATE[id];
+  if (!c || weather[id] && Date.now() - weather[id].at < 36e5) return;
+  const w = weather[id] = { ...weather[id], at: Date.now() };
+  const [lat, lon] = c.at, get = url => fetch(url, { signal: AbortSignal.timeout(15000) }).then(r => r.ok ? r.json() : Promise.reject());
+  const warned = core.countryOf(POIS[id]) === 'US' ? get(`https://api.weather.gov/alerts/active?point=${lat},${lon}`) : null;
+  const [forecast, alerts] = await Promise.allSettled([get(`https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${lat}&lon=${lon}`), warned]);
+  if (forecast.value) try { w.days = readForecast(id, forecast.value); } catch { /* an answer in another shape counts as none */ }
+  w.alerts = (alerts.value?.features || []).map(f => f.properties).filter(a => a.status === 'Actual' && a.messageType !== 'Cancel');
+  w.failed = !w.days;
+  if (state.card?.id === id) renderCard();
+  if (order.has(id)) renderTrip();
+}
+// Highs, lows, rain and wind for each local day that the forecast covers from the morning on.
+function readForecast(id, { properties: { timeseries } }) {
+  const days = {};
+  for (const { time, data } of timeseries) {
+    const utc = Date.parse(time), ahead = data.next_1_hours || data.next_6_hours, span = data.next_1_hours ? 1 : 6;
+    const local = utc + core.zoneOffset(id, Math.floor(utc / 864e5) * 864e5) * 36e5, middle = local + span * 18e5;
+    const day = ms => days[Math.floor(ms / 864e5) * 864e5] ||= { hi: -99, lo: 99, rain: 0, wind: 0, first: 24, last: 0, sky: '', off: 24 };
+    const now = day(local), hour = local % 864e5 / 36e5, see = (d, v) => { d.hi = Math.max(d.hi, v); d.lo = Math.min(d.lo, v); };
+    see(now, data.instant.details.air_temperature);
+    now.wind = Math.max(now.wind, data.instant.details.wind_speed);
+    now.first = Math.min(now.first, hour);
+    now.last = Math.max(now.last, hour);
+    if (!ahead) continue;
+    const d = day(middle), x = ahead.details, off = Math.abs(middle % 864e5 / 36e5 - 13);
+    d.rain += x.precipitation_amount || 0;
+    if (span === 6) [x.air_temperature_max, x.air_temperature_min].forEach(v => v !== undefined && see(d, v));
+    if (off < d.off) Object.assign(d, { off, sky: ahead.summary.symbol_code });
+  }
+  return Object.fromEntries(Object.entries(days).filter(([, d]) => d.first <= 9 && d.last >= 15));
+}
+const skyKey = code => /thunder/.test(code) ? 'skyThunder' : /snow|sleet/.test(code) ? 'skySnow' : /rain/.test(code) ? 'skyRain' : /fog/.test(code) ? 'skyFog' : /cloudy$/.test(code) && !/partly/.test(code) ? 'skyCloud' : /partly/.test(code) ? 'skyPart' : 'skyClear';
+const inF = c => Math.round(c * 1.8 + 32);
+const degrees = (c, id) => state.lang === 'en' && core.countryOf(POIS[id]) === 'US' ? `${inF(c)}°F` : `${Math.round(c)}°C`;
+const rainText = (mm, id) => state.lang === 'en' && core.countryOf(POIS[id]) === 'US' ? `${(mm / 25.4).toFixed(1)} in` : `${Math.round(mm)} mm`;
+// { hi, lo, sky?, usual } for the day, from the forecast when it reaches that far.
+function weatherOn(id, day) {
+  const f = weather[id]?.days?.[day], c = CLIMATE[id], m = new Date(day).getUTCMonth();
+  return f ? { ...f, forecast: true } : c && { hi: c.hi[m], lo: c.lo[m], rain: c.rain[m] };
+}
+function weatherHtml(id) {
+  const c = CLIMATE[id];
+  if (!c) return '';
+  const day = parkDay(id), m = new Date(day).getUTCMonth(), w = weather[id] || {}, near = day - utcToday() < FORECAST_DAYS * 864e5;
+  const month = i => new Intl.DateTimeFormat(state.lang, { month: 'long', timeZone: 'UTC' }).format(Date.UTC(2027, i, 15));
+  let html = `<h3>${esc(t('weather'))}</h3>`;
+  const alerts = day - utcToday() <= 2 * 864e5 ? w.alerts || [] : [];
+  if (alerts.length) {
+    html += `<div class="cut"><b>${esc(t('wxAlerts'))}</b><ul class="lines">${alerts.slice(0, 4).map(a => `<li lang="en">${esc(a.event)}${a.ends || a.expires ? ` <span lang="${state.lang}">${esc(t('wxUntil', { d: new Intl.DateTimeFormat(state.lang, { month: 'short', day: 'numeric', hour: 'numeric' }).format(new Date(a.ends || a.expires)) }))}</span>` : ''}</li>`).join('')}</ul></div>`;
+  }
+  const days = Object.keys(w.days || {}).map(Number).sort((a, b) => a - b).filter(d => d >= (state.startDate ? day - 864e5 : 0)).slice(0, 3);
+  if (near && days.length) {
+    html += `<ul class="forecast">${days.map(d => { const f = w.days[d]; return `<li${d === day && state.startDate ? ' class="on"' : ''}><b>${esc(roadDay(d))}</b><span>${esc(t(skyKey(f.sky)))}</span><span>${degrees(f.hi, id)} / ${degrees(f.lo, id)}</span><small>${esc([f.rain >= 0.5 && t('wxRain', { mm: rainText(f.rain, id) }), f.wind >= 12 && t('wxWind')].filter(Boolean).join(' · '))}</small></li>`; }).join('')}</ul>`;
+  } else if (near && w.failed) html += `<p class="hint">${esc(t('wxFailed'))}</p>`;
+  html += `<p>${esc(t('wxUsual', { m: month(m), hi: degrees(c.hi[m], id), lo: degrees(c.lo[m], id), mm: rainText(c.rain[m], id) }))}</p>`;
+  const tips = [c.hi[m] >= 35 && 'wxHot', c.lo[m] <= 0 && 'wxIce', c.rain[m] >= 200 && 'wxWet'].filter(Boolean);
+  html += tips.map(k => `<p>${esc(t(k))}</p>`).join('');
+  html += `<details class="year"><summary>${esc(t('wxYear'))}</summary><table><thead><tr><th></th><th>${esc(t('wxHigh'))}</th><th>${esc(t('wxLow'))}</th><th>${esc(t('wxRainHead'))}</th></tr></thead><tbody>${c.hi.map((hi, i) => `<tr${i === m ? ' class="on"' : ''}><th>${esc(month(i))}</th><td>${degrees(hi, id)}</td><td>${degrees(c.lo[i], id)}</td><td>${rainText(c.rain[i], id)}</td></tr>`).join('')}</tbody></table></details>`;
+  const us = core.countryOf(POIS[id]) === 'US';
+  const links = [['https://www.chelsa-climate.org/datasets/chelsa_climatologies', t('wxSourceUsual')], ...(days.length ? [['https://api.met.no/', t('wxSourceForecast')]] : []),
+    us ? [`https://forecast.weather.gov/MapClick.php?lat=${c.at[0]}&lon=${c.at[1]}`, 'National Weather Service'] : ['https://severeweather.wmo.int/', t('wxSourceWarn')]];
+  return html + `${c.place ? `<p class="hint">${esc(t('wxPlace', { name: content(c.place) }))}</p>` : ''}<small class="src">${esc(t('sources'))}: ${links.map(([url, name]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join('<i class="sep"></i>')}</small>`;
+}
+// A trip that starts within the forecast asks for the weather at each of its stops, a few at a time.
+let weatherQueue = 0;
+async function loadTripWeather() {
+  const run = ++weatherQueue;
+  if (!state.startDate) return;
+  for (const id of [...new Set(plan.route)].slice(0, 25)) {
+    if (run !== weatherQueue) return;
+    const ahead = parkDay(id) - utcToday();
+    if (ahead >= 0 && ahead < FORECAST_DAYS * 864e5) await loadWeather(id);
+  }
+}
+
 function poiCard(id) {
   const p = POIS[id], micro = CITY_MICRO[id], sights = CITY_ATTRACTIONS[id] || [];
   const notice = DATA.NOTICES?.[id];
   let body = notice ? `<div class="cut"><h3>${esc(t('notice'))}</h3><p>${esc(content(notice.text))}</p>${sourceHtml(notice)}</div>` : '';
-  body += `<p>${esc(content(p.summary))}</p>${passHtml(id)}${parkHtml(id)}`;
+  body += `<p>${esc(content(p.summary))}</p>${stayHtml(DATA.STAYS.stops[id], id)}${weatherHtml(id)}${passHtml(id)}${parkHtml(id)}`;
   body += `<h3>${esc(t('truth'))}</h3><p><b>${esc(content(noEmoji(p.truth.badge)))}</b><br>${esc(content(p.truth.fact))}</p>`;
   body += factsHtml(p);
   if (micro) {
@@ -890,7 +1008,7 @@ function poiCard(id) {
       <p class="hint">${esc(t('legApprox'))}${micro.zones[0].sources ? `<br>${esc(t('scoreRule'))}` : ''}</p>`;
     if (micro.foods?.length) body += `<h3>${esc(t('foods'))}</h3><p>${micro.foods.map(f => esc(content(noEmoji(f.name)))).join('<br>')}</p>`;
   }
-  if (sights.length) body += `<h3>${esc(t('attractions'))}</h3><ul class="links">${sights.map(a => `<li><button type="button" data-sight="${a.id}">${esc(content(a.name))}</button></li>`).join('')}</ul>`;
+  if (sights.length) body += `<h3>${esc(t('attractions'))}</h3><ul class="links">${sights.map(a => `<li><button type="button" data-sight="${a.id}">${esc(content(a.name))}</button>${DATA.STAYS.sights[a.id] ? `<small>${esc(stayText(DATA.STAYS.sights[a.id]))}</small>` : ''}</li>`).join('')}</ul>`;
   body += socialHtml(socialTags(p)) + noteHtml(sights.some(a => a.sources) || GUIDES[id]);
 
   const isOrigin = id === state.origin, on = order.has(id);
@@ -904,7 +1022,7 @@ function poiCard(id) {
 function sightCard(cityId, sightId) {
   const a = CITY_ATTRACTIONS[cityId].find(x => x.id === sightId), city = nameOf(POIS[cityId]);
   return cardHead(content(a.name), esc(t('attractionIn', { city }))) +
-    `<div class="body"><p>${esc(content(a.review.replace(/^客觀真實評價：/, '')))}</p>${factsHtml(a)}${a.official === false ? `<p class="hint">${esc(t('unofficial'))}</p>` : ''}${sourceHtml(a)}${socialHtml(a.tags)}${noteHtml(a.sources)}</div>
+    `<div class="body"><p>${esc(content(a.review.replace(/^客觀真實評價：/, '')))}</p>${stayHtml(DATA.STAYS.sights[a.id])}${factsHtml(a)}${a.official === false ? `<p class="hint">${esc(t('unofficial'))}</p>` : ''}${sourceHtml(a)}${socialHtml(a.tags)}${noteHtml(a.sources)}</div>
      <footer><button type="button" data-card="back">${esc(t('back', { name: city }))}</button></footer>`;
 }
 function renderCard() {
@@ -921,6 +1039,7 @@ function openCard(id, sight = null) {
   if (!state.card) cardOpener = document.activeElement;
   state.card = { id, sight };
   loadLive(id);
+  loadWeather(id);
   renderCard();
   $('card').querySelector('.body').scrollTop = 0;
   $('card').focus({ preventScroll: true });
@@ -1453,11 +1572,23 @@ on('planDialog', 'click', e => {
   if (e.target === e.currentTarget || e.target.closest('[data-close]')) return $('planDialog').close();
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.shape) { draft.loop = b.dataset.shape === 'loop'; renderPlan(); }
+  if (b.id === 'planMoreBtn') { draft.more = !draft.more; renderPlan(); }
+  else if (b.dataset.travel) { draft.prefs.travel = b.dataset.travel; renderPlan(); }
+  else if (b.dataset.shape) { draft.loop = b.dataset.shape === 'loop'; renderPlan(); }
   else if (b.dataset.field) openPicker(b.dataset.field);
   else if (b.dataset.days) { draft.days = +b.dataset.days; renderPlan(); $('planDaysSlider').focus(); }
   else if (b.id === 'planApply') applyPlan();
 });
+on('planMore', 'input', e => {
+  const key = e.target.dataset.pref, p = draft.prefs;
+  if (!key) return;
+  p[key] = e.target.type === 'checkbox' ? e.target.checked : e.target.type === 'range' ? +e.target.value : e.target.value < today() ? '' : e.target.value;
+  if (key === 'idealHours') p.limitHours = Math.max(p.limitHours, p.idealHours);
+  if (key === 'limitHours') p.idealHours = Math.min(p.idealHours, p.limitHours);
+  if (key !== 'startDate') renderPlan();
+});
+on('planLang', 'change', e => { $('langSelect').value = e.target.value; $('langSelect').dispatchEvent(new Event('change')); renderPlan(); });
+on('planDialog', 'close', () => { state.started = true; save(); });
 on('planDaysSlider', 'input', e => { draft.days = +e.target.value; renderPlan(); });
 on('planRadiusSlider', 'input', e => { draft[draft.loop ? 'radius' : 'detour'] = e.target.value / (usesMiles(draft.origin) ? 1 : 1.609344); renderPlan(); });
 pickFrom('tripTools', 'dir', v => { state.reverse = v === '1'; tripChanged(); $('tripTools').querySelector(`[data-dir="${v}"]`)?.focus(); });
@@ -1572,10 +1703,11 @@ on('engineDialog', 'click', e => { if (e.target === e.currentTarget || e.target.
 addEventListener('resize', () => { if (state.engine === 'leaflet') leafletEngine.map.invalidateSize(); });
 
 // ===================================================================== start
-$('langSelect').innerHTML = LANGS.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+$('langSelect').innerHTML = $('planLang').innerHTML = LANGS.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
 applyLanguage();
 showTab('trip');
 leafletEngine.show(true);
 leafletEngine.setBase();
 tripChanged({ fit: true });
+if (!state.started) openPlan({ first: true });
 document.fonts?.ready.then(() => engine().tidy());

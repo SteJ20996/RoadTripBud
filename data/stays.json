@@ -1,0 +1,2159 @@
+{
+ "checked": "2026-12-23",
+ "stops": {
+  "abeltasman": {
+   "min": 3.25,
+   "basis": "official",
+   "note": "只含凱庫拉賞鯨；亞伯塔斯曼步道全程 3–5 天",
+   "url": "https://whalewatch.co.nz/your-experience/our-tours/whale-watch-tour/",
+   "title": "Whale Watch Tours in Kaikōura"
+  },
+  "ac": {
+   "min": 1,
+   "max": 2,
+   "basis": "guide",
+   "note": "下羚羊谷導覽約 1 小時、上羚羊谷約 1.5 小時，含停車接駁約 2 小時",
+   "url": "https://www.visitarizona.com/like-a-local/ein-leitfaden-fur-deinen-besuch-des-antelope-canyon",
+   "title": "Ein Leitfaden für deinen Besuch des Antelope Canyon (Visit Arizona)",
+   "unread": true
+  },
+  "acadia": {
+   "min": 24,
+   "max": 32,
+   "basis": "official",
+   "note": "平均停留三至四天；只開環園公路約3至4小時",
+   "url": "https://www.nps.gov/acad/planyourvisit/faqs.htm",
+   "title": "Frequently Asked Questions - Acadia National Park"
+  },
+  "algonquin": {
+   "min": 8,
+   "basis": "guide",
+   "note": "賞楓一日行程，不含從多倫多來回的車程",
+   "url": "https://www.lonelyplanet.com/articles/best-fall-colors-ontario-canada",
+   "title": "Wow them with photos (fall colors in Ontario) - Lonely Planet",
+   "unread": true
+  },
+  "amalfi": {
+   "min": 24,
+   "max": 40,
+   "basis": "guide",
+   "note": "三天只顧波西塔諾一帶，理想至少五天",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-amalfi-coast",
+   "title": "A guide to Italy's stunning Amalfi Coast (Lonely Planet)",
+   "unread": true
+  },
+  "arches": {
+   "min": 3,
+   "max": 4,
+   "basis": "official",
+   "note": "開車看完全園；要走長步道再加半天",
+   "url": "https://www.nps.gov/arch/planyourvisit/itineraries.htm",
+   "title": "Trip Ideas - Arches National Park"
+  },
+  "asheville": {
+   "min": 24,
+   "max": 40,
+   "basis": "guide",
+   "note": "城區加藍嶺公路；光Biltmore莊園就要一至二天",
+   "url": "https://www.exploreasheville.com/article/cant-miss-itinerary-three-days-asheville",
+   "title": "A Can't-Miss Itinerary for Three Days in Asheville - Explore Asheville"
+  },
+  "aspen": {
+   "min": 24,
+   "basis": "guide",
+   "note": "阿斯彭三日行程，褐鈴山排一個下午",
+   "url": "https://aspenchamber.org/blog/how-make-most-72-hours-aspen/",
+   "title": "How To Make The Most of 72 hours In Aspen (Aspen Chamber)"
+  },
+  "atacama": {
+   "min": 24,
+   "max": 40,
+   "basis": "guide",
+   "note": "近郊三天，深入高原五天以上",
+   "url": "https://www.lonelyplanet.com/articles/first-time-in-atacama-desert",
+   "title": "A guide to Chile's Atacama Desert (Lonely Planet)",
+   "unread": true
+  },
+  "bacalar": {
+   "min": 24,
+   "max": 32,
+   "basis": "guide",
+   "url": "https://www.lonelyplanet.com/articles/first-time-guide-bacalar",
+   "title": "A first-time guide to Bacalar, Mexico (Lonely Planet)",
+   "unread": true
+  },
+  "badlands": {
+   "min": 3,
+   "max": 6,
+   "basis": "official",
+   "note": "環線公路自駕加一條短步道",
+   "url": "https://www.nps.gov/tours/view.htm?id=A981A07A-D58F-BB7D-36E43E9B249F607A",
+   "title": "Driving tour and a short hike (Badlands National Park)",
+   "unread": true
+  },
+  "bali": {
+   "min": 56,
+   "max": 112,
+   "basis": "guide",
+   "note": "重點一週，第一次去兩週最理想",
+   "url": "https://www.lonelyplanet.com/articles/top-tips-for-visiting-bali",
+   "title": "22 things to know before visiting Bali (Lonely Planet)",
+   "unread": true
+  },
+  "banff": {
+   "min": 24,
+   "max": 56,
+   "basis": "guide",
+   "note": "三天看精華，首訪以五天最理想，七天可深入",
+   "url": "https://www.banfflakelouise.com/blog/plan-your-trip-how-many-days-to-stay-banff-lake-louise",
+   "title": "This is How Long you Need to Stay in Banff and Lake Louise"
+  },
+  "bergen": {
+   "min": 16,
+   "basis": "guide",
+   "note": "松恩峽灣遊船一天、卑爾根一天",
+   "url": "https://www.ricksteves.com/europe/scandinavia-itinerary",
+   "title": "Scandinavia Itinerary (Rick Steves)"
+  },
+  "bigbend": {
+   "min": 8,
+   "max": 24,
+   "basis": "official",
+   "note": "官方行程分一日與三日；一天看不完全園",
+   "url": "https://www.nps.gov/bibe/planyourvisit/suggested-itineraries.htm",
+   "title": "Suggested Itineraries - Big Bend National Park"
+  },
+  "bigsur": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "蒙特雷沿海岸到大蘇爾的一到兩日路線",
+   "url": "https://www.visitcalifornia.com/road-trips/call-coast/",
+   "title": "Call Of The Coast (Visit California)"
+  },
+  "blackcanyon": {
+   "min": 2,
+   "max": 8,
+   "basis": "official",
+   "note": "南緣：兩小時看觀景台，全天含步道與谷底公路",
+   "url": "https://www.nps.gov/blca/planyourvisit/tripideas.htm",
+   "title": "Trip Ideas - Black Canyon Of The Gunnison National Park"
+  },
+  "bryce": {
+   "min": 1,
+   "max": 4,
+   "basis": "official",
+   "note": "露天劇場區1至3小時；加南段公路要4小時以上",
+   "url": "https://www.nps.gov/brca/planyourvisit/basicinfo.htm",
+   "title": "Basic Information - Bryce Canyon National Park"
+  },
+  "buffalo": {
+   "min": 8,
+   "basis": "official",
+   "note": "想看遍整座公園至少一天",
+   "url": "https://www.niagarafallsstatepark.com/park-information/faqs/",
+   "title": "FAQs - Niagara Falls State Park USA"
+  },
+  "cairns": {
+   "min": 32,
+   "basis": "guide",
+   "note": "四日行程：大堡礁和戴恩樹各一天",
+   "url": "https://www.australia.com/en/trips-and-itineraries/cairns-and-surrounds/4-days-in-cairns.html",
+   "title": "4 days in Cairns (Tourism Australia)"
+  },
+  "canyonlands": {
+   "min": 2,
+   "max": 8,
+   "basis": "official",
+   "note": "只算空中之島區；兩小時看精華，全天含長步道",
+   "url": "https://www.nps.gov/cany/planyourvisit/itineraries.htm",
+   "title": "Trip Itineraries - Canyonlands National Park"
+  },
+  "capebreton": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "卡伯特小徑全線；島上旅遊局建議住四至五晚",
+   "url": "https://novascotia.com/get-inspired/top-25/explore-the-cabot-trail/",
+   "title": "Cabot Trail - Tourism Nova Scotia"
+  },
+  "capitolreef": {
+   "min": 2,
+   "max": 8,
+   "basis": "official",
+   "note": "兩小時內走景觀公路與短步道，一天可走長步道",
+   "url": "https://www.nps.gov/care/planyourvisit/things2do.htm",
+   "title": "Things To Do - Capitol Reef National Park"
+  },
+  "cappadocia": {
+   "min": 24,
+   "max": 32,
+   "basis": "guide",
+   "url": "https://www.ricksteves.com/europe/turkey/istanbul-itinerary",
+   "title": "Istanbul Itinerary: Where to Go in 2 to 7 Days (Rick Steves)"
+  },
+  "carlsbad": {
+   "min": 1,
+   "max": 3,
+   "basis": "official",
+   "note": "只算自助洞穴步道，不含導覽與傍晚看蝙蝠",
+   "url": "https://www.nps.gov/cave/faqs.htm",
+   "title": "Frequently Asked Questions - Carlsbad Caverns National Park"
+  },
+  "chamonix": {
+   "min": 8,
+   "max": 12,
+   "basis": "guide",
+   "note": "一整天搭纜車上南針峰，隔天再留一個上午",
+   "url": "https://www.ricksteves.com/europe/france/itinerary",
+   "title": "France Itinerary (Rick Steves)"
+  },
+  "chengdu": {
+   "min": 8,
+   "max": 16,
+   "basis": "official",
+   "note": "只含九寨溝景區，成都與黃龍另計",
+   "url": "https://en.jiuzhai.com/plan-your-trip/getting-around-the-park",
+   "title": "Getting around the park - Jiuzhai Valley National Park"
+  },
+  "chichenitza": {
+   "min": 2,
+   "max": 4,
+   "basis": "guide",
+   "note": "Rough Guides 建議約 3 小時",
+   "url": "https://fodors.fodors.com/world/mexico-and-central-america/mexico/yucatan-and-campeche-states/experiences/news/chichen-itza-101-everything-you-need-to-know-before-visiting-mexicos-famous-ruins",
+   "title": "Chichen Itza 101 (Fodor's)",
+   "unread": true
+  },
+  "cinqueterre": {
+   "min": 24,
+   "max": 56,
+   "basis": "guide",
+   "note": "至少三到四個整天，一週可加冷門步道",
+   "url": "https://www.lonelyplanet.com/articles/planning-visit-cinque-terre",
+   "title": "Guide to Italy's Cinque Terre (Lonely Planet)",
+   "unread": true
+  },
+  "cleveland": {
+   "min": 4,
+   "max": 8,
+   "basis": "official",
+   "note": "只算國家公園，不含克里夫蘭市區與搖滾名人堂",
+   "url": "https://home.nps.gov/cuva/planyourvisit/half-day-visit.htm",
+   "title": "Half Day Visit - Cuyahoga Valley National Park",
+   "unread": true
+  },
+  "concord": {
+   "min": 4,
+   "basis": "guide",
+   "note": "只含 Kancamagus 公路，沿途停觀景點與步道",
+   "url": "https://www.visitnh.gov/blog/why-the-white-mountains-are-the-perfect-getaway-for-you-and-your-pup!",
+   "title": "Why the White Mountains are the Perfect Getaway for You and Your Pup! (Visit NH)",
+   "unread": true
+  },
+  "congaree": {
+   "min": 1,
+   "max": 2,
+   "basis": "official",
+   "note": "走完遊客中心旁的木棧道環線",
+   "url": "https://www.nps.gov/cong/faqs.htm",
+   "title": "Frequently Asked Questions - Congaree National Park"
+  },
+  "cradlemountain": {
+   "min": 2,
+   "max": 8,
+   "basis": "official",
+   "note": "鴿子湖環線 2–3 小時，登頂來回約 8 小時",
+   "url": "https://parks.tas.gov.au/explore-our-parks/cradle-mountain",
+   "title": "Cradle Mountain (Parks and Wildlife Service Tasmania)",
+   "unread": true
+  },
+  "craterlake": {
+   "min": 2,
+   "basis": "official",
+   "note": "只算夏季環湖公路含停車看景，健行另計",
+   "url": "https://www.nps.gov/crla/planyourvisit/scenic-rim-drive.htm",
+   "title": "Scenic Rim Drive - Crater Lake National Park"
+  },
+  "cratersmoon": {
+   "min": 2,
+   "max": 4,
+   "basis": "official",
+   "note": "多數遊客停留時間",
+   "url": "https://www.nps.gov/crmo/faqs.htm",
+   "title": "Frequently Asked Questions - Craters of the Moon"
+  },
+  "cusco": {
+   "min": 48,
+   "basis": "guide",
+   "note": "庫斯科約四天適應高度，馬丘比丘至少兩天",
+   "url": "https://www.roughguides.com/peru/itineraries/",
+   "title": "Peru itinerary (Rough Guides)"
+  },
+  "denali": {
+   "min": 8,
+   "max": 24,
+   "basis": "official",
+   "note": "官方稱一整天是最低限度，三天以上最理想",
+   "url": "https://www.nps.gov/dena/planyourvisit/index.htm",
+   "title": "Plan Your Visit - Denali National Park & Preserve"
+  },
+  "devilstower": {
+   "min": 1,
+   "max": 4,
+   "basis": "official",
+   "note": "多數人停留半天以內；繞塔步道約45至60分鐘",
+   "url": "https://www.nps.gov/tripideas/deto-halfday.htm",
+   "title": "Spend a Half Day at Devils Tower"
+  },
+  "dolomites": {
+   "min": 56,
+   "max": 112,
+   "basis": "guide",
+   "note": "至少一週，想看遍重點要兩週",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-the-dolomites",
+   "title": "A guide to the Dolomites, Italy (Lonely Planet)",
+   "unread": true
+  },
+  "drumheller": {
+   "min": 2,
+   "basis": "official",
+   "note": "只含皇家泰瑞爾博物館展廳，惡地景點另計",
+   "url": "https://www.tyrrellmuseum.com/visit/Plan_Your_Day",
+   "title": "Plan Your Day (Royal Tyrrell Museum)"
+  },
+  "dunhuang": {
+   "min": 3,
+   "basis": "official",
+   "note": "只含莫高窟（影片、接駁、洞窟），大環線另計",
+   "url": "https://www.mgk.org.cn/wap/page/strategy!info.htm?id=462",
+   "title": "莫高窟参观攻略（莫高窟参观预约网）",
+   "unread": true
+  },
+  "dv": {
+   "min": 3,
+   "max": 5,
+   "basis": "official",
+   "note": "只算必看景點自駕；加火山口等遠處要更久",
+   "url": "https://www.nps.gov/tours/view.htm?id=2ACEFF55-0D9F-5149-404642CCF408EC74",
+   "title": "Highlights: 3 Hour Driving Tour (Death Valley National Park)"
+  },
+  "elcalafate": {
+   "min": 56,
+   "basis": "guide",
+   "note": "國家旅遊局建議至少一週，另一頁寫冰川區 3–5 天",
+   "url": "https://www.argentina.travel/en/news/a-complete-guide-to-el-calafate",
+   "title": "A Complete Guide to El Calafate (Visit Argentina)"
+  },
+  "everglades": {
+   "min": 4,
+   "basis": "official",
+   "note": "只算主園路開到Flamingo；Lonely Planet建議二至三天",
+   "url": "https://home.nps.gov/media/video/view.htm?id=F808E7C1-1DD8-B71C-07BFE2A0B7F53E01",
+   "title": "Main Park Road (video) - Everglades National Park",
+   "unread": true
+  },
+  "fundy": {
+   "min": 8,
+   "basis": "official",
+   "note": "一天可體驗大潮汐，許多遊客會多住幾晚",
+   "url": "https://parks.canada.ca/pn-np/nb/fundy/visit",
+   "title": "Plan your visit - Fundy National Park"
+  },
+  "galapagos": {
+   "min": 56,
+   "basis": "guide",
+   "note": "至少一整週，搭船遊要更久",
+   "url": "https://www.roughguides.com/ecuador/how-to-plan-a-trip/",
+   "title": "How to Plan a Trip to Ecuador (Rough Guides)"
+  },
+  "gardengods": {
+   "min": 1,
+   "max": 4,
+   "basis": "official",
+   "note": "中央花園步道 1 小時，加走外圍環線半天",
+   "url": "https://gardenofgods.com/your-time-your-adventure/",
+   "title": "Your Time, Your Adventure: Garden of the Gods for Every Schedule"
+  },
+  "gc": {
+   "min": 1,
+   "max": 2,
+   "basis": "official",
+   "note": "只算南緣快速行程；Frommer's行程排一至二天",
+   "url": "https://www.nps.gov/tours/view.htm?id=216AB34D-CB1C-47F5-85E8D69694F4EDD0",
+   "title": "South Rim; The 1–2 hour visit. (Grand Canyon National Park)"
+  },
+  "glacier": {
+   "min": 8,
+   "basis": "official",
+   "note": "向陽大道一日行程；地方旅遊局建議至少兩三天",
+   "url": "https://www.nps.gov/tripideas/glacier-whole-day-scenic.htm",
+   "title": "A Whole Day in Glacier for a Sightseer"
+  },
+  "glacierbay": {
+   "min": 8,
+   "basis": "official",
+   "note": "只算巴特利灣出發的冰川船遊，不含朱諾",
+   "url": "https://www.visitglacierbay.com/tours/glacier-bay-day-tour/",
+   "title": "Glacier Bay Day Tour - Glacier Bay Lodge & Tours"
+  },
+  "granada": {
+   "min": 3,
+   "basis": "official",
+   "note": "只含阿爾罕布拉宮，平均約 3 小時",
+   "url": "https://www.alhambra-patronato.es/visitar/preguntas-frecuentes",
+   "title": "Preguntas Frecuentes - Patronato de la Alhambra y Generalife",
+   "unread": true
+  },
+  "grandteton": {
+   "min": 16,
+   "max": 32,
+   "basis": "official",
+   "note": "官方稱一般停留二至四天",
+   "url": "https://www.nps.gov/grte/planyourvisit/tripideas.htm",
+   "title": "Trip Ideas - Grand Teton National Park"
+  },
+  "greatbasin": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "一天看洞穴與景觀公路，三整天體驗最完整",
+   "url": "https://www.frommers.com/destinations/great-basin-national-park/",
+   "title": "Great Basin National Park Travel Guide - Frommer's",
+   "unread": true
+  },
+  "greatoceanroad": {
+   "min": 24,
+   "max": 56,
+   "basis": "guide",
+   "note": "重點三天，全區行程七天",
+   "url": "https://visitgreatoceanroad.org.au/plan-your-trip/itineraries/",
+   "title": "Itineraries - Visit Great Ocean Road"
+  },
+  "greatsanddunes": {
+   "min": 2,
+   "max": 5,
+   "basis": "official",
+   "note": "2至3小時爬第一道沙脊，3至5小時走更遠沙丘",
+   "url": "https://www.nps.gov/grsa/planyourvisit/index.htm",
+   "title": "Plan Your Visit - Great Sand Dunes National Park & Preserve"
+  },
+  "grosmorne": {
+   "min": 24,
+   "max": 56,
+   "basis": "guide",
+   "note": "Fodor's認為至少兩天；熱愛健行者可待一週",
+   "url": "https://www.frommers.com/destinations/gros-morne-national-park/",
+   "title": "Gros Morne National Park Travel Guide - Frommer's",
+   "unread": true
+  },
+  "guilin": {
+   "min": 16,
+   "basis": "guide",
+   "note": "陽朔住兩天左右；灕江遊船單程約 4 小時",
+   "url": "https://www.roughguides.com/china/guangxi/li-river/",
+   "title": "The Li River (Rough Guides)"
+  },
+  "gyeongju": {
+   "min": 16,
+   "basis": "guide",
+   "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=221692",
+   "title": "The Ultimate 2-Day Gyeongju Itinerary (VISITKOREA)"
+  },
+  "haleakala": {
+   "min": 2,
+   "max": 4,
+   "basis": "official",
+   "note": "只算山頂看日出；海岸區與哈納之路另計",
+   "url": "https://www.nps.gov/thingstodo/enjoy-the-sunrise.htm",
+   "title": "Enjoy the Sunrise (Haleakalā National Park)"
+  },
+  "hallstatt": {
+   "min": 8,
+   "basis": "guide",
+   "note": "Rick Steves 行程住兩晚，留一整天給小鎮和周邊",
+   "url": "https://www.ricksteves.com/europe/austria/itinerary",
+   "title": "Austria Itinerary (Rick Steves)"
+  },
+  "hanoi": {
+   "min": 16,
+   "max": 32,
+   "basis": "guide",
+   "note": "只含河內，下龍灣過夜遊船再加兩天一夜",
+   "url": "https://www.roughguides.com/vietnam/how-many-days-do-you-need-in-hanoi/",
+   "title": "How Many Days Do You Need in Hanoi (Rough Guides)"
+  },
+  "hawaiivolcanoes": {
+   "min": 1,
+   "max": 4,
+   "basis": "official",
+   "note": "只算火山口周邊精華；Lonely Planet建議一至二天",
+   "url": "https://www.nps.gov/tours/view.htm?id=BB0F6A65-D330-318A-E35E6C1EBD11412F",
+   "title": "A First Visit (Hawaiʻi Volcanoes National Park)"
+  },
+  "hb": {
+   "min": 1,
+   "basis": "official",
+   "note": "國家公園署標 1–8 小時，日出到日落想待多久都行",
+   "url": "https://www.nps.gov/thingstodo/take-a-stroll-to-horseshoe-bend-overlook.htm",
+   "title": "Take a stroll to Horseshoe Bend Overlook (NPS)"
+  },
+  "hiroshima": {
+   "min": 16,
+   "basis": "guide",
+   "note": "宮島一天、廣島市區一天",
+   "url": "https://www.japan.travel/en/itineraries/vibrant-hiroshima-in-autumn/",
+   "title": "Hiroshima in Autumn (JNTO)"
+  },
+  "hoover": {
+   "min": 2,
+   "max": 4,
+   "basis": "guide",
+   "url": "https://travelnevada.com/hoover-dam/",
+   "title": "Hoover Dam Visitor Information (Travel Nevada)",
+   "unread": true
+  },
+  "hotsprings": {
+   "min": 1,
+   "max": 8,
+   "basis": "official",
+   "note": "一小時看澡堂街，半天可泡湯，全天加健行",
+   "url": "https://www.nps.gov/hosp/planyourvisit/things2do.htm",
+   "title": "Things To Do - Hot Springs National Park"
+  },
+  "huangshan": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "一整天能看大部分，建議山上待 2–3 天",
+   "url": "https://www.roughguides.com/china/yangzi-basin/",
+   "title": "The Yangzi basin (Rough Guides)"
+  },
+  "iguazu": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "一天只走阿根廷側，兩天才從容",
+   "url": "https://www.roughguides.com/argentina/how-to-visit-iguazu-falls/",
+   "title": "How to visit Iguazú Falls (Rough Guides)"
+  },
+  "interlaken": {
+   "min": 24,
+   "basis": "guide",
+   "note": "只算少女峰區（勞特布魯嫩谷）三天",
+   "url": "https://www.ricksteves.com/europe/switzerland/itinerary",
+   "title": "Switzerland Itinerary (Rick Steves)"
+  },
+  "jasper": {
+   "min": 16,
+   "max": 40,
+   "basis": "guide",
+   "note": "兩天淺嚐，三天挑重點，五天以上較從容",
+   "url": "https://www.jasper.travel/blog/how-long-should-you-stay-jasper",
+   "title": "How long should you stay in Jasper - Tourism Jasper"
+  },
+  "jeju": {
+   "min": 24,
+   "basis": "guide",
+   "note": "環島 211 公里排三天",
+   "url": "https://www.lonelyplanet.com/articles/best-road-trips-in-south-korea",
+   "title": "The best road trips in South Korea (Lonely Planet)",
+   "unread": true
+  },
+  "jiufen": {
+   "min": 4.5,
+   "max": 7.5,
+   "basis": "official",
+   "note": "各站停留加總，不含車程、野柳與平溪",
+   "url": "https://www.necoast-nsa.gov.tw/User/Article.aspx?Lang=1&SNo=04000439",
+   "title": "東北角金九懷舊之旅（東北角暨宜蘭海岸國家風景區）",
+   "unread": true
+  },
+  "jt": {
+   "min": 2,
+   "max": 16,
+   "basis": "guide",
+   "note": "看停留深度；兩天可走完高低兩片沙漠",
+   "url": "https://www.frommers.com/trip-ideas/outdoor-adventure/park-of-the-week-joshua-tree-national-park",
+   "title": "Park of the Week: Joshua Tree National Park - Frommer's",
+   "unread": true
+  },
+  "kamakura": {
+   "min": 5,
+   "basis": "guide",
+   "note": "只含鎌倉步行路線，江之島另計",
+   "url": "https://www.japan-guide.com/e/e3121_kamakura_full.html",
+   "title": "Kamakura Suggested Itineraries - Kamakura Full Day (Japan-Guide)"
+  },
+  "kanazawa": {
+   "min": 24,
+   "basis": "guide",
+   "note": "三天兩夜，含白川鄉與五箇山",
+   "url": "https://visitkanazawa.jp/en/faq/",
+   "title": "FAQ - VISIT KANAZAWA, JAPAN"
+  },
+  "kauai": {
+   "min": 24,
+   "max": 56,
+   "basis": "guide",
+   "note": "全島重點至少三天，理想是一週",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-kauai",
+   "title": "Guide to Kauaʻi (Lonely Planet)",
+   "unread": true
+  },
+  "kenaifjords": {
+   "min": 2,
+   "max": 8,
+   "basis": "official",
+   "note": "Exit Glacier約兩小時；看入海冰川船遊要一整天",
+   "url": "https://www.nps.gov/thingstodo/explore-the-exit-glacier-area-in-a-couple-of-hours.htm",
+   "title": "Explore the Exit Glacier area in a couple of hours"
+  },
+  "kenting": {
+   "min": 8,
+   "max": 24,
+   "basis": "official",
+   "note": "只含墾丁一到三日行程，高雄市區另計",
+   "url": "https://www.ktnp.gov.tw/cp.aspx?n=faeee2f9798a98fd&s=8C9FC7CC7948500C",
+   "title": "推薦行程（墾丁國家公園管理處）",
+   "unread": true
+  },
+  "kings": {
+   "min": 8,
+   "max": 32,
+   "basis": "guide",
+   "note": "與紅杉合計；只有一天建議以Grant Grove為主",
+   "url": "https://www.frommers.com/destinations/sequoia-and-kings-canyon-national-parks/suggested-itineraries/",
+   "title": "Suggested Itineraries in Sequoia and Kings Canyon - Frommer's",
+   "unread": true
+  },
+  "komodo": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "多數人跳島一日遊，深度玩三天兩夜船宿",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-komodo-national-park-indonesia",
+   "title": "A guide to Komodo National Park, Indonesia (Lonely Planet)",
+   "unread": true
+  },
+  "lapaz": {
+   "min": 40,
+   "basis": "guide",
+   "note": "旅遊局五日行程，巴蘭德拉海灘占半天",
+   "url": "https://www.golapaz.com/plan-your-vacation/vacation-ideas/5-perfect-summer-days/",
+   "title": "5 Days In The Summer (Visit La Paz)"
+  },
+  "lassen": {
+   "min": 4,
+   "max": 8,
+   "basis": "official",
+   "note": "夏季公路全線開放時的官方建議行程",
+   "url": "https://www.nps.gov/lavo/planyourvisit/summer.htm",
+   "title": "Visiting in Summer - Lassen Volcanic National Park"
+  },
+  "lhasa": {
+   "min": 40,
+   "basis": "guide",
+   "note": "拉薩與周邊至少五天，布達拉宮內限約 1 小時",
+   "url": "https://media.lonelyplanet.com/shop/pdfs/tibet-10-preview.pdf",
+   "title": "Tibet (Lonely Planet)"
+  },
+  "lofoten": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "沿景觀公路 2–3 天，常繞路停留可到一週",
+   "url": "https://www.visitnorway.com/places-to-go/northern-norway/scenic-route-lofoten/",
+   "title": "Scenic Route Lofoten (Visit Norway)"
+  },
+  "mammothcave": {
+   "min": 1,
+   "max": 6,
+   "basis": "official",
+   "note": "只算洞穴導覽，依路線而定；須提早30分鐘取票",
+   "url": "https://www.nps.gov/thingstodo/cave-tours.htm",
+   "title": "Cave Tours (Mammoth Cave National Park)"
+  },
+  "margaretriver": {
+   "min": 24,
+   "basis": "guide",
+   "note": "只含瑪格麗特河，埃斯佩蘭斯另計",
+   "url": "https://www.australia.com/en/trips-and-itineraries/perth-and-surrounds/3-days-in-margaret-river.html",
+   "title": "3 days in Margaret River (Tourism Australia)"
+  },
+  "maui": {
+   "min": 24,
+   "max": 56,
+   "basis": "guide",
+   "note": "全島三天到一週，其中哈納之路要一整天",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-maui",
+   "title": "A first-time guide to Maui (Lonely Planet)",
+   "unread": true
+  },
+  "mesaverde": {
+   "min": 6,
+   "max": 16,
+   "basis": "official",
+   "note": "園內特許業者建議；兩天可看完東西兩座台地",
+   "url": "https://www.visitmesaverde.com/plan/faqs",
+   "title": "Mesa Verde FAQs - Visit Mesa Verde"
+  },
+  "milfordsound": {
+   "min": 1.75,
+   "max": 2.5,
+   "basis": "official",
+   "note": "只含遊船，不含進出峽灣的車程",
+   "url": "https://www.milford-sound.co.nz/milford-sound-cruises/",
+   "title": "Milford Sound Cruises"
+  },
+  "montpelier": {
+   "min": 24,
+   "basis": "guide",
+   "note": "州旅遊局的北綠山三日行程，含 Stowe",
+   "url": "https://vermontvacation.com/places-to-visit/vermont-regions/upper-green-mountains/",
+   "title": "Upper Green Mountains (Vermont Vacation)"
+  },
+  "montstmichel": {
+   "min": 0.5,
+   "max": 1.5,
+   "basis": "official",
+   "note": "只含修道院自助參觀，島上街區與接駁另計",
+   "url": "https://www.abbaye-mont-saint-michel.fr/en/visit/visits-and-activities",
+   "title": "Visits and activities (Abbaye du Mont-Saint-Michel)",
+   "unread": true
+  },
+  "monttremblant": {
+   "min": 16,
+   "max": 32,
+   "basis": "guide",
+   "note": "秋天至少住一晚，省旅遊局行程排四天",
+   "url": "https://www.bonjourquebec.com/en/where-to-go/routes-and-itineraries/a-getaway-to-the-open-spaces-of%20mont-tremblant",
+   "title": "A getaway to the open spaces of Mont-Tremblant (Bonjour Québec)"
+  },
+  "mtcook": {
+   "min": 3,
+   "basis": "official",
+   "note": "只含胡克谷步道來回",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/hooker-valley-track/",
+   "title": "Hooker Valley Track (DOC)"
+  },
+  "mtfuji": {
+   "min": 24,
+   "basis": "guide",
+   "note": "只含富士五湖三天，箱根另排約兩天",
+   "url": "https://www.japan.travel/en/itineraries/fuji-five-lakes-itinerary/",
+   "title": "Explore the Fuji Five Lakes (JNTO)"
+  },
+  "multnomah": {
+   "min": 1.5,
+   "basis": "guide",
+   "note": "走步道到瀑布頂來回；只看橋和下層更短",
+   "url": "https://www.lonelyplanet.com/articles/best-hikes-oregon",
+   "title": "8 of the best hikes in Oregon (Lonely Planet)",
+   "unread": true
+  },
+  "mv": {
+   "min": 2,
+   "max": 3,
+   "basis": "guide",
+   "note": "只含 17 英里谷地環線自駕",
+   "url": "https://www.visitarizona.com/like-a-local/a-guide-to-visiting-monument-valley-the-right-way",
+   "title": "A Guide to Visiting Monument Valley the 'Right Way' (Visit Arizona)",
+   "unread": true
+  },
+  "nara": {
+   "min": 4,
+   "max": 8,
+   "basis": "guide",
+   "note": "東大寺周邊半天，奈良市中心一天",
+   "url": "https://www.japan-guide.com/e/e3950.html",
+   "title": "Suggested Kyoto walks, itineraries and side trips (Japan-Guide)"
+  },
+  "neuschwanstein": {
+   "min": 0.5,
+   "basis": "official",
+   "note": "只含城堡導覽約 30 分鐘，上山步行與候場另計",
+   "url": "https://www.hohenschwangau.de/en/neuschwanstein-castle",
+   "title": "Neuschwanstein castle tickets (Hohenschwangau)"
+  },
+  "newrivergorge": {
+   "min": 4,
+   "max": 16,
+   "basis": "official",
+   "note": "官方分半天、全天、兩天以上三種行程",
+   "url": "https://www.nps.gov/neri/planyourvisit/index.htm",
+   "title": "Plan Your Visit - New River Gorge National Park & Preserve"
+  },
+  "niagara_ca": {
+   "min": 8,
+   "basis": "official",
+   "note": "尼亞加拉公園管理局的一日行程",
+   "url": "https://www.niagaraparks.com/things-to-do/one-day-in-niagara/",
+   "title": "Niagara Falls Suggested Itinerary - One day in Niagara"
+  },
+  "nikko": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "寺社一天，加奧日光共兩天",
+   "url": "https://www.japan-guide.com/e/e3822.html",
+   "title": "Suggested walks and itineraries for Nikko (Japan-Guide)"
+  },
+  "ningaloo": {
+   "min": 40,
+   "max": 112,
+   "basis": "guide",
+   "note": "寧格魯五天；從伯斯沿海岸北上共 10–14 天",
+   "url": "https://www.australiascoralcoast.com/itineraries/the-coral-coast-highway",
+   "title": "Perth to Exmouth Road Trip: The Coral Coast Highway (Australia's Coral Coast)"
+  },
+  "northcascades": {
+   "min": 8,
+   "basis": "guide",
+   "note": "夏季開車走20號公路看景，加一條短步道",
+   "url": "https://www.frommers.com/destinations/north-cascades-national-park/suggested-itineraries/",
+   "title": "Suggested Itineraries in North Cascades National Park - Frommer's",
+   "unread": true
+  },
+  "okinawa": {
+   "min": 24,
+   "max": 32,
+   "basis": "guide",
+   "note": "只含沖繩本島三到四天",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-okinawa-japan",
+   "title": "A Guide to Okinawa, Japan (Lonely Planet)",
+   "unread": true
+  },
+  "olympic": {
+   "min": 4,
+   "max": 24,
+   "basis": "official",
+   "note": "半天走北側；二至三天才能看齊山、林、海",
+   "url": "https://www.nps.gov/olym/planyourvisit/tripideas.htm",
+   "title": "Trip Ideas - Olympic National Park"
+  },
+  "palawan": {
+   "min": 56,
+   "basis": "guide",
+   "note": "愛妮島加科隆七天，時間少就二選一",
+   "url": "https://www.roughguides.com/philippines/itineraries/palawan/",
+   "title": "Palawan itinerary (Rough Guides)"
+  },
+  "patagonia_cl": {
+   "min": 8,
+   "max": 40,
+   "basis": "guide",
+   "note": "塔基觀景點健行 8–10 小時，W 線五天",
+   "url": "https://chile.travel/en/itineraries/torres-del-paine-w-trek-the-definitive-guide/",
+   "title": "Torres del Paine W Trek: The definitive guide (Chile Travel)"
+  },
+  "petra": {
+   "min": 16,
+   "basis": "guide",
+   "note": "只含佩特拉至少兩天，瓦迪拉姆另計",
+   "url": "https://www.lonelyplanet.com/articles/essential-petra-how-to-make-the-most-of-a-one-day-visit",
+   "title": "Essential Petra: how to make the most of a one-day visit (Lonely Planet)",
+   "unread": true
+  },
+  "petrified": {
+   "min": 2,
+   "max": 3,
+   "basis": "official",
+   "note": "多數遊客停留時間",
+   "url": "https://www.nps.gov/pefo/faqs.htm",
+   "title": "Frequently Asked Questions - Petrified Forest National Park"
+  },
+  "phuket": {
+   "min": 16,
+   "max": 40,
+   "basis": "guide",
+   "note": "4–5 天才有空加皮皮島一日遊",
+   "url": "https://www.roughguides.com/thailand/itineraries/phuket-itinerary/",
+   "title": "Planning your Phuket Itinerary (Rough Guides)"
+  },
+  "pinnacles": {
+   "min": 1,
+   "max": 5,
+   "basis": "official",
+   "note": "只算步道：短洞穴環線到長山脊環線；Frommer's建議一個週末",
+   "url": "https://www.nps.gov/pinn/planyourvisit/trails.htm",
+   "title": "Trails of Pinnacles - Pinnacles National Park"
+  },
+  "plitvice": {
+   "min": 2,
+   "max": 8,
+   "basis": "official",
+   "note": "依路線而定：A 線 2–3 小時，K 線 6–8 小時",
+   "url": "https://np-plitvicka-jezera.hr/en/plan-your-visit/istrazite-jezera/activities/lake-tour-programmes/",
+   "title": "Lake tour programs - Plitvice Lakes National Park",
+   "unread": true
+  },
+  "provence": {
+   "min": 24,
+   "max": 64,
+   "basis": "guide",
+   "note": "抓重點三到四天，完整玩一圈八天",
+   "url": "https://www.roughguides.com/france/itineraries/",
+   "title": "France itinerary (Rough Guides)"
+  },
+  "puertoescondido": {
+   "min": 32,
+   "max": 56,
+   "basis": "guide",
+   "note": "以整段瓦哈卡海岸計，至少四天",
+   "url": "https://www.lonelyplanet.com/articles/first-time-guide-to-the-oaxaca-coast",
+   "title": "A guide to the Oaxaca coast (Lonely Planet)",
+   "unread": true
+  },
+  "rainier": {
+   "min": 8,
+   "basis": "guide",
+   "note": "夏季從Longmire經Paradise到Sunrise的一日行程",
+   "url": "https://www.frommers.com/destinations/mount-rainier-national-park/suggested-itineraries/",
+   "title": "Suggested Itineraries in Mount Rainier National Park - Frommer's",
+   "unread": true
+  },
+  "redwood": {
+   "min": 1,
+   "max": 8,
+   "basis": "official",
+   "note": "官方行程從一小時內到全天；南北兩半各可玩一天",
+   "url": "https://www.nps.gov/redw/planyourvisit/things2do.htm",
+   "title": "Things To Do - Redwood National and State Parks"
+  },
+  "reykjavik": {
+   "min": 56,
+   "basis": "guide",
+   "note": "環島公路全程至少七天",
+   "url": "https://www.visiticeland.com/article/the-ring-road/",
+   "title": "Iceland's Ring Road (Visit Iceland)"
+  },
+  "rmnp": {
+   "min": 4,
+   "basis": "official",
+   "note": "只算山脊公路來回；Lonely Planet建議兩天",
+   "url": "https://www.nps.gov/romo/planyourvisit/trail_ridge_road.htm",
+   "title": "Trail Ridge Road - Rocky Mountain National Park"
+  },
+  "rotorua": {
+   "min": 24,
+   "max": 32,
+   "basis": "guide",
+   "note": "羅托魯瓦至少三晚，哈比村導覽另約 2.5 小時",
+   "url": "https://www.rotoruanz.com/visit/plan-your-trip/rotorua-frequently-asked-questions",
+   "title": "Frequently Asked Questions About Rotorua (RotoruaNZ)"
+  },
+  "rrc": {
+   "min": 1,
+   "basis": "official",
+   "note": "只含 13 英里環線開車加停觀景點，健行另計",
+   "url": "https://www.blm.gov/visit/red-rock-canyon-back-country-byway",
+   "title": "Red Rock Canyon Back Country Byway (BLM)"
+  },
+  "saguaro": {
+   "min": 4,
+   "max": 8,
+   "basis": "guide",
+   "note": "半天只看西區；Frommer's用一天走東西兩區",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-saguaro-national-park",
+   "title": "A first-time guide to Saguaro National Park - Lonely Planet",
+   "unread": true
+  },
+  "santorini": {
+   "min": 24,
+   "basis": "guide",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-santorini-greece",
+   "title": "A guide to Santorini, Greece (Lonely Planet)",
+   "unread": true
+  },
+  "sapporo": {
+   "min": 32,
+   "basis": "guide",
+   "note": "自駕至少四天；Japan-Guide 夏季全道排 16 天",
+   "url": "https://www.japan.travel/en/sg/story/road-trip-hokkaido/",
+   "title": "Road Trip in Hokkaido (JNTO)"
+  },
+  "seq": {
+   "min": 8,
+   "max": 32,
+   "basis": "guide",
+   "note": "與國王峽谷合計；一天只夠開車穿越看巨木",
+   "url": "https://www.frommers.com/destinations/sequoia-and-kings-canyon-national-parks/suggested-itineraries/",
+   "title": "Suggested Itineraries in Sequoia and Kings Canyon - Frommer's",
+   "unread": true
+  },
+  "serengeti": {
+   "min": 24,
+   "basis": "guide",
+   "note": "恩戈羅恩戈羅一天、塞倫蓋蒂兩天；北線全程約 10–14 天",
+   "url": "https://www.roughguides.com/tanzania/itineraries/",
+   "title": "Tanzania itinerary (Rough Guides)"
+  },
+  "shenandoah": {
+   "min": 3,
+   "basis": "official",
+   "note": "只算開完天際線大道；Lonely Planet建議一至二天",
+   "url": "https://www.nps.gov/shen/faqs.htm",
+   "title": "Frequently Asked Questions - Shenandoah National Park"
+  },
+  "siemreap": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "小圈一天，主要寺廟看完約三天",
+   "url": "https://www.roughguides.com/cambodia/siem-reap/temples-angkor-archaeological-park/",
+   "title": "Angkor Wat and the Temples of Angkor (Rough Guides)"
+  },
+  "smokies": {
+   "min": 24,
+   "max": 40,
+   "basis": "guide",
+   "note": "官方估單走Cades Cove環線就要2至4小時",
+   "url": "https://www.fodors.com/news/photos/things-to-know-before-visiting-great-smoky-mountains-national-park",
+   "title": "Great Smoky Mountains 101: Everything to Know Before Visiting - Fodor's",
+   "unread": true
+  },
+  "sokcho": {
+   "min": 4,
+   "max": 8,
+   "basis": "guide",
+   "note": "只含雪嶽山健行，束草市區另計",
+   "url": "https://www.frommers.com/destinations/seoraksan-national-park/active-pursuits/",
+   "title": "Active Pursuits in Seoraksan National Park (Frommer's)",
+   "unread": true
+  },
+  "stlouis": {
+   "min": 5,
+   "max": 8,
+   "basis": "official",
+   "note": "半日行程含登頂電車與博物館，全日再加遊船等",
+   "url": "https://www.gatewayarch.com/plan-your-visit/sample-itinerary/",
+   "title": "Planning Things to Do at the Gateway Arch | Sample Itineraries"
+  },
+  "sunmoonlake": {
+   "min": 16,
+   "max": 32,
+   "basis": "official",
+   "note": "日月潭二日遊；加阿里山二日遊共四天",
+   "url": "https://www.sunmoonlake.gov.tw/Guides/Tours?a=37",
+   "title": "熱門遊程（日月潭國家風景區管理處）",
+   "unread": true
+  },
+  "tahoe": {
+   "min": 16,
+   "basis": "guide",
+   "note": "旅遊局建議至少住兩晚",
+   "url": "https://visitlaketahoe.com/tips-tricks-to-plan-the-best-lake-tahoe-vacation-ever/",
+   "title": "Tips & Tricks To Plan The Best Lake Tahoe Vacation Ever (Visit Lake Tahoe)"
+  },
+  "takayama": {
+   "min": 24,
+   "basis": "guide",
+   "note": "高山兩天、上高地一天",
+   "url": "https://www.lonelyplanet.com/articles/best-japan-itineraries",
+   "title": "5 best Japan itineraries (Lonely Planet)",
+   "unread": true
+  },
+  "taroko": {
+   "min": 4,
+   "basis": "official",
+   "note": "震後天祥一帶可玩半日；峽谷多數步道仍封閉",
+   "url": "https://www.taroko.gov.tw/ch/listicle/faq/404",
+   "title": "太魯閣國家公園常見問答",
+   "unread": true
+  },
+  "tekapo": {
+   "min": 1.25,
+   "max": 1.75,
+   "basis": "official",
+   "note": "只含晚上的觀星導覽，湖邊散步另計",
+   "url": "https://www.darkskyproject.co.nz/",
+   "title": "Dark Sky Project - Stargazing Tours in Tekapo"
+  },
+  "teotihuacan": {
+   "min": 2,
+   "max": 5,
+   "basis": "official",
+   "note": "重點 2–3 小時，全區 4–5 小時",
+   "url": "https://visitateotihuacan.inah.gob.mx/en/visit/",
+   "title": "INAH: visit Teotihuacan",
+   "unread": true
+  },
+  "theodoreroosevelt": {
+   "min": 2,
+   "basis": "official",
+   "note": "只算南區景觀公路；北區與健行另計",
+   "url": "https://www.nps.gov/thro/planyourvisit/south-unit.htm",
+   "title": "South Unit - Theodore Roosevelt National Park"
+  },
+  "tofino": {
+   "min": 32,
+   "basis": "official",
+   "note": "官方四天行程，含往返溫哥華的車程與渡輪",
+   "url": "https://parks.canada.ca/voyage-travel/region/ouest-west/itin/itin2",
+   "title": "A trip to Pacific Rim - Parks Canada"
+  },
+  "tongariro": {
+   "min": 7,
+   "max": 9,
+   "basis": "official",
+   "note": "只含高山越嶺步道，冬季抓 9 小時",
+   "url": "https://www.doc.govt.nz/tongariroalpinecrossing",
+   "title": "Tongariro Alpine Crossing (DOC)"
+  },
+  "tulum": {
+   "min": 2,
+   "basis": "guide",
+   "note": "只含遺址，想游泳再加時間",
+   "url": "https://www.lonelyplanet.com/mexico/yucatan-peninsula/tulum/attractions/tulum-ruins/a/poi-sig/1159761/361702",
+   "title": "Tulum Ruins (Lonely Planet)",
+   "unread": true
+  },
+  "uluru": {
+   "min": 8,
+   "max": 24,
+   "basis": "official",
+   "note": "一天內能看重點，公園建議至少三天",
+   "url": "https://uluru.gov.au/things-do/itineraries/",
+   "title": "Itineraries - Uluru-Kata Tjuta National Park"
+  },
+  "uyuni": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "只看鹽沼一天，加南邊湖泊間歇泉三天",
+   "url": "https://www.nationalgeographic.com/travel/article/how-to-see-salar-de-uyuni-salt-flats-bolivia",
+   "title": "How to Tour Bolivia's Salar de Uyuni (National Geographic)"
+  },
+  "valledeguadalupe": {
+   "min": 24,
+   "basis": "guide",
+   "note": "理想是長週末，週五到週一",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-valle-de-guadalupe-mexico",
+   "title": "A Guide to Valle de Guadalupe, Mexico (Lonely Planet)",
+   "unread": true
+  },
+  "vof": {
+   "min": 1,
+   "basis": "guide",
+   "note": "最少 1 小時，走步道要再加",
+   "url": "https://www.frommers.com/destinations/las-vegas/side-trips/valley-of-fire-state-park/",
+   "title": "Valley of Fire State Park (Frommer's)",
+   "unread": true
+  },
+  "waterton": {
+   "min": 8,
+   "basis": "official",
+   "note": "官方建議停留一天以上",
+   "url": "https://parks.canada.ca/pn-np/ab/waterton/visit",
+   "title": "Plan your visit - Waterton Lakes National Park"
+  },
+  "whistler": {
+   "min": 40,
+   "basis": "guide",
+   "note": "惠斯勒五日行程；海天公路停停看看另抓一天",
+   "url": "https://www.supernaturalbc.com/stories/5-days-in-whistler",
+   "title": "Five-day getaway to Whistler (Destination BC)"
+  },
+  "whitesands": {
+   "min": 2,
+   "max": 3,
+   "basis": "guide",
+   "note": "在沙丘區散步玩沙；走長步道要再加幾小時",
+   "url": "https://www.lonelyplanet.com/articles/new-mexico-texas-parks-road-trip",
+   "title": "See the Southwest USA's most iconic landscapes on this epic road trip - Lonely Planet",
+   "unread": true
+  },
+  "whitsundays": {
+   "min": 32,
+   "max": 56,
+   "basis": "guide",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-the-whitsunday-islands-australia",
+   "title": "A guide to the Whitsunday Islands in Australia (Lonely Planet)",
+   "unread": true
+  },
+  "windcave": {
+   "min": 24,
+   "max": 40,
+   "basis": "guide",
+   "note": "含惡地等五處公園；單看總統山官方估1至3小時",
+   "url": "https://www.fodors.com/world/north-america/usa/south-dakota/experiences/news/how-to-hit-all-the-national-parks-around-rapid-city-in-just-four-days",
+   "title": "How to Visit the National Parks Around Rapid City, South Dakota - Fodor's",
+   "unread": true
+  },
+  "yellowstone": {
+   "min": 24,
+   "max": 48,
+   "basis": "guide",
+   "note": "至少三天是Frommer's說法；看全園要五至六天",
+   "url": "https://www.fodors.com/world/north-america/usa/wyoming/yellowstone-national-park/experiences/news/photos/things-to-know-yellowstone-national-park",
+   "title": "Important Things to Know Before Visiting Yellowstone National Park - Fodor's",
+   "unread": true
+  },
+  "yoho": {
+   "min": 2,
+   "basis": "official",
+   "note": "只算翡翠湖環湖步道；塔卡考瀑布步道另加半小時",
+   "url": "https://parks.canada.ca/pn-np/bc/yoho/activ/randonnee-hike/jour-day",
+   "title": "Hikes and walks - Yoho National Park"
+  },
+  "yose": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "一天開車看精華，三天看完主要景點",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-yosemite-national-park",
+   "title": "A first-time guide to Yosemite National Park - Lonely Planet",
+   "unread": true
+  },
+  "yunnan": {
+   "min": 40,
+   "max": 64,
+   "basis": "guide",
+   "note": "虎跳峽 1–2 天、麗江 1–3 天、大理約 3 天加總",
+   "url": "https://media.lonelyplanet.com/shop/pdfs/782-Vietnam__Cambodia__Laos___the_Greater_Mekong_-_________________Y_nn_n_Province__China___Chapter_.pdf",
+   "title": "Yúnnán Province (Lonely Planet Greater Mekong)"
+  },
+  "zermatt": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "兩個好天就夠，另留一天防下雨",
+   "url": "https://www.ricksteves.com/watch-read-listen/read/articles/zermatt-switzerland",
+   "title": "Falling in Love with the Matterhorn (Rick Steves)"
+  },
+  "zhangjiajie": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "只含武陵源，天門山另計",
+   "url": "https://www.roughguides.com/china/yangzi-basin/hunan/",
+   "title": "Hunan (Rough Guides)"
+  },
+  "zion": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "看錫安峽谷精華；加Kolob或東區要四至五天",
+   "url": "https://www.visitutah.com/places-to-go/parks-outdoors/zion",
+   "title": "Zion National Park - Visit Utah"
+  }
+ },
+ "sights": {
+  "att_abq_tram": {
+   "min": 1,
+   "max": 3,
+   "basis": "official",
+   "note": "整趟含山頂散步、用餐或健行；纜車單程 15 分鐘",
+   "url": "https://sandiapeak.com/tram-faqs/",
+   "title": "Tram FAQs - Sandia Peak Tramway"
+  },
+  "att_ams_hetschip": {
+   "min": 0.75,
+   "basis": "guide",
+   "note": "導覽 45 分鐘，已涵蓋館內各部分",
+   "url": "https://www.iamsterdam.com/en/whats-on/calendar/museums-and-galleries/museums/museum-het-schip",
+   "title": "Museum Het Schip - I amsterdam"
+  },
+  "att_ams_opsolder": {
+   "min": 0.8,
+   "max": 1.5,
+   "basis": "official",
+   "note": "官方說法為 50 分鐘至 1.5 小時",
+   "url": "https://opsolder.nl/en/frequently-asked-questions/",
+   "title": "Frequently asked questions - Our Lord in the Attic Museum"
+  },
+  "att_ams_vangogh": {
+   "min": 2,
+   "max": 3,
+   "basis": "official",
+   "note": "含常設展與特展的平均停留時間",
+   "url": "https://www.vangoghmuseum.nl/en/visit/frequently-asked-questions",
+   "title": "Frequently asked questions - Van Gogh Museum"
+  },
+  "att_ath_acropolis": {
+   "min": 2,
+   "max": 3,
+   "basis": "guide",
+   "note": "只算衛城山丘，不含衛城博物館",
+   "url": "https://www.lonelyplanet.com/articles/a-first-time-guide-to-the-acropolis",
+   "title": "A first-time guide to the Acropolis - Lonely Planet"
+  },
+  "att_ath_kerameikos": {
+   "min": 1,
+   "basis": "guide",
+   "note": "米其林綠色指南建議時間",
+   "url": "https://voyages.michelin.fr/europe/grece/attique/athina/athenes/musee-dart-islamique-dathenes",
+   "title": "Athènes - Le Guide Vert Michelin（鄰近景點欄）",
+   "unread": true
+  },
+  "att_ath_nam": {
+   "min": 3,
+   "basis": "guide",
+   "note": "至少 3 小時",
+   "url": "https://www.frommers.com/destinations/athens/attractions/the-national-archaeological-museum/",
+   "title": "The National Archaeological Museum - Frommer's",
+   "unread": true
+  },
+  "att_bcn_refugi307": {
+   "min": 0.4,
+   "basis": "official",
+   "note": "導覽約 25 分鐘（依博物館之夜公布場次）",
+   "url": "https://barcelona.cat/lanitdelsmuseus/ca/programa/muhba-refugi-307",
+   "title": "Refugi 307, Museu d'Història de Barcelona"
+  },
+  "att_bcn_sagrada": {
+   "min": 1,
+   "max": 1.5,
+   "basis": "official",
+   "note": "教堂含導覽約 1 小時，加登塔約 1.5 小時",
+   "url": "https://sagradafamilia.org/en/sagrada-familia-and-tower",
+   "title": "Sagrada Família with tower - official site"
+  },
+  "att_bcn_santpau": {
+   "min": 0.75,
+   "max": 1.5,
+   "basis": "official",
+   "note": "自由參觀 45–60 分鐘，租語音導覽 60–90 分鐘",
+   "url": "https://santpaubarcelona.org/en/visita/visita-lliure/",
+   "title": "Self-guided visit - Sant Pau Art Nouveau Site"
+  },
+  "att_bei_gugong": {
+   "min": 2,
+   "max": 8,
+   "basis": "official",
+   "note": "官方分兩小時、半日、一日三種路線",
+   "url": "https://www.dpm.org.cn/Visit.html",
+   "title": "导览 - 故宫博物院"
+  },
+  "att_bei_mutianyu": {
+   "min": 3,
+   "max": 4,
+   "basis": "official",
+   "note": "官方建議的總遊覽時間",
+   "url": "https://en.mutianyugreatwall.com/article/4Sfg4mr302D",
+   "title": "7 Essential Tips for Visiting Mutianyu Great Wall in Summer"
+  },
+  "att_ber_hohenschoenhausen": {
+   "min": 2,
+   "max": 2.5,
+   "basis": "official",
+   "note": "導覽含介紹影片約 2 小時，特別導覽約 2.5 小時",
+   "url": "https://www.stiftung-hsh.de/ihr-besuch/faq",
+   "title": "FAQ - Gedenkstätte Berlin-Hohenschönhausen"
+  },
+  "att_ber_neues": {
+   "min": 3,
+   "basis": "guide",
+   "note": "米其林綠色指南建議時間",
+   "url": "https://voyages.michelin.fr/europe/allemagne/berlin/musee-de-la-marche-de-brandebourg",
+   "title": "Berlin - Le Guide Vert Michelin（鄰近景點欄）",
+   "unread": true
+  },
+  "att_ber_reichstag": {
+   "min": 0.35,
+   "max": 1.5,
+   "basis": "official",
+   "note": "圓頂語音導覽約 20 分鐘；國會導覽 90 分鐘",
+   "url": "https://www.bundestag.de/en/visittheBundestag/dome/registration-245686",
+   "title": "Registering to visit the dome - German Bundestag"
+  },
+  "att_bud_parliament": {
+   "min": 0.75,
+   "basis": "official",
+   "note": "導覽全程",
+   "url": "https://www.parlament.hu/web/visitors/visiting",
+   "title": "Visiting - Országgyűlés",
+   "unread": true
+  },
+  "att_bud_rockhospital": {
+   "min": 1,
+   "basis": "official",
+   "note": "標準導覽全程，涵蓋所有展區",
+   "url": "https://www.sziklakorhaz.eu/en/faq",
+   "title": "FAQ - Hospital in the Rock"
+  },
+  "att_bus_blueline": {
+   "min": 0.5,
+   "basis": "official",
+   "note": "只算天空膠囊單程（尾浦—青沙浦），不含候車",
+   "url": "https://www.bluelinepark.com/information.do",
+   "title": "해운대블루라인파크 이용안내"
+  },
+  "att_bus_unmck": {
+   "min": 1,
+   "basis": "official",
+   "note": "含解說的整趟參訪約 1 小時",
+   "url": "https://www.unmck.or.kr/kor/05_board/?mcode=0405050000",
+   "title": "FAQ - 재한유엔기념공원"
+  },
+  "att_chi_cruise": {
+   "min": 1.5,
+   "basis": "official",
+   "note": "遊船全程",
+   "url": "https://www.architecture.org/city-tours/river-cruise",
+   "title": "Chicago Architecture Center River Cruise"
+  },
+  "att_dbv_lokrum": {
+   "min": 4,
+   "basis": "guide",
+   "note": "指南建議排一個下午，不含船程",
+   "url": "https://www.lonelyplanet.com/articles/dubrovnik-itinerary",
+   "title": "Dubrovnik long weekend itinerary - Lonely Planet"
+  },
+  "att_dbv_walls": {
+   "min": 1,
+   "max": 1.5,
+   "basis": "guide",
+   "note": "繞城牆一圈；盛夏人多時會更久",
+   "url": "https://www.roughguides.com/destinations/europe/croatia/dubrovnik-around/city-walls/",
+   "title": "The city walls - Rough Guides"
+  },
+  "att_edi_castle": {
+   "min": 2,
+   "basis": "official",
+   "note": "只看主要景點至少 2 小時",
+   "url": "https://www.edinburghcastle.scot/plan-your-visit/opening-times/",
+   "title": "Opening times - Edinburgh Castle"
+  },
+  "att_edi_marykings": {
+   "min": 1,
+   "basis": "official",
+   "note": "全程導覽",
+   "url": "https://www.realmarykingsclose.com/plan-your-visit/faqs/about-the-tour/",
+   "title": "About the Tour - The Real Mary King's Close"
+  },
+  "att_edi_surgeons": {
+   "min": 2,
+   "basis": "official",
+   "note": "一般遊客平均停留時間",
+   "url": "https://museum.rcsed.ac.uk/visit/faqs",
+   "title": "FAQs - Surgeons' Hall Museums"
+  },
+  "att_flr_brancacci": {
+   "min": 0.5,
+   "basis": "official",
+   "note": "每梯停留上限 30 分鐘",
+   "url": "https://cultura.comune.fi.it/pagina/musei-civici-fiorentini/cappella-brancacci-santa-maria-del-carmine",
+   "title": "Cappella Brancacci - Comune di Firenze"
+  },
+  "att_flr_vasari": {
+   "min": 0.75,
+   "max": 2.75,
+   "basis": "official",
+   "note": "走廊約 45 分鐘；套票可提前 2 小時進烏菲茲",
+   "url": "https://www.uffizi.it/en/notices/rules-for-accessing-the-vasari-corridor",
+   "title": "Rules for accessing the Vasari Corridor - Uffizi"
+  },
+  "att_fuk_dazaifu": {
+   "min": 1,
+   "basis": "guide",
+   "note": "含參道散步；加九州國立博物館約 3 小時",
+   "url": "https://dazaifu.org/modelcourse/",
+   "title": "観光モデルコース - 太宰府観光協会"
+  },
+  "att_fuk_kyuhaku": {
+   "min": 2,
+   "basis": "official",
+   "note": "官方參考值，依個人興趣而異",
+   "url": "https://www.kyuhaku.jp/visit/visit_qanda.html",
+   "title": "よくあるご質問 - 九州国立博物館"
+  },
+  "att_han_lingyin": {
+   "min": 4,
+   "basis": "guide",
+   "note": "整個景區（含飛來峰）至少半天",
+   "url": "https://www.lonelyplanet.com/china/zhejiang/hangzhou/attractions/lingyin-temple/a/poi-sig/1096625/356175",
+   "title": "Lingyin Temple - Lonely Planet",
+   "unread": true
+  },
+  "att_han_tea": {
+   "min": 1.5,
+   "max": 3,
+   "basis": "official",
+   "note": "細看常設展 1.5–2 小時；加戶外與臨展約 3 小時",
+   "url": "https://www.teamuseum.cn/korean/message/detail.htm?id=7117",
+   "title": "2023 年度觀眾調查報告 - 中国茶叶博物馆"
+  },
+  "att_hkg_chilin": {
+   "min": 1,
+   "basis": "guide",
+   "note": "寺院與南蓮園池合計至少 1 小時",
+   "url": "https://www.frommers.com/destinations/hong-kong/attractions/chi-lin-nunnery/",
+   "title": "Chi Lin Nunnery - Frommer's",
+   "unread": true
+  },
+  "att_hkg_palace": {
+   "min": 0.75,
+   "max": 1.5,
+   "basis": "official",
+   "note": "只算導覽時間，不含自由參觀其他展廳",
+   "url": "https://www.hkpm.org.hk/en/visit/tour",
+   "title": "Guided Tours - Hong Kong Palace Museum"
+  },
+  "att_hkg_taikwun": {
+   "min": 0.75,
+   "max": 1,
+   "basis": "official",
+   "note": "只算官方導覽：古蹟漫遊 45 分、建築導覽 60 分",
+   "url": "https://www.taikwun.hk/en/programme/detail/tai-kwun-guided-tours/31",
+   "title": "Tai Kwun Guided Tours",
+   "unread": true
+  },
+  "att_jeo_gyeonggijeon": {
+   "min": 1,
+   "basis": "official",
+   "note": "官方歷史導覽全程",
+   "url": "https://hanok.jeonju.go.kr/contents/tour",
+   "title": "전주한옥마을 해설투어"
+  },
+  "att_kyo_nijo": {
+   "min": 1,
+   "max": 3,
+   "basis": "official",
+   "note": "二之丸御殿與庭園 1–1.5 小時，加本丸共 2.5–3 小時",
+   "url": "https://nijo-jocastle.city.kyoto.lg.jp/guide/faq/",
+   "title": "よくある質問 - 元離宮二条城"
+  },
+  "att_kyo_saihoji": {
+   "min": 1,
+   "basis": "official",
+   "note": "含寫經、參拜與庭園",
+   "url": "https://intosaihoji.com/nichinichi/",
+   "title": "日々参拝 - 西芳寺"
+  },
+  "att_la_disney": {
+   "min": 24,
+   "basis": "official",
+   "note": "官方建議雙園區至少 3 天；安納罕旅遊局說至少 2 天",
+   "url": "https://disneyland.disney.go.com/en-ca/destinations/visit/",
+   "title": "Visit Disneyland Resort - How Long to Stay"
+  },
+  "att_la_getty": {
+   "min": 1.5,
+   "max": 2,
+   "basis": "official",
+   "note": "官方分區時間加總（中庭、展館、花園），不含接駁電車",
+   "url": "https://www.getty.edu/visit/center/top-things-to-do/",
+   "title": "Top Things to Do - Getty Center"
+  },
+  "att_la_sm": {
+   "min": 1,
+   "basis": "official",
+   "note": "只算官方碼頭歷史步行導覽",
+   "url": "https://www.santamonicapier.org/walk-through-pier-history-tour",
+   "title": "Walk Through Pier History Tour - Santa Monica Pier"
+  },
+  "att_la_ush": {
+   "min": 8,
+   "basis": "guide",
+   "note": "一天可玩完",
+   "url": "https://www.lonelyplanet.com/usa/california/los-angeles/san-fernando-valley/attractions/universal-studios-hollywood/a/poi-sig/1038477/1337413",
+   "title": "Universal Studios Hollywood - Lonely Planet",
+   "unread": true
+  },
+  "att_lis_fronteira": {
+   "min": 1,
+   "basis": "official",
+   "note": "宮殿加花園導覽全程",
+   "url": "https://www.loja.fronteira-alorna.pt/pos/event/list",
+   "title": "Visita Palácio + Jardins - Fronteira Alorna"
+  },
+  "att_lis_gulbenkian": {
+   "min": 2,
+   "basis": "guide",
+   "note": "至少 2 小時；官方精華導覽 1 小時",
+   "url": "https://www.fodors.com/world/europe/portugal/lisbon/things-to-do/sights/reviews/museu-calouste-gulbenkian-91232",
+   "title": "Museu Calouste Gulbenkian - Fodor's",
+   "unread": true
+  },
+  "att_lis_jeronimos": {
+   "min": 1,
+   "basis": "guide",
+   "note": "米其林綠色指南：迴廊 1 小時，不含排隊",
+   "url": "https://voyages.michelin.fr/europe/portugal/lisbonne/lisbonne/jardin-des-dames",
+   "title": "Lisbonne - Le Guide Vert Michelin（鄰近景點欄）",
+   "unread": true
+  },
+  "att_lon_highgate": {
+   "min": 1.2,
+   "basis": "official",
+   "note": "只算西園導覽 70–75 分鐘，不含東園自由參觀",
+   "url": "https://highgatecemetery.org/faqs/category/visit",
+   "title": "Visit FAQs - Highgate Cemetery"
+  },
+  "att_lon_nhm": {
+   "min": 1.5,
+   "max": 4,
+   "basis": "official",
+   "note": "官方自助路線 1.5–2 小時；倫敦旅遊局建議 3–4 小時",
+   "url": "https://www.nhm.ac.uk/visit/family-favourites-self-guided-tour.html",
+   "title": "Family favourites self-guided tour - Natural History Museum"
+  },
+  "att_lon_soane": {
+   "min": 1,
+   "basis": "official",
+   "note": "只算館方私人導覽時間，自由參觀時間不限",
+   "url": "https://www.soane.org/venue-hire/private-tours",
+   "title": "Private Tours - Sir John Soane's Museum"
+  },
+  "att_lv_sphere": {
+   "min": 1.25,
+   "max": 2,
+   "basis": "official",
+   "note": "《綠野仙蹤》片長 75 分鐘；開演前 45 分鐘開門",
+   "url": "https://www.thesphere.com/shows/wizard-of-oz-experience",
+   "title": "The Wizard of Oz at Sphere"
+  },
+  "att_mac_gpmuseum": {
+   "min": 0.75,
+   "basis": "official",
+   "note": "只算公眾導賞，不含模擬賽車體驗",
+   "url": "https://mgpm.macaotourism.gov.mo/zh-hant/about/group",
+   "title": "團體參觀 - 澳門大賽車博物館"
+  },
+  "att_mac_mandarin": {
+   "min": 0.75,
+   "max": 1,
+   "basis": "official",
+   "note": "導賞時間，官網各頁寫 45 分鐘或 1 小時",
+   "url": "https://www.wh.mo/mandarinhouse/cn/visitInformation/",
+   "title": "參觀資訊 - 鄭家大屋"
+  },
+  "att_mac_museum": {
+   "min": 1,
+   "basis": "official",
+   "note": "只算公眾導賞時間",
+   "url": "https://www.macaumuseum.gov.mo/visit/tour",
+   "title": "導賞服務 - 澳門博物館"
+  },
+  "att_mad_cerralbo": {
+   "min": 0.5,
+   "max": 1.25,
+   "basis": "official",
+   "note": "快速路線 30 分鐘，導覽最長 75 分鐘",
+   "url": "https://www.cultura.gob.es/mcerralbo/visita/visitas-guiadas/visitas-guiadas-voluntarios.html",
+   "title": "Visitas guiadas - Museo Cerralbo"
+  },
+  "att_mad_florida": {
+   "min": 0.35,
+   "basis": "guide",
+   "note": "只算團體免費導覽，約 20 分鐘",
+   "url": "https://www.esmadrid.com/en/tourist-information/ermita-de-san-antonio-de-la-florida",
+   "title": "San Antonio de la Florida Chapel - esMadrid"
+  },
+  "att_mad_prado": {
+   "min": 1,
+   "max": 3,
+   "basis": "official",
+   "note": "官方分 1、2、3 小時三種路線",
+   "url": "https://www.museodelprado.es/en/itinerary/three-hours-at-the-museum-itinerary/f4461db6-0500-4c77-ab63-4d41c4847f62",
+   "title": "Three hours at the Museum itinerary - Museo del Prado",
+   "unread": true
+  },
+  "att_mia_wynwood": {
+   "min": 1,
+   "basis": "guide",
+   "note": "至少 1 小時；官方導覽約 50 分鐘",
+   "url": "https://www.frommers.com/destinations/miami/attractions/wynwood-walls/",
+   "title": "Wynwood Walls - Frommer's",
+   "unread": true
+  },
+  "att_mil_binario21": {
+   "min": 0.75,
+   "max": 1,
+   "basis": "official",
+   "note": "導覽時間",
+   "url": "https://memorialeshoah.it/visita/",
+   "title": "Visita - Memoriale della Shoah di Milano"
+  },
+  "att_mil_cenacolo": {
+   "min": 0.25,
+   "basis": "official",
+   "note": "壁畫廳每梯 15 分鐘；須提前 30 分鐘報到",
+   "url": "https://cenacolovinciano.org/info/",
+   "title": "Info - Cenacolo Vinciano"
+  },
+  "att_mil_necchi": {
+   "min": 1,
+   "basis": "official",
+   "note": "參觀全程",
+   "url": "https://fondoambiente.it/luoghi/villa-necchi-campiglio/visita",
+   "title": "Villa Necchi Campiglio, visita - FAI"
+  },
+  "att_muc_deutsches": {
+   "min": 1,
+   "max": 2,
+   "basis": "official",
+   "note": "官方 App 精華路線，短版 1 小時、長版 2 小時",
+   "url": "https://www.deutsches-museum.de/museumsinsel/besuch/besuch-planen/erster-besuch",
+   "title": "Erster Besuch - Deutsches Museum"
+  },
+  "att_muc_residenz": {
+   "min": 2,
+   "max": 3,
+   "basis": "official",
+   "note": "只算王宮博物館，不含珍寶館與劇院",
+   "url": "https://www.residenz-muenchen.de/englisch/tourist/mobility.htm",
+   "title": "Residence Munich - Visitor information"
+  },
+  "att_muc_villastuck": {
+   "min": 1,
+   "max": 1.5,
+   "basis": "official",
+   "note": "歷史房間導覽 1 小時，特展導覽約 1.5 小時",
+   "url": "https://www.villastuck.de/programm/programm-fuer-kinder-jugendliche-und-erwachsene",
+   "title": "Programm - Museum Villa Stuck"
+  },
+  "att_nce_chagall": {
+   "min": 1,
+   "basis": "official",
+   "note": "導覽時間",
+   "url": "https://musees-nationaux-alpesmaritimes.fr/chagall/visites-en-individuels-et-visites-creatives",
+   "title": "Visites en individuels - Musée national Marc Chagall"
+  },
+  "att_nce_crypte": {
+   "min": 0.5,
+   "basis": "official",
+   "note": "導覽全程",
+   "url": "https://www.nice.fr/lieux/la-crypte/",
+   "title": "La crypte archéologique - Ville de Nice"
+  },
+  "att_nce_observatoire": {
+   "min": 2,
+   "basis": "official",
+   "note": "徒步導覽全程，戶外步行 1–2 公里",
+   "url": "https://www.oca.eu/fr/cat-visite-activites",
+   "title": "Visites et activités - Observatoire de la Côte d'Azur"
+  },
+  "att_nyc_met": {
+   "min": 1,
+   "max": 8,
+   "basis": "guide",
+   "note": "Lonely Planet 分 1、3、8 小時三種走法",
+   "url": "https://www.lonelyplanet.com/articles/how-to-visit-metropolitan-museum-of-art",
+   "title": "How to visit the Met in 1, 3 or 8 hours - Lonely Planet"
+  },
+  "att_nyc_summit": {
+   "min": 1,
+   "max": 1.5,
+   "basis": "official",
+   "url": "https://info.summitov.com/faq/How-Much-Time-Should-I-Plan-to-Spend-at-SUMMIT/",
+   "title": "How Much Time Should I Plan to Spend at SUMMIT?",
+   "unread": true
+  },
+  "att_opo_bolsa": {
+   "min": 0.5,
+   "basis": "official",
+   "note": "必須跟隨導覽，全程約 30 分鐘",
+   "url": "https://palaciodabolsa.com/en/tourism/",
+   "title": "Tourism - Palácio da Bolsa"
+  },
+  "att_opo_mmipo": {
+   "min": 1,
+   "basis": "guide",
+   "note": "平均參觀時間",
+   "url": "https://visitporto.travel/pt-PT/poi/5cd04b45f979e000018e5a7f",
+   "title": "MMIPO - Visit Porto",
+   "unread": true
+  },
+  "att_opo_serralves": {
+   "min": 1,
+   "max": 3,
+   "basis": "official",
+   "note": "公園路線 1–2 小時；美術館另需約 1 小時",
+   "url": "https://www.serralves.pt/en/institucional-serralves/percursos-recomendados-de-visita/",
+   "title": "Percursos recomendados de visita - Serralves"
+  },
+  "att_osa_castle": {
+   "min": 1,
+   "max": 1.5,
+   "basis": "official",
+   "note": "平均 50–60 分鐘，細看要 1.5 小時",
+   "url": "https://www.osakacastle.net/question/",
+   "title": "よくあるご質問 - 大阪城天守閣"
+  },
+  "att_osa_konjyaku": {
+   "min": 1,
+   "max": 1.5,
+   "basis": "guide",
+   "note": "館內約 1 小時，加體驗活動多約 30 分鐘",
+   "url": "https://www.shugakuryoko.osaka-info.jp/taiken/664/",
+   "title": "大阪くらしの今昔館 - 大阪観光局"
+  },
+  "att_osa_taiyo": {
+   "min": 0.5,
+   "basis": "official",
+   "note": "只算塔內參觀；須提前 20 分鐘報到",
+   "url": "https://taiyounotou-expo70.jp/guide/",
+   "title": "利用案内 - 太陽の塔"
+  },
+  "att_osl_fram": {
+   "min": 0.75,
+   "basis": "official",
+   "note": "只算團體導覽時間",
+   "url": "https://frammuseum.no/en/plan-your-visit/",
+   "title": "Plan your visit - Fram Museum"
+  },
+  "att_osl_munch": {
+   "min": 1,
+   "max": 4,
+   "basis": "official",
+   "note": "官方團體建議：重點 1 小時，深入看 2–4 小時",
+   "url": "https://www.munch.no/en/visit-us/travel-trade-information/",
+   "title": "Group visits and tour operator information - MUNCH"
+  },
+  "att_par_catacombes": {
+   "min": 0.75,
+   "max": 1,
+   "basis": "official",
+   "note": "1.5 公里單向路線，不含排隊",
+   "url": "https://www.catacombes.paris.fr/en/visit/please-read-your-visit",
+   "title": "Please read before your visit - Catacombes de Paris"
+  },
+  "att_par_moreau": {
+   "min": 1,
+   "basis": "guide",
+   "url": "https://voyages.michelin.fr/europe/france/ile-de-france/paris/musee-gustave-moreau",
+   "title": "Musée Gustave-Moreau - Le Guide Vert Michelin",
+   "unread": true
+  },
+  "att_par_saintechapelle": {
+   "min": 1,
+   "basis": "guide",
+   "note": "米其林綠色指南建議時間，不含安檢排隊",
+   "url": "https://voyages.michelin.fr/europe/france/ile-de-france/paris/palais-de-justice-de-paris",
+   "title": "Paris - Le Guide Vert Michelin（鄰近景點欄）",
+   "unread": true
+  },
+  "att_pdx_powell": {
+   "min": 1,
+   "basis": "guide",
+   "note": "至少 1 小時，慢慢逛可到數小時",
+   "url": "https://www.travelportland.com/attractions/powells/",
+   "title": "Powell's City of Books - Travel Portland"
+  },
+  "att_pdx_rose": {
+   "min": 0.25,
+   "basis": "guide",
+   "note": "走馬看花 15 分鐘即可，也可待上數小時",
+   "url": "https://www.explorewashingtonpark.org/international-rose-test-garden",
+   "title": "International Rose Test Garden - Explore Washington Park"
+  },
+  "att_phx_dbg": {
+   "min": 1.5,
+   "max": 2,
+   "basis": "official",
+   "note": "多數遊客停留時間；看日落或夜間活動會更久",
+   "url": "https://dbg.org/visit/faqs/",
+   "title": "FAQs - Desert Botanical Garden"
+  },
+  "att_prg_castle": {
+   "min": 2,
+   "max": 3,
+   "basis": "guide",
+   "note": "城堡 2 小時（米其林）；官方語音導覽全長約 3 小時",
+   "url": "https://voyages.michelin.fr/europe/republique-tcheque/prague/troisieme-cour-du-chateau-de-prague",
+   "title": "Prague - Le Guide Vert Michelin（鄰近景點欄）",
+   "unread": true
+  },
+  "att_prg_muller": {
+   "min": 1.25,
+   "basis": "official",
+   "note": "導覽全程約 75 分鐘",
+   "url": "https://www.muzeumprahy.cz/en/visit-questions-and-answers-villa-muller/",
+   "title": "Questions and Answers: Villa Müller - Museum of Prague"
+  },
+  "att_prg_strahov": {
+   "min": 0.7,
+   "max": 1.5,
+   "basis": "official",
+   "note": "圖書館約 40 分鐘，加畫廊與修道院約 90 分鐘",
+   "url": "https://www.strahovskyklaster.cz/en/for-visitors/tours",
+   "title": "Tours - Strahov Monastery"
+  },
+  "att_rom_borghese": {
+   "min": 2,
+   "basis": "official",
+   "note": "分時段入場，每場最多 2 小時",
+   "url": "https://galleriaborghese.cultura.gov.it/en/visita/",
+   "title": "Visit - Galleria Borghese",
+   "unread": true
+  },
+  "att_rom_domusaurea": {
+   "min": 1.25,
+   "max": 1.5,
+   "basis": "official",
+   "note": "官方說停留 75–90 分鐘，依場次而定",
+   "url": "https://colosseo.it/biglietti/domus-aurea/",
+   "title": "Domus Aurea - Parco archeologico del Colosseo",
+   "unread": true
+  },
+  "att_rom_montemartini": {
+   "min": 1.5,
+   "basis": "official",
+   "note": "只算團體導覽時間",
+   "url": "https://www.centralemontemartini.org/en/node/1000202",
+   "title": "Educational tours - Centrale Montemartini"
+  },
+  "att_saf_meow": {
+   "min": 2,
+   "basis": "official",
+   "note": "官方建議至少 2 小時，進場後不限時",
+   "url": "https://meowwolf.com/blob/family-friendly-santa-fe",
+   "title": "Meow Wolf's Family-Friendly Guide: Santa Fe"
+  },
+  "att_sd_midway": {
+   "min": 4,
+   "max": 8,
+   "basis": "official",
+   "note": "官方建議半天或全天",
+   "url": "https://www.midway.org/visit/activities",
+   "title": "Activities - USS Midway Museum"
+  },
+  "att_sea_needle": {
+   "min": 1,
+   "max": 1.5,
+   "basis": "official",
+   "note": "含安檢與上塔約 30 分鐘；加玻璃花園共 2–4 小時",
+   "url": "https://www.spaceneedle.com/cruise",
+   "title": "Cruise Visitors - Space Needle"
+  },
+  "att_sea_pike": {
+   "min": 2,
+   "max": 4,
+   "basis": "guide",
+   "note": "隨意逛約 2 小時；步行路線含購物用餐約 4 小時",
+   "url": "https://frommers.com/destinations/seattle/in-one-day",
+   "title": "Seattle in One Day - Frommer's",
+   "unread": true
+  },
+  "att_sel_huwon": {
+   "min": 1.2,
+   "basis": "official",
+   "note": "只算後苑導覽，宮殿區要另外加時間",
+   "url": "https://royal.khs.go.kr/ROYAL/contents/R706020000.do",
+   "title": "창덕궁 후원 관람 - 궁능유적본부",
+   "unread": true
+  },
+  "att_sel_nmk": {
+   "min": 1,
+   "basis": "official",
+   "note": "只算代表文物導覽，全館看完要更久",
+   "url": "https://www.museum.go.kr/MUSEUM/contents/M0102010100.do",
+   "title": "전시해설 - 국립중앙박물관"
+  },
+  "att_sel_seodaemun": {
+   "min": 1,
+   "max": 1.5,
+   "basis": "official",
+   "url": "https://sphh.sscmc.or.kr/bbs/faq.php",
+   "title": "자주하는 질문 - 서대문형무소역사관",
+   "unread": true
+  },
+  "att_sev_alcazar": {
+   "min": 2,
+   "basis": "guide",
+   "note": "宮殿加花園約 2 小時",
+   "url": "https://andalucia.org/en/sevilla-cultural-tourism-real-alcazar-de-sevilla",
+   "title": "Royal Alcazar of Sevilla - Andalucía tourism",
+   "unread": true
+  },
+  "att_sev_caridad": {
+   "min": 1,
+   "basis": "guide",
+   "url": "https://www.andalucia.org/en/sevilla-visitas-santa-caridad-hospital",
+   "title": "Santa Caridad Hospital - Andalusia tourism",
+   "unread": true
+  },
+  "att_sev_italica": {
+   "min": 2,
+   "basis": "guide",
+   "url": "https://www.andalucia.org/es/santiponce-turismo-cultural-conjunto-arqueologico-de-italica",
+   "title": "Conjunto Arqueológico de Itálica - Andalucía",
+   "unread": true
+  },
+  "att_sf_alcatraz": {
+   "min": 2.5,
+   "max": 3,
+   "basis": "official",
+   "note": "含來回渡輪；夜間幕後行程約 4–5 小時",
+   "url": "https://alcatrazcitycruises.com/faq",
+   "title": "FAQ - Alcatraz City Cruises"
+  },
+  "att_slc_temple": {
+   "min": 1,
+   "max": 3,
+   "basis": "guide",
+   "note": "只算聖殿廣場，不含州議會大廈",
+   "url": "https://www.frommers.com/destinations/salt-lake-city/things-to-do/",
+   "title": "Things To Do in Salt Lake City - Frommer's",
+   "unread": true
+  },
+  "att_tnn_chimei": {
+   "min": 3,
+   "basis": "official",
+   "note": "含特展、常設展與 VR，至少 3 小時",
+   "url": "https://www.chimeimuseum.org/special-exhibition/68a68f0a422a6/68a690b20b793",
+   "title": "購票資訊 - 奇美博物館",
+   "unread": true
+  },
+  "att_tnn_judicial": {
+   "min": 0.8,
+   "max": 1,
+   "basis": "official",
+   "note": "含全館與貓道導覽，50 分鐘至 1 小時",
+   "url": "https://www.judicial.gov.tw/tw/sp-rese-desc-1-1974b0155a0a41deb1ce4367713198fa-6.html",
+   "title": "團體導覽預約 - 司法博物館"
+  },
+  "att_tnn_nmth": {
+   "min": 0.9,
+   "max": 1.3,
+   "basis": "official",
+   "note": "常設展導覽 50–60 分鐘，完整語音導覽約 80 分鐘",
+   "url": "https://www.nmth.gov.tw/cp.aspx?n=4076",
+   "title": "語音導覽 - 國立臺灣歷史博物館"
+  },
+  "att_tpe_jingmei": {
+   "min": 1,
+   "max": 2,
+   "basis": "official",
+   "note": "團體導覽分 60、90、120 分鐘三種路線",
+   "url": "https://www.nhrm.gov.tw/w/nhrm/JM_Guideline",
+   "title": "白色恐怖景美紀念園區 導覽須知"
+  },
+  "att_tpe_npm": {
+   "min": 1,
+   "max": 1.7,
+   "basis": "official",
+   "note": "官方精選路線 60 與 100 分鐘，細看要更久",
+   "url": "https://www.npm.gov.tw/Articles.aspx?sno=03012813&l=1",
+   "title": "主題參觀路線 - 國立故宮博物院",
+   "unread": true
+  },
+  "att_txg_lin": {
+   "min": 1,
+   "max": 2,
+   "basis": "guide",
+   "note": "開放宮保第與大花廳兩處",
+   "url": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/935",
+   "title": "霧峰林家宮保第園區－臺中觀光旅遊網",
+   "unread": true
+  },
+  "att_txg_tgm": {
+   "min": 1,
+   "basis": "official",
+   "note": "只算建築定時導覽，看展另計",
+   "url": "https://tgm.taichung.gov.tw/zh/news/2026december",
+   "title": "2026 年 12 月活動 - 臺中市立美術館"
+  },
+  "att_tyo_tatemono": {
+   "min": 2,
+   "basis": "official",
+   "note": "平均約 2 小時，看興趣可更久",
+   "url": "https://www.tatemonoen.jp/about/faq.php",
+   "title": "よくある質問│江戸東京たてもの園",
+   "unread": true
+  },
+  "att_tyo_tnm": {
+   "min": 1,
+   "basis": "official",
+   "note": "官方說至少 1 小時，細看一天也看不完",
+   "url": "https://www.tnm.jp/modules/r_free_page/index.php?id=156",
+   "title": "よくあるご質問 - 東京国立博物館"
+  },
+  "att_vce_ducale_secret": {
+   "min": 1.25,
+   "basis": "official",
+   "note": "只算密道導覽，之後可續逛總督宮",
+   "url": "https://palazzoducale.visitmuve.it/en/pianifica-la-tua-visita/special-itineraries/secret-itineraries-tour/",
+   "title": "Secret Itineraries - Palazzo Ducale",
+   "unread": true
+  },
+  "att_vce_lazzaretto": {
+   "min": 2,
+   "basis": "official",
+   "note": "只能跟隨導覽，全程約 2 小時",
+   "url": "https://lazzarettiveneziani.it/en/visit-island/visit-lazzaretto-nuovo",
+   "title": "Visit Lazzaretto Nuovo"
+  },
+  "att_vce_sanrocco": {
+   "min": 1,
+   "basis": "guide",
+   "note": "米其林綠色指南建議時間",
+   "url": "https://voyages.michelin.fr/europe/italie/venetie/venise/venise/palazzo-bernardo",
+   "title": "Venise - Le Guide Vert Michelin",
+   "unread": true
+  },
+  "att_vie_drittemann": {
+   "min": 0.75,
+   "basis": "official",
+   "note": "下水道導覽全程",
+   "url": "https://www.drittemanntour.at/de/kanaltour",
+   "title": "Kanaltour - 3. Mann Tour"
+  },
+  "att_vie_josephinum": {
+   "min": 1,
+   "basis": "official",
+   "note": "導覽時間，含蠟像與常設展精華",
+   "url": "https://www.josephinum.ac.at/en/visitor-information/",
+   "title": "Visitor Information - Josephinum"
+  },
+  "att_vie_khm": {
+   "min": 0.5,
+   "max": 8,
+   "basis": "official",
+   "note": "官方說各館從半小時到一整天都有，看興趣",
+   "url": "https://www.khm.at/en/visit",
+   "title": "Visit - KHM.at"
+  },
+  "att_xia_hanyangling": {
+   "min": 2,
+   "max": 6,
+   "basis": "official",
+   "note": "不到 1 小時建議只看地下博物館",
+   "url": "https://hylae.com/index.php?ac=article&at=read&did=1044",
+   "title": "颜宗岳副馆长电台访谈实录 - 汉景帝阳陵博物院"
+  },
+  "att_xia_sxhm": {
+   "min": 1,
+   "max": 1.5,
+   "basis": "official",
+   "note": "只算「陝西古代文明」展導覽",
+   "url": "https://www.sxhm.com/guide/visit/detail/10374.html",
+   "title": "陕西历史博物馆讲解员收费标准"
+  },
+  "att_xia_terracotta": {
+   "min": 1.5,
+   "max": 3,
+   "basis": "official",
+   "note": "兵馬俑約 1.5 小時，加麗山園再 1.5 小時",
+   "url": "https://wwj.shaanxi.gov.cn/bsfw/cjwt/202302/t20230201_2273553.html",
+   "title": "秦始皇帝陵博物院参观攻略 - 陕西省文物局",
+   "unread": true
+  },
+  "att_zur_corbusier": {
+   "min": 1,
+   "basis": "official",
+   "note": "自助探索路線或導覽都約 1 小時",
+   "url": "https://museum-gestaltung.ch/en/ma-promenade",
+   "title": "Ma Promenade - Pavillon Le Corbusier"
+  },
+  "att_zur_fraumuenster": {
+   "min": 0.25,
+   "basis": "guide",
+   "note": "米其林綠色指南建議時間",
+   "url": "https://voyages.michelin.fr/europe/suisse/zurich/zurich/musee-rietberg",
+   "title": "Zurich - Le Guide Vert Michelin",
+   "unread": true
+  },
+  "att_zur_kunsthaus": {
+   "min": 1,
+   "max": 1.5,
+   "basis": "official",
+   "note": "只算館藏導覽時間",
+   "url": "https://www.kunsthaus.ch/en/besuch-planen/angebote/private-fuehrung-sammlung/",
+   "title": "Tour of the collection - Kunsthaus Zürich"
+  }
+ }
+}

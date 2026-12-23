@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const PAGE = new URL('../index.html', import.meta.url).href;
+// Served from a made-up https address, as on the live site: scripts that run before a file:// page cannot see its saved state.
+const PAGE = 'https://page.test/', HTML = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const FAKE = readFileSync(new URL('fake-google.js', import.meta.url), 'utf8');
 const D = JSON.parse(readFileSync(new URL('../data/sjrt01_full_geo_data.json', import.meta.url), 'utf8'));
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
@@ -17,7 +18,12 @@ after(() => browser.close());
 // What the parks' own road layers answer: one closed road, or a failure.
 const CLOSED = { features: [{ properties: { road_names: "['Tioga Road']", description: 'Closed for the season.' }, geometry: { type: 'LineString', coordinates: [[-119.7, 37.86], [-119.5, 37.85], [-119.3, 37.9]] } }] };
 
-async function open(t, { state, phone, google, roads = CLOSED, tilesUpTo = 99 } = {}) {
+// Three days of forecast from today on, and one warning.
+const WARNING = { features: [{ properties: { event: 'Winter Storm Warning', status: 'Actual', messageType: 'Alert', ends: new Date(Date.now() + 864e5).toISOString() } }] };
+const FORECAST = { properties: { timeseries: Array.from({ length: 96 }, (_, i) => ({ time: new Date(Math.floor(Date.now() / 864e5) * 864e5 + i * 36e5).toISOString(),
+  data: { instant: { details: { air_temperature: i % 24 - 5, wind_speed: 14 } }, next_1_hours: { summary: { symbol_code: 'lightsnow' }, details: { precipitation_amount: 0.2 } } } })) } };
+
+async function open(t, { state = {}, phone, google, roads = CLOSED, weather = true, tilesUpTo = 99 } = {}) {
   const ctx = await browser.newContext(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
   ctx.setDefaultTimeout(8000);
   const page = await ctx.newPage(), errors = [], urls = [];
@@ -25,11 +31,14 @@ async function open(t, { state, phone, google, roads = CLOSED, tilesUpTo = 99 } 
   page.on('console', m => { if (m.type() === 'error' && !(tilesUpTo < 99 && /404/.test(m.text()))) errors.push(m.text()); });
   await ctx.route(/^https?:/, r => {
     const u = r.request().url();
+    if (u === PAGE) return r.fulfill({ contentType: 'text/html; charset=utf-8', body: HTML });
     urls.push(u);
     if (+u.match(/arcgisonline.*\/tile\/(\d+)/)?.[1] > tilesUpTo) return r.fulfill({ status: 404 });
     if (u.includes('arcgisonline')) return r.fulfill({ contentType: 'image/png', body: PNG });
     if (google && u.includes('maps.googleapis.com')) return r.fulfill({ contentType: 'text/javascript', body: FAKE });
     if (u.includes('services1.arcgis.com')) return r.fulfill({ json: u.includes('/query') ? roads : { editingInfo: { lastEditDate: Date.now() } }, headers: { 'access-control-allow-origin': '*' } });
+    if (weather && u.includes('api.met.no')) return r.fulfill({ json: FORECAST, headers: { 'access-control-allow-origin': '*' } });
+    if (weather && u.includes('api.weather.gov')) return r.fulfill({ json: WARNING, headers: { 'access-control-allow-origin': '*' } });
     return r.abort();
   });
   if (state) await page.addInitScript(s => { if (!localStorage.sjrt01_state) localStorage.sjrt01_state = JSON.stringify(s); }, state);
@@ -290,6 +299,8 @@ test('browser', opts, async s => {
     s.test('a trip is planned from days, a must-visit and a radius', async t => {
       const p = await open(t);
       await p.click('[data-tool=plan]');
+      assert.ok(await p.locator('#planMore').isHidden());
+      await p.click('#planMoreBtn');
       await p.click('[data-field=planVia]');
       await p.fill('#originSearch', 'las vegas');
       await p.keyboard.press('Enter');
@@ -318,6 +329,56 @@ test('browser', opts, async s => {
       await slide('#planDaysSlider', 5);
       await p.click('#planApply');
       assert.equal(await text(p, '#endName'), '舊金山');
+    }),
+
+    s.test('the first visit asks for start, end and days, with the rest behind one button', async t => {
+      const p = await open(t, { state: null });
+      assert.ok(await p.locator('#planDialog').isVisible());
+      assert.ok(await p.locator('#planMore').isHidden());
+      assert.equal(await p.locator('#planDialog .field:visible').count(), 2);
+      await p.selectOption('#planLang', 'en');
+      assert.equal(await text(p, '#planTitle'), 'Set up your trip');
+      await p.reload();
+      assert.ok(await p.locator('#planDialog').isVisible(), 'nothing chosen yet, so it asks again');
+      await p.selectOption('#planLang', 'en');
+      await p.click('[data-field=planEnd]');
+      await p.fill('#originSearch', 'san francisco');
+      await p.keyboard.press('Enter');
+      assert.equal(await p.getAttribute('[data-shape=oneway]', 'aria-pressed'), 'true');
+      await p.click('#planMoreBtn');
+      const slide = (key, v) => p.$eval(`[data-pref=${key}]`, (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+      const before = await text(p, '#planPreview');
+      await slide('mixPct', 100);
+      assert.notEqual(await text(p, '#planPreview'), before, 'cities only');
+      await slide('idealHours', 4);
+      await p.click('[data-travel=rv]');
+      await p.click('#planApply');
+      assert.equal(await text(p, '#endName'), 'San Francisco');
+      await p.click('#tab-prefs');
+      assert.equal(await p.inputValue('#idealSlider'), '4');
+      assert.ok(await p.isChecked('#travelRv'));
+      await p.reload();
+      assert.ok(await p.locator('#planDialog').isHidden(), 'a returning visitor goes straight to the trip');
+    }),
+
+    s.test('weather and time to allow: averages, forecast, warnings, and a fallback', async t => {
+      const soon = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+      const p = await open(t, { state: { origin: 'lv', selected: ['lv', 'zion'], startDate: soon } });
+      await p.waitForFunction(() => /雪/.test(document.querySelector('#dayList .wx')?.textContent));
+      await p.click('#dayList [data-open=zion]');
+      const card = await text(p, '#card .body');
+      assert.match(card, /建議停留\s+2–3\s*天/);
+      assert.match(card, /行程只排了 4/);
+      assert.match(card, /Winter Storm Warning/);
+      assert.match(card, /往年平均：白天 -?\d+°C/);
+      assert.ok(await p.locator('#card .forecast li').count() >= 2);
+      await p.click('#card .year summary');
+      assert.equal(await p.locator('#card .year tbody tr').count(), 12);
+      // only the place itself is sent
+      assert.ok(p.urls.filter(u => /met\.no|weather\.gov/.test(u)).every(u => /(lat=[\d.-]+&lon=[\d.-]+|point=[\d.-]+,[\d.-]+)$/.test(u)));
+      const far = await open(t, { state: { origin: 'lv', selected: ['lv', 'zion'], startDate: '2099-07-02' } });
+      assert.match(await far.locator('#dayList .wx').first().textContent(), /^4\d°C/);
+      assert.ok(!far.urls.some(u => /met\.no|weather\.gov/.test(u)), 'a trip far ahead asks for no forecast');
     }),
 
     s.test('a loop runs either way, with the timing problems of each', async t => {

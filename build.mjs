@@ -30,6 +30,7 @@ for (const [o, key, from, to] of [
 data.GUIDES = JSON.parse(read('data/parks.json')).parks;
 data.PARK_ROADS = JSON.parse(read('data/park_roads.json'));
 data.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
+data.STAYS = JSON.parse(read('data/stays.json'));
 data.PASSES = JSON.parse(read('data/passes.json'));
 for (const [id, city] of Object.entries(JSON.parse(read('data/rv_cities.json')).cities)) {
   if (data.GUIDES[id]) throw new Error(`${id} has both a park guide and a city RV guide`);
@@ -55,6 +56,10 @@ for (const [id, opens, until, kind, months] of rows('data/visit_hours.txt')) {
   if (!data.POIS[id]) throw new Error(`visit_hours.txt: unknown stop ${id}`);
   (data.VISIT_HOURS[id] ||= []).push({ opens: hour(opens), until: hour(until), kind, ...(months && { months: months.split('-').map(Number) }) });
 }
+data.CLIMATE = Object.fromEntries(rows('data/climate.txt').map(([id, at, place, ...table]) => {
+  const [hi, lo, rain] = table.map(r => r.split(',').map(Number));
+  return [id, { at: at.split(',').map(Number), ...(place && { place }), hi, lo, rain }];
+}));
 data.ZONES = Object.fromEntries(rows('data/timezones.txt').flatMap(([zone, ids]) => ids.split(',').map(id => [id, zone])));
 
 const states = Object.fromEntries(read('data/states.txt').trim().split('\n').filter(l => l[0] !== '#').map(l => {
