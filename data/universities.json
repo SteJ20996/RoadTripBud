@@ -1,0 +1,4826 @@
+{
+ "checked": "2026-12-23",
+ "note": "QS World University Rankings 2027 places 1-200 and U.S. News Best National Universities 2027 places 1-100, ties included. The rankings were read from published copies, not from the owners' own pages, which refuse automated reading: the QS table from two independent copies that agree on every one of the 200 places, the U.S. News table from one.",
+ "lists": {
+  "qs": {
+   "title": "QS World University Rankings 2027",
+   "url": "https://www.topuniversities.com/world-university-rankings",
+   "read": [
+    "https://ranking.ivyelite.net/en/qs-world",
+    "http://www.qianmu.org/2027QS%E4%B8%96%E7%95%8C%E5%A4%A7%E5%AD%A6%E6%8E%92%E5%90%8D"
+   ]
+  },
+  "us": {
+   "title": "U.S. News Best National Universities 2027",
+   "url": "https://www.usnews.com/best-colleges/rankings/national-universities",
+   "read": [
+    "https://poetsandquantsforundergrads.com/news/u-s-news-best-colleges-ranking-2027-mit-ends-princetons-long-run-at-the-top/2/"
+   ]
+  }
+ },
+ "list": {
+  "u_49108": {
+   "name": "麻省理工學院 Massachusetts Institute of Technology",
+   "latin": "Massachusetts Institute of Technology",
+   "cn": "麻省理工学院",
+   "state": "MA",
+   "lat": 42.35972,
+   "lon": -71.09194,
+   "qs": 1,
+   "us": 1,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://mit.edu",
+   "i18n": {
+    "ko": "매사추세츠 공과대학교",
+    "ja": "マサチューセッツ工科大学",
+    "fr": "Institut de technologie du Massachusetts",
+    "es": "Instituto Tecnológico de Massachusetts"
+   }
+  },
+  "u_189022": {
+   "name": "倫敦帝國學院 Imperial College London",
+   "latin": "Imperial College London",
+   "cn": "帝国理工学院",
+   "state": "EU-UK",
+   "lat": 51.49831,
+   "lon": -0.17688,
+   "qs": 2,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://www.imperial.ac.uk/",
+   "i18n": {
+    "ko": "임페리얼 칼리지 런던",
+    "ja": "インペリアル・カレッジ・ロンドン",
+    "fr": "Imperial College London",
+    "es": "Escuela Imperial de Londres"
+   }
+  },
+  "u_41506": {
+   "name": "史丹佛大學 Stanford University",
+   "latin": "Stanford University",
+   "cn": "斯坦福大学",
+   "state": "CA",
+   "lat": 37.4275,
+   "lon": -122.17028,
+   "qs": 2,
+   "us": 5,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://stanford.edu",
+   "i18n": {
+    "ko": "스탠퍼드 대학교",
+    "ja": "スタンフォード大学",
+    "fr": "Université Stanford",
+    "es": "Universidad Stanford"
+   }
+  },
+  "u_34433": {
+   "name": "牛津大學 University of Oxford",
+   "latin": "University of Oxford",
+   "cn": "牛津大学",
+   "state": "EU-UK",
+   "lat": 51.755,
+   "lon": -1.255,
+   "qs": 4,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://ox.ac.uk/",
+   "i18n": {
+    "ko": "옥스퍼드 대학교",
+    "ja": "オックスフォード大学",
+    "fr": "Université d'Oxford",
+    "es": "Universidad de Oxford"
+   }
+  },
+  "u_13371": {
+   "name": "哈佛大學 Harvard University",
+   "latin": "Harvard University",
+   "cn": "哈佛大学",
+   "state": "MA",
+   "lat": 42.37444,
+   "lon": -71.11694,
+   "qs": 5,
+   "us": 3,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.harvard.edu",
+   "i18n": {
+    "ko": "하버드 대학교",
+    "ja": "ハーバード大学",
+    "fr": "Université Harvard",
+    "es": "Universidad Harvard"
+   }
+  },
+  "u_35794": {
+   "name": "劍橋大學 University of Cambridge",
+   "latin": "University of Cambridge",
+   "cn": "剑桥大学",
+   "state": "EU-UK",
+   "lat": 52.20536,
+   "lon": 0.11316,
+   "qs": 6,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://www.cam.ac.uk/",
+   "i18n": {
+    "ko": "케임브리지 대학교",
+    "ja": "ケンブリッジ大学",
+    "fr": "Université de Cambridge",
+    "es": "Universidad de Cambridge"
+   }
+  },
+  "u_161562": {
+   "name": "加州理工學院 California Institute of Technology",
+   "latin": "California Institute of Technology",
+   "cn": "加州理工学院",
+   "state": "CA",
+   "lat": 34.1385,
+   "lon": -118.1244,
+   "qs": 7,
+   "us": 5,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://caltech.edu",
+   "i18n": {
+    "ko": "캘리포니아 공과대학교",
+    "ja": "カリフォルニア工科大学",
+    "fr": "California Institute of Technology",
+    "es": "Instituto de Tecnología de California"
+   }
+  },
+  "u_11942": {
+   "name": "蘇黎世聯邦理工學院 ETH Zurich",
+   "latin": "ETH Zurich",
+   "cn": "苏黎世联邦理工学院",
+   "state": "EU-CH",
+   "lat": 47.37645,
+   "lon": 8.54785,
+   "qs": 8,
+   "town": "",
+   "zone": "Europe/Zurich",
+   "url": "https://www.ethz.ch/",
+   "i18n": {
+    "ko": "취리히 연방 공과대학교",
+    "ja": "チューリッヒ工科大学",
+    "fr": "École polytechnique fédérale de Zurich",
+    "es": "Escuela Politécnica Federal de Zúrich"
+   }
+  },
+  "u_250211": {
+   "name": "UCL UCL",
+   "latin": "UCL",
+   "cn": "伦敦大学学院",
+   "state": "EU-UK",
+   "lat": 51.5246,
+   "lon": -0.134,
+   "qs": 8,
+   "town": "",
+   "zone": "Europe/London",
+   "i18n": {
+    "ko": "UCL",
+    "ja": "UCL",
+    "fr": "UCL",
+    "es": "UCL"
+   }
+  },
+  "u_738236": {
+   "name": "新加坡國立大學 National University of Singapore",
+   "latin": "National University of Singapore",
+   "cn": "新加坡国立大学",
+   "state": "SEA-SG",
+   "lat": 1.29556,
+   "lon": 103.77667,
+   "qs": 10,
+   "town": "",
+   "zone": "Asia/Singapore",
+   "url": "https://nus.edu.sg",
+   "i18n": {
+    "ko": "싱가포르 국립 대학",
+    "ja": "シンガポール国立大学",
+    "fr": "université nationale de Singapour",
+    "es": "Universidad Nacional de Singapur"
+   }
+  },
+  "u_15568": {
+   "name": "香港大學 University of Hong Kong",
+   "latin": "University of Hong Kong",
+   "cn": "香港大学",
+   "state": "EA-HK",
+   "lat": 22.28417,
+   "lon": 114.13778,
+   "qs": 11,
+   "town": "",
+   "zone": "Asia/Hong_Kong",
+   "url": "https://hku.hk",
+   "i18n": {
+    "ko": "홍콩 대학",
+    "ja": "香港大学",
+    "fr": "université de Hong Kong",
+    "es": "Universidad de Hong Kong"
+   }
+  },
+  "u_721064": {
+   "name": "南洋理工大學 Nanyang Technological University",
+   "latin": "Nanyang Technological University",
+   "cn": "南洋理工大学",
+   "state": "SEA-SG",
+   "lat": 1.34472,
+   "lon": 103.68139,
+   "qs": 12,
+   "town": "",
+   "zone": "Asia/Singapore",
+   "url": "https://ntu.edu.sg",
+   "i18n": {
+    "ko": "난양 이공대학",
+    "ja": "南洋理工大学",
+    "fr": "université de technologie de Nanyang",
+    "es": "Universidad Tecnológica de Nanyang"
+   }
+  },
+  "u_16952": {
+   "name": "北京大學 Peking University",
+   "latin": "Peking University",
+   "cn": "北京大学",
+   "state": "EA-CN",
+   "lat": 39.98972,
+   "lon": 116.30528,
+   "qs": 13,
+   "town": "",
+   "zone": "Asia/Shanghai",
+   "url": "https://english.pku.edu.cn",
+   "i18n": {
+    "ko": "베이징 대학",
+    "ja": "北京大学",
+    "fr": "Université de Pékin",
+    "es": "Universidad de Pekín"
+   }
+  },
+  "u_16955": {
+   "name": "清華大學 Tsinghua University",
+   "latin": "Tsinghua University",
+   "cn": "清华大学",
+   "state": "EA-CN",
+   "lat": 40.0,
+   "lon": 116.32667,
+   "qs": 14,
+   "town": "",
+   "zone": "Asia/Shanghai",
+   "url": "https://www.tsinghua.edu.cn",
+   "i18n": {
+    "ko": "칭화 대학",
+    "ja": "清華大学",
+    "fr": "université Tsinghua",
+    "es": "Universidad Tsinghua"
+   }
+  },
+  "u_49117": {
+   "name": "賓州大學 University of Pennsylvania",
+   "latin": "University of Pennsylvania",
+   "cn": "宾夕法尼亚大学",
+   "state": "PA",
+   "lat": 39.95194,
+   "lon": -75.19361,
+   "qs": 15,
+   "us": 7,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://upenn.edu",
+   "i18n": {
+    "ko": "펜실베이니아 대학교",
+    "ja": "ペンシルベニア大学",
+    "fr": "Université de Pennsylvanie",
+    "es": "Universidad de Pensilvania"
+   }
+  },
+  "u_49115": {
+   "name": "康乃爾大學 Cornell University",
+   "latin": "Cornell University",
+   "cn": "康奈尔大学",
+   "state": "NY",
+   "lat": 42.44917,
+   "lon": -76.48389,
+   "qs": 16,
+   "us": 14,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://cornell.edu",
+   "i18n": {
+    "ko": "코넬 대학교",
+    "ja": "コーネル大学",
+    "fr": "Université Cornell",
+    "es": "Universidad Cornell"
+   }
+  },
+  "u_49112": {
+   "name": "耶魯大學 Yale University",
+   "latin": "Yale University",
+   "cn": "耶鲁大学",
+   "state": "CT",
+   "lat": 41.31111,
+   "lon": -72.92667,
+   "qs": 16,
+   "us": 4,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://yale.edu",
+   "i18n": {
+    "ko": "예일 대학교",
+    "ja": "イェール大学",
+    "fr": "Université Yale",
+    "es": "Universidad Yale"
+   }
+  },
+  "u_15570": {
+   "name": "香港中文大學 Chinese University of Hong Kong",
+   "latin": "Chinese University of Hong Kong",
+   "cn": "香港中文大学",
+   "state": "EA-HK",
+   "lat": 22.41972,
+   "lon": 114.20679,
+   "qs": 18,
+   "town": "",
+   "zone": "Asia/Hong_Kong",
+   "url": "https://cuhk.edu.hk",
+   "i18n": {
+    "ko": "홍콩 중문 대학",
+    "ja": "香港中文大学",
+    "fr": "université chinoise de Hong Kong",
+    "es": "Universidad China de Hong Kong"
+   }
+  },
+  "u_734764": {
+   "name": "新南威爾斯大學 University of New South Wales",
+   "latin": "University of New South Wales",
+   "cn": "新南威尔士大学",
+   "state": "OC-AU",
+   "lat": -33.91692,
+   "lon": 151.23251,
+   "qs": 19,
+   "town": "",
+   "zone": "Australia/Sydney",
+   "url": "https://www.unsw.edu.au/",
+   "i18n": {
+    "ko": "뉴사우스웨일스 대학교",
+    "ja": "ニューサウスウェールズ大学",
+    "fr": "Université de Nouvelle-Galles du Sud",
+    "es": "Universidad de Nueva Gales del Sur"
+   }
+  },
+  "u_193727": {
+   "name": "約翰·霍普金斯大學 Johns Hopkins University",
+   "latin": "Johns Hopkins University",
+   "cn": "约翰霍普金斯大学",
+   "state": "MD",
+   "lat": 39.32889,
+   "lon": -76.62056,
+   "qs": 20,
+   "us": 9,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://jhu.edu",
+   "i18n": {
+    "ko": "존스 홉킨스 대학교",
+    "ja": "ジョンズ・ホプキンズ大学",
+    "fr": "Université Johns-Hopkins",
+    "es": "Universidad Johns Hopkins"
+   }
+  },
+  "u_168756": {
+   "name": "柏克萊加州大學 University of California, Berkeley",
+   "latin": "University of California, Berkeley",
+   "cn": "加州大学伯克利分校",
+   "state": "CA",
+   "lat": 37.87194,
+   "lon": -122.25833,
+   "qs": 20,
+   "us": 20,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://berkeley.edu",
+   "i18n": {
+    "ko": "캘리포니아 대학교 버클리",
+    "ja": "カリフォルニア大学バークレー校",
+    "fr": "Université de Californie à Berkeley",
+    "es": "Universidad de California en Berkeley"
+   }
+  },
+  "u_262760": {
+   "name": "洛桑联邦理工学院 EPFL",
+   "latin": "EPFL",
+   "cn": "洛桑联邦理工学院",
+   "state": "EU-CH",
+   "lat": 46.52028,
+   "lon": 6.56556,
+   "qs": 22,
+   "town": "",
+   "zone": "Europe/Zurich",
+   "url": "https://www.epfl.ch/",
+   "i18n": {
+    "ko": "로잔 연방 공과대학교",
+    "ja": "スイス連邦工科大学ローザンヌ校",
+    "fr": "École polytechnique fédérale de Lausanne",
+    "es": "Escuela Politécnica Federal de Lausana"
+   }
+  },
+  "u_319078": {
+   "name": "墨爾本大學 University of Melbourne",
+   "latin": "University of Melbourne",
+   "cn": "墨尔本大学",
+   "state": "OC-AU",
+   "lat": -37.7963,
+   "lon": 144.9614,
+   "qs": 22,
+   "town": "",
+   "zone": "Australia/Melbourne",
+   "url": "https://www.unimelb.edu.au/",
+   "i18n": {
+    "ko": "멜버른 대학교",
+    "ja": "メルボルン大学",
+    "fr": "Université de Melbourne",
+    "es": "Universidad de Melbourne"
+   }
+  },
+  "u_131252": {
+   "name": "芝加哥大學 University of Chicago",
+   "latin": "University of Chicago",
+   "cn": "芝加哥大学",
+   "state": "IL",
+   "lat": 41.78972,
+   "lon": -87.59972,
+   "qs": 24,
+   "us": 9,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://uchicago.edu/",
+   "i18n": {
+    "ko": "시카고 대학교",
+    "ja": "シカゴ大学",
+    "fr": "Université de Chicago",
+    "es": "Universidad de Chicago"
+   }
+  },
+  "u_157808": {
+   "name": "慕尼黑工業大學 Technical University of Munich",
+   "latin": "Technical University of Munich",
+   "cn": "慕尼黑工业大学",
+   "state": "EU-DE",
+   "lat": 48.14806,
+   "lon": 11.56806,
+   "qs": 25,
+   "town": "",
+   "zone": "Europe/Berlin",
+   "url": "https://www.tum.de/",
+   "i18n": {
+    "ko": "뮌헨 공과대학교",
+    "ja": "ミュンヘン工科大学",
+    "fr": "université de technologie de Munich",
+    "es": "Universidad Técnica de Múnich"
+   }
+  },
+  "u_495015": {
+   "name": "復旦大學 Fudan University",
+   "latin": "Fudan University",
+   "cn": "复旦大学",
+   "state": "EA-CN",
+   "lat": 31.29889,
+   "lon": 121.49917,
+   "qs": 26,
+   "town": "",
+   "zone": "Asia/Shanghai",
+   "url": "https://www.fudan.edu.cn",
+   "i18n": {
+    "ko": "푸단 대학",
+    "ja": "復旦大学",
+    "fr": "université Fudan",
+    "es": "Universidad Fudan"
+   }
+  },
+  "u_21578": {
+   "name": "普林斯頓大學 Princeton University",
+   "latin": "Princeton University",
+   "cn": "普林斯顿大学",
+   "state": "NJ",
+   "lat": 40.34528,
+   "lon": -74.65611,
+   "qs": 27,
+   "us": 2,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://princeton.edu",
+   "i18n": {
+    "ko": "프린스턴 대학교",
+    "ja": "プリンストン大学",
+    "fr": "Université de Princeton",
+    "es": "Universidad de Princeton"
+   }
+  },
+  "u_487556": {
+   "name": "雪梨大學 University of Sydney",
+   "latin": "University of Sydney",
+   "cn": "悉尼大学",
+   "state": "OC-AU",
+   "lat": -33.8875,
+   "lon": 151.19,
+   "qs": 28,
+   "town": "",
+   "zone": "Australia/Sydney",
+   "url": "https://www.sydney.edu.au/",
+   "i18n": {
+    "ko": "시드니 대학교",
+    "ja": "シドニー大学",
+    "fr": "Université de Sydney",
+    "es": "Universidad de Sídney"
+   }
+  },
+  "u_127990": {
+   "name": "澳洲國立大學 Australian National University",
+   "latin": "Australian National University",
+   "cn": "澳洲国立大学",
+   "state": "OC-AU",
+   "lat": -35.2778,
+   "lon": 149.1205,
+   "qs": 29,
+   "town": "",
+   "zone": "Australia/Sydney",
+   "url": "https://www.anu.edu.au/",
+   "i18n": {
+    "ko": "오스트레일리아 국립 대학교",
+    "ja": "オーストラリア国立大学",
+    "fr": "Université nationale australienne",
+    "es": "Universidad Nacional Australiana"
+   }
+  },
+  "u_201492": {
+   "name": "麥基爾大學 McGill University",
+   "latin": "McGill University",
+   "cn": "麦吉尔大学",
+   "state": "CA-QC",
+   "lat": 45.505,
+   "lon": -73.5775,
+   "qs": 30,
+   "town": "",
+   "zone": "America/Toronto",
+   "url": "https://www.mcgill.ca/",
+   "i18n": {
+    "ko": "맥길 대학교",
+    "ja": "マギル大学",
+    "fr": "Université McGill",
+    "es": "Universidad McGill"
+   }
+  },
+  "u_598841": {
+   "name": "蒙納許大學 Monash University",
+   "latin": "Monash University",
+   "cn": "莫纳什大学",
+   "state": "OC-AU",
+   "lat": -37.90833,
+   "lon": 145.13806,
+   "qs": 31,
+   "town": "",
+   "zone": "Australia/Melbourne",
+   "url": "https://www.monash.edu/",
+   "i18n": {
+    "ko": "모나시 대학교",
+    "ja": "モナシュ大学",
+    "fr": "Université Monash",
+    "es": "Universidad de Monash"
+   }
+  },
+  "u_180865": {
+   "name": "多倫多大學 University of Toronto",
+   "latin": "University of Toronto",
+   "cn": "多伦多大学",
+   "state": "CA-ON",
+   "lat": 43.66292,
+   "lon": -79.39575,
+   "qs": 32,
+   "town": "",
+   "zone": "America/Toronto",
+   "url": "https://www.utoronto.ca/",
+   "i18n": {
+    "ko": "토론토 대학교",
+    "ja": "トロント大学",
+    "fr": "Université de Toronto",
+    "es": "Universidad de Toronto"
+   }
+  },
+  "u_1333303": {
+   "name": "香港科技大學 Hong Kong University of Science and Technology",
+   "latin": "Hong Kong University of Science and Technology",
+   "cn": "香港科技大学",
+   "state": "EA-HK",
+   "lat": 22.3375,
+   "lon": 114.263,
+   "qs": 33,
+   "town": "",
+   "zone": "Asia/Hong_Kong",
+   "url": "https://hkust.edu.hk",
+   "i18n": {
+    "ko": "홍콩 과학 기술 대학",
+    "ja": "香港科技大学",
+    "fr": "université des sciences et technologies de Hong Kong",
+    "es": "Universidad de Ciencia y Tecnología de Hong Kong"
+   }
+  },
+  "u_1163431": {
+   "name": "大學 Université PSL",
+   "latin": "Université PSL",
+   "cn": "巴黎第九大学",
+   "state": "EU-FR",
+   "lat": 48.8559,
+   "lon": 2.3385,
+   "qs": 34,
+   "town": "",
+   "zone": "Europe/Paris",
+   "i18n": {}
+  },
+  "u_160302": {
+   "name": "愛丁堡大學 University of Edinburgh",
+   "latin": "University of Edinburgh",
+   "cn": "爱丁堡大学",
+   "state": "EU-UK",
+   "lat": 55.94739,
+   "lon": -3.18719,
+   "qs": 35,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://www.ed.ac.uk",
+   "i18n": {
+    "ko": "에든버러 대학교",
+    "ja": "エディンバラ大学",
+    "fr": "Université d'Édimbourg",
+    "es": "Universidad de Edimburgo"
+   }
+  },
+  "u_525169": {
+   "name": "上海交通大學 Shanghai Jiao Tong University",
+   "latin": "Shanghai Jiao Tong University",
+   "cn": "上海交通大学",
+   "state": "EA-CN",
+   "lat": 31.02539,
+   "lon": 121.43635,
+   "qs": 36,
+   "town": "",
+   "zone": "Asia/Shanghai",
+   "url": "https://en.sjtu.edu.cn/",
+   "i18n": {
+    "ko": "상하이 자오퉁 대학",
+    "ja": "上海交通大学",
+    "fr": "université Jiao-tong de Shanghai",
+    "es": "Universidad de Shanghái Jiao Tong"
+   }
+  },
+  "u_245247": {
+   "name": "倫敦國王學院 King's College London",
+   "latin": "King's College London",
+   "cn": "伦敦大学国王学院",
+   "state": "EU-UK",
+   "lat": 51.51194,
+   "lon": -0.11611,
+   "qs": 37,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://kcl.ac.uk/",
+   "i18n": {
+    "ko": "킹스 칼리지 런던",
+    "ja": "キングス・カレッジ・ロンドン",
+    "fr": "King's College de Londres",
+    "es": "King's College de Londres"
+   }
+  },
+  "u_39913": {
+   "name": "首爾大學 Seoul National University",
+   "latin": "Seoul National University",
+   "cn": "首尔国立大学",
+   "state": "EA-KR",
+   "lat": 37.46,
+   "lon": 126.9525,
+   "qs": 38,
+   "town": "",
+   "zone": "Asia/Seoul",
+   "url": "https://www.snu.ac.kr",
+   "i18n": {
+    "ko": "서울대학교",
+    "ja": "ソウル大学校",
+    "fr": "université nationale de Séoul",
+    "es": "Universidad Nacional de Seúl"
+   }
+  },
+  "u_7842": {
+   "name": "東京大學 University of Tokyo",
+   "latin": "University of Tokyo",
+   "cn": "东京大学",
+   "state": "EA-JP",
+   "lat": 35.71339,
+   "lon": 139.76232,
+   "qs": 39,
+   "town": "",
+   "zone": "Asia/Tokyo",
+   "url": "https://www.u-tokyo.ac.jp/en/index.html",
+   "i18n": {
+    "ko": "도쿄 대학",
+    "ja": "東京大学",
+    "fr": "université de Tokyo",
+    "es": "Universidad de Tokio"
+   }
+  },
+  "u_230899": {
+   "name": "曼徹斯特大學 University of Manchester",
+   "latin": "University of Manchester",
+   "cn": "曼彻斯特大学",
+   "state": "EU-UK",
+   "lat": 53.46611,
+   "lon": -2.23194,
+   "qs": 40,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://manchester.ac.uk",
+   "i18n": {
+    "ko": "맨체스터 대학교",
+    "ja": "マンチェスター大学",
+    "fr": "Université de Manchester",
+    "es": "Universidad de Mánchester"
+   }
+  },
+  "u_866012": {
+   "name": "昆士蘭大學 University of Queensland",
+   "latin": "University of Queensland",
+   "cn": "昆士兰大学",
+   "state": "OC-AU",
+   "lat": -27.49722,
+   "lon": 153.01306,
+   "qs": 40,
+   "town": "",
+   "zone": "Australia/Brisbane",
+   "url": "https://www.uq.edu.au",
+   "i18n": {
+    "ko": "퀸즐랜드 대학교",
+    "ja": "クイーンズランド大学",
+    "fr": "Université du Queensland",
+    "es": "Universidad de Queensland"
+   }
+  },
+  "u_39988": {
+   "name": "延世大學 Yonsei University",
+   "latin": "Yonsei University",
+   "cn": "延世大学",
+   "state": "EA-KR",
+   "lat": 37.56028,
+   "lon": 126.93694,
+   "qs": 42,
+   "town": "",
+   "zone": "Asia/Seoul",
+   "url": "https://www.yonsei.ac.kr/",
+   "i18n": {
+    "ko": "연세대학교",
+    "ja": "延世大学校",
+    "fr": "université Yonsei",
+    "es": "Universidad Yonsei"
+   }
+  },
+  "u_49088": {
+   "name": "哥倫比亞大學 Columbia University",
+   "latin": "Columbia University",
+   "cn": "哥伦比亚大学",
+   "state": "NY",
+   "lat": 40.8075,
+   "lon": -73.96194,
+   "qs": 43,
+   "us": 12,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://columbia.edu",
+   "i18n": {
+    "ko": "컬럼비아 대학교",
+    "ja": "コロンビア大学",
+    "fr": "Université Columbia",
+    "es": "Universidad de Columbia"
+   }
+  },
+  "u_48759778": {
+   "name": "巴黎理工学院 Institut Polytechnique de Paris",
+   "latin": "Institut Polytechnique de Paris",
+   "cn": "巴黎理工学院",
+   "state": "EU-FR",
+   "lat": 48.71071,
+   "lon": 2.21901,
+   "qs": 43,
+   "town": "",
+   "zone": "Europe/Paris",
+   "url": "https://www.ip-paris.fr/",
+   "i18n": {
+    "ko": "Institut Polytechnique de Paris",
+    "ja": "パリ工科大学",
+    "fr": "Institut polytechnique de Paris",
+    "es": "Institut Polytechnique de Paris"
+   }
+  },
+  "u_309350": {
+   "name": "西北大學 Northwestern University",
+   "latin": "Northwestern University",
+   "cn": "西北大学",
+   "state": "IL",
+   "lat": 42.05646,
+   "lon": -87.67527,
+   "qs": 45,
+   "us": 9,
+   "town": "",
+   "zone": "America/Chicago",
+   "i18n": {
+    "ko": "노스웨스턴 대학교",
+    "ja": "ノースウェスタン大学",
+    "fr": "Université Northwestern",
+    "es": "Universidad del Noroeste"
+   }
+  },
+  "u_391028": {
+   "name": "英屬哥倫比亞大學 University of British Columbia",
+   "latin": "University of British Columbia",
+   "cn": "英属哥伦比亚大学",
+   "state": "CA-BC",
+   "lat": 49.26472,
+   "lon": -123.25278,
+   "qs": 45,
+   "town": "",
+   "zone": "America/Vancouver",
+   "url": "https://www.ubc.ca/",
+   "i18n": {
+    "ko": "브리티시컬럼비아 대학교",
+    "ja": "ブリティッシュコロンビア大学",
+    "fr": "Université de la Colombie-Britannique",
+    "es": "Universidad de Columbia Británica"
+   }
+  },
+  "u_197543": {
+   "name": "浙江大學 Zhejiang University",
+   "latin": "Zhejiang University",
+   "cn": "浙江大学",
+   "state": "EA-CN",
+   "lat": 30.26361,
+   "lon": 120.12083,
+   "qs": 47,
+   "town": "",
+   "zone": "Asia/Shanghai",
+   "url": "https://www.zju.edu.cn",
+   "i18n": {
+    "ko": "저장 대학",
+    "ja": "浙江大学",
+    "fr": "université du Zhejiang",
+    "es": "Universidad Zhejiang"
+   }
+  },
+  "u_752663": {
+   "name": "代爾夫特理工大學 Delft University of Technology",
+   "latin": "Delft University of Technology",
+   "cn": "代尔夫特理工大学",
+   "state": "EU-NL",
+   "lat": 52.00167,
+   "lon": 4.3725,
+   "qs": 48,
+   "town": "",
+   "zone": "Europe/Amsterdam",
+   "url": "https://www.tudelft.nl/",
+   "i18n": {
+    "ko": "델프트 공과대학교",
+    "ja": "デルフト工科大学",
+    "fr": "Université de technologie de Delft",
+    "es": "Universidad Técnica de Delft"
+   }
+  },
+  "u_174710": {
+   "name": "加州大學洛杉磯分校 University of California, Los Angeles",
+   "latin": "University of California, Los Angeles",
+   "cn": "加州大学洛杉矶分校",
+   "state": "CA",
+   "lat": 34.07222,
+   "lon": -118.44278,
+   "qs": 49,
+   "us": 20,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://ucla.edu",
+   "i18n": {
+    "ko": "캘리포니아 대학교 로스앤젤레스 캠퍼스",
+    "ja": "カリフォルニア大学ロサンゼルス校",
+    "fr": "Université de Californie à Los Angeles",
+    "es": "Universidad de California en Los Ángeles"
+   }
+  },
+  "u_1187271": {
+   "name": "香港理工大學 Hong Kong Polytechnic University",
+   "latin": "Hong Kong Polytechnic University",
+   "cn": "香港理工大学",
+   "state": "EA-HK",
+   "lat": 22.305,
+   "lon": 114.18,
+   "qs": 50,
+   "town": "",
+   "zone": "Asia/Hong_Kong",
+   "url": "https://polyu.edu.hk",
+   "i18n": {
+    "ko": "홍콩 폴리테크닉 대학교",
+    "ja": "香港理工大学",
+    "fr": "université polytechnique de Hong Kong",
+    "es": "Universidad Politécnica de Hong Kong"
+   }
+  },
+  "u_230492": {
+   "name": "密西根大學 University of Michigan–Ann Arbor",
+   "latin": "University of Michigan–Ann Arbor",
+   "cn": "密歇根大学安娜堡分校",
+   "state": "MI",
+   "lat": 42.27694,
+   "lon": -83.73806,
+   "qs": 51,
+   "us": 25,
+   "town": "",
+   "zone": "America/Detroit",
+   "url": "https://umich.edu",
+   "i18n": {
+    "ko": "미시간 대학교",
+    "ja": "ミシガン大学",
+    "fr": "Université du Michigan",
+    "es": "Universidad de Míchigan"
+   }
+  },
+  "u_787360": {
+   "name": "香港城市大學 City University of Hong Kong",
+   "latin": "City University of Hong Kong",
+   "cn": "香港城市大学",
+   "state": "EA-HK",
+   "lat": 22.33642,
+   "lon": 114.17299,
+   "qs": 52,
+   "town": "",
+   "zone": "Asia/Hong_Kong",
+   "url": "https://cityu.edu.hk",
+   "i18n": {
+    "ko": "홍콩 시립 대학",
+    "ja": "香港城市大学",
+    "fr": "université municipale de Hong Kong",
+    "es": "Universidad de la ciudad de Hong Kong"
+   }
+  },
+  "u_39997": {
+   "name": "高麗大學 Korea University",
+   "latin": "Korea University",
+   "cn": "高丽大学",
+   "state": "EA-KR",
+   "lat": 37.58917,
+   "lon": 127.0325,
+   "qs": 52,
+   "town": "",
+   "zone": "Asia/Seoul",
+   "url": "http://www.korea.ac.kr/",
+   "i18n": {
+    "ko": "고려대학교",
+    "ja": "高麗大学校",
+    "fr": "université de Corée",
+    "es": "Universidad de Corea"
+   }
+  },
+  "u_32746": {
+   "name": "國立臺灣大學 National Taiwan University",
+   "latin": "National Taiwan University",
+   "cn": "国立台湾大学",
+   "state": "EA-TW",
+   "lat": 25.01682,
+   "lon": 121.53846,
+   "qs": 54,
+   "town": "",
+   "zone": "Asia/Taipei",
+   "url": "https://www.ntu.edu.tw",
+   "i18n": {
+    "ko": "국립대만대학교",
+    "ja": "国立台湾大学",
+    "fr": "université nationale de Taïwan",
+    "es": "Universidad de Taiwán"
+   }
+  },
+  "u_190080": {
+   "name": "卡內基美隆大學 Carnegie Mellon University",
+   "latin": "Carnegie Mellon University",
+   "cn": "卡耐基梅隆大学",
+   "state": "PA",
+   "lat": 40.4425,
+   "lon": -79.94333,
+   "qs": 55,
+   "us": 14,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://cmu.edu",
+   "i18n": {
+    "ko": "카네기 멜론 대학교",
+    "ja": "カーネギーメロン大学",
+    "fr": "Université Carnegie-Mellon",
+    "es": "Universidad Carnegie Mellon"
+   }
+  },
+  "u_1142924": {
+   "name": "馬來亞大學 Universiti Malaya",
+   "latin": "Universiti Malaya",
+   "cn": "马来亚大学",
+   "state": "SEA-MY",
+   "lat": 3.12083,
+   "lon": 101.65639,
+   "qs": 56,
+   "town": "",
+   "zone": "Asia/Kuala_Lumpur",
+   "url": "https://www.um.edu.my/",
+   "i18n": {
+    "ko": "말라야 대학교",
+    "ja": "マラヤ大学",
+    "fr": "Université de Malaya",
+    "es": "Universidad de Malaya"
+   }
+  },
+  "u_459506": {
+   "name": "布里斯托大學 University of Bristol",
+   "latin": "University of Bristol",
+   "cn": "布里斯托大学",
+   "state": "EU-UK",
+   "lat": 51.45639,
+   "lon": -2.60444,
+   "qs": 57,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://bristol.ac.uk",
+   "i18n": {
+    "ko": "브리스틀 대학교",
+    "ja": "ブリストル大学",
+    "fr": "Université de Bristol",
+    "es": "Universidad de Brístol"
+   }
+  },
+  "u_49210": {
+   "name": "紐約大學 New York University",
+   "latin": "New York University",
+   "cn": "纽约大学",
+   "state": "NY",
+   "lat": 40.73,
+   "lon": -73.995,
+   "qs": 58,
+   "us": 31,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://nyu.edu",
+   "i18n": {
+    "ko": "뉴욕 대학교",
+    "ja": "ニューヨーク大学",
+    "fr": "Université de New York",
+    "es": "Universidad de Nueva York"
+   }
+  },
+  "u_833670": {
+   "name": "荷語魯汶大學 KU Leuven",
+   "latin": "KU Leuven",
+   "cn": "鲁汶大学（荷语）",
+   "state": "EU-BE",
+   "lat": 50.87786,
+   "lon": 4.70064,
+   "qs": 59,
+   "town": "",
+   "zone": "Europe/Brussels",
+   "url": "https://www.kuleuven.be/english/",
+   "i18n": {
+    "ko": "루뱅 카톨릭대학교",
+    "ja": "ルーヴェン・カトリック大学",
+    "fr": "KU Leuven",
+    "es": "KU Leuven"
+   }
+  },
+  "u_214341": {
+   "name": "阿姆斯特丹大學 University of Amsterdam",
+   "latin": "University of Amsterdam",
+   "cn": "阿姆斯特丹大学",
+   "state": "EU-NL",
+   "lat": 52.36833,
+   "lon": 4.89028,
+   "qs": 60,
+   "town": "",
+   "zone": "Europe/Amsterdam",
+   "url": "https://www.uva.nl/",
+   "i18n": {
+    "ko": "암스테르담 대학교",
+    "ja": "アムステルダム大学",
+    "fr": "Université d'Amsterdam",
+    "es": "Universidad de Ámsterdam"
+   }
+  },
+  "u_55044": {
+   "name": "慕尼黑大學 Ludwig-Maximilians-Universität München",
+   "latin": "Ludwig-Maximilians-Universität München",
+   "cn": "慕尼黑大学",
+   "state": "EU-DE",
+   "lat": 48.15083,
+   "lon": 11.58028,
+   "qs": 61,
+   "town": "",
+   "zone": "Europe/Berlin",
+   "url": "https://www.lmu.de/",
+   "i18n": {
+    "ko": "뮌헨 루트비히 막시밀리안 대학교",
+    "ja": "ルートヴィヒ・マクシミリアン大学ミュンヘン",
+    "fr": "Université Louis-et-Maximilien de Munich",
+    "es": "Universidad de Múnich"
+   }
+  },
+  "u_174570": {
+   "name": "倫敦政治經濟學院 London School of Economics and Political Science",
+   "latin": "London School of Economics and Political Science",
+   "cn": "伦敦政治经济学院",
+   "state": "EU-UK",
+   "lat": 51.51389,
+   "lon": -0.11667,
+   "qs": 62,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://lse.ac.uk",
+   "i18n": {
+    "ko": "런던 정치경제대학교",
+    "ja": "ロンドン・スクール・オブ・エコノミクス",
+    "fr": "London School of Economics",
+    "es": "Escuela de Economía y Ciencia Política de Londres"
+   }
+  },
+  "u_4116241": {
+   "name": "法赫德國王石油與礦業大學 King Fahd University (KFUPM)",
+   "latin": "King Fahd University (KFUPM)",
+   "cn": "法赫德国王矿业与石油大学",
+   "state": "MEA-SA",
+   "lat": 26.30972,
+   "lon": 50.14389,
+   "qs": 63,
+   "town": "",
+   "zone": "Asia/Riyadh",
+   "url": "http://www.kfupm.edu.sa",
+   "i18n": {
+    "fr": "université du Roi Fahd du Pétrole et des Mines"
+   }
+  },
+  "u_336264": {
+   "name": "京都大學 Kyoto University",
+   "latin": "Kyoto University",
+   "cn": "京都大学",
+   "state": "EA-JP",
+   "lat": 35.02621,
+   "lon": 135.78084,
+   "qs": 64,
+   "town": "",
+   "zone": "Asia/Tokyo",
+   "url": "http://kyoto-u.ac.jp/zh-cn",
+   "i18n": {
+    "ko": "교토 대학",
+    "ja": "京都大学",
+    "fr": "université de Kyoto",
+    "es": "Universidad de Kioto"
+   }
+  },
+  "u_39949": {
+   "name": "韓國科學技術院 KAIST",
+   "latin": "KAIST",
+   "cn": "韩国高等科技学院",
+   "state": "EA-KR",
+   "lat": 36.372,
+   "lon": 127.363,
+   "qs": 65,
+   "town": "",
+   "zone": "Asia/Seoul",
+   "url": "https://kaist.ac.kr",
+   "i18n": {
+    "ko": "한국과학기술원",
+    "ja": "KAIST",
+    "fr": "KAIST",
+    "es": "KAIST"
+   }
+  },
+  "u_49114": {
+   "name": "布朗大學 Brown University",
+   "latin": "Brown University",
+   "cn": "布朗大学",
+   "state": "RI",
+   "lat": 41.82611,
+   "lon": -71.40306,
+   "qs": 66,
+   "us": 16,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.brown.edu/",
+   "i18n": {
+    "ko": "브라운 대학교",
+    "ja": "ブラウン大学",
+    "fr": "Université Brown",
+    "es": "Universidad Brown"
+   }
+  },
+  "u_492467": {
+   "name": "奧克蘭大學 University of Auckland",
+   "latin": "University of Auckland",
+   "cn": "奥克兰大学",
+   "state": "OC-NZ",
+   "lat": -36.8502,
+   "lon": 174.76949,
+   "qs": 67,
+   "town": "",
+   "isle": "auckland",
+   "zone": "Pacific/Auckland",
+   "url": "https://www.auckland.ac.nz/en.html",
+   "i18n": {
+    "ko": "오클랜드 대학교",
+    "ja": "オークランド大学",
+    "fr": "Université d'Auckland",
+    "es": "Universidad de Auckland"
+   }
+  },
+  "u_865528": {
+   "name": "華威大學 University of Warwick",
+   "latin": "University of Warwick",
+   "cn": "华威大学",
+   "state": "EU-UK",
+   "lat": 52.38008,
+   "lon": -1.56193,
+   "qs": 68,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "http://www.warwick.ac.uk/",
+   "i18n": {
+    "ko": "워릭 대학교",
+    "ja": "ウォーリック大学",
+    "fr": "Université de Warwick",
+    "es": "Universidad de Warwick"
+   }
+  },
+  "u_223429": {
+   "name": "伯明罕大學 University of Birmingham",
+   "latin": "University of Birmingham",
+   "cn": "伯明翰大学",
+   "state": "EU-UK",
+   "lat": 52.45056,
+   "lon": -1.93056,
+   "qs": 68,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://birmingham.ac.uk/",
+   "i18n": {
+    "ko": "버밍엄 대학교",
+    "ja": "バーミンガム大学",
+    "fr": "Université de Birmingham",
+    "es": "Universidad de Birmingham"
+   }
+  },
+  "u_168751": {
+   "name": "杜克大學 Duke University",
+   "latin": "Duke University",
+   "cn": "杜克大学",
+   "state": "NC",
+   "lat": 36.00111,
+   "lon": -78.93889,
+   "qs": 70,
+   "us": 8,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://duke.edu",
+   "i18n": {
+    "ko": "듀크 대학교",
+    "ja": "デューク大学",
+    "fr": "Université Duke",
+    "es": "Universidad Duke"
+   }
+  },
+  "u_218506": {
+   "name": "隆德大學 Lund University",
+   "latin": "Lund University",
+   "cn": "隆德大学",
+   "state": "EU-SE",
+   "lat": 55.70583,
+   "lon": 13.19333,
+   "qs": 71,
+   "town": "",
+   "zone": "Europe/Stockholm",
+   "url": "https://www.lu.se",
+   "i18n": {
+    "ko": "룬드 대학교",
+    "ja": "ルンド大学",
+    "fr": "université de Lund",
+    "es": "Universidad de Lund"
+   }
+  },
+  "u_49213": {
+   "name": "德克薩斯州大學奧斯汀分校 University of Texas at Austin",
+   "latin": "University of Texas at Austin",
+   "cn": "德克萨斯大学奥斯汀分校",
+   "state": "TX",
+   "lat": 30.28614,
+   "lon": -97.73942,
+   "qs": 72,
+   "us": 34,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://www.utexas.edu/",
+   "i18n": {
+    "ko": "텍사스 대학교 오스틴",
+    "ja": "テキサス大学オースティン校",
+    "fr": "Université du Texas à Austin",
+    "es": "Universidad de Texas en Austin"
+   }
+  },
+  "u_41497113": {
+   "name": "索邦大學 Sorbonne University",
+   "latin": "Sorbonne University",
+   "cn": "索邦大学",
+   "state": "EU-FR",
+   "lat": 48.85062,
+   "lon": 2.34031,
+   "qs": 73,
+   "town": "",
+   "zone": "Europe/Paris",
+   "url": "https://www.sorbonne-universite.fr/",
+   "i18n": {
+    "ko": "소르본 대학교",
+    "ja": "ソルボンヌ大学",
+    "fr": "Sorbonne Université",
+    "es": "Sorbonne Université"
+   }
+  },
+  "u_457281": {
+   "name": "伊利諾大學厄巴納-香檳分校 University of Illinois Urbana-Champaign",
+   "latin": "University of Illinois Urbana-Champaign",
+   "cn": "伊利诺伊大学厄本那-香槟分校",
+   "state": "IL",
+   "lat": 40.11054,
+   "lon": -88.22841,
+   "qs": 74,
+   "us": 34,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://illinois.edu",
+   "i18n": {
+    "ko": "일리노이 대학교 어배너-섐페인",
+    "ja": "イリノイ大学アーバナ・シャンペーン校",
+    "fr": "Université de l'Illinois Urbana-Champaign",
+    "es": "Universidad de Illinois en Urbana-Champaign"
+   }
+  },
+  "u_258464": {
+   "name": "都柏林三一學院 Trinity College Dublin",
+   "latin": "Trinity College Dublin",
+   "cn": "都柏林三一学院",
+   "state": "EU-IE",
+   "lat": 53.3444,
+   "lon": -6.2577,
+   "qs": 75,
+   "town": "",
+   "zone": "Europe/Dublin",
+   "url": "https://www.tcd.ie/",
+   "i18n": {
+    "ko": "트리니티 대학교 (더블린)",
+    "ja": "トリニティ・カレッジ",
+    "fr": "Trinity College de Dublin",
+    "es": "Trinity College Dublin"
+   }
+  },
+  "u_109409389": {
+   "name": "巴黎-薩克雷大學 Université Paris-Saclay",
+   "latin": "Université Paris-Saclay",
+   "cn": "巴黎萨克雷大学",
+   "state": "EU-FR",
+   "lat": 48.70821,
+   "lon": 2.16447,
+   "qs": 76,
+   "town": "",
+   "zone": "Europe/Paris",
+   "url": "https://www.universite-paris-saclay.fr",
+   "i18n": {
+    "ko": "파리-사클레 대학교",
+    "ja": "パリ＝サクレー大学",
+    "fr": "université Paris-Saclay",
+    "es": "Universidad Paris-Saclay"
+   }
+  },
+  "u_1517021": {
+   "name": "西澳大學 University of Western Australia",
+   "latin": "University of Western Australia",
+   "cn": "西澳大学",
+   "state": "OC-AU",
+   "lat": -31.98028,
+   "lon": 115.81861,
+   "qs": 77,
+   "town": "",
+   "zone": "Australia/Perth",
+   "url": "https://www.uwa.edu.au/",
+   "i18n": {
+    "ko": "웨스턴오스트레일리아 대학교",
+    "ja": "西オーストラリア大学",
+    "fr": "Université d'Australie-Occidentale",
+    "es": "Universidad de Australia Occidental"
+   }
+  },
+  "u_503424": {
+   "name": "里茲大學 University of Leeds",
+   "latin": "University of Leeds",
+   "cn": "利兹大学",
+   "state": "EU-UK",
+   "lat": 53.80722,
+   "lon": -1.55167,
+   "qs": 77,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://leeds.ac.uk/",
+   "i18n": {
+    "ko": "리즈 대학교",
+    "ja": "リーズ大学",
+    "fr": "Université de Leeds",
+    "es": "Universidad de Leeds"
+   }
+  },
+  "u_123125135": {
+   "name": "阿德莱德大学 (2026年) Adelaide University",
+   "latin": "Adelaide University",
+   "cn": "阿德雷德大学",
+   "state": "OC-AU",
+   "lat": -34.9204,
+   "lon": 138.6068,
+   "qs": 79,
+   "town": "",
+   "zone": "Australia/Adelaide",
+   "url": "https://adelaide.edu.au/",
+   "i18n": {
+    "ja": "アデレード大学 (2026-)"
+   }
+  },
+  "u_192775": {
+   "name": "格拉斯哥大學 University of Glasgow",
+   "latin": "University of Glasgow",
+   "cn": "格拉斯哥大学",
+   "state": "EU-UK",
+   "lat": 55.87222,
+   "lon": -4.28806,
+   "qs": 80,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://gla.ac.uk/",
+   "i18n": {
+    "ko": "글래스고 대학교",
+    "ja": "グラスゴー大学",
+    "fr": "Université de Glasgow",
+    "es": "Universidad de Glasgow"
+   }
+  },
+  "u_622664": {
+   "name": "聖地牙哥加利福尼亞大學 University of California, San Diego",
+   "latin": "University of California, San Diego",
+   "cn": "加州大学圣地亚哥分校",
+   "state": "CA",
+   "lat": 32.87889,
+   "lon": -117.23611,
+   "qs": 81,
+   "us": 29,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://ucsd.edu",
+   "i18n": {
+    "ko": "캘리포니아 대학교 샌디에이고",
+    "ja": "カリフォルニア大学サンディエゴ校",
+    "fr": "Université de Californie à San Diego",
+    "es": "Universidad de California en San Diego"
+   }
+  },
+  "u_854280": {
+   "name": "皇家工學院 KTH Royal Institute of Technology",
+   "latin": "KTH Royal Institute of Technology",
+   "cn": "瑞典皇家理工学院",
+   "state": "EU-SE",
+   "lat": 59.34722,
+   "lon": 18.07278,
+   "qs": 82,
+   "town": "",
+   "zone": "Europe/Stockholm",
+   "url": "https://www.kth.se",
+   "i18n": {
+    "ko": "왕립 공과대학교",
+    "ja": "スウェーデン王立工科大学",
+    "fr": "Institut royal de technologie",
+    "es": "Real Universidad Politécnica"
+   }
+  },
+  "u_823917": {
+   "name": "雪菲爾大學 University of Sheffield",
+   "latin": "University of Sheffield",
+   "cn": "谢菲尔德大学",
+   "state": "EU-UK",
+   "lat": 53.38072,
+   "lon": -1.48881,
+   "qs": 82,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://sheffield.ac.uk/",
+   "i18n": {
+    "ko": "셰필드 대학교",
+    "ja": "シェフィールド大学",
+    "fr": "Université de Sheffield",
+    "es": "Universidad de Sheffield"
+   }
+  },
+  "u_194223": {
+   "name": "布宜諾斯艾利斯大學 Universidad de Buenos Aires",
+   "latin": "Universidad de Buenos Aires",
+   "cn": "布宜诺斯艾利斯大学",
+   "state": "SA-AR",
+   "lat": -34.59972,
+   "lon": -58.37306,
+   "qs": 84,
+   "town": "",
+   "zone": "America/Argentina/Buenos_Aires",
+   "url": "https://uba.ar",
+   "i18n": {
+    "ko": "부에노스아이레스 대학교",
+    "ja": "ブエノスアイレス大学",
+    "fr": "Université de Buenos Aires",
+    "es": "Universidad de Buenos Aires"
+   }
+  },
+  "u_458393": {
+   "name": "杜倫大學 Durham University",
+   "latin": "Durham University",
+   "cn": "杜伦大学",
+   "state": "EU-UK",
+   "lat": 54.775,
+   "lon": -1.575,
+   "qs": 85,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://durham.ac.uk",
+   "i18n": {
+    "ko": "더럼 대학교",
+    "ja": "ダラム大学",
+    "fr": "Université de Durham",
+    "es": "Universidad de Durham"
+   }
+  },
+  "u_151510": {
+   "name": "海德堡大學 Universität Heidelberg",
+   "latin": "Universität Heidelberg",
+   "cn": "海德堡大学",
+   "state": "EU-DE",
+   "lat": 49.41028,
+   "lon": 8.70639,
+   "qs": 86,
+   "town": "",
+   "zone": "Europe/Berlin",
+   "url": "https://www.uni-heidelberg.de/",
+   "i18n": {
+    "ko": "하이델베르크 루프레히트 카를 대학교",
+    "ja": "ルプレヒト・カール大学ハイデルベルク",
+    "fr": "Université de Heidelberg",
+    "es": "Universidad de Heidelberg"
+   }
+  },
+  "u_392904": {
+   "name": "米蘭理工大學 Politecnico di Milano",
+   "latin": "Politecnico di Milano",
+   "cn": "米兰理工大学",
+   "state": "EU-IT",
+   "lat": 45.47803,
+   "lon": 9.22732,
+   "qs": 87,
+   "town": "",
+   "zone": "Europe/Rome",
+   "url": "https://www.polimi.it",
+   "i18n": {
+    "ko": "밀라노 이공대학교",
+    "ja": "ミラノ工科大学",
+    "fr": "École polytechnique de Milan",
+    "es": "Politécnico de Milán"
+   }
+  },
+  "u_1145731": {
+   "name": "雪梨科技大學 University of Technology Sydney",
+   "latin": "University of Technology Sydney",
+   "cn": "悉尼科技大学",
+   "state": "OC-AU",
+   "lat": -33.88326,
+   "lon": 151.20041,
+   "qs": 87,
+   "town": "",
+   "zone": "Australia/Sydney",
+   "url": "https://www.uts.edu.au/",
+   "i18n": {
+    "ko": "시드니 과학기술대학교",
+    "ja": "シドニー工科大学",
+    "fr": "Université technologique de Sydney",
+    "es": "Universidad Tecnológica de Sídney"
+   }
+  },
+  "u_185246": {
+   "name": "烏普薩拉大學 Uppsala University",
+   "latin": "Uppsala University",
+   "cn": "乌普萨拉大学",
+   "state": "EU-SE",
+   "lat": 59.8575,
+   "lon": 17.62889,
+   "qs": 87,
+   "town": "",
+   "zone": "Europe/Stockholm",
+   "url": "https://www.uu.se",
+   "i18n": {
+    "ko": "웁살라 대학교",
+    "ja": "ウプサラ大学",
+    "fr": "université d’Uppsala",
+    "es": "Universidad de Upsala"
+   }
+  },
+  "u_683580": {
+   "name": "南京大學 Nanjing University",
+   "latin": "Nanjing University",
+   "cn": "南京大学",
+   "state": "EA-CN",
+   "lat": 32.05611,
+   "lon": 118.775,
+   "qs": 90,
+   "town": "",
+   "zone": "Asia/Shanghai",
+   "url": "https://www.nju.edu.cn/main.htm",
+   "i18n": {
+    "ko": "난징 대학",
+    "ja": "南京大学",
+    "fr": "université de Nankin",
+    "es": "Universidad de Nankín"
+   }
+  },
+  "u_186285": {
+   "name": "哥本哈根大學 University of Copenhagen",
+   "latin": "University of Copenhagen",
+   "cn": "哥本哈根大学",
+   "state": "EU-DK",
+   "lat": 55.67972,
+   "lon": 12.5725,
+   "qs": 90,
+   "town": "",
+   "zone": "Europe/Copenhagen",
+   "url": "https://www.ku.dk/",
+   "i18n": {
+    "ko": "코펜하겐 대학교",
+    "ja": "コペンハーゲン大学",
+    "fr": "Université de Copenhague",
+    "es": "Universidad de Copenhague"
+   }
+  },
+  "u_739627": {
+   "name": "賓夕法尼亞州立大學 Pennsylvania State University",
+   "latin": "Pennsylvania State University",
+   "cn": "宾州州立大学公园分校",
+   "state": "PA",
+   "lat": 40.79611,
+   "lon": -77.86278,
+   "qs": 92,
+   "us": 55,
+   "town": "",
+   "zone": "America/New_York",
+   "i18n": {
+    "ko": "펜실베이니아 주립 대학교",
+    "ja": "ペンシルベニア州立大学",
+    "fr": "Université d'État de Pennsylvanie",
+    "es": "Universidad Estatal de Pensilvania"
+   }
+  },
+  "u_219563": {
+   "name": "華盛頓大學 University of Washington",
+   "latin": "University of Washington",
+   "cn": "华盛顿大学",
+   "state": "WA",
+   "lat": 47.65417,
+   "lon": -122.30806,
+   "qs": 92,
+   "us": 49,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://washington.edu",
+   "i18n": {
+    "ko": "워싱턴 대학교",
+    "ja": "ワシントン大学",
+    "fr": "Université de Washington",
+    "es": "Universidad de Washington"
+   }
+  },
+  "u_49110": {
+   "name": "波士頓大學 Boston University",
+   "latin": "Boston University",
+   "cn": "波士顿大学",
+   "state": "MA",
+   "lat": 42.34889,
+   "lon": -71.10028,
+   "qs": 94,
+   "us": 34,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://bu.edu/",
+   "i18n": {
+    "ko": "보스턴 대학교",
+    "ja": "ボストン大学",
+    "fr": "Université de Boston",
+    "es": "Universidad de Boston"
+   }
+  },
+  "u_651233": {
+   "name": "大阪大學 University of Osaka",
+   "latin": "University of Osaka",
+   "cn": "大阪大学",
+   "state": "EA-JP",
+   "lat": 34.81917,
+   "lon": 135.52667,
+   "qs": 95,
+   "town": "",
+   "zone": "Asia/Tokyo",
+   "url": "https://www.osaka-u.ac.jp/ja",
+   "i18n": {
+    "ko": "오사카 대학",
+    "ja": "大阪大学",
+    "fr": "université d'Osaka",
+    "es": "Universidad de Osaka"
+   }
+  },
+  "u_640694": {
+   "name": "亞伯達大學 University of Alberta",
+   "latin": "University of Alberta",
+   "cn": "阿尔伯塔大学",
+   "state": "CA-AB",
+   "lat": 53.52444,
+   "lon": -113.52444,
+   "qs": 96,
+   "town": "",
+   "zone": "America/Edmonton",
+   "url": "https://www.ualberta.ca",
+   "i18n": {
+    "ko": "앨버타 대학교",
+    "ja": "アルバータ大学",
+    "fr": "Université de l'Alberta",
+    "es": "universidad de Alberta"
+   }
+  },
+  "u_116264906": {
+   "name": "東京科學大學 Institute of Science Tokyo",
+   "latin": "Institute of Science Tokyo",
+   "cn": "东京科学大学",
+   "state": "EA-JP",
+   "lat": 35.6066,
+   "lon": 139.6838,
+   "qs": 97,
+   "town": "",
+   "zone": "Asia/Tokyo",
+   "url": "https://www.isct.ac.jp/",
+   "i18n": {
+    "ko": "도쿄 과학대학",
+    "ja": "東京科学大学",
+    "fr": "université des sciences de Tokyo (université nationale)",
+    "es": "Instituto de Ciencias de Tokio"
+   }
+  },
+  "u_472316": {
+   "name": "諾丁漢大學 University of Nottingham",
+   "latin": "University of Nottingham",
+   "cn": "诺丁汉大学",
+   "state": "EU-UK",
+   "lat": 52.93889,
+   "lon": -1.19694,
+   "qs": 97,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://www.nottingham.ac.uk/",
+   "i18n": {
+    "ko": "노팅엄 대학교",
+    "ja": "ノッティンガム大学",
+    "fr": "Université de Nottingham",
+    "es": "Universidad de Nottingham"
+   }
+  },
+  "u_153006": {
+   "name": "柏林自由大學 Freie Universität Berlin",
+   "latin": "Freie Universität Berlin",
+   "cn": "柏林自由大学",
+   "state": "EU-DE",
+   "lat": 52.45432,
+   "lon": 13.29348,
+   "qs": 98,
+   "town": "",
+   "zone": "Europe/Berlin",
+   "url": "https://www.fu-berlin.de/",
+   "i18n": {
+    "ko": "베를린 자유 대학교",
+    "ja": "ベルリン自由大学",
+    "fr": "Université libre de Berlin",
+    "es": "Universidad Libre de Berlín"
+   }
+  },
+  "u_206702": {
+   "name": "蘇黎世大學 University of Zurich",
+   "latin": "University of Zurich",
+   "cn": "苏黎世大学",
+   "state": "EU-CH",
+   "lat": 47.37472,
+   "lon": 8.54833,
+   "qs": 98,
+   "town": "",
+   "zone": "Europe/Zurich",
+   "url": "https://www.uzh.ch/",
+   "i18n": {
+    "ko": "취리히 대학교",
+    "ja": "チューリッヒ大学",
+    "fr": "Université de Zurich",
+    "es": "Universidad de Zúrich"
+   }
+  },
+  "u_217741": {
+   "name": "普渡大學 Purdue University",
+   "latin": "Purdue University",
+   "cn": "普渡大学西拉法叶分校",
+   "state": "IN",
+   "lat": 40.425,
+   "lon": -86.92306,
+   "qs": 100,
+   "us": 55,
+   "town": "",
+   "zone": "America/Indiana/Indianapolis",
+   "url": "https://purdue.edu",
+   "i18n": {
+    "ko": "퍼듀 대학교",
+    "ja": "パデュー大学",
+    "fr": "Université Purdue",
+    "es": "Universidad Purdue"
+   }
+  },
+  "u_1068258": {
+   "name": "都柏林大學 University College Dublin",
+   "latin": "University College Dublin",
+   "cn": "都柏林大学学院",
+   "state": "EU-IE",
+   "lat": 53.3076,
+   "lon": -6.21981,
+   "qs": 100,
+   "town": "",
+   "zone": "Europe/Dublin",
+   "url": "https://www.ucd.ie/",
+   "i18n": {
+    "ko": "유니버시티 칼리지 더블린",
+    "ja": "ユニバーシティ・カレッジ・ダブリン",
+    "fr": "University College Dublin",
+    "es": "University College Dublin"
+   }
+  },
+  "u_1062129": {
+   "name": "東北大學 Tohoku University",
+   "latin": "Tohoku University",
+   "cn": "东北大学（日本）",
+   "state": "EA-JP",
+   "lat": 38.25417,
+   "lon": 140.87361,
+   "qs": 102,
+   "town": "",
+   "zone": "Asia/Tokyo",
+   "url": "http://www.tohoku.ac.jp/",
+   "i18n": {
+    "ko": "도호쿠 대학",
+    "ja": "東北大学",
+    "fr": "université du Tōhoku",
+    "es": "Universidad de Tohoku"
+   }
+  },
+  "u_195668": {
+   "name": "瑪麗王后學院 Queen Mary University of London",
+   "latin": "Queen Mary University of London",
+   "cn": "伦敦大学玛丽女王学院",
+   "state": "EU-UK",
+   "lat": 51.52407,
+   "lon": -0.04037,
+   "qs": 103,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://qmul.ac.uk",
+   "i18n": {
+    "ko": "퀸 메리 런던 대학교",
+    "ja": "クイーン・メアリー",
+    "fr": "Queen Mary University of London",
+    "es": "Queen Mary University of London"
+   }
+  },
+  "u_273263": {
+   "name": "阿亨工業大學 RWTH Aachen University",
+   "latin": "RWTH Aachen University",
+   "cn": "亚琛工业大学",
+   "state": "EU-DE",
+   "lat": 50.77778,
+   "lon": 6.07806,
+   "qs": 104,
+   "town": "",
+   "zone": "Europe/Berlin",
+   "url": "https://www.rwth-aachen.de/",
+   "i18n": {
+    "ko": "아헨 라인 베스트팔렌 공과대학교",
+    "ja": "アーヘン工科大学",
+    "fr": "université technique de Rhénanie-Westphalie à Aix-la-Chapelle",
+    "es": "Universidad Técnica de Aquisgrán"
+   }
+  },
+  "u_1269766": {
+   "name": "丹麥理工大學 Technical University of Denmark",
+   "latin": "Technical University of Denmark",
+   "cn": "丹麦理工大学",
+   "state": "EU-DK",
+   "lat": 55.78615,
+   "lon": 12.52336,
+   "qs": 105,
+   "town": "",
+   "zone": "Europe/Copenhagen",
+   "url": "https://www.dtu.dk/",
+   "i18n": {
+    "ko": "덴마크 공과 대학",
+    "ja": "デンマーク工科大学",
+    "fr": "Université technique du Danemark",
+    "es": "Universidad Técnica de Dinamarca"
+   }
+  },
+  "u_40018": {
+   "name": "浦項工科大學 Pohang University of Science And Technology",
+   "latin": "Pohang University of Science And Technology",
+   "cn": "浦项科技大学",
+   "state": "EA-KR",
+   "lat": 36.01088,
+   "lon": 129.32267,
+   "qs": 106,
+   "town": "",
+   "zone": "Asia/Seoul",
+   "url": "http://www.postech.edu/",
+   "i18n": {
+    "ko": "포항공과대학교",
+    "ja": "浦項工科大学校",
+    "fr": "POSTECH",
+    "es": "Universidad de Ciencia y Tecnología de Pohang"
+   }
+  },
+  "u_1752043": {
+   "name": "沙烏地國王大學 King Saud University",
+   "latin": "King Saud University",
+   "cn": "沙特国王大学",
+   "state": "MEA-SA",
+   "lat": 24.722,
+   "lon": 46.627,
+   "qs": 107,
+   "town": "",
+   "zone": "Asia/Riyadh",
+   "url": "https://ksu.edu.sa",
+   "i18n": {
+    "ko": "킹 사우드 대학교",
+    "ja": "キングサウード大学",
+    "fr": "université du Roi-Saoud",
+    "es": "Universidad Rey Saúd"
+   }
+  },
+  "u_41085": {
+   "name": "成均館大學 Sungkyunkwan University",
+   "latin": "Sungkyunkwan University",
+   "cn": "成均馆大学",
+   "state": "EA-KR",
+   "lat": 37.58722,
+   "lon": 126.99417,
+   "qs": 108,
+   "town": "",
+   "zone": "Asia/Seoul",
+   "url": "https://www.skku.edu/",
+   "i18n": {
+    "ko": "성균관대학교",
+    "ja": "成均館大学校",
+    "fr": "université Sungkyunkwan",
+    "es": "Universidad Sungkyunkwan"
+   }
+  },
+  "u_1574578": {
+   "name": "卡達大學 Qatar University",
+   "latin": "Qatar University",
+   "cn": "卡塔尔大学",
+   "state": "MEA-QA",
+   "lat": 25.3746,
+   "lon": 51.4902,
+   "qs": 109,
+   "town": "",
+   "zone": "Asia/Qatar",
+   "url": "http://www.qu.edu.qa",
+   "i18n": {
+    "ko": "카타르 대학교",
+    "ja": "カタール大学",
+    "fr": "Université du Qatar",
+    "es": "Universidad de Catar"
+   }
+  },
+  "u_309988": {
+   "name": "卡爾斯魯厄理工學院 Karlsruhe Institute of Technology (KIT)",
+   "latin": "Karlsruhe Institute of Technology (KIT)",
+   "cn": "卡尔斯鲁厄理工学院",
+   "state": "EU-DE",
+   "lat": 49.0119,
+   "lon": 8.417,
+   "qs": 110,
+   "town": "",
+   "zone": "Europe/Berlin",
+   "url": "https://www.kit.edu/",
+   "i18n": {
+    "ko": "카를스루에 공과대학교",
+    "ja": "カールスルーエ工科大学",
+    "fr": "Institut de technologie de Karlsruhe",
+    "es": "Universidad de Karlsruhe"
+   }
+  },
+  "u_209344": {
+   "name": "羅馬大學 Sapienza University of Rome",
+   "latin": "Sapienza University of Rome",
+   "cn": "罗马第一大学",
+   "state": "EU-IT",
+   "lat": 41.90333,
+   "lon": 12.51583,
+   "qs": 111,
+   "town": "",
+   "zone": "Europe/Rome",
+   "url": "https://www.uniroma1.it/en/",
+   "i18n": {
+    "ko": "로마 라 사피엔자 대학교",
+    "ja": "ローマ・ラ・サピエンツァ大学",
+    "fr": "Université de Rome « La Sapienza »",
+    "es": "Universidad de Roma La Sapienza"
+   }
+  },
+  "u_76473": {
+   "name": "南安普敦大學 University of Southampton",
+   "latin": "University of Southampton",
+   "cn": "南安普敦大学",
+   "state": "EU-UK",
+   "lat": 50.93463,
+   "lon": -1.39595,
+   "qs": 111,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://southampton.ac.uk/",
+   "i18n": {
+    "ko": "사우샘프턴 대학교",
+    "ja": "サウサンプトン大学",
+    "fr": "Université de Southampton",
+    "es": "Universidad de Southampton"
+   }
+  },
+  "u_1049470": {
+   "name": "滑鐵盧大學 University of Waterloo",
+   "latin": "University of Waterloo",
+   "cn": "滑铁卢大学",
+   "state": "CA-ON",
+   "lat": 43.46889,
+   "lon": -80.54,
+   "qs": 113,
+   "town": "",
+   "zone": "America/Toronto",
+   "url": "https://uwaterloo.ca",
+   "i18n": {
+    "ko": "워털루 대학교",
+    "ja": "ウォータールー大学",
+    "fr": "Université de Waterloo",
+    "es": "Universidad de Waterloo"
+   }
+  },
+  "u_221653": {
+   "name": "烏特勒支大學 Utrecht University",
+   "latin": "Utrecht University",
+   "cn": "乌得勒支大学",
+   "state": "EU-NL",
+   "lat": 52.08528,
+   "lon": 5.175,
+   "qs": 113,
+   "town": "",
+   "zone": "Europe/Amsterdam",
+   "url": "https://www.uu.nl/",
+   "i18n": {
+    "ko": "위트레흐트 대학교",
+    "ja": "ユトレヒト大学",
+    "fr": "Université d'Utrecht",
+    "es": "Universidad de Utrecht"
+   }
+  },
+  "u_13164": {
+   "name": "莫斯科國立大學 Lomonosov Moscow State University",
+   "latin": "Lomonosov Moscow State University",
+   "cn": "莫斯科国立大学",
+   "state": "EU-RU",
+   "lat": 55.7025,
+   "lon": 37.53056,
+   "qs": 115,
+   "town": "",
+   "zone": "Europe/Moscow",
+   "url": "https://www.msu.ru/",
+   "i18n": {
+    "ko": "모스크바 대학교",
+    "ja": "モスクワ大学",
+    "fr": "université d'État de Moscou",
+    "es": "Universidad Estatal de Moscú"
+   }
+  },
+  "u_216273": {
+   "name": "聖安德魯斯大學 University of St Andrews",
+   "latin": "University of St Andrews",
+   "cn": "圣安德鲁斯大学",
+   "state": "EU-UK",
+   "lat": 56.34121,
+   "lon": -2.79301,
+   "qs": 115,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://st-andrews.ac.uk",
+   "i18n": {
+    "ko": "세인트앤드루스 대학교",
+    "ja": "セント・アンドルーズ大学",
+    "fr": "Université de St Andrews",
+    "es": "Universidad de Saint Andrews"
+   }
+  },
+  "u_1194650": {
+   "name": "德里印度理工學院 Indian Institute of Technology Delhi",
+   "latin": "Indian Institute of Technology Delhi",
+   "cn": "印度理工学院德里分校",
+   "state": "SEA-IN",
+   "lat": 28.54358,
+   "lon": 77.19312,
+   "qs": 118,
+   "town": "",
+   "zone": "Asia/Kolkata",
+   "url": "http://www.iitd.ac.in",
+   "i18n": {
+    "ko": "인도 공과대학교 델리",
+    "ja": "インド工科大学デリー校",
+    "fr": "Institut indien de technologie de Delhi"
+   }
+  },
+  "u_156598": {
+   "name": "萊登大學 Leiden University",
+   "latin": "Leiden University",
+   "cn": "莱顿大学",
+   "state": "EU-NL",
+   "lat": 52.15694,
+   "lon": 4.48528,
+   "qs": 119,
+   "town": "",
+   "zone": "Europe/Amsterdam",
+   "url": "https://www.universiteitleiden.nl/",
+   "i18n": {
+    "ko": "레이던 대학교",
+    "ja": "ライデン大学",
+    "fr": "Université de Leyde",
+    "es": "Universidad de Leiden"
+   }
+  },
+  "u_1129925": {
+   "name": "智利天主教大學 Pontificia Universidad Católica de Chile",
+   "latin": "Pontificia Universidad Católica de Chile",
+   "cn": "智利天主大学",
+   "state": "SA-CL",
+   "lat": -33.44115,
+   "lon": -70.64069,
+   "qs": 119,
+   "town": "",
+   "zone": "America/Santiago",
+   "url": "https://www.uc.cl/",
+   "i18n": {
+    "ko": "칠레 교황 가톨릭 대학교",
+    "ja": "チリ・カトリック大学",
+    "fr": "université pontificale catholique du Chili",
+    "es": "Pontificia Universidad Católica de Chile"
+   }
+  },
+  "u_1057890": {
+   "name": "大學 RMIT University",
+   "latin": "RMIT University",
+   "cn": "皇家墨尔本理工大学",
+   "state": "OC-AU",
+   "lat": -37.8081,
+   "lon": 144.9634,
+   "qs": 119,
+   "town": "",
+   "zone": "Australia/Melbourne",
+   "i18n": {}
+  },
+  "u_842909": {
+   "name": "萊斯大學 Rice University",
+   "latin": "Rice University",
+   "cn": "莱斯大学",
+   "state": "TX",
+   "lat": 29.71694,
+   "lon": -95.40278,
+   "qs": 122,
+   "us": 16,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://rice.edu",
+   "i18n": {
+    "ko": "라이스 대학교",
+    "ja": "ライス大学",
+    "fr": "Université Rice",
+    "es": "Universidad Rice"
+   }
+  },
+  "u_131262": {
+   "name": "波隆那大學 Università di Bologna",
+   "latin": "Università di Bologna",
+   "cn": "博洛尼亚大学",
+   "state": "EU-IT",
+   "lat": 44.49389,
+   "lon": 11.34278,
+   "qs": 123,
+   "town": "",
+   "zone": "Europe/Rome",
+   "url": "https://www.unibo.it",
+   "i18n": {
+    "ko": "볼로냐 대학교",
+    "ja": "ボローニャ大学",
+    "fr": "Université de Bologne",
+    "es": "Universidad de Bolonia"
+   }
+  },
+  "u_28695": {
+   "name": "赫爾辛基大學 University of Helsinki",
+   "latin": "University of Helsinki",
+   "cn": "赫尔辛基大学",
+   "state": "EU-FI",
+   "lat": 60.16944,
+   "lon": 24.95,
+   "qs": 123,
+   "town": "",
+   "zone": "Europe/Helsinki",
+   "url": "https://www.helsinki.fi/en",
+   "i18n": {
+    "ko": "헬싱키 대학교",
+    "ja": "ヘルシンキ大学",
+    "fr": "université d'Helsinki",
+    "es": "Universidad de Helsinki"
+   }
+  },
+  "u_1422458": {
+   "name": "巴斯大學 University of Bath",
+   "latin": "University of Bath",
+   "cn": "巴斯大学",
+   "state": "EU-UK",
+   "lat": 51.3796,
+   "lon": -2.328,
+   "qs": 125,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "http://www.bath.ac.uk/",
+   "i18n": {
+    "ko": "배스 대학교",
+    "ja": "バース大学",
+    "fr": "Université de Bath",
+    "es": "Universidad de Bath"
+   }
+  },
+  "u_300980": {
+   "name": "阿爾托大學 Aalto University",
+   "latin": "Aalto University",
+   "cn": "阿尔托大学",
+   "state": "EU-FI",
+   "lat": 60.18611,
+   "lon": 24.82861,
+   "qs": 126,
+   "town": "",
+   "zone": "Europe/Helsinki",
+   "url": "https://www.aalto.fi/",
+   "i18n": {
+    "ko": "알토 대학교",
+    "ja": "アールト大学",
+    "fr": "université Aalto",
+    "es": "Universidad Aalto"
+   }
+  },
+  "u_741082": {
+   "name": "麥覺理大學 Macquarie University",
+   "latin": "Macquarie University",
+   "cn": "麦考瑞大学",
+   "state": "OC-AU",
+   "lat": -33.77526,
+   "lon": 151.11291,
+   "qs": 126,
+   "town": "",
+   "zone": "Australia/Sydney",
+   "url": "https://www.mq.edu.au/",
+   "i18n": {
+    "ko": "맥쿼리 대학교",
+    "ja": "マッコーリー大学",
+    "fr": "Université Macquarie",
+    "es": "Universidad de Macquarie"
+   }
+  },
+  "u_924265": {
+   "name": "奧胡斯大學 Aarhus University",
+   "latin": "Aarhus University",
+   "cn": "奥胡斯大学",
+   "state": "EU-DK",
+   "lat": 56.17056,
+   "lon": 10.20111,
+   "qs": 128,
+   "town": "",
+   "zone": "Europe/Copenhagen",
+   "url": "https://www.au.dk/",
+   "i18n": {
+    "ko": "오르후스 대학교",
+    "ja": "オーフス大学",
+    "fr": "Université d'Aarhus",
+    "es": "Universidad de Aarhus"
+   }
+  },
+  "u_1973130": {
+   "name": "馬來西亞理科大學 Universiti Sains Malaysia",
+   "latin": "Universiti Sains Malaysia",
+   "cn": "马来西亚理科大学",
+   "state": "SEA-MY",
+   "lat": 5.35694,
+   "lon": 100.30139,
+   "qs": 128,
+   "town": "",
+   "zone": "Asia/Kuala_Lumpur",
+   "url": "http://www.usm.my/",
+   "i18n": {
+    "ja": "マレーシアサインズ大学",
+    "fr": "Universiti sains Malaysia"
+   }
+  },
+  "u_1444125": {
+   "name": "馬來西亞國民大學 Universiti Kebangsaan Malaysia",
+   "latin": "Universiti Kebangsaan Malaysia",
+   "cn": "马来西亚国民大学",
+   "state": "SEA-MY",
+   "lat": 2.925,
+   "lon": 101.78139,
+   "qs": 130,
+   "town": "",
+   "zone": "Asia/Kuala_Lumpur",
+   "url": "https://www.ukm.my",
+   "i18n": {
+    "ko": "말레이시아 국립 대학교",
+    "ja": "マレーシア国民大学",
+    "es": "Universidad nacional de Malasia"
+   }
+  },
+  "u_486156": {
+   "name": "奧斯陸大學 University of Oslo",
+   "latin": "University of Oslo",
+   "cn": "奥斯陆大学",
+   "state": "EU-NO",
+   "lat": 59.93994,
+   "lon": 10.72206,
+   "qs": 131,
+   "town": "",
+   "zone": "Europe/Oslo",
+   "url": "https://www.uio.no",
+   "i18n": {
+    "ko": "오슬로 대학교",
+    "ja": "オスロ大学",
+    "fr": "Université d'Oslo",
+    "es": "Universidad de Oslo"
+   }
+  },
+  "u_838330": {
+   "name": "威斯康辛大學麥迪遜分校 University of Wisconsin-Madison",
+   "latin": "University of Wisconsin-Madison",
+   "cn": "威斯康辛大学麦迪逊分校",
+   "state": "WI",
+   "lat": 43.07528,
+   "lon": -89.40417,
+   "qs": 131,
+   "us": 34,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://wisc.edu",
+   "i18n": {
+    "ko": "위스콘신 대학교 매디슨",
+    "ja": "ウィスコンシン大学マディソン校",
+    "fr": "Université du Wisconsin à Madison",
+    "es": "Universidad de Wisconsin-Madison"
+   }
+  },
+  "u_835960": {
+   "name": "聖保羅大學 Universidade de São Paulo",
+   "latin": "Universidade de São Paulo",
+   "cn": "圣保罗大学",
+   "state": "SA-BR",
+   "lat": -23.5614,
+   "lon": -46.73079,
+   "qs": 133,
+   "town": "",
+   "zone": "America/Sao_Paulo",
+   "url": "https://www.usp.br",
+   "i18n": {
+    "ko": "상파울루 대학교",
+    "ja": "サンパウロ大学",
+    "fr": "Université de São Paulo",
+    "es": "Universidad de São Paulo"
+   }
+  },
+  "u_1661242": {
+   "name": "印度理工學院孟買校區 Indian Institute of Technology Bombay",
+   "latin": "Indian Institute of Technology Bombay",
+   "cn": "印度理工学院孟买分校",
+   "state": "SEA-IN",
+   "lat": 19.13361,
+   "lon": 72.91694,
+   "qs": 134,
+   "town": "",
+   "zone": "Asia/Kolkata",
+   "url": "https://www.iitb.ac.in",
+   "i18n": {
+    "ko": "인도 공과대학교 봄베이",
+    "ja": "インド工科大学ボンベイ校",
+    "fr": "Institut indien de technologie de Bombay",
+    "es": "IIT Bombay"
+   }
+  },
+  "u_1074103": {
+   "name": "中國科學技術大學 University of Science and Technology of China",
+   "latin": "University of Science and Technology of China",
+   "cn": "中国科学技术大学",
+   "state": "EA-CN",
+   "lat": 31.84167,
+   "lon": 117.25889,
+   "qs": 134,
+   "town": "",
+   "zone": "Asia/Shanghai",
+   "url": "https://ustc.edu.cn",
+   "i18n": {
+    "ko": "중국과학기술대학",
+    "ja": "中国科学技術大学",
+    "fr": "université de sciences et technologie de Chine",
+    "es": "Universidad de Ciencia y Tecnología de China"
+   }
+  },
+  "u_1414861": {
+   "name": "艾希特大學 University of Exeter",
+   "latin": "University of Exeter",
+   "cn": "埃克塞特大学",
+   "state": "EU-UK",
+   "lat": 50.73611,
+   "lon": -3.535,
+   "qs": 136,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://www.exeter.ac.uk/",
+   "i18n": {
+    "ko": "엑서터 대학교",
+    "ja": "エクセター大学",
+    "fr": "Université d'Exeter",
+    "es": "Universidad de Exeter"
+   }
+  },
+  "u_129421": {
+   "name": "加利福尼亞大學戴維斯分校 University of California, Davis",
+   "latin": "University of California, Davis",
+   "cn": "加州大学戴维斯分校",
+   "state": "CA",
+   "lat": 38.54,
+   "lon": -121.75,
+   "qs": 137,
+   "us": 34,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://ucdavis.edu",
+   "i18n": {
+    "ko": "캘리포니아 대학교 데이비스",
+    "ja": "カリフォルニア大学デービス校",
+    "fr": "Université de Californie à Davis",
+    "es": "Universidad de California en Davis"
+   }
+  },
+  "u_1458579": {
+   "name": "馬來西亞博特拉大學 Universiti Putra Malaysia",
+   "latin": "Universiti Putra Malaysia",
+   "cn": "马来西亚博特拉大学",
+   "state": "SEA-MY",
+   "lat": 2.99917,
+   "lon": 101.70778,
+   "qs": 138,
+   "town": "",
+   "zone": "Asia/Kuala_Lumpur",
+   "url": "http://www.upm.edu.my/",
+   "i18n": {
+    "ko": "말레이시아 푸트라 대학교",
+    "ja": "マレーシアプトラ大学",
+    "fr": "universiti Putra Malaysia"
+   }
+  },
+  "u_499510": {
+   "name": "利物浦大學 University of Liverpool",
+   "latin": "University of Liverpool",
+   "cn": "利物浦大学",
+   "state": "EU-UK",
+   "lat": 53.406,
+   "lon": -2.967,
+   "qs": 139,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "http://www.liverpool.ac.uk",
+   "i18n": {
+    "ko": "리버풀 대학교",
+    "ja": "リヴァプール大学",
+    "fr": "Université de Liverpool",
+    "es": "Universidad de Liverpool"
+   }
+  },
+  "u_152087": {
+   "name": "柏林洪堡大學 Humboldt-Universität zu Berlin",
+   "latin": "Humboldt-Universität zu Berlin",
+   "cn": "柏林洪堡大学",
+   "state": "EU-DE",
+   "lat": 52.51806,
+   "lon": 13.39333,
+   "qs": 140,
+   "town": "",
+   "zone": "Europe/Berlin",
+   "url": "https://www.hu-berlin.de/",
+   "i18n": {
+    "ko": "베를린 훔볼트 대학교",
+    "ja": "フンボルト大学ベルリン",
+    "fr": "université Humboldt de Berlin",
+    "es": "Universidad Humboldt de Berlín"
+   }
+  },
+  "u_165980": {
+   "name": "維也納大學 University of Vienna",
+   "latin": "University of Vienna",
+   "cn": "维也纳大学",
+   "state": "EU-AT",
+   "lat": 48.21306,
+   "lon": 16.35972,
+   "qs": 140,
+   "town": "",
+   "zone": "Europe/Vienna",
+   "url": "https://www.univie.ac.at/",
+   "i18n": {
+    "ko": "빈 대학교",
+    "ja": "ウィーン大学",
+    "fr": "université de Vienne",
+    "es": "Universidad de Viena"
+   }
+  },
+  "u_864855": {
+   "name": "喬治亞理工學院 Georgia Institute of Technology",
+   "latin": "Georgia Institute of Technology",
+   "cn": "佐治亚理工学院",
+   "state": "GA",
+   "lat": 33.77581,
+   "lon": -84.39469,
+   "qs": 142,
+   "us": 29,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://gatech.edu",
+   "i18n": {
+    "ko": "조지아 공과대학교",
+    "ja": "ジョージア工科大学",
+    "fr": "Institut de technologie de Géorgie",
+    "es": "Instituto de Tecnología de Georgia"
+   }
+  },
+  "u_43406": {
+   "name": "國立清華大學 National Tsing Hua University",
+   "latin": "National Tsing Hua University",
+   "cn": "国立清华大学",
+   "state": "EA-TW",
+   "lat": 24.79361,
+   "lon": 120.99278,
+   "qs": 142,
+   "town": "",
+   "zone": "Asia/Taipei",
+   "url": "https://nthu-en.site.nthu.edu.tw/",
+   "i18n": {
+    "ko": "국립 칭화 대학",
+    "ja": "国立清華大学",
+    "fr": "université nationale Tsing-Hua",
+    "es": "Universidad nacional Tsing Hua"
+   }
+  },
+  "u_7988411": {
+   "name": "大學 Western University",
+   "latin": "Western University",
+   "cn": "西安大略大学",
+   "state": "CA-ON",
+   "lat": 43.0096,
+   "lon": -81.2737,
+   "qs": 142,
+   "town": "",
+   "zone": "America/Toronto",
+   "i18n": {
+    "ja": "Western University",
+    "fr": "Western University",
+    "es": "Western University"
+   }
+  },
+  "u_222738": {
+   "name": "墨西哥國立自治大學 Universidad Nacional Autónoma de México",
+   "latin": "Universidad Nacional Autónoma de México",
+   "cn": "墨西哥国立自治大学",
+   "state": "MX-CDMX",
+   "lat": 19.32889,
+   "lon": -99.18722,
+   "qs": 145,
+   "town": "",
+   "zone": "America/Mexico_City",
+   "url": "https://www.unam.mx/",
+   "i18n": {
+    "ko": "멕시코 국립 자치 대학교",
+    "ja": "メキシコ国立自治大学",
+    "fr": "Université nationale autonome du Mexique",
+    "es": "Universidad Nacional Autónoma de México"
+   }
+  },
+  "u_16947": {
+   "name": "同濟大學 Tongji University",
+   "latin": "Tongji University",
+   "cn": "同济大学",
+   "state": "EA-CN",
+   "lat": 31.2827,
+   "lon": 121.50663,
+   "qs": 146,
+   "town": "",
+   "zone": "Asia/Shanghai",
+   "url": "https://de.tongji.edu.cn/",
+   "i18n": {
+    "ko": "통지 대학",
+    "ja": "同済大学",
+    "fr": "université Tongji",
+    "es": "Universidad de Tongji"
+   }
+  },
+  "u_6399651": {
+   "name": "哈利法大学 Khalifa University",
+   "latin": "Khalifa University",
+   "cn": "哈里发大学",
+   "state": "MEA-AE",
+   "lat": 24.44736,
+   "lon": 54.39494,
+   "qs": 147,
+   "town": "",
+   "zone": "Asia/Dubai",
+   "url": "http://ku.ac.ae/",
+   "i18n": {
+    "ja": "ハリーファ大学",
+    "fr": "université Khalifa",
+    "es": "Universidad de Khalifa"
+   }
+  },
+  "u_633529": {
+   "name": "鹿特丹大學 Erasmus University Rotterdam",
+   "latin": "Erasmus University Rotterdam",
+   "cn": "伊拉斯姆斯大学",
+   "state": "EU-NL",
+   "lat": 51.91806,
+   "lon": 4.52583,
+   "qs": 148,
+   "town": "",
+   "zone": "Europe/Amsterdam",
+   "url": "http://www.eur.nl/",
+   "i18n": {
+    "ko": "에라스무스 대학교",
+    "ja": "ロッテルダム大学",
+    "fr": "Université Érasme de Rotterdam",
+    "es": "Universidad Erasmo de Róterdam"
+   }
+  },
+  "u_837164": {
+   "name": "紐卡索大學 Newcastle University",
+   "latin": "Newcastle University",
+   "cn": "纽卡斯尔大学（英国）",
+   "state": "EU-UK",
+   "lat": 54.978,
+   "lon": -1.615,
+   "qs": 149,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://www.ncl.ac.uk/",
+   "i18n": {
+    "ko": "뉴캐슬 대학교",
+    "ja": "ニューカッスル大学",
+    "fr": "Université de Newcastle upon Tyne",
+    "es": "Universidad de Newcastle upon Tyne"
+   }
+  },
+  "u_1137665": {
+   "name": "根特大學 Ghent University",
+   "latin": "Ghent University",
+   "cn": "根特大学",
+   "state": "EU-BE",
+   "lat": 51.04389,
+   "lon": 3.72611,
+   "qs": 150,
+   "town": "",
+   "zone": "Europe/Brussels",
+   "url": "https://www.ugent.be/",
+   "i18n": {
+    "ko": "헨트 대학교",
+    "ja": "ゲント大学",
+    "fr": "Université de Gand",
+    "es": "Universidad de Gante"
+   }
+  },
+  "u_372608": {
+   "name": "巴塞爾大學 University of Basel",
+   "latin": "University of Basel",
+   "cn": "巴塞尔大学",
+   "state": "EU-CH",
+   "lat": 47.55852,
+   "lon": 7.58346,
+   "qs": 150,
+   "town": "",
+   "zone": "Europe/Zurich",
+   "url": "https://www.unibas.ch/",
+   "i18n": {
+    "ko": "바젤 대학교",
+    "ja": "バーゼル大学",
+    "fr": "Université de Bâle",
+    "es": "Universidad de Basilea"
+   }
+  },
+  "u_280824": {
+   "name": "埃因霍溫理工大學 Eindhoven University of Technology",
+   "latin": "Eindhoven University of Technology",
+   "cn": "埃因霍温理工大学",
+   "state": "EU-NL",
+   "lat": 51.44806,
+   "lon": 5.48972,
+   "qs": 152,
+   "town": "",
+   "zone": "Europe/Amsterdam",
+   "url": "http://www.tue.nl",
+   "i18n": {
+    "ko": "에인트호번 공과대학",
+    "ja": "アイントホーフェン工科大学",
+    "fr": "Université de technologie d'Eindhoven",
+    "es": "Universidad Técnica de Eindhoven"
+   }
+  },
+  "u_4614": {
+   "name": "南加州大學 University of Southern California",
+   "latin": "University of Southern California",
+   "cn": "南加州大学",
+   "state": "CA",
+   "lat": 34.02167,
+   "lon": -118.28528,
+   "qs": 153,
+   "us": 27,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://usc.cn",
+   "i18n": {
+    "ko": "서던캘리포니아 대학교",
+    "ja": "南カリフォルニア大学",
+    "fr": "Université de Californie du Sud",
+    "es": "Universidad del Sur de California"
+   }
+  },
+  "u_422208": {
+   "name": "瓦赫寧恩大學 Wageningen University & Research",
+   "latin": "Wageningen University & Research",
+   "cn": "万格宁根大学",
+   "state": "EU-NL",
+   "lat": 51.98528,
+   "lon": 5.66367,
+   "qs": 154,
+   "town": "",
+   "zone": "Europe/Amsterdam",
+   "url": "https://www.wur.nl/",
+   "i18n": {
+    "ja": "ヴァーヘニンゲン大学",
+    "fr": "Université de Wageningue",
+    "es": "Universidad de Wageningen"
+   }
+  },
+  "u_40006": {
+   "name": "漢陽大學 Hanyang University",
+   "latin": "Hanyang University",
+   "cn": "汉阳大学",
+   "state": "EA-KR",
+   "lat": 37.55639,
+   "lon": 127.04444,
+   "qs": 155,
+   "town": "",
+   "zone": "Asia/Seoul",
+   "url": "https://hanyang.ac.kr",
+   "i18n": {
+    "ko": "한양대학교",
+    "ja": "漢陽大学校",
+    "fr": "université de Hanyang",
+    "es": "Universidad de Hanyang"
+   }
+  },
+  "u_1191132": {
+   "name": "名古屋大學 Nagoya University",
+   "latin": "Nagoya University",
+   "cn": "名古屋大学",
+   "state": "EA-JP",
+   "lat": 35.1525,
+   "lon": 136.96861,
+   "qs": 156,
+   "town": "",
+   "zone": "Asia/Tokyo",
+   "url": "https://cn.nagoya-u.ac.jp",
+   "i18n": {
+    "ko": "나고야 대학",
+    "ja": "名古屋大学",
+    "fr": "université de Nagoya",
+    "es": "Universidad de Nagoya"
+   }
+  },
+  "u_850730": {
+   "name": "格羅寧根大學 University of Groningen",
+   "latin": "University of Groningen",
+   "cn": "格罗宁根大学",
+   "state": "EU-NL",
+   "lat": 53.21917,
+   "lon": 6.56278,
+   "qs": 157,
+   "town": "",
+   "zone": "Europe/Amsterdam",
+   "url": "https://www.rug.nl/",
+   "i18n": {
+    "ko": "흐로닝언 대학교",
+    "ja": "フローニンゲン大学",
+    "fr": "Université de Groningue",
+    "es": "Universidad de Groninga"
+   }
+  },
+  "u_51985": {
+   "name": "柏林工业大学 Technische Universität Berlin",
+   "latin": "Technische Universität Berlin",
+   "cn": "柏林工业大学",
+   "state": "EU-DE",
+   "lat": 52.51194,
+   "lon": 13.32639,
+   "qs": 158,
+   "town": "",
+   "zone": "Europe/Berlin",
+   "url": "https://www.tu.berlin/",
+   "i18n": {
+    "ko": "베를린 공과대학교",
+    "ja": "ベルリン工科大学",
+    "fr": "Université de technologie de Berlin",
+    "es": "Universidad Técnica de Berlín"
+   }
+  },
+  "u_24401": {
+   "name": "馬來西亞工藝大學 Universiti Teknologi Malaysia",
+   "latin": "Universiti Teknologi Malaysia",
+   "cn": "马来西亚理工大学",
+   "state": "SEA-MY",
+   "lat": 1.55917,
+   "lon": 103.64139,
+   "qs": 158,
+   "town": "",
+   "zone": "Asia/Kuala_Lumpur",
+   "url": "http://www.utm.my",
+   "i18n": {
+    "ja": "マレーシア技術大学",
+    "es": "Universidad Tecnológica de Malaysia"
+   }
+  },
+  "u_192334": {
+   "name": "北卡羅來納大學教堂山分校 University of North Carolina at Chapel Hill",
+   "latin": "University of North Carolina at Chapel Hill",
+   "cn": "北卡罗来纳大学教堂山分校",
+   "state": "NC",
+   "lat": 35.90861,
+   "lon": -79.04917,
+   "qs": 158,
+   "us": 27,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://unc.edu",
+   "i18n": {
+    "ko": "노스캐롤라이나 대학교 채플힐",
+    "ja": "ノース・カロライナ大学チャペル・ヒル校",
+    "fr": "Université de Caroline du Nord à Chapel Hill",
+    "es": "Universidad de Carolina del Norte en Chapel Hill"
+   }
+  },
+  "u_967165": {
+   "name": "約克大學 University of York",
+   "latin": "University of York",
+   "cn": "约克大学（英国）",
+   "state": "EU-UK",
+   "lat": 53.94659,
+   "lon": -1.0525,
+   "qs": 158,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://york.ac.uk/",
+   "i18n": {
+    "ko": "요크 대학교",
+    "ja": "ヨーク大学",
+    "fr": "Université d'York",
+    "es": "Universidad de York"
+   }
+  },
+  "u_392189": {
+   "name": "蒙特婁大學 Université de Montréal",
+   "latin": "Université de Montréal",
+   "cn": "蒙特利尔大学",
+   "state": "CA-QC",
+   "lat": 45.50414,
+   "lon": -73.61433,
+   "qs": 162,
+   "town": "",
+   "zone": "America/Toronto",
+   "url": "https://www.umontreal.ca/",
+   "i18n": {
+    "ko": "몬트리올 대학교",
+    "ja": "モントリオール大学",
+    "fr": "Université de Montréal",
+    "es": "Universidad de Montreal"
+   }
+  },
+  "u_777403": {
+   "name": "聖路易華盛頓大學 Washington University in St. Louis",
+   "latin": "Washington University in St. Louis",
+   "cn": "圣路易斯华盛顿大学",
+   "state": "MO",
+   "lat": 38.648,
+   "lon": -90.305,
+   "qs": 162,
+   "us": 16,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://washu.edu/",
+   "i18n": {
+    "ko": "워싱턴 대학교 세인트루이스",
+    "ja": "ワシントン大学",
+    "fr": "Université Washington de Saint-Louis",
+    "es": "Universidad Washington en San Luis"
+   }
+  },
+  "u_262854": {
+   "name": "蘭卡斯特大學 Lancaster University",
+   "latin": "Lancaster University",
+   "cn": "兰卡斯特大学",
+   "state": "EU-UK",
+   "lat": 54.01066,
+   "lon": -2.78824,
+   "qs": 164,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "http://www.lancs.ac.uk/",
+   "i18n": {
+    "ko": "랭커스터 대학",
+    "ja": "ランカスター大学",
+    "fr": "Université de Lancastre",
+    "es": "Universidad de Lancaster"
+   }
+  },
+  "u_219615": {
+   "name": "巴塞隆納大學 Universitat de Barcelona",
+   "latin": "Universitat de Barcelona",
+   "cn": "巴塞罗那大学",
+   "state": "EU-ES",
+   "lat": 41.38667,
+   "lon": 2.16389,
+   "qs": 165,
+   "town": "",
+   "zone": "Europe/Madrid",
+   "url": "https://web.ub.edu/web/ub/",
+   "i18n": {
+    "ko": "바르셀로나 대학교",
+    "ja": "バルセロナ大学",
+    "fr": "Université de Barcelone",
+    "es": "Universidad de Barcelona"
+   }
+  },
+  "u_1108197": {
+   "name": "武漢大學 Wuhan University",
+   "latin": "Wuhan University",
+   "cn": "武汉大学",
+   "state": "EA-CN",
+   "lat": 30.54083,
+   "lon": 114.36111,
+   "qs": 165,
+   "town": "",
+   "zone": "Asia/Shanghai",
+   "url": "http://www.whu.edu.cn",
+   "i18n": {
+    "ko": "우한 대학",
+    "ja": "武漢大学",
+    "fr": "université de Wuhan",
+    "es": "Universidad de Wuhan"
+   }
+  },
+  "u_221645": {
+   "name": "斯德哥爾摩大學 Stockholm University",
+   "latin": "Stockholm University",
+   "cn": "斯德哥尔摩大学",
+   "state": "EU-SE",
+   "lat": 59.36306,
+   "lon": 18.06056,
+   "qs": 167,
+   "town": "",
+   "zone": "Europe/Stockholm",
+   "url": "https://su.se",
+   "i18n": {
+    "ko": "스톡홀름 대학교",
+    "ja": "ストックホルム大学",
+    "fr": "université de Stockholm",
+    "es": "Universidad de Estocolmo"
+   }
+  },
+  "u_503473": {
+   "name": "日內瓦大學 University of Geneva",
+   "latin": "University of Geneva",
+   "cn": "日内瓦大学",
+   "state": "EU-CH",
+   "lat": 46.19899,
+   "lon": 6.14446,
+   "qs": 168,
+   "town": "",
+   "zone": "Europe/Zurich",
+   "url": "https://www.unige.ch",
+   "i18n": {
+    "ko": "제네바 대학교",
+    "ja": "ジュネーヴ大学",
+    "fr": "Université de Genève",
+    "es": "Universidad de Ginebra"
+   }
+  },
+  "u_49212": {
+   "name": "德州農工大學 Texas A&M University",
+   "latin": "Texas A&M University",
+   "cn": "德州农工大学",
+   "state": "TX",
+   "lat": 30.61037,
+   "lon": -96.34406,
+   "qs": 169,
+   "us": 59,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://www.tamu.edu",
+   "i18n": {
+    "ko": "텍사스 A&M 대학교",
+    "ja": "テキサスA&M大学",
+    "fr": "Université A&M du Texas",
+    "es": "Universidad de Texas A&M"
+   }
+  },
+  "u_858662": {
+   "name": "印度理工學院馬德拉斯校區 Indian Institute of Technology Madras",
+   "latin": "Indian Institute of Technology Madras",
+   "cn": "印度理工学院马德拉斯分校",
+   "state": "SEA-IN",
+   "lat": 12.99167,
+   "lon": 80.23389,
+   "qs": 170,
+   "town": "",
+   "zone": "Asia/Kolkata",
+   "url": "http://www.iitm.ac.in",
+   "i18n": {
+    "ko": "인도 공과대학교 마드라스",
+    "ja": "インド工科大学マドラス校",
+    "fr": "Institut indien de technologie de Madras",
+    "es": "Instituto Indio de Tecnología de Madrás"
+   }
+  },
+  "u_1188786": {
+   "name": "九州大學 Kyushu University",
+   "latin": "Kyushu University",
+   "cn": "九州大学",
+   "state": "EA-JP",
+   "lat": 33.59572,
+   "lon": 130.21778,
+   "qs": 171,
+   "town": "",
+   "zone": "Asia/Tokyo",
+   "url": "https://www.kyushu-u.ac.jp/en/",
+   "i18n": {
+    "ko": "규슈 대학",
+    "ja": "九州大学",
+    "fr": "Université de Kyūshū",
+    "es": "Universidad de Kyūshū"
+   }
+  },
+  "u_670897": {
+   "name": "亞利桑那州立大學 Arizona State University",
+   "latin": "Arizona State University",
+   "cn": "亚利桑那州立大学",
+   "state": "AZ",
+   "lat": 33.42361,
+   "lon": -111.93556,
+   "qs": 172,
+   "town": "",
+   "zone": "America/Phoenix",
+   "url": "https://www.asu.edu/",
+   "i18n": {
+    "ko": "애리조나 주립 대학교",
+    "ja": "アリゾナ州立大学",
+    "fr": "Université d'État de l'Arizona",
+    "es": "Universidad Estatal de Arizona"
+   }
+  },
+  "u_263064": {
+   "name": "加利福尼亞大學聖塔芭芭拉分校 University of California, Santa Barbara",
+   "latin": "University of California, Santa Barbara",
+   "cn": "加州大学圣塔芭芭拉分校",
+   "state": "CA",
+   "lat": 34.41632,
+   "lon": -119.84639,
+   "qs": 173,
+   "us": 44,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://ucsb.edu",
+   "i18n": {
+    "ko": "캘리포니아 대학교 샌타바버라",
+    "ja": "カリフォルニア大学サンタバーバラ校",
+    "fr": "Université de Californie à Santa Barbara",
+    "es": "Universidad de California en Santa Bárbara"
+   }
+  },
+  "u_836805": {
+   "name": "查爾摩斯工學院 Chalmers University of Technology",
+   "latin": "Chalmers University of Technology",
+   "cn": "查尔姆斯工业大学",
+   "state": "EU-SE",
+   "lat": 57.68833,
+   "lon": 11.97667,
+   "qs": 174,
+   "town": "",
+   "zone": "Europe/Stockholm",
+   "url": "http://www.chalmers.se/",
+   "i18n": {
+    "ko": "찰머스 공과대학교",
+    "ja": "チャルマース工科大学",
+    "fr": "université de technologie Chalmers",
+    "es": "Universidad Politécnica de Chalmers"
+   }
+  },
+  "u_632891": {
+   "name": "麥馬士達大學 McMaster University",
+   "latin": "McMaster University",
+   "cn": "麦克马斯特大学",
+   "state": "CA-ON",
+   "lat": 43.26333,
+   "lon": -79.91889,
+   "qs": 174,
+   "town": "",
+   "zone": "America/Toronto",
+   "url": "https://www.mcmaster.ca/",
+   "i18n": {
+    "ko": "맥마스터 대학교",
+    "ja": "マックマスター大学",
+    "fr": "Université McMaster",
+    "es": "Universidad McMaster"
+   }
+  },
+  "u_877925": {
+   "name": "貝爾法斯特女王大學 Queen's University Belfast",
+   "latin": "Queen's University Belfast",
+   "cn": "贝尔法斯特女王大学",
+   "state": "EU-UK",
+   "lat": 54.58417,
+   "lon": -5.93472,
+   "qs": 174,
+   "town": "",
+   "isle": "ireland",
+   "zone": "Europe/London",
+   "url": "https://qub.ac.uk/",
+   "i18n": {
+    "ko": "퀸스 대학교 벨파스트",
+    "ja": "クイーンズ大学ベルファスト",
+    "fr": "Université Queen's de Belfast",
+    "es": "Universidad de la Reina de Belfast"
+   }
+  },
+  "u_427677": {
+   "name": "法拉比哈薩克國立大學 Al-Farabi Kazakh National University",
+   "latin": "Al-Farabi Kazakh National University",
+   "cn": "国立哈萨克大学",
+   "state": "SEA-KZ",
+   "lat": 43.222,
+   "lon": 76.924,
+   "qs": 177,
+   "town": "",
+   "zone": "Asia/Almaty",
+   "url": "https://farabi.university",
+   "i18n": {
+    "ko": "알파라비 카자흐 국립 대학교",
+    "ja": "カザフ国立大学",
+    "fr": "université nationale kazakhe Al-Farabi",
+    "es": "Universidad Nacional Al-Farabi"
+   }
+  },
+  "u_85877927": {
+   "name": "國立陽明交通大學 National Yang Ming Chiao Tung University",
+   "latin": "National Yang Ming Chiao Tung University",
+   "cn": "台湾阳明交通大学",
+   "state": "EA-TW",
+   "lat": 24.78671,
+   "lon": 120.99829,
+   "qs": 177,
+   "town": "",
+   "zone": "Asia/Taipei",
+   "url": "https://en.nycu.edu.tw/",
+   "i18n": {
+    "ko": "국립 양명 자오퉁 대학",
+    "ja": "国立陽明交通大学",
+    "fr": "Université nationale Yang Ming Chiao Tung",
+    "es": "Universidad Nacional Yang Ming Chiao Tung"
+   }
+  },
+  "u_1035745": {
+   "name": "卡地夫大學 Cardiff University",
+   "latin": "Cardiff University",
+   "cn": "卡迪夫大学",
+   "state": "EU-UK",
+   "lat": 51.48743,
+   "lon": -3.17823,
+   "qs": 179,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "https://cardiff.ac.uk/",
+   "i18n": {
+    "ko": "카디프 대학교",
+    "ja": "カーディフ大学",
+    "fr": "Université de Cardiff",
+    "es": "Universidad de Cardiff"
+   }
+  },
+  "u_1057199": {
+   "name": "北海道大學 Hokkaido University",
+   "latin": "Hokkaido University",
+   "cn": "北海道大学",
+   "state": "EA-JP",
+   "lat": 43.07472,
+   "lon": 141.34083,
+   "qs": 179,
+   "town": "",
+   "isle": "sapporo",
+   "zone": "Asia/Tokyo",
+   "url": "https://www.global.hokudai.ac.jp/",
+   "i18n": {
+    "ko": "홋카이도 대학",
+    "ja": "北海道大学",
+    "fr": "université de Hokkaidō",
+    "es": "Universidad de Hokkaidō"
+   }
+  },
+  "u_1420038": {
+   "name": "皇后大學 Queen's University at Kingston",
+   "latin": "Queen's University at Kingston",
+   "cn": "皇后大学",
+   "state": "CA-ON",
+   "lat": 44.225,
+   "lon": -76.495,
+   "qs": 179,
+   "town": "",
+   "zone": "America/Toronto",
+   "url": "https://queensu.ca/",
+   "i18n": {
+    "ko": "퀸스 대학교",
+    "ja": "クイーンズ大学",
+    "fr": "Université Queen's",
+    "es": "Universidad de Queen"
+   }
+  },
+  "u_270222": {
+   "name": "密西根州立大學 Michigan State University",
+   "latin": "Michigan State University",
+   "cn": "密歇根州立大学",
+   "state": "MI",
+   "lat": 42.70186,
+   "lon": -84.48216,
+   "qs": 182,
+   "us": 69,
+   "town": "",
+   "zone": "America/Detroit",
+   "url": "https://msu.edu/",
+   "i18n": {
+    "ko": "미시간 주립 대학교",
+    "ja": "ミシガン州立大学",
+    "fr": "Université d'État du Michigan",
+    "es": "Universidad Estatal de Míchigan"
+   }
+  },
+  "u_621043": {
+   "name": "埃默里大學 Emory University",
+   "latin": "Emory University",
+   "cn": "艾茉莉大学",
+   "state": "GA",
+   "lat": 33.7925,
+   "lon": -84.32417,
+   "qs": 183,
+   "us": 23,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://emory.edu",
+   "i18n": {
+    "ko": "에머리 대학교",
+    "ja": "エモリー大学",
+    "fr": "Université Emory",
+    "es": "Universidad Emory"
+   }
+  },
+  "u_951305": {
+   "name": "開普頓大學 University of Cape Town",
+   "latin": "University of Cape Town",
+   "cn": "开普敦大学",
+   "state": "MEA-ZA",
+   "lat": -33.9575,
+   "lon": 18.46056,
+   "qs": 184,
+   "town": "",
+   "zone": "Africa/Johannesburg",
+   "url": "https://www.uct.ac.za/",
+   "i18n": {
+    "ko": "케이프타운 대학교",
+    "ja": "ケープタウン大学",
+    "fr": "Université du Cap",
+    "es": "Universidad de Ciudad del Cabo"
+   }
+  },
+  "u_158158": {
+   "name": "德勒斯登工業大學 Technische Universität Dresden",
+   "latin": "Technische Universität Dresden",
+   "cn": "德累斯顿工业大学",
+   "state": "EU-DE",
+   "lat": 51.02806,
+   "lon": 13.72667,
+   "qs": 185,
+   "town": "",
+   "zone": "Europe/Berlin",
+   "url": "https://tu-dresden.de/",
+   "i18n": {
+    "ko": "드레스덴 공과대학교",
+    "ja": "ドレスデン工科大学",
+    "fr": "université de technologie de Dresde",
+    "es": "Universidad Técnica de Dresde"
+   }
+  },
+  "u_232141": {
+   "name": "智利大學 Universidad de Chile",
+   "latin": "Universidad de Chile",
+   "cn": "智利大学",
+   "state": "SA-CL",
+   "lat": -33.44455,
+   "lon": -70.65095,
+   "qs": 185,
+   "town": "",
+   "zone": "America/Santiago",
+   "url": "https://uchile.cl/",
+   "i18n": {
+    "ko": "칠레 대학교",
+    "ja": "チリ大学",
+    "fr": "Université du Chili",
+    "es": "Universidad de Chile"
+   }
+  },
+  "u_1065414": {
+   "name": "阿姆斯特丹自由大學 Vrije Universiteit Amsterdam",
+   "latin": "Vrije Universiteit Amsterdam",
+   "cn": "阿姆斯特丹自由大学",
+   "state": "EU-NL",
+   "lat": 52.33376,
+   "lon": 4.86572,
+   "qs": 185,
+   "town": "",
+   "zone": "Europe/Amsterdam",
+   "url": "https://vu.nl",
+   "i18n": {
+    "ko": "암스테르담 자유 대학교",
+    "ja": "アムステルダム自由大学",
+    "fr": "Université libre d'Amsterdam",
+    "es": "Universidad Libre de Ámsterdam"
+   }
+  },
+  "u_1343885": {
+   "name": "蒙特雷科技大學 Tecnológico de Monterrey",
+   "latin": "Tecnológico de Monterrey",
+   "cn": "蒙特雷理工学院",
+   "state": "MX-NL",
+   "lat": 25.65143,
+   "lon": -100.29069,
+   "qs": 188,
+   "town": "",
+   "zone": "America/Monterrey",
+   "url": "https://tec.mx/en",
+   "i18n": {
+    "ko": "몬테레이 공과대학교",
+    "ja": "モンテレイ工科大学",
+    "fr": "Institut de technologie et d'études supérieures de Monterrey",
+    "es": "Instituto Tecnológico y de Estudios Superiores de Monterrey"
+   }
+  },
+  "u_1145497": {
+   "name": "科廷大學 Curtin University",
+   "latin": "Curtin University",
+   "cn": "科廷大学",
+   "state": "OC-AU",
+   "lat": -32.00486,
+   "lon": 115.89367,
+   "qs": 189,
+   "town": "",
+   "zone": "Australia/Perth",
+   "url": "https://www.curtin.edu.au/",
+   "i18n": {
+    "ko": "커틴 대학교",
+    "ja": "カーティン大学",
+    "fr": "Université Curtin",
+    "es": "Universidad John Curtin"
+   }
+  },
+  "u_632558": {
+   "name": "哈爾濱工業大學 Harbin Institute of Technology",
+   "latin": "Harbin Institute of Technology",
+   "cn": "哈尔滨工业大学",
+   "state": "EA-CN",
+   "lat": 45.747,
+   "lon": 126.63069,
+   "qs": 190,
+   "town": "",
+   "zone": "Asia/Shanghai",
+   "url": "http://en.hit.edu.cn",
+   "i18n": {
+    "ko": "하얼빈 공업대학",
+    "ja": "ハルビン工業大学",
+    "fr": "Institut de technologie de Harbin",
+    "es": "Instituto de Tecnología de Harbin"
+   }
+  },
+  "u_706708": {
+   "name": "國立成功大學 National Cheng Kung University",
+   "latin": "National Cheng Kung University",
+   "cn": "国立成功大学",
+   "state": "EA-TW",
+   "lat": 23.0,
+   "lon": 120.21667,
+   "qs": 191,
+   "town": "",
+   "zone": "Asia/Taipei",
+   "url": "https://www.ncku.edu.tw/",
+   "i18n": {
+    "ko": "국립 쳉공 대학",
+    "ja": "国立成功大学",
+    "fr": "université nationale Cheng Kung",
+    "es": "Universidad Nacional Cheng Kung"
+   }
+  },
+  "u_689400": {
+   "name": "維也納科技大學 Technische Universität Wien",
+   "latin": "Technische Universität Wien",
+   "cn": "维也纳技术大学",
+   "state": "EU-AT",
+   "lat": 48.19862,
+   "lon": 16.37077,
+   "qs": 191,
+   "town": "",
+   "zone": "Europe/Vienna",
+   "url": "https://www.tuwien.at/",
+   "i18n": {
+    "ko": "빈 공과대학교",
+    "ja": "ウィーン工科大学",
+    "fr": "Université technique de Vienne",
+    "es": "Universidad Técnica de Viena"
+   }
+  },
+  "u_534515": {
+   "name": "印度尼西亞大學 Universitas Indonesia",
+   "latin": "Universitas Indonesia",
+   "cn": "印度尼西亚大学",
+   "state": "SEA-ID",
+   "lat": -6.36062,
+   "lon": 106.82723,
+   "qs": 191,
+   "town": "",
+   "zone": "Asia/Jakarta",
+   "url": "https://www.ui.ac.id",
+   "i18n": {
+    "ko": "인도네시아 대학교",
+    "ja": "インドネシア大学",
+    "fr": "université d'Indonésie",
+    "es": "Universidad de Indonesia"
+   }
+  },
+  "u_659080": {
+   "name": "伯恩大學 University of Bern",
+   "latin": "University of Bern",
+   "cn": "伯尔尼大学",
+   "state": "EU-CH",
+   "lat": 46.95,
+   "lon": 7.437,
+   "qs": 191,
+   "town": "",
+   "zone": "Europe/Zurich",
+   "url": "https://www.unibe.ch/",
+   "i18n": {
+    "ko": "베른 대학교",
+    "ja": "ベルン大学",
+    "fr": "Université de Berne",
+    "es": "Universidad de Berna"
+   }
+  },
+  "u_1350021": {
+   "name": "臥隆崗大學 University of Wollongong",
+   "latin": "University of Wollongong",
+   "cn": "卧龙岗大学",
+   "state": "OC-AU",
+   "lat": -34.40617,
+   "lon": 150.87954,
+   "qs": 195,
+   "town": "",
+   "zone": "Australia/Sydney",
+   "url": "https://uow.edu.au",
+   "i18n": {
+    "ko": "울런공 대학교",
+    "ja": "ウーロンゴン大学",
+    "fr": "Université de Wollongong",
+    "es": "Universidad de Wollongong"
+   }
+  },
+  "u_378134": {
+   "name": "法語魯汶大學 Université catholique de Louvain",
+   "latin": "Université catholique de Louvain",
+   "cn": "鲁汶大学（法语）",
+   "state": "EU-BE",
+   "lat": 50.66969,
+   "lon": 4.61559,
+   "qs": 196,
+   "town": "",
+   "zone": "Europe/Brussels",
+   "url": "https://uclouvain.be/",
+   "i18n": {
+    "ko": "루뱅 가톨릭 대학교",
+    "ja": "ルーヴァン・カトリック大学",
+    "fr": "UCLouvain",
+    "es": "Universidad Católica de Lovaina"
+   }
+  },
+  "u_1432632": {
+   "name": "雷丁大學 University of Reading",
+   "latin": "University of Reading",
+   "cn": "雷丁大学",
+   "state": "EU-UK",
+   "lat": 51.44194,
+   "lon": -0.94556,
+   "qs": 196,
+   "town": "",
+   "zone": "Europe/London",
+   "url": "http://www.reading.ac.uk/",
+   "i18n": {
+    "ko": "레딩 대학교",
+    "ja": "レディング大学",
+    "fr": "Université de Reading",
+    "es": "Universidad de Reading"
+   }
+  },
+  "u_1201513": {
+   "name": "奧塔哥大學 University of Otago",
+   "latin": "University of Otago",
+   "cn": "奥塔戈大学",
+   "state": "OC-NZ",
+   "lat": -45.86556,
+   "lon": 170.51389,
+   "qs": 198,
+   "town": "",
+   "zone": "Pacific/Auckland",
+   "url": "https://www.otago.ac.nz/",
+   "i18n": {
+    "ko": "오타고 대학교",
+    "ja": "オタゴ大学",
+    "fr": "Université d'Otago",
+    "es": "Universidad de Otago"
+   }
+  },
+  "u_219694": {
+   "name": "馬德里康普頓斯大學 Complutense University of Madrid",
+   "latin": "Complutense University of Madrid",
+   "cn": "马德里康普斯顿大学",
+   "state": "EU-ES",
+   "lat": 40.44904,
+   "lon": -3.72703,
+   "qs": 199,
+   "town": "",
+   "zone": "Europe/Madrid",
+   "url": "https://www.ucm.es",
+   "i18n": {
+    "ko": "마드리드 콤플루텐세 대학교",
+    "ja": "マドリード・コンプルテンセ大学",
+    "fr": "Université complutense de Madrid",
+    "es": "Universidad Complutense de Madrid"
+   }
+  },
+  "u_1795928": {
+   "name": "阿卜杜勒阿齊茲國王大學 King Abdulaziz University",
+   "latin": "King Abdulaziz University",
+   "cn": "阿卜杜勒阿齐兹国王大学",
+   "state": "MEA-SA",
+   "lat": 21.49347,
+   "lon": 39.2535,
+   "qs": 200,
+   "town": "",
+   "zone": "Asia/Riyadh",
+   "url": "http://www.kau.edu.sa/home_english.aspx",
+   "i18n": {
+    "ko": "킹 압둘아지즈 대학교",
+    "ja": "キング・アブドゥルアズィーズ大学",
+    "fr": "université du roi Abdulaziz",
+    "es": "Universidad del Rey Abdulaziz"
+   }
+  },
+  "u_49116": {
+   "name": "達特茅斯學院 Dartmouth College",
+   "latin": "Dartmouth College",
+   "state": "NH",
+   "lat": 43.70333,
+   "lon": -72.28833,
+   "us": 12,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://home.dartmouth.edu",
+   "i18n": {
+    "ko": "다트머스 대학교",
+    "ja": "ダートマス大学",
+    "fr": "Dartmouth College",
+    "es": "Dartmouth College"
+   }
+  },
+  "u_29052": {
+   "name": "范德堡大學 Vanderbilt University",
+   "latin": "Vanderbilt University",
+   "state": "TN",
+   "lat": 36.1475,
+   "lon": -86.8025,
+   "us": 16,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://www.vanderbilt.edu/",
+   "i18n": {
+    "ko": "밴더빌트 대학교",
+    "ja": "ヴァンダービルト大学",
+    "fr": "Université Vanderbilt",
+    "es": "Universidad Vanderbilt"
+   }
+  },
+  "u_178848": {
+   "name": "聖母大學 University of Notre Dame",
+   "latin": "University of Notre Dame",
+   "state": "IN",
+   "lat": 41.7,
+   "lon": -86.23889,
+   "us": 20,
+   "town": "",
+   "zone": "America/Indiana/Indianapolis",
+   "url": "https://www.nd.edu/",
+   "i18n": {
+    "ko": "노터데임 대학교",
+    "ja": "ノートルダム大学",
+    "fr": "Université de Notre-Dame-du-Lac",
+    "es": "Universidad de Notre Dame"
+   }
+  },
+  "u_333886": {
+   "name": "喬治城大學 Georgetown University",
+   "latin": "Georgetown University",
+   "state": "DC",
+   "lat": 38.90722,
+   "lon": -77.07278,
+   "us": 23,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.georgetown.edu",
+   "i18n": {
+    "ko": "조지타운 대학교",
+    "ja": "ジョージタウン大学",
+    "fr": "Université de Georgetown",
+    "es": "Universidad de Georgetown"
+   }
+  },
+  "u_213439": {
+   "name": "維吉尼亞大學 University of Virginia",
+   "latin": "University of Virginia",
+   "state": "VA",
+   "lat": 38.03556,
+   "lon": -78.50333,
+   "us": 26,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://virginia.edu",
+   "i18n": {
+    "ko": "버지니아 대학교",
+    "ja": "バージニア大学",
+    "fr": "Université de Virginie",
+    "es": "Universidad de Virginia"
+   }
+  },
+  "u_49118": {
+   "name": "波士頓學院 Boston College",
+   "latin": "Boston College",
+   "state": "MA",
+   "lat": 42.33508,
+   "lon": -71.17036,
+   "us": 31,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://bc.edu",
+   "i18n": {
+    "ko": "보스턴 대학교",
+    "ja": "ボストンカレッジ",
+    "fr": "Boston College",
+    "es": "Boston College"
+   }
+  },
+  "u_49120": {
+   "name": "塔夫斯大學 Tufts University",
+   "latin": "Tufts University",
+   "state": "MA",
+   "lat": 42.40695,
+   "lon": -71.11982,
+   "us": 31,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://tufts.edu",
+   "i18n": {
+    "ko": "터프츠 대학교",
+    "ja": "タフツ大学",
+    "fr": "Université Tufts",
+    "es": "Universidad Tufts"
+   }
+  },
+  "u_868421": {
+   "name": "加利福尼亞大學爾灣分校 University of California, Irvine",
+   "latin": "University of California, Irvine",
+   "state": "CA",
+   "lat": 33.64535,
+   "lon": -117.84264,
+   "us": 34,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://uci.edu",
+   "i18n": {
+    "ko": "캘리포니아 대학교 어바인",
+    "ja": "カリフォルニア大学アーバイン校",
+    "fr": "Université de Californie à Irvine",
+    "es": "Universidad de California en Irvine"
+   }
+  },
+  "u_501758": {
+   "name": "佛羅里達大學 University of Florida",
+   "latin": "University of Florida",
+   "state": "FL",
+   "lat": 29.6475,
+   "lon": -82.345,
+   "us": 34,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.ufl.edu/",
+   "i18n": {
+    "ko": "플로리다 대학교",
+    "ja": "フロリダ大学",
+    "fr": "Université de Floride",
+    "es": "Universidad de la Florida"
+   }
+  },
+  "u_392667": {
+   "name": "威克森林大學 Wake Forest University",
+   "latin": "Wake Forest University",
+   "state": "NC",
+   "lat": 36.135,
+   "lon": -80.277,
+   "us": 34,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://wfu.edu",
+   "i18n": {
+    "ko": "웨이크포레스트 대학교",
+    "ja": "ウェイクフォレスト大学",
+    "fr": "Université Wake Forest",
+    "es": "Universidad de Wake Forest"
+   }
+  },
+  "u_37548": {
+   "name": "東北大學 Northeastern University",
+   "latin": "Northeastern University",
+   "state": "MA",
+   "lat": 42.34,
+   "lon": -71.08833,
+   "us": 42,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.northeastern.edu/",
+   "i18n": {
+    "ko": "노스이스턴 대학교",
+    "ja": "ノースイースタン大学",
+    "fr": "Université Northeastern",
+    "es": "Universidad Northeastern"
+   }
+  },
+  "u_1466001": {
+   "name": "維拉諾瓦大學 Villanova University",
+   "latin": "Villanova University",
+   "state": "PA",
+   "lat": 40.03771,
+   "lon": -75.33755,
+   "us": 42,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "http://www1.villanova.edu/content/main.html",
+   "i18n": {
+    "ko": "빌라노바 대학교",
+    "ja": "ビラノバ大学",
+    "fr": "Université Villanova",
+    "es": "Universidad Villanova"
+   }
+  },
+  "u_1047060": {
+   "name": "凱斯西儲大學 Case Western Reserve University",
+   "latin": "Case Western Reserve University",
+   "state": "OH",
+   "lat": 41.504,
+   "lon": -81.608,
+   "us": 44,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://case.edu",
+   "i18n": {
+    "ko": "케이스 웨스턴 리저브 대학교",
+    "ja": "ケース・ウェスタン・リザーブ大学",
+    "fr": "Université Case Western Reserve",
+    "es": "Universidad Case de la Reserva Occidental"
+   }
+  },
+  "u_622137": {
+   "name": "理海大學 Lehigh University",
+   "latin": "Lehigh University",
+   "state": "PA",
+   "lat": 40.60717,
+   "lon": -75.379,
+   "us": 44,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www2.lehigh.edu/",
+   "i18n": {
+    "ko": "리하이 대학교",
+    "ja": "リーハイ大学",
+    "fr": "Université Lehigh",
+    "es": "Universidad de Lehigh"
+   }
+  },
+  "u_309331": {
+   "name": "俄亥俄州立大學 The Ohio State University",
+   "latin": "The Ohio State University",
+   "state": "OH",
+   "lat": 40.00056,
+   "lon": -83.01444,
+   "us": 44,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://osu.edu",
+   "i18n": {
+    "ko": "오하이오 주립 대학교",
+    "ja": "オハイオ州立大学",
+    "fr": "Université d'État de l'Ohio",
+    "es": "Universidad del Estado de Ohio"
+   }
+  },
+  "u_7382826": {
+   "name": "羅格斯大學新布朗斯維克分校 Rutgers University–New Brunswick",
+   "latin": "Rutgers University–New Brunswick",
+   "state": "NJ",
+   "lat": 40.5025,
+   "lon": -74.44861,
+   "us": 44,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "http://www.rutgers.edu/",
+   "i18n": {
+    "ja": "ラトガーズ大学ニュー・ブランズウィック校",
+    "fr": "Université Rutgers–New Brunswick",
+    "es": "Universidad Rutgers en New Brunswick"
+   }
+  },
+  "u_503415": {
+   "name": "馬里蘭大學學院市分校 University of Maryland, College Park",
+   "latin": "University of Maryland, College Park",
+   "state": "MD",
+   "lat": 38.98806,
+   "lon": -76.9425,
+   "us": 49,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://umd.edu",
+   "i18n": {
+    "ko": "메릴랜드 대학교",
+    "ja": "メリーランド大学カレッジパーク校",
+    "fr": "Université du Maryland",
+    "es": "Universidad de Maryland"
+   }
+  },
+  "u_149990": {
+   "name": "羅徹斯特大學 University of Rochester",
+   "latin": "University of Rochester",
+   "state": "NY",
+   "lat": 43.12833,
+   "lon": -77.62833,
+   "us": 49,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.rochester.edu/",
+   "i18n": {
+    "ko": "로체스터 대학교",
+    "ja": "ロチェスター大学",
+    "fr": "Université de Rochester",
+    "es": "Universidad de Rochester"
+   }
+  },
+  "u_761534": {
+   "name": "喬治亞大學 University of Georgia",
+   "latin": "University of Georgia",
+   "state": "GA",
+   "lat": 33.95583,
+   "lon": -83.37444,
+   "us": 52,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://uga.edu",
+   "i18n": {
+    "ko": "조지아 대학교",
+    "ja": "ジョージア大学",
+    "fr": "Université de Géorgie",
+    "es": "Universidad de Georgia"
+   }
+  },
+  "u_65379": {
+   "name": "弗吉尼亚理工学院暨州立大学 Virginia Tech",
+   "latin": "Virginia Tech",
+   "state": "VA",
+   "lat": 37.225,
+   "lon": -80.425,
+   "us": 52,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.vt.edu/",
+   "i18n": {
+    "ko": "버지니아 폴리테크닉 주립 대학교",
+    "ja": "バージニア工科大学",
+    "fr": "Institut polytechnique et université d'État de Virginie",
+    "es": "Instituto Politécnico y Universidad Estatal de Virginia"
+   }
+  },
+  "u_875637": {
+   "name": "威廉與瑪麗學院 William & Mary",
+   "latin": "William & Mary",
+   "state": "VA",
+   "lat": 37.27083,
+   "lon": -76.70833,
+   "us": 52,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.wm.edu/",
+   "i18n": {
+    "ko": "윌리엄 앤 메리 대학교",
+    "ja": "ウィリアム・アンド・メアリー大学",
+    "fr": "collège de William et Mary",
+    "es": "The College of William and Mary"
+   }
+  },
+  "u_992830": {
+   "name": "聖塔克拉拉大學 Santa Clara University",
+   "latin": "Santa Clara University",
+   "state": "CA",
+   "lat": 37.34917,
+   "lon": -121.93806,
+   "us": 55,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "http://www.scu.edu",
+   "i18n": {
+    "ko": "샌타클래라 대학교",
+    "ja": "サンタクララ大学",
+    "fr": "Université de Santa Clara",
+    "es": "Universidad de Santa Clara"
+   }
+  },
+  "u_738258": {
+   "name": "邁阿密大學 University of Miami",
+   "latin": "University of Miami",
+   "state": "FL",
+   "lat": 25.72164,
+   "lon": -80.27927,
+   "us": 55,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://welcome.miami.edu/",
+   "i18n": {
+    "ko": "마이애미 대학교",
+    "ja": "マイアミ大学",
+    "fr": "Université de Miami",
+    "es": "Universidad de Miami"
+   }
+  },
+  "u_49119": {
+   "name": "布蘭戴斯大學 Brandeis University",
+   "latin": "Brandeis University",
+   "state": "MA",
+   "lat": 42.36566,
+   "lon": -71.25974,
+   "us": 59,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.brandeis.edu/",
+   "i18n": {
+    "ko": "브랜다이스 대학교",
+    "ja": "ブランダイス大学",
+    "fr": "Université Brandeis",
+    "es": "Universidad Brandeis"
+   }
+  },
+  "u_861548": {
+   "name": "佛羅里達州立大學 Florida State University",
+   "latin": "Florida State University",
+   "state": "FL",
+   "lat": 30.44167,
+   "lon": -84.295,
+   "us": 59,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://fsu.edu",
+   "i18n": {
+    "ko": "플로리다 주립 대학교",
+    "ja": "フロリダ州立大学",
+    "fr": "Université d'État de Floride",
+    "es": "Universidad Estatal de Florida"
+   }
+  },
+  "u_432637": {
+   "name": "喬治·華盛頓大學 George Washington University",
+   "latin": "George Washington University",
+   "state": "DC",
+   "lat": 38.90083,
+   "lon": -77.05083,
+   "us": 59,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.gwu.edu",
+   "i18n": {
+    "ko": "조지 워싱턴 대학교",
+    "ja": "ジョージ・ワシントン大学",
+    "fr": "Université George-Washington",
+    "es": "Universidad George Washington"
+   }
+  },
+  "u_657222": {
+   "name": "史蒂文斯理工學院 Stevens Institute of Technology",
+   "latin": "Stevens Institute of Technology",
+   "state": "NJ",
+   "lat": 40.74491,
+   "lon": -74.02394,
+   "us": 59,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.stevens.edu/",
+   "i18n": {
+    "ko": "스티븐스 공과대학교",
+    "ja": "スティーブンス工科大学",
+    "fr": "Institut de technologie Stevens",
+    "es": "Instituto de Tecnología Stevens"
+   }
+  },
+  "u_969850": {
+   "name": "石溪大學 Stony Brook University–SUNY",
+   "latin": "Stony Brook University–SUNY",
+   "state": "NY",
+   "lat": 40.91732,
+   "lon": -73.12455,
+   "us": 59,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.stonybrook.edu/",
+   "i18n": {
+    "ko": "뉴욕 주립 대학교 스토니 브룩",
+    "ja": "ニューヨーク州立大学ストーニーブルック校",
+    "fr": "Université d'État de New York à Stony Brook",
+    "es": "Universidad de Stony Brook"
+   }
+  },
+  "u_1193547": {
+   "name": "杜蘭大學 Tulane University of Louisiana",
+   "latin": "Tulane University of Louisiana",
+   "state": "LA",
+   "lat": 29.94083,
+   "lon": -90.12056,
+   "us": 59,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://tulane.edu",
+   "i18n": {
+    "ko": "툴레인 대학교",
+    "ja": "チュレーン大学",
+    "fr": "Université Tulane",
+    "es": "Universidad Tulane de Luisiana"
+   }
+  },
+  "u_15142": {
+   "name": "麻薩諸塞大學阿默斯特分校 University of Massachusetts–Amherst",
+   "latin": "University of Massachusetts–Amherst",
+   "state": "MA",
+   "lat": 42.38889,
+   "lon": -72.52778,
+   "us": 59,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.umass.edu/",
+   "i18n": {
+    "ko": "매사추세츠 대학교 애머스트",
+    "ja": "マサチューセッツ大学アマースト校",
+    "fr": "Université du Massachusetts à Amherst",
+    "es": "Universidad de Massachusetts Amherst"
+   }
+  },
+  "u_238101": {
+   "name": "明尼蘇達大學 University of Minnesota–Twin Cities",
+   "latin": "University of Minnesota–Twin Cities",
+   "state": "MN",
+   "lat": 44.975,
+   "lon": -93.23528,
+   "us": 59,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://twin-cities.umn.edu/",
+   "i18n": {
+    "ko": "미네소타 대학교",
+    "ja": "ミネソタ大学ツインシティー校",
+    "fr": "Université du Minnesota",
+    "es": "Universidad de Minnesota"
+   }
+  },
+  "u_235034": {
+   "name": "匹茲堡大學 University of Pittsburgh",
+   "latin": "University of Pittsburgh",
+   "state": "PA",
+   "lat": 40.44456,
+   "lon": -79.95327,
+   "us": 59,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.pitt.edu",
+   "i18n": {
+    "ko": "피츠버그 대학교",
+    "ja": "ピッツバーグ大学",
+    "fr": "Université de Pittsburgh",
+    "es": "Universidad de Pittsburgh"
+   }
+  },
+  "u_49211": {
+   "name": "壬色列理工學院 Rensselaer Polytechnic Institute",
+   "latin": "Rensselaer Polytechnic Institute",
+   "state": "NY",
+   "lat": 42.72901,
+   "lon": -73.67673,
+   "us": 69,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "http://www.rpi.edu",
+   "i18n": {
+    "ko": "렌셀러 폴리테크닉 대학교",
+    "ja": "レンセラー工科大学",
+    "fr": "Institut polytechnique Rensselaer",
+    "es": "Instituto Politécnico Rensselaer"
+   }
+  },
+  "u_1728622": {
+   "name": "美熹德加利福尼亞大學 University of California, Merced",
+   "latin": "University of California, Merced",
+   "state": "CA",
+   "lat": 37.366,
+   "lon": -120.4235,
+   "us": 69,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://www.ucmerced.edu/",
+   "i18n": {
+    "ko": "캘리포니아 대학교 머세드",
+    "ja": "カリフォルニア大学マーセド校",
+    "fr": "Université de Californie à Merced",
+    "es": "Universidad de California en Merced"
+   }
+  },
+  "u_617433": {
+   "name": "雪城大學 Syracuse University",
+   "latin": "Syracuse University",
+   "state": "NY",
+   "lat": 43.03764,
+   "lon": -76.134,
+   "us": 72,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.syracuse.edu",
+   "i18n": {
+    "ko": "시러큐스 대학교",
+    "ja": "シラキュース大学",
+    "fr": "Université de Syracuse",
+    "es": "Universidad de Siracusa"
+   }
+  },
+  "u_863813": {
+   "name": "宾汉顿大学 Binghamton University–SUNY",
+   "latin": "Binghamton University–SUNY",
+   "state": "NY",
+   "lat": 42.08889,
+   "lon": -75.96694,
+   "us": 73,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.binghamton.edu/",
+   "i18n": {
+    "ko": "뉴욕 주립 대학교 빙엄턴",
+    "ja": "ニューヨーク州立大学ビンガムトン校",
+    "fr": "Université de Binghamton",
+    "es": "Universidad de Binghamton"
+   }
+  },
+  "u_1068752": {
+   "name": "霍華大學 Howard University",
+   "latin": "Howard University",
+   "state": "DC",
+   "lat": 38.92167,
+   "lon": -77.02,
+   "us": 73,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://howard.edu",
+   "i18n": {
+    "ko": "하워드 대학교",
+    "ja": "ハワード大学",
+    "fr": "Université Howard",
+    "es": "Universidad Howard"
+   }
+  },
+  "u_1079140": {
+   "name": "印第安納大學布盧明頓分校 Indiana University–Bloomington",
+   "latin": "Indiana University–Bloomington",
+   "state": "IN",
+   "lat": 39.16722,
+   "lon": -86.52139,
+   "us": 73,
+   "town": "",
+   "zone": "America/Indiana/Indianapolis",
+   "url": "https://bloomington.iu.edu",
+   "i18n": {
+    "ko": "인디애나 대학교 블루밍턴",
+    "ja": "インディアナ大学ブルーミントン校",
+    "fr": "Université de l'Indiana à Bloomington",
+    "es": "Universidad de Indiana Bloomington"
+   }
+  },
+  "u_1132346": {
+   "name": "北卡羅萊納州立大學 North Carolina State University",
+   "latin": "North Carolina State University",
+   "state": "NC",
+   "lat": 35.78722,
+   "lon": -78.67056,
+   "us": 73,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://ncsu.edu",
+   "i18n": {
+    "ko": "노스캐롤라이나 주립 대학교",
+    "ja": "ノースカロライナ州立大学",
+    "fr": "Université d'État de la Caroline du Nord",
+    "es": "Universidad Estatal de Carolina del Norte"
+   }
+  },
+  "u_7382780": {
+   "name": "羅格斯大學紐瓦克分校 Rutgers University–Newark",
+   "latin": "Rutgers University–Newark",
+   "state": "NJ",
+   "lat": 40.741,
+   "lon": -74.174,
+   "us": 73,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.newark.rutgers.edu/",
+   "i18n": {}
+  },
+  "u_49206": {
+   "name": "康乃狄克大學 University of Connecticut",
+   "latin": "University of Connecticut",
+   "state": "CT",
+   "lat": 41.80722,
+   "lon": -72.2525,
+   "us": 73,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://uconn.edu/",
+   "i18n": {
+    "ko": "코네티컷 대학교",
+    "ja": "コネチカット大学",
+    "fr": "Université du Connecticut",
+    "es": "Universidad de Connecticut"
+   }
+  },
+  "u_195046": {
+   "name": "伍斯特理工學院 Worcester Polytechnic Institute",
+   "latin": "Worcester Polytechnic Institute",
+   "state": "MA",
+   "lat": 42.27349,
+   "lon": -71.80735,
+   "us": 73,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "http://www.wpi.edu",
+   "i18n": {
+    "ko": "우스터 폴리테크닉 대학",
+    "ja": "ウースター工科大学",
+    "fr": "Institut polytechnique de Worcester",
+    "es": "Instituto Politécnico de Worcester"
+   }
+  },
+  "u_631066": {
+   "name": "克萊蒙森大學 Clemson University",
+   "latin": "Clemson University",
+   "state": "SC",
+   "lat": 34.67833,
+   "lon": -82.83917,
+   "us": 80,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.clemson.edu/",
+   "i18n": {
+    "ko": "클렘슨 대학교",
+    "ja": "クレムソン大学",
+    "fr": "Université de Clemson",
+    "es": "Universidad Clemson"
+   }
+  },
+  "u_1111367": {
+   "name": "科羅拉多礦業學院 Colorado School of Mines",
+   "latin": "Colorado School of Mines",
+   "state": "CO",
+   "lat": 39.75111,
+   "lon": -105.2225,
+   "us": 80,
+   "town": "",
+   "zone": "America/Denver",
+   "url": "https://www.mines.edu/",
+   "i18n": {
+    "ko": "콜로라도 광업대학",
+    "ja": "コロラド鉱山学校",
+    "fr": "Colorado School of Mines",
+    "es": "Escuela de Minas de Colorado"
+   }
+  },
+  "u_603034": {
+   "name": "卓克索大學 Drexel University",
+   "latin": "Drexel University",
+   "state": "PA",
+   "lat": 39.95644,
+   "lon": -75.18869,
+   "us": 80,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://drexel.edu/",
+   "i18n": {
+    "ko": "드렉셀 대학교",
+    "ja": "ドレクセル大学",
+    "fr": "Université Drexel",
+    "es": "Universidad Drexel"
+   }
+  },
+  "u_117876": {
+   "name": "佩珀代因大學 Pepperdine University",
+   "latin": "Pepperdine University",
+   "state": "CA",
+   "lat": 34.03868,
+   "lon": -118.70758,
+   "us": 80,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://www.pepperdine.edu/",
+   "i18n": {
+    "ko": "페퍼다인 대학교",
+    "ja": "ペパーダイン大学",
+    "fr": "Université Pepperdine",
+    "es": "Universidad Pepperdine"
+   }
+  },
+  "u_1075148": {
+   "name": "加州大學河濱分校 University of California, Riverside",
+   "latin": "University of California, Riverside",
+   "state": "CA",
+   "lat": 33.97556,
+   "lon": -117.33111,
+   "us": 80,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://ucr.edu",
+   "i18n": {
+    "ko": "캘리포니아 대학교 리버사이드",
+    "ja": "カリフォルニア大学リバーサイド校",
+    "fr": "Université de Californie à Riverside",
+    "es": "Universidad de California en Riverside"
+   }
+  },
+  "u_130965": {
+   "name": "福坦莫大學 Fordham University",
+   "latin": "Fordham University",
+   "state": "NY",
+   "lat": 40.86283,
+   "lon": -73.88575,
+   "us": 85,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://fordham.edu/",
+   "i18n": {
+    "ko": "포드햄 대학교",
+    "ja": "フォーダム大学",
+    "fr": "Université Fordham",
+    "es": "Universidad de Fordham"
+   }
+  },
+  "u_3272013": {
+   "name": "新澤西理工學院 New Jersey Institute of Technology",
+   "latin": "New Jersey Institute of Technology",
+   "state": "NJ",
+   "lat": 40.742,
+   "lon": -74.179,
+   "us": 85,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.njit.edu/",
+   "i18n": {
+    "ko": "뉴저지 공과 대학",
+    "ja": "ニュージャージー工科大学",
+    "fr": "New Jersey Institute of Technology",
+    "es": "Instituto de Tecnología de Nueva Jersey"
+   }
+  },
+  "u_1536258": {
+   "name": "南方衛理會大學 Southern Methodist University",
+   "latin": "Southern Methodist University",
+   "state": "TX",
+   "lat": 32.84411,
+   "lon": -96.78487,
+   "us": 85,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://www.smu.edu/",
+   "i18n": {
+    "ko": "서던메소디스트 대학교",
+    "ja": "南メソジスト大学",
+    "fr": "Université méthodiste du Sud",
+    "es": "Universidad Metodista del Sur"
+   }
+  },
+  "u_681025": {
+   "name": "紐約州立大學水牛城分校 University at Buffalo–SUNY",
+   "latin": "University at Buffalo–SUNY",
+   "state": "NY",
+   "lat": 43.0,
+   "lon": -78.78917,
+   "us": 85,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.buffalo.edu/",
+   "i18n": {
+    "ko": "SUNY 버펄로",
+    "ja": "ニューヨーク州立大学バッファロー校",
+    "fr": "Université d'État de New York à Buffalo",
+    "es": "Universidad de Búfalo"
+   }
+  },
+  "u_1068072": {
+   "name": "德拉瓦大學 University of Delaware",
+   "latin": "University of Delaware",
+   "state": "DE",
+   "lat": 39.67911,
+   "lon": -75.75217,
+   "us": 85,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.udel.edu/",
+   "i18n": {
+    "ko": "델라웨어 대학교",
+    "ja": "デラウェア大学",
+    "fr": "Université du Delaware",
+    "es": "Universidad de Delaware"
+   }
+  },
+  "u_812573": {
+   "name": "貝勒大學 Baylor University",
+   "latin": "Baylor University",
+   "state": "TX",
+   "lat": 31.5472,
+   "lon": -97.1139,
+   "us": 90,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://www.baylor.edu/",
+   "i18n": {
+    "ko": "베일러 대학교",
+    "ja": "ベイラー大学",
+    "fr": "Université Baylor",
+    "es": "Universidad Baylor"
+   }
+  },
+  "u_1537303": {
+   "name": "貢薩格大學 Gonzaga University",
+   "latin": "Gonzaga University",
+   "state": "WA",
+   "lat": 47.66721,
+   "lon": -117.40235,
+   "us": 90,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://www.gonzaga.edu/",
+   "i18n": {
+    "ko": "곤자가 대학교",
+    "ja": "ゴンザガ大学",
+    "fr": "Université Gonzaga",
+    "es": "Universidad Gonzaga"
+   }
+  },
+  "u_188370": {
+   "name": "马凯特大学 Marquette University",
+   "latin": "Marquette University",
+   "state": "WI",
+   "lat": 43.03917,
+   "lon": -87.9325,
+   "us": 90,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://www.marquette.edu/",
+   "i18n": {
+    "ko": "마르케트 대학교",
+    "ja": "マーケット大学",
+    "fr": "Université Marquette",
+    "es": "Universidad Marquette"
+   }
+  },
+  "u_2302280": {
+   "name": "德克薩斯基督教大學 Texas Christian University",
+   "latin": "Texas Christian University",
+   "state": "TX",
+   "lat": 32.70961,
+   "lon": -97.36282,
+   "us": 90,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://www.tcu.edu/",
+   "i18n": {
+    "ko": "텍사스 크리스천 대학교",
+    "ja": "テキサス・クリスチャン大学",
+    "fr": "Texas Christian University",
+    "es": "Universidad Cristiana de Texas"
+   }
+  },
+  "u_1048851": {
+   "name": "葉史瓦大學 Yeshiva University",
+   "latin": "Yeshiva University",
+   "state": "NY",
+   "lat": 40.85056,
+   "lon": -73.92972,
+   "us": 90,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.yu.edu/",
+   "i18n": {
+    "ko": "예시바 대학교",
+    "ja": "イェシーバー大学",
+    "fr": "Université Yeshiva",
+    "es": "Universidad Yeshiva"
+   }
+  },
+  "u_168000": {
+   "name": "美利堅大學 American University",
+   "latin": "American University",
+   "state": "DC",
+   "lat": 38.93706,
+   "lon": -77.08692,
+   "us": 95,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://american.edu",
+   "i18n": {
+    "ko": "아메리칸 대학교",
+    "ja": "アメリカン大学",
+    "fr": "American University",
+    "es": "Universidad Americana"
+   }
+  },
+  "u_2140778": {
+   "name": "羅切斯特理工學院 Rochester Institute of Technology",
+   "latin": "Rochester Institute of Technology",
+   "state": "NY",
+   "lat": 43.08444,
+   "lon": -77.675,
+   "us": 95,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.rit.edu/",
+   "i18n": {
+    "ko": "로체스터 공과대학교",
+    "ja": "ロチェスター工科大学",
+    "fr": "Institut de technologie de Rochester",
+    "es": "Instituto de Tecnología de Rochester"
+   }
+  },
+  "u_7382823": {
+   "name": "羅格斯大學肯頓分校 Rutgers University–Camden",
+   "latin": "Rutgers University–Camden",
+   "state": "NJ",
+   "lat": 39.949,
+   "lon": -75.124,
+   "us": 95,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "http://www.rutgers.edu",
+   "i18n": {}
+  },
+  "u_955764": {
+   "name": "伊利諾大學芝加哥分校 University of Illinois Chicago",
+   "latin": "University of Illinois Chicago",
+   "state": "IL",
+   "lat": 41.87189,
+   "lon": -87.64925,
+   "us": 95,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://www.uic.edu/",
+   "i18n": {
+    "ko": "일리노이 대학교 시카고",
+    "ja": "イリノイ大学シカゴ校",
+    "fr": "Université de l'Illinois à Chicago",
+    "es": "Universidad de Illinois en Chicago"
+   }
+  },
+  "u_579968": {
+   "name": "密蘇里大學 University of Missouri",
+   "latin": "University of Missouri",
+   "state": "MO",
+   "lat": 38.9453,
+   "lon": -92.3288,
+   "us": 95,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://missouri.edu/",
+   "i18n": {
+    "ko": "미주리 대학교",
+    "ja": "ミズーリ大学コロンビア校",
+    "fr": "Université du Missouri à Columbia",
+    "es": "Universidad de Misuri"
+   }
+  },
+  "u_540672": {
+   "name": "奧本大學 Auburn University",
+   "latin": "Auburn University",
+   "state": "AL",
+   "lat": 32.60337,
+   "lon": -85.48608,
+   "us": 100,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://auburn.edu",
+   "i18n": {
+    "ko": "오번 대학교",
+    "ja": "オーバーン大学",
+    "fr": "Université d'Auburn",
+    "es": "Universidad de Auburn"
+   }
+  },
+  "u_1805085": {
+   "name": "查普曼大學 Chapman University",
+   "latin": "Chapman University",
+   "state": "CA",
+   "lat": 33.79278,
+   "lon": -117.85139,
+   "us": 100,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://www.chapman.edu/",
+   "i18n": {
+    "ko": "채프먼 대학교",
+    "ja": "チャップマン大学",
+    "fr": "Université Chapman",
+    "es": "Universidad Chapman de Betsabe"
+   }
+  },
+  "u_770544": {
+   "name": "克雷頓大學 Creighton University",
+   "latin": "Creighton University",
+   "state": "NE",
+   "lat": 41.26472,
+   "lon": -95.94611,
+   "us": 100,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "http://www.creighton.edu",
+   "i18n": {
+    "ko": "크레이튼 대학교",
+    "ja": "クレイトン大学",
+    "fr": "Université Creighton",
+    "es": "Universidad Creighton"
+   }
+  },
+  "u_4568893": {
+   "name": "依隆大學 Elon University",
+   "latin": "Elon University",
+   "state": "NC",
+   "lat": 36.10639,
+   "lon": -79.50083,
+   "us": 100,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.elon.edu",
+   "i18n": {
+    "ko": "일론 대학교",
+    "ja": "イーロン大学",
+    "fr": "Université Elon"
+   }
+  },
+  "u_1065809": {
+   "name": "佛羅里達國際大學 Florida International University",
+   "latin": "Florida International University",
+   "state": "FL",
+   "lat": 25.7529,
+   "lon": -80.3732,
+   "us": 100,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "https://www.fiu.edu/",
+   "i18n": {
+    "ko": "플로리다 국제 대학교",
+    "ja": "フロリダ国際大学",
+    "fr": "Université internationale de Floride",
+    "es": "Universidad Internacional de Florida"
+   }
+  },
+  "u_734774": {
+   "name": "聖路易斯大學 Saint Louis University",
+   "latin": "Saint Louis University",
+   "state": "MO",
+   "lat": 38.63639,
+   "lon": -90.23417,
+   "us": 100,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://www.slu.edu/",
+   "i18n": {
+    "ko": "세인트루이스 대학교",
+    "ja": "セントルイス大学",
+    "fr": "Université de Saint-Louis",
+    "es": "Universidad de San Luis"
+   }
+  },
+  "u_182973": {
+   "name": "愛荷華大學 University of Iowa",
+   "latin": "University of Iowa",
+   "state": "IA",
+   "lat": 41.66167,
+   "lon": -91.53639,
+   "us": 100,
+   "town": "",
+   "zone": "America/Chicago",
+   "url": "https://uiowa.edu",
+   "i18n": {
+    "ko": "아이오와 대학교",
+    "ja": "アイオワ大学",
+    "fr": "Université de l'Iowa",
+    "es": "Universidad de Iowa"
+   }
+  },
+  "u_262663": {
+   "name": "聖地牙哥大學 University of San Diego",
+   "latin": "University of San Diego",
+   "state": "CA",
+   "lat": 32.77111,
+   "lon": -117.1875,
+   "us": 100,
+   "town": "",
+   "zone": "America/Los_Angeles",
+   "url": "https://www.sandiego.edu/",
+   "i18n": {
+    "ko": "샌디에이고 대학교",
+    "ja": "サンディエゴ大学",
+    "fr": "Université de San Diego",
+    "es": "Universidad de San Diego"
+   }
+  },
+  "u_500606": {
+   "name": "南佛羅里達大學 University of South Florida",
+   "latin": "University of South Florida",
+   "state": "FL",
+   "lat": 28.06,
+   "lon": -82.41,
+   "us": 100,
+   "town": "",
+   "zone": "America/New_York",
+   "url": "http://www.usf.edu/",
+   "i18n": {
+    "ko": "사우스플로리다 대학교",
+    "ja": "南フロリダ大学",
+    "fr": "Université de Floride du Sud",
+    "es": "Universidad del Sur de Florida"
+   }
+  }
+ }
+}

@@ -1,6 +1,6 @@
 // Assembles src/, data/ and vendor/ into one self-contained HTML file: node build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
-import { addStops } from './tools/add_stops.mjs';
+import { addStops, addCampuses, addSights } from './tools/add_stops.mjs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const b64 = p => readFileSync(new URL(p, import.meta.url)).toString('base64');
 
@@ -18,6 +18,7 @@ for (const [id, city] of Object.entries(more.cities)) {
   if (city.notice) (data.NOTICES ||= {})[id] = city.notice;
 }
 addStops(data, JSON.parse(read('data/east_parks.json')));
+addSights(data, JSON.parse(read('data/city_sights.json')));
 
 // Two original texts name the project's internal code or a map standard; visitors get plain words.
 for (const [o, key, from, to] of [
@@ -63,6 +64,7 @@ data.CLIMATE = Object.fromEntries(rows('data/climate.txt').map(([id, at, place, 
   return [id, { at: at.split(',').map(Number), ...(place && { place }), hi, lo, rain }];
 }));
 data.ZONES = Object.fromEntries(rows('data/timezones.txt').flatMap(([zone, ids]) => ids.split(',').map(id => [id, zone])));
+addCampuses(data, JSON.parse(read('data/universities.json')));
 
 const states = Object.fromEntries(read('data/states.txt').trim().split('\n').filter(l => l[0] !== '#').map(l => {
   const [code, area, ...labels] = l.split('|');

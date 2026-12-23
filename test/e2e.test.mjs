@@ -543,6 +543,50 @@ test('browser', opts, async s => {
       await p.locator('#googleMap .pin.start').click();
       assert.match(await text(p, '#cardTitle'), /洛杉磯/);
     }),
+    s.test('universities: hidden until switched on, then on the map, in search and in the trip', async t => {
+      const p = await open(t, { state: { lang: 'en', started: true } });
+      const pins = () => p.locator('#leafletMap .campus').count(), stops = () => text(p, '#figStops');
+      assert.equal(await pins(), 0);
+      await p.click('#tab-places');
+      assert.equal(await p.locator('[data-type=campus]').count(), 0);
+      await p.fill('#placeSearch', 'Stanford');
+      assert.equal(await p.locator('#placeList [data-pick]').count(), 0);
+      await p.click('#tab-prefs');
+      assert.ok(!await p.isChecked('#uniQs') && !await p.isChecked('#uniUs'));
+      await p.check('#uniQs');
+      assert.equal(await pins(), 200);
+      await p.check('#uniUs');
+      assert.equal(await pins(), 271);
+      await p.click('#tab-places');
+      const before = await stops();
+      await p.locator('#placeList [data-open]', { hasText: 'Stanford University' }).click();
+      assert.match(await text(p, '#card'), /QS World University Rankings 2027: no\. \d+/);
+      assert.doesNotMatch(await text(p, '#card'), /Safety score/);
+      await p.click('#card [data-card=toggle]');
+      assert.equal(+await stops(), +before + 1);
+      assert.match(await p.locator('#dayList').textContent(), /Stanford University/);
+      await p.click('#tab-prefs');
+      await p.uncheck('#uniQs');
+      await p.uncheck('#uniUs');
+      assert.equal(await pins(), 1, 'the one on the trip stays');
+      await p.reload();
+      await p.waitForSelector('.day', { state: 'attached' });
+      assert.match(await p.locator('#dayList').textContent(), /Stanford University/);
+    }),
+    s.test('city sights: found by name, listed in the city and marked on the map', async t => {
+      const p = await open(t, { state: { lang: 'en', started: true } });
+      await p.click('#tab-places');
+      await p.fill('#placeSearch', 'bay aquarium');
+      await p.locator('[data-see]', { hasText: 'Monterey Bay Aquarium' }).click();
+      assert.match(await text(p, '#cardTitle'), /^Monterey Bay Aquarium$/);
+      await p.waitForFunction(() => +document.getElementById('zoomLevel').textContent >= 10 && document.querySelectorAll('#leafletMap .spot.sight').length);
+      assert.ok(await p.locator('#leafletMap .spot.sight').count() >= 3);
+      await p.click('#card [data-card=back]');
+      assert.ok(await p.locator('#card [data-sight]').count() >= 8);
+      await p.locator('#card [data-section=sights] summary').click();
+      await p.locator('#card [data-section=sights] [data-sight]').first().click();
+      assert.match(await text(p, '#card'), /City sight in Monterey/);
+    }),
     s.test('Google: switching keeps the view, and a refused key falls back to Esri', async t => {
       const p = await open(t, { google: true });
       await fly(p, 'paris');

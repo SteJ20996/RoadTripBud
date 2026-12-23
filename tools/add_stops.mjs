@@ -20,3 +20,25 @@ export function addStops(data, more) {
   for (const [r, n] of before) r.label = r.label.replace(`(${n} 站)`, `(${inPreset(r)} 站)`);
   return data;
 }
+
+// Universities are stops too, so that a trip can go there, but they are listed only for those who ask for them.
+export function addCampuses(data, uni) {
+  for (const [id, u] of Object.entries(uni.list)) {
+    if (data.POIS[id]) throw new Error(`${id} already exists`);
+    const { zone, ...rest } = u;
+    data.POIS[id] = { id, type: 'campus', ...rest, checked: uni.checked };
+    if (data.ZONES) data.ZONES[id] = zone;
+  }
+  data.UNI_LISTS = uni.lists;
+  return data;
+}
+
+// More to see in each city, after the sights that were researched one by one.
+export function addSights(data, more) {
+  for (const [id, list] of Object.entries(more.cities)) {
+    if (!data.POIS[id]) throw new Error(`city_sights.json: unknown stop ${id}`);
+    data.CITY_ATTRACTIONS[id] = [...(data.CITY_ATTRACTIONS[id] || []),
+      ...list.map((s, i) => ({ id: `see_${id}_${i + 1}`, brief: true, ...s, checked: more.checked }))];
+  }
+  return data;
+}

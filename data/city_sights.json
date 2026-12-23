@@ -1,0 +1,572 @@
+{
+ "checked": "2026-12-23",
+ "note": "Places come from Wikivoyage (CC BY-SA 4.0, dump of 2026-12-01) and Wikidata (CC0). Entries with sources were checked against those pages on the date above; the others were not, and say so on their card.",
+ "cities": {
+  "boise": [
+   {
+    "name": "舊愛達荷州立監獄 Old Idaho Penitentiary",
+    "lat": 43.6028,
+    "lon": -116.162,
+    "kind": "museum",
+    "why": "走進舊州立監獄的牢房與單獨禁閉室，了解囚犯生活與傳說中的鬧鬼故事，與植物園相鄰，可一起安排。",
+    "url": "https://history.idaho.gov/oldpen/",
+    "note": "最後入場 16:00；非夏季中午 12:00 才開門",
+    "sources": [
+     {
+      "title": "Old Idaho Penitentiary – Idaho State Historical Society",
+      "url": "https://history.idaho.gov/oldpen/"
+     }
+    ],
+    "i18n": {
+     "es": "Penitenciaría del estado de Old Idaho"
+    }
+   },
+   {
+    "name": "世界猛禽中心 World Center for Birds of Prey",
+    "lat": 43.517,
+    "lon": -116.256,
+    "kind": "family",
+    "why": "近距離看鷹、鵰、隼等各種猛禽，並有每日解說活動；位在市區南方丘陵上，適合帶孩子來。",
+    "url": "https://peregrinefund.org/visit",
+    "note": "非夏季週一休館；12–2 月最後入場 15:15",
+    "sources": [
+     {
+      "title": "The World Center for Birds of Prey – The Peregrine Fund",
+      "url": "https://peregrinefund.org/visit"
+     }
+    ]
+   },
+   {
+    "name": "桌岩山 Table Rock",
+    "lat": 43.5949,
+    "lon": -116.143,
+    "kind": "view",
+    "why": "市區上方的平頂山丘，可開車或步行上去，俯瞰整座城市與河谷；坡上有時看得到鹿群。"
+   },
+   {
+    "name": "愛達荷州議會大廈 Idaho State Capitol",
+    "lat": 43.6177,
+    "lon": -116.19961,
+    "kind": "landmark",
+    "why": "市中心的州議會大廈，2010 年完成大整修後重新開放；台階下有一口鐘，遊客可以自己敲響。",
+    "url": "https://capitolcommission.idaho.gov/",
+    "i18n": {
+     "ja": "アイダホ州会議事堂",
+     "fr": "capitole de l'État d'Idaho",
+     "es": "Capitolio del Estado de Idaho"
+    }
+   },
+   {
+    "name": "巴斯克博物館 Basque Museum & Cultural Center",
+    "lat": 43.61381,
+    "lon": -116.2027,
+    "kind": "museum",
+    "why": "博伊西是巴斯克本土以外最大的巴斯克人聚居地之一；館內講移民故事，外面的巴斯克街區有酒吧可坐。",
+    "url": "https://basquemuseum.eus/",
+    "note": "週日、週一休館",
+    "sources": [
+     {
+      "title": "Hours and Admission – Basque Museum & Cultural Center",
+      "url": "https://basquemuseum.eus/visit/admissionshours"
+     }
+    ]
+   },
+   {
+    "name": "愛達荷植物園 Idaho Botanical Garden",
+    "lat": 43.60137,
+    "lon": -116.16211,
+    "kind": "nature",
+    "why": "舊監獄旁的安靜花園，四季花木與步道適合散步；12 月整座園區會掛上節慶燈飾。",
+    "url": "https://idahobotanicalgarden.org/"
+   },
+   {
+    "name": "博伊西動物園 Zoo Boise",
+    "lat": 43.6078,
+    "lon": -116.2027,
+    "kind": "family",
+    "why": "位在朱莉亞戴維斯公園內，有 80 多種、200 多隻動物，並以莫三比克戈龍戈薩國家公園為主題設展區。",
+    "url": "https://zooboise.org/",
+    "note": "感恩節、耶誕節與元旦休園",
+    "sources": [
+     {
+      "title": "Hours & Pricing – Zoo Boise",
+      "url": "https://www.zooboise.org/tickets"
+     }
+    ]
+   },
+   {
+    "name": "巴伯公園與博伊西河漂流 Barber Park",
+    "lat": 43.56742,
+    "lon": -116.13594,
+    "kind": "nature",
+    "why": "夏天坐橡皮艇漂流博伊西河的起點，是當地人的消暑傳統；河岸可見鹿、白頭海鵰與鱒魚。",
+    "url": "https://adacounty.id.gov/parksandwaterways/parks-open-space-and-trails/barber-park/"
+   },
+   {
+    "name": "愛達荷安妮法蘭克人權紀念園 Idaho Anne Frank Human Rights Memorial",
+    "lat": 43.60984,
+    "lon": -116.20868,
+    "kind": "landmark",
+    "why": "河邊小公園裡有安妮法蘭克銅像、倒影池與流水，牆上刻著人權名言，適合靜靜走一圈。",
+    "url": "https://wassmuthcenter.org/",
+    "i18n": {
+     "ja": "アンネ・フランク人権記念碑"
+    }
+   }
+  ],
+  "bozeman": [
+   {
+    "name": "洛磯山脈博物館 Museum of the Rockies",
+    "lat": 45.6647,
+    "lon": -111.05,
+    "kind": "museum",
+    "why": "以大量化石收藏聞名，藏品超過 30 萬件，並有 12 公尺圓頂的天象館；是進黃石前認識這片土地的好地方。",
+    "url": "https://museumoftherockies.org/",
+    "note": "每日開館；耶誕節與元旦休館",
+    "sources": [
+     {
+      "title": "Plan Your Visit – Museum of the Rockies",
+      "url": "https://museumoftherockies.org/visit"
+     },
+     {
+      "title": "Taylor Planetarium – Museum of the Rockies",
+      "url": "https://museumoftherockies.org/planetarium"
+     }
+    ],
+    "i18n": {
+     "ja": "モンタナ州立大学ロッキー博物館",
+     "fr": "Museum of the Rockies",
+     "es": "Museo de las Rocosas"
+    }
+   },
+   {
+    "name": "美國電腦與機器人博物館 American Computer & Robotics Museum",
+    "lat": 45.67861,
+    "lon": -111.04083,
+    "kind": "museum",
+    "why": "從算盤一路看到筆記型電腦與電玩主機，說明計算技術怎麼走到今天；館小但內容密集，科技迷會喜歡。",
+    "url": "https://acrmuseum.org/",
+    "note": "週一休館",
+    "sources": [
+     {
+      "title": "Plan Your Visit – American Computer & Robotics Museum",
+      "url": "https://www.acrmuseum.org/plan-your-visit"
+     }
+    ],
+    "i18n": {
+     "ja": "米国コンピュータ・ロボット博物館"
+    }
+   },
+   {
+    "name": "博茲曼溫泉 Bozeman Hot Springs",
+    "lat": 45.65943,
+    "lon": -111.18912,
+    "kind": "nature",
+    "why": "天然溫泉分成 9 座池子，水溫約 15 到 41 度，另有乾、濕蒸氣室，適合滑雪或健行後泡一下。",
+    "url": "https://bozemanhotsprings.co/",
+    "sources": [
+     {
+      "title": "Bozeman Hot Springs – Visit Montana",
+      "url": "https://www.visitmt.com/listings/general/hot-springs-pool/bozeman-hot-springs"
+     }
+    ]
+   },
+   {
+    "name": "加拉廷歷史博物館 Gallatin History Museum",
+    "lat": 45.67952,
+    "lon": -111.04223,
+    "kind": "museum",
+    "why": "設在舊郡監獄建築內，由地方歷史學會經營，講述博茲曼與加拉廷河谷的拓荒史，就在主街上。",
+    "url": "https://www.gallatinhistorymuseum.org/"
+   },
+   {
+    "name": "布里傑滑雪場 Bridger Bowl",
+    "lat": 45.81735,
+    "lon": -110.89661,
+    "kind": "nature",
+    "why": "約 2,000 英畝滑雪地形、最高約 2,700 公尺，以中高級雪道為主，山脊「The Ridge」要自己走上去。",
+    "url": "https://bridgerbowl.com/",
+    "note": "雪季大致為 12 月至 4 月",
+    "sources": [
+     {
+      "title": "Bozeman – Wikivoyage",
+      "url": "https://en.wikivoyage.org/wiki/Bozeman"
+     }
+    ]
+   },
+   {
+    "name": "艾默生藝術文化中心 Emerson Center for the Arts & Culture",
+    "lat": 45.67791,
+    "lon": -111.04041,
+    "kind": "area",
+    "why": "市中心的藝術聚點，有展覽、工作室課程與音樂會，活動全年不斷；出發前可先看當週節目。",
+    "url": "https://www.theemerson.org/"
+   },
+   {
+    "name": "博茲曼兒童博物館 Children's Museum of Bozeman",
+    "lat": 45.67718,
+    "lon": -111.03841,
+    "kind": "family",
+    "why": "給學步兒到小學高年級的動手玩展覽，天氣不好時很好用，就在市中心，大人也會玩得起勁。",
+    "url": "https://www.cmbozeman.org/"
+   }
+  ],
+  "abq": [
+   {
+    "name": "岩畫國家紀念區 Petroglyph National Monument",
+    "lat": 35.13886,
+    "lon": -106.71131,
+    "kind": "landmark",
+    "why": "城西的國家公園單位，保存大量狀況良好的古代岩刻；可走 Boca Negra 峽谷的步道近看石頭上的圖案。",
+    "url": "https://www.nps.gov/petr/",
+    "note": "Boca Negra 峽谷 16:00 後不再放行",
+    "sources": [
+     {
+      "title": "Operating Hours & Seasons – Petroglyph National Monument",
+      "url": "https://www.nps.gov/petr/planyourvisit/hours.htm"
+     },
+     {
+      "title": "Boca Negra Canyon – City of Albuquerque",
+      "url": "https://www.cabq.gov/parksandrecreation/open-space/lands/boca-negra-canyon"
+     }
+    ],
+    "i18n": {
+     "ko": "페트로그립국립기념물",
+     "ja": "ペトログリフ国定公園",
+     "fr": "monument national de Petroglyph",
+     "es": "Monumento Nacional de los Petroglifos"
+    }
+   },
+   {
+    "name": "安德森－阿布魯佐國際熱氣球博物館 Anderson-Abruzzo International Balloon Museum",
+    "lat": 35.1898,
+    "lon": -106.598,
+    "kind": "museum",
+    "why": "俯瞰熱氣球節升空場，展出歷史熱氣球與飛船器材、名家收藏；沒趕上熱氣球節也能看懂這座城市的飛行史。",
+    "url": "https://balloonmuseum.com/",
+    "note": "週一休館",
+    "sources": [
+     {
+      "title": "Museum Admissions – Balloon Museum",
+      "url": "https://balloonmuseum.com/admissions/"
+     },
+     {
+      "title": "Anderson-Abruzzo Albuquerque International Balloon Museum – Visit Albuquerque",
+      "url": "https://www.visitalbuquerque.org/listing/anderson-abruzzo-albuquerque-international-balloon-museum/2679/"
+     }
+    ],
+    "i18n": {
+     "ja": "熱気球飛行場"
+    }
+   },
+   {
+    "name": "國家核子科學與歷史博物館 National Museum of Nuclear Science & History",
+    "lat": 35.066,
+    "lon": -106.534,
+    "kind": "museum",
+    "why": "從小男孩、胖子原子彈複製品談到軍備管制與核能應用；戶外停放可掛核彈的飛機、火箭與飛彈。",
+    "url": "https://www.nuclearmuseum.org/",
+    "i18n": {
+     "ja": "国立原子力博物館",
+     "es": "Museo Nacional de Ciencia e Historia Nuclear"
+    }
+   },
+   {
+    "name": "新墨西哥自然史與科學博物館 New Mexico Museum of Natural History & Science",
+    "lat": 35.0981,
+    "lon": -106.665,
+    "kind": "family",
+    "why": "整廳的大型恐龍骨架，中庭立著暴龍；另有天文展區、天象館，以及在本地誕生的個人電腦故事。",
+    "url": "https://www.nmnaturalhistory.dca.nm.gov/",
+    "note": "週二休館；2026 年春整修後重新開放",
+    "sources": [
+     {
+      "title": "New Mexico Museum of Natural History & Science",
+      "url": "https://www.nmnaturalhistory.dca.nm.gov/"
+     },
+     {
+      "title": "New Mexico Museum of Natural History and Science to reopen this weekend – KOB",
+      "url": "https://www.kob.com/news/top-news/new-mexico-museum-of-natural-history-and-science-to-reopen-this-weekend/"
+     }
+    ],
+    "i18n": {
+     "ja": "ニューメキシコ自然史・科学博物館",
+     "fr": "musée d'histoire naturelle et des sciences du Nouveau-Mexique"
+    }
+   },
+   {
+    "name": "生物公園植物園 ABQ BioPark Botanic Garden",
+    "lat": 35.0933,
+    "lon": -106.681,
+    "kind": "family",
+    "why": "高地沙漠植物、日本庭園與錦鯉池、昆蟲館和農場小動物；兒童「幻想花園」把人縮成蟲子大小，隔壁就是水族館。",
+    "url": "https://www.cabq.gov/artsculture/biopark/garden",
+    "i18n": {
+     "es": "Jardín botánico de Río Grande"
+    }
+   },
+   {
+    "name": "印第安普韋布洛文化中心 Indian Pueblo Cultural Center",
+    "lat": 35.1105,
+    "lon": -106.659,
+    "kind": "museum",
+    "why": "由新墨西哥 19 個普韋布洛族群共同經營，中庭固定有傳統舞蹈表演，館內有小型文化展、藝廊與餐廳。",
+    "url": "https://indianpueblo.org/",
+    "i18n": {
+     "ja": "プエブロインディアン文化センター"
+    }
+   },
+   {
+    "name": "格蘭河自然中心州立公園 Rio Grande Nature Center State Park",
+    "lat": 35.13083,
+    "lon": -106.67944,
+    "kind": "nature",
+    "why": "沿步道穿過河岸白楊樹林與池塘濕地，是市區裡賞鳥的好地方；遊客中心可隔窗看水鳥，適合輕鬆散步。",
+    "url": "http://www.emnrd.state.nm.us/spd/riograndenaturecenterstatepark.html",
+    "i18n": {
+     "fr": "Rio Grande Nature Center State Park",
+     "es": "Rio Grande Nature Center State Park"
+    }
+   }
+  ],
+  "anchorage": [
+   {
+    "name": "阿拉斯加原住民文化中心 Alaska Native Heritage Center",
+    "lat": 61.2328,
+    "lon": -149.717,
+    "kind": "museum",
+    "why": "舞台上有原住民舞蹈，繞湖步道旁重建各族傳統屋舍，由族人現場示範生活技藝；館內看得到皮艇與烏盧刀。",
+    "url": "https://www.alaskanative.net/",
+    "note": "2026 年旺季為 5/10–9/13，冬季開放有限",
+    "sources": [
+     {
+      "title": "Frequently Asked Questions – Alaska Native Heritage Center",
+      "url": "https://www.alaskanative.net/frequently-asked-questions/"
+     },
+     {
+      "title": "Visit – Alaska Native Heritage Center",
+      "url": "https://alaskanative.net/visit"
+     }
+    ],
+    "i18n": {
+     "fr": "Alaska Native Heritage Center"
+    }
+   },
+   {
+    "name": "阿拉斯加野生動物保育中心 Alaska Wildlife Conservation Center",
+    "lat": 60.8215,
+    "lon": -148.9844,
+    "kind": "nature",
+    "why": "收容受傷與失親的動物，可開車或步行繞 2.5 公里環道，近看棕熊、麝牛、馴鹿、狼與森林野牛。",
+    "url": "https://alaskawildlife.org/",
+    "note": "全年開放、冬季時段縮短；感恩節、耶誕與元旦休園",
+    "sources": [
+     {
+      "title": "Visit – Alaska Wildlife Conservation Center",
+      "url": "https://alaskawildlife.org/visit/"
+     },
+     {
+      "title": "Alaska Wildlife Conservation Center – Travel Alaska",
+      "url": "https://www.travelalaska.com/node/116061"
+     }
+    ]
+   },
+   {
+    "name": "阿列斯卡度假村與空中纜車 Alyeska Resort",
+    "lat": 60.9705,
+    "lon": -149.098,
+    "kind": "view",
+    "why": "位於葛德伍德的阿拉斯加最大高山滑雪場，夏天可搭空中纜車上山看景，冬天以雪量大、地形多樣聞名。",
+    "url": "https://www.alyeskaresort.com/",
+    "note": "換季期間纜車會停駛，出發前查營運日",
+    "sources": [
+     {
+      "title": "Tram Closing Day – Alyeska Resort",
+      "url": "https://www.alyeskaresort.com/?p=29773"
+     },
+     {
+      "title": "Aerial Tram – Alyeska Resort",
+      "url": "https://shop.alyeskaresort.com/aerial-tram"
+     }
+    ]
+   },
+   {
+    "name": "阿拉斯加航空博物館 Alaska Aviation Museum",
+    "lat": 61.1778,
+    "lon": -149.971,
+    "kind": "museum",
+    "why": "就在胡德湖水上飛機基地旁，四座機庫陳列老飛機，可看志工修復 P-40 戰機，並上塔台看水上飛機起降。",
+    "url": "https://alaskaairmuseum.org/",
+    "sources": [
+     {
+      "title": "Alaska Aviation Museum",
+      "url": "https://alaskaairmuseum.org/"
+     }
+    ],
+    "i18n": {
+     "ja": "アラスカ航空機遺産博物館"
+    }
+   },
+   {
+    "name": "阿拉斯加動物園 Alaska Zoo",
+    "lat": 61.1248,
+    "lon": -149.792,
+    "kind": "family",
+    "why": "離市中心約 20 分鐘的小型動物園，專收北方動物：北極熊、棕熊、駝鹿、麝牛與白頭海鵰，部分是傷後救援。",
+    "url": "https://www.alaskazoo.org/",
+    "i18n": {
+     "ja": "アラスカ動物園",
+     "fr": "Alaska Zoo",
+     "es": "Zoológico de Alaska"
+    }
+   }
+  ],
+  "monterey": [
+   {
+    "name": "蒙特雷灣水族館 Monterey Bay Aquarium",
+    "lat": 36.61825,
+    "lon": -121.90148,
+    "kind": "family",
+    "why": "三層樓高的巨藻林水槽、鮪魚與翻車魚迴游的百萬加侖大洋槽，還有頭頂繞圈的沙丁魚群與救援海獺。",
+    "url": "https://www.montereybayaquarium.org/",
+    "book": "must",
+    "sources": [
+     {
+      "title": "Monterey Bay Aquarium: The Complete Visitor Guide – Highway 1 Road Trip",
+      "url": "https://highway1roadtrip.com/?p=150128"
+     },
+     {
+      "title": "Monterey Bay Aquarium – The Better Vacation",
+      "url": "https://thebettervacation.com/monterey-bay-aquarium/"
+     }
+    ],
+    "i18n": {
+     "ko": "몬터레이 베이 수족관",
+     "ja": "モントレー湾水族館",
+     "fr": "aquarium de la baie de Monterey",
+     "es": "acuario de la bahía de Monterrey"
+    }
+   },
+   {
+    "name": "羅伯斯角州立自然保護區 Point Lobos State Natural Reserve",
+    "lat": 36.5171,
+    "lon": -121.943,
+    "kind": "nature",
+    "why": "岬角步道串起岩岸、小海灣與巨藻林，可賞鳥、看海豹，早春有機會見到新生小海豹；也可浮潛與潛水。",
+    "url": "https://www.parks.ca.gov/?page_id=571",
+    "note": "最後入場 16:30；園內僅約 150 個車位，常客滿",
+    "sources": [
+     {
+      "title": "Point Lobos State Natural Reserve – California State Parks",
+      "url": "https://www.parks.ca.gov/?page_id=571"
+     },
+     {
+      "title": "Info – Point Lobos Foundation",
+      "url": "https://www.pointlobos.org/info/"
+     }
+    ],
+    "i18n": {
+     "fr": "réserve d'État de Point Lobos"
+    }
+   },
+   {
+    "name": "17 哩路 17-Mile Drive",
+    "lat": 36.5848,
+    "lon": -121.9651,
+    "kind": "view",
+    "why": "從太平洋叢林鎮穿過圓石灘社區的付費景觀公路，沿途停靠點可看孤柏、海岸岩礁與圓石灘高爾夫會館。",
+    "url": "https://www.pebblebeach.com/17-mile-drive/",
+    "i18n": {
+     "ja": "17マイル・ドライブ",
+     "fr": "17-Mile Drive",
+     "es": "17-Mile Drive"
+    }
+   },
+   {
+    "name": "卡梅爾傳教所 Carmel Mission Basilica",
+    "lat": 36.5428,
+    "lon": -121.919,
+    "kind": "landmark",
+    "why": "1771 年創立的西班牙傳教所，曾是加州傳教體系總部，塞拉神父安葬於此；可自助參觀教堂、老建築與小博物館。",
+    "url": "https://carmelmission.org/",
+    "note": "週一、週二休館；彌撒或婚禮時教堂限制參觀",
+    "sources": [
+     {
+      "title": "Visit – Carmel Mission Basilica",
+      "url": "https://carmelmission.org/visit"
+     },
+     {
+      "title": "Plan Your Visit – Carmel Mission",
+      "url": "https://carmelmission.org/plan-your-visit/"
+     }
+    ],
+    "i18n": {
+     "ko": "미션 산 카를로스 보로메오 데 카르멜로",
+     "fr": "Mission San Carlos Borromeo",
+     "es": "Misión de San Carlos Borromeo de Carmelo"
+    }
+   },
+   {
+    "name": "比克斯比溪大橋 Bixby Bridge",
+    "lat": 36.3714,
+    "lon": -121.9019,
+    "kind": "landmark",
+    "why": "1933 年完工的混凝土拱橋，跨在大蘇爾海岸的深谷上，是沿一號公路南下的經典畫面，適合行車經過時欣賞。",
+    "note": "2026 年 8 月起一年內橋兩側路邊禁停",
+    "sources": [
+     {
+      "title": "No Parking signage installed at Bixby Bridge – Monterey County Now",
+      "url": "https://www.montereycountynow.com/blogs/news_blog/no-parking-signage-installed-at-bixby-bridge/article_dcb0369c-e1ff-4527-9702-3f4ae1e142e9.html"
+     },
+     {
+      "title": "No Parking signs to appear near Bixby Bridge – KSBY",
+      "url": "https://www.ksby.com/news/california-news/no-parking-signs-to-appear-near-bixby-bridge-in-big-sur-due-to-increased-tourism"
+     }
+    ],
+    "i18n": {
+     "fr": "Bixby Creek Bridge"
+    }
+   },
+   {
+    "name": "阿西洛馬州立海灘 Asilomar State Beach",
+    "lat": 36.6257,
+    "lon": -121.9393,
+    "kind": "beach",
+    "why": "約 1.6 公里長的沙灘與岩岸小灣，退潮時可看潮池；對面木棧道穿過復育中的沙丘。海水冰冷，不適合游泳。",
+    "url": "http://www.parks.ca.gov/?page_id=566",
+    "i18n": {
+     "ja": "アシロマ",
+     "fr": "Asilomar State Beach",
+     "es": "Asilomar State Beach"
+    }
+   },
+   {
+    "name": "加拉帕塔州立公園 Garrapata State Park",
+    "lat": 36.47,
+    "lon": -121.9,
+    "kind": "nature",
+    "why": "兩英里海岸線，短坡爬上約 15 公尺高處就能眺望太平洋，常見海獅、港海豹與海獺，另有步道通往紅木林。",
+    "url": "https://www.parks.ca.gov/?page_id=579",
+    "i18n": {
+     "fr": "Parc d'État de Garrapata"
+    }
+   },
+   {
+    "name": "蒙特雷州立歷史公園 Monterey State Historic Park",
+    "lat": 36.5997,
+    "lon": -121.8936,
+    "kind": "area",
+    "why": "漫步 19 世紀老城區，從漁人碼頭旁的海關大樓廣場出發，跟著地上黃色標記走訪土磚老屋與百年花園。",
+    "url": "https://www.parks.ca.gov/?page_id=575"
+   },
+   {
+    "name": "太平洋叢林自然史博物館 Pacific Grove Museum of Natural History",
+    "lat": 36.62183,
+    "lon": -121.91714,
+    "kind": "family",
+    "why": "介紹蒙特雷灣一帶的動植物與地質，許多展示專為孩子設計，適合搭配附近海岸散步，當作半天的親子行程。",
+    "url": "https://www.pgmuseum.org/"
+   }
+  ]
+ }
+}
