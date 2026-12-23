@@ -297,13 +297,22 @@ function createCore(DATA) {
     return preset.ids ? [...preset.ids] : poisInStates(preset.states).map(p => p.id);
   }
 
-  // opts: { origin, activeStates, safetyWeight, mixPct, flexPct }
+  // Places for a trip that starts somewhere new, nearest first. Those across the water count
+  // only when too few can be reached by road.
+  function nearbyIds(originId) {
+    const near = Object.values(POIS).filter(p => p.id !== originId)
+      .map(p => ({ id: p.id, d: straightMiles(POIS[originId], p) })).filter(x => x.d < 700).sort((a, b) => a.d - b.d);
+    const byRoad = near.filter(x => !seaLegType(originId, x.id));
+    return (byRoad.length >= 4 ? byRoad : near).slice(0, 40).map(x => x.id);
+  }
+
+  // opts: { origin, activeStates or pool (ids), safetyWeight, mixPct, flexPct }
   function autoSelect(opts) {
     const origin = POIS[opts.origin];
     const rank = p => straightMiles(origin, p) * ROAD_FACTOR
       - (opts.safetyWeight / 100) * (p.safety - 60) * 18
       - (CITY_MICRO[p.id] ? 180 : 0);
-    const pool = poisInStates(opts.activeStates).filter(p => p.id !== opts.origin)
+    const pool = (opts.pool ? opts.pool.map(id => POIS[id]) : poisInStates(opts.activeStates)).filter(p => p.id !== opts.origin)
       .map(p => ({ p, r: rank(p) })).sort((x, y) => x.r - y.r).map(x => x.p);
     const cities = pool.filter(p => p.type === 'city'), parks = pool.filter(p => p.type === 'park');
     const total = pool.length;
@@ -311,7 +320,7 @@ function createCore(DATA) {
 
     const flex = Math.max(0, Math.min(1, (opts.flexPct - 100) / 200));
     const min = Math.min(total, 5);
-    const max = opts.activeStates.length ? total : Math.min(total, Math.max(24, Math.round(total * 0.45)));
+    const max = opts.pool || opts.activeStates.length ? total : Math.min(total, Math.max(24, Math.round(total * 0.45)));
     const target = opts.flexPct >= 300 ? total : Math.round(min + flex * (max - min));
 
     const wantCities = Math.round(target * opts.mixPct / 100);
@@ -335,6 +344,6 @@ function createCore(DATA) {
   return {
     REGION_PRESETS, continentOf, countryOf, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
     legInfo, corridor, roadPath, slicePath, seaPaths, optimizeLoop, buildItinerary, poisInStates,
-    presetStops, autoSelect, scoreTier
+    presetStops, nearbyIds, autoSelect, scoreTier
   };
 }

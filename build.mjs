@@ -1,5 +1,5 @@
 // Assembles src/, data/ and vendor/ into one self-contained HTML file: node build.mjs
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const b64 = p => readFileSync(new URL(p, import.meta.url)).toString('base64');
 
@@ -17,6 +17,23 @@ for (const [id, city] of Object.entries(more.cities)) {
   if (city.notice) (data.NOTICES ||= {})[id] = city.notice;
 }
 
+// Two original texts name the project's internal code or a map standard; visitors get plain words.
+for (const [o, key, from, to] of [
+  [data.CITY_MICRO.shanghai.zones[0], 'note', 'Google 路圖有 GCJ-02 偏移，SJRT01 已自動校正', 'Google 路圖在中國大陸會偏移，本站已自動校正'],
+  [data.POIS.beijing, 'summary', 'Google 地圖中國大陸路網採用 GCJ-02 偏移且更新滯後', 'Google 地圖在中國大陸的道路位置會偏移，更新也較慢'],
+]) {
+  if (!o[key].includes(from)) throw new Error(`text to reword not found: ${from}`);
+  o[key] = o[key].replace(from, to);
+}
+
+// Park guides and campgrounds. Stations with neither simply show no park section.
+data.GUIDES = JSON.parse(read('data/parks.json')).parks;
+for (const [id, city] of Object.entries(JSON.parse(read('data/rv_cities.json')).cities)) {
+  if (data.GUIDES[id]) throw new Error(`${id} has both a park guide and a city RV guide`);
+  data.GUIDES[id] = city;
+}
+data.US_CAMPS = JSON.parse(read('data/campgrounds_us.json'));
+
 const names = {};
 for (const line of read('data/names_extra.txt').split('\n')) {
   if (!line || line.startsWith('#')) continue;
@@ -28,6 +45,11 @@ for (const line of read('data/names_extra.txt').split('\n')) {
   names[id] = { ko, ja, ...(fr && { fr }), ...(es && { es }) };
 }
 
+const states = Object.fromEntries(read('data/states.txt').trim().split('\n').filter(l => l[0] !== '#').map(l => {
+  const [code, area, ...labels] = l.split('|');
+  return [code, { area, names: labels }];
+}));
+
 const font = (file, range) => `@font-face{font-family:Overpass;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,${b64(`vendor/overpass/${file}`)}) format("woff2");unicode-range:${range}}`;
 // U+00B7 is left to the system font: Overpass draws the middle dot too small for Korean text.
 const fonts = font('overpass-latin-wght-normal.woff2', 'U+0000-00B6,U+00B8-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212') +
@@ -37,11 +59,10 @@ const leafletCss = read('vendor/leaflet/leaflet.css').replace(/background-image:
 
 const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
 const script = code => `<script>\n${code.replace(/<\/script/gi, '<\\/script')}\n</script>`;
-const app = `(() => {\n'use strict';\nconst DATA = ${json(data)};\nconst EXTRA_NAMES = ${json(names)};\nconst T2S = ${read('data/t2s_chars.json').trim()};\n${read('src/core.js')}\n${read('src/i18n.js')}\n${read('src/app.js')}\n})();`;
+const app = `(() => {\n'use strict';\nconst DATA = ${json(data)};\nconst EXTRA_NAMES = ${json(names)};\nconst STATES = ${json(states)};\nconst T2S = ${read('data/t2s_chars.json').trim()};\n${read('src/core.js')}\n${read('src/i18n.js')}\n${read('src/app.js')}\n})();`;
 
 const html = read('src/index.html')
   .replace('<!-- build:styles -->', () => `<style>\n${leafletCss}\n${fonts}\n${read('src/style.css')}</style>`)
   .replace('<!-- build:scripts -->', () => `${script(read('vendor/leaflet/leaflet.js').replace(/\/\/# sourceMappingURL.*/, ''))}\n${script(app)}`);
-mkdirSync(new URL('dist/', import.meta.url), { recursive: true });
-writeFileSync(new URL('dist/sjrt01_google_maps.html', import.meta.url), html);
-console.log(`dist/sjrt01_google_maps.html  ${(html.length / 1024).toFixed(0)} KB`);
+writeFileSync(new URL('index.html', import.meta.url), html); // the site root is the app itself
+console.log(`index.html  ${(html.length / 1024).toFixed(0)} KB`);

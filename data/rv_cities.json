@@ -1,0 +1,4349 @@
+{
+ "note": "RV and motorhome sites near cities, with local driving and parking rules. See README.",
+ "cities": {
+  "adelaide": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Adelaide Caravan Park",
+     "lat": -34.90855,
+     "lon": 138.61488,
+     "rv": true,
+     "hookups": true,
+     "reserve": "從官網預約，離市中心約 2 公里。碎石供電營位大小從 5 到 15 公尺不等，預約時報上車長。",
+     "bookUrl": "https://aspengroup.com.au/holidays/holiday-parks/adelaide-caravan",
+     "url": "https://aspengroup.com.au/holidays/holiday-parks/adelaide-caravan"
+    },
+    {
+     "name": "Discovery Parks – West Beach Parks",
+     "lat": -34.95019,
+     "lon": 138.50496,
+     "rv": true,
+     "rvMaxM": 7.3,
+     "hookups": true,
+     "dump": true,
+     "reserve": "官網線上預約，更長的車要訂 Double Site。離市中心約 9 公里，營地門口有公車站。",
+     "bookUrl": "https://www.discoveryholidayparks.com.au/caravan-parks/south-australia/adelaide/west-beach-parks",
+     "url": "https://www.discoveryholidayparks.com.au/caravan-parks/south-australia/adelaide/west-beach-parks"
+    },
+    {
+     "name": "Levi Adelaide Holiday Park",
+     "lat": -34.89037,
+     "lon": 138.62632,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "reserve": "從 G'day Parks 官網預約，在 Torrens 河邊，開車幾分鐘到市中心。大型車可停，預約時先告知車長。",
+     "bookUrl": "https://gdayparks.com.au/parks/south-australia/adelaide/levi-adelaide-holiday-park",
+     "url": "https://gdayparks.com.au/parks/south-australia/adelaide/levi-adelaide-holiday-park"
+    }
+   ],
+   "rules": [
+    {
+     "name": "車內過夜（機場與西側）",
+     "note": "West Torrens：道路、公共停車場、保留地都不能露營或過夜，睡在車上也算，可能被罰。",
+     "url": "https://www.westtorrens.sa.gov.au/Services/Parking-in-West-Torrens/Parking-controls-and-zones"
+    },
+    {
+     "name": "大型車路邊停車",
+     "note": "West Torrens：車長超過 7.5 公尺或車重 4.5 噸以上，在建成區最多停 1 小時。",
+     "url": "https://www.westtorrens.sa.gov.au/Services/Parking-in-West-Torrens/Parking-controls-and-zones"
+    },
+    {
+     "name": "市區露營",
+     "note": "City of Adelaide：在市議會土地或道路上違規搭帳或露營，罰款 A$312。",
+     "url": "https://meetings.cityofadelaide.com.au/documents/s22921/Attachment%20A%20for%20By-Law%20Implementation%20Report.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Aspen: Adelaide Caravan Park",
+     "url": "https://aspengroup.com.au/holidays/holiday-parks/adelaide-caravan"
+    },
+    {
+     "title": "Aspen: Powered sites",
+     "url": "https://aspengroup.com.au/holidays/holiday-parks/adelaide-caravan/powered-sites"
+    },
+    {
+     "title": "Discovery Parks – West Beach Parks",
+     "url": "https://www.discoveryholidayparks.com.au/caravan-parks/south-australia/adelaide/west-beach-parks"
+    },
+    {
+     "title": "G'day Parks: Levi Adelaide Holiday Park",
+     "url": "https://gdayparks.com.au/parks/south-australia/adelaide/levi-adelaide-holiday-park"
+    },
+    {
+     "title": "City of West Torrens: Parking controls and zones",
+     "url": "https://www.westtorrens.sa.gov.au/Services/Parking-in-West-Torrens/Parking-controls-and-zones"
+    },
+    {
+     "title": "City of Adelaide: By-Law Implementation Report, Attachment A",
+     "url": "https://meetings.cityofadelaide.com.au/documents/s22921/Attachment%20A%20for%20By-Law%20Implementation%20Report.pdf"
+    }
+   ]
+  },
+  "amsterdam": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Camperpark Amsterdam",
+     "lat": 52.31237,
+     "lon": 4.99223,
+     "rv": true,
+     "rvMaxM": 9,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年，11/1 至 2027/3/22 自助入場",
+     "reserve": "線上預約，只收露營車與拖車。4 至 10 月有電營位至少 2 晚，每年最多 21 天。走 5 分鐘搭地鐵 53，15 分鐘到中央車站",
+     "bookUrl": "https://camperparkamsterdam.nl/accommodaties/campers",
+     "url": "https://camperparkamsterdam.nl/en"
+    },
+    {
+     "name": "Camping Zeeburg",
+     "lat": 52.3645,
+     "lon": 4.96138,
+     "rv": true,
+     "rvMaxM": 12,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "線上預約，可只住 1 晚，22 點前入場。一般位限 7.5 公尺，舒適位 12 公尺。搭 26 路電車到中央車站",
+     "bookUrl": "https://www.campingzeeburg.nl/camper-caravan-plaatsen",
+     "url": "https://www.campingzeeburg.nl/camper-caravan-plaatsen"
+    }
+   ],
+   "rules": [
+    {
+     "name": "低排放區 milieuzone",
+     "note": "A10 環線內禁柴油 Euro 4 以下。舊柴油露營車住區內營地，要另買入離場日通行證",
+     "url": "https://www.amsterdam.nl/en/traffic-transport/low-emission-zone/",
+     "unread": true
+    },
+    {
+     "name": "街邊睡車與停放",
+     "note": "禁止在道路上或路旁把車當住處過夜。露營車與拖車同處連停不得超過 3 天",
+     "url": "https://lokaleregelgeving.overheid.nl/CVDR72510",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Camperpark Amsterdam 營位",
+     "url": "https://camperparkamsterdam.nl/accommodaties/campers"
+    },
+    {
+     "title": "Camperpark Amsterdam 問答",
+     "url": "https://camperparkamsterdam.nl/contact/faq"
+    },
+    {
+     "title": "Camping Zeeburg 營位",
+     "url": "https://www.campingzeeburg.nl/camper-caravan-plaatsen"
+    },
+    {
+     "title": "Camping Zeeburg 低排放區",
+     "url": "https://www.campingzeeburg.nl/milieuzone"
+    },
+    {
+     "title": "阿姆斯特丹 APV",
+     "url": "https://lokaleregelgeving.overheid.nl/CVDR72510"
+    }
+   ]
+  },
+  "atlanta": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Stone Mountain Park Campground",
+     "lat": 33.80622,
+     "lon": -84.14575,
+     "sites": 250,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "reserve": "線上或電話 770-498-5710；平日至少 2 晚、大連假 3 晚，最多 28 晚。停車費另計，開車進城",
+     "bookUrl": "https://stonemountainpark.com/campground/",
+     "url": "https://stonemountainpark.com/campground/campground-sites-and-amenities/rv-sites/",
+     "approx": "Stone Mountain Park Campground, Stone Mountain, Georgia, United States",
+     "unread": true
+    },
+    {
+     "name": "Red Top Mountain State Park",
+     "lat": 34.14676,
+     "lon": -84.70765,
+     "sites": 93,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "reserve": "線上或電話 800-864-7275，最早 13 個月前。2–12 號為 40 呎直通營位。停車證另購，開車進城",
+     "bookUrl": "https://gastateparks.org/RedTopMountain",
+     "url": "https://gastateparks.org/RedTopMountain",
+     "approx": "Red Top Mountain State Park, Cartersville, Georgia, United States"
+    }
+   ],
+   "rules": [
+    {
+     "name": "市中心禁拖車",
+     "note": "早 7 至晚 7，Baker、Courtland、Garnett、Spring 等街圍成的區內禁拖車",
+     "url": "https://library.municode.com/ga/atlanta/codes/code_of_ordinances?nodeId=COORATGEVOII_CH150TRVE_ARTVIVESIWELO",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Stone Mountain RV 營位",
+     "url": "https://stonemountainpark.com/campground/campground-sites-and-amenities/rv-sites/"
+    },
+    {
+     "title": "Stone Mountain 營地問答",
+     "url": "https://stonemountainpark.com/campground/campground-faq/"
+    },
+    {
+     "title": "Red Top Mountain State Park",
+     "url": "https://gastateparks.org/RedTopMountain"
+    },
+    {
+     "title": "Red Top Mountain 整修完成",
+     "url": "https://gastateparks.org/state-parks-blog/red-top-mountain-state-park-completes-construction"
+    },
+    {
+     "title": "喬治亞州立公園露營",
+     "url": "https://gastateparks.org/Camping"
+    },
+    {
+     "title": "喬治亞州立公園預約規定",
+     "url": "https://gastateparks.org/ReservationPolicies"
+    },
+    {
+     "title": "亞特蘭大市法規 150-62",
+     "url": "https://library.municode.com/ga/atlanta/codes/code_of_ordinances?nodeId=COORATGEVOII_CH150TRVE_ARTVIVESIWELO"
+    }
+   ]
+  },
+  "auckland": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Takapuna Beach Holiday Park",
+     "lat": -36.78349,
+     "lon": 174.7761,
+     "rv": true,
+     "hookups": true,
+     "reserve": "線上或電話 0800 872 3224 預約。離奧克蘭市中心約 20 分鐘，附近有大眾運輸。",
+     "bookUrl": "https://www.takapunabeachholidaypark.co.nz/",
+     "url": "https://www.takapunabeachholidaypark.co.nz/"
+    },
+    {
+     "name": "Ambury Campground（Ambury Regional Park）",
+     "lat": -36.94628,
+     "lon": 174.75765,
+     "rv": true,
+     "showers": true,
+     "season": "6/3 至 10/21 關閉",
+     "reserve": "向市議會預約，最早可提前 6 個月，最長 7 晚。無電，不能帶狗。10 個硬地車位先到先停。離市中心約 15 公里，開車 20 分鐘。",
+     "bookUrl": "https://www.aucklandcouncil.govt.nz/en/parks-recreation/stay-at-park/find-accommodation/accommodation-details/1.html",
+     "url": "https://www.aucklandcouncil.govt.nz/en/parks-recreation/stay-at-park/find-accommodation/accommodation-details/1.html",
+     "unread": true
+    }
+   ],
+   "rules": [
+    {
+     "name": "綠色自給式證明",
+     "note": "2026/6/7 起自由露營車輛都要有綠色證明卡並展示，藍卡失效，須有固定式廁所。無證罰 NZ$400，未展示罰 NZ$200。",
+     "url": "https://www.doc.govt.nz/freedomcamping",
+     "unread": true
+    },
+    {
+     "name": "奧克蘭自由露營",
+     "note": "限有證明的自給式車輛，同一路段最多 2 晚，09:00 前離開，兩週內不得再回。保留地與 58 處禁區不可停，最高罰 NZ$800。",
+     "url": "https://www.aucklandcouncil.govt.nz/en/parks-recreation/freedom-camping-auckland/general-rules-information-freedom-campers-auckland.html",
+     "unread": true
+    },
+    {
+     "name": "電子收費道路",
+     "note": "Northern Gateway 等收費道路不收現金，請在 5 天內上網付款，逾期會寄通知。租車先問租車公司。",
+     "url": "https://www.nzta.govt.nz/travelling-on-our-roads/toll-roads",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Takapuna Beach Holiday Park",
+     "url": "https://www.takapunabeachholidaypark.co.nz/"
+    },
+    {
+     "title": "Auckland Council: Ambury campground",
+     "url": "https://www.aucklandcouncil.govt.nz/en/parks-recreation/stay-at-park/find-accommodation/accommodation-details/1.html"
+    },
+    {
+     "title": "Auckland Council: Freedom camping rules",
+     "url": "https://www.aucklandcouncil.govt.nz/en/parks-recreation/freedom-camping-auckland/general-rules-information-freedom-campers-auckland.html"
+    },
+    {
+     "title": "NZTA: Toll roads",
+     "url": "https://www.nzta.govt.nz/travelling-on-our-roads/toll-roads"
+    },
+    {
+     "title": "DOC: Freedom camping",
+     "url": "https://www.doc.govt.nz/freedomcamping"
+    },
+    {
+     "title": "MBIE: Freedom camping infringement offences table",
+     "url": "https://www.mbie.govt.nz/assets/infringement-offences-table-for-website.pdf"
+    }
+   ]
+  },
+  "austin": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "McKinney Falls State Park",
+     "lat": 30.18381,
+     "lon": -97.72347,
+     "sites": 81,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "reserve": "線上或電話 512-389-8900，最早 5 個月前早上 8 點開放；門票另計。閘門晚上 10 點關，開車進城",
+     "bookUrl": "https://texasstateparks.reserveamerica.com/camping/mckinney-falls-state-park/r/campgroundDetails.do?contractCode=TX&parkId=1200066",
+     "url": "https://tpwd.texas.gov/state-parks/mckinney-falls/fees-facilities/campsites",
+     "approx": "McKinney Falls State Park, Austin, Texas, United States"
+    },
+    {
+     "name": "Emma Long Metropolitan Park",
+     "lat": 30.3409,
+     "lon": -97.83655,
+     "rv": true,
+     "rvMaxFt": 32,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "只能線上訂，最早 180 天前。2027-01-15 前停水，淋浴與傾倒站關閉。開車進城",
+     "bookUrl": "https://web2.myvscloud.com/wbwsc/txaustinwt.wsc/splash.html",
+     "url": "https://www.austintexas.gov/parks/emma-long-metropolitan-park",
+     "approx": "Emma Long Metropolitan Park, Austin, Texas, United States"
+    },
+    {
+     "name": "Oak Forest RV Resort",
+     "lat": 30.28342,
+     "lon": -97.63561,
+     "rv": true,
+     "rvMaxFt": 45,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "reserve": "線上或電話 512-926-8984，可住單晚或整週；開車約 10 分到市中心",
+     "bookUrl": "https://bookingsus.newbook.cloud/roberts-resorts-oak-forest/index.php",
+     "url": "https://robertsresorts.com/resorts/oak-forest/"
+    }
+   ],
+   "rules": [
+    {
+     "name": "自走式露營車",
+     "note": "停在公共街道或巷子，連續不得超過 72 小時",
+     "url": "https://services.austintexas.gov/edims/document.cfm?id=445544"
+    },
+    {
+     "name": "街邊停拖車",
+     "note": "拖車一律不得停在公共街道",
+     "url": "https://services.austintexas.gov/edims/document.cfm?id=445544"
+    },
+    {
+     "name": "重車停街邊",
+     "note": "總重逾 9,000 磅的車，不得停在限速 30 哩以下的街道",
+     "url": "https://services.austintexas.gov/edims/document.cfm?id=445544"
+    }
+   ],
+   "sources": [
+    {
+     "title": "TPWD：McKinney Falls 營位",
+     "url": "https://tpwd.texas.gov/state-parks/mckinney-falls/fees-facilities/campsites"
+    },
+    {
+     "title": "德州州立公園預約問答",
+     "url": "https://tpwd.texas.gov/state-parks/park-reservation-information/faq"
+    },
+    {
+     "title": "奧斯汀市：Emma Long 公園",
+     "url": "https://www.austintexas.gov/parks/emma-long-metropolitan-park"
+    },
+    {
+     "title": "Oak Forest 短住",
+     "url": "https://info.robertsresorts.com/oak-forest-stays"
+    },
+    {
+     "title": "奧斯汀市議會文件：市法規第 12-5 章",
+     "url": "https://services.austintexas.gov/edims/document.cfm?id=445544"
+    }
+   ]
+  },
+  "barcelona": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Camping Barcelona",
+     "lat": 41.55139,
+     "lon": 2.48277,
+     "rv": true,
+     "rvMaxM": 15,
+     "hookups": true,
+     "water": true,
+     "season": "3/1 至 11/1",
+     "reserve": "線上預約，超過 10 公尺要訂 American Caravan Pitch 並註明車長。有免費車到 Mataró 火車站，也有每日專車進城",
+     "bookUrl": "https://www.campingbarcelona.com/rates/",
+     "url": "https://www.campingbarcelona.com/"
+    },
+    {
+     "name": "Camping Tres Estrellas Barcelona",
+     "lat": 41.27168,
+     "lon": 2.04345,
+     "rv": true,
+     "hookups": true,
+     "season": "全年",
+     "reserve": "線上預約，訂金 30%。走約 300 至 400 公尺到站牌，搭 L94 或 L95 公車到市中心",
+     "bookUrl": "https://www.tresestrellascampings.com/en/barcelona/",
+     "url": "https://www.tresestrellascampings.com/en/barcelona/"
+    }
+   ],
+   "rules": [
+    {
+     "name": "低排放區 ZBE",
+     "note": "平日 7 至 20 時，禁汽油未達 Euro 3、柴油未達 Euro 4，罰 200 歐元",
+     "url": "https://ajuntament.barcelona.cat/qualitataire/en/low-emission-zone/what-barcelona-ring-roads-low-emission-zone"
+    },
+    {
+     "name": "外國車牌先登記",
+     "note": "外國車牌就算符合標準，也要先上網登記。不符的車每年最多申請 10 天通行",
+     "url": "https://ajuntament.barcelona.cat/qualitataire/en/low-emission-zone/vehicles-foreign-number-plate"
+    },
+    {
+     "name": "街邊睡車",
+     "note": "公共道路與空間禁止用露營車露營，日夜都不能睡，最高罰 500 歐元",
+     "url": "https://ajuntament.barcelona.cat/norma-portal-juridic/es/pdf/840952063"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Camping Barcelona",
+     "url": "https://www.campingbarcelona.com/"
+    },
+    {
+     "title": "Camping Barcelona 營位",
+     "url": "https://www.campingbarcelona.com/accommodation/"
+    },
+    {
+     "title": "Camping Barcelona 交通",
+     "url": "https://www.campingbarcelona.com/how-to-get-there/"
+    },
+    {
+     "title": "Tres Estrellas 問答",
+     "url": "https://www.tresestrellascampings.com/en/barcelona/frequent-asked-questions/"
+    },
+    {
+     "title": "Tres Estrellas 交通",
+     "url": "https://www.tresestrellascampings.com/en/barcelona/discover-the-campsite/how-to-get-here/"
+    },
+    {
+     "title": "巴塞隆納市 ZBE",
+     "url": "https://ajuntament.barcelona.cat/qualitataire/en/low-emission-zone/what-barcelona-ring-roads-low-emission-zone"
+    },
+    {
+     "title": "巴塞隆納市 外國車牌",
+     "url": "https://ajuntament.barcelona.cat/qualitataire/en/low-emission-zone/vehicles-foreign-number-plate"
+    },
+    {
+     "title": "巴塞隆納市公民共處條例",
+     "url": "https://ajuntament.barcelona.cat/norma-portal-juridic/es/pdf/840952063"
+    }
+   ]
+  },
+  "berlin": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "City BaseCamp Berlin",
+     "lat": 52.52297,
+     "lon": 13.53646,
+     "sites": 25,
+     "rv": true,
+     "rvMaxM": 7.5,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "抵達前線上訂，12 至 22 點入場，每晚 24 歐元起。只供過夜停車，不能擺桌椅。搭 S7 約 20 分鐘到亞歷山大廣場",
+     "bookUrl": "https://www.city-basecamp.de/",
+     "url": "https://www.city-basecamp.de/"
+    },
+    {
+     "name": "DCC Campingplatz Berlin-Gatow",
+     "lat": 52.486,
+     "lon": 13.163,
+     "rv": true,
+     "showers": true,
+     "season": "夏季與冬季都營業",
+     "reserve": "用表單或電子郵件預約，冬季櫃台 8 點到 14:30，晚到須先確認。門口有公車，約 45 分鐘到西區市中心",
+     "bookUrl": "https://www.dccberlin.de/gatow/",
+     "url": "https://www.dccberlin.de/gatow/",
+     "approx": "DCC Campingplatz Gatow, Kladower Damm 207-213, Berlin, Germany"
+    }
+   ],
+   "rules": [
+    {
+     "name": "環保區 Umweltzone",
+     "note": "S-Bahn 環線內行駛或停車都要綠色貼紙，外國車也一樣。沒貼罰 100 歐元。最好提前 3 週上網申請",
+     "url": "https://www.berlin.de/sen/uvk/umwelt/luft/luftreinhaltung/umweltzone/fahrzeuge-aus-dem-ausland/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "City BaseCamp Berlin",
+     "url": "https://www.city-basecamp.de/"
+    },
+    {
+     "title": "DCC Berlin Gatow",
+     "url": "https://www.dccberlin.de/gatow/"
+    },
+    {
+     "title": "柏林市政府 環保貼紙",
+     "url": "https://www.berlin.de/sen/uvk/umwelt/luft/luftreinhaltung/umweltzone/fahrzeug-plakette/"
+    },
+    {
+     "title": "柏林市政府 外國車輛",
+     "url": "https://www.berlin.de/sen/uvk/umwelt/luft/luftreinhaltung/umweltzone/fahrzeuge-aus-dem-ausland/"
+    }
+   ]
+  },
+  "boston": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Normandy Farms Campground",
+     "lat": 42.03836,
+     "lon": -71.2849,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "season": "11/15–3/31 關閉",
+     "reserve": "線上或電話訂，2027-01-04 起恢復受理；連假有最低晚數。開約 5 哩到 Mansfield 站搭火車到南站",
+     "bookUrl": "https://www.normandyfarms.com/reservations/",
+     "url": "https://www.normandyfarms.com/",
+     "unread": true
+    },
+    {
+     "name": "Wompatuck State Park",
+     "lat": 42.219,
+     "lon": -70.867,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "season": "2026 年為 5/7–10/11；2027 日期未公布",
+     "reserve": "一定要先在 ReserveAmerica 訂，最早 4 個月前，不收現場；進城要自己開車",
+     "bookUrl": "https://www.reserveamerica.com/explore/wompatuck-state-park/MA/32628/overview",
+     "url": "https://www.mass.gov/locations/wompatuck-state-park",
+     "approx": "Wompatuck State Park, Hingham, Massachusetts, United States",
+     "unread": true
+    },
+    {
+     "name": "Winter Island Park",
+     "lat": 42.52727,
+     "lon": -70.86893,
+     "rv": true,
+     "reserve": "只能在 ReserveAmerica 訂，最早 6 個月前；洽 978-745-9430。在塞勒姆，有觀光電車停靠",
+     "bookUrl": "https://www.salemma.gov/526/Winter-Island-Park",
+     "url": "https://www.salemma.gov/526/Winter-Island-Park",
+     "approx": "Winter Island Park, Salem, Massachusetts, United States"
+    }
+   ],
+   "rules": [
+    {
+     "name": "隧道禁丙烷",
+     "note": "市區隧道一律禁帶丙烷等危險物品，州府點名 RV 丙烷瓶；先查 TruckCheck 路線",
+     "url": "https://truckcheck.mass.gov/height"
+    },
+    {
+     "name": "河岸道路限高",
+     "note": "Storrow Drive、Memorial Drive 等禁大型車，淨高最低 9 呎",
+     "url": "https://www.mass.gov/info-details/alert-for-fifa-tourists-and-travelers-on-dcr-river-road-height-restrictions",
+     "unread": true
+    },
+    {
+     "name": "街邊停車",
+     "note": "露營拖車沒掛車頭不得停街上；逾 12,000 磅的車晚 9 至早 8 禁停住宅街，罰 100 美元",
+     "url": "https://www.boston.gov/sites/default/files/file/2025/01/City%20of%20Boston%20Traffic%20Rules%20and%20Regulations%203.1.2025.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Normandy Farms 預約與營業時間",
+     "url": "https://www.normandyfarms.com/reservations/"
+    },
+    {
+     "title": "Normandy Farms 周邊資訊",
+     "url": "https://www.normandyfarms.com/areainfo/"
+    },
+    {
+     "title": "麻州 DCR 2026 露營日程",
+     "url": "https://www.mass.gov/info-details/dcr-2026-camping-schedule"
+    },
+    {
+     "title": "麻州 2026 露營開訂公告",
+     "url": "https://www.mass.gov/news/healey-driscoll-administration-announces-the-opening-of-reservations-for-the-2026-camping-season-at-dcr-parks"
+    },
+    {
+     "title": "塞勒姆市：Winter Island Park",
+     "url": "https://www.salemma.gov/526/Winter-Island-Park"
+    },
+    {
+     "title": "MassDOT TruckCheck",
+     "url": "https://truckcheck.mass.gov/height"
+    },
+    {
+     "title": "MassDOT 隧道安全",
+     "url": "https://www.mass.gov/info-details/tunnel-emergency-awareness"
+    },
+    {
+     "title": "DCR 河岸道路限高",
+     "url": "https://www.mass.gov/info-details/alert-for-fifa-tourists-and-travelers-on-dcr-river-road-height-restrictions"
+    },
+    {
+     "title": "波士頓交通規則 2025-03-01",
+     "url": "https://www.boston.gov/sites/default/files/file/2025/01/City%20of%20Boston%20Traffic%20Rules%20and%20Regulations%203.1.2025.pdf"
+    }
+   ]
+  },
+  "brisbane": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Brisbane Gateway Resort",
+     "lat": -27.59098,
+     "lon": 153.11143,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "reserve": "從官網預約。正對面是 Rochedale 公車專用道車站，可搭車進城，離市中心約 19 分鐘車程。",
+     "bookUrl": "https://brisbanegateway.com.au/",
+     "url": "https://brisbanegateway.com.au/"
+    },
+    {
+     "name": "Brisbane Holiday Village",
+     "lat": -27.56718,
+     "lon": 153.0941,
+     "rv": true,
+     "rvMaxFt": 25,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "reserve": "官網預約，淡季最少住 2 晚、旺季 4 晚。離市中心約 15 分鐘車程。車長從拖車鉤算起，不收 5th wheel。",
+     "bookUrl": "https://www.brisbaneholidayvillage.com.au/",
+     "url": "https://www.brisbaneholidayvillage.com.au/",
+     "approx": "Brisbane Holiday Village, Eight Mile Plains, Brisbane, Queensland, Australia"
+    }
+   ],
+   "rules": [
+    {
+     "name": "路上車內過夜",
+     "note": "在道路或道路相關區域露營、於車內過夜都違法，市議會人員會巡查並開罰。",
+     "url": "https://www.brisbane.qld.gov.au/laws-and-permits/local-laws/camping-on-a-road"
+    },
+    {
+     "name": "電子收費道路",
+     "note": "收費道路由 Linkt 電子收費，須在 3 天內付款，逾期會通知車主並可能加收費用。租車先問租車公司。",
+     "url": "https://www.qld.gov.au/transport/safety/tolls"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Brisbane Gateway Resort",
+     "url": "https://brisbanegateway.com.au/"
+    },
+    {
+     "title": "Visit Brisbane: Brisbane Gateway Resort",
+     "url": "https://visit.brisbane.qld.au/accommodation/southern-suburbs/camping-and-caravan-parks/brisbane-gateway-resort-906a"
+    },
+    {
+     "title": "Visit Brisbane: Brisbane Holiday Village",
+     "url": "https://visit.brisbane.qld.au/accommodation/southern-suburbs/camping-and-caravan-parks/brisbane-holiday-village-0330"
+    },
+    {
+     "title": "G'day Parks: Brisbane Holiday Village",
+     "url": "https://gdayparks.com.au/parks/queensland/brisbane/brisbane-holiday-village"
+    },
+    {
+     "title": "Brisbane City Council: Camping on a road",
+     "url": "https://www.brisbane.qld.gov.au/laws-and-permits/local-laws/camping-on-a-road"
+    },
+    {
+     "title": "Queensland Government: Tolls",
+     "url": "https://www.qld.gov.au/transport/safety/tolls"
+    }
+   ]
+  },
+  "calgary": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Calaway RV Park & Campground",
+     "lat": 51.08369,
+     "lon": -114.3539,
+     "sites": 102,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "2027：5/21–6/3 只開週五至週日，6/4–9/6 每天",
+     "reserve": "線上或電話 403-249-7372；每季最多 14 晚。牛仔節 7/8–18 很快訂滿且加價。開車進城",
+     "bookUrl": "https://www.calawaypark.com/stay-and-play/campground/campground-pre-booking/",
+     "url": "https://www.calawaypark.com/stay-and-play/campground/"
+    },
+    {
+     "name": "Mountainview Camping",
+     "lat": 51.06917,
+     "lon": -113.86382,
+     "sites": 180,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年；11/1–4/30 結凍後營位停水、停污水",
+     "reserve": "線上或電話 403-293-6640，可單晚到整月；七月上中旬不退費。在市界東邊 3 公里，開車進城",
+     "bookUrl": "https://www.campspot.com/park/mountain-view-camping-calgary-ab",
+     "url": "https://calgarycamping.com/"
+    }
+   ],
+   "rules": [
+    {
+     "name": "街邊停車",
+     "note": "RV 只准停自家門前街邊，最多 3 天；卸下的拖車禁停街道，罰 400 加元起",
+     "url": "https://www.calgary.ca/bylaws/recreational-vehicles.html"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Calaway RV Park & Campground",
+     "url": "https://www.calawaypark.com/stay-and-play/campground/"
+    },
+    {
+     "title": "Calaway 預約須知",
+     "url": "https://www.calawaypark.com/stay-and-play/campground/campground-pre-booking/"
+    },
+    {
+     "title": "Mountainview Camping",
+     "url": "https://calgarycamping.com/"
+    },
+    {
+     "title": "Mountainview Camping 問答",
+     "url": "https://calgarycamping.com/faqs/"
+    },
+    {
+     "title": "卡加利市：RV 相關法規",
+     "url": "https://www.calgary.ca/bylaws/recreational-vehicles.html"
+    },
+    {
+     "title": "Calgary Parking：RV 停車",
+     "url": "https://parking-prd.calgary.ca/find-parking/residential-rv-parking.html"
+    }
+   ]
+  },
+  "chicago": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Camp Bullfrog Lake",
+     "lat": 41.70949,
+     "lon": -87.90367,
+     "sites": 26,
+     "rv": true,
+     "rvMaxFt": 40,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "全年（冬季 11–3 月另有費率）",
+     "reserve": "線上或電話 855-937-2267，須提早 10 個工作天；連住最多 6 晚。禁用發電機，進城要開車",
+     "bookUrl": "https://fpdcc.com/things-to-do/camping/camping-reservations-rules/",
+     "url": "https://fpdcc.com/places/locations/camp-bullfrog-lake/",
+     "unread": true
+    },
+    {
+     "name": "Illinois Beach State Park",
+     "lat": 42.43624,
+     "lon": -87.80707,
+     "sites": 220,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "4/1–11/15",
+     "reserve": "ExploreMoreIL 線上訂，最早 180 天前；沒人訂的營位先到先得。進城要自己開車",
+     "bookUrl": "https://recreation.exploremoreil.com/IllinoisWeb/Default.aspx#!park/3",
+     "url": "https://dnr.illinois.gov/parks/camp/park.adelinejaygeo-karisillinoisbeach.html"
+    },
+    {
+     "name": "Indiana Dunes State Park Campground",
+     "lat": 41.65875,
+     "lon": -87.05525,
+     "sites": 140,
+     "rv": true,
+     "hookups": true,
+     "season": "全年",
+     "reserve": "線上或電話 866-622-6746，最早 6 個月前。走約 1 哩到 Dune Park 站搭南岸線火車進城",
+     "bookUrl": "https://www.in.gov/dnr/state-parks/parks-lakes/indiana-dunes-state-park/",
+     "url": "https://www.in.gov/dnr/state-parks/parks-lakes/indiana-dunes-state-park/"
+    }
+   ],
+   "rules": [
+    {
+     "name": "街邊停車",
+     "note": "住宅街全天禁停逾 22 呎 RV、自走式露營車與拖車；後兩者也禁停商業街，罰 75 美元",
+     "url": "https://www.chicago.gov/city/en/depts/fin/supp_info/revenue/parking_your_commercialtruckinchicago.html"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Camp Bullfrog Lake",
+     "url": "https://fpdcc.com/places/locations/camp-bullfrog-lake/"
+    },
+    {
+     "title": "庫克郡森林保護區露營規則",
+     "url": "https://fpdcc.com/things-to-do/camping/camping-reservations-rules/"
+    },
+    {
+     "title": "Illinois Beach 露營",
+     "url": "https://dnr.illinois.gov/parks/camp/park.adelinejaygeo-karisillinoisbeach.html"
+    },
+    {
+     "title": "伊利諾州 2027 露營變更",
+     "url": "https://dnr.illinois.gov/parks/camp/2027-camping-changes.html"
+    },
+    {
+     "title": "Indiana Dunes State Park",
+     "url": "https://www.in.gov/dnr/state-parks/parks-lakes/indiana-dunes-state-park/"
+    },
+    {
+     "title": "印第安納州觀光局：沙丘露營",
+     "url": "https://visitindiana.in.gov/blog/post/camping-at-indiana-dunes/"
+    },
+    {
+     "title": "NPS：Indiana Dunes 大眾運輸",
+     "url": "https://www.nps.gov/indu/planyourvisit/publictransportation.htm"
+    },
+    {
+     "title": "芝加哥特殊車輛停車限制",
+     "url": "https://www.chicago.gov/city/en/depts/fin/supp_info/revenue/parking_your_commercialtruckinchicago.html"
+    }
+   ]
+  },
+  "christchurch": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Tasman Holiday Parks – Christchurch",
+     "lat": -43.49099,
+     "lon": 172.61878,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "reserve": "線上預約時填車長與車寬，14:00 入住、10:00 退房，不收長住。離市中心和機場都約 15 分鐘車程。",
+     "bookUrl": "https://book.tasmanholidayparks.com/christchurch/",
+     "url": "https://tasmanholidayparks.com/south-island/canterbury/christchurch/"
+    },
+    {
+     "name": "Spencer Beach TOP 10 Holiday Park（市議會營地）",
+     "lat": -43.43,
+     "lon": 172.706,
+     "rv": true,
+     "hookups": true,
+     "reserve": "官網線上預約，電話 03 329 8721。離機場約 18 公里，在林地保留區內，未查到進城公車。",
+     "bookUrl": "https://www.spencerbeachholidaypark.co.nz/",
+     "url": "https://www.spencerbeachholidaypark.co.nz/",
+     "approx": "Spencer Beach TOP 10 Holiday Park, Spencerville, Christchurch, New Zealand"
+    }
+   ],
+   "rules": [
+    {
+     "name": "綠色自給式證明",
+     "note": "2026/6/7 起自由露營車輛都要有綠色證明卡並展示，藍卡失效，須有固定式廁所。無證罰 NZ$400，未展示罰 NZ$200。",
+     "url": "https://www.doc.govt.nz/freedomcamping"
+    },
+    {
+     "name": "市中心禁止自由露營",
+     "note": "Bealey、Fitzgerald、Moorhouse、Deans、Harper Avenue 圍起的市中心都禁止，違者罰 NZ$400。",
+     "url": "https://ccc.govt.nz/freedom-camping-bylaw"
+    },
+    {
+     "name": "其他市區天數限制",
+     "note": "限自給式車輛，30 天內同一地點最多 2 晚，換點須離 500 公尺以上。海岸區 30 天內最多 4 晚。罰 NZ$400。",
+     "url": "https://ccc.govt.nz/assets/Documents/The-Council/Plans-Strategies-Policies-Bylaws/Bylaws/Camping/Amended-Freedom-Camping-Bylaw-2021-adopted-15-November-2023.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Tasman Holiday Parks – Christchurch",
+     "url": "https://tasmanholidayparks.com/south-island/canterbury/christchurch/"
+    },
+    {
+     "title": "Tasman Holiday Parks booking: Christchurch",
+     "url": "https://book.tasmanholidayparks.com/christchurch/"
+    },
+    {
+     "title": "Spencer Beach TOP 10 Holiday Park",
+     "url": "https://www.spencerbeachholidaypark.co.nz/"
+    },
+    {
+     "title": "TOP 10: Christchurch",
+     "url": "https://top10.co.nz/park/christchurch/"
+    },
+    {
+     "title": "Christchurch City Council: Camping and campervans",
+     "url": "https://ccc.govt.nz/rec-and-sport/camping"
+    },
+    {
+     "title": "Christchurch City Council: Freedom camping bylaw",
+     "url": "https://ccc.govt.nz/freedom-camping-bylaw"
+    },
+    {
+     "title": "Freedom Camping Bylaw 2021 (amended 2023)",
+     "url": "https://ccc.govt.nz/assets/Documents/The-Council/Plans-Strategies-Policies-Bylaws/Bylaws/Camping/Amended-Freedom-Camping-Bylaw-2021-adopted-15-November-2023.pdf"
+    },
+    {
+     "title": "DOC: Freedom camping",
+     "url": "https://www.doc.govt.nz/freedomcamping"
+    },
+    {
+     "title": "MBIE: Freedom camping infringement offences table",
+     "url": "https://www.mbie.govt.nz/assets/infringement-offences-table-for-website.pdf"
+    }
+   ]
+  },
+  "dc": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Cherry Hill Park",
+     "lat": 39.02577,
+     "lon": -76.94385,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "season": "全年",
+     "reserve": "最早一年前線上訂，12 個月內最多 28 晚。營區有公車約 25 分到 College Park 地鐵站",
+     "bookUrl": "https://bookingsus.newbook.cloud/cherryhillpark/index.php",
+     "url": "https://www.cherryhillpark.com/rv-sites"
+    },
+    {
+     "name": "Greenbelt Park Campground",
+     "lat": 38.97937,
+     "lon": -76.90414,
+     "rv": true,
+     "rvMaxFt": 30,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年；C、D 區 2026-11-15 至 2027-03-01 關閉",
+     "reserve": "只能線上訂，最早 6 個月前；連住最多 14 晚。無水電接頭。離 Greenbelt 地鐵站 1.5 哩",
+     "bookUrl": "https://www.recreation.gov/camping/campgrounds/232474",
+     "url": "https://www.recreation.gov/camping/campgrounds/232474",
+     "approx": "Greenbelt Park Campground, Greenbelt, Maryland, United States"
+    },
+    {
+     "name": "Bull Run Regional Park",
+     "lat": 38.80611,
+     "lon": -77.47726,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "season": "全年；無電營位 11/1–3/31 關閉",
+     "reserve": "電話 866-881-0809 或線上訂；水電營位至少 2 晚，全接至少 2–3 晚。進城要自己開車",
+     "bookUrl": "https://www.novaparks.com/cabins-camping/camping",
+     "url": "https://www.novaparks.com/cabins-camping/camping"
+    }
+   ],
+   "rules": [
+    {
+     "name": "街邊停大車",
+     "note": "逾 22 呎的車停在住宅、教堂、學校或醫院前的街邊，罰 1,000 美元",
+     "url": "https://mpdc.dc.gov/sites/default/files/dc/sites/mpdc/publication/attachments/Collateral_Book_Updated_January_2025.pdf"
+    },
+    {
+     "name": "街邊停拖車或寬車",
+     "note": "街邊停拖車罰 1,000 美元；車寬超過 8 呎也罰 1,000 美元",
+     "url": "https://mpdc.dc.gov/sites/default/files/dc/sites/mpdc/publication/attachments/Collateral_Book_Updated_January_2025.pdf"
+    },
+    {
+     "name": "巴爾的摩兩條港底隧道",
+     "note": "I-95、I-895 隧道禁止每瓶超過 10 磅的瓶裝丙烷；走 I-695 西段繞行",
+     "url": "https://mdta.maryland.gov/TunnelRestrictionsAndVehiclePermits"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cherry Hill Park 營位",
+     "url": "https://www.cherryhillpark.com/rv-sites"
+    },
+    {
+     "title": "Cherry Hill Park 交通",
+     "url": "https://www.cherryhillpark.com/transportation"
+    },
+    {
+     "title": "Cherry Hill Park 常見問題",
+     "url": "https://www.cherryhillpark.com/faq"
+    },
+    {
+     "title": "Recreation.gov：Greenbelt Park",
+     "url": "https://www.recreation.gov/camping/campgrounds/232474"
+    },
+    {
+     "title": "Bull Run 2026 規則",
+     "url": "https://www.novaparks.com/sites/default/files/2026-03/Bull%20Run%20Regional%20Park%20Campground%20Rules%202026.pdf"
+    },
+    {
+     "title": "MPD Collateral Book 2025-01",
+     "url": "https://mpdc.dc.gov/sites/default/files/dc/sites/mpdc/publication/attachments/Collateral_Book_Updated_January_2025.pdf"
+    },
+    {
+     "title": "MDTA 隧道限制",
+     "url": "https://mdta.maryland.gov/TunnelRestrictionsAndVehiclePermits"
+    },
+    {
+     "title": "MDTA 問答",
+     "url": "https://mdta.maryland.gov/Toll_Facilities/qanda.html"
+    }
+   ]
+  },
+  "denver": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Cherry Creek State Park Campground",
+     "lat": 39.64998,
+     "lon": -104.83852,
+     "sites": 135,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年；11/1–3/31 只開 Abilene 區",
+     "reserve": "cpwshop.com 最早 6 個月前預約，須先訂；45 天內最多住 14 天。汙水站冬季關到 4/1。開車進城。",
+     "bookUrl": "https://www.cpwshop.com",
+     "url": "https://cpw.state.co.us/state-parks/cherry-creek-state-park/cherry-creek-state-park-camping-lodging",
+     "approx": "Cherry Creek State Park Campground, Aurora, Colorado, USA"
+    },
+    {
+     "name": "Clear Creek RV Park",
+     "lat": 39.7532,
+     "lon": -105.23207,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "市營，最早 60 天前線上預約；30 天內最多住 14 晚。不收改裝車、巴士。開車約 26 分鐘到丹佛。",
+     "bookUrl": "https://cogoldenweb.myvscloud.com/webtrac/web/siterentals.html?interfaceparameter=WebTracCCRV&location=CCRV",
+     "url": "https://www.cityofgolden.gov/community/recreation/clear_creek_rv_park/index.php"
+    },
+    {
+     "name": "Bear Creek Lake Park Campground",
+     "lat": 39.65055,
+     "lon": -105.14283,
+     "sites": 47,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "4/1–10/31",
+     "reserve": "2027 年訂位 1/4 早上 9 時開放，只收電話 303-697-6159；30 天內最多住 14 晚。開車進城。",
+     "bookUrl": "https://www.lakewoodco.gov/Local-Government/Departments/Community-Resources/Parks-Forestry-and-Open-Space/A-to-Z-Park-List/Bear-Creek-Lake-Park/Camping",
+     "url": "https://www.lakewoodco.gov/Local-Government/Departments/Community-Resources/Parks-Forestry-and-Open-Space/A-to-Z-Park-List/Bear-Creek-Lake-Park/Camping",
+     "approx": "Bear Creek Lake Park Campground, Lakewood, Colorado, USA",
+     "unread": true
+    }
+   ],
+   "rules": [
+    {
+     "name": "住宅旁露營車限停 24 小時",
+     "note": "長逾 22 呎的露營車在住宅旁街道最多停 24 小時；其他車 72 小時內須移 700 呎。",
+     "url": "https://www.denvergov.org/Vehicles-Parking/Parking/Tickets-and-Towing/Parking-Ordinances",
+     "unread": true
+    },
+    {
+     "name": "I-70 冬季輪胎規定",
+     "note": "9/1–5/31，Dotsero–Morrison 段須用合格輪胎或帶雪鏈，違者罰 133 美元。",
+     "url": "https://www.codot.gov/travel/winter-driving/tractionlaw",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cherry Creek State Park camping",
+     "url": "https://cpw.state.co.us/state-parks/cherry-creek-state-park/cherry-creek-state-park-camping-lodging"
+    },
+    {
+     "title": "Colorado Parks and Wildlife camping",
+     "url": "https://cpw.state.co.us/camping"
+    },
+    {
+     "title": "Clear Creek RV Park",
+     "url": "https://www.cityofgolden.gov/community/recreation/clear_creek_rv_park/index.php"
+    },
+    {
+     "title": "Clear Creek RV Park FAQ",
+     "url": "https://www.cityofgolden.gov/community/recreation/clear_creek_rv_park/faq.php"
+    },
+    {
+     "title": "Bear Creek Lake Park camping",
+     "url": "https://www.lakewoodco.gov/Local-Government/Departments/Community-Resources/Parks-Forestry-and-Open-Space/A-to-Z-Park-List/Bear-Creek-Lake-Park/Camping"
+    },
+    {
+     "title": "Denver parking ordinances",
+     "url": "https://www.denvergov.org/Vehicles-Parking/Parking/Tickets-and-Towing/Parking-Ordinances"
+    },
+    {
+     "title": "CDOT passenger vehicle traction law",
+     "url": "https://www.codot.gov/travel/winter-driving/tractionlaw"
+    }
+   ]
+  },
+  "dubrovnik": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Camping Solitudo",
+     "lat": 42.66188,
+     "lon": 18.07008,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "約 4 至 10 月，2027 年日期未公布",
+     "reserve": "從 Valamar 官網預約，13 點入住，12 點前離開。舒適位有水電，標準位只有電。搭市區公車到老城約 10 分鐘",
+     "bookUrl": "https://www.valamarcamping.com/solitudo-camp-dubrovnik/pitch",
+     "url": "https://www.valamarcamping.com/solitudo-camp-dubrovnik"
+    },
+    {
+     "name": "Camp Pod Maslinom",
+     "lat": 42.699,
+     "lon": 18.006,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "season": "約 4/1 至 11/1，2027 年日期未公布",
+     "reserve": "寫信或打電話預約。在杜布羅夫尼克西方約 11 公里。收費分 7 公尺與 8 公尺以上級距",
+     "bookUrl": "https://www.orasac.com/kontakt.htm",
+     "url": "https://www.orasac.com/",
+     "approx": "Camp Pod Maslinom, Donja Banda, Orašac, Dubrovnik, Croatia"
+    }
+   ],
+   "rules": [
+    {
+     "name": "老城周邊禁露營車",
+     "note": "3/1 至 11/30，露營車與拖車不能開進老城外圍管制區，有攝影機，個人罰 260 歐元",
+     "url": "https://www.dubrovnik.hr/uploads/pages/351/1-DECISION-on-the-conditions-for-vehicle-access-to-circulation-within-and-exit-from-the-traffic.pdf"
+    },
+    {
+     "name": "營地外過夜",
+     "note": "全國禁止在營地外露營，含露營車。2027/1/1 起罰 570 至 4,000 歐元，現場繳 400",
+     "url": "https://www.zakon.hr/c/zakon/1715834/zakon-o-ugostiteljskoj-djelatnosti"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Camping Solitudo 營位",
+     "url": "https://www.valamarcamping.com/solitudo-camp-dubrovnik/pitch"
+    },
+    {
+     "title": "Camping Solitudo 設施",
+     "url": "https://www.valamarcamping.com/solitudo-camp-dubrovnik/facilities-services"
+    },
+    {
+     "title": "Camping Solitudo 位置",
+     "url": "https://www.valamarcamping.com/solitudo-camp-dubrovnik/map-directions"
+    },
+    {
+     "title": "克羅埃西亞露營協會 Solitudo",
+     "url": "https://www.camping.hr/campsites/solitudo"
+    },
+    {
+     "title": "克羅埃西亞露營協會 Pod Maslinom",
+     "url": "https://www.camping.hr/campsites/pod-maslinom"
+    },
+    {
+     "title": "杜布羅夫尼克市 車輛進入管制決定",
+     "url": "https://www.dubrovnik.hr/uploads/pages/351/1-DECISION-on-the-conditions-for-vehicle-access-to-circulation-within-and-exit-from-the-traffic.pdf"
+    },
+    {
+     "title": "杜布羅夫尼克市 管制說明",
+     "url": "https://www.dubrovnik.hr/uploads/pages/351/Instructions%20-%20Zone%20under%20a%20special%20traffic%20regime%20.pdf"
+    },
+    {
+     "title": "歐盟消費者中心德國",
+     "url": "https://www.evz.de/en/topics/transport/car/fines-abroad/dubrovnik-restricted-zone/"
+    },
+    {
+     "title": "克羅埃西亞餐旅業法 NN 142/26",
+     "url": "https://www.zakon.hr/c/zakon/1715834/zakon-o-ugostiteljskoj-djelatnosti"
+    }
+   ]
+  },
+  "edinburgh": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Edinburgh Club Campsite",
+     "lat": 55.97657,
+     "lon": -3.25661,
+     "sites": 146,
+     "rv": true,
+     "rvMaxM": 11.6,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "非會員可訂，已開放到 2027 年底，訂金 5 英鎊。1 英里內有公車進城。別走 Silverknowes Road，那是公車道",
+     "bookUrl": "https://www.caravanclub.co.uk/club-sites/scotland/edinburgh/edinburgh-club-campsite/",
+     "url": "https://www.caravanclub.co.uk/club-sites/scotland/edinburgh/edinburgh-club-campsite/",
+     "approx": "Edinburgh Caravan Club Site, 35-37 Marine Drive, Edinburgh, United Kingdom"
+    },
+    {
+     "name": "Mortonhall Caravan & Camping Park",
+     "lat": 55.90466,
+     "lon": -3.17913,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "線上預約，可選有水電與排水的營位。到 Mortonhall Garden Centre 站搭 11 路公車到王子街，離市中心 4 英里",
+     "bookUrl": "https://www.meadowhead.co.uk/parks/mortonhall/accommodation/touring-camping/",
+     "url": "https://www.meadowhead.co.uk/parks/mortonhall/accommodation/touring-camping/"
+    }
+   ],
+   "rules": [
+    {
+     "name": "LEZ 低排放區",
+     "note": "市中心全天候，柴油未達 Euro 6、汽油未達 Euro 4 不能進，也不能預先付費。罰 60 英鎊起，重複加倍",
+     "url": "https://www.edinburgh.gov.uk/low-emission-zone/lez-works/2"
+    },
+    {
+     "name": "LEZ 外國車",
+     "note": "外國車牌查不到，要自己確認符合標準。小車罰款最高 480 英鎊，小巴與大貨車 960",
+     "url": "https://www.edinburgh.gov.uk/low-emission-zone/lez-penalty-charges/3"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Edinburgh Club Campsite",
+     "url": "https://www.caravanclub.co.uk/club-sites/scotland/edinburgh/edinburgh-club-campsite/"
+    },
+    {
+     "title": "Mortonhall",
+     "url": "https://www.meadowhead.co.uk/parks/mortonhall/accommodation/touring-camping/"
+    },
+    {
+     "title": "愛丁堡市政府 LEZ",
+     "url": "https://www.edinburgh.gov.uk/low-emission-zone/lez-works/2"
+    },
+    {
+     "title": "愛丁堡 LEZ 罰款",
+     "url": "https://www.edinburgh.gov.uk/low-emission-zone/lez-penalty-charges/3"
+    },
+    {
+     "title": "mygov.scot LEZ 罰款",
+     "url": "https://www.mygov.scot/low-emission-zones/fines"
+    }
+   ]
+  },
+  "florence": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "hu Firenze camping in town",
+     "lat": 43.766,
+     "lon": 11.315,
+     "rv": true,
+     "rvMaxM": 9,
+     "season": "全年",
+     "reserve": "線上預約，長車先確認有大營位。門口搭 14 路公車到 SMN 中央車站，或走不到 1 公里到 Firenze Rovezzano 搭火車",
+     "bookUrl": "https://firenze.huopenair.com/",
+     "url": "https://firenze.huopenair.com/",
+     "approx": "hu Firenze camping in town, Via Generale Carlo Alberto dalla Chiesa 1, Firenze, Italy"
+    },
+    {
+     "name": "hu Firenze Certosa camping in town",
+     "lat": 43.72402,
+     "lon": 11.21777,
+     "rv": true,
+     "rvMaxM": 10,
+     "hookups": true,
+     "season": "全年",
+     "reserve": "線上預約，靠近 Firenze Impruneta 交流道。走 10 分鐘到 Firenze Bottai 站搭 37 路進城，接駁車只在旺季開",
+     "bookUrl": "https://firenzecertosa.huopenair.com/",
+     "url": "https://firenzecertosa.huopenair.com/"
+    }
+   ],
+   "rules": [
+    {
+     "name": "街邊睡車",
+     "note": "營地以外禁止露營或住在車裡，罰 80 至 500 歐元，車輛與裝備可能被扣",
+     "url": "https://comune.fi.it/system/files/2025-02/2502225_Regolamento%20di%20Polizia%20Urbana_norme%20per%20la%20civile%20convivenza_aggiornato%20DC%20n.%209%20del%2010.2.2025.pdf"
+    },
+    {
+     "name": "Scudo Verde 綠盾區",
+     "note": "2026/12/1 起全年全天，禁汽油與柴油 Euro 0 至 1 的露營車，入口有攝影機",
+     "url": "https://ambiente.comune.fi.it/riscossioneonline/riscossioneonline/sites/ambiente.comune.fi.it/files/2026-11/All_2%20-%20Disciplinare%20ZTL%20Scudo%20Verde.pdf"
+    },
+    {
+     "name": "ZTL 歷史中心",
+     "note": "老城管制比綠盾區更嚴，車子符合綠盾區也不代表能開進老城",
+     "url": "https://ambiente.comune.fi.it/riscossioneonline/riscossioneonline/sites/ambiente.comune.fi.it/files/2026-11/All_2%20-%20Disciplinare%20ZTL%20Scudo%20Verde.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "hu Firenze 問答",
+     "url": "https://firenze.huopenair.com/frequently-asked-questions"
+    },
+    {
+     "title": "hu Firenze Certosa 問答",
+     "url": "https://firenzecertosa.huopenair.com/frequently-asked-questions"
+    },
+    {
+     "title": "佛羅倫斯市警察條例",
+     "url": "https://comune.fi.it/system/files/2025-02/2502225_Regolamento%20di%20Polizia%20Urbana_norme%20per%20la%20civile%20convivenza_aggiornato%20DC%20n.%209%20del%2010.2.2025.pdf"
+    },
+    {
+     "title": "Scudo Verde 管理規則",
+     "url": "https://ambiente.comune.fi.it/riscossioneonline/riscossioneonline/sites/ambiente.comune.fi.it/files/2026-11/All_2%20-%20Disciplinare%20ZTL%20Scudo%20Verde.pdf"
+    }
+   ]
+  },
+  "goldcoast": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Main Beach Tourist Park（市政府經營）",
+     "lat": -27.97768,
+     "lon": 153.42899,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "reserve": "可提前 12 個月線上預約，淡季最少住 2 晚，聖誕檔期 14 晚。每營位一輛車。離 Surfers Paradise 約 3 公里，可搭電車或公車。",
+     "bookUrl": "https://www.goldcoasttouristparks.com.au/parks/main-beach",
+     "url": "https://www.goldcoasttouristparks.com.au/parks/main-beach",
+     "approx": "Main Beach Tourist Park, 3600 Main Beach Parade, Main Beach, Gold Coast, Queensland, Australia"
+    },
+    {
+     "name": "Broadwater Tourist Park（市政府經營）",
+     "lat": -27.95835,
+     "lon": 153.41074,
+     "sites": 225,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "reserve": "官網線上預約，淡季最少住 2 晚，聖誕檔期 14 晚。離 Surfers Paradise 約 5 公里，可搭電車或公車。",
+     "bookUrl": "https://www.goldcoasttouristparks.com.au/parks/broadwater",
+     "url": "https://www.goldcoasttouristparks.com.au/parks/broadwater",
+     "approx": "Broadwater Tourist Park, Marine Parade, Southport, Gold Coast, Queensland, Australia"
+    }
+   ],
+   "rules": [
+    {
+     "name": "路邊與停車場過夜",
+     "note": "在市議會道路、停車場或公園占用車輛或車內過夜都違法，沒有標誌也一樣，可能被開罰。",
+     "url": "https://www.goldcoast.qld.gov.au/Services/Report-pay-apply/Report-a-problem/Report-a-problem-City-parks-and-beaches"
+    },
+    {
+     "name": "電子收費道路",
+     "note": "昆士蘭收費道路須在 3 天內付款，逾期會通知車主並可能加收費用。租車先問租車公司。",
+     "url": "https://www.qld.gov.au/transport/safety/tolls"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Main Beach Tourist Park",
+     "url": "https://www.goldcoasttouristparks.com.au/parks/main-beach"
+    },
+    {
+     "title": "Broadwater Tourist Park",
+     "url": "https://www.goldcoasttouristparks.com.au/parks/broadwater"
+    },
+    {
+     "title": "Gold Coast Tourist Parks: FAQs",
+     "url": "https://www.goldcoasttouristparks.com.au/about/faqs"
+    },
+    {
+     "title": "City of Gold Coast: Report a problem – City parks and beaches",
+     "url": "https://www.goldcoast.qld.gov.au/Services/Report-pay-apply/Report-a-problem/Report-a-problem-City-parks-and-beaches"
+    },
+    {
+     "title": "Queensland Government: Tolls",
+     "url": "https://www.qld.gov.au/transport/safety/tolls"
+    }
+   ]
+  },
+  "hobart": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Hobart Showground Motorhome Park",
+     "lat": -42.82957,
+     "lon": 147.2861,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "一年中大部分時間（10 月請先確認）",
+     "reserve": "線上或上班時間向辦公室預約，最長住 10 天，不收帳篷。離市中心約 10 分鐘車程，步行 10 分鐘到大眾運輸。",
+     "bookUrl": "https://www.hobartshowground.com.au/motorhomepark",
+     "url": "https://www.hobartshowground.com.au/motorhomepark"
+    },
+    {
+     "name": "Discovery Parks – Hobart",
+     "lat": -42.817,
+     "lon": 147.329,
+     "rv": true,
+     "hookups": true,
+     "reserve": "官網線上預約，不收帳篷，摺疊式露營拖車要先致電。開車約 12 分鐘到市中心。",
+     "bookUrl": "https://www.discoveryholidayparks.com.au/caravan-parks/tasmania/hobart-and-south/hobart",
+     "url": "https://www.discoveryholidayparks.com.au/caravan-parks/tasmania/hobart-and-south/hobart",
+     "approx": "Discovery Parks Hobart, 673 East Derwent Highway, Risdon, Tasmania, Australia"
+    },
+    {
+     "name": "BIG4 Hobart Airport Tourist Park",
+     "lat": -42.83124,
+     "lon": 147.49375,
+     "rv": true,
+     "rvMaxM": 8,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "reserve": "線上預約須付全額，14 天內取消扣一晚。每營位一輛車。辦公時間有免費機場接駁，進城需開車。",
+     "bookUrl": "https://www.big4.com.au/caravan-parks/tas/hobart-surrounds/hobart-airport-tourist-park",
+     "url": "https://www.big4.com.au/caravan-parks/tas/hobart-surrounds/hobart-airport-tourist-park"
+    }
+   ],
+   "rules": [
+    {
+     "name": "公共空間車內過夜",
+     "note": "荷巴特市 22:00 至 06:00 不得在道路、停車場等公共空間睡在車上，須有許可。罰單 0.5 罰款單位，車主也要負責。",
+     "url": "https://www.hobartcity.com.au/files/assets/public2/v/1/council/about-council/governance-and-transparency/legislation-and-by-laws/public-spaces-by-law-no-4-of-2018-signed-and-sealed-24-july-2018.pdf"
+    },
+    {
+     "name": "公園露營",
+     "note": "荷巴特市的所有公園都不能露營。",
+     "url": "https://www.hobartcity.com.au/Community/Parks-sportsgrounds-and-reserves/Find-a-park-or-reserve"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hobart Showground Motorhome Park",
+     "url": "https://www.hobartshowground.com.au/motorhomepark"
+    },
+    {
+     "title": "Discovery Parks – Hobart",
+     "url": "https://www.discoveryholidayparks.com.au/caravan-parks/tasmania/hobart-and-south/hobart"
+    },
+    {
+     "title": "BIG4 Hobart Airport Tourist Park",
+     "url": "https://www.big4.com.au/caravan-parks/tas/hobart-surrounds/hobart-airport-tourist-park"
+    },
+    {
+     "title": "BIG4 Hobart Airport: Powered Caravan and Campervan Site",
+     "url": "https://www.big4.com.au/caravan-parks/tas/hobart-surrounds/hobart-airport-tourist-park/accommodation/powered-caravan-and-campervan-sites"
+    },
+    {
+     "title": "City of Hobart: Public Spaces By-law No. 4 of 2018",
+     "url": "https://www.hobartcity.com.au/files/assets/public2/v/1/council/about-council/governance-and-transparency/legislation-and-by-laws/public-spaces-by-law-no-4-of-2018-signed-and-sealed-24-july-2018.pdf"
+    },
+    {
+     "title": "City of Hobart: Find a park or reserve",
+     "url": "https://www.hobartcity.com.au/Community/Parks-sportsgrounds-and-reserves/Find-a-park-or-reserve"
+    },
+    {
+     "title": "Tasmania Department of Justice: Penalty units",
+     "url": "https://www.justice.tas.gov.au/about-us/legislation/penalty-units-indexed-amounts"
+    }
+   ]
+  },
+  "la": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Dockweiler RV Park",
+     "lat": 33.92866,
+     "lon": -118.43458,
+     "rv": true,
+     "rvMaxFt": 40,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "官網 90 天內預約，不收現場客；60 天內最多住 21 晚。汙水站關閉中，走 105 公路進城。",
+     "bookUrl": "https://anc.apm.activecommunities.com/losangelescounty/reservation/landing/maplist/map/4",
+     "url": "https://beaches.lacounty.gov/dockweiler-rv-park/"
+    },
+    {
+     "name": "Malibu Creek State Park Campground",
+     "lat": 34.1015,
+     "lon": -118.714,
+     "rv": true,
+     "rvMaxFt": 30,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "reserve": "ReserveCalifornia 預約，部分營位每月抽籤；紅旗火警日可能封園。走 US-101 開車進城。",
+     "bookUrl": "https://www.reservecalifornia.com",
+     "url": "https://www.parks.ca.gov/?page_id=614",
+     "approx": "Malibu Creek State Park Campground, Calabasas, California, USA"
+    },
+    {
+     "name": "Bonelli Bluffs RV Resort",
+     "lat": 34.08769,
+     "lon": -117.79338,
+     "sites": 504,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "reserve": "官網線上預約，6 個月內最多住 20 天；多為倒車入位。在東郊 San Dimas，開車進城。",
+     "bookUrl": "https://www.campspot.com/book/bonelli-bluffs-rv",
+     "url": "https://bonellibluffsrv.com/"
+    }
+   ],
+   "rules": [
+    {
+     "name": "洛杉磯市禁停大型車路段",
+     "note": "立牌路段禁停長逾 22 呎或高逾 7 呎的車，時段看牌，有的全天禁停，違者拖吊。",
+     "url": "https://cityclerk.lacity.org/onlinedocs/2026/26-0008-S10_rpt_tran_05-27-26.pdf"
+    },
+    {
+     "name": "郡轄社區大型車禁停",
+     "note": "劃定區內，寬逾 8 呎、高逾 7.5 呎或長逾 20 呎的車禁停路邊，罰 63 美元，可拖吊。",
+     "url": "https://lasd.org/wp-content/uploads/2026/06/Transparency_PED_NCVO_Info_sheet.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Dockweiler RV Park, LA County Beaches & Harbors",
+     "url": "https://beaches.lacounty.gov/dockweiler-rv-park/"
+    },
+    {
+     "title": "Dockweiler RV Park Rules (PDF)",
+     "url": "https://file.lacounty.gov/SDSInter/dbh/docs/1138926_RVPARK-Rules.pdf"
+    },
+    {
+     "title": "Malibu Creek State Park",
+     "url": "https://www.parks.ca.gov/?page_id=614"
+    },
+    {
+     "title": "Bonelli Bluffs FAQs",
+     "url": "https://bonellibluffsrv.com/more/faqs/"
+    },
+    {
+     "title": "Bonelli Bluffs Policies",
+     "url": "https://bonellibluffsrv.com/more/policies/"
+    },
+    {
+     "title": "LA City Council File 26-0008-S10",
+     "url": "https://cityclerk.lacity.org/onlinedocs/2026/26-0008-S10_rpt_tran_05-27-26.pdf"
+    },
+    {
+     "title": "LA County Sheriff NCVO Fact Sheet",
+     "url": "https://lasd.org/wp-content/uploads/2026/06/Transparency_PED_NCVO_Info_sheet.pdf"
+    },
+    {
+     "title": "LA County Public Works NCVO",
+     "url": "https://pw.lacounty.gov/core-service-areas/transportation/ncvo/"
+    }
+   ]
+  },
+  "lisbon": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Lisboa Camping & Bungalows",
+     "lat": 38.72443,
+     "lon": -9.20504,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "線上預約，訂金 30%，超過 7 天前取消可退。冬半年最多 90 天，5 至 10 月 60 天。搭 714 路公車進市中心，約 8 公里",
+     "bookUrl": "https://lisboacamping.com/accommodation/alveolos/",
+     "url": "https://lisboacamping.com/accommodation/alveolos/"
+    },
+    {
+     "name": "Orbitur Costa de Caparica",
+     "lat": 38.65213,
+     "lon": -9.2385,
+     "rv": true,
+     "season": "全年",
+     "reserve": "從官網預約。營地門口搭 161 路公車到里斯本 Areeiro 廣場",
+     "bookUrl": "https://www.orbitur.pt/pt/destinos/regiao-lisboa/orbitur-costa-de-caparica",
+     "url": "https://www.orbitur.pt/pt/destinos/regiao-lisboa/orbitur-costa-de-caparica"
+    },
+    {
+     "name": "Orbitur Guincho",
+     "lat": 38.72292,
+     "lon": -9.46768,
+     "rv": true,
+     "season": "全年",
+     "reserve": "從官網預約。搭 405 或 415 路公車到 Cascais 站，再搭火車到里斯本 Cais do Sodré",
+     "bookUrl": "https://www.orbitur.pt/pt/destinos/regiao-lisboa/orbitur-guincho",
+     "url": "https://www.orbitur.pt/pt/destinos/regiao-lisboa/orbitur-guincho"
+    }
+   ],
+   "rules": [
+    {
+     "name": "街邊過夜",
+     "note": "地方沒另訂規則時，同一縣市最多睡 48 小時，22 至 7 時算過夜，違規罰 60 至 300 歐元",
+     "url": "https://www.madeira.gov.pt//Portals/27/Documentos/Legislacao/2021_08_24_Lei_66_2021_ModificaoRegimedeEstacionamentoPernoitaeAparcamentodeAutocaravanasalterandooCodigodaEstrada.pdf"
+    },
+    {
+     "name": "海岸與保護區",
+     "note": "海岸管理區與自然保護區內，核准地點以外禁止過夜，罰 120 至 600 歐元",
+     "url": "https://www.madeira.gov.pt//Portals/27/Documentos/Legislacao/2021_08_24_Lei_66_2021_ModificaoRegimedeEstacionamentoPernoitaeAparcamentodeAutocaravanasalterandooCodigodaEstrada.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Lisboa Camping 營位",
+     "url": "https://lisboacamping.com/accommodation/alveolos/"
+    },
+    {
+     "title": "Lisboa Camping 2027 價目表",
+     "url": "https://lisboacamping.com/wp-content/uploads/2026/12/Price_List_EN_2027_V2_VF.pdf"
+    },
+    {
+     "title": "Lisboa Camping 訂位規則",
+     "url": "https://lisboacamping.com/wp-content/uploads/2026/10/EN_Booking-policy_Oct2026.pdf"
+    },
+    {
+     "title": "Lisboa Camping 園區規章",
+     "url": "https://lisboacamping.com/wp-content/uploads/2026/10/NOVO-REGULAMENTO-INTERNO-DE-FUNCIONAMENTO-DO-PARQUE_v3.pdf"
+    },
+    {
+     "title": "Lisboa Camping 交通",
+     "url": "https://lisboacamping.com/contactos/"
+    },
+    {
+     "title": "Orbitur Costa de Caparica",
+     "url": "https://www.orbitur.pt/pt/destinos/regiao-lisboa/orbitur-costa-de-caparica"
+    },
+    {
+     "title": "Orbitur Guincho",
+     "url": "https://www.orbitur.pt/pt/destinos/regiao-lisboa/orbitur-guincho"
+    },
+    {
+     "title": "葡萄牙 66/2021 號法",
+     "url": "https://www.madeira.gov.pt//Portals/27/Documentos/Legislacao/2021_08_24_Lei_66_2021_ModificaoRegimedeEstacionamentoPernoitaeAparcamentodeAutocaravanasalterandooCodigodaEstrada.pdf"
+    }
+   ]
+  },
+  "london": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Abbey Wood Club Campsite",
+     "lat": 51.48557,
+     "lon": 0.11969,
+     "sites": 111,
+     "rv": true,
+     "rvMaxM": 9,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "非會員可訂，已開放到 2027 年底，訂金 5 英鎊。走到 Abbey Wood 站搭 Elizabeth line，約 20 分鐘到市中心",
+     "bookUrl": "https://www.caravanclub.co.uk/club-sites/england/south-east-england/london/abbey-wood-club-campsite/",
+     "url": "https://www.caravanclub.co.uk/club-sites/england/south-east-england/london/abbey-wood-club-campsite/"
+    },
+    {
+     "name": "Lee Valley Camping and Caravan Park Edmonton",
+     "lat": 51.632,
+     "lon": -0.038,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "公營，須事先線上訂，不接受當天預約。搭公車到 Edmonton Green 站，再搭火車到 Liverpool Street",
+     "bookUrl": "https://bookings.gemapark.co.uk/leevalley/?pid=10060",
+     "url": "https://www.visitleevalley.org.uk/edmonton-campsite",
+     "approx": "Lee Valley Camping and Caravan Park, Meridian Way, Edmonton, London, United Kingdom"
+    },
+    {
+     "name": "Lee Valley Campsite Sewardstone",
+     "lat": 51.65536,
+     "lon": -0.00803,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "3 月至隔年 1 月，2 月休",
+     "reserve": "公營，線上預約。營地在 ULEZ 與 LEZ 外。門口搭 215 路公車到 Walthamstow Central 轉地鐵",
+     "bookUrl": "https://bookings.gemapark.co.uk/leevalley/?pid=10062",
+     "url": "https://www.visitleevalley.org.uk/sewardstone-campsite"
+    }
+   ],
+   "rules": [
+    {
+     "name": "ULEZ 超低排放區",
+     "note": "不符標準每天 12.5 英鎊。外國車就算符合也要先登記，審核最多 10 個工作天。漏繳罰 180 英鎊，14 天內 90",
+     "url": "https://tfl.gov.uk/modes/driving/compliance-registration/Non-UK-vehicles-driving-in-London",
+     "unread": true
+    },
+    {
+     "name": "LEZ 低排放區",
+     "note": "大型車與較重的露營車不符標準，每天 100 或 300 英鎊，外國車也要先登記",
+     "url": "https://tfl.gov.uk/modes/driving/low-emission-zone/find-out-if-you-need-to-register",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Abbey Wood Club Campsite",
+     "url": "https://www.caravanclub.co.uk/club-sites/england/south-east-england/london/abbey-wood-club-campsite/"
+    },
+    {
+     "title": "Lee Valley Edmonton",
+     "url": "https://www.visitleevalley.org.uk/edmonton-campsite"
+    },
+    {
+     "title": "Lee Valley Sewardstone",
+     "url": "https://www.visitleevalley.org.uk/sewardstone-campsite"
+    },
+    {
+     "title": "Lee Valley 營地問答",
+     "url": "https://www.visitleevalley.org.uk/faq/campsites"
+    },
+    {
+     "title": "TfL 外國車輛",
+     "url": "https://tfl.gov.uk/modes/driving/compliance-registration/Non-UK-vehicles-driving-in-London"
+    },
+    {
+     "title": "TfL ULEZ 手冊 PDF",
+     "url": "https://content.tfl.gov.uk/tfl-ulez-online-booklet.pdf"
+    }
+   ]
+  },
+  "lv": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Oasis Las Vegas RV Resort",
+     "lat": 36.04014,
+     "lon": -115.17852,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "reserve": "官網線上預約，每晚 84.95 美元起；大車位長 90 呎。不收帳篷與睡轎車。在大道南端外側，開車進城。",
+     "bookUrl": "https://www.oasislasvegasrvresort.com/reservation",
+     "url": "https://www.oasislasvegasrvresort.com/"
+    },
+    {
+     "name": "Las Vegas RV Resort",
+     "lat": 36.12027,
+     "lon": -115.06204,
+     "sites": 379,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "reserve": "只收滿 18 歲的成人，帶小孩不能住。官網線上預約，可住單日或月租。在市區東側，開車進大道。",
+     "bookUrl": "https://bookingsus.newbook.cloud/lasvegasrvresort/index.php?place_booking&rand=69697",
+     "url": "https://lasvegasrvresort.com/"
+    },
+    {
+     "name": "Boulder Beach Campground",
+     "lat": 36.03607,
+     "lon": -114.80194,
+     "sites": 129,
+     "rv": true,
+     "dump": true,
+     "water": true,
+     "season": "全年",
+     "reserve": "Recreation.gov 預約，當天也可訂；一年最多住 30 晚。無電、無淋浴，另付入園費。開車進城。",
+     "bookUrl": "https://www.recreation.gov/camping/campgrounds/10075120",
+     "url": "https://www.nps.gov/lake/planyourvisit/campgrounds.htm"
+    }
+   ],
+   "rules": [
+    {
+     "name": "大道一帶住宅區禁停",
+     "note": "克拉克郡轄區（含大道）的住宅街道禁停露營車與拖車，可開單、拖吊。",
+     "url": "https://www.clarkcountynv.gov/government/departments/administrative_services/code_enforcement_-_public_response_office/commercial-vehicles"
+    },
+    {
+     "name": "拉斯維加斯市住宅街道",
+     "note": "停露營車須先申請免費許可，只供裝卸，最長 48 小時，隔 72 小時才能再申請。",
+     "url": "https://www.lasvegasnevada.gov/Residents/Parking-Transportation/Parking/Parking-Permits"
+    },
+    {
+     "name": "路上不得居住",
+     "note": "市區街道停車連續不得逾 72 小時；露營車停在園區以外不得居住。",
+     "url": "https://files.lasvegasnevada.gov/code-enforcement/CE-20-Questions-ENGLISH.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Oasis rates",
+     "url": "https://www.oasislasvegasrvresort.com/rates"
+    },
+    {
+     "title": "Oasis rules and regulations",
+     "url": "https://www.oasislasvegasrvresort.com/regulations"
+    },
+    {
+     "title": "Las Vegas RV Resort",
+     "url": "https://lasvegasrvresort.com/"
+    },
+    {
+     "title": "Boulder Beach Campground, Recreation.gov",
+     "url": "https://www.recreation.gov/camping/campgrounds/10075120"
+    },
+    {
+     "title": "Lake Mead campgrounds, NPS",
+     "url": "https://www.nps.gov/lake/planyourvisit/campgrounds.htm"
+    },
+    {
+     "title": "Clark County vehicles on residential streets",
+     "url": "https://www.clarkcountynv.gov/government/departments/administrative_services/code_enforcement_-_public_response_office/commercial-vehicles"
+    },
+    {
+     "title": "City of Las Vegas parking permits",
+     "url": "https://www.lasvegasnevada.gov/Residents/Parking-Transportation/Parking/Parking-Permits"
+    },
+    {
+     "title": "City of Las Vegas code enforcement FAQ",
+     "url": "https://files.lasvegasnevada.gov/code-enforcement/CE-20-Questions-ENGLISH.pdf"
+    }
+   ]
+  },
+  "madrid": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Camping Osuna",
+     "lat": 40.45463,
+     "lon": -3.6019,
+     "rv": true,
+     "hookups": true,
+     "season": "官網未寫休業期",
+     "reserve": "線上預約，先付一半，7 天前可取消或更改。12 點到 23:30 入住。走到地鐵 5 號線，約 20 分鐘進城",
+     "bookUrl": "https://booking.camping.care/camping-osuna",
+     "url": "https://campingosuna.com/parcelas/"
+    },
+    {
+     "name": "Camping Alpha",
+     "lat": 40.3194,
+     "lon": -3.68938,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "season": "官網未寫休業期",
+     "reserve": "打電話或從官網聯絡預約。離市中心 12 公里，走約 200 公尺搭 447 路公車到 Legazpi 轉地鐵",
+     "bookUrl": "https://www.campingalpha.com/contactar-o-reservar-en-bungalows-camping-alpha-madrid.html",
+     "url": "https://www.campingalpha.com/instalaciones/zona-de-caravaning.html"
+    },
+    {
+     "name": "Samay Camping Aranjuez",
+     "lat": 40.04287,
+     "lon": -3.6003,
+     "sites": 133,
+     "rv": true,
+     "season": "官網未寫休業期",
+     "reserve": "線上預約，大型露營車選 Parcela Azul。在阿蘭胡埃斯，離馬德里較遠，適合順遊王宮",
+     "bookUrl": "https://www.samay.com/es/camping-aranjuez/",
+     "url": "https://www.samay.com/es/campingaranjuez/alojamientos/parcelas/"
+    }
+   ],
+   "rules": [
+    {
+     "name": "市中心 ZBEDEP Centro",
+     "note": "B、C 級車只有停進區內停車場才能進，更舊的車不能進，罰 200 歐元。外國車牌依行照換算等級",
+     "url": "https://transparencia.madrid.es/UnidadWeb/UGNormativas/Normativa/HUELLANORMATIVA/Ordenanzas/OrdMovilidadSostenible_modif2024/Ficheros/ProyectoDefinitivo.pdf",
+     "unread": true
+    },
+    {
+     "name": "全市低排放區",
+     "note": "2026/4/7 起，沒有環保標章的 A 級車，只在空氣品質達標期間暫時可以行駛",
+     "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Movilidad-y-transportes/Zonas-de-Bajas-Emisiones/Madrid-Zona-de-Bajas-Emisiones/Madrid-Zona-de-Bajas-Emisiones-ZBE-/?vgnextfmt=default&vgnextoid=93e63877029eb710VgnVCM1000001d4a900aRCRD&vgnextchannel=d2d2edf0f70ab710VgnVCM2000001f4a900aRCRD",
+     "unread": true
+    },
+    {
+     "name": "街邊過夜",
+     "note": "全國準則是合法停妥就能待在車內，但不能放遮陽棚、桌椅或支腳。地方可另設限制，先看標誌",
+     "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/muevete-con-seguridad/normas-de-trafico/NOR-normativa-general/report_Instruccion-PROT-2026_04-Autocaravanas.pdf",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Camping Osuna 營位",
+     "url": "https://campingosuna.com/parcelas/"
+    },
+    {
+     "title": "Camping Osuna",
+     "url": "https://campingosuna.com/"
+    },
+    {
+     "title": "Camping Alpha 露營車區",
+     "url": "https://www.campingalpha.com/instalaciones/zona-de-caravaning.html"
+    },
+    {
+     "title": "Camping Alpha 交通",
+     "url": "https://www.campingalpha.com/como-llegar-a-bungalows-camping-alpha-madrid.html"
+    },
+    {
+     "title": "Samay Aranjuez",
+     "url": "https://www.samay.com/es/camping-aranjuez/"
+    },
+    {
+     "title": "馬德里市永續交通條例 2026 修正案",
+     "url": "https://transparencia.madrid.es/UnidadWeb/UGNormativas/Normativa/HUELLANORMATIVA/Ordenanzas/OrdMovilidadSostenible_modif2024/Ficheros/ProyectoDefinitivo.pdf"
+    },
+    {
+     "title": "馬德里市 ZBE",
+     "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Movilidad-y-transportes/Zonas-de-Bajas-Emisiones/Madrid-Zona-de-Bajas-Emisiones/Madrid-Zona-de-Bajas-Emisiones-ZBE-/?vgnextfmt=default&vgnextoid=93e63877029eb710VgnVCM1000001d4a900aRCRD&vgnextchannel=d2d2edf0f70ab710VgnVCM2000001f4a900aRCRD"
+    },
+    {
+     "title": "DGT 露營車準則 PROT 2026/04",
+     "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/muevete-con-seguridad/normas-de-trafico/NOR-normativa-general/report_Instruccion-PROT-2026_04-Autocaravanas.pdf"
+    }
+   ]
+  },
+  "melbourne": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "BIG4 Melbourne Holiday Park",
+     "lat": -37.734,
+     "lon": 144.979,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "reserve": "線上預約，先付一晚訂金，連假有最少住宿天數，預約人須年滿 21 歲。離市中心約 9 公里，可搭大眾運輸進城。",
+     "bookUrl": "https://www.big4.com.au/caravan-parks/vic/greater-melbourne/melbourne-big4-holiday-park",
+     "url": "https://www.big4.com.au/caravan-parks/vic/greater-melbourne/melbourne-big4-holiday-park",
+     "approx": "BIG4 Melbourne Holiday Park, 265 Elizabeth Street, Coburg, Victoria, Australia"
+    },
+    {
+     "name": "Discovery Parks – Melbourne",
+     "lat": -37.7843,
+     "lon": 144.86396,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "reserve": "官網線上預約，有可直接開進開出的水泥地供電營位。離市中心約 30 分鐘，官網建議把車留在營地搭大眾運輸。",
+     "bookUrl": "https://www.discoveryholidayparks.com.au/caravan-parks/victoria/melbourne/melbourne",
+     "url": "https://www.discoveryholidayparks.com.au/caravan-parks/victoria/melbourne/melbourne"
+    }
+   ],
+   "rules": [
+    {
+     "name": "電子收費道路",
+     "note": "CityLink、West Gate Tunnel、EastLink 都沒有現金收費站。可事後買 Visitor's Pass，EastLink 只能回溯 3 天。",
+     "url": "https://www.linkt.com.au/pay-for-tolls/melbourne"
+    },
+    {
+     "name": "市區車內過夜",
+     "note": "City of Melbourne：在營地以外露營須先取得許可，睡在車上也算露營。",
+     "url": "https://ablis.business.gov.au/service/vic/camping-permit-city-of-melbourne/28856"
+    }
+   ],
+   "sources": [
+    {
+     "title": "BIG4 Melbourne Holiday Park",
+     "url": "https://www.big4.com.au/caravan-parks/vic/greater-melbourne/melbourne-big4-holiday-park"
+    },
+    {
+     "title": "Discovery Parks – Melbourne",
+     "url": "https://www.discoveryholidayparks.com.au/caravan-parks/victoria/melbourne/melbourne"
+    },
+    {
+     "title": "Discovery Parks – Melbourne: Powered Site",
+     "url": "https://www.discoveryholidayparks.com.au/caravan-parks/victoria/melbourne/melbourne/powered-site"
+    },
+    {
+     "title": "Linkt: Pay for tolls in Melbourne",
+     "url": "https://www.linkt.com.au/pay-for-tolls/melbourne"
+    },
+    {
+     "title": "Linkt: How tolling works in Melbourne",
+     "url": "https://www.linkt.com.au/help/travelling-toll-roads/how-tolling-works/melbourne"
+    },
+    {
+     "title": "ABLIS: Camping Permit – City of Melbourne",
+     "url": "https://ablis.business.gov.au/service/vic/camping-permit-city-of-melbourne/28856"
+    }
+   ]
+  },
+  "miami": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Larry & Penny Thompson Park",
+     "lat": 25.60271,
+     "lon": -80.39266,
+     "sites": 240,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "season": "全年（冬夏兩種費率）",
+     "reserve": "向公園辦公室訂位，最長可訂 180 天。11–3 月每晚 80 美元、4–10 月 60 美元，未稅。開車進城",
+     "bookUrl": "https://www.miamidade.gov/global/recreation/park/larry-and-penny-thompson-park.page",
+     "url": "https://www.miamidade.gov/global/recreation/park/larry-and-penny-thompson-park.page",
+     "unread": true
+    },
+    {
+     "name": "T.Y. (Topeekeegee Yugnee) Park",
+     "lat": 26.03842,
+     "lon": -80.17215,
+     "sites": 61,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "電話 954-357-8811 或寄信訂。只收能接污水管的 RV，不收卡式馬桶。開車進城",
+     "bookUrl": "https://www.broward.org/parks/thingstodo/Camping",
+     "url": "https://www.broward.org/parks/thingstodo/Camping",
+     "approx": "Topeekeegee Yugnee Park, Hollywood, Florida, United States"
+    }
+   ],
+   "rules": [
+    {
+     "name": "邁阿密市住宅街",
+     "note": "住宅區街道禁停露營拖車、自走式露營車，只准上下貨 1 小時",
+     "url": "https://library.municode.com/fl/miami/codes/code_of_ordinances?nodeId=PTIITHCO_CH35MOVETR_ARTIINGE_S35-10PACEPUPR",
+     "unread": true
+    },
+    {
+     "name": "邁阿密海灘 Ocean Drive",
+     "note": "15 街以南到 South Pointe Drive 的指定範圍，RV 停街邊會被警方拖走",
+     "url": "https://library.municode.com/fl/miami_beach/codes/code_of_ordinances/301824?nodeId=SPAGEOR_CH106TRVE_ARTIVREVETRTRTRSE_S106-155REPAALZODIEXIN",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "邁阿密戴德郡：Larry & Penny Thompson Park",
+     "url": "https://www.miamidade.gov/global/recreation/park/larry-and-penny-thompson-park.page"
+    },
+    {
+     "title": "戴德郡採購預告 2026-02",
+     "url": "https://www.miamidade.gov/Apps/ISD/StratProc/ProcurementNAS/pdf_Files/FutureSolicitations/Future_Solicitation_Notice.pdf"
+    },
+    {
+     "title": "布勞沃德郡公園露營",
+     "url": "https://www.broward.org/parks/thingstodo/Camping"
+    },
+    {
+     "title": "布勞沃德郡公園費用",
+     "url": "https://www.broward.org/parks/Fees"
+    },
+    {
+     "title": "邁阿密市法規 35-10(e)",
+     "url": "https://library.municode.com/fl/miami/codes/code_of_ordinances?nodeId=PTIITHCO_CH35MOVETR_ARTIINGE_S35-10PACEPUPR"
+    },
+    {
+     "title": "邁阿密海灘市法規 106-153",
+     "url": "https://library.municode.com/fl/miami_beach/codes/code_of_ordinances/301824?nodeId=SPAGEOR_CH106TRVE_ARTIVREVETRTRTRSE_S106-155REPAALZODIEXIN"
+    }
+   ]
+  },
+  "milan": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Camping Village Città di Milano",
+     "lat": 45.474,
+     "lon": 9.082,
+     "sites": 130,
+     "rv": true,
+     "dump": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "從官網預約。門口搭 76 路公車到 Bisceglie 轉地鐵 M1 到主教座堂，末班約 21:30。更晚搭 80 路到 De Angeli 轉乘",
+     "bookUrl": "https://www.campingmilano.it/",
+     "url": "https://www.campingmilano.it/",
+     "approx": "Camping Village Città di Milano, Via Gaetano Airaghi 61, Milano, Italy"
+    }
+   ],
+   "rules": [
+    {
+     "name": "Area B 低排放區",
+     "note": "週一至五 7:00 至 19:30，禁柴油 Euro 5、汽油 Euro 3 以下客車，也禁 12 公尺以上貨車",
+     "url": "https://www.comune.milano.it/en/argomenti/mobilita/area-b"
+    },
+    {
+     "name": "Area C 市中心",
+     "note": "週一至五 7:30 至 19:30 要買票，車長超過 7.5 公尺沒有許可不能進",
+     "url": "https://www.comune.milano.it/en/argomenti/mobilita/area-c"
+    },
+    {
+     "name": "非居民 Area B 額度",
+     "note": "不符標準的車從禁行第 2 年起，每年自動有 5 天可進，不用登記車牌",
+     "url": "https://servizicrm.comune.milano.it/centro-supporto/KA-01279/Deroga-Area-B-per-non-residenti-5-giorni"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Camping Città di Milano 營位",
+     "url": "https://www.campingmilano.it/camping/piazzole/"
+    },
+    {
+     "title": "Camping Città di Milano 交通",
+     "url": "https://www.campingmilano.it/info/dove-siamo/"
+    },
+    {
+     "title": "Camping Città di Milano 設施",
+     "url": "https://www.campingmilano.it/info/servizi/"
+    },
+    {
+     "title": "Camping Città di Milano 衛浴",
+     "url": "https://www.campingmilano.it/camping/blocchi-servizi/"
+    },
+    {
+     "title": "米蘭市 Area B",
+     "url": "https://www.comune.milano.it/en/argomenti/mobilita/area-b"
+    },
+    {
+     "title": "米蘭市 Area C",
+     "url": "https://www.comune.milano.it/en/argomenti/mobilita/area-c"
+    },
+    {
+     "title": "米蘭市 Area C 超長車",
+     "url": "https://servizicrm.comune.milano.it/centro-supporto/KA-00950/Accesso-Area-C-veicoli-oltre-metri"
+    }
+   ]
+  },
+  "monterey": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Monterey County Fair RV Park",
+     "lat": 36.5915,
+     "lon": -121.865,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "reserve": "RoverPass 線上預約，最長 28 天；目前可訂到 2027/3/31，活動期間不開放。冬季下午 5 時關門。",
+     "bookUrl": "https://www.roverpass.com/c/monterey-county-fair-monterey-ca/booking",
+     "url": "https://montereycountyfair.com/monterey-rv-park/",
+     "approx": "Monterey County Fair and Event Center, Fairground Road, Monterey, California, USA"
+    },
+    {
+     "name": "Veterans Memorial Park Campground",
+     "lat": 36.5965,
+     "lon": -121.9105,
+     "rv": true,
+     "rvMaxFt": 21,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "不收預約，先到先得，最多連住 3 天，每晚 50 美元。無水電接口。距市中心約 1 哩，沿 Jefferson 街下山。",
+     "bookUrl": "https://monterey.gov/your_city_hall/departments/parks_and_recreation/parks/veterans_park_campground.php",
+     "url": "https://monterey.gov/your_city_hall/departments/parks_and_recreation/parks/veterans_park_campground.php",
+     "approx": "Veterans Memorial Park, Monterey, California, USA"
+    },
+    {
+     "name": "Laguna Seca Recreation Area Campground",
+     "lat": 36.585,
+     "lon": -121.753,
+     "rv": true,
+     "rvMaxFt": 40,
+     "hookups": true,
+     "season": "全年，大型賽事期間除外",
+     "reserve": "一般車位建議電話 831-242-8200 預約，無水電；部分水電只在高級車位。賽車場內，開車進城。",
+     "bookUrl": "https://weathertechraceway.com/pages/camping",
+     "url": "https://weathertechraceway.com/pages/camping",
+     "approx": "Laguna Seca Recreation Area, Monterey, California, USA",
+     "unread": true
+    }
+   ],
+   "rules": [
+    {
+     "name": "市區內不得睡在車上",
+     "note": "蒙特雷市範圍內，任何人都不得睡在任何車輛內，停車場也一樣。",
+     "url": "https://monterey.gov/your_city_hall/departments/public_works/parking/rv_parking_options.php"
+    },
+    {
+     "name": "白天停車場",
+     "note": "占兩格路邊計費位須付兩格；Waterfront 停車場不收拖車，Lot 21 限長 24 呎。",
+     "url": "https://monterey.gov/your_city_hall/departments/public_works/parking/rv_parking_options.php"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Monterey County Fair RV Park",
+     "url": "https://montereycountyfair.com/monterey-rv-park/"
+    },
+    {
+     "title": "Veterans Memorial Park campground",
+     "url": "https://monterey.gov/your_city_hall/departments/parks_and_recreation/parks/veterans_park_campground.php"
+    },
+    {
+     "title": "Laguna Seca camping",
+     "url": "https://weathertechraceway.com/pages/camping"
+    },
+    {
+     "title": "City of Monterey RV parking options",
+     "url": "https://monterey.gov/your_city_hall/departments/public_works/parking/rv_parking_options.php"
+    }
+   ]
+  },
+  "montreal": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Halte VR – Marina de Longueuil",
+     "lat": 45.53798,
+     "lon": -73.51722,
+     "sites": 108,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "2027-05-01 至 11-01",
+     "reserve": "從碼頭網站的 Réservation 訂，或電話 450-442-9575；中午起算 24 小時。有接駁船到舊蒙特婁",
+     "bookUrl": "https://marinalongueuil.ca/tarifs-halte-vr/",
+     "url": "https://marinalongueuil.ca/en/services-halte-vr/"
+    },
+    {
+     "name": "Montreal South KOA Journey",
+     "lat": 45.34672,
+     "lon": -73.4892,
+     "rv": true,
+     "rvMaxFt": 90,
+     "hookups": true,
+     "water": true,
+     "season": "5/1–10/15",
+     "reserve": "線上或電話 450-659-8626；離蒙特婁約 15 哩，官方說接地鐵進城方便",
+     "bookUrl": "https://koa.com/campgrounds/montreal-south/reserve/",
+     "url": "https://koa.com/campgrounds/montreal-south/",
+     "unread": true
+    }
+   ],
+   "rules": [
+    {
+     "name": "隧道丙烷限制",
+     "note": "La Fontaine、Ville-Marie、Viger 隧道限 2 瓶丙烷、每瓶 46 公升",
+     "url": "https://www.quebec.ca/en/transports/traffic-road-safety/traffic-rules-tips-for-all-vehicles/transporting-commonly-used-hazardous-materials"
+    },
+    {
+     "name": "街邊停車",
+     "note": "市中心 Ville-Marie 區最多停 24 小時；其他區規定不同，多為 24 至 72 小時",
+     "url": "https://montreal.ca/demarches/connaitre-la-duree-maximale-pour-se-stationner-dans-la-rue"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Longueuil 碼頭 RV 停靠站",
+     "url": "https://marinalongueuil.ca/en/services-halte-vr/"
+    },
+    {
+     "title": "Longueuil 碼頭首頁",
+     "url": "https://marinalongueuil.ca/"
+    },
+    {
+     "title": "Bonjour Québec：Longueuil RV 停靠站",
+     "url": "https://www.bonjourquebec.com/en-gb/listing/accommodation/halte-de-vehicules-recreatifs/02mz"
+    },
+    {
+     "title": "KOA Montreal South",
+     "url": "https://koa.com/campgrounds/montreal-south/"
+    },
+    {
+     "title": "魁北克政府：常見危險物品",
+     "url": "https://www.quebec.ca/en/transports/traffic-road-safety/traffic-rules-tips-for-all-vehicles/transporting-commonly-used-hazardous-materials"
+    },
+    {
+     "title": "蒙特婁市：街邊停車時限",
+     "url": "https://montreal.ca/demarches/connaitre-la-duree-maximale-pour-se-stationner-dans-la-rue"
+    },
+    {
+     "title": "Parc Jean-Drapeau 問答",
+     "url": "https://www.parcjeandrapeau.com/en/faq/"
+    }
+   ]
+  },
+  "munich": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Campingplatz München-Thalkirchen",
+     "lat": 48.09271,
+     "lon": 11.54561,
+     "sites": 300,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年，整修預計 2027 上半年完成",
+     "reserve": "一般不接受預約，先到先住，7 至 23 點可進場。搭 135 路公車到 Thalkirchen 轉 U3，地鐵約 10 分鐘進城",
+     "bookUrl": "https://campingplatz-thalkirchen.de/",
+     "url": "https://campingplatz-thalkirchen.de/"
+    },
+    {
+     "name": "Campingplatz Nord-West",
+     "lat": 48.19907,
+     "lon": 11.49612,
+     "rv": true,
+     "dump": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "一定要先預約。搭 175 路公車到 Fasanerie 轉 S1，約 45 分鐘到瑪利恩廣場",
+     "bookUrl": "https://campingplatz-nord-west.de/",
+     "url": "https://campingplatz-nord-west.de/"
+    }
+   ],
+   "rules": [
+    {
+     "name": "街邊睡車",
+     "note": "露營車只能在營地過夜，公共場所禁止露營。啤酒節管制區內的露營車會直接拖吊並開罰",
+     "url": "https://stadt.muenchen.de/service/info/allianz-arena-busparkplatz-mitte/1078450/"
+    },
+    {
+     "name": "環保區與柴油禁令",
+     "note": "中環路及以內要綠色貼紙，並禁柴油 Euro 4 以下，違規罰 100 歐元，連手續費 128.5",
+     "url": "https://stadt.muenchen.de/infos/umweltzone-muenchen.html"
+    },
+    {
+     "name": "外國車與露營車",
+     "note": "環保貼紙沒有露營車例外，外國車也要。可先向 DEKRA、GTÜ、TÜV 上網訂",
+     "url": "https://stadt.muenchen.de/service/info/kfz-zulassungsstelle/1063531/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Campingplatz Thalkirchen",
+     "url": "https://campingplatz-thalkirchen.de/"
+    },
+    {
+     "title": "Campingplatz Nord-West",
+     "url": "https://campingplatz-nord-west.de/"
+    },
+    {
+     "title": "慕尼黑市 露營車過夜",
+     "url": "https://stadt.muenchen.de/service/info/allianz-arena-busparkplatz-mitte/1078450/"
+    },
+    {
+     "title": "慕尼黑市 環保區",
+     "url": "https://stadt.muenchen.de/infos/umweltzone-muenchen.html"
+    },
+    {
+     "title": "慕尼黑市 環保貼紙",
+     "url": "https://stadt.muenchen.de/service/info/kfz-zulassungsstelle/1063531/"
+    }
+   ]
+  },
+  "nashville": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Seven Points Campground",
+     "lat": 36.13278,
+     "lon": -86.57359,
+     "sites": 59,
+     "rv": true,
+     "rvMaxFt": 45,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "2027-04-05 至 10 月底（訂位系統所示）",
+     "reserve": "線上訂；30 天內最多 14 晚。各營位限長 28–45 呎，訂前看清楚。開車約 10 哩進城",
+     "bookUrl": "https://www.recreation.gov/camping/campgrounds/232702",
+     "url": "https://www.recreation.gov/camping/campgrounds/232702"
+    },
+    {
+     "name": "Two Rivers Campground",
+     "lat": 36.23385,
+     "lon": -86.70365,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "reserve": "線上填單或電話 615-883-8559，付一晚訂金；活動與連假至少 3 晚。離市中心約 11 哩，有接駁車",
+     "bookUrl": "https://www.tworiverscampground.com/reservations/",
+     "url": "https://www.tworiverscampground.com/",
+     "approx": "Two Rivers Campground, Nashville, Tennessee, United States"
+    },
+    {
+     "name": "Nashville Shores RV Campground",
+     "lat": 36.15873,
+     "lon": -86.60293,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "season": "冬季關閉，RV 營位二月重開",
+     "reserve": "線上或電話 615-889-7434，已收 2027 訂位；最多 14 晚。開車約 10 哩進城",
+     "bookUrl": "https://nashvilleshores.com/lodging/rv-sites/",
+     "url": "https://nashvilleshores.com/lodging/rv-sites/",
+     "approx": "Nashville Shores, Hermitage, Tennessee, United States",
+     "unread": true
+    }
+   ],
+   "rules": [
+    {
+     "name": "街邊停車",
+     "note": "拖車不論有沒有掛車頭，都禁停市區任何街道；逾 18,000 磅的車也禁，警察可移車",
+     "url": "https://legisarchive.nashville.gov/mc/ordinances/term_2007_2011/bl2009_491.htm"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Recreation.gov：Seven Points",
+     "url": "https://www.recreation.gov/camping/campgrounds/232702"
+    },
+    {
+     "title": "Two Rivers 費率",
+     "url": "https://www.tworiverscampground.com/rates/"
+    },
+    {
+     "title": "Two Rivers 設施",
+     "url": "https://www.tworiverscampground.com/facilities-map/"
+    },
+    {
+     "title": "Nashville Shores RV 營位",
+     "url": "https://nashvilleshores.com/lodging/rv-sites/"
+    },
+    {
+     "title": "Nashville Shores 住宿問答",
+     "url": "https://nashvilleshores.com/lodging/faq/"
+    },
+    {
+     "title": "納許維爾條例 BL2009-491",
+     "url": "https://legisarchive.nashville.gov/mc/ordinances/term_2007_2011/bl2009_491.htm"
+    }
+   ]
+  },
+  "neworleans": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "French Quarter RV Resort",
+     "lat": 29.95949,
+     "lon": -90.06554,
+     "sites": 52,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "線上訂；嘉年華等活動提早 6–12 個月且有最低晚數。營位長 60 呎。白天步行到法國區",
+     "bookUrl": "https://online.rezexpert.com/book?business_code=300081",
+     "url": "https://www.fqrv.com/resort/",
+     "approx": "French Quarter RV Resort, New Orleans, Louisiana, United States"
+    },
+    {
+     "name": "New Orleans RV Resort & Marina",
+     "lat": 30.027,
+     "lon": -90.033,
+     "sites": 160,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "reserve": "線上或電話 504-286-8157，可單晚；連假至少 3 晚。直通營位最長 80 呎。開車約 12 分到法國區",
+     "bookUrl": "https://www.neworleansrvresort.com/book-now/",
+     "url": "https://www.neworleansrvresort.com/rv-sites/",
+     "approx": "New Orleans RV Resort and Marina, New Orleans, Louisiana, United States"
+    },
+    {
+     "name": "Bayou Segnette State Park",
+     "lat": 29.88781,
+     "lon": -90.16388,
+     "sites": 98,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "reserve": "州立公園訂位網或電話 877-226-7652；開車約 30 分進城",
+     "bookUrl": "https://reservations.gooutdoorslouisiana.com/FacilityDetails.aspx?facID=37",
+     "url": "https://www.lastateparks.com/parks-preserves/bayou-segnette-state-park",
+     "unread": true
+    }
+   ],
+   "rules": [
+    {
+     "name": "住宅街停車",
+     "note": "拖車、露營車停在住宅街，罰 500 美元",
+     "url": "https://nola.gov/find-parking-rules/"
+    },
+    {
+     "name": "市中心過夜停車",
+     "note": "超過 22 呎的車在中央商業區過夜停車，罰 40 美元",
+     "url": "https://nola.gov/find-parking-rules/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "French Quarter RV Resort",
+     "url": "https://www.fqrv.com/faqs/"
+    },
+    {
+     "title": "French Quarter RV Resort 費率",
+     "url": "https://www.fqrv.com/rates/"
+    },
+    {
+     "title": "New Orleans RV Resort 營位",
+     "url": "https://www.neworleansrvresort.com/rv-sites/"
+    },
+    {
+     "title": "New Orleans RV Resort 常見問題",
+     "url": "https://www.neworleansrvresort.com/faq/"
+    },
+    {
+     "title": "Bayou Segnette State Park",
+     "url": "https://www.lastateparks.com/parks-preserves/bayou-segnette-state-park"
+    },
+    {
+     "title": "紐奧良停車規則",
+     "url": "https://nola.gov/find-parking-rules/"
+    }
+   ]
+  },
+  "nyc": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Liberty Harbor RV Park",
+     "lat": 40.70962,
+     "lon": -74.03993,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "冬季照常營業，結冰期停水；辦公室週末休到 2027-04-01",
+     "reserve": "線上訂，訂金 50% 不退；車長先打 201-516-7500 問。走到 Grove Street 站搭 PATH",
+     "bookUrl": "https://libertyharborrv.com/book",
+     "url": "https://libertyharborrv.com/",
+     "approx": "Liberty Harbor RV Park, Jersey City, New Jersey, United States"
+    },
+    {
+     "name": "Croton Point Park",
+     "lat": 41.18752,
+     "lon": -73.88705,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "season": "RV 營位三月初開，一、二月關閉；浴廁十月中至四月中關",
+     "reserve": "電話 914-862-5290，一月開放訂位；連住最多 5 週。走約半哩到 Croton-Harmon 站搭火車",
+     "bookUrl": "https://parks.westchestercountyny.gov/croton-point-park/croton-point-fees",
+     "url": "https://parks.westchestercountyny.gov/croton-point-park",
+     "approx": "Croton Point Park, Croton-on-Hudson, New York, United States"
+    },
+    {
+     "name": "Nickerson Beach Park",
+     "lat": 40.59022,
+     "lon": -73.60383,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "season": "2026 年為 4/1–10/31；2027 日期未公布",
+     "reserve": "電話 516-571-7700（冬季 516-933-4444）預約，不退費；晚上 9 點後車輛不能進營區",
+     "bookUrl": "https://www.nassaucountyny.gov/2802/Nickerson-Beach-Park",
+     "url": "https://www.nassaucountyny.gov/2802/Nickerson-Beach-Park",
+     "approx": "Nickerson Beach Park, Lido Beach, New York, United States"
+    }
+   ],
+   "rules": [
+    {
+     "name": "哈德遜河隧道與大橋",
+     "note": "裝丙烷的 RV 與露營車禁走林肯、荷蘭隧道和華盛頓大橋下層；拖車另禁後兩處",
+     "url": "https://www.panynj.gov/content/dam/bridges-tunnels/traffic-rules-and-regulations/TBT%20Traffic%20Rules%20%20Regulations_2_17_2026.pdf"
+    },
+    {
+     "name": "康州 Merritt 等公園道",
+     "note": "Merritt、Wilbur Cross 等禁 RV、露營車與拖車；限高 8 呎、限長 24 呎",
+     "url": "https://portal.ct.gov/dot/travel-gateway/roads-and-highways/parkway-restrictions"
+    },
+    {
+     "name": "紐約州公園道",
+     "note": "小客車拖任何拖車都禁行，商用車也禁；部分橋下淨高只有 6 呎 11 吋",
+     "url": "https://dot.ny.gov/divisions/operations/traffic/tsmo/parkways"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Liberty Harbor RV Park",
+     "url": "https://libertyharborrv.com/faq"
+    },
+    {
+     "title": "Croton Point 費用頁",
+     "url": "https://parks.westchestercountyny.gov/croton-point-park/croton-point-fees"
+    },
+    {
+     "title": "MTA：可搭火車前往的步道",
+     "url": "https://away.mta.info/articles/transit-friendly-guide-to-hiking-new-york-long-island-hudson-valley-westchester-nyc/"
+    },
+    {
+     "title": "Nickerson Beach Park",
+     "url": "https://www.nassaucountyny.gov/2802/Nickerson-Beach-Park"
+    },
+    {
+     "title": "港務局隧道與橋梁交通規則 2026-02-17",
+     "url": "https://www.panynj.gov/content/dam/bridges-tunnels/traffic-rules-and-regulations/TBT%20Traffic%20Rules%20%20Regulations_2_17_2026.pdf"
+    },
+    {
+     "title": "康州公園道限制",
+     "url": "https://portal.ct.gov/dot/travel-gateway/roads-and-highways/parkway-restrictions"
+    },
+    {
+     "title": "紐約州公園道",
+     "url": "https://dot.ny.gov/divisions/operations/traffic/tsmo/parkways"
+    },
+    {
+     "title": "NYC 311：公園道",
+     "url": "https://portal.311.nyc.gov/article/?kanumber=KA-03064"
+    },
+    {
+     "title": "34 RCNY 4-08",
+     "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-63770"
+    }
+   ]
+  },
+  "orlando": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "The Campsites at Disney's Fort Wilderness Resort",
+     "lat": 28.406,
+     "lon": -81.556,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "reserve": "迪士尼官網或電話 407-939-2267 訂；水泥墊寬 10–18 呎、長 45–60 呎。免費巴士與船到各園區",
+     "bookUrl": "https://disneyworld.disney.go.com/resorts/campsites-at-fort-wilderness-resort/",
+     "url": "https://disneyworld.disney.go.com/resorts/campsites-at-fort-wilderness-resort/",
+     "approx": "Disney's Fort Wilderness Resort, Bay Lake, Florida, United States"
+    },
+    {
+     "name": "Bill Frederick Park at Turkey Lake",
+     "lat": 28.50462,
+     "lon": -81.4784,
+     "rv": true,
+     "hookups": true,
+     "reserve": "線上開帳號、付清才算訂到；一年最多住 45 天。全接 25、半接 20 美元，全是倒車營位。開車進城",
+     "bookUrl": "https://www.orlando.gov/Parks-the-Environment/Directory/Bill-Frederick-Park-At-Turkey-Lake/Make-a-Reservation-in-Bill-Frederick-Park",
+     "url": "https://www.orlando.gov/Parks-the-Environment/Directory/Bill-Frederick-Park-At-Turkey-Lake",
+     "approx": "Bill Frederick Park at Turkey Lake, Orlando, Florida, United States"
+    }
+   ],
+   "rules": [
+    {
+     "name": "住宅區停車",
+     "note": "RV 停在住宅或辦公分區，罰 30 美元；同一條街連停逾 72 小時也罰 30 美元",
+     "url": "https://library.municode.com/fl/orlando/codes/code_of_ordinances?nodeId=TITIICICO_CH39ORTRPACO_ARTVIFEPEPR",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Fort Wilderness 營位費率頁",
+     "url": "https://disneyworld.disney.go.com/resorts/campsites-at-fort-wilderness-resort/rates-rooms/"
+    },
+    {
+     "title": "Fort Wilderness 官方頁",
+     "url": "https://disneyworld.disney.go.com/resorts/campsites-at-fort-wilderness-resort/"
+    },
+    {
+     "title": "Bill Frederick Park 預約頁",
+     "url": "https://www.orlando.gov/Parks-the-Environment/Directory/Bill-Frederick-Park-At-Turkey-Lake/Make-a-Reservation-in-Bill-Frederick-Park"
+    },
+    {
+     "title": "Bill Frederick RV 營位圖",
+     "url": "https://orlando.gov/files/sharedassets/public/v/1/departments/parks-amp-rec/bfp/rv-map-without-laundry-room.pdf"
+    },
+    {
+     "title": "奧蘭多市法規第 39 章罰則",
+     "url": "https://library.municode.com/fl/orlando/codes/code_of_ordinances?nodeId=TITIICICO_CH39ORTRPACO_ARTVIFEPEPR"
+    }
+   ]
+  },
+  "oslo": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Topcamp Bogstad",
+     "lat": 59.96532,
+     "lon": 10.64102,
+     "sites": 79,
+     "rv": true,
+     "rvMaxM": 10,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "線上預約，已開放 2027 年。只能刷卡，13 點起自助入住。有公車進城，開車約 15 分鐘。冬天加水只能到排水站",
+     "bookUrl": "https://topcamp.no/topcamp-bogstad/bo/camping",
+     "url": "https://topcamp.no/topcamp-bogstad/bo/camping"
+    },
+    {
+     "name": "Topcamp Ekeberg",
+     "lat": 59.89846,
+     "lon": 10.77367,
+     "rv": true,
+     "rvMaxM": 9,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "2027/5/15 至 9/15",
+     "reserve": "線上預約，已開放 2027 年，訂位時分 7 公尺與 9 公尺營位。門口搭公車，約 10 分鐘到市中心",
+     "bookUrl": "https://topcamp.no/topcamp-ekeberg/bo/camping",
+     "url": "https://topcamp.no/topcamp-ekeberg/bo/camping"
+    }
+   ],
+   "rules": [
+    {
+     "name": "街邊過夜",
+     "note": "市區道路、廣場、公園與綠地，沒有市府許可不能過夜或露營",
+     "url": "https://lovdata.no/dokument/LF/forskrift/2007-06-06-577"
+    },
+    {
+     "name": "進城收費環",
+     "note": "2027 年 3.5 噸以下每次 40 至 52 克朗，以上 113 至 232。外國車寄帳單，先登記免算最高級距",
+     "url": "https://www.fjellinjen.no/en/tariffs-and-toll-stations"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Topcamp Bogstad 營位",
+     "url": "https://topcamp.no/topcamp-bogstad/bo/camping"
+    },
+    {
+     "title": "Topcamp Bogstad 實用資訊",
+     "url": "https://topcamp.no/topcamp-bogstad/praktisk-informasjon"
+    },
+    {
+     "title": "Topcamp Ekeberg",
+     "url": "https://topcamp.no/topcamp-ekeberg"
+    },
+    {
+     "title": "Topcamp Ekeberg 營位",
+     "url": "https://topcamp.no/topcamp-ekeberg/bo/camping"
+    },
+    {
+     "title": "VisitOSLO Ekeberg",
+     "url": "https://www.visitoslo.com/accommodation/topcamp-ekeberg"
+    },
+    {
+     "title": "奧斯陸警察條例",
+     "url": "https://lovdata.no/dokument/LF/forskrift/2007-06-06-577"
+    },
+    {
+     "title": "Fjellinjen 收費",
+     "url": "https://www.fjellinjen.no/en/tariffs-and-toll-stations"
+    },
+    {
+     "title": "AutoPASS 外國車輛",
+     "url": "https://www.autopass.no/en/user/foreign-vehicles-2/"
+    },
+    {
+     "title": "VisitOSLO 收費環",
+     "url": "https://www.visitoslo.com/transport/by-car/toll-ring"
+    }
+   ]
+  },
+  "palmsprings": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Happy Traveler RV Park",
+     "lat": 33.803,
+     "lon": -116.549,
+     "rv": true,
+     "rvMaxFt": 40,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "reserve": "電話 760-325-8518 預約，每晚 100 美元，只收現金或支票。兒童只收 4/1–11/1。可步行到市中心。",
+     "bookUrl": "https://www.happytravelerrv.com/park_rates.html",
+     "url": "https://www.happytravelerrv.com/",
+     "approx": "Happy Traveler RV Park, West Mesquite Avenue, Palm Springs, California, USA"
+    },
+    {
+     "name": "Palm Springs / Joshua Tree KOA Holiday",
+     "lat": 33.927,
+     "lon": -116.429,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "season": "全年",
+     "reserve": "KOA 官網或電話 760-251-6555 預約，部分車位長逾 90 呎。開車約 20 分鐘到棕櫚泉。",
+     "bookUrl": "https://koa.com/campgrounds/palm-springs/",
+     "url": "https://koa.com/campgrounds/palm-springs/",
+     "approx": "Palm Springs / Joshua Tree KOA, Dillon Road, Desert Hot Springs, California, USA",
+     "unread": true
+    },
+    {
+     "name": "Lake Cahuilla Veterans Regional Park",
+     "lat": 33.631,
+     "lon": -116.276,
+     "sites": 62,
+     "rv": true,
+     "rvMaxFt": 20,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年；5–9 月只開週五至週一",
+     "reserve": "官網預約，至少 2 晚、最多 14 晚。訂位頁寫車長 20 呎，大車先問 1-800-234-7275。",
+     "bookUrl": "https://reserve.rivcoparks.org/lake-cahuilla/camping",
+     "url": "https://rivcoparks.org/regional-parks-campgrounds/lake-cahuilla-veterans-regional-park",
+     "approx": "Lake Cahuilla Veterans Regional Park, La Quinta, California, USA",
+     "unread": true
+    }
+   ],
+   "rules": [
+    {
+     "name": "禁止睡在車上",
+     "note": "全市禁止在車上居住或睡覺，合法露營車園區與移動房屋園區的車位除外。",
+     "url": "https://ecode360.com/42999980",
+     "unread": true
+    },
+    {
+     "name": "公有地與街道禁止露營",
+     "note": "街道、人行道、公園等公有地一律不得露營，除非市府核准。",
+     "url": "https://ecode360.com/42999265",
+     "unread": true
+    },
+    {
+     "name": "街道停車 72 小時",
+     "note": "同一車輛停在街道或巷弄不得連續逾 72 小時，逾時警方可移走。",
+     "url": "https://ecode360.com/43000109",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Happy Traveler facilities",
+     "url": "https://www.happytravelerrv.com/facilities.html"
+    },
+    {
+     "title": "Happy Traveler rates",
+     "url": "https://www.happytravelerrv.com/park_rates.html"
+    },
+    {
+     "title": "Palm Springs / Joshua Tree KOA Holiday",
+     "url": "https://koa.com/campgrounds/palm-springs/"
+    },
+    {
+     "title": "Lake Cahuilla Veterans Regional Park",
+     "url": "https://rivcoparks.org/regional-parks-campgrounds/lake-cahuilla-veterans-regional-park"
+    },
+    {
+     "title": "Lake Cahuilla camping reservations",
+     "url": "https://reserve.rivcoparks.org/lake-cahuilla/camping"
+    },
+    {
+     "title": "Palm Springs Municipal Code 11.96",
+     "url": "https://ecode360.com/42999980"
+    },
+    {
+     "title": "Palm Springs Municipal Code 11.40",
+     "url": "https://ecode360.com/42999265"
+    },
+    {
+     "title": "Palm Springs Municipal Code 12.28",
+     "url": "https://ecode360.com/43000109"
+    }
+   ]
+  },
+  "paris": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Camping de Paris",
+     "lat": 48.86998,
+     "lon": 2.23738,
+     "rv": true,
+     "rvMaxM": 8.5,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "可線上訂，1 至 2 晚須全額預付。凌晨 1 至 6 點不能進出。搭接駁車或 244 路公車到 Porte Maillot 轉地鐵 1 號線",
+     "bookUrl": "https://www.campingparis.fr/en/",
+     "url": "https://www.campingparis.fr/en/"
+    },
+    {
+     "name": "Huttopia Versailles",
+     "lat": 48.79475,
+     "lon": 2.16244,
+     "sites": 169,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "season": "2027/3/25 至 11/7",
+     "reserve": "線上預約，露營車選有電的 Comfort 營位。走 0.6 公里到 Porchefontaine 站搭 RER C，約 20 分鐘到艾菲爾鐵塔",
+     "bookUrl": "https://europe.huttopia.com/en/site/camping-versailles/",
+     "url": "https://europe.huttopia.com/en/site/camping-versailles/"
+    },
+    {
+     "name": "Sandaya Paris Maisons-Laffitte",
+     "lat": 48.93994,
+     "lon": 2.14728,
+     "sites": 155,
+     "rv": true,
+     "season": "2027/4/2 至 11/7",
+     "reserve": "線上預約。搭 RER A 進城，營地標示約 25 分鐘",
+     "bookUrl": "https://www.sandaya.co.uk/our-campsites/paris-maisons-laffitte",
+     "url": "https://www.sandaya.co.uk/our-campsites/paris-maisons-laffitte"
+    }
+   ],
+   "rules": [
+    {
+     "name": "低排放區 Crit'Air 貼紙",
+     "note": "A86 內週一至五 8 至 20 時禁 Crit'Air 3 以上與無貼紙車。外國車也要先上網申請。2027 年底前只宣導",
+     "url": "https://www.metropolegrandparis.fr/fr/la-zone-faibles-emissions-metropolitaine"
+    },
+    {
+     "name": "Crit'Air 罰款",
+     "note": "沒貼貼紙或違規進入一般罰 68 歐元，最高 450 歐元。外國車只能上官網申請",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33371"
+    },
+    {
+     "name": "布洛涅與文森森林",
+     "note": "營地以外禁止露營，露營車夜間也不能停在林區",
+     "url": "https://cdn.paris.fr/paris/2025/03/17/annexe-2-reglementation-generale-jardins-et-bois-rp4G.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Camping de Paris",
+     "url": "https://www.campingparis.fr/en/mon-sejour/"
+    },
+    {
+     "title": "Camping de Paris 營位",
+     "url": "https://www.campingparis.fr/en/pitches/"
+    },
+    {
+     "title": "Huttopia Versailles",
+     "url": "https://europe.huttopia.com/en/site/camping-versailles/"
+    },
+    {
+     "title": "Sandaya Maisons-Laffitte",
+     "url": "https://www.sandaya.co.uk/our-campsites/paris-maisons-laffitte"
+    },
+    {
+     "title": "Métropole du Grand Paris ZFE",
+     "url": "https://www.metropolegrandparis.fr/fr/la-zone-faibles-emissions-metropolitaine"
+    },
+    {
+     "title": "Service-Public F33371",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33371"
+    },
+    {
+     "title": "巴黎市公園與森林管理規則",
+     "url": "https://cdn.paris.fr/paris/2025/03/17/annexe-2-reglementation-generale-jardins-et-bois-rp4G.pdf"
+    }
+   ]
+  },
+  "perth": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Perth Central Caravan Park（BIG4）",
+     "lat": -31.92891,
+     "lon": 115.94155,
+     "rv": true,
+     "rvMaxFt": 25,
+     "hookups": true,
+     "dump": true,
+     "reserve": "線上預約，先付一晚訂金，14:00 起入住。離市中心約 7 公里、機場約 5 公里，開車進城。",
+     "bookUrl": "https://www.big4.com.au/caravan-parks/wa/greater-perth/perth-central-caravan-park",
+     "url": "https://www.big4.com.au/caravan-parks/wa/greater-perth/perth-central-caravan-park"
+    },
+    {
+     "name": "Discovery Parks – Perth Airport",
+     "lat": -31.99,
+     "lon": 115.999,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "reserve": "官網線上預約。大型供電營位可停加長拖車、5th wheel 和大型露營車。開車約 25 分鐘到 Elizabeth Quay。",
+     "bookUrl": "https://www.discoveryholidayparks.com.au/caravan-parks/western-australia/greater-perth/perth-airport",
+     "url": "https://www.discoveryholidayparks.com.au/caravan-parks/western-australia/greater-perth/perth-airport",
+     "approx": "Discovery Parks Perth Airport, 186 Hale Road, Forrestfield, Western Australia, Australia"
+    }
+   ],
+   "rules": [
+    {
+     "name": "營地外過夜",
+     "note": "全州只能在有執照的營地露營；設有標誌的公路休息區可在車上連續停留最多 24 小時。違者罰款 A$2,000。",
+     "url": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_47625.pdf/$FILE/Caravan%20Parks%20and%20Camping%20Grounds%20Regulations%201997%20-%20%5B02-i0-00%5D.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "BIG4 Perth Central Caravan Park",
+     "url": "https://www.big4.com.au/caravan-parks/wa/greater-perth/perth-central-caravan-park"
+    },
+    {
+     "title": "Discovery Parks – Perth Airport",
+     "url": "https://www.discoveryholidayparks.com.au/caravan-parks/western-australia/greater-perth/perth-airport"
+    },
+    {
+     "title": "WA Caravan Parks and Camping Grounds Regulations 1997",
+     "url": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_47625.pdf/$FILE/Caravan%20Parks%20and%20Camping%20Grounds%20Regulations%201997%20-%20%5B02-i0-00%5D.pdf"
+    },
+    {
+     "title": "WA Government: Temporary accommodation and camping outside of caravan parks",
+     "url": "https://www.wa.gov.au/government/publications/temporary-accommodation-and-camping-outside-of-caravan-parks"
+    }
+   ]
+  },
+  "phx": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Usery Mountain Regional Park Campground",
+     "lat": 33.47758,
+     "lon": -111.61989,
+     "sites": 73,
+     "rv": true,
+     "rvMaxFt": 45,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "reserve": "郡立公園線上預約，外地人最早 180 天前；28 天內同一車位最多住 14 晚。在東側 Mesa，開車進城。",
+     "bookUrl": "https://www.exploremaricopacountyparks.org/",
+     "url": "https://www.maricopacountyparks.net/park-locator/usery-mountain-regional-park/park-activities/camping/"
+    },
+    {
+     "name": "White Tank Mountain Regional Park Campground",
+     "lat": 33.576,
+     "lon": -112.495,
+     "sites": 40,
+     "rv": true,
+     "rvMaxFt": 45,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "reserve": "郡立公園線上預約，外地人最早 180 天前；28 天內同一車位最多住 14 晚。在西側郊區，開車進城。",
+     "bookUrl": "https://www.exploremaricopacountyparks.org/",
+     "url": "https://www.maricopacountyparks.net/park-locator/white-tank-mountain-regional-park/park-activities/camping/",
+     "approx": "White Tank Mountain Regional Park, Waddell, Arizona, USA"
+    },
+    {
+     "name": "Desert's Edge RV Park",
+     "lat": 33.6915384,
+     "lon": -112.1105417,
+     "sites": 220,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "reserve": "官網線上預約，可住單日，每晚 85 美元；車齡逾 10 年須先審核。沿 I-17 開車約 15 分鐘到市中心。",
+     "bookUrl": "https://app.fireflyreservations.com/reserve/property/DesertsEdgeRVPark",
+     "url": "https://www.desertsedgerv.com/",
+     "approx": "Desert's Edge RV Park, West Williams Drive, Phoenix, Arizona, USA"
+    }
+   ],
+   "rules": [
+    {
+     "name": "住宅區街道禁停拖車",
+     "note": "住宅區街道禁停拖車及底盤逾 3/4 噸的車，只准裝卸，罰 150 美元。",
+     "url": "https://phoenix.municipal.codes/CC/36-140",
+     "unread": true
+    },
+    {
+     "name": "公有地過夜",
+     "note": "市有街道、公園與土地禁止露營，包括睡在車上。",
+     "url": "https://phoenix.municipal.codes/CC/23-30",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Usery Mountain camping",
+     "url": "https://www.maricopacountyparks.net/park-locator/usery-mountain-regional-park/park-activities/camping/"
+    },
+    {
+     "title": "White Tank Mountain camping",
+     "url": "https://www.maricopacountyparks.net/park-locator/white-tank-mountain-regional-park/park-activities/camping/"
+    },
+    {
+     "title": "Maricopa County Parks camping policies",
+     "url": "https://www.maricopacountyparks.net/things-to-do/campsites-group-camping/"
+    },
+    {
+     "title": "Desert's Edge RV Park",
+     "url": "https://www.desertsedgerv.com/"
+    },
+    {
+     "title": "Desert's Edge rates / policies / amenities",
+     "url": "https://www.desertsedgerv.com/rates/"
+    },
+    {
+     "title": "Phoenix City Code 36-140",
+     "url": "https://phoenix.municipal.codes/CC/36-140"
+    },
+    {
+     "title": "Phoenix City Code 23-30",
+     "url": "https://phoenix.municipal.codes/CC/23-30"
+    }
+   ]
+  },
+  "portland": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Jantzen Beach RV Resort",
+     "lat": 45.61111,
+     "lon": -122.68672,
+     "rv": true,
+     "hookups": true,
+     "reserve": "官網線上預約；只收車齡 10 年內的車，直通車位長 60 呎。TriMet 6 路到市中心，開車 15 分鐘。",
+     "bookUrl": "https://www.campspot.com/book/jantzen-beach-rv-park",
+     "url": "https://www.jantzenbeachrv.com/",
+     "approx": "Jantzen Beach RV Park, North Hayden Island Drive, Portland, Oregon, USA"
+    },
+    {
+     "name": "Portland Fairview RV Park",
+     "lat": 45.54437,
+     "lon": -122.44268,
+     "sites": 407,
+     "rv": true,
+     "hookups": true,
+     "season": "全年",
+     "reserve": "官網線上預約，收 1–27 天短住；4/15–9/15 同一車位最多 14 天。在市中心東方 8 哩，開車進城。",
+     "bookUrl": "https://www.rvonthego.com/oregon/portland-fairview-rv-park/",
+     "url": "https://www.rvonthego.com/oregon/portland-fairview-rv-park/"
+    },
+    {
+     "name": "Champoeg State Heritage Area Campground",
+     "lat": 45.25286,
+     "lon": -122.88934,
+     "sites": 74,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年（B 區）；A 區季節性關閉",
+     "reserve": "州立公園網站 6 個月前起預約；30 天內最多住 14 晚。在波特蘭南方鄉間，開車進城。",
+     "bookUrl": "https://oregonstateparks.reserveamerica.com/camping/champoeg-state-heritage-area/r/campgroundDetails.do?contractCode=OR&parkId=405213",
+     "url": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=79",
+     "approx": "Champoeg State Heritage Area, St. Paul, Oregon, USA"
+    }
+   ],
+   "rules": [
+    {
+     "name": "住宅、公園、學校旁禁停",
+     "note": "露營車與拖車禁停在住宅、公園、教堂、學校旁及對街，裝卸或整備最多 8 小時。",
+     "url": "https://www.portland.gov/code/16/20/120"
+    },
+    {
+     "name": "商業、工業區旁限停",
+     "note": "露營車與拖車只能在早上 6 時至下午 4 時停，最多 4 小時，不能過夜。",
+     "url": "https://www.portland.gov/code/16/20/120"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Jantzen Beach RV Resort",
+     "url": "https://www.jantzenbeachrv.com/"
+    },
+    {
+     "title": "TriMet Line 6",
+     "url": "https://trimet.org/schedules/r006.htm"
+    },
+    {
+     "title": "Portland Fairview RV Park (Encore)",
+     "url": "https://www.rvonthego.com/oregon/portland-fairview-rv-park/"
+    },
+    {
+     "title": "Champoeg State Heritage Area",
+     "url": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=79"
+    },
+    {
+     "title": "Oregon State Parks FAQ",
+     "url": "https://stateparks.oregon.gov/index.cfm?do=visit.faq"
+    },
+    {
+     "title": "Portland City Code 16.20.120",
+     "url": "https://www.portland.gov/code/16/20/120"
+    },
+    {
+     "title": "Portland parking violations",
+     "url": "https://www.portland.gov/transportation/parking/parking-violations"
+    }
+   ]
+  },
+  "prague": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Prague Central Camp",
+     "lat": 50.09212,
+     "lon": 14.47332,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年，12/24 至 26 與 1/1 休",
+     "reserve": "線上預約，10 至 20 點入住。走 3 分鐘到 Vozovna Žižkov 站搭電車，約 20 分鐘到市中心",
+     "bookUrl": "https://www.praguecentralcamp.com/",
+     "url": "https://www.praguecentralcamp.com/",
+     "approx": "Prague Central Camp, Nad Ohradou 17, Praha 3, Czech Republic"
+    },
+    {
+     "name": "Camp Džbán",
+     "lat": 50.099,
+     "lon": 14.336,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "2027 年日期未公布，櫃台寫 4 至 9 月",
+     "reserve": "線上預約，營位分 S、M、L，可選有電。走 10 分鐘到地鐵 A 線 Nádraží Veleslavín，約 20 分鐘進城",
+     "bookUrl": "https://www.campdzban.eu/en/",
+     "url": "https://www.campdzban.eu/en/",
+     "approx": "Camp Džbán, Nad Lávkou 5, Praha 6, Czech Republic"
+    },
+    {
+     "name": "Camp Dana Troja",
+     "lat": 50.11718,
+     "lon": 14.43191,
+     "rv": true,
+     "hookups": true,
+     "showers": true,
+     "season": "2027 年日期未公布",
+     "reserve": "寫電子郵件預約，不收寵物。公車與電車站都在 100 公尺內",
+     "bookUrl": "https://campdana.cz/en",
+     "url": "https://campdana.cz/en"
+    }
+   ],
+   "rules": [
+    {
+     "name": "停車分區",
+     "note": "藍區訪客在市中心最多停 1 小時，外圍最多 3 小時，只能上網付費。橘區給訪客短停",
+     "url": "https://parking.praha.eu/en/parking-options-in-prague/parking-in-zones/blue-zone/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Prague Central Camp",
+     "url": "https://www.praguecentralcamp.com/"
+    },
+    {
+     "title": "Camp Džbán",
+     "url": "https://www.campdzban.eu/en/"
+    },
+    {
+     "title": "Camp Džbán 問答",
+     "url": "https://www.campdzban.eu/en/faq/"
+    },
+    {
+     "title": "Camp Dana Troja",
+     "url": "https://campdana.cz/en"
+    },
+    {
+     "title": "布拉格停車分區",
+     "url": "https://parking.praha.eu/en/parking-options-in-prague/parking-in-zones/blue-zone/"
+    }
+   ]
+  },
+  "queenstown": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Queenstown Lakeview（Hampshire Holiday Parks）",
+     "lat": -45.03113,
+     "lon": 168.65544,
+     "rv": true,
+     "rvMaxM": 8,
+     "hookups": true,
+     "dump": true,
+     "reserve": "線上預約，15:00 入住、10:00 退房，不收現金。2026/12/23 至 2027/1/2 線上額滿時可致電。步行幾分鐘到鎮中心。",
+     "bookUrl": "https://hampshireholidayparks.co.nz/queenstown-lakeview",
+     "url": "https://hampshireholidayparks.co.nz/queenstown-lakeview"
+    },
+    {
+     "name": "Driftaway Queenstown（Hampshire Holiday Parks）",
+     "lat": -45.01737,
+     "lon": 168.72564,
+     "rv": true,
+     "rvMaxM": 8.5,
+     "hookups": true,
+     "reserve": "線上預約，更長的車先聯絡。2026/12/24 至 2027/1/6 請致電。可搭公車、水上計程車，或走 6 公里步道進城。",
+     "bookUrl": "https://hampshireholidayparks.co.nz/driftaway-queenstown",
+     "url": "https://hampshireholidayparks.co.nz/driftaway-queenstown"
+    },
+    {
+     "name": "Queenstown TOP 10 Holiday Park",
+     "lat": -44.985,
+     "lon": 168.67692,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "reserve": "官網線上預約，需自備電源線。離鎮中心 7 公里，每天有數班免費接駁車，座位有限，先向櫃台登記。",
+     "bookUrl": "https://top10.co.nz/park/otago/queenstown-top-10-holiday-park/",
+     "url": "https://top10.co.nz/park/otago/queenstown-top-10-holiday-park/",
+     "approx": "Queenstown TOP 10 Holiday Park, 70 Arthurs Point Road, Arthurs Point, Queenstown, New Zealand"
+    }
+   ],
+   "rules": [
+    {
+     "name": "綠色自給式證明",
+     "note": "2026/6/7 起自由露營車輛都要有綠色證明卡並展示，藍卡失效，須有固定式廁所。無證罰 NZ$400，未展示罰 NZ$200。",
+     "url": "https://www.doc.govt.nz/freedomcamping"
+    },
+    {
+     "name": "市區路邊過夜",
+     "note": "2025/12/1 新規定：市區禁止自由露營，路邊停車過夜也算。罰 NZ$400 起，市議會保留地罰 NZ$800。",
+     "url": "https://www.qldc.govt.nz/recreation/responsible-camping"
+    },
+    {
+     "name": "指定停車場",
+     "note": "13 處指定停車場可過夜，限有綠色證明的車輛，18:00 後到、多數 08:00 前離開，30 天內最多 2 晚。",
+     "url": "https://www.qldc.govt.nz/recreation/responsible-camping/responsible-camping-faqs"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hampshire: Queenstown Lakeview",
+     "url": "https://hampshireholidayparks.co.nz/queenstown-lakeview"
+    },
+    {
+     "title": "Hampshire: Driftaway Queenstown",
+     "url": "https://hampshireholidayparks.co.nz/driftaway-queenstown"
+    },
+    {
+     "title": "Queenstown TOP 10 Holiday Park",
+     "url": "https://top10.co.nz/park/otago/queenstown-top-10-holiday-park/"
+    },
+    {
+     "title": "QLDC: Responsible camping",
+     "url": "https://www.qldc.govt.nz/recreation/responsible-camping"
+    },
+    {
+     "title": "QLDC: Responsible camping FAQs",
+     "url": "https://www.qldc.govt.nz/recreation/responsible-camping/responsible-camping-faqs"
+    },
+    {
+     "title": "DOC: Freedom camping",
+     "url": "https://www.doc.govt.nz/freedomcamping"
+    },
+    {
+     "title": "MBIE: Freedom camping infringement offences table",
+     "url": "https://www.mbie.govt.nz/assets/infringement-offences-table-for-website.pdf"
+    }
+   ]
+  },
+  "rome": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "hu Roma camping in town",
+     "lat": 41.88678,
+     "lon": 12.40611,
+     "rv": true,
+     "rvMaxM": 9,
+     "hookups": true,
+     "season": "全年",
+     "reserve": "線上預約，12 點入住，隔天 12 點前離開。大營位有限，長車先問。接駁車到 Cipro 站，或搭 246 路轉地鐵 A 線",
+     "bookUrl": "https://roma.huopenair.com/",
+     "url": "https://roma.huopenair.com/"
+    },
+    {
+     "name": "hu Fabulous village",
+     "lat": 41.777,
+     "lon": 12.396,
+     "rv": true,
+     "rvMaxM": 9,
+     "hookups": true,
+     "season": "全年",
+     "reserve": "線上預約，長車先確認大營位。站牌在 200 公尺外，搭 709 或 070 路公車到 EUR Fermi 轉地鐵 B 線，20 至 25 分鐘一班",
+     "bookUrl": "https://fabulous.huopenair.com/",
+     "url": "https://fabulous.huopenair.com/",
+     "approx": "hu Fabulous village, Via di Malafede 205, Roma, Italy"
+    }
+   ],
+   "rules": [
+    {
+     "name": "Fascia Verde 綠帶區",
+     "note": "2026/11/1 至 2027/10/31，週一至六全天禁汽油 Euro 2、柴油 Euro 3 以下。空汙警報時更嚴",
+     "url": "https://romamobilita.it/muoversi-a-roma/ztl-fascia-verde/"
+    },
+    {
+     "name": "ZTL 歷史中心",
+     "note": "老城平日 6:30 至 18:00、週六 14 至 18 時、週五六 23 至 3 時，只准有通行證的車進入，Tridente 與 Trastevere 時段另訂",
+     "url": "https://romamobilita.it/muoversi-a-roma/ztl-in-centro/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "hu Roma 問答",
+     "url": "https://roma.huopenair.com/frequently-asked-questions"
+    },
+    {
+     "title": "hu Fabulous 問答",
+     "url": "https://fabulous.huopenair.com/frequently-asked-questions"
+    },
+    {
+     "title": "Roma Mobilità Fascia Verde",
+     "url": "https://romamobilita.it/muoversi-a-roma/ztl-fascia-verde/"
+    },
+    {
+     "title": "Roma Mobilità ZTL",
+     "url": "https://romamobilita.it/muoversi-a-roma/ztl-in-centro/"
+    }
+   ]
+  },
+  "santafe": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Santa Fe Skies RV Park",
+     "lat": 35.5888,
+     "lon": -106.04304,
+     "sites": 98,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "每天營業，冬季辦公時間 8–18 時",
+     "reserve": "官網線上預約，不收月租；2026 年每晚 76 至 81 美元。開車約 20 分鐘到老城廣場。",
+     "bookUrl": "https://secure.santafeskiesrvpark.com",
+     "url": "https://santafeskiesrvpark.com/"
+    },
+    {
+     "name": "Santa Fe KOA Holiday",
+     "lat": 35.5615,
+     "lon": -105.848,
+     "rv": true,
+     "rvMaxFt": 65,
+     "hookups": true,
+     "season": "全年",
+     "reserve": "KOA 官網或電話 505-466-1419 預約。冬季部分車位可能不供水，先問清楚。開車約 20 分鐘到老城廣場。",
+     "bookUrl": "https://koa.com/campgrounds/santa-fe/",
+     "url": "https://koa.com/campgrounds/santa-fe/",
+     "approx": "Santa Fe KOA Holiday, Old Las Vegas Highway, Santa Fe, New Mexico, USA",
+     "unread": true
+    },
+    {
+     "name": "Hyde Memorial State Park",
+     "lat": 35.73051,
+     "lon": -105.83717,
+     "sites": 50,
+     "rv": true,
+     "hookups": true,
+     "reserve": "州立公園網站 6 個月前起預約；有電營位只有 7 個，最多住 7 天。廁所無水、汙水站關閉，山路進城。",
+     "bookUrl": "https://www.emnrd.nm.gov/spd/activities/camping/",
+     "url": "https://www.emnrd.nm.gov/spd/find-a-park/hyde-memorial-state-park/",
+     "approx": "Hyde Memorial State Park, Santa Fe, New Mexico, USA"
+    }
+   ],
+   "rules": [
+    {
+     "name": "市有地禁止露營",
+     "note": "市有土地禁止露營，市府派公園巡查員執法並清除營地。",
+     "url": "https://santafenm.gov/news/city-to-resume-enforcement-of-no-camping-policy"
+    },
+    {
+     "name": "公園內車輛",
+     "note": "市立公園未經許可不得露營；車輛未經核准不得進入或停放。",
+     "url": "https://santafenm.gov/media/files/public_works/Park_Rules_3-23-25.pdf"
+    },
+    {
+     "name": "市中心停車樓",
+     "note": "Sandoval 市立停車樓禁止拖車進入。",
+     "url": "https://santafenm.gov/public-works/parking"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Santa Fe Skies RV Park",
+     "url": "https://santafeskiesrvpark.com/"
+    },
+    {
+     "title": "Santa Fe Skies rates",
+     "url": "https://santafeskiesrvpark.com/rates"
+    },
+    {
+     "title": "Santa Fe KOA Holiday",
+     "url": "https://koa.com/campgrounds/santa-fe/"
+    },
+    {
+     "title": "Hyde Memorial State Park",
+     "url": "https://www.emnrd.nm.gov/spd/find-a-park/hyde-memorial-state-park/"
+    },
+    {
+     "title": "New Mexico State Parks camping",
+     "url": "https://www.emnrd.nm.gov/spd/activities/camping/"
+    },
+    {
+     "title": "City of Santa Fe no-camping policy",
+     "url": "https://santafenm.gov/news/city-to-resume-enforcement-of-no-camping-policy"
+    },
+    {
+     "title": "City of Santa Fe Park Rules",
+     "url": "https://santafenm.gov/media/files/public_works/Park_Rules_3-23-25.pdf"
+    },
+    {
+     "title": "City of Santa Fe parking",
+     "url": "https://santafenm.gov/public-works/parking"
+    }
+   ]
+  },
+  "sd": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Silver Strand State Beach Campground",
+     "lat": 32.6357,
+     "lon": -117.14275,
+     "rv": true,
+     "rvMaxFt": 40,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "reserve": "ReserveCalifornia 預約，最早 6 個月前。只收有水槽與廁所的車。入夜鎖門，開車約 15 分鐘到市區。",
+     "bookUrl": "https://www.reservecalifornia.com",
+     "url": "https://www.parks.ca.gov/?page_id=654"
+    },
+    {
+     "name": "Campland on the Bay",
+     "lat": 32.7957,
+     "lon": -117.2237,
+     "sites": 579,
+     "rv": true,
+     "rvMaxFt": 45,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "reserve": "官網線上預約，最早 2 年前，30 晚內可線上訂；連續最多 89 晚。在 Mission Bay，開車進市區。",
+     "bookUrl": "https://www.campland.com/",
+     "url": "https://www.campland.com/campsite-descriptions/",
+     "approx": "Campland on the Bay, San Diego, California, USA",
+     "unread": true
+    },
+    {
+     "name": "Santee Lakes Campground",
+     "lat": 32.85727,
+     "lon": -117.00948,
+     "sites": 300,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "reserve": "線上預約，最早 6 個月前，至少 2 晚、連假 3 晚。附近有聖地牙哥輕軌，開車約 20 分鐘到主要景點。",
+     "bookUrl": "https://www.camplife.com/Santee+Lakes+Recreation+Preserve?newres=y",
+     "url": "https://www.santeelakes.com/campground/",
+     "approx": "Santee Lakes Recreation Preserve, Santee, California, USA"
+    }
+   ],
+   "rules": [
+    {
+     "name": "凌晨 2 至 6 時禁停露營車",
+     "note": "露營車、拖車凌晨 2–6 時禁停街道與公有停車場，路口 50 呎內全天禁停，可拖吊。",
+     "url": "https://www.sandiego.gov/parking/permits/torvp"
+    },
+    {
+     "name": "車上過夜",
+     "note": "晚上 9 時至早上 6 時禁在街上或公有地車內過夜；住宅、學校 500 呎內全天禁止。",
+     "url": "https://docs.sandiego.gov/municode/MuniCodeChapter08/Ch08Art06Division01.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Silver Strand State Beach",
+     "url": "https://www.parks.ca.gov/?page_id=654"
+    },
+    {
+     "title": "Silver Strand Campground Information",
+     "url": "https://www.parks.ca.gov/?page_id=26835"
+    },
+    {
+     "title": "Campland campsite descriptions / FAQs",
+     "url": "https://www.campland.com/campsite-descriptions/"
+    },
+    {
+     "title": "Santee Lakes Campground / Pricing",
+     "url": "https://www.santeelakes.com/campground-pricing/"
+    },
+    {
+     "title": "City of San Diego Oversized Vehicle Ordinance",
+     "url": "https://www.sandiego.gov/parking/permits/torvp"
+    },
+    {
+     "title": "SDMC Chapter 8 Article 6 Division 1",
+     "url": "https://docs.sandiego.gov/municode/MuniCodeChapter08/Ch08Art06Division01.pdf"
+    }
+   ]
+  },
+  "seattle": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Lake Pleasant RV Park",
+     "lat": 47.77957,
+     "lon": -122.21773,
+     "sites": 184,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "官網線上預約，單日計價最多住 14 天，7 天前可取消。不收帳篷與睡轎車。距西雅圖約 20 哩，開車進城。",
+     "bookUrl": "https://app.fireflyreservations.com/reserve/property/LakePleasantRVPark",
+     "url": "https://www.lakepleasantrv.com/",
+     "approx": "Lake Pleasant RV Park, Bothell, Washington, USA"
+    },
+    {
+     "name": "Dash Point State Park Campground",
+     "lat": 47.31396,
+     "lon": -122.40365,
+     "rv": true,
+     "rvMaxFt": 32,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "全年；上環區 9/15–5/15 關閉",
+     "reserve": "州立公園網站 9 個月前起預約；30 天內最多住 10 晚。車長含拖車合計 32 呎，開車進城。",
+     "bookUrl": "https://washington.goingtocamp.com/",
+     "url": "https://parks.wa.gov/find-parks/state-parks/dash-point-state-park",
+     "approx": "Dash Point State Park, Federal Way, Washington, USA"
+    }
+   ],
+   "rules": [
+    {
+     "name": "午夜至 6 時寬車禁停",
+     "note": "寬逾 80 吋的車，午夜至早上 6 時禁停所有街道與巷弄，只有工業區例外。",
+     "url": "https://www.seattle.gov/transportation/projects-and-programs/programs/parking-program/parking-regulations/parking-signs"
+    },
+    {
+     "name": "同一街區 72 小時",
+     "note": "同一街區最多停 72 小時，逾時可開單或拖吊。",
+     "url": "https://www.seattle.gov/transportation/projects-and-programs/programs/parking-program/parking-regulations/parking-signs"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Lake Pleasant RV Park rates",
+     "url": "https://www.lakepleasantrv.com/rates/"
+    },
+    {
+     "title": "Lake Pleasant RV Park",
+     "url": "https://www.lakepleasantrv.com/"
+    },
+    {
+     "title": "Dash Point State Park",
+     "url": "https://parks.wa.gov/find-parks/state-parks/dash-point-state-park"
+    },
+    {
+     "title": "Washington State Parks winter schedule",
+     "url": "https://parks.wa.gov/find-activities/winter-schedule"
+    },
+    {
+     "title": "Making reservations, Washington State Parks",
+     "url": "https://parks.wa.gov/passes-permits/reservations/making-reservations"
+    },
+    {
+     "title": "Camping fee update, Washington State Parks",
+     "url": "https://parks.wa.gov/passes-permits/fees/camping-and-moorage-fee-update"
+    },
+    {
+     "title": "Seattle parking regulations",
+     "url": "https://www.seattle.gov/transportation/projects-and-programs/programs/parking-program/parking-regulations/parking-signs"
+    }
+   ]
+  },
+  "sf": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Marin RV Park",
+     "lat": 37.94109,
+     "lon": -122.51506,
+     "sites": 87,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "官網線上預約，7 天前可取消。在金門大橋北方 10 哩，可搭 Larkspur 渡輪進舊金山。",
+     "bookUrl": "https://www.marinrvpark.com/reservations/",
+     "url": "https://www.marinrvpark.com/",
+     "approx": "Marin RV Park, Greenbrae, California, USA"
+    },
+    {
+     "name": "San Francisco RV Resort",
+     "lat": 37.64591,
+     "lon": -122.49301,
+     "sites": 150,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "官網線上預約；4/15–9/15 同一車位最多住 14 天。部分車位無汙水接口。距金門大橋約 15 哩，開車進城。",
+     "bookUrl": "https://rvonthego.com/california/san-francisco-rv-resort/",
+     "url": "https://rvonthego.com/california/san-francisco-rv-resort/"
+    },
+    {
+     "name": "Anthony Chabot Family Campground",
+     "lat": 37.73452,
+     "lon": -122.10181,
+     "sites": 75,
+     "rv": true,
+     "rvMaxFt": 35,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年；12/1–3/31 部分關閉",
+     "reserve": "入住前 12 週至 2 個工作天預約，最多住 15 晚。晚上 10 時至早上 8 時鎖門，開車進城。",
+     "bookUrl": "https://www.reserveamerica.com/explore/anthony-chabot/EB/110004/overview",
+     "url": "https://www.ebparks.org/parks/anthony-chabot/camping"
+    }
+   ],
+   "rules": [
+    {
+     "name": "全市大型車限停 2 小時",
+     "note": "露營車、拖車及長逾 22 呎或高逾 7 呎的車，路邊全天限停 2 小時，可開單或拖吊。",
+     "url": "https://www.sf.gov/large-vehicle-refuge-permit-program"
+    },
+    {
+     "name": "金門大橋車道與限高",
+     "note": "露營車走最右線；南下走 1、2 號收費道，限高 14 呎 6 吋，旁邊地下道 11 呎 10 吋。",
+     "url": "https://www.goldengate.org/bridge/bridge-operations/vehicle-restrictions/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Marin RV Park",
+     "url": "https://www.marinrvpark.com/"
+    },
+    {
+     "title": "San Francisco RV Resort (Encore)",
+     "url": "https://rvonthego.com/california/san-francisco-rv-resort/"
+    },
+    {
+     "title": "Anthony Chabot Camping, EBRPD",
+     "url": "https://www.ebparks.org/parks/anthony-chabot/camping"
+    },
+    {
+     "title": "EBRPD Family Camping FAQs",
+     "url": "https://www.ebparks.org/recreation/camping/family-camping-faqs"
+    },
+    {
+     "title": "SF Large Vehicle Refuge Permit Program",
+     "url": "https://www.sf.gov/large-vehicle-refuge-permit-program"
+    },
+    {
+     "title": "SF Ordinance 122-25",
+     "url": "https://sfbos.archive.sf.gov/sites/default/files/o0122-25.pdf"
+    },
+    {
+     "title": "Golden Gate Bridge Vehicle Restrictions",
+     "url": "https://www.goldengate.org/bridge/bridge-operations/vehicle-restrictions/"
+    }
+   ]
+  },
+  "slc": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Salt Lake City KOA Holiday",
+     "lat": 40.77406,
+     "lon": -111.93059,
+     "rv": true,
+     "rvMaxFt": 67,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "KOA 官網或電話 801-328-0224 預約。TRAX 輕軌站就在門口，直達市中心，距離約 14 個街區。",
+     "bookUrl": "https://koa.com/campgrounds/salt-lake-city/",
+     "url": "https://koa.com/campgrounds/salt-lake-city/site-type/rv-camping-sites/",
+     "unread": true
+    },
+    {
+     "name": "Sun Outdoors Salt Lake City",
+     "lat": 40.856,
+     "lon": -111.9205,
+     "rv": true,
+     "rvMaxFt": 70,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "官網預約，部分車位須提前 24 小時以上。70 呎只限行政直通位，後退式車位 25 呎。開車進城。",
+     "bookUrl": "https://www.sunoutdoors.com/utah/sun-outdoors-salt-lake-city",
+     "url": "https://www.sunoutdoors.com/utah/sun-outdoors-salt-lake-city",
+     "approx": "Sun Outdoors Salt Lake City, North Salt Lake, Utah, USA",
+     "unread": true
+    }
+   ],
+   "rules": [
+    {
+     "name": "街道停車 48 小時",
+     "note": "露營車與拖車停市區街道最長 48 小時；24 小時內停回同一街面，視為連續停放。",
+     "url": "https://www.slc.gov/mystreet/parking/",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Salt Lake City KOA RV sites",
+     "url": "https://koa.com/campgrounds/salt-lake-city/site-type/rv-camping-sites/"
+    },
+    {
+     "title": "Salt Lake City KOA",
+     "url": "https://koa.com/campgrounds/salt-lake-city/"
+    },
+    {
+     "title": "Salt Lake City KOA amenities",
+     "url": "https://koa.com/campgrounds/salt-lake-city/amenities/"
+    },
+    {
+     "title": "Sun Outdoors Salt Lake City",
+     "url": "https://www.sunoutdoors.com/utah/sun-outdoors-salt-lake-city"
+    },
+    {
+     "title": "Parking in Salt Lake City",
+     "url": "https://www.slc.gov/mystreet/parking/"
+    }
+   ]
+  },
+  "sydney": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Discovery Parks – Lane Cove（Lane Cove 國家公園內）",
+     "lat": -33.79032,
+     "lon": 151.14409,
+     "sites": 206,
+     "rv": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "reserve": "官網線上預約，每個營位限一輛車。步行約 900 公尺到 North Ryde 站搭車進城，離市中心約 10 公里。供電營位目前暫停供電，請自備電源。",
+     "bookUrl": "https://www.discoveryholidayparks.com.au/caravan-parks/new-south-wales/sydney/lane-cove",
+     "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/lane-cove-caravan-park"
+    },
+    {
+     "name": "BIG4 Sydney Lakeside Holiday Park",
+     "lat": -33.701,
+     "lon": 151.306,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "reserve": "線上預約並預付，14:00 入住、10:00 退房，連續最長 42 天。開車約 23 公里到市中心，Narrabeen 有 B1 公車往 Wynyard。",
+     "bookUrl": "https://www.big4.com.au/caravan-parks/nsw/greater-sydney/sydney-lakeside-holiday-park",
+     "url": "https://www.big4.com.au/caravan-parks/nsw/greater-sydney/sydney-lakeside-holiday-park",
+     "approx": "Sydney Lakeside Holiday Park, North Narrabeen, NSW, Australia"
+    }
+   ],
+   "rules": [
+    {
+     "name": "大型車路邊停車",
+     "note": "Northern Beaches：車長超過 7.5 公尺或總重超過 4.5 噸，在有建物和路燈的道路最多停 1 小時，罰款 A$140 起。",
+     "url": "https://www.northernbeaches.nsw.gov.au/services/parking/parking-rules"
+    },
+    {
+     "name": "路邊車內過夜",
+     "note": "Northern Beaches：合法停車且無禁止標誌時，車內過夜不違法。其他市議會規定不同，停車前先看標誌。",
+     "url": "https://www.northernbeaches.nsw.gov.au/services/parking/parking-areas"
+    },
+    {
+     "name": "電子收費道路",
+     "note": "雪梨收費道路不收現金，72 小時內要付款或開通帳戶，逾期會收到繳費通知並加收費用。租車先問租車公司。",
+     "url": "https://www.service.nsw.gov.au/guide/toll-roads-and-toll-notices"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NSW National Parks: Lane Cove caravan park",
+     "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/lane-cove-caravan-park"
+    },
+    {
+     "title": "Discovery Parks – Lane Cove",
+     "url": "https://www.discoveryholidayparks.com.au/caravan-parks/new-south-wales/sydney/lane-cove"
+    },
+    {
+     "title": "BIG4 Sydney Lakeside Holiday Park",
+     "url": "https://www.big4.com.au/caravan-parks/nsw/greater-sydney/sydney-lakeside-holiday-park"
+    },
+    {
+     "title": "Transport for NSW: B-Line bus service",
+     "url": "https://transportnsw.info/travel-info/ways-to-get-around/bus/b-line-bus-service"
+    },
+    {
+     "title": "Northern Beaches Council: Parking areas",
+     "url": "https://www.northernbeaches.nsw.gov.au/services/parking/parking-areas"
+    },
+    {
+     "title": "Northern Beaches Council: Parking rules",
+     "url": "https://www.northernbeaches.nsw.gov.au/services/parking/parking-rules"
+    },
+    {
+     "title": "Service NSW: Toll roads and toll notices",
+     "url": "https://www.service.nsw.gov.au/guide/toll-roads-and-toll-notices"
+    }
+   ]
+  },
+  "toronto": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Indian Line Campground",
+     "lat": 43.73632,
+     "lon": -79.63609,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "2026 年五月初至十月底；2027 日期未公布",
+     "reserve": "trcacamping.ca 或電話 855-811-0111，三月中開放訂位；部分連假至少 3 晚。官方說近大眾運輸",
+     "bookUrl": "https://trcacamping.ca",
+     "url": "https://trca.ca/parks/indian-line-campground/"
+    },
+    {
+     "name": "Bronte Creek Provincial Park",
+     "lat": 43.40648,
+     "lon": -79.7712,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "season": "2026 年為 5/8–10/25；2027 日期未公布",
+     "reserve": "線上或電話 888-668-7275，最早 5 個月前；最多 23 晚，夏季縮短。大車選 Prairie 區。開車進城",
+     "bookUrl": "https://reservations.ontarioparks.ca/",
+     "url": "https://www.ontarioparks.ca/park/brontecreek/camping",
+     "approx": "Bronte Creek Provincial Park, Oakville, Ontario, Canada"
+    }
+   ],
+   "rules": [
+    {
+     "name": "街邊停車",
+     "note": "沒有標示的公共道路，最多只能停 3 小時",
+     "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/applying-for-a-parking-permit/parking-by-laws-regulations/parking-regulations/"
+    },
+    {
+     "name": "407 收費公路",
+     "note": "總重逾 5,000 公斤的車依法必須裝感應器才能上 407 ETR",
+     "url": "https://www.407etr.com/en/rates"
+    }
+   ],
+   "sources": [
+    {
+     "title": "TRCA：Indian Line",
+     "url": "https://trca.ca/parks/indian-line-campground/"
+    },
+    {
+     "title": "TRCA 露營預約規定",
+     "url": "https://trca.ca/parks-recreation/camping-reservation-policy/"
+    },
+    {
+     "title": "Ontario Parks：Bronte Creek 露營",
+     "url": "https://www.ontarioparks.ca/park/BronteCreek/camping"
+    },
+    {
+     "title": "Ontario Parks：Bronte Creek",
+     "url": "https://www.ontarioparks.ca/park/brontecreek"
+    },
+    {
+     "title": "Ontario Parks 預約規定",
+     "url": "https://www.ontarioparks.ca/reservations/rules"
+    },
+    {
+     "title": "多倫多停車規定",
+     "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/applying-for-a-parking-permit/parking-by-laws-regulations/parking-regulations/"
+    },
+    {
+     "title": "407 ETR 費率",
+     "url": "https://www.407etr.com/en/rates"
+    },
+    {
+     "title": "Parks Canada：Rouge 露營",
+     "url": "https://parks.canada.ca/pn-np/on/rouge/activ/camping"
+    }
+   ]
+  },
+  "vancouver": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Capilano River RV Park",
+     "lat": 49.3245,
+     "lon": -123.133,
+     "sites": 205,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "season": "全年（冬夏兩種費率）",
+     "reserve": "線上或電話 604-987-4722；只收 2014 年後的車，夏季最多 14 天。走 10 分可搭公車進城",
+     "bookUrl": "https://www.capilanoriverrvpark.com/reserve-rv-campgrounds",
+     "url": "https://www.capilanoriverrvpark.com/",
+     "approx": "Capilano River RV Park, West Vancouver, British Columbia, Canada"
+    },
+    {
+     "name": "Burnaby Cariboo RV Park",
+     "lat": 49.24902,
+     "lon": -122.91102,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "season": "全年（夏季費率 2027-05-16 至 10-11）",
+     "reserve": "線上填單或電話 604-420-1722，旺季要早訂；32 呎以上另計價。走 10–12 分到天車站進城",
+     "bookUrl": "https://bcrvpark.com/contact-us/",
+     "url": "https://bcrvpark.com/"
+    }
+   ],
+   "rules": [
+    {
+     "name": "街邊過夜",
+     "note": "高逾 2.2 或長逾 6.4 公尺的車，晚 10 至早 6 禁停街邊，會開單、拖吊",
+     "url": "https://vancouver.ca/streets-transportation/large-vehicles.aspx",
+     "unread": true
+    },
+    {
+     "name": "白天停大車",
+     "note": "住宅、公園、學校旁，同類大車早 6 至晚 10 最多停 3 小時",
+     "url": "https://vancouver.ca/streets-transportation/large-vehicles.aspx",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Capilano River RV Park 費率與規定",
+     "url": "https://www.capilanoriverrvpark.com/reserve-rv-campgrounds"
+    },
+    {
+     "title": "Capilano River RV Park 營位",
+     "url": "https://www.capilanoriverrvpark.com/sites"
+    },
+    {
+     "title": "Capilano River RV Park：大眾運輸",
+     "url": "https://www.capilanoriverrvpark.com/blog/getting-around-vancouver-by-bus-boat-and-train-"
+    },
+    {
+     "title": "Burnaby Cariboo RV Park 設施與費率",
+     "url": "https://bcrvpark.com/accommodations-amenities/"
+    },
+    {
+     "title": "Burnaby Cariboo RV Park 問答",
+     "url": "https://bcrvpark.com/faqs/"
+    },
+    {
+     "title": "溫哥華市：大型車停車",
+     "url": "https://vancouver.ca/streets-transportation/large-vehicles.aspx"
+    },
+    {
+     "title": "溫哥華街道與交通法 2849",
+     "url": "https://bylaws.vancouver.ca/2849c.pdf"
+    }
+   ]
+  },
+  "venice": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Camping Fusina",
+     "lat": 45.42052,
+     "lon": 12.25779,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "從官網預約或打電話。營地旁有渡輪，約 15 分鐘到威尼斯，出發前先看班次。住客免威尼斯入城費",
+     "bookUrl": "https://www.campingfusina.com/en/",
+     "url": "https://www.campingfusina.com/en/"
+    },
+    {
+     "name": "hu Venezia camping in town",
+     "lat": 45.47236,
+     "lon": 12.21194,
+     "rv": true,
+     "hookups": true,
+     "season": "全年",
+     "reserve": "線上預約，長車先問。走 6 至 8 分鐘搭 6 路公車到羅馬廣場，約 10 分鐘，末班約 23:50。住客免入城費",
+     "bookUrl": "https://venezia.huopenair.com/",
+     "url": "https://venezia.huopenair.com/"
+    }
+   ],
+   "rules": [
+    {
+     "name": "街邊睡車",
+     "note": "全市營地以外，露營車與拖車停留露營一律禁止，偶爾一次也算，罰 25 至 500 歐元，並要求立刻開走",
+     "url": "https://www.comune.venezia.it/sites/comune.venezia.it/files/page/files/Regolamento%20SPU%20aggiornato%20delibera%206%20del%202024.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Camping Fusina 問答",
+     "url": "https://www.campingfusina.com/en/faq/"
+    },
+    {
+     "title": "Camping Fusina 設施",
+     "url": "https://www.campingfusina.com/en/services/"
+    },
+    {
+     "title": "Camping Fusina",
+     "url": "https://www.campingfusina.com/en/"
+    },
+    {
+     "title": "hu Venezia 問答",
+     "url": "https://venezia.huopenair.com/domande-frequenti"
+    },
+    {
+     "title": "威尼斯市警察條例",
+     "url": "https://www.comune.venezia.it/sites/comune.venezia.it/files/page/files/Regolamento%20SPU%20aggiornato%20delibera%206%20del%202024.pdf"
+    }
+   ]
+  },
+  "vienna": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "MICAMPA Wien Wienerwald（原 Camping Wien West）",
+     "lat": 48.21475,
+     "lon": 16.2501,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "到 2027/1/6；2027/3/15 至 10/31",
+     "reserve": "線上預約。搭 52A 或 52B 公車到 Hütteldorf 轉地鐵 U4 進城。冬季每位限電 1 kW，營位沒水",
+     "bookUrl": "https://booking.camping.care/micampa-wienerwald/",
+     "url": "https://micampa.com/standort-wien-wienerwald/"
+    },
+    {
+     "name": "MICAMPA Wien Donau（原 Neue Donau）",
+     "lat": 48.21003,
+     "lon": 16.44705,
+     "sites": 170,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "season": "2027/4/1 至 10/31",
+     "reserve": "線上預約，營位 10 x 5 公尺。搭 92B 到 Donaustadtbrücke 轉 U2，約 20 分鐘進城，回程末班公車 21:31",
+     "bookUrl": "https://micampa.com/standort-wien-donau/",
+     "url": "https://micampa.com/standort-wien-donau/"
+    }
+   ],
+   "rules": [
+    {
+     "name": "街邊睡車",
+     "note": "營地以外的公共場所，不能停露營車居住，也不能睡在車裡，最高罰 700 歐元",
+     "url": "https://www.oesterreich.gv.at/de/themen/reisen_und_freizeit/freizeit-in-der-natur/campen/Seite.3390009"
+    },
+    {
+     "name": "全市短時停車區",
+     "note": "週一至五 9 到 22 點，路邊最多停 2 小時，每 30 分鐘 1.7 歐元",
+     "url": "https://www.wien.gv.at/verkehr/kurzparkzonen"
+    }
+   ],
+   "sources": [
+    {
+     "title": "MICAMPA Wien Wienerwald",
+     "url": "https://micampa.com/standort-wien-wienerwald/"
+    },
+    {
+     "title": "MICAMPA Wien Donau",
+     "url": "https://micampa.com/standort-wien-donau/"
+    },
+    {
+     "title": "oesterreich.gv.at 露營規定",
+     "url": "https://www.oesterreich.gv.at/de/themen/reisen_und_freizeit/freizeit-in-der-natur/campen/Seite.3390009"
+    },
+    {
+     "title": "維也納行政法院判決",
+     "url": "https://ris.bka.gv.at/Dokumente/Lvwg/LVWGT_WI_20251006_VGW_102_076_2093_2025_00/LVWGT_WI_20251006_VGW_102_076_2093_2025_00.html"
+    },
+    {
+     "title": "維也納市 短時停車區",
+     "url": "https://www.wien.gv.at/verkehr/kurzparkzonen"
+    }
+   ]
+  },
+  "wellington": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Wellington TOP 10 Holiday Park",
+     "lat": -41.23502,
+     "lon": 174.91051,
+     "sites": 130,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "reserve": "官網線上預約，中午起可入住。離威靈頓市中心約 15 公里，走一小段路就有公車進城，櫃台有時刻表。",
+     "bookUrl": "https://top10.co.nz/park/lower-north-island/wellington-top-10-holiday-park/",
+     "url": "https://top10.co.nz/park/lower-north-island/wellington-top-10-holiday-park/"
+    },
+    {
+     "name": "Barnett Street Car Park（市議會濱海停車場）",
+     "lat": -41.29113,
+     "lon": 174.78325,
+     "rv": true,
+     "reserve": "限有綠色證明的自給式露營車，24 小時 NZ$30。週六晚不能過夜，週日早上有市集。位在市區濱海區。",
+     "bookUrl": "https://wellington.govt.nz/parking-roads-and-transport/parking/car-park-buildings-and-areas/waterfront-car-park-areas",
+     "url": "https://wellington.govt.nz/recreation/outdoors/camping-in-wellington",
+     "approx": "Barnett Street Car Park, Te Aro, Wellington, New Zealand",
+     "unread": true
+    },
+    {
+     "name": "Evans Bay Marina 自由露營區（市議會）",
+     "lat": -41.31192,
+     "lon": 174.79858,
+     "sites": 52,
+     "rv": true,
+     "rvMaxM": 7,
+     "reserve": "碼頭停車場南端，限有綠色證明的自給式車輛，同一個月最多連續 4 晚，碼頭其他區域禁止過夜。",
+     "bookUrl": "https://wellington.govt.nz/recreation/outdoors/camping-in-wellington",
+     "url": "https://wellington.govt.nz/recreation/outdoors/camping-in-wellington",
+     "approx": "Evans Bay Marina, Hataitai, Wellington, New Zealand",
+     "unread": true
+    }
+   ],
+   "rules": [
+    {
+     "name": "綠色自給式證明",
+     "note": "2026/6/7 起自由露營車輛都要有綠色證明卡並展示，藍卡失效，須有固定式廁所。無證罰 NZ$400，未展示罰 NZ$200。",
+     "url": "https://www.doc.govt.nz/freedomcamping",
+     "unread": true
+    },
+    {
+     "name": "威靈頓自由露營",
+     "note": "限自給式車輛，同一區域每月最多連續 4 晚。保留地、海岸、公園、球場都禁止，違者最高罰 NZ$400。",
+     "url": "https://wellington.govt.nz/recreation/outdoors/camping-in-wellington",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Wellington TOP 10 Holiday Park",
+     "url": "https://top10.co.nz/park/lower-north-island/wellington-top-10-holiday-park/"
+    },
+    {
+     "title": "Wellington City Council: Freedom camping in Wellington",
+     "url": "https://wellington.govt.nz/recreation/outdoors/camping-in-wellington"
+    },
+    {
+     "title": "Wellington City Council: Waterfront car park areas",
+     "url": "https://wellington.govt.nz/parking-roads-and-transport/parking/car-park-buildings-and-areas/waterfront-car-park-areas"
+    },
+    {
+     "title": "Wellington City Council: Schedule One, restricted and prohibited areas for camping",
+     "url": "https://wellington.govt.nz/-/media/your-council/plans-policies-and-bylaws/bylaws/files/public-places/schedule-one-restricted-and-prohibited-areas-for-camping.pdf"
+    },
+    {
+     "title": "DOC: Freedom camping",
+     "url": "https://www.doc.govt.nz/freedomcamping"
+    },
+    {
+     "title": "MBIE: Freedom camping infringement offences table",
+     "url": "https://www.mbie.govt.nz/assets/infringement-offences-table-for-website.pdf"
+    }
+   ]
+  },
+  "zurich": {
+   "checked": "2026-12-23",
+   "camps": [
+    {
+     "name": "Camping Fischer's Fritz",
+     "lat": 47.3361,
+     "lon": 8.54112,
+     "rv": true,
+     "rvMaxM": 10,
+     "hookups": true,
+     "showers": true,
+     "season": "全年，夏季費率 3/1 至 10/31",
+     "reserve": "夏季線上訂，最長 1 個月。冬季免預約，機台刷卡入住。靠山位限 10 公尺，湖邊位 6 至 7。約 10 分鐘進城",
+     "bookUrl": "https://www.fischers-fritz.ch/de/camping/reservation/",
+     "url": "https://www.fischers-fritz.ch/de/camping/infrastruktur/"
+    }
+   ],
+   "rules": [
+    {
+     "name": "公共用地露營",
+     "note": "在指定地點以外的公共用地，用帳篷、拖車等露營要先取得警政部門許可",
+     "url": "https://www.stadt-zuerich.ch/dam/web/de/politik-verwaltung/politik-recht/amtliche-sammlung/551/110/551.110-apv-09-2025-v5.pdf",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Fischer's Fritz 預約",
+     "url": "https://www.fischers-fritz.ch/de/camping/reservation/"
+    },
+    {
+     "title": "Fischer's Fritz 夏季價目表",
+     "url": "https://www.fischers-fritz.ch/media/fischersfritz-camping-preise-sommer.pdf"
+    },
+    {
+     "title": "Fischer's Fritz 冬季價目表",
+     "url": "https://www.fischers-fritz.ch/media/fischersfritz_camping_preisliste-winter.pdf"
+    },
+    {
+     "title": "Fischer's Fritz 設施",
+     "url": "https://www.fischers-fritz.ch/de/camping/infrastruktur/"
+    },
+    {
+     "title": "蘇黎世市警察條例 APV",
+     "url": "https://www.stadt-zuerich.ch/dam/web/de/politik-verwaltung/politik-recht/amtliche-sammlung/551/110/551.110-apv-09-2025-v5.pdf"
+    }
+   ]
+  }
+ }
+}

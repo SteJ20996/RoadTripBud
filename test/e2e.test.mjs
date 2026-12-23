@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const PAGE = new URL('../dist/sjrt01_google_maps.html', import.meta.url).href;
+const PAGE = new URL('../index.html', import.meta.url).href;
 const FAKE = readFileSync(new URL('fake-google.js', import.meta.url), 'utf8');
 const D = JSON.parse(readFileSync(new URL('../data/sjrt01_full_geo_data.json', import.meta.url), 'utf8'));
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
@@ -62,7 +62,7 @@ test('browser', opts, async s => {
       await p.click('#card [data-card=toggle]');
       assert.equal(+await text(p, '#figStops'), before);
       await p.click('#card [data-card=origin]');
-      assert.equal(await p.inputValue('#originSelect'), 'sf');
+      assert.equal(await text(p, '#originName'), '舊金山');
       assert.equal(await p.locator('#card [data-card=toggle]').count(), 0);
       await p.keyboard.press('Escape');
       assert.ok(await p.locator('#card').isHidden());
@@ -170,6 +170,57 @@ test('browser', opts, async s => {
       assert.match(await card.innerText(), /最後入場與截停/);
       assert.match(await card.innerText(), /資料來源/);
     }),
+    s.test('a park shows its guide, its pins, and a switch for campgrounds', async t => {
+      const p = await open(t); // seeding state here would overwrite it again on reload
+      await p.selectOption('#langSelect', 'en');
+      await p.click('#tab-prefs');
+      await p.check('#travelRv');
+      await p.click('#tab-places');
+      await p.fill('#placeSearch', 'Yosemite');
+      await p.click('#placeList [data-open=yose]');
+      const card = p.locator('#card');
+      assert.match(await card.innerText(), /Stay at least 46 m \(50 yd\) away/);
+      await card.locator('[data-section=entrances] summary').click();
+      const south = card.locator('[data-section=entrances] li', { hasText: 'South Entrance' });
+      assert.match(await south.innerText(), /Approximate pin/);
+      assert.match(await card.innerText(), /Upper Pines/);
+      assert.match(await card.innerText(), /Fits, limit 10\.6 m \(35 ft\)/);
+      await card.locator('[data-card=toggle]').click(); // redrawing the card keeps the section open
+      assert.ok(await card.locator('[data-section=camps][open]').count());
+      await card.locator('[data-card=park]').click();
+      await p.waitForFunction(() => +document.getElementById('zoomLevel').textContent === 11);
+      await p.waitForTimeout(400);
+      const pins = k => p.locator(`#leafletMap .spot.${k}`).count();
+      assert.ok(await pins('gate') >= 3 && await pins('scenic') >= 4 && await pins('camp') >= 5);
+      assert.ok(!(await p.locator('#legend').innerText()).includes('80'), 'no zone colours where there are no zones');
+      await p.uncheck('#campToggle');
+      assert.equal(await pins('camp'), 0);
+      assert.ok(await pins('scenic') >= 4);
+      await p.reload();
+      assert.equal(await p.evaluate(() => JSON.parse(localStorage.sjrt01_state).camps), false);
+    }),
+    s.test('hotel or RV changes the overnight advice and checks the vehicle length', async t => {
+      const p = await open(t);
+      const days = () => p.locator('#dayList .sleep').allTextContents(); // off-screen days have no innerText
+      assert.ok((await days()).some(x => /適合過夜的街區/.test(x)) && !(await days()).some(x => /營地/.test(x)));
+      await p.click('#tab-prefs');
+      await p.check('#travelRv');
+      await p.click('#tab-trip');
+      assert.ok((await days()).some(x => /過夜營地[\s\S]*(放得下|車長上限)/.test(x)), (await days()).join('|'));
+      assert.ok((await days()).some(x => /直線約 \d+/.test(x)), 'a campground outside the stop shows how far it is');
+      const fits = async () => { await p.click('#tab-places'); await p.fill('#placeSearch', '優勝美地'); await p.click('#placeList [data-open=yose]'); return p.locator('#card b.fit0').count(); };
+      const at25 = await fits();
+      await p.keyboard.press('Escape');
+      await p.click('#tab-prefs');
+      await p.locator('#rvLenSlider').fill('40');
+      assert.match(await text(p, '#rvLenOut'), /12\.1 m \(40 ft\)/);
+      const at40 = await fits();
+      assert.ok(at25 > at40, `${at25} then ${at40}`);
+      assert.match(await text(p, '#card'), /放不下/);
+      await p.reload();
+      await p.click('#tab-prefs');
+      assert.ok(await p.isChecked('#travelRv'));
+    }),
     s.test('where Esri has no close-up tiles, the last real one is enlarged', async t => {
       const p = await open(t, { tilesUpTo: 13 });
       await fly(p, 'chongqing');
@@ -178,13 +229,41 @@ test('browser', opts, async s => {
       assert.ok(tiles.length > 4 && tiles.every(x => x.ok && x.z === 13 && x.w === 512), JSON.stringify(tiles.slice(0, 5)));
       assert.ok(!(await p.locator('#toast').innerText()).trim());
     }),
+    s.test('the start is picked by region, state and place, and a far start offers a nearby trip', async t => {
+      const p = await open(t);
+      const go = sel => p.click(`#originBody ${sel}`);
+      await p.click('#originBtn');
+      assert.match(await text(p, '#originBody'), /美國西部[\s\S]*加州[\s\S]*16 站[\s\S]*美國東北部[\s\S]*加拿大[\s\S]*墨西哥/);
+      await go('[data-area=CA]');
+      assert.equal(await text(p, '#originTitle'), '加州');
+      assert.equal(await p.locator('#originBody [data-origin]').count(), 16);
+      await p.click('#originBack');
+      await p.click('#originRegions [data-region=EA]');
+      await go('[data-area=EA-KR]');
+      await go('[data-origin=seoul]');
+      assert.match(await text(p, '#originBody'), /公里|英里/);
+      await p.click('[data-far=near]');
+      assert.equal(await text(p, '#originName'), '首爾');
+      const stops = await p.evaluate(() => JSON.parse(localStorage.sjrt01_state).selected);
+      assert.ok(stops.length >= 5 && !stops.includes('la') && !stops.includes('lv'), stops.join());
+      await p.click('#originBtn');
+      assert.match(await text(p, '#originBody'), /最近用過\s*洛杉磯/);
+      await p.fill('#originSearch', '德國');
+      assert.equal(await p.locator('#originBody [data-origin]').count(), 3);
+      await p.click('#originDialog [data-close]');
+      assert.ok(await p.locator('#originDialog').isHidden());
+      assert.equal(await text(p, '#originName'), '首爾');
+    }),
     s.test('trip and language survive a reload', async t => {
       const p = await open(t);
       await p.selectOption('#langSelect', 'ko');
-      await p.selectOption('#originSelect', 'seoul');
+      await p.click('#originBtn');
+      await p.fill('#originSearch', '부산');
+      await p.keyboard.press('Enter');
+      await p.click('[data-far=keep]');
       await p.reload();
       assert.equal(await p.inputValue('#langSelect'), 'ko');
-      assert.equal(await p.inputValue('#originSelect'), 'seoul');
+      assert.equal(await text(p, '#originName'), '부산');
     }),
     s.test('phone: nothing overflows, sheet opens, controls do not overlap', async t => {
       const p = await open(t, { phone: true });

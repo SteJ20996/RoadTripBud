@@ -10,6 +10,7 @@ const isPhone = () => matchMedia('(max-width: 860px)').matches;
 for (const [id, names] of Object.entries(EXTRA_NAMES)) POIS[id].i18n = { ...names, ...POIS[id].i18n };
 
 // ===================================================================== state
+// storage names are never shown; changing them would lose saved trips
 const STORE = 'sjrt01_state', KEY_STORE = 'sjrt01_gmaps_key';
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -20,12 +21,13 @@ const DEFAULTS = {
   origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'],
   originPlay: false, idealHours: 6.5, limitHours: 9, colorMode: 'day',
   safetyWeight: 75, mixPct: 30, flexPct: 150,
-  group: 'NA', states: ['CA', 'NV', 'UT', 'AZ']
+  travel: 'car', rvType: 'motor', rvFt: 25, camps: false,
+  group: 'NA', states: ['CA', 'NV', 'UT', 'AZ'], recent: []
 };
 const state = { ...DEFAULTS, engine: 'leaflet', tab: 'trip', type: 'all', preset: '', query: '', card: null, zoom: 5 };
 try {
   const saved = JSON.parse(store.get(STORE) || '{}');
-  for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === typeof DEFAULTS[k]) state[k] = saved[k];
+  for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === typeof DEFAULTS[k] && Array.isArray(saved[k]) === Array.isArray(DEFAULTS[k])) state[k] = saved[k];
 } catch { /* unreadable state: start fresh */ }
 if (!POIS[state.origin]) state.origin = DEFAULTS.origin;
 if (!LANG_COL.hasOwnProperty(state.lang)) state.lang = DEFAULTS.lang;
@@ -72,7 +74,7 @@ function stateName(code) {
   const p = Object.values(POIS).find(x => x.state === code);
   const country = core.countryOf(p);
   if (code === 'EA-HK') return `${nameOf(POIS.hongkong)}, ${nameOf(POIS.macau)}`;
-  if (['US', 'CA', 'MX'].includes(country)) return code.split('-').pop();
+  if (STATES[code]) return STATES[code].names[LANG_IDS.indexOf(state.lang)];
   return countryName(country);
 }
 function countryName(iso) {
@@ -80,7 +82,8 @@ function countryName(iso) {
 }
 function placeLine(p) {
   const c = core.countryOf(p), s = stateName(p.state);
-  return ['US', 'CA', 'MX'].includes(c) ? `${s}, ${countryName(c)}` : s;
+  if (!STATES[p.state]) return s;
+  return /^(zh|ja|ko)/.test(state.lang) ? `${countryName(c)} ${s}` : `${s}, ${countryName(c)}`;
 }
 const presetName = r => state.lang.startsWith('zh') ? content(noEmoji(r.label)) : PRESET_NAMES[r.id][LANG_COL[state.lang] - 1];
 
@@ -95,7 +98,7 @@ function score(n, tier = core.scoreTier(n)) { return `<span class="score t-${tie
 
 function applyLanguage() {
   document.documentElement.lang = { 'zh-TW': 'zh-Hant', 'zh-CN': 'zh-Hans' }[state.lang] || state.lang;
-  document.title = `SJRT01 ${t('appName')}`;
+  document.title = `RoadTrip Butler ${t('appName')}`;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.aria)));
   document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t(el.dataset.ph); });
@@ -106,7 +109,6 @@ function applyLanguage() {
     const list = groupOf[g].filter(keep);
     return list.length ? `<optgroup label="${esc(t('reg' + g))}">${list.map(p => `<option value="${p.id}">${esc(nameOf(p))}</option>`).join('')}</optgroup>` : '';
   }).join('');
-  $('originSelect').innerHTML = options(() => true);
   $('flySelect').innerHTML = `<option value="">${esc(t('flyTo'))} (${Object.keys(CITY_MICRO).length})</option>` + options(p => CITY_MICRO[p.id]);
   $('langSelect').value = state.lang;
 }
@@ -140,6 +142,15 @@ function tripChanged({ fit = false } = {}) {
   drawMap();
   if (fit) fitRoute();
 }
+// The route stays the same; only what is shown about nights and campgrounds changes.
+function travelChanged() {
+  save();
+  renderTrip();
+  renderPrefs();
+  renderCard();
+  engine().drawMicro();
+  engine().tidy();
+}
 function toggleStop(id) {
   if (id === state.origin) return toast(t('toastOriginLocked'));
   const had = state.selected.includes(id);
@@ -149,6 +160,7 @@ function toggleStop(id) {
   toast(t(had ? 'toastRemoved' : 'toastAdded', { name: nameOf(POIS[id]) }));
 }
 function setOrigin(id) {
+  state.recent = [state.origin, ...state.recent].filter((x, i, a) => x !== id && a.indexOf(x) === i).slice(0, 4);
   state.origin = id;
   if (!state.selected.includes(id)) state.selected = [id, ...state.selected];
   tripChanged();
@@ -176,7 +188,8 @@ function renderSummary() {
   const sum = k => plan.days.reduce((s, d) => s + d[k], 0);
   const ids = [...order.keys()];
   const miles = sum('miles'), sea = sum('seaHours');
-  $('originSelect').value = state.origin;
+  $('originName').textContent = nameOf(POIS[state.origin]);
+  $('originPlace').textContent = stateName(POIS[state.origin].state);
   $('figDays').textContent = plan.days.length;
   $('figStops').textContent = ids.length;
   $('figHours').textContent = new Intl.NumberFormat(state.lang, { maximumFractionDigits: 0 }).format(sum('driveHours'));
@@ -200,6 +213,33 @@ function legRow(l) {
   const part = l.parts > 1 ? t('partOf', { part: l.part, parts: l.parts }) : '';
   return `<li class="leg${l.sea ? ' sea' : ''}">${l.estimated ? esc(road) : `<b>${esc(road)}</b>`}<span>${dots(distText(l.miles), hoursText(l.hours), part)}</span></li>`;
 }
+// Every known RV campground near a stop, whichever station lists it, so the distance is honest.
+const NIGHT_MILES = 50;
+const campsAround = id => {
+  const found = new Map();
+  for (const x of new Set([...Object.keys(GUIDES), ...Object.keys(US_CAMPS.parks)])) {
+    for (const c of campsOf(x)) {
+      const d = core.straightMiles(POIS[id], c);
+      if (c.rv && d <= NIGHT_MILES) found.set(`${c.lat},${c.lon}`, { c, d });
+    }
+  }
+  return [...found.values()];
+};
+// Where to sleep after a day's last stop: campgrounds for an RV, green zones for everyone else.
+function nightHtml(d) {
+  const last = d.legs.at(-1), id = d.originPlay ? state.origin : last && last.part === last.parts && last.to;
+  if (!id) return '';
+  if (!isRv()) {
+    const green = (CITY_MICRO[id]?.zones || []).filter(z => z.tier === 'safe').sort((a, b) => b.score - a.score).slice(0, 2);
+    return green.length ? `<div class="sleep"><b>${esc(t('nightArea'))}</b><button type="button" class="link" data-open="${id}">${dots(...green.map(z => content(z.name)))}</button></div>` : '';
+  }
+  const all = campsAround(id), ok = all.filter(x => campFit(x.c) < 2).sort((a, b) => campFit(a.c) - campFit(b.c) || a.d - b.d), within = { d: distText(NIGHT_MILES) };
+  const line = ({ c, d }) => dots(d > 5 && t('distAway', { d: distText(d) }), campLimitFt(c) ? t('fitYes', { n: lengthText(state.rvType === 'trailer' && c.trailerMaxFt || c.rvMaxFt, c.rvMaxM) }) : t('fitUnknown'));
+  const body = !all.length ? `<span>${esc(t('noCampData', within))}</span>`
+    : (ok.length ? `<ul>${ok.slice(0, 3).map(x => `<li>${goTo(x.c, x.c.name)}<small>${line(x)}</small></li>`).join('')}</ul>` : `<span>${esc(t('noCampFit', within))}</span>`) +
+      (campsOf(id).length > 3 ? `<button type="button" class="link" data-open="${id}">${esc(t('seeAll', { n: campsOf(id).length }))}</button>` : '');
+  return `<div class="sleep"><b>${esc(t('nightCamp'))}</b>${body}</div>`;
+}
 function renderTrip() {
   if (plan.route.length < 2 && !state.originPlay) {
     $('dayList').innerHTML = `<p class="empty">${esc(t('emptyTrip'))}</p>`;
@@ -218,7 +258,7 @@ function renderTrip() {
     const totals = d.originPlay ? '' : `<span>${dots(distText(d.miles), hoursText(d.driveHours + d.seaHours))}</span>`;
     return `<section class="day" style="--c:${d.color}">
       <button type="button" class="day-head" data-day="${i}" title="${esc(t('showDay', { n: i + 1 }))}"><b>${esc(t('dayN', { n: i + 1 }))}</b>${totals}${d.overIdeal ? `<em>${esc(t('overIdeal'))}</em>` : ''}</button>
-      <ol class="strip" style="--c:${d.color}">${rows}</ol>
+      <ol class="strip" style="--c:${d.color}">${rows}</ol>${i < plan.days.length - 1 ? nightHtml(d) : ''}
     </section>`;
   }).join('');
 }
@@ -228,9 +268,19 @@ const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase
 const haystack = new Map(Object.values(POIS).map(p => [p.id,
   fold([p.name, toSimplified(p.zh), p.latinName, p.localName, ...Object.values(p.i18n || {})].join(' '))]));
 
+// Places whose own name matches come before those that only share a state or country.
+const areaWords = new Map([...new Set(Object.values(POIS).map(p => p.state))].map(code => {
+  const iso = core.countryOf(Object.values(POIS).find(p => p.state === code));
+  const countries = LANG_IDS.map(l => { try { return new Intl.DisplayNames([l], { type: 'region' }).of(iso); } catch { return iso; } });
+  return [code, fold([...(STATES[code]?.names || []), ...countries].join(' '))];
+}));
+function findPlaces(q) {
+  const all = Object.values(POIS), named = all.filter(p => haystack.get(p.id).includes(q));
+  return [...named, ...all.filter(p => areaWords.get(p.state).includes(q) && !haystack.get(p.id).includes(q))];
+}
 function listedPlaces() {
   const q = fold(state.query.trim());
-  const pool = q ? Object.values(POIS).filter(p => haystack.get(p.id).includes(q)) : core.poisInStates(scopeStates());
+  const pool = q ? findPlaces(q) : core.poisInStates(scopeStates());
   return pool.filter(p => state.type === 'all' || (state.type === 'micro' ? CITY_MICRO[p.id] : p.type === state.type));
 }
 const presetGroup = r => r.id === 'all_global' ? 'ALL' : core.continentOf(POIS[r.origin]);
@@ -275,6 +325,94 @@ function useListed() {
   tripChanged({ fit: true });
 }
 
+// ===================================================================== start picker
+// Region, then state or country, then place; a search skips all three.
+const FAR_MILES = 600;
+const picker = { group: 'NA', area: '', q: '', far: '' };
+const byName = (a, b) => a.localeCompare(b, state.lang);
+
+function openOrigin(far = '') {
+  Object.assign(picker, { group: core.continentOf(POIS[state.origin]), area: '', q: '', far });
+  $('originSearch').value = '';
+  renderOrigin();
+  $('originDialog').showModal();
+  $(far || matchMedia('(pointer: coarse)').matches ? 'originTitle' : 'originSearch').focus();
+}
+function showOrigin(change) {
+  Object.assign(picker, change);
+  renderOrigin();
+  $('originBody').scrollTop = 0;
+  $('originTitle').focus();
+}
+// Changing the start alone would leave a trip on another continent, so ask first.
+function chooseOrigin(id) {
+  const stops = state.selected.filter(x => x !== id);
+  if (id !== state.origin && stops.length && Math.min(...stops.map(x => core.straightMiles(POIS[id], POIS[x]))) > FAR_MILES) {
+    return $('originDialog').open ? showOrigin({ far: id }) : openOrigin(id);
+  }
+  $('originDialog').close();
+  if (id !== state.origin) setOrigin(id);
+}
+function tripNear(id) {
+  const pool = core.nearbyIds(id);
+  return { states: [...new Set([id, ...pool].map(x => POIS[x].state))], selected: pool.length <= 8 ? [id, ...pool] // few enough to visit them all
+    : core.autoSelect({ origin: id, pool, safetyWeight: state.safetyWeight, mixPct: state.mixPct, flexPct: state.flexPct }) };
+}
+function startNear(id) {
+  Object.assign(state, tripNear(id), { group: core.continentOf(POIS[id]), preset: '' });
+  setOrigin(id);
+  fitRoute();
+}
+function originRows(list, line) {
+  return `<ul>${list.map(p => `<li><button type="button" data-origin="${p.id}"${p.id === state.origin ? ' aria-current="true"' : ''}><b>${esc(nameOf(p))}</b><small>${esc([p.id === state.origin && t('currentStart'), line(p)].filter(Boolean).join(' / '))}</small>${score(p.safety)}</button></li>`).join('')}</ul>`;
+}
+function renderOrigin() {
+  const { group, area, far } = picker, q = fold(picker.q.trim());
+  $('originSearch').hidden = !!far;
+  $('originRegions').hidden = !!(far || q || area);
+  $('originBack').hidden = !far && (!area || !!q);
+  $('originTitle').textContent = far ? t('farTitle', { name: nameOf(POIS[far]) }) : area && !q ? stateName(area) : t('originTitle');
+  if (far) {
+    const miles = Math.min(...state.selected.filter(x => x !== far).map(x => core.straightMiles(POIS[far], POIS[x])));
+    const stops = tripNear(far).selected;
+    $('originBody').innerHTML = `<p>${esc(t('farText', { d: distText(miles) }))}</p>
+      ${stops.length < 3 ? '' : `<button type="button" class="wide primary" data-far="near">${esc(t('farNearby', { n: stops.length }))}</button>
+      <p class="hint">${dots(...stops.map(id => nameOf(POIS[id])))}</p>`}
+      <button type="button" class="wide" data-far="keep">${esc(t('farKeep'))}</button>`;
+    return;
+  }
+  if (q) {
+    const found = findPlaces(q);
+    $('originBody').innerHTML = found.length ? originRows(found, placeLine) : `<p class="empty">${esc(t('noResults', { q: picker.q.trim() }))}</p>`;
+    return;
+  }
+  const inGroup = {};
+  core.poisInStates(statesOfGroup(group)).forEach(p => (inGroup[p.state] ||= []).push(p));
+  if (area) {
+    const latin = p => nameOf(p) === p.latinName ? '' : p.latinName;
+    $('originBody').innerHTML = [['city', 'typeCity'], ['park', 'typePark']].map(([type, label]) => {
+      const list = inGroup[area].filter(p => p.type === type).sort((a, b) => byName(nameOf(a), nameOf(b)));
+      return list.length ? `<h3>${esc(t(label))}</h3>${originRows(list, latin)}` : '';
+    }).join('');
+    return;
+  }
+  $('originRegions').innerHTML = GROUPS.filter(g => g !== 'ALL').map(g => `<button type="button" data-region="${g}" aria-pressed="${g === group}">${esc(t('reg' + g))}</button>`).join('');
+  const sections = {};
+  Object.keys(inGroup).forEach(s => {
+    const iso = core.countryOf(inGroup[s][0]);
+    (sections[group !== 'NA' ? '' : iso === 'US' ? t('area' + STATES[s].area) : countryName(iso)] ||= []).push(s);
+  });
+  const rank = title => ['areaW', 'areaM', 'areaS', 'areaN'].findIndex(k => t(k) === title) + 1 || 9;
+  const tile = s => {
+    const list = inGroup[s], only = list.length === 1 && list[0], here = s === POIS[state.origin].state;
+    return `<button type="button" ${only ? `data-origin="${only.id}"` : `data-area="${s}"`}${here ? ' aria-current="true"' : ''}><b>${esc(stateName(s))}</b><small>${esc(only ? nameOf(only) : t('placesN', { n: list.length }))}</small></button>`;
+  };
+  const recent = state.recent.filter(id => POIS[id]);
+  $('originBody').innerHTML = (recent.length ? `<h3>${esc(t('recentStarts'))}</h3><div class="chips small">${recent.map(id => `<button type="button" data-origin="${id}">${esc(nameOf(POIS[id]))}</button>`).join('')}</div>` : '') +
+    Object.keys(sections).sort((a, b) => rank(a) - rank(b)).map(title =>
+      `${title ? `<h3>${esc(title)}</h3>` : ''}<div class="tiles">${sections[title].sort((a, b) => byName(stateName(a), stateName(b))).map(tile).join('')}</div>`).join('');
+}
+
 // ===================================================================== panel: preferences
 function renderPrefs() {
   const set = (id, value, out, text) => { $(id).value = value; $(out).textContent = text; };
@@ -284,6 +422,11 @@ function renderPrefs() {
   set('mixSlider', state.mixPct, 'mixOut', t('mixValue', { p: 100 - state.mixPct, c: state.mixPct }));
   set('flexSlider', state.flexPct, 'flexOut', `${state.flexPct}%`);
   $(state.originPlay ? 'startTourist' : 'startLocal').checked = true;
+  $(isRv() ? 'travelRv' : 'travelCar').checked = true;
+  $('rvSetup').hidden = !isRv();
+  $('rvLenLabel').textContent = t(state.rvType === 'trailer' ? 'trailerLength' : 'rvLength');
+  set('rvLenSlider', state.rvFt, 'rvLenOut', lengthText(state.rvFt));
+  press('#rvType button', 'rv', state.rvType);
   press('#colorMode button', 'color', state.colorMode);
 }
 function press(selector, field, value) {
@@ -346,11 +489,83 @@ const OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" r
 const noteHtml = added => `<p class="hint">${esc(`${t('contentNote')} ${t('refNote')}`.trim())}${added ? `<br>${esc(t('placeData'))} ${OSM}` : ''}</p>`;
 const cardHead = (title, sub) => `<header><div><h2 id="cardTitle">${esc(title)}</h2><p class="sub">${sub}</p></div><button type="button" class="x" data-card="close" aria-label="${esc(t('close'))}">×</button></header>`;
 
+// ===================================================================== park guides and campgrounds
+const { GUIDES, US_CAMPS } = DATA;
+const campsOf = id => GUIDES[id]?.camps?.length ? GUIDES[id].camps : US_CAMPS.parks[id] || [];
+const hasPark = id => id in GUIDES || campsOf(id).length > 0;
+// Guide names read "中文名 English name". Other interface languages get the English part.
+const guideName = s => state.lang.startsWith('zh') ? content(s) : s.match(new RegExp(`[A-Za-zÀ-ž][^${CJK}]*$`))?.[0] || s;
+const oneDecimal = n => new Intl.NumberFormat(state.lang, { maximumFractionDigits: 1 }).format(n);
+// Limits are rounded down, never up: a vehicle has to fit.
+function lengthText(ft, m) {
+  const metres = m || Math.floor(ft * 3.048) / 10, feet = ft || Math.floor(m / 0.3048);
+  return `${oneDecimal(metres)} m (${feet} ft)`;
+}
+const awayText = w => state.lang.startsWith('zh') ? content(w.distance_text) : `${w.distance_m} m (${Math.round(w.distance_m / 0.9144)} yd)`;
+const dayText = d => new Intl.DateTimeFormat(state.lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(d));
+const outLink = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+// an unconfirmed pin must not become a navigation target, so those are searched by name
+const directions = o => outLink(`https://www.google.com/maps/dir/?api=1&destination=${o.approx ? encodeURIComponent(o.approx) : `${o.lat},${o.lon}`}`, t('directions'));
+const approxNote = o => o.approx ? `<span class="dim">${esc(t('approx'))}</span>` : '';
+const goTo = (o, name) => `<button type="button" class="link" data-go="${o.lat},${o.lon}">${esc(name)}</button>`;
+
+const isRv = () => state.travel === 'rv';
+const campLimitFt = c => (state.rvType === 'trailer' && c.trailerMaxFt) || c.rvMaxFt || (c.rvMaxM ? c.rvMaxM / 0.3048 : 0);
+// 0 fits, 1 no published limit, 2 does not fit
+function campFit(c) {
+  if (!c.rv) return 2;
+  const limit = campLimitFt(c);
+  return !limit ? 1 : state.rvFt <= limit + 0.05 ? 0 : 2;
+}
+const byFit = camps => isRv() ? [...camps].sort((a, b) => campFit(a) - campFit(b)) : camps;
+const unreadNote = o => o.unread ? `<span class="dim">${esc(t('unread'))}</span>` : '';
+function campHeadline(c) {
+  const limit = campLimitFt(c), own = isRv() && c.rv;
+  if (own) return `<b class="fit${campFit(c)}">${esc(limit ? t(campFit(c) ? 'fitNo' : 'fitYes', { n: lengthText(state.rvType === 'trailer' && c.trailerMaxFt || c.rvMaxFt, c.rvMaxM) }) : t('fitUnknown'))}</b>`;
+  return `<b class="${c.rv ? '' : 'dim'}">${esc(!c.rv ? t(c.walkIn ? 'walkInCamp' : 'rvNotListed') : limit ? t('rvMax', { n: lengthText(c.rvMaxFt, c.rvMaxM) }) : t('rvNoLimit'))}</b>`;
+}
+function campHtml(c) {
+  const today = new Date().toISOString().slice(0, 10);
+  const amenity = k => c[k] && (c[k] === 'seasonal' ? `${t(k)} (${t('seasonal')})` : t(k));
+  const trailer = !(isRv() && state.rvType === 'trailer') && c.trailerMaxFt && c.trailerMaxFt !== c.rvMaxFt;
+  const shut = c.closed?.find(([, end]) => end >= today);
+  return `${campHeadline(c)}
+    <span>${dots(trailer && t('trailerMax', { n: lengthText(c.trailerMaxFt) }), c.sites && t('sites', { n: c.sites }), amenity('hookups') && t('hookups'), amenity('dump'), amenity('water'), amenity('showers'))}</span>
+    ${c.season ? `<span>${esc(content(c.season))}</span>` : ''}${shut ? `<span>${esc(t('closedSpan', { a: dayText(shut[0]), b: dayText(shut[1]) }))}</span>` : ''}
+    ${c.reserve ? `<span>${esc(content(c.reserve))}</span>` : !c.bookUrl && (c.reservable || c.firstCome) ? `<span>${esc(t(c.reservable ? 'reservableNoLink' : 'firstCome'))}</span>` : ''}
+    ${unreadNote(c)}${approxNote(c)}<span class="acts">${[c.bookUrl && outLink(c.bookUrl, t('bookCamp')), c.url && outLink(c.url, t('moreInfo')), directions(c)].filter(Boolean).join('')}</span>`;
+}
+const viewFacts = v => `<span>${dots(t('reach_' + v.reach) + (v.walk ? ` ${content(v.walk)}` : ''), t('rv_' + v.rv), v.light && t(v.light))}</span>${approxNote(v)}`;
+const entranceFacts = e => `<span>${dots(content(e.road), content(e.season))}</span>${e.note ? `<span>${esc(content(e.note))}</span>` : ''}${approxNote(e)}`;
+
+const openSections = new Set(['access', 'wildlife', ...(state.travel === 'rv' ? ['rules', 'camps'] : [])]);
+function section(key, n, html) {
+  return `<details data-section="${key}"${openSections.has(key) ? ' open' : ''}><summary>${esc(t(key))}${n ? `<small>${n}</small>` : ''}</summary>${html}</details>`;
+}
+function parkHtml(id) {
+  const g = GUIDES[id], all = campsOf(id), camps = byFit(all);
+  if (!hasPark(id)) return '';
+  const rows = (list, fn) => `<ul>${list.map(x => `<li>${fn(x)}</li>`).join('')}</ul>`;
+  const isPark = !g || !!g.access; // city entries hold only campgrounds and driving rules
+  let html = `<div class="row-between"><h3>${esc(t(isPark ? 'guide' : 'rvGuide'))}</h3><button type="button" class="link" data-card="park">${esc(t(isPark ? 'viewPark' : 'viewCamps'))}</button></div><div class="guide">`;
+  if (g?.rules?.length) html += section('rules', g.rules.length, rows(g.rules, r => `<b>${esc(content(r.name))}</b><span>${esc(content(r.note))}</span>${unreadNote(r)}<span>${outLink(r.url, t('moreInfo'))}</span>`));
+  if (g?.access) {
+    const lines = g.access.note.match(/[^。]+。?/g);
+    html += section('access', 0, `<p><b>${esc(t('need_' + g.access.need))}</b></p><ul class="lines">${lines.map(x => `<li>${esc(content(x))}</li>`).join('')}</ul><p>${outLink(g.access.url, t('officialSite'))}<br><small>${esc(t('checkedOn', { d: dayText(g.checked) }))}. ${esc(t('roadsChange'))}</small></p>`);
+    html += section('wildlife', g.wildlife.length, rows(g.wildlife, w => `<b>${esc(content(w.name))}${w.distance_m ? ` <em>${esc(t('keepAway', { d: awayText(w) }))}</em>` : ''}</b><span>${esc(content(w.note))}</span>`));
+    if (g.hazards.length) html += section('hazards', g.hazards.length, rows(g.hazards, h => `<b>${esc(content(h.name))}</b><span>${esc(content(h.note))}</span>`));
+    html += section('entrances', g.entrances.length, rows(g.entrances, e => goTo(e, guideName(e.name)) + entranceFacts(e)));
+    html += section('viewpoints', g.viewpoints.length, rows(g.viewpoints, v => `${goTo(v, guideName(v.name))}<span>${esc(content(v.note))}</span>${viewFacts(v)}`));
+  }
+  if (camps.length) html += section('camps', camps.length, rows(camps, c => goTo(c, c.name) + campHtml(c)) + (US_CAMPS.parks[id] === all ? sourceHtml({ checked: US_CAMPS.checked, sources: [{ title: US_CAMPS.source, url: US_CAMPS.url }] }) + `<p class="hint">${esc(t('campSource'))}</p>` : ''));
+  return `${html}</div>${g ? sourceHtml(g) : ''}${g?.access ? `<p class="hint">${esc(t('olderData'))}</p>` : ''}`;
+}
+
 function poiCard(id) {
   const p = POIS[id], micro = CITY_MICRO[id], sights = CITY_ATTRACTIONS[id] || [];
   const notice = DATA.NOTICES?.[id];
   let body = notice ? `<div class="cut"><h3>${esc(t('notice'))}</h3><p>${esc(content(notice.text))}</p>${sourceHtml(notice)}</div>` : '';
-  body += `<p>${esc(content(p.summary))}</p>`;
+  body += `<p>${esc(content(p.summary))}</p>${parkHtml(id)}`;
   body += `<h3>${esc(t('truth'))}</h3><p><b>${esc(content(noEmoji(p.truth.badge)))}</b><br>${esc(content(p.truth.fact))}</p>`;
   body += factsHtml(p);
   if (micro) {
@@ -360,7 +575,7 @@ function poiCard(id) {
     if (micro.foods?.length) body += `<h3>${esc(t('foods'))}</h3><p>${micro.foods.map(f => esc(content(noEmoji(f.name)))).join('<br>')}</p>`;
   }
   if (sights.length) body += `<h3>${esc(t('attractions'))}</h3><ul class="links">${sights.map(a => `<li><button type="button" data-sight="${a.id}">${esc(content(a.name))}</button></li>`).join('')}</ul>`;
-  body += socialHtml(socialTags(p)) + noteHtml(sights.some(a => a.sources));
+  body += socialHtml(socialTags(p)) + noteHtml(sights.some(a => a.sources) || GUIDES[id]);
 
   const isOrigin = id === state.origin, on = order.has(id);
   const sub = `<span>${esc(placeLine(p))}</span><span>${esc(t(p.type === 'city' ? 'typeCity' : 'typePark'))}</span><span>${esc(t('safetyScore'))} ${score(p.safety)}</span>`;
@@ -435,6 +650,33 @@ function microCities(center) {
     const [lat, lon] = CITY_MICRO[id].center;
     return Math.abs(lat - center[0]) < 2 && Math.abs(lon - center[1]) < 3;
   });
+}
+const parkIds = Object.keys(POIS).filter(hasPark);
+function microParks(center) {
+  return parkIds.filter(id => Math.abs(POIS[id].lat - center[0]) < 1.5 && Math.abs(POIS[id].lon - center[1]) < 2);
+}
+// What is worth drawing around this point. The key changes only when the answer does.
+function nearby(center) {
+  const cities = center && isMicro() ? microCities(center) : [], parks = center && isMicro() ? microParks(center) : [];
+  // the zone colours need explaining only when zones are near enough to see
+  const zones = cities.some(id => Math.abs(CITY_MICRO[id].center[0] - center[0]) < 0.5 && Math.abs(CITY_MICRO[id].center[1] - center[1]) < 0.8);
+  return { cities, parks, zones, key: `${cities}|${parks}|${zones}|${parks.length && [state.camps, state.travel, state.rvType, state.rvFt]}` };
+}
+function parkItems(parks) {
+  const items = [], seen = new Set();
+  const pin = (o, kind, name, prio, html, off) => {
+    const key = `${kind} ${o.lat},${o.lon}`; // neighbouring parks can list the same campground
+    if (seen.has(key)) return;
+    seen.add(key);
+    items.push({ lat: o.lat, lon: o.lon, z: 250, title: name, popup: `<div class="zone-pop"><b>${esc(name)}</b>${html}</div>`, html: `<div class="item spot ${kind}${off ? ' off' : ''}"></div>${label('near', name, prio)}` });
+  };
+  for (const id of parks) {
+    const g = GUIDES[id];
+    g?.entrances?.forEach(e => pin(e, 'gate', guideName(e.name), 8, `${entranceFacts(e)}<span class="acts">${directions(e)}</span>`));
+    g?.viewpoints?.forEach(v => pin(v, 'scenic', guideName(v.name), 9, `<span>${esc(content(v.note))}</span>${viewFacts(v)}<span class="acts">${directions(v)}</span>`));
+    if (state.camps) campsOf(id).forEach(c => pin(c, 'camp', c.name, c.rv ? 13 : 14, campHtml(c), isRv() && campFit(c) === 2));
+  }
+  return items;
 }
 function microZones(cities) {
   const rank = { safe: 0, warn: 1, danger: 2 }; // the more cautious zone is drawn on top where two overlap
@@ -572,12 +814,13 @@ const leafletEngine = {
   drawMicro() {
     if (!isMicro()) { this.micro.remove(); return; }
     this.micro.addTo(this.map);
-    const c = this.map.getCenter(), cities = microCities([c.lat, c.lng]), key = cities.join();
+    const c = this.map.getCenter(), { cities, parks, zones, key } = nearby([c.lat, c.lng]);
     if (key === this.cityKey) return;
     this.cityKey = key;
     this.micro.clearLayers();
     microZones(cities).forEach(z => L.polygon(z.coords, { pane: 'zones', color: TIER_COLOR[z.tier], weight: 2, fillOpacity: 0.28 }).bindPopup(zonePopup(z), { maxWidth: 290 }).addTo(this.micro));
-    microItems(cities).forEach(it => this.marker(it).addTo(this.micro));
+    [...microItems(cities), ...parkItems(parks)].forEach(it => this.marker(it).addTo(this.micro));
+    renderLegend(zones, parks);
   },
   tidy() { declutter($('leafletMap')); },
   onZoom() { this.styleLines(); this.drawMicro(); }
@@ -686,7 +929,7 @@ const googleEngine = {
   },
   drawMicro() {
     const c = this.map.getCenter();
-    const cities = isMicro() && c ? microCities([c.lat(), c.lng()]) : [], key = cities.join();
+    const { cities, parks, zones, key } = nearby(c && [c.lat(), c.lng()]);
     if (key === this.cityKey) return;
     this.cityKey = key;
     this.polys.forEach(p => p.setMap(null));
@@ -698,7 +941,8 @@ const googleEngine = {
       poly.addListener('click', ev => this.popup(zonePopup(z), ev.latLng));
       return poly;
     });
-    this.micro.set(microItems(cities));
+    this.micro.set([...microItems(cities), ...parkItems(parks)]);
+    renderLegend(zones, parks);
   },
   tidy() { cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(() => declutter($('googleMap'))); },
   onZoom() { this.styleLines(); this.drawMicro(); }
@@ -726,15 +970,33 @@ function flyToCity(id) {
   engine().setView({ lat: m.center[0], lon: m.center[1], zoom: Math.max(m.zoom, MICRO_ZOOM) }, true);
   if (isPhone()) { openSheet(false); closeCard(); }
 }
+function flyToPark(id) {
+  const g = GUIDES[id], pts = g?.access ? [...g.viewpoints, ...g.entrances] : campsOf(id).slice(0, 12);
+  if (!pts.length) return goToPoint(POIS[id].lat, POIS[id].lon, 11);
+  // Parks can be wider than the screen: open on the spot with the most places around it.
+  const around = p => pts.filter(q => Math.abs(q.lat - p.lat) < 0.14 && Math.abs(q.lon - p.lon) < 0.2);
+  const group = pts.map(around).sort((a, b) => b.length - a.length)[0];
+  const mid = k => (Math.max(...group.map(p => p[k])) + Math.min(...group.map(p => p[k]))) / 2;
+  goToPoint(mid('lat'), mid('lon'), 11);
+}
+function goToPoint(lat, lon, zoom = 14) {
+  engine().setView({ lat, lon, zoom }, true);
+  if (isPhone()) { openSheet(false); closeCard(); }
+}
+function renderLegend(zones, parks) {
+  $('legend').innerHTML = !isMicro() ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li></ul><p>${esc(t('legZoomHint'))}</p>`
+    : (zones || !parks.length ? `<ul>${[['safe', 'legSafe'], ['warn', 'legWarn'], ['danger', 'legDanger']].map(([k, s]) => `<li class="t-${k}"><i class="box"></i>${esc(t(s))}</li>`).join('')}</ul><p>${esc(t('legApprox'))}</p>` : '')
+    + (parks.length ? `<ul>${[['gate', 'entrances'], ['scenic', 'viewpoints']].map(([k, s]) => `<li><i class="spot ${k}"></i>${esc(t(s))}</li>`).join('')}
+      <li><label><input type="checkbox" id="campToggle"${state.camps ? ' checked' : ''}><i class="spot camp"></i>${esc(t('showCamps'))}</label></li></ul>` : '');
+}
 function renderMapUi() {
   const micro = isMicro();
   $('stage').classList.toggle('far', state.zoom < 6);
   $('stage').classList.toggle('near', micro);
   $('zoomLevel').textContent = Math.round(state.zoom);
   if (!micro) $('flySelect').value = '';
-  $('legend').innerHTML = micro
-    ? `<ul>${[['safe', 'legSafe'], ['warn', 'legWarn'], ['danger', 'legDanger']].map(([k, s]) => `<li class="t-${k}"><i class="box"></i>${esc(t(s))}</li>`).join('')}</ul><p>${esc(t('legApprox'))}</p>`
-    : `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li></ul><p>${esc(t('legZoomHint'))}</p>`;
+  const { lat, lon } = engine().view(), { zones, parks } = nearby([lat, lon]);
+  renderLegend(zones, parks);
   press('#labelDock button', 'label', state.labelMode);
   press('#basemap button', 'base', state.base);
   $('engineName').textContent = state.engine === 'gmaps' ? 'Google' : 'Esri';
@@ -800,7 +1062,27 @@ on('langSelect', 'change', e => {
   applyLanguage();
   tripChanged();
 });
-on('originSelect', 'change', e => setOrigin(e.target.value));
+on('originBtn', 'click', () => openOrigin());
+on('originDialog', 'click', e => {
+  if (e.target === e.currentTarget || e.target.closest('[data-close]')) return $('originDialog').close();
+  const b = e.target.closest('button');
+  if (!b) return;
+  const { origin, area, region, far } = b.dataset;
+  if (region) showOrigin({ group: region, area: '' });
+  else if (area) showOrigin({ area });
+  else if (origin) chooseOrigin(origin);
+  else if (b.id === 'originBack') showOrigin(picker.far ? { far: '' } : { area: '' });
+  else if (far) {
+    const id = picker.far;
+    $('originDialog').close();
+    far === 'near' ? startNear(id) : setOrigin(id);
+  }
+});
+on('originSearch', 'input', e => { picker.q = e.target.value; renderOrigin(); });
+on('originSearch', 'keydown', e => {
+  const first = e.key === 'Enter' && picker.q.trim() && $('originBody').querySelector('[data-origin]');
+  if (first) { e.preventDefault(); chooseOrigin(first.dataset.origin); }
+});
 document.querySelector('.tabs').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]');
   if (b) { showTab(b.dataset.tab); openSheet(true); }
@@ -826,6 +1108,7 @@ on('sheetHandle', 'click', () => openSheet(!$('panel').classList.contains('open'
 
 pickFrom('pane-trip', 'open', id => openCard(id));
 pickFrom('pane-trip', 'day', i => fitDay(+i));
+pickFrom('pane-trip', 'go', v => { const [lat, lon] = v.split(',').map(Number); openSheet(false); goToPoint(lat, lon); });
 pickFrom('placeList', 'open', id => openCard(id));
 pickFrom('placeList', 'pick', toggleStop);
 pickFrom('regionTabs', 'group', g => { state.group = g; state.states = []; save(); renderPlaces(); });
@@ -840,6 +1123,14 @@ pickFrom('typeFilter', 'type', v => { state.type = v; renderPlaces(); });
 on('useThese', 'click', useListed);
 on('placeSearch', 'input', e => { state.query = e.target.value; renderPlaces(); });
 
+document.querySelectorAll('[name=travel]').forEach(r => r.addEventListener('change', () => {
+  state.travel = r.value;
+  state.camps = isRv();
+  for (const k of ['rules', 'camps']) openSections[isRv() ? 'add' : 'delete'](k);
+  travelChanged();
+}));
+pickFrom('rvType', 'rv', v => { state.rvType = v; travelChanged(); });
+on('rvLenSlider', 'input', e => { state.rvFt = +e.target.value; travelChanged(); });
 document.querySelectorAll('[name=startMode]').forEach(r => r.addEventListener('change', () => { state.originPlay = r.value === 'tourist'; tripChanged(); }));
 const slider = (id, key, after) => on(id, 'input', e => { state[key] = +e.target.value; after(); });
 slider('idealSlider', 'idealHours', () => { state.limitHours = Math.max(state.limitHours, state.idealHours); tripChanged(); });
@@ -851,14 +1142,27 @@ for (const [id, key] of [['safetySlider', 'safetyWeight'], ['mixSlider', 'mixPct
 pickFrom('colorMode', 'color', v => { state.colorMode = v; tripChanged(); });
 
 on('card', 'click', e => {
-  const b = e.target.closest('[data-card], [data-sight]');
+  const b = e.target.closest('[data-card], [data-sight], [data-go]');
   if (!b) return;
   const { id } = state.card;
   if (b.dataset.sight) return openCard(id, b.dataset.sight);
-  ({ close: closeCard, back: () => openCard(id), toggle: () => toggleStop(id), origin: () => setOrigin(id), fly: () => flyToCity(id) })[b.dataset.card]();
+  if (b.dataset.go) return goToPoint(...b.dataset.go.split(',').map(Number));
+  ({ close: closeCard, back: () => openCard(id), toggle: () => toggleStop(id), origin: () => chooseOrigin(id), fly: () => flyToCity(id), park: () => flyToPark(id) })[b.dataset.card]();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.card && !$('engineDialog').open) closeCard(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.card && !document.querySelector('dialog[open]')) closeCard(); });
 
+$('card').addEventListener('toggle', e => { // does not bubble, so listen on the way down
+  const { section: key } = e.target.dataset;
+  if (key) openSections[e.target.open ? 'add' : 'delete'](key);
+}, true);
+on('legend', 'change', e => {
+  if (e.target.id !== 'campToggle') return;
+  state.camps = e.target.checked;
+  save();
+  engine().drawMicro();
+  engine().tidy();
+  $('campToggle')?.focus();
+});
 on('flySelect', 'change', e => { if (e.target.value) flyToCity(e.target.value); });
 on('overviewBtn', 'click', fitRoute);
 on('zoomIn', 'click', () => engine().zoomBy(1));

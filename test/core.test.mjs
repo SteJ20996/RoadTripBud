@@ -95,6 +95,66 @@ test('later research only adds to the catalogue, and every entry has a source', 
   }
 });
 
+test('every state has a name in seven languages, and a new start gets stops nearby', () => {
+  const rows = Object.fromEntries(read('data/states.txt').trim().split('\n').filter(l => l[0] !== '#').map(l => { const [c, ...r] = l.split('|'); return [c, r]; }));
+  for (const p of Object.values(D.POIS)) {
+    if (!['US', 'CA', 'MX'].includes(core.countryOf(p))) continue;
+    assert.ok(rows[p.state]?.length === 8 && rows[p.state].slice(1).every(Boolean), p.state);
+    assert.equal(core.countryOf(p) === 'US', 'WMSN'.includes(rows[p.state][0]) && !!rows[p.state][0], p.state);
+  }
+  const trip = id => core.autoSelect({ origin: id, pool: core.nearbyIds(id), safetyWeight: 75, mixPct: 30, flexPct: 150 });
+  assert.ok(trip('seoul').every(x => D.POIS[x].state === 'EA-KR'), 'Japan is not a drive from Seoul');
+  for (const id of Object.keys(D.POIS)) for (const x of trip(id)) assert.ok(core.straightMiles(D.POIS[id], D.POIS[x]) < 700, `${id} to ${x}`);
+});
+
+test('visitors never see the internal project code', () => {
+  const page = read('index.html');
+  assert.ok(!page.includes('SJRT') && !page.includes('GCJ-02 偏移'));
+  assert.match(page, /<title>RoadTrip Butler/);
+});
+
+test('park guides are complete, sourced and safe to act on', () => {
+  const { parks } = JSON.parse(read('data/parks.json')), { cities: rv } = JSON.parse(read('data/rv_cities.json')), us = JSON.parse(read('data/campgrounds_us.json')).parks;
+  const near = (o, p) => Math.hypot(o.lat - p.lat, (o.lon - p.lon) * Math.cos(p.lat * Math.PI / 180)) < 1.4; // about 150 km
+  const https = u => assert.match(u, /^https:\/\//);
+  for (const [id, g] of Object.entries(parks)) {
+    const p = D.POIS[id];
+    assert.ok(p, id);
+    assert.match(g.checked, /^\d{4}-\d\d-\d\d$/);
+    assert.ok(['none', 'timed', 'permit', 'seasonal'].includes(g.access.need) && g.access.note, id);
+    https(g.access.url);
+    assert.ok(g.sources.length >= 3 && g.entrances.length && g.viewpoints.length >= 4 && g.wildlife.length, id);
+    for (const o of [...g.entrances, ...g.viewpoints, ...(g.camps || [])]) assert.ok(near(o, p), `${id}: ${o.name}`);
+    for (const o of [...g.entrances, ...g.viewpoints, ...(g.camps || [])]) if ('approx' in o) assert.ok(o.approx.length > 8, `${o.name} needs a searchable name`);
+    for (const e of g.entrances) assert.ok(e.road && e.season, e.name);
+    for (const v of g.viewpoints) {
+      assert.ok(['drive', 'shuttle', 'walk'].includes(v.reach) && ['ok', 'no', 'unknown'].includes(v.rv) && v.note, v.name);
+      assert.ok([undefined, 'sunrise', 'sunset'].includes(v.light), v.name);
+    }
+    for (const w of g.wildlife) {
+      assert.ok(w.name && w.note, id);
+      // the distance shown in other languages is calculated, so it has to match the quoted one
+      if (w.distance_m) assert.ok(w.distance_m >= 4 && w.distance_m <= 1000 && w.distance_text.includes(String(w.distance_m)) || /碼|呎/.test(w.distance_text), `${id}: ${w.name}`);
+    }
+  }
+  for (const [id, c] of Object.entries(rv)) {
+    assert.ok(D.POIS[id] && !parks[id], id);
+    assert.match(c.checked, /^\d{4}-\d\d-\d\d$/);
+    assert.ok(c.sources.length && c.camps.length + c.rules.length, id);
+    for (const r of c.rules) { assert.ok(r.name && r.note, id); https(r.url); }
+    for (const x of c.camps) assert.ok(x.rv, `${x.name} is listed for RVs`);
+  }
+  for (const [id, camps] of [...Object.entries(us), ...Object.entries({ ...parks, ...rv }).map(([id, g]) => [id, g.camps || []])]) {
+    for (const c of camps) {
+      assert.ok(c.name && near(c, D.POIS[id]), `${id}: ${c.name}`);
+      const feet = c.rvMaxFt || c.rvMaxM / 0.3048;
+      if (feet) assert.ok(c.rv && feet >= 12 && feet <= 100, `${c.name}: ${feet} ft`);
+      for (const u of [c.bookUrl, c.url]) if (u) https(u);
+      for (const [a, b] of c.closed || []) assert.ok(a < b, c.name);
+    }
+  }
+});
+
 test('a leg across the Pacific is drawn as two short lines', () => {
   const paths = core.seaPaths('auckland', 'la');
   assert.equal(paths.length, 2);
