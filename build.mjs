@@ -45,6 +45,15 @@ for (const line of read('data/names_extra.txt').split('\n')) {
   names[id] = { ko, ja, ...(fr && { fr }), ...(es && { es }) };
 }
 
+const rows = p => read(p).trim().split('\n').filter(l => l[0] !== '#').map(l => l.split('|'));
+const hour = v => v.includes(':') ? +v.slice(0, 2) + v.slice(3) / 60 : v;
+data.VISIT_HOURS = {};
+for (const [id, opens, until, kind, months] of rows('data/visit_hours.txt')) {
+  if (!data.POIS[id]) throw new Error(`visit_hours.txt: unknown stop ${id}`);
+  (data.VISIT_HOURS[id] ||= []).push({ opens: hour(opens), until: hour(until), kind, ...(months && { months: months.split('-').map(Number) }) });
+}
+data.ZONES = Object.fromEntries(rows('data/timezones.txt').flatMap(([zone, ids]) => ids.split(',').map(id => [id, zone])));
+
 const states = Object.fromEntries(read('data/states.txt').trim().split('\n').filter(l => l[0] !== '#').map(l => {
   const [code, area, ...labels] = l.split('|');
   return [code, { area, names: labels }];

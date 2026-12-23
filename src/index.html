@@ -29,7 +29,10 @@
         <strong class="brand"><b>RoadTrip Butler</b> <span data-t="appName"></span></strong>
         <label class="lang"><span class="sr" data-t="langLabel"></span><select id="langSelect"></select></label>
       </div>
-      <button type="button" class="origin" id="originBtn" aria-haspopup="dialog"><span data-t="originLabel"></span><b id="originName"></b><small id="originPlace"></small></button>
+      <div class="ends">
+        <button type="button" class="origin" id="originBtn" aria-haspopup="dialog"><small><span data-t="originLabel"></span> <span id="originPlace"></span></small><b id="originName"></b></button>
+        <button type="button" class="origin" id="endBtn" aria-haspopup="dialog"><small><span data-t="endLabel"></span> <span id="endPlace"></span></small><b id="endName"></b></button>
+      </div>
       <dl class="figures">
         <div><dd id="figDays"></dd><dt data-t="days"></dt></div>
         <div><dd id="figStops"></dd><dt data-t="stopsUnit"></dt></div>
@@ -47,6 +50,7 @@
 
     <div class="panes">
       <section id="pane-trip" role="tabpanel" aria-labelledby="tab-trip">
+        <div id="tripTools"></div>
         <div id="dayList"></div>
         <p class="note" data-t="estimateNote"></p>
         <details class="note"><summary data-t="disclaimerTitle"></summary><p data-t="disclaimer"></p></details>
@@ -84,6 +88,9 @@
           <legend data-t="startMode"></legend>
           <label class="choice"><input type="radio" name="startMode" id="startLocal" value="local" checked><span data-t="startLocal"></span></label>
           <label class="choice"><input type="radio" name="startMode" id="startTourist" value="tourist"><span data-t="startTourist"></span></label>
+          <label class="field-row"><span data-t="startDate"></span><input type="date" id="startDate"></label>
+          <label class="slider"><span data-t="departHour"></span><output id="departOut"></output><input type="range" id="departSlider" min="5" max="12" step="0.5"></label>
+          <p class="hint" data-t="startDateHint"></p>
         </fieldset>
         <fieldset>
           <legend data-t="hoursTitle"></legend>
@@ -156,6 +163,22 @@
   <input id="originSearch" type="search" autocomplete="off" enterkeyhint="search" data-ph="originSearch" data-aria="originSearch">
   <div id="originRegions" class="scroll-row"></div>
   <div id="originBody"></div>
+</dialog>
+
+<dialog id="planDialog" class="picker" aria-labelledby="planTitle">
+  <header><h2 id="planTitle" tabindex="-1" data-t="planOpen"></h2><button type="button" class="x" data-close data-aria="close">×</button></header>
+  <div class="scroll">
+    <div id="planShape" class="segmented">
+      <button type="button" data-shape="loop" data-t="planLoop"></button>
+      <button type="button" data-shape="oneway" data-t="planOneWay"></button>
+    </div>
+    <div id="planPlaces"></div>
+    <label class="slider"><span data-t="planDays"></span><output id="planDaysOut"></output><input type="range" id="planDaysSlider" min="1" max="21" step="1"></label>
+    <label class="slider"><span id="planRadiusLabel"></span><output id="planRadiusOut"></output><input type="range" id="planRadiusSlider"></label>
+    <p id="planSummary" role="status"></p>
+    <div id="planPreview"></div>
+  </div>
+  <footer><button type="button" class="wide primary" id="planApply" data-t="planApply"></button><p class="hint" data-t="planReplaces"></p></footer>
 </dialog>
 
 <dialog id="engineDialog" aria-labelledby="engineTitle">
