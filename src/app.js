@@ -37,7 +37,9 @@ let order = new Map(); // station id -> position in the route
 
 // ===================================================================== language
 const t2s = new Map([...T2S.from].map((c, i) => [c, [...T2S.to][i]]));
-const toSimplified = s => Array.from(s, c => t2s.get(c) || c).join('');
+// 著 becomes 着 as a particle, but stays in words such as 著名.
+const toSimplified = s => Array.from(s, c => t2s.get(c) || c).join('')
+  .replace(/着(?=[名作称者])|(?<=[显原名巨编卓])着/g, '著');
 // Station content exists only in Traditional Chinese, so other languages show it as is.
 const content = s => state.lang === 'zh-CN' ? toSimplified(s) : s;
 const noEmoji = s => s.replace(/^[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\s★]+/u, '');
@@ -325,28 +327,40 @@ function socialHtml(tags) {
     <div class="social">${links.map(([k, url, tag, label]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(k ? t(k) : label)}<small>#${esc(tag)}</small></a>`).join('')}</div>
     <div class="tags">${rest.map(x => `<a href="${esc(href(x))}" target="_blank" rel="noopener">#${esc(x)}</a>`).join('')}</div>`;
 }
+// Entries added after the original catalogue carry their sources and the day they were checked.
+function sourceHtml(x) {
+  if (!x.sources?.length) return '';
+  const day = new Intl.DateTimeFormat(state.lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(x.checked));
+  const links = x.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(content(s.title))}</a>`).join('<i class="sep"></i>');
+  return `<small class="src">${esc(t('sources'))}: ${links} (${esc(t('checkedOn', { d: day }))})</small>`;
+}
+const zoneTip = z => `${esc(t(z.advice ? 'advice' : 'hotels'))}: ${esc(content(z.advice || z.hotels))}`;
 function factsHtml(x) {
   return `<h3>${esc(t('hours'))}</h3><p>${esc(content(x.hours))}</p>
     <div class="cut"><h3>${esc(t('cutoff'))}</h3><p>${esc(content(x.cutoff))}</p></div>
     <h3>${esc(t('booking'))}</h3><p>${esc(content(x.reserve))}</p>
     <p><a href="${esc(x.resUrl)}" target="_blank" rel="noopener">${esc(t('officialSite'))}</a></p>`;
 }
-const noteHtml = () => `<p class="hint">${esc(`${t('contentNote')} ${t('refNote')}`.trim())}</p>`;
+const OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
+// Added places were located with OpenStreetMap, whose licence asks for a credit.
+const noteHtml = added => `<p class="hint">${esc(`${t('contentNote')} ${t('refNote')}`.trim())}${added ? `<br>${esc(t('placeData'))} ${OSM}` : ''}</p>`;
 const cardHead = (title, sub) => `<header><div><h2 id="cardTitle">${esc(title)}</h2><p class="sub">${sub}</p></div><button type="button" class="x" data-card="close" aria-label="${esc(t('close'))}">×</button></header>`;
 
 function poiCard(id) {
   const p = POIS[id], micro = CITY_MICRO[id], sights = CITY_ATTRACTIONS[id] || [];
-  let body = `<p>${esc(content(p.summary))}</p>`;
+  const notice = DATA.NOTICES?.[id];
+  let body = notice ? `<div class="cut"><h3>${esc(t('notice'))}</h3><p>${esc(content(notice.text))}</p>${sourceHtml(notice)}</div>` : '';
+  body += `<p>${esc(content(p.summary))}</p>`;
   body += `<h3>${esc(t('truth'))}</h3><p><b>${esc(content(noEmoji(p.truth.badge)))}</b><br>${esc(content(p.truth.fact))}</p>`;
   body += factsHtml(p);
   if (micro) {
     body += `<div class="row-between"><h3>${esc(t('zonesTitle'))}</h3><button type="button" class="link" data-card="fly">${esc(t('viewZones'))}</button></div>
-      <ul class="zones">${micro.zones.map(z => `<li class="t-${z.tier}"><div><span>${esc(content(z.name))}</span><span>${z.score} ${esc(z.grade)}</span></div>${esc(content(z.note))}<small>${esc(t('hotels'))}: ${esc(content(z.hotels))}</small></li>`).join('')}</ul>
-      <p class="hint">${esc(t('legApprox'))}</p>`;
+      <ul class="zones">${micro.zones.map(z => `<li class="t-${z.tier}"><div><span>${esc(content(z.name))}</span><span>${z.score} ${esc(z.grade)}</span></div>${esc(content(z.note))}<small>${zoneTip(z)}</small>${sourceHtml(z)}</li>`).join('')}</ul>
+      <p class="hint">${esc(t('legApprox'))}${micro.zones[0].sources ? `<br>${esc(t('scoreRule'))}` : ''}</p>`;
     if (micro.foods?.length) body += `<h3>${esc(t('foods'))}</h3><p>${micro.foods.map(f => esc(content(noEmoji(f.name)))).join('<br>')}</p>`;
   }
   if (sights.length) body += `<h3>${esc(t('attractions'))}</h3><ul class="links">${sights.map(a => `<li><button type="button" data-sight="${a.id}">${esc(content(a.name))}</button></li>`).join('')}</ul>`;
-  body += socialHtml(socialTags(p)) + noteHtml();
+  body += socialHtml(socialTags(p)) + noteHtml(sights.some(a => a.sources));
 
   const isOrigin = id === state.origin, on = order.has(id);
   const sub = `<span>${esc(placeLine(p))}</span><span>${esc(t(p.type === 'city' ? 'typeCity' : 'typePark'))}</span><span>${esc(t('safetyScore'))} ${score(p.safety)}</span>`;
@@ -357,7 +371,7 @@ function poiCard(id) {
 function sightCard(cityId, sightId) {
   const a = CITY_ATTRACTIONS[cityId].find(x => x.id === sightId), city = nameOf(POIS[cityId]);
   return cardHead(content(a.name), esc(t('attractionIn', { city }))) +
-    `<div class="body"><p>${esc(content(a.review.replace(/^客觀真實評價：/, '')))}</p>${factsHtml(a)}${socialHtml(a.tags)}${noteHtml()}</div>
+    `<div class="body"><p>${esc(content(a.review.replace(/^客觀真實評價：/, '')))}</p>${factsHtml(a)}${a.official === false ? `<p class="hint">${esc(t('unofficial'))}</p>` : ''}${sourceHtml(a)}${socialHtml(a.tags)}${noteHtml(a.sources)}</div>
      <footer><button type="button" data-card="back">${esc(t('back', { name: city }))}</button></footer>`;
 }
 function renderCard() {
@@ -427,7 +441,7 @@ function microZones(cities) {
   return cities.flatMap(id => CITY_MICRO[id].zones).sort((a, b) => rank[a.tier] - rank[b.tier]);
 }
 function zonePopup(z) {
-  return `<div class="zone-pop"><b>${esc(content(z.name))}</b>${score(`${z.score} ${z.grade}`, z.tier)}<br>${esc(content(z.note))}<br>${esc(t('hotels'))}: ${esc(content(z.hotels))}</div>`;
+  return `<div class="zone-pop"><b>${esc(content(z.name))}</b>${score(`${z.score} ${z.grade}`, z.tier)}<br>${esc(content(z.note))}<br>${zoneTip(z)}</div>`;
 }
 function microItems(cities) {
   const items = [];
@@ -473,6 +487,36 @@ const TILES = {
   // and sea names further out, so relief stands in for it there.
   plainRelief: ['World_Shaded_Relief', 13], plainStreets: ['Canvas/World_Light_Gray_Base', 16]
 };
+// Esri has no street or relief tiles past zoom 13-14 in mainland China and South Korea, and answers
+// with a grey "no data" picture. Ask for an error instead and enlarge the closest real tile.
+const EsriTiles = L.TileLayer.extend({
+  initialize(url, options) {
+    L.TileLayer.prototype.initialize.call(this, url, options);
+    // stop downloading tiles the map has already flown past
+    this.on('tileunload tileabort', ({ tile }) => {
+      const img = tile.firstChild;
+      img.onload = img.onerror = null;
+      img.src = L.Util.emptyImageUrl;
+    });
+  },
+  createTile({ x, y, z }, done) {
+    const box = document.createElement('div'), img = box.appendChild(new Image());
+    let up = 0;
+    const load = () => {
+      const n = 1 << up;
+      Object.assign(img.style, { position: 'absolute', width: `${256 * n}px`, height: `${256 * n}px`, left: `${-256 * (x % n)}px`, top: `${-256 * (y % n)}px` });
+      img.src = L.Util.template(this._url, { x: Math.floor(x / n), y: Math.floor(y / n), z: z - up });
+    };
+    const finish = error => { box.complete = true; done(error, box); };
+    box.style.overflow = 'hidden';
+    box.complete = false; // Leaflet reads this to decide which tiles to keep while zooming
+    img.alt = '';
+    img.onload = () => finish(null);
+    img.onerror = () => { if (++up <= 5 && z >= up) load(); else finish(new Error('tile')); };
+    load();
+    return box;
+  }
+});
 const leafletEngine = {
   map: null, tiles: [], lines: [], cityKey: '',
   init() {
@@ -489,7 +533,7 @@ const leafletEngine = {
   show(on) { $('leafletMap').hidden = !on; if (on) { this.init(); this.map.invalidateSize(); } },
   setBase() {
     this.tiles.forEach(l => l.remove());
-    const add = (key, minZoom = 0, maxZoom = 18) => L.tileLayer(`${ESRI}${TILES[key][0]}/MapServer/tile/{z}/{y}/{x}`, { minZoom, maxZoom, maxNativeZoom: TILES[key][1], attribution: 'Tiles © Esri' })
+    const add = (key, minZoom = 0, maxZoom = 18) => new EsriTiles(`${ESRI}${TILES[key][0]}/MapServer/tile/{z}/{y}/{x}?blankTile=false`, { minZoom, maxZoom, maxNativeZoom: TILES[key][1], attribution: `Tiles © Esri | ${OSM}` })
       .on('tileerror', tileFailed).on('tileload', () => { tileErrors = -1; }).addTo(this.map);
     const plain = state.labelMode === 'none';
     if (state.base === 'satellite') this.tiles = plain ? [add('satellite')] : [add('satellite'), add('labels')];

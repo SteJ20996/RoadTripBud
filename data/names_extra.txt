@@ -159,3 +159,8 @@ cancun|칸쿤|カンクン||
 tulum|툴룸 유적|トゥルム遺跡||
 chichenitza|치첸이트사|チチェン・イッツァ||
 merida|메리다|メリダ||
+# Corrections: the original Japanese names of these four contain Korean text. "=" replaces the original.
+=madrid||マドリード||
+=lisbon||リスボン・シントラ||
+=keywest||キーウェスト||
+=charleston||チャールストン||

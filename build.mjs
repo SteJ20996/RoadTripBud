@@ -6,11 +6,25 @@ const b64 = p => readFileSync(new URL(p, import.meta.url)).toString('base64');
 const all = JSON.parse(read('data/sjrt01_full_geo_data.json'));
 const keep = ['POIS', 'CITY_MICRO', 'HWY_CORRIDORS', 'CITY_ATTRACTIONS', 'REGION_PRESETS', 'DAY_COLORS', 'WEEK_COLORS'];
 const data = Object.fromEntries(keep.map(k => [k, all[k]]));
+// Later research is kept apart from the original catalogue and may only add to it.
+const more = JSON.parse(read('data/expansion_eu_ea.json'));
+for (const [id, city] of Object.entries(more.cities)) {
+  for (const [key, value] of [['CITY_MICRO', city.micro], ['CITY_ATTRACTIONS', city.attractions]]) {
+    if (!value) continue;
+    if (data[key][id]) throw new Error(`${key}.${id} already exists in the original data`);
+    data[key][id] = value;
+  }
+  if (city.notice) (data.NOTICES ||= {})[id] = city.notice;
+}
 
 const names = {};
 for (const line of read('data/names_extra.txt').split('\n')) {
   if (!line || line.startsWith('#')) continue;
   const [id, ko, ja, fr, es] = line.split('|');
+  if (id[0] === '=') {
+    Object.assign(data.POIS[id.slice(1)].i18n, Object.fromEntries(Object.entries({ ko, ja, fr, es }).filter(([, v]) => v)));
+    continue;
+  }
   names[id] = { ko, ja, ...(fr && { fr }), ...(es && { es }) };
 }
 

@@ -27,6 +27,13 @@ test('every string, preset and station has a name in every language', () => {
     assert.ok(v.every(s => !s || vars(s) === vars(v[0])), `placeholders differ: ${k}`);
   }
   for (const r of D.REGION_PRESETS) assert.equal(text.PRESET_NAMES[r.id]?.filter(Boolean).length, 5, r.id);
+  const lines = read('data/names_extra.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|'));
+  const names = Object.fromEntries(P.map(p => [p.id, { ...p.i18n }]));
+  for (const [id, ko, ja] of lines) Object.assign(names[id.replace('=', '')], ko && { ko }, ja && { ja });
+  for (const [id, n] of Object.entries(names)) {
+    assert.doesNotMatch(n.ja, /[\uac00-\ud7af]/, `Korean text in a Japanese name: ${id}`);
+    assert.doesNotMatch(n.ko.replaceAll('・', ''), /[\u3040-\u30ff\u4e00-\u9fff]/, `Japanese text in a Korean name: ${id}`);
+  }
   const extra = new Set(read('data/names_extra.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')[0]));
   for (const p of P) assert.ok(p.i18n || extra.has(p.id), p.id);
 });
@@ -52,6 +59,40 @@ test('legs over water are never drawn as roads', () => {
   for (const l of sea) assert.ok(core.seaLegType(...l), l.join());
   for (const l of road) assert.equal(core.seaLegType(...l), null, l.join());
   for (const k of Object.keys(D.HWY_CORRIDORS)) assert.equal(core.seaLegType(...k.split('|')), null, k);
+});
+
+test('later research only adds to the catalogue, and every entry has a source', () => {
+  const { cities } = JSON.parse(read('data/expansion_eu_ea.json'));
+  const inBox = ([lat, lon], z) => lat <= z.coords[0][0] && lat >= z.coords[2][0] && lon >= z.coords[0][1] && lon <= z.coords[1][1];
+  const ids = new Set(Object.values(D.CITY_ATTRACTIONS).flat().map(a => a.id));
+  for (const [id, c] of Object.entries(cities)) {
+    assert.ok(/^(EU|EA)-/.test(D.POIS[id].state), id);
+    assert.ok(!D.CITY_ATTRACTIONS[id] && !(c.micro && D.CITY_MICRO[id]), `${id} would replace original data`);
+    const near = o => Math.abs(o.lat - D.POIS[id].lat) < 1.2 && Math.abs(o.lon - D.POIS[id].lon) < 1.2;
+    for (const o of [...c.attractions, ...(c.micro?.zones || [])]) {
+      assert.ok(o.sources.length && o.sources.every(s => /^https?:\/\//.test(s.url) && s.title), o.name);
+      assert.match(o.checked, /^\d{4}-\d\d-\d\d$/);
+    }
+    for (const a of c.attractions) {
+      assert.ok(!ids.has(a.id), a.id);
+      ids.add(a.id);
+      for (const k of ['hours', 'cutoff', 'reserve', 'resUrl', 'review']) assert.ok(a[k], `${a.name}: ${k}`);
+      assert.equal(a.tags.length, 5, a.name);
+      assert.ok(near(a), a.name);
+    }
+    if (!c.micro) continue;
+    const { zones, viral, foods } = c.micro;
+    assert.ok(zones.some(z => z.tier === 'safe'), id);
+    for (const s of [...viral, ...foods]) assert.ok(near(s), s.name);
+    for (const z of zones) {
+      const [lo, hi] = { safe: [80, 100], warn: [45, 69], danger: [10, 39] }[z.tier];
+      assert.ok(z.score >= lo && z.score <= hi, z.name);
+      // a place to sleep must not sit inside a zone with a warning
+      if (z.tier === 'safe') for (const w of zones) if (w.tier !== 'safe') assert.ok(!w.coords.some(p => inBox(p, z)) && !z.coords.some(p => inBox(p, w)), `${z.name} overlaps ${w.name}`);
+    }
+    const china = D.POIS[id].state === 'EA-CN';
+    for (const p of [...zones.flatMap(z => z.coords), ...[...viral, ...foods, ...c.attractions].map(s => [s.lat, s.lon])]) assert.equal(core.isInMainlandChina(...p), china, `${id} ${p}`);
+  }
 });
 
 test('a leg across the Pacific is drawn as two short lines', () => {

@@ -199,6 +199,8 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 .social small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tags { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 8px; font-size: 13.5px; }
 #card .hint { margin-top: 14px; }
+.src { display: block; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.src a { color: inherit; }
 
 /* ---- map labels ---- */
 .item { position: absolute; left: 0; top: 0; translate: -50% -50%; cursor: pointer; }
@@ -292,3 +294,5 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
   #toast { left: 50%; bottom: calc(var(--peek) + 60px); width: max-content; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.cut + p { margin-top: 14px; }
+.zones li > div > span:last-child { white-space: nowrap; }

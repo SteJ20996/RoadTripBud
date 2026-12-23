@@ -14,15 +14,16 @@ let browser;
 before(async () => { browser = await chromium.launch(); });
 after(() => browser.close());
 
-async function open(t, { state, phone, google } = {}) {
+async function open(t, { state, phone, google, tilesUpTo = 99 } = {}) {
   const ctx = await browser.newContext(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
   ctx.setDefaultTimeout(8000);
   const page = await ctx.newPage(), errors = [], urls = [];
   page.on('pageerror', e => errors.push(e.message));
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('console', m => { if (m.type() === 'error' && !(tilesUpTo < 99 && /404/.test(m.text()))) errors.push(m.text()); });
   await ctx.route(/^https?:/, r => {
     const u = r.request().url();
     urls.push(u);
+    if (+u.match(/arcgisonline.*\/tile\/(\d+)/)?.[1] > tilesUpTo) return r.fulfill({ status: 404 });
     if (u.includes('arcgisonline')) return r.fulfill({ contentType: 'image/png', body: PNG });
     if (google && u.includes('maps.googleapis.com')) return r.fulfill({ contentType: 'text/javascript', body: FAKE });
     return r.abort();
@@ -153,6 +154,29 @@ test('browser', opts, async s => {
       const hrefs = await p.locator('.social a').evaluateAll(a => a.map(x => x.href));
       assert.equal(hrefs.length, 4);
       assert.ok(hrefs[3].includes('/tags/cancunroadtrip/'), hrefs[3]);
+    }),
+    s.test('researched cities show zones, sights, sources and the date checked', async t => {
+      const p = await open(t);
+      assert.match(await text(p, '#flySelect option'), /\(77\)/);
+      await fly(p, 'berlin');
+      assert.ok(await p.locator('#leafletMap .leaflet-zones-pane path').count() >= 4);
+      await p.click('#tab-places');
+      await p.fill('#placeSearch', 'Berlin');
+      await p.click('#placeList [data-open=berlin]');
+      const card = p.locator('#card');
+      assert.match(await card.innerText(), /資料來源/);
+      assert.match(await card.innerText(), /2026年12月23日 查證/);
+      await card.locator('[data-sight]').first().click();
+      assert.match(await card.innerText(), /最後入場與截停/);
+      assert.match(await card.innerText(), /資料來源/);
+    }),
+    s.test('where Esri has no close-up tiles, the last real one is enlarged', async t => {
+      const p = await open(t, { tilesUpTo: 13 });
+      await fly(p, 'chongqing');
+      await p.waitForTimeout(1500);
+      const tiles = await p.locator('#leafletMap .leaflet-tile img').evaluateAll(els => els.map(i => ({ z: +i.src.match(/tile\/(\d+)/)[1], w: i.offsetWidth, ok: i.naturalWidth > 0 })));
+      assert.ok(tiles.length > 4 && tiles.every(x => x.ok && x.z === 13 && x.w === 512), JSON.stringify(tiles.slice(0, 5)));
+      assert.ok(!(await p.locator('#toast').innerText()).trim());
     }),
     s.test('trip and language survive a reload', async t => {
       const p = await open(t);
