@@ -83,13 +83,16 @@ function createCore(DATA) {
 
   const only = (test, a, b) => test(a) !== test(b);
   const inState = s => p => p.state === s;
-  const oneOf = (...ids) => p => ids.includes(p.id);
+  const oneOf = (...ids) => p => ids.includes(p.id) || ids.includes(p.isle); // a university names a stop on its island
+  const onIreland = p => p.state === 'EU-IE' || p.isle === 'ireland';
   // Each rule names a landmass; a leg that has exactly one end on it must cross water.
   const FERRY_LANDMASS = [oneOf('victoria_bc', 'tofino')]; // Vancouver Island
   const FLIGHT_LANDMASS = [
-    inState('AK'), inState('CA-NL'), inState('EU-IS'), inState('EU-UK'),
+    inState('AK'), inState('CA-NL'), inState('EU-IS'), p => p.state === 'EU-UK' && !onIreland(p), onIreland,
     inState('EA-JP'), inState('EA-TW'), inState('EA-KR'), inState('OC-AU'),
     inState('MEA-MA'), inState('MEA-AE'), inState('MEA-TR'), inState('MEA-ZA'), inState('MEA-TZ'),
+    // countries with universities but no stops: by air, as nobody has checked a way there by road
+    inState('EU-FI'), inState('EU-RU'), inState('SEA-IN'), inState('SEA-KZ'), inState('SEA-ID'), inState('MEA-SA'), inState('MEA-QA'),
     oneOf('hobart', 'cradlemountain'),                          // Bass Strait
     oneOf('auckland', 'rotorua', 'tongariro', 'wellington'),    // Cook Strait
     oneOf('maui', 'haleakala'),                                 // the only two stops sharing a Hawaiian island
@@ -198,6 +201,40 @@ function createCore(DATA) {
     waysFrom.set(key, best);
     return best;
   }
+  // The road map was drawn for the stops. A university joins it at the nearest point of any road, over a straight last stretch.
+  const JOIN_MILES = 40, SPUR_MPH = 35;
+  let roadLines = null;
+  const joined = new Map(); // university -> where it joins, or null when no road is near
+  function joinRoad(id) {
+    if (POIS[id].type !== 'campus' || joined.has(id)) return;
+    roadLines ||= LINES.roads.map(row => {
+      const [a, b, miles, minutes, land, name] = row.split(' ', 6);
+      return { a, b, miles: +miles, minutes: +minutes, land, name: name === '-' ? '' : name.replace('_', ' '), pts: decodeAt(row.slice(row.lastIndexOf(' ') + 1), 1e4) };
+    });
+    const { lat, lon } = POIS[id], k = Math.cos(lat * Math.PI / 180), gap = q => Math.hypot(q[0] - lat, (q[1] - lon) * k) * 69;
+    let best = { spur: JOIN_MILES };
+    for (const road of roadLines) road.pts.forEach((q, i) => { const spur = gap(q); if (spur < best.spur) best = { spur, road, i }; });
+    joined.set(id, best.road ? best : null);
+    if (!best.road) return;
+    const { road, i } = best, spur = Math.max(0.3, best.spur * ROAD_FACTOR);
+    const len = road.pts.map((q, j) => j ? straightMiles({ lat: q[0], lon: q[1] }, { lat: road.pts[j - 1][0], lon: road.pts[j - 1][1] }) : 0);
+    const upTo = n => len.slice(0, n + 1).reduce((x, y) => x + y, 0) / (len.reduce((x, y) => x + y, 0) || 1);
+    const link = (to, part, extra, pts) => {
+      const edge = { miles: road.miles * part + extra, minutes: road.minutes * part + extra / SPUR_MPH * 60, land: road.land, name: road.name, line: pts };
+      for (const [from, end, back] of [[id, to, false], [to, id, true]]) {
+        if (!network.has(from)) network.set(from, []);
+        network.get(from).push({ ...edge, to: end, back });
+      }
+    };
+    link(road.a, upTo(i), spur, [[lat, lon], ...road.pts.slice(0, i + 1).reverse()]);
+    link(road.b, 1 - upTo(i), spur, [[lat, lon], ...road.pts.slice(i)]);
+    for (const [other, at] of joined) { // two on the same stretch need not go round by its end
+      if (other === id || at?.road !== road) continue;
+      const [lo, hi] = [i, at.i].sort((x, y) => x - y), between = road.pts.slice(lo, hi + 1);
+      link(other, Math.abs(upTo(i) - upTo(at.i)), spur + Math.max(0.3, at.spur * ROAD_FACTOR), [[lat, lon], ...(i <= at.i ? between : between.reverse()), [POIS[other].lat, POIS[other].lon]]);
+    }
+    waysFrom.clear();
+  }
   // { miles, names, pts() } along real roads, or null when the road map has no sensible way.
   const roadsKnown = new Map();
   function roadBetween(aId, bId) {
@@ -218,6 +255,8 @@ function createCore(DATA) {
     }
     if (corridor(aId, bId)) return null; // a corridor that could not be traced keeps its own line
     const a = POIS[aId], b = POIS[bId];
+    joinRoad(aId);
+    joinRoad(bId);
     const best = ways(aId, [countryOf(a), countryOf(b)]);
     if (!best.has(bId)) return null;
     const edges = [];
@@ -225,6 +264,8 @@ function createCore(DATA) {
     const miles = edges.reduce((s, e) => s + e.miles, 0);
     // Grand Canyon to Zion really is 250 miles round for 99 across; much more than that is a gap in the road map.
     if (miles > straightMiles(a, b) * 5 + 40) return null;
+    // The map was not drawn for universities, so a long way round to one mostly means its own road is missing.
+    if ([a, b].some(p => p.type === 'campus') && miles > straightMiles(a, b) * 1.8 + 10) return null;
     const runs = [];
     for (const e of edges) {
       const last = runs[runs.length - 1];
@@ -236,7 +277,7 @@ function createCore(DATA) {
       least *= 1.3;
     } while (names.length > 4);
     return { miles, names, pts: () => edges.flatMap((e, i) => {
-      const pts = decodeAt(e.row.slice(e.row.lastIndexOf(' ') + 1), 1e4);
+      const pts = e.line ? [...e.line] : decodeAt(e.row.slice(e.row.lastIndexOf(' ') + 1), 1e4);
       return (e.back ? pts.reverse() : pts).slice(i ? 1 : 0);
     }) };
   }
@@ -626,8 +667,10 @@ function createCore(DATA) {
   }
 
   // ---------------------------------------------------------------- choosing stops
+  // Universities are never chosen for anyone: every list below holds cities and parks only.
+  const chosenFor = p => p.type !== 'campus' && !p.byBoat;
   function poisInStates(states) {
-    const all = Object.values(POIS);
+    const all = Object.values(POIS).filter(p => p.type !== 'campus');
     if (!states.length) return all;
     const set = new Set(states);
     return all.filter(p => set.has(p.state));
@@ -640,7 +683,7 @@ function createCore(DATA) {
   // Places for a trip that starts somewhere new, nearest first. Those across the water count
   // only when too few can be reached by road.
   function nearbyIds(originId) {
-    const near = Object.values(POIS).filter(p => p.id !== originId && !p.byBoat)
+    const near = Object.values(POIS).filter(p => p.id !== originId && chosenFor(p))
       .map(p => ({ id: p.id, d: straightMiles(POIS[originId], p) })).filter(x => x.d < 700).sort((a, b) => a.d - b.d);
     const byRoad = near.filter(x => !seaLegType(originId, x.id));
     return (byRoad.length >= 4 ? byRoad : near).slice(0, 40).map(x => x.id);
@@ -696,7 +739,7 @@ function createCore(DATA) {
     const inReach = end === origin ? p => straightMiles(POIS[origin], p) <= opts.radius
       : p => given.slice(1).some((b, i) => nearLine(POIS[given[i]], POIS[b], p, opts.radius));
     // An island that takes the whole day by boat, on the boat's own timetable, is only visited when asked for.
-    const near = Object.values(POIS).filter(p => !given.includes(p.id) && !p.byBoat && inReach(p) &&
+    const near = Object.values(POIS).filter(p => !given.includes(p.id) && chosenFor(p) && inReach(p) &&
       (p.type === 'city' ? opts.mixPct > 0 : opts.mixPct < 100) &&
       // North American borders need papers and often other insurance, so crossing one is the traveller's call
       (continentOf(p) !== 'NA' || countries.has(countryOf(p))));

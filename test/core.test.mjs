@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { addStops } from '../tools/add_stops.mjs';
+import { addStops, addCampuses, addSights } from '../tools/add_stops.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const EAST = JSON.parse(read('data/east_parks.json'));
 const D = addStops(JSON.parse(read('data/sjrt01_full_geo_data.json')), EAST);
@@ -402,4 +402,76 @@ test('park roads: dates, names and lines hold together', () => {
   const sun = R.parks.glacier.roads.find(r => r.name.endsWith('Going-to-the-Sun Road'));
   assert.ok(sun.line.some(l => core.followsRoad('glacier', 'waterton', core.decodeLine(l))));
   assert.ok(!sun.line.some(l => core.followsRoad('la', 'lv', core.decodeLine(l))));
+});
+
+const UNI = JSON.parse(read('data/universities.json')), SEE = JSON.parse(read('data/city_sights.json'));
+const withUnis = addCampuses({ ...D, POIS: { ...D.POIS }, ZONES: {} }, UNI);
+const uni = new Function(read('src/core.js') + ';return createCore')()(withUnis);
+
+test('universities: both rankings are complete and every entry is usable', () => {
+  const all = Object.entries(UNI.list), ranked = k => all.filter(([, u]) => u[k]);
+  assert.equal(ranked('qs').length, 200);
+  assert.equal(ranked('us').length, 108); // the last place is shared
+  // a place shared by n universities leaves the next n - 1 places empty
+  for (const k of ['qs', 'us']) {
+    const places = ranked(k).map(([, u]) => u[k]).sort((a, b) => a - b);
+    // both copies of the QS table read 97, 97, 98, 98, 100: from there on its numbers run one behind
+    places.forEach((n, i) => assert.ok(i && places[i - 1] === n || n === i + 1 || k === 'qs' && n >= 98 && n === i, `${k} ${n}`));
+  }
+  assert.match(UNI.checked, /^\d{4}-\d\d-\d\d$/);
+  for (const [id, u] of all) {
+    assert.ok(uni.continentOf(u) && Math.abs(u.lat) < 70 && Math.abs(u.lon) <= 180, id);
+    assert.match(u.name, /^[^A-Za-z]*\p{Script=Han}/u, id);
+    assert.ok(u.name.endsWith(u.latin) && u.why && u.town && /^https?:/.test(u.url), id);
+    assert.ok(u.sources.length && u.sources.every(s => s.title && /^https?:/.test(s.url)), id);
+    assert.ok(!u.enter || ['open', 'id', 'book', 'limited'].includes(u.enter), id);
+    assert.ok(!('safety' in u), `${id} must not carry a made-up safety score`);
+    if (/^[A-Z]{2}$/.test(u.state)) assert.match(u.zone, /^(America|Pacific)\//, id);
+    new Intl.DateTimeFormat('en', { timeZone: u.zone });
+  }
+});
+
+test('universities change nothing for those who did not ask for them', () => {
+  const opts = { days: 5, radius: 400, idealHours: 6, limitHours: 9, safetyWeight: 60, mixPct: 50 };
+  for (const states of [[], ['CA'], ['MA', 'NY'], ['EU-UK']]) assert.deepEqual(uni.poisInStates(states).map(p => p.id), core.poisInStates(states).map(p => p.id));
+  for (const origin of ['la', 'nyc', 'london']) {
+    const ids = c => JSON.stringify(c.planTrip({ ...opts, origin }));
+    assert.equal(ids(uni), ids(core));
+  }
+});
+
+test('a university is reached by road from the cities around it', () => {
+  const id = name => Object.keys(UNI.list).find(k => UNI.list[k].latin === name);
+  const mit = id('Massachusetts Institute of Technology'), harvard = id('Harvard University'), stanford = id('Stanford University');
+  for (const [a, b, lo, hi] of [['boston', mit, 1, 12], [mit, harvard, 0.5, 12], ['sf', stanford, 25, 50], ['la', stanford, 320, 420], [stanford, mit, 2900, 3500]]) {
+    const road = uni.roadBetween(a, b);
+    assert.ok(road && road.miles > lo && road.miles < hi, `${a} to ${b}: ${road?.miles}`);
+    const line = road.pts(), near = (q, p) => Math.hypot(q[0] - p.lat, q[1] - p.lon) < 0.02;
+    assert.ok(near(line[0], withUnis.POIS[a]) && near(line.at(-1), withUnis.POIS[b]), `${a} to ${b} must start and end at its stops`);
+  }
+  // joining universities leaves the roads between other stops alone
+  assert.equal(uni.roadBetween('sf', 'la').miles, core.roadBetween('sf', 'la').miles);
+  const leg = uni.seaLegType;
+  assert.ok(!leg(id("Queen's University Belfast"), id('Trinity College Dublin')), 'one island');
+  assert.ok(leg('london', id('Trinity College Dublin')), 'across the Irish Sea');
+  assert.ok(!leg('auckland', id('University of Auckland')), 'same city');
+});
+
+test('city sights: near their city, described, credited and not listed twice', () => {
+  const S = addSights({ POIS: D.POIS, CITY_ATTRACTIONS: Object.fromEntries(Object.entries({ ...D.CITY_ATTRACTIONS, ...Object.fromEntries(Object.entries(JSON.parse(read('data/expansion_eu_ea.json')).cities).map(([id, c]) => [id, c.attractions])) }).map(([k, v]) => [k, v || []])) }, SEE).CITY_ATTRACTIONS;
+  const cities = Object.values(D.POIS).filter(p => p.type === 'city');
+  for (const c of cities) assert.ok(S[c.id]?.length >= 5, `${c.id} has ${S[c.id]?.length || 0} sights`);
+  const kinds = ['museum', 'landmark', 'nature', 'view', 'market', 'area', 'beach', 'family', 'show'];
+  const plain = a => a.name.match(/^[^A-Za-z]*/)[0].replace(/[\s・·－-]/g, '');
+  for (const [id, list] of Object.entries(SEE.cities)) {
+    for (const a of list) {
+      assert.ok(/\p{Script=Han}/u.test(a.name) && a.why.length >= 12 && kinds.includes(a.kind), `${id} ${a.name}`);
+      assert.ok(core.straightMiles(D.POIS[id], a) < 75, `${id} ${a.name} is ${core.straightMiles(D.POIS[id], a).toFixed(0)} miles away`);
+      assert.ok(!a.book || ['must', 'advised', 'none'].includes(a.book), `${id} ${a.name}`);
+      assert.ok((!a.book && !a.note) || a.sources?.length, `${id} ${a.name}: a rule needs a source`);
+      for (const s of a.sources || []) assert.ok(s.title && /^https?:/.test(s.url), `${id} ${a.name}`);
+    }
+    const names = S[id].map(plain).filter(Boolean);
+    assert.equal(new Set(names).size, names.length, `${id} lists a sight twice: ${names.filter((n, i) => names.indexOf(n) !== i)}`);
+  }
 });

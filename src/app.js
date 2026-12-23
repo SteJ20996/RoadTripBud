@@ -25,6 +25,7 @@ const DEFAULTS = {
   group: 'NA', states: ['CA', 'NV', 'UT', 'AZ'], recent: [],
   end: '', // empty for a loop
   tripDays: 0, radius: 300, detour: 150, reverse: false, timed: false, startDate: '', departHour: 9,
+  uniQs: false, uniUs: false, // whether the universities of each ranking are shown
   planned: false, via: '', // whether the planner picked the stops, and the place it had to include
   started: false // true once the first questions have been answered or put aside
 };
@@ -81,10 +82,17 @@ for (const p of Object.values(POIS)) {
   p.latinName = p.latin || (m ? m[2] : p.name);
   p.localName = p.local || LOCAL_NAMES[p.id] || p.latinName;
 }
+// Universities stay out of sight until asked for in the preferences, except those already on the trip.
+const isCampus = p => p.type === 'campus';
+const CAMPUSES = Object.values(POIS).filter(isCampus), STOPS = Object.values(POIS).filter(p => !isCampus(p));
+const showsCampuses = () => state.uniQs || state.uniUs;
+const isShown = p => !isCampus(p) || state.uniQs && p.qs || state.uniUs && p.us || order.has(p.id);
+const shownCampuses = () => CAMPUSES.filter(isShown);
+const byRank = (a, b) => (a.qs || 1000 + a.us) - (b.qs || 1000 + b.us);
 const I18N_FIELD = { ko: 'ko', ja: 'ja', 'fr-FR': 'fr', 'es-MX': 'es' };
 function nameOf(p) {
   if (state.lang === 'zh-TW') return p.zh;
-  if (state.lang === 'zh-CN') return toSimplified(p.zh);
+  if (state.lang === 'zh-CN') return p.cn || toSimplified(p.zh);
   return p.i18n?.[I18N_FIELD[state.lang]] || p.latinName;
 }
 function mapName(p) {
@@ -117,18 +125,20 @@ const dateText = ms => new Intl.DateTimeFormat(state.lang, { month: 'short', day
 const distText = (mi, id) => usesMiles(id) ? unitFmt(mi, 'mile', 0) : unitFmt(mi * 1.609344, 'kilometer', 0);
 
 const dots = (...parts) => parts.filter(Boolean).map(esc).join('<i class="sep"></i>');
+// What stands at the end of a row: the safety score, or for a university its place in the rankings.
+const mark = p => isCampus(p) ? `<span class="rank">${esc(p.qs ? `QS ${p.qs}` : `${t('uniUsShort')} ${p.us}`)}</span>` : score(p.safety);
 function score(n, tier = core.scoreTier(n)) { return `<span class="score t-${tier}">${n}</span>`; }
 
 function applyLanguage() {
   document.documentElement.lang = { 'zh-TW': 'zh-Hant', 'zh-CN': 'zh-Hans' }[state.lang] || state.lang;
   document.title = `RoadTrip Butler ${t('appName')}`;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
-  const n = Object.keys(POIS).length;
+  const n = STOPS.length;
   document.querySelectorAll('[data-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.aria, { n })));
   document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t(el.dataset.ph, { n }); });
 
   const groupOf = {};
-  Object.values(POIS).forEach(p => (groupOf[core.continentOf(p)] ||= []).push(p));
+  STOPS.forEach(p => (groupOf[core.continentOf(p)] ||= []).push(p));
   const options = (keep) => GROUPS.filter(g => groupOf[g]).map(g => {
     const list = groupOf[g].filter(keep);
     return list.length ? `<optgroup label="${esc(t('reg' + g))}">${list.map(p => `<option value="${p.id}">${esc(nameOf(p))}</option>`).join('')}</optgroup>` : '';
@@ -222,7 +232,7 @@ function setOrigin(id) {
   toast(t('toastOrigin', { name: nameOf(POIS[id]) }));
 }
 function statesOfGroup(g) {
-  return g === 'ALL' ? [] : [...new Set(Object.values(POIS).filter(p => core.continentOf(p) === g).map(p => p.state))];
+  return g === 'ALL' ? [] : [...new Set((state.type === 'campus' ? shownCampuses() : STOPS).filter(p => core.continentOf(p) === g).map(p => p.state))];
 }
 const scopeStates = () => state.states.length ? state.states : statesOfGroup(state.group);
 function autoSelect() {
@@ -251,7 +261,8 @@ function renderSummary() {
   $('figDays').textContent = plan.days.length;
   $('figStops').textContent = ids.length;
   $('figHours').textContent = new Intl.NumberFormat(state.lang, { maximumFractionDigits: 0 }).format(sum('driveHours'));
-  $('figSafety').textContent = Math.round(ids.reduce((s, id) => s + POIS[id].safety, 0) / ids.length);
+  const scored = ids.filter(id => POIS[id].safety); // universities have no score
+  $('figSafety').textContent = scored.length ? Math.round(scored.reduce((s, id) => s + POIS[id].safety, 0) / scored.length) : '–';
   const both = [unitFmt(miles, 'mile', 0), unitFmt(miles * 1.609344, 'kilometer', 0)];
   if (!usesMiles()) both.reverse();
   $('figDistance').innerHTML = dots(both.join(' / '), sea && t('seaHours', { h: sea.toFixed(1) }));
@@ -264,7 +275,7 @@ function pinHtml(id, tag = 'i') {
 const FLAG = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 15V2m0 0h9l-2.2 3.2L13 8.5H4" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 function stopRow(id, time = '', notes = []) {
   const p = POIS[id], w = state.startDate && weatherOn(id, parkDay(id));
-  return `<li class="stop">${pinHtml(id)}<button type="button" data-open="${id}"><span class="nm">${esc(nameOf(p))}</span>${w ? `<i class="wx">${w.forecast ? esc(t(skyKey(w.sky))) + ' ' : ''}${degrees(w.hi, id)} / ${degrees(w.lo, id)}</i>` : ''}${time ? `<small>${esc(time)}</small>` : ''}${score(p.safety)}</button></li>` +
+  return `<li class="stop">${pinHtml(id)}<button type="button" data-open="${id}"><span class="nm">${esc(nameOf(p))}</span>${w ? `<i class="wx">${w.forecast ? esc(t(skyKey(w.sky))) + ' ' : ''}${degrees(w.hi, id)} / ${degrees(w.lo, id)}</i>` : ''}${time ? `<small>${esc(time)}</small>` : ''}${mark(p)}</button></li>` +
     notes.map(n => `<li class="tip${n.info ? '' : ' bad'}">${esc(n.text)}</li>`).join('');
 }
 function issueText(x) {
@@ -361,13 +372,25 @@ function renderTrip() {
       <button type="button" class="day-head" data-day="${i}" title="${esc(t('showDay', { n: i + 1 }))}"><b>${esc(t('dayN', { n: i + 1 }))}</b>${state.startDate ? `<span>${esc(dateText(plan.clock.days[i].day))}</span>` : ''}${totals}${d.overIdeal ? `<em>${esc(t('overIdeal'))}</em>` : ''}</button>
       <ol class="strip" style="--c:${d.color}">${rows}</ol>${i < plan.days.length - 1 ? nightHtml(d) : ''}
     </section>`;
-  }).join('') + passDeal();
+  }).join('') + campusesNear() + passDeal();
 }
+
+// Universities close to any stop of this trip, best ranked first.
+const NEAR_CAMPUS = 30;
+const campusesBy = (ids, miles) => shownCampuses().filter(p => !ids.includes(p.id)).map(p => ({ p, d: Math.min(...ids.map(id => core.straightMiles(POIS[id], p))) }))
+  .filter(x => x.d <= miles).sort((a, b) => byRank(a.p, b.p));
+const campusRows = list => `<ul class="links">${list.map(({ p, d }) => `<li><button type="button" data-open="${p.id}">${esc(nameOf(p))}</button><small>${dots(rankText(p), distText(Math.max(1, d)))}</small></li>`).join('')}</ul>`;
+function campusesNear() {
+  if (!showsCampuses()) return '';
+  const list = campusesBy(plan.route, NEAR_CAMPUS), title = t('uniOnTrip', { n: list.length, d: distText(NEAR_CAMPUS) });
+  return list.length ? `<details class="unis"><summary>${esc(title)}</summary>${campusRows(list)}</details>` : `<p class="hint">${esc(title)}</p>`;
+}
+const rankText = p => [p.qs && `QS ${p.qs}`, p.us && `${t('uniUsShort')} ${p.us}`].filter(Boolean).join(' / ');
 
 // ===================================================================== panel: places
 const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const haystack = new Map(Object.values(POIS).map(p => [p.id,
-  fold([p.name, toSimplified(p.zh), p.latinName, p.localName, ...Object.values(p.i18n || {})].join(' '))]));
+  fold([p.name, p.cn || '', p.town || '', toSimplified(`${p.zh} ${p.town || ''}`), p.latinName, p.localName, ...Object.values(p.i18n || {})].join(' '))]));
 
 // Places whose own name matches come before those that only share a state or country.
 const areaWords = new Map([...new Set(Object.values(POIS).map(p => p.state))].map(code => {
@@ -376,12 +399,13 @@ const areaWords = new Map([...new Set(Object.values(POIS).map(p => p.state))].ma
   return [code, fold([...(STATES[code]?.names || []), ...countries].join(' '))];
 }));
 function findPlaces(q) {
-  const all = Object.values(POIS), named = all.filter(p => haystack.get(p.id).includes(q));
+  const all = Object.values(POIS).filter(isShown), named = all.filter(p => haystack.get(p.id).includes(q));
   return [...named, ...all.filter(p => areaWords.get(p.state).includes(q) && !haystack.get(p.id).includes(q))];
 }
 function listedPlaces() {
   const q = fold(state.query.trim());
-  const pool = q ? findPlaces(q) : core.poisInStates(scopeStates());
+  const states = scopeStates();
+  const pool = q ? findPlaces(q) : state.type === 'campus' ? shownCampuses().filter(p => !states.length || states.includes(p.state)).sort(byRank) : core.poisInStates(states);
   return pool.filter(p => state.type === 'all' || (state.type === 'micro' ? CITY_MICRO[p.id] : p.type === state.type));
 }
 const presetGroup = r => r.id === 'all_global' ? 'ALL' : core.continentOf(POIS[r.origin]);
@@ -392,11 +416,12 @@ function renderPlaces() {
   $('presetList').innerHTML = core.REGION_PRESETS.filter(r => presetGroup(r) === state.group).map(r =>
     `<button type="button" data-preset="${r.id}" aria-pressed="${r.id === state.preset}">${esc(presetName(r).replace(/\s*[（(]\d+ 站[)）]/, '').replace(/ (\d+) 站[)）]/, ')'))}<small>${core.presetStops(r).length}</small></button>`).join('');
   const counts = {};
-  core.poisInStates(statesOfGroup(state.group)).forEach(p => { counts[p.state] = (counts[p.state] || 0) + 1; });
+  const inGroup = statesOfGroup(state.group);
+  (state.type === 'campus' ? shownCampuses().filter(p => !inGroup.length || inGroup.includes(p.state)) : core.poisInStates(inGroup)).forEach(p => { counts[p.state] = (counts[p.state] || 0) + 1; });
   $('stateList').innerHTML = Object.keys(counts).map(s =>
     `<button type="button" data-state="${s}" aria-pressed="${state.states.includes(s)}">${esc(stateName(s))}<small>${counts[s]}</small></button>`).join('');
   $('clearFilter').hidden = !state.states.length;
-  $('typeFilter').innerHTML = [['all', 'typeAll'], ['city', 'typeCity'], ['park', 'typePark'], ['micro', 'typeMicro']].map(([v, k]) =>
+  $('typeFilter').innerHTML = [['all', 'typeAll'], ['city', 'typeCity'], ['park', 'typePark'], ['micro', 'typeMicro'], ...(showsCampuses() ? [['campus', 'typeCampus']] : [])].map(([v, k]) =>
     `<button type="button" data-type="${v}" aria-pressed="${v === state.type}">${esc(t(k))}</button>`).join('');
 
   const list = listedPlaces();
@@ -404,9 +429,18 @@ function renderPlaces() {
   $('useThese').textContent = t('useThese', { n: list.length });
   $('placeList').innerHTML = list.map(p => {
     const on = order.has(p.id), name = nameOf(p);
-    return `<li><button type="button" class="open" data-open="${p.id}"><b>${esc(name)}</b><small>${esc(placeLine(p))}</small>${score(p.safety)}</button>
+    return `<li><button type="button" class="open" data-open="${p.id}"><b>${esc(name)}</b><small>${esc(placeLine(p))}</small>${mark(p)}</button>
       <button type="button" class="pick" data-pick="${p.id}" aria-pressed="${on}" aria-label="${esc(t(on ? 'removeStopNamed' : 'addStopNamed', { name }))}"></button></li>`;
-  }).join('') || `<li class="empty">${esc(t('noResults', { q: state.query.trim() }))}</li>`;
+  }).join('') + sightHits(fold(state.query.trim())) || `<li class="empty">${esc(t('noResults', { q: state.query.trim() }))}</li>`;
+}
+
+// Sights inside cities, found by name. They are seen from their city, so they cannot be added on their own.
+let sightIndex = null;
+function sightHits(q) {
+  if (q.length < 2) return '';
+  sightIndex ||= Object.entries(CITY_ATTRACTIONS).flatMap(([city, list]) => list.map(a => ({ city, a, words: fold([a.name, toSimplified(a.name), ...Object.values(a.i18n || {})].join(' ')) })));
+  return sightIndex.filter(x => x.words.includes(q)).slice(0, 12).map(({ city, a }) =>
+    `<li><button type="button" class="open" data-see="${city}/${a.id}"><b>${esc(sightName(a))}</b><small>${esc(t('attractionIn', { city: nameOf(POIS[city]) }))}</small></button></li>`).join('');
 }
 
 function applyPreset(id) {
@@ -487,7 +521,7 @@ function startNear(id) {
 }
 function originRows(list, line) {
   const now = PICKS[picker.kind].value();
-  return `<ul>${list.map(p => `<li><button type="button" data-origin="${p.id}"${p.id === now ? ' aria-current="true"' : ''}><b>${esc(nameOf(p))}</b><small>${esc([p.id === now && t(PICKS[picker.kind].now), line(p)].filter(Boolean).join(' / '))}</small>${score(p.safety)}</button></li>`).join('')}</ul>`;
+  return `<ul>${list.map(p => `<li><button type="button" data-origin="${p.id}"${p.id === now ? ' aria-current="true"' : ''}><b>${esc(nameOf(p))}</b><small>${esc([p.id === now && t(PICKS[picker.kind].now), line(p)].filter(Boolean).join(' / '))}</small>${mark(p)}</button></li>`).join('')}</ul>`;
 }
 function renderOrigin() {
   const { kind, group, area, far } = picker, pick = PICKS[kind], q = fold(picker.q.trim()), now = pick.value();
@@ -661,6 +695,8 @@ function renderPrefs() {
   set('rvLenSlider', state.rvFt, 'rvLenOut', lengthText(state.rvFt));
   press('#rvType button', 'rv', state.rvType);
   press('#colorMode button', 'color', state.colorMode);
+  $('uniQs').checked = state.uniQs;
+  $('uniUs').checked = state.uniUs;
 }
 function press(selector, field, value) {
   document.querySelectorAll(selector).forEach(b => b.setAttribute('aria-pressed', b.dataset[field] === value));
@@ -1030,10 +1066,10 @@ async function loadTripWeather() {
 }
 
 function poiCard(id) {
-  const p = POIS[id], micro = CITY_MICRO[id], sights = CITY_ATTRACTIONS[id] || [];
+  const p = POIS[id], micro = CITY_MICRO[id];
   const notice = DATA.NOTICES?.[id];
   let body = notice ? `<div class="cut"><h3>${esc(t('notice'))}</h3><p>${esc(content(notice.text))}</p>${sourceHtml(notice)}</div>` : '';
-  body += `<p>${esc(content(p.summary))}</p>${stayHtml(DATA.STAYS.stops[id], id)}${weatherHtml(id)}${passHtml(id)}${parkHtml(id)}`;
+  body += `<p>${esc(content(p.summary))}</p>${stayHtml(DATA.STAYS.stops[id], id)}${sightsHtml(id)}${weatherHtml(id)}${passHtml(id)}${parkHtml(id)}`;
   body += `<h3>${esc(t('truth'))}</h3><p><b>${esc(content(noEmoji(p.truth.badge)))}</b><br>${esc(content(p.truth.fact))}</p>${p.estimated ? `<p class="hint">${esc(t('safetyGuessNote'))}</p>` : ''}`;
   body += factsHtml(p);
   if (micro) {
@@ -1042,8 +1078,9 @@ function poiCard(id) {
       <p class="hint">${esc(t('legApprox'))}${micro.zones[0].sources ? `<br>${esc(t('scoreRule'))}` : ''}</p>`;
     if (micro.foods?.length) body += `<h3>${esc(t('foods'))}</h3><p>${micro.foods.map(f => esc(content(noEmoji(f.name)))).join('<br>')}</p>`;
   }
-  if (sights.length) body += `<h3>${esc(t('attractions'))}</h3><ul class="links">${sights.map(a => `<li><button type="button" data-sight="${a.id}">${esc(content(a.name))}</button>${DATA.STAYS.sights[a.id] ? `<small>${esc(stayText(DATA.STAYS.sights[a.id]))}</small>` : ''}</li>`).join('')}</ul>`;
-  body += socialHtml(socialTags(p)) + noteHtml(sights.some(a => a.sources) || GUIDES[id]);
+  const unis = campusesBy([id], NEAR_CAMPUS);
+  if (unis.length) body += `<h3>${esc(t('uniNear'))}</h3>${campusRows(unis)}`;
+  body += socialHtml(socialTags(p)) + noteHtml(CITY_ATTRACTIONS[id] || GUIDES[id]);
 
   const isOrigin = id === state.origin, on = order.has(id);
   const sub = `<span>${esc(placeLine(p))}</span><span>${esc(t(p.type === 'city' ? 'typeCity' : 'typePark'))}</span><span>${esc(t(p.estimated ? 'safetyGuess' : 'safetyScore'))} ${score(p.safety)}</span>`;
@@ -1053,9 +1090,53 @@ function poiCard(id) {
       `<button type="button" data-card="origin">${esc(t('setOrigin'))}</button>${id === state.end ? '' : `<button type="button" data-card="end">${esc(t('setEnd'))}</button>`}`;
   return cardHead(nameOf(p) === p.localName ? nameOf(p) : `${nameOf(p)} ${p.localName}`, sub) + `<div class="body">${body}</div><footer>${foot}</footer>`;
 }
+// The first few sights, and the rest on request.
+const FIRST_SIGHTS = 6;
+function sightsHtml(id) {
+  const all = CITY_ATTRACTIONS[id] || [];
+  if (!all.length) return '';
+  const row = a => `<li><button type="button" data-sight="${a.id}">${esc(sightName(a))}</button><small>${dots(a.kind && t(`kind_${a.kind}`), DATA.STAYS.sights[a.id] && stayText(DATA.STAYS.sights[a.id]), a.book === 'must' && t('bookMust'))}</small></li>`;
+  const rest = all.slice(FIRST_SIGHTS);
+  return `<div class="row-between"><h3>${esc(t('attractions'))} ${all.length}</h3><button type="button" class="link" data-card="sights">${esc(t('showPlace'))}</button></div>
+    <ul class="links">${all.slice(0, FIRST_SIGHTS).map(row).join('')}</ul>${rest.length ? `<details data-section="sights"${openSections.has('sights') ? ' open' : ''}><summary>${esc(t('moreSights', { n: rest.length }))}</summary><ul class="links">${rest.map(row).join('')}</ul></details>` : ''}`;
+}
+// The Chinese part of a sight's name, or the name visitors with another language will find on signs.
+function sightName(a) {
+  if (state.lang.startsWith('zh')) return content(a.name);
+  return a.i18n?.[I18N_FIELD[state.lang]] || a.name.match(NAME_SPLIT)?.[2] || a.name;
+}
+const siteLink = url => url ? `<p><a href="${esc(url)}" target="_blank" rel="noopener">${esc(t('officialSite'))}</a></p>` : '';
+// Shorter entries: what is there, whether to book, and the official page for the hours of the day.
+function briefCard(a, city) {
+  return cardHead(sightName(a), `<span>${esc(t('attractionIn', { city }))}</span><span>${esc(t(`kind_${a.kind}`))}</span>`) +
+    `<div class="body"><p>${esc(content(a.why))}</p>
+      ${a.book ? `<h3>${esc(t('booking'))}</h3><p>${esc(t({ must: 'bookMust', advised: 'bookAdvised', none: 'bookNone' }[a.book]))}</p>` : ''}
+      ${a.note ? `<h3>${esc(t('beforeYouGo'))}</h3><p>${esc(content(a.note))}</p>` : ''}
+      <p class="hint">${esc(t(a.sources ? 'briefChecked' : 'briefUnread'))}</p>${siteLink(a.url)}
+      ${a.sources ? sourceHtml(a) : `<small class="src">${esc(t('sources'))}: <a href="https://en.wikivoyage.org/" target="_blank" rel="noopener">Wikivoyage</a> (CC BY-SA)</small>`}
+      <p class="acts">${directions(a)}</p>${noteHtml(false)}</div>
+     <footer><button type="button" data-card="show">${esc(t('showPlace'))}</button><button type="button" data-card="back">${esc(t('back', { name: city }))}</button></footer>`;
+}
+function campusCard(id) {
+  const p = POIS[id], lists = DATA.UNI_LISTS, on = order.has(id);
+  const near = STOPS.map(x => ({ x, d: core.straightMiles(p, x) })).sort((a, b) => a.d - b.d)[0];
+  const body = `${p.why ? `<p>${esc(content(p.why))}</p>` : ''}
+    <h3>${esc(t('uniEnter'))}</h3><p><b>${esc(t(p.enter ? `enter_${p.enter}` : 'enter_unknown'))}</b></p>${p.tour ? `<p>${esc(content(p.tour))}</p>` : ''}${siteLink(p.url)}
+    <h3>${esc(t('uniRank'))}</h3><ul class="lines">${['qs', 'us'].filter(k => p[k]).map(k => `<li><a href="${esc(lists[k].url)}" target="_blank" rel="noopener">${esc(lists[k].title)}</a>: ${esc(t('uniPlace', { n: p[k] }))}</li>`).join('')}</ul>
+    ${weatherHtml(id)}
+    <h3>${esc(t('uniStop'))}</h3><ul class="links"><li><button type="button" data-open="${near.x.id}">${esc(nameOf(near.x))}</button><small>${esc(distText(Math.max(1, near.d)))}</small></li></ul>
+    <p class="hint">${esc(t('uniNoScore'))}</p><p class="acts">${directions(p)}</p>${sourceHtml(p)}${noteHtml(true)}`;
+  const foot = id === state.origin ? `<p>${esc(t('isOrigin'))}</p>`
+    : id === state.end ? `<button type="button" data-card="loop">${esc(t('makeLoop'))}</button>`
+    : `<button type="button" data-card="toggle"${on ? '' : ' class="primary"'}>${esc(t(on ? 'removeStop' : 'addStop'))}</button>`;
+  const place = placeLine(p), town = state.lang.startsWith('zh') && p.town ? content(p.town) : '';
+  return cardHead(state.lang.startsWith('zh') ? `${nameOf(p)} ${p.latinName}` : nameOf(p), `<span>${esc(place)}${town && !place.includes(town) ? ` ${esc(town)}` : ''}</span><span>${esc(t('typeCampus'))}</span>`) +
+    `<div class="body">${body}</div><footer>${foot}<button type="button" data-card="show">${esc(t('showPlace'))}</button></footer>`;
+}
 function sightCard(cityId, sightId) {
   const a = CITY_ATTRACTIONS[cityId].find(x => x.id === sightId), city = nameOf(POIS[cityId]);
-  return cardHead(content(a.name), esc(t('attractionIn', { city }))) +
+  if (a.brief) return briefCard(a, city);
+  return cardHead(sightName(a), esc(t('attractionIn', { city }))) +
     `<div class="body"><p>${esc(content(a.review.replace(/^客觀真實評價：/, '')))}</p>${stayHtml(DATA.STAYS.sights[a.id])}${factsHtml(a)}${a.official === false ? `<p class="hint">${esc(t('unofficial'))}</p>` : ''}${sourceHtml(a)}${socialHtml(a.tags)}${noteHtml(a.sources)}</div>
      <footer><button type="button" data-card="back">${esc(t('back', { name: city }))}</button></footer>`;
 }
@@ -1064,7 +1145,7 @@ function renderCard() {
   el.hidden = !c;
   if (!c) return;
   const top = el.querySelector('.body')?.scrollTop || 0;
-  el.innerHTML = c.sight ? sightCard(c.id, c.sight) : poiCard(c.id);
+  el.innerHTML = c.sight ? sightCard(c.id, c.sight) : isCampus(POIS[c.id]) ? campusCard(c.id) : poiCard(c.id);
   el.dataset.key = `${c.id}/${c.sight || ''}`;
   el.querySelector('.body').scrollTop = top;
 }
@@ -1108,7 +1189,7 @@ function lineStyle() {
 const label = (cls, text, prio, tier = '') => state.labelMode === 'none' ? '' : `<span class="lbl ${cls}${tier && ' t-' + tier}" data-p="${prio}">${esc(text)}</span>`;
 
 function stationItems() {
-  return Object.values(POIS).map(p => {
+  return Object.values(POIS).filter(isShown).map(p => {
     const on = order.has(p.id), start = p.id === state.origin || p.id === state.end;
     return {
       lat: p.lat, lon: p.lon, z: start ? 3000 : on ? 2000 : 0, title: state.labelMode === 'none' ? '' : mapName(p), open: () => openCard(p.id),
@@ -1138,9 +1219,10 @@ function halfWay(path) {
   let left = step.reduce((a, b) => a + b, 0) / 2;
   return path[Math.max(0, step.findIndex(s => (left -= s) <= 0))];
 }
+const sightCities = [...new Set([...Object.keys(CITY_MICRO), ...Object.keys(CITY_ATTRACTIONS)])]; // not every city has safety zones
 function microCities(center) {
-  return Object.keys(CITY_MICRO).filter(id => {
-    const [lat, lon] = CITY_MICRO[id].center;
+  return sightCities.filter(id => {
+    const [lat, lon] = CITY_MICRO[id]?.center || [POIS[id].lat, POIS[id].lon];
     return Math.abs(lat - center[0]) < 2 && Math.abs(lon - center[1]) < 3;
   });
 }
@@ -1152,8 +1234,9 @@ function microParks(center) {
 function nearby(center) {
   const cities = center && isMicro() ? microCities(center) : [], parks = center && isMicro() ? microParks(center) : [];
   // the zone colours need explaining only when zones are near enough to see
-  const zones = cities.some(id => Math.abs(CITY_MICRO[id].center[0] - center[0]) < 0.5 && Math.abs(CITY_MICRO[id].center[1] - center[1]) < 0.8);
-  return { cities, parks, zones, key: `${cities}|${parks}|${zones}|${parks.length && [state.camps, state.travel, state.rvType, state.rvFt, state.startDate, roadsVersion]}` };
+  const zones = cities.some(id => CITY_MICRO[id] && Math.abs(CITY_MICRO[id].center[0] - center[0]) < 0.5 && Math.abs(CITY_MICRO[id].center[1] - center[1]) < 0.8);
+  const unis = center && isMicro() ? shownCampuses().filter(p => !order.has(p.id) && Math.abs(p.lat - center[0]) < 1 && Math.abs(p.lon - center[1]) < 1.5) : [];
+  return { cities, parks, zones, unis, key: `${cities}|${parks}|${zones}|${unis.map(p => p.id)}|${parks.length && [state.camps, state.travel, state.rvType, state.rvFt, state.startDate, roadsVersion]}` };
 }
 function parkItems(parks) {
   const items = [], seen = new Set();
@@ -1188,15 +1271,15 @@ function parkItems(parks) {
 }
 function microZones(cities) {
   const rank = { safe: 0, warn: 1, danger: 2 }; // the more cautious zone is drawn on top where two overlap
-  return cities.flatMap(id => CITY_MICRO[id].zones).sort((a, b) => rank[a.tier] - rank[b.tier]);
+  return cities.flatMap(id => CITY_MICRO[id]?.zones || []).sort((a, b) => rank[a.tier] - rank[b.tier]);
 }
 function zonePopup(z) {
   return `<div class="zone-pop"><b>${esc(content(z.name))}</b>${score(`${z.score} ${z.grade}`, z.tier)}<br>${esc(content(z.note))}<br>${zoneTip(z)}</div>`;
 }
-function microItems(cities) {
-  const items = [];
+function microItems(cities, unis) {
+  const items = unis.map(p => ({ lat: p.lat, lon: p.lon, z: 310, title: mapName(p), open: () => openCard(p.id), html: `<div class="item dot campus"></div>${label('near', mapName(p), 9)}` }));
   for (const id of cities) {
-    for (const z of CITY_MICRO[id].zones) {
+    for (const z of CITY_MICRO[id]?.zones || []) {
       const lat = Math.max(...z.coords.map(c => c[0])); // label sits on the top edge, clear of the colour
       const lon = (Math.min(...z.coords.map(c => c[1])) + Math.max(...z.coords.map(c => c[1]))) / 2;
       items.push({ lat, lon, z: z.tier === 'danger' ? 4000 : 100, html: label('zone', `${content(z.name)} ${z.score}`, { danger: 1, warn: 2, safe: 3 }[z.tier], z.tier) });
@@ -1205,11 +1288,11 @@ function microItems(cities) {
       const name = content(noEmoji(s.name));
       items.push({ lat: s.lat, lon: s.lon, z: 200, title: name, popup: `<div class="zone-pop"><b>${esc(name)}</b></div>`, html: `<div class="item spot ${kind}"></div>${label('near', name, kind === 'food' ? 12 : 11)}` });
     };
-    (CITY_MICRO[id].viral || []).forEach(s => spot(s, 'view'));
-    (CITY_MICRO[id].foods || []).forEach(s => spot(s, 'food'));
+    (CITY_MICRO[id]?.viral || []).forEach(s => spot(s, 'view'));
+    (CITY_MICRO[id]?.foods || []).forEach(s => spot(s, 'food'));
     (CITY_ATTRACTIONS[id] || []).forEach(a => {
-      const name = content(a.name.match(NAME_SPLIT)?.[1] || a.name);
-      items.push({ lat: a.lat, lon: a.lon, z: 300, title: name, open: () => openCard(id, a.id), html: `<div class="item spot sight"></div>${label('near', name, 10)}` });
+      const name = state.lang.startsWith('zh') ? content(a.name.match(NAME_SPLIT)?.[1] || a.name) : sightName(a);
+      items.push({ lat: a.lat, lon: a.lon, z: 300, title: name, open: () => openCard(id, a.id), html: `<div class="item spot sight"></div>${label('near', name, a.brief ? 13 : 10)}` });
     });
   }
   return items;
@@ -1322,15 +1405,15 @@ const leafletEngine = {
   drawMicro() {
     if (!isMicro()) { this.micro.remove(); return; }
     this.micro.addTo(this.map);
-    const c = this.map.getCenter(), { cities, parks, zones, key } = nearby([c.lat, c.lng]);
+    const c = this.map.getCenter(), around = nearby([c.lat, c.lng]), { cities, parks, unis, key } = around;
     if (key === this.cityKey) return;
     this.cityKey = key;
     this.micro.clearLayers();
     microZones(cities).forEach(z => L.polygon(z.coords, { pane: 'zones', color: TIER_COLOR[z.tier], weight: 2, fillOpacity: 0.28 }).bindPopup(zonePopup(z), { maxWidth: 290 }).addTo(this.micro));
     parkLines(parks).forEach(l => PARK_LINE[l.kind].forEach(({ dash, ...s }, i) =>
       L.polyline(l.pts, { ...s, dashArray: dash?.join(' '), lineCap: dash ? 'butt' : 'round', interactive: !i }).bindPopup(l.popup, { maxWidth: 290 }).addTo(this.micro)));
-    [...microItems(cities), ...parkItems(parks)].forEach(it => this.marker(it).addTo(this.micro));
-    renderLegend(zones, parks);
+    [...microItems(cities, unis), ...parkItems(parks)].forEach(it => this.marker(it).addTo(this.micro));
+    renderLegend(around);
   },
   refreshMicro() { if (this.map) { this.drawMicro(); this.tidy(); } },
   tidy() {
@@ -1445,7 +1528,7 @@ const googleEngine = {
   },
   drawMicro() {
     const c = this.map.getCenter();
-    const { cities, parks, zones, key } = nearby(c && [c.lat(), c.lng()]);
+    const around = nearby(c && [c.lat(), c.lng()]), { cities, parks, unis, key } = around;
     if (key === this.cityKey) return;
     this.cityKey = key;
     this.polys.forEach(p => p.setMap(null));
@@ -1464,8 +1547,8 @@ const googleEngine = {
       if (!i) line.addListener('click', ev => this.popup(l.popup, ev.latLng));
       this.polys.push(line);
     }));
-    this.micro.set([...microItems(cities), ...parkItems(parks)]);
-    renderLegend(zones, parks);
+    this.micro.set([...microItems(cities, unis), ...parkItems(parks)]);
+    renderLegend(around);
   },
   refreshMicro() { if (this.map) this.drawMicro(); },
   tidy() { cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(() => declutter($('googleMap'))); },
@@ -1521,13 +1604,25 @@ function flyToDrive(id) {
   engine().setView(v, true);
   if (isPhone()) { openSheet(false); closeCard(); }
 }
+// Where most of a city's sights are: the middle value keeps one far-off sight from pulling the map away.
+function sightsMiddle(id) {
+  const mid = k => CITY_ATTRACTIONS[id].map(a => a[k]).sort((a, b) => a - b)[CITY_ATTRACTIONS[id].length >> 1];
+  return [mid('lat'), mid('lon')];
+}
+// On a wide screen the card stays open over the left of the map, so aim at the middle of what is left.
+function showSights(id, zoom = 12) {
+  const [lat, lon] = sightsMiddle(id), hidden = isPhone() ? 0 : $('card').getBoundingClientRect().right - $('stage').getBoundingClientRect().left;
+  goToPoint(lat, lon - hidden / 2 * 360 / (256 * 2 ** zoom), zoom);
+}
 function goToPoint(lat, lon, zoom = 14) {
   engine().setView({ lat, lon, zoom }, true);
   if (isPhone()) { openSheet(false); closeCard(); }
 }
-function renderLegend(zones, parks) {
-  $('legend').innerHTML = !isMicro() ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li>${plan.days.some(d => d.legs.some(l => l.parts > 1)) ? `<li><i class="bed"></i>${esc(t('overnight'))}</li>` : ''}</ul><p>${esc(t('legZoomHint'))}</p>`
-    : (zones || !parks.length ? `<ul>${[['safe', 'legSafe'], ['warn', 'legWarn'], ['danger', 'legDanger']].map(([k, s]) => `<li class="t-${k}"><i class="box"></i>${esc(t(s))}</li>`).join('')}</ul><p>${esc(t('legApprox'))}</p>` : '')
+function renderLegend({ zones, parks, cities, unis }) {
+  const spots = [cities.some(id => CITY_ATTRACTIONS[id]) && ['spot sight', 'attractions'], (isMicro() ? unis.length : showsCampuses()) && ['dot campus', 'typeCampus']].filter(Boolean)
+    .map(([k, s]) => `<li><i class="${k}"></i>${esc(t(s))}</li>`).join('');
+  $('legend').innerHTML = !isMicro() ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li>${plan.days.some(d => d.legs.some(l => l.parts > 1)) ? `<li><i class="bed"></i>${esc(t('overnight'))}</li>` : ''}${spots}</ul><p>${esc(t('legZoomHint'))}</p>`
+    : (zones || !parks.length && !spots ? `<ul>${[['safe', 'legSafe'], ['warn', 'legWarn'], ['danger', 'legDanger']].map(([k, s]) => `<li class="t-${k}"><i class="box"></i>${esc(t(s))}</li>`).join('')}</ul><p>${esc(t('legApprox'))}</p>` : '') + (spots && `<ul>${spots}</ul>`)
     + (parks.length ? `<ul>${[['gate', 'entrances'], ['scenic', 'viewpoints']].map(([k, s]) => `<li><i class="spot ${k}"></i>${esc(t(s))}</li>`).join('')}
       ${parks.some(id => ROADS.parks[id]) ? `<li><i class="ln drive"></i>${esc(t('bestDrive'))}</li><li><i class="ln shut"></i>${esc(t('legShut'))}</li>` : ''}
       <li><label><input type="checkbox" id="campToggle"${state.camps ? ' checked' : ''}><i class="spot camp"></i>${esc(t('showCamps'))}</label></li></ul>` : '');
@@ -1538,8 +1633,8 @@ function renderMapUi() {
   $('stage').classList.toggle('near', micro);
   $('zoomLevel').textContent = Math.round(state.zoom);
   if (!micro) $('flySelect').value = '';
-  const { lat, lon } = engine().view(), { zones, parks } = nearby([lat, lon]);
-  renderLegend(zones, parks);
+  const { lat, lon } = engine().view();
+  renderLegend(nearby([lat, lon]));
   press('#labelDock button', 'label', state.labelMode);
   press('#basemap button', 'base', state.base);
   $('engineName').textContent = state.engine === 'gmaps' ? 'Google' : 'Esri';
@@ -1718,13 +1813,33 @@ for (const [id, key] of [['safetySlider', 'safetyWeight'], ['mixSlider', 'mixPct
 }
 pickFrom('colorMode', 'color', v => { state.colorMode = v; tripChanged(); });
 
+for (const id of ['uniQs', 'uniUs']) on(id, 'change', e => {
+  state[id] = e.target.checked;
+  if (!showsCampuses() && state.type === 'campus') state.type = 'all';
+  save();
+  renderTrip();
+  renderPlaces();
+  renderCard();
+  drawMap();
+  toast(t(state[id] ? 'toastUniOn' : 'toastUniOff', { n: CAMPUSES.filter(p => p[id === 'uniQs' ? 'qs' : 'us']).length }));
+});
+on('placeList', 'click', e => {
+  const b = e.target.closest('[data-see]');
+  if (!b) return;
+  const [city, sight] = b.dataset.see.split('/'), a = CITY_ATTRACTIONS[city].find(x => x.id === sight);
+  engine().setView({ lat: a.lat, lon: a.lon, zoom: 14 }, true);
+  if (isPhone()) openSheet(false);
+  openCard(city, sight);
+});
 on('card', 'click', e => {
-  const b = e.target.closest('[data-card], [data-sight], [data-go]');
+  const b = e.target.closest('[data-card], [data-sight], [data-go], [data-open]');
   if (!b) return;
   const { id } = state.card;
+  if (b.dataset.open) return openCard(b.dataset.open);
   if (b.dataset.sight) return openCard(id, b.dataset.sight);
   if (b.dataset.go) return goToPoint(...b.dataset.go.split(',').map(Number));
-  ({ close: closeCard, back: () => openCard(id), toggle: () => toggleStop(id), origin: () => chooseOrigin(id), end: () => chooseEnd(id), loop: () => setEnd(''), fly: () => flyToCity(id), park: () => flyToPark(id), drive: () => flyToDrive(id), date: showDate })[b.dataset.card]();
+  ({ close: closeCard, back: () => openCard(id), toggle: () => toggleStop(id), origin: () => chooseOrigin(id), end: () => chooseEnd(id), loop: () => setEnd(''), fly: () => flyToCity(id), park: () => flyToPark(id), drive: () => flyToDrive(id), date: showDate, sights: () => showSights(id),
+    show: () => { const at = state.card.sight ? CITY_ATTRACTIONS[id].find(x => x.id === state.card.sight) : POIS[id]; goToPoint(at.lat, at.lon); } })[b.dataset.card]();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.card && !document.querySelector('dialog[open]')) closeCard(); });
 
