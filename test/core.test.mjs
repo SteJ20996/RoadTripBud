@@ -1,23 +1,55 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { addStops } from '../tools/add_stops.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
-const D = JSON.parse(read('data/sjrt01_full_geo_data.json'));
+const EAST = JSON.parse(read('data/east_parks.json'));
+const D = addStops(JSON.parse(read('data/sjrt01_full_geo_data.json')), EAST);
 D.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 const core = new Function(read('src/core.js') + ';return createCore')()(D);
 const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LANG_COL }')();
 const P = Object.values(D.POIS);
 
 test('nothing from the catalogue is missing', () => {
-  assert.equal(P.length, 317);
+  const original = P.filter(p => !p.estimated);
+  assert.equal(original.length, 317);
   const by = {};
-  P.forEach(p => { by[core.continentOf(p)] = (by[core.continentOf(p)] || 0) + 1; });
+  original.forEach(p => { by[core.continentOf(p)] = (by[core.continentOf(p)] || 0) + 1; });
   assert.deepEqual(by, { NA: 181, EU: 39, EA: 40, OC: 24, SEA: 12, MEA: 10, SA: 11 });
   assert.equal(Object.keys(D.CITY_MICRO).length, 48);
   assert.equal(D.REGION_PRESETS.length, 33);
   assert.equal(Object.keys(D.HWY_CORRIDORS).length, 186);
   for (const k of Object.keys(D.HWY_CORRIDORS)) assert.ok(k.split('|').every(id => D.POIS[id]), k);
   for (const id of Object.keys(D.CITY_MICRO)) assert.ok(D.POIS[id], id);
+});
+
+test('stops added later say where they come from and that their safety score is an estimate', () => {
+  const { parks } = JSON.parse(read('data/parks.json')), added = P.filter(p => p.estimated);
+  assert.equal(added.length, 39);
+  assert.match(EAST.checked, /^\d{4}-\d\d-\d\d$/);
+  const known = Object.values(D.POIS).filter(p => !p.estimated && p.type === 'park').map(p => p.safety);
+  for (const p of added) {
+    for (const k of ['name', 'state', 'summary', 'hours', 'cutoff', 'reserve', 'resUrl']) assert.ok(p[k], `${p.id} ${k}`);
+    assert.ok(p.truth.badge && p.truth.fact && parks[p.id], p.id);
+    assert.ok(p.sources.length >= 2 && p.sources.every(s => s.title && /^https:/.test(s.url)), p.id);
+    assert.ok(known.includes(p.safety), p.id);
+    // east of the Mississippi, and none of them is a second pin for a place the catalogue has
+    assert.ok(p.lon > -94 && ['US', 'CA'].includes(core.countryOf(p)), p.id);
+    // (the boat to Dry Tortugas leaves from Key West, which is where the drive ends)
+    for (const q of P) if (q !== p && p.id + q.id !== 'drytortugaskeywest') assert.ok(core.straightMiles(p, q) > 20, `${p.id} sits on ${q.id}`);
+  }
+});
+
+test('islands that take a whole day by boat are visited only when asked for', () => {
+  const boats = P.filter(p => p.byBoat).map(p => p.id);
+  assert.deepEqual(boats.sort(), ['cumberlandisland', 'drytortugas', 'isleroyale', 'mackinac']);
+  const plan = more => core.planTrip({ days: 9, radius: 900, idealHours: 6, limitHours: 9, safetyWeight: 60, mixPct: 50, ...more }).stops;
+  for (const origin of ['miami', 'chicago', 'savannah', 'detroit']) {
+    assert.ok(D.POIS[origin], origin);
+    assert.ok(!plan({ origin }).some(id => boats.includes(id)), origin);
+    assert.ok(!core.nearbyIds(origin).some(id => boats.includes(id)), origin);
+  }
+  assert.ok(plan({ origin: 'chicago', via: 'mackinac' }).includes('mackinac'));
 });
 
 test('every string, preset and station has a name in every language', () => {
@@ -124,7 +156,8 @@ test('park guides are complete, sourced and safe to act on', () => {
     assert.match(g.checked, /^\d{4}-\d\d-\d\d$/);
     assert.ok(['none', 'timed', 'permit', 'seasonal'].includes(g.access.need) && g.access.note, id);
     https(g.access.url);
-    assert.ok(g.sources.length >= 3 && g.entrances.length && g.viewpoints.length >= 4 && g.wildlife.length, id);
+    assert.ok(g.sources.length >= 3 && g.entrances.length && g.viewpoints.length >= 4, id);
+    assert.ok(g.wildlife.length || id === 'watkinsglen', id); // Watkins Glen publishes no animal warning
     for (const o of [...g.entrances, ...g.viewpoints, ...(g.camps || [])]) assert.ok(near(o, p), `${id}: ${o.name}`);
     for (const o of [...g.entrances, ...g.viewpoints, ...(g.camps || [])]) if ('approx' in o) assert.ok(o.approx.length > 8, `${o.name} needs a searchable name`);
     for (const e of g.entrances) assert.ok(e.road && e.season, e.name);
@@ -351,6 +384,8 @@ test('park roads: dates, names and lines hold together', () => {
       assert.ok(!Number.isNaN(day(`2027-${r.from}`)) && !Number.isNaN(day(`2027-${r.to}`)), `${id} ${r.name}`);
       assert.ok(['shut', 'limited'].includes(r.kind) && r.how && /^https:/.test(r.url), `${id} ${r.name}`);
       for (const l of r.line || []) assert.ok(core.decodeLine(l).every(near), `${id} ${r.name} is far from the park`);
+      if (r.open) assert.equal(r.kind, 'shut', `${id} ${r.name}`); // it is shown as closed until further notice
+      if (r.guess) assert.ok(!r.fixed && !r.open, `${id} ${r.name}`);
       if (r.through) assert.ok(r.line?.length, `${id} ${r.name}`);
     }
     if (g.gate) assert.ok(G[id].entrances.some(e => e.name === g.gate.name), `${id} ${g.gate.name}`);

@@ -123,8 +123,9 @@ function applyLanguage() {
   document.documentElement.lang = { 'zh-TW': 'zh-Hant', 'zh-CN': 'zh-Hans' }[state.lang] || state.lang;
   document.title = `RoadTrip Butler ${t('appName')}`;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
-  document.querySelectorAll('[data-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.aria)));
-  document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t(el.dataset.ph); });
+  const n = Object.keys(POIS).length;
+  document.querySelectorAll('[data-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.aria, { n })));
+  document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t(el.dataset.ph, { n }); });
 
   const groupOf = {};
   Object.values(POIS).forEach(p => (groupOf[core.continentOf(p)] ||= []).push(p));
@@ -833,7 +834,7 @@ const roadDay = (ms, year) => new Intl.DateTimeFormat(state.lang, { month: 'shor
 const roadState = r => `<em class="st ${r.shut ? r.kind : 'open'}">${esc(t(!r.shut ? 'stOpen' : r.kind === 'limited' ? 'stLimited' : 'stShut'))}</em>`;
 function roadFacts(r) {
   if (r.extra) return r.note ? `<span lang="en">${esc(r.note)}</span>` : '';
-  const s = r.span.allYear ? t('spanAll') : r.span.from ? t(r.fixed ? 'spanFixed' : 'spanUsual', { a: roadDay(r.span.from, r.year), b: roadDay(r.span.to, r.year) }) : '';
+  const s = r.span.allYear ? t('spanAll') : r.span.from ? t(r.guess ? 'spanGuess' : r.fixed ? 'spanFixed' : 'spanUsual', { a: roadDay(r.span.from, r.year), b: roadDay(r.span.to, r.year) }) : '';
   return `${r.stretch ? `<span>${esc(content(r.stretch))}</span>` : ''}${s ? `<span>${esc(r.open ? t('spanOpen') : t(r.kind === 'limited' ? 'whenLimited' : 'whenShut', { s }))}</span>` : ''}
     <span>${esc(content(r.how))}</span>${r.note ? `<span class="dim" lang="en">${esc(r.note)}</span>` : ''}${unreadNote(r)}<span>${outLink(r.url, t('moreInfo'))}</span>`;
 }
@@ -900,7 +901,7 @@ function parkHtml(id) {
     html += section('viewpoints', g.viewpoints.length, rows(g.viewpoints, v => `${goTo(v, guideName(v.name))}<span>${esc(content(v.note))}</span>${viewFacts(v)}`));
   }
   if (camps.length) html += section('camps', camps.length, rows(camps, c => goTo(c, c.name) + campHtml(c)) + (US_CAMPS.parks[id] === all ? sourceHtml({ checked: US_CAMPS.checked, sources: [{ title: US_CAMPS.source, url: US_CAMPS.url }] }) + `<p class="hint">${esc(t('campSource'))}</p>` : ''));
-  return `${html}</div>${g ? sourceHtml(g) : ''}${g?.access ? `<p class="hint">${esc(t('olderData'))}</p>` : ''}`;
+  return `${html}</div>${g ? sourceHtml(g) : ''}${g?.access && !POIS[id].estimated ? `<p class="hint">${esc(t('olderData'))}</p>` : ''}`;
 }
 
 // ---------------------------------------------------------------- entrance fees and annual passes
@@ -1033,7 +1034,7 @@ function poiCard(id) {
   const notice = DATA.NOTICES?.[id];
   let body = notice ? `<div class="cut"><h3>${esc(t('notice'))}</h3><p>${esc(content(notice.text))}</p>${sourceHtml(notice)}</div>` : '';
   body += `<p>${esc(content(p.summary))}</p>${stayHtml(DATA.STAYS.stops[id], id)}${weatherHtml(id)}${passHtml(id)}${parkHtml(id)}`;
-  body += `<h3>${esc(t('truth'))}</h3><p><b>${esc(content(noEmoji(p.truth.badge)))}</b><br>${esc(content(p.truth.fact))}</p>`;
+  body += `<h3>${esc(t('truth'))}</h3><p><b>${esc(content(noEmoji(p.truth.badge)))}</b><br>${esc(content(p.truth.fact))}</p>${p.estimated ? `<p class="hint">${esc(t('safetyGuessNote'))}</p>` : ''}`;
   body += factsHtml(p);
   if (micro) {
     body += `<div class="row-between"><h3>${esc(t('zonesTitle'))}</h3><button type="button" class="link" data-card="fly">${esc(t('viewZones'))}</button></div>
@@ -1045,7 +1046,7 @@ function poiCard(id) {
   body += socialHtml(socialTags(p)) + noteHtml(sights.some(a => a.sources) || GUIDES[id]);
 
   const isOrigin = id === state.origin, on = order.has(id);
-  const sub = `<span>${esc(placeLine(p))}</span><span>${esc(t(p.type === 'city' ? 'typeCity' : 'typePark'))}</span><span>${esc(t('safetyScore'))} ${score(p.safety)}</span>`;
+  const sub = `<span>${esc(placeLine(p))}</span><span>${esc(t(p.type === 'city' ? 'typeCity' : 'typePark'))}</span><span>${esc(t(p.estimated ? 'safetyGuess' : 'safetyScore'))} ${score(p.safety)}</span>`;
   const foot = isOrigin ? `<p>${esc(t('isOrigin'))}</p>`
     : (id === state.end ? `<button type="button" data-card="loop">${esc(t('makeLoop'))}</button>`
       : `<button type="button" data-card="toggle"${on ? '' : ' class="primary"'}>${esc(t(on ? 'removeStop' : 'addStop'))}</button>`) +

@@ -214,5 +214,99 @@
   "Zion Canyon Scenic Drive": {"match": "^Zion Canyon Scenic Drive"},
   "Zion Canyon Scenic Drive (year-end holidays)": {"match": "^Zion Canyon Scenic Drive"},
   "Kolob Terrace Road": {"match": "^(Kolob Terrace|Lava Point) Road", "box": [37.38, -113.2, 37.5, -113.0]}
+ },
+ "adirondacks": {
+  "Whiteface Veterans' Memorial Highway": {"match": "^Whiteface Mountain Veterans"},
+  "Adirondack Loj Road": {"match": "^Adirondack Loj Road", "box": [44.18, -73.98, 44.2, -73.95]}
+ },
+ "baxter": {
+  "Park Tote Road": {"match": "^Park Tote Road"},
+  "Roaring Brook Road": {"match": "^Roaring Brook Road"}
+ },
+ "blackwater": {
+  "19 號林道 Forest Road 19（西段整修）": {"match": "^Dolly Sods Road .*FS 19"},
+  "75 號與 19 號林道 Forest Roads 75 and 19（冬季）": {"match": "FS (19|75)$"}
+ },
+ "bruce": {
+  "Cyprus Lake Road": {"match": "^Cyprus Lake Road"},
+  "Emmett Lake Road": {"match": "^Emmett Lake Road"},
+  "Little Cove Road": {"match": "^Little Cove Road"},
+  "Dorcas Bay Road": {"match": "^Dorcas Bay Road"}
+ },
+ "capecod": {
+  "Coast Guard Beach": {"match": "^Doane Road ", "box": [41.8436, -69.9584, 41.8465, -69.947]},
+  "Marconi Beach": {"match": "^Marconi Beach Road", "box": [41.889, -69.9676, 41.892, -69.963]},
+  "Head of the Meadow Beach": {"match": "^Head of the Meadow Road", "box": [42.047, -70.09, 42.052, -70.075]}
+ },
+ "delawaregap": {
+  "河濱路 River Road（賓州）": {"match": "^River Road ", "box": [41.0119, -75.111, 41.0785, -75.014]},
+  "老礦路 Old Mine Road（中段）": {"match": "^Old Mine Road", "box": [41.03, -75.06, 41.0745, -74.95]},
+  "老礦路 Old Mine Road（北段）": {"match": "^Old Mine Road", "box": [41.228, -74.88, 41.31, -74.79]},
+  "Old Mine Road（Van Campens Glen）": {"match": "^Old Mine Road", "box": [41.05, -75.02, 41.062, -74.99]},
+  "Dingmans Falls Road": {"match": "^Dingmans Falls Road \\| $"},
+  "National Park Drive": {"match": "^National Park Drive"}
+ },
+ "kejimkujik": {
+  "Main Parkway": {"match": "^Main Parkway"},
+  "Big Dam Road": {"match": "^Big Dam Road"}
+ },
+ "kouchibouguac": {
+  "South Kouchibouguac Campground Road": {"match": "^South Kouchibouguac Campground"}
+ },
+ "letchworth": {
+  "Park Road": {"match": "^Park Road", "box": [42.6005, -78.06, 42.6936, -77.93]},
+  "Portageville Entrance": {"match": "^Park Road", "box": [42.569, -78.06, 42.5795, -78.04]},
+  "East Park Road": {"match": "^East Park Road"}
+ },
+ "mauricie": {
+  "Parkway": {"path": [[46.7671, -72.8368], [46.7653, -72.9555], [46.7579, -73.0321], [46.7287, -73.058], [46.6891, -73.0352], [46.6508, -72.9715]]}
+ },
+ "outerbanks": {
+  "12 號公路 NC-12（風暴封路）": {"match": "NC 12$", "box": [35.1, -76.0, 35.775, -75.4]},
+  "ORV Ramps 23, 34, 68": {"match": "^Ramp (23|34|68) "}
+ },
+ "cumberlandgap": {
+  "Pinnacle Road": {"path": [[36.6045, -83.6975], [36.60528, -83.66716]]}
+ },
+ "redriver": {
+  "納達隧道 Nada Tunnel（KY 77）": {"match": "^Nada Tunnel \\|"},
+  "Tunnel Ridge Road": {"match": "^Tunnel Ridge Road .*FS 39$", "box": [37.8, -83.69, 37.83, -83.6575]},
+  "Chimney Top Road": {"match": "^Chimney Top R"},
+  "Rock Bridge Road": {"match": "^Rock Bridge Road"},
+  "印第安溪森林路 Indian Creek（FR 9、9A、9B）": {"match": "^(East Fork )?Indian Creek Road"}
+ },
+ "assateague": {
+  "Wildlife Loop": {"match": "^Wildlife Drive"},
+  "Beach Road": {"match": "^(Beach Road|Service Road)"}
+ },
+ "forillon": {
+  "North and South Area roads": {"match": "^(Chemin du Cap-Bon-Ami|Boulevard de Grande-Grève)"}
+ },
+ "okefenokee": {
+  "DRIVE": {"path": [[30.7384, -82.1414], [30.7085, -82.1459], [30.7118, -82.1542]]}
+ },
+ "canaveral": {
+  "普拉亞林達海灘路北段 Playalinda Beach Road": {"match": "^Playalinda Road", "box": [28.676, -80.68, 28.71, -80.62]},
+  "普拉亞林達海灘路（發射日）Playalinda Beach Road": {"path": [[28.645, -80.6834], [28.6524, -80.6303]]},
+  "Black Point Wildlife Drive": {"match": "^Black Point Wildlife Drive"}
+ },
+ "picturedrocks": {
+  "County Road H-58": {"path": [[46.5271, -86.2231], [46.6241, -86.21], [46.6481, -86.1965], [46.6636, -86.1662], [46.6338, -86.1189], [46.6708, -85.9849]]},
+  "Miners Castle Road": {"match": "^Miners Castle Road"},
+  "Miners Falls Road": {"match": "^Miners Falls Road"},
+  "Chapel Road": {"match": "^Chapel Road"},
+  "Little Beaver Lake Road": {"match": "^Little Beaver Lake Road"}
+ },
+ "mackinac": {
+  "M-185 Lake Shore Boulevard": {"match": "M 185$"}
+ },
+ "apostleislands": {
+  "Meyers Beach": {"match": "^Meyers Beach Road"}
+ },
+ "sleepingbear": {
+  "Pierce Stocking Scenic Drive": {"match": "^Pierce Stocking"}
+ },
+ "gulfislands": {
+  "Johnson Beach Road": {"match": "^Johnson Beach Road"}
  }
 }

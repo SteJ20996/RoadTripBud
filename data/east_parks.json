@@ -1,0 +1,1473 @@
+{
+ "note": "Eastern parks added after the original catalogue, researched mainly from the parks' own sites. The safety score is worked out in tools/add_stops.mjs. See README.",
+ "checked": "2026-12-23",
+ "stops": {
+  "capecod": {
+   "name": "鱈魚角國家海岸 Cape Cod",
+   "state": "MA",
+   "lat": 41.83724,
+   "lon": -69.97279,
+   "summary": "大西洋側的沙灘、沙崖、鹽沼與燈塔，沿 US-6 從 Eastham 排到 Provincetown",
+   "hours": "園區全年開放；Salt Pond 遊客中心每日 9:00–16:30，夏季到 17:00",
+   "cutoff": "Marconi 與 Head of the Meadow 海灘禁停 RV；Nauset Light 限長 20 呎（6.1 公尺）",
+   "reserve": "無需預約，海灘停車先到先停",
+   "resUrl": "https://www.nps.gov/caco/planyourvisit/conditions.htm",
+   "truth": {
+    "badge": "海灘停車先看車長",
+    "fact": "夏季 Coast Guard 海灘停車場只給 Eastham 居民與身障證，其他人停 Little Creek 搭接駁車。"
+   },
+   "i18n": {
+    "ko": "케이프코드 국립해안",
+    "ja": "ケープコッド国定海岸",
+    "fr": "Cap Cod",
+    "es": "Cape Cod"
+   },
+   "sources": [
+    {
+     "title": "Cape Cod National Seashore 2026 Visitor Guide (NPS)",
+     "url": "https://home.nps.gov/caco/learn/news/upload/2026_VISITOR_GUIDE_508.pdf"
+    },
+    {
+     "title": "Fees & Passes (NPS)",
+     "url": "https://www.nps.gov/caco/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Current Conditions, updated 2026-12-04 (NPS)",
+     "url": "https://www.nps.gov/caco/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "Coast Guard Beach - Eastham (NPS)",
+     "url": "https://www.nps.gov/caco/planyourvisit/coast-guard-beach-eastham.htm"
+    }
+   ]
+  },
+  "adirondacks": {
+   "name": "阿第倫達克公園 Adirondacks",
+   "state": "NY",
+   "lat": 44.4025,
+   "lon": -73.8823,
+   "summary": "紐約州最高的群山，可以開車接近 Whiteface 山頂，也可以走高峰區步道",
+   "hours": "園區全年開放；Whiteface 山頂公路 2026 年為 5/15–10/12，每日 8:45–17:30",
+   "cutoff": "AMR 步道 5/1–10/31 沒預約不能進；Adirondack Loj 停車場禁止 RV 與巴士",
+   "reserve": "必須預約（AMR 停車）；山頂公路現場買票",
+   "resUrl": "https://dec.ny.gov/places/adirondack-mountain-reserve-conservation-easement-tract",
+   "truth": {
+    "badge": "山頂公路只開暖季",
+    "fact": "山頂公路收費站後約 5 英里（8 公里）山路；當地旅遊局請大家把拖車留在營地。"
+   },
+   "i18n": {
+    "ko": "애디론댁 공원",
+    "ja": "アディロンダック公園",
+    "fr": "Adirondacks",
+    "es": "Adirondacks"
+   },
+   "sources": [
+    {
+     "title": "Adirondack Mountain Reserve Conservation Easement Tract (NYSDEC)",
+     "url": "https://dec.ny.gov/places/adirondack-mountain-reserve-conservation-easement-tract"
+    },
+    {
+     "title": "Backcountry Information for the Adirondack Park, 2026-12-17 (NYSDEC)",
+     "url": "https://dec.ny.gov/things-to-do/hiking/adirondack-backcountry/backcountry-information-for-adirondack-park"
+    },
+    {
+     "title": "Hiker Parking at Heart Lake (ADK)",
+     "url": "https://adk.org/hiker-parking-at-heart-lake/"
+    },
+    {
+     "title": "Make a Day of the Whiteface Veterans' Memorial Highway",
+     "url": "https://whitefaceregion.com/story/2022/make-a-day-of-the-whiteface-memorial-highway"
+    }
+   ]
+  },
+  "letchworth": {
+   "name": "萊奇沃斯州立公園 Letchworth",
+   "state": "NY",
+   "lat": 42.60106,
+   "lon": -78.03719,
+   "summary": "峽谷最深 600 呎（183 公尺），三座大瀑布，沿公園路開車就看得到",
+   "hours": "全年每日 6:00–23:00；自然中心每日 10:00–17:00",
+   "cutoff": "冬季 Portageville 南口與 Perry 到 Castile 的公園路關閉，要改走 Castile 口",
+   "reserve": "無需預約；露營建議預約",
+   "resUrl": "https://parks.ny.gov/visit/state-parks/letchworth-state-park",
+   "truth": {
+    "badge": "開車就能看大瀑布",
+    "fact": "營地在蓋新淋浴間：2027 年部分營區 5/21 開，其餘暫定 7/2 才開。"
+   },
+   "i18n": {
+    "ko": "레치워스 주립공원",
+    "ja": "レッチワース州立公園"
+   },
+   "sources": [
+    {
+     "title": "Letchworth State Park (NYS Parks)",
+     "url": "https://parks.ny.gov/visit/state-parks/letchworth-state-park"
+    },
+    {
+     "title": "Letchworth South Trail Map, Oct 2026",
+     "url": "https://parks.ny.gov/sites/default/files/2026-10/Letchworth_South_TrailMap.pdf"
+    },
+    {
+     "title": "Letchworth North Trail Map, Oct 2026",
+     "url": "https://parks.ny.gov/sites/default/files/2026-10/Letchworth_North_TrailMap_0.pdf"
+    },
+    {
+     "title": "2026 Letchworth / Darien Lakes / Hamlin Beach / Lakeside Camping Brochure",
+     "url": "https://parks.ny.gov/sites/default/files/2026-02/2026%20Letchworth%20Camping%20Brochure.pdf"
+    }
+   ]
+  },
+  "watkinsglen": {
+   "name": "沃特金斯峽谷與五指湖 Watkins Glen & Finger Lakes",
+   "state": "NY",
+   "lat": 42.37592,
+   "lon": -76.8711,
+   "summary": "約 1 英里（1.6 公里）的峽谷步道，沿路經過 19 座瀑布，有一座可走到後面",
+   "hours": "全年日出到日落；峽谷步道 2027 年 5 月中下旬重開，約 10 月中下旬再關",
+   "cutoff": "峽谷步道冬季全關，11 月到 5 月看不到谷內瀑布；RV 要停 106 S. Franklin St.",
+   "reserve": "無需預約；露營建議預約",
+   "resUrl": "https://parks.ny.gov/visit/state-parks/watkins-glen-state-park",
+   "truth": {
+    "badge": "5 月下旬後再來",
+    "fact": "接駁車連三個入口，每人單程 6 美元；2027 年 5/22 起週末、6/26 起每日行駛。"
+   },
+   "i18n": {
+    "ko": "왓킨스 글렌과 핑거레이크스",
+    "ja": "ワトキンズ・グレンとフィンガーレイクス",
+    "fr": "Watkins Glen et Finger Lakes",
+    "es": "Watkins Glen y Finger Lakes"
+   },
+   "sources": [
+    {
+     "title": "Watkins Glen State Park (NYS Parks)",
+     "url": "https://parks.ny.gov/visit/state-parks/watkins-glen-state-park"
+    },
+    {
+     "title": "Watkins Glen State Park Trail Map",
+     "url": "https://parks.ny.gov/documents/parks/WatkinsGlenWatkinsGlenTrailMap.pdf"
+    },
+    {
+     "title": "Completion of Watkins Glen State Park's Sentry Bridge (NYS Parks)",
+     "url": "https://parks.ny.gov/news/press-releases/new-york-state-parks-announces-completion-watkins-glen-state-parks-sentry"
+    },
+    {
+     "title": "Taughannock Falls State Park (NYS Parks)",
+     "url": "https://parks.ny.gov/visit/state-parks/taughannock-falls-state-park"
+    }
+   ]
+  },
+  "baxter": {
+   "name": "巴克斯特州立公園 Baxter & Katahdin",
+   "state": "ME",
+   "lat": 45.82804,
+   "lon": -68.88988,
+   "summary": "緬因州最高峰 Katahdin 與大片原始林，沒水電、沒商店，路是碎石路",
+   "hours": "夏季每日 6:00–22:00；全部道路 12 月起不通車，營地多在 5/15–10/15 開",
+   "cutoff": "高 9、寬 7、長 22 呎（2.74、2.13、6.7 公尺）以上的車禁入；登山停車要訂，7 點前到",
+   "reserve": "必須預約（Katahdin 登山口停車，6–10 月）",
+   "resUrl": "https://baxterstatepark.org/general-info/#reserve",
+   "truth": {
+    "badge": "大型 RV 進不去",
+    "fact": "園內沒有飲用水、淋浴、商店，水都要自己處理；摩托車與寵物都不能進園。"
+   },
+   "i18n": {
+    "ko": "백스터 주립공원",
+    "ja": "バクスター州立公園",
+    "fr": "Baxter et Katahdin",
+    "es": "Baxter y Katahdin"
+   },
+   "sources": [
+    {
+     "title": "General Info - Baxter State Park",
+     "url": "https://baxterstatepark.org/general-info/"
+    },
+    {
+     "title": "Baxter State Park Rules and Regulations",
+     "url": "https://baxterstatepark.org/wp-content/uploads/2024/03/Chapter-1-Rules-and-Regs-2024.docx.pdf"
+    },
+    {
+     "title": "Camping (summer) - Baxter State Park",
+     "url": "https://baxterstatepark.org/camp-summer/"
+    },
+    {
+     "title": "All Park roads are closed to vehicular traffic for the season (2026-12-09)",
+     "url": "https://baxterstatepark.org/2026/12/09/all-park-roads-are-closed-to-vehicular-traffic-for-the-season/"
+    }
+   ]
+  },
+  "franconia": {
+   "name": "弗蘭科尼亞隘口 Franconia Notch",
+   "state": "NH",
+   "lat": 44.09712,
+   "lon": -71.67979,
+   "summary": "I-93 穿過的山谷，8 英里（13 公里）內有 Flume 峽谷、壺穴與湖",
+   "hours": "公園全年開放；Flume 峽谷約 5 月到 10 月中，2026 年 5/8 開，2027 年未公布",
+   "cutoff": "Flume 峽谷要訂時段，過時不保證入場；Cannon 空中纜車已停駛",
+   "reserve": "建議預約（Flume 峽谷入場時段）",
+   "resUrl": "https://www.nhstateparks.org/find-parks-trails/flume-gorge",
+   "truth": {
+    "badge": "纜車已停，看 Flume",
+    "fact": "Cannon 空中纜車 2025-10-26 後退役拆換，沒有公布重開日期，2027 年別排進行程。"
+   },
+   "i18n": {
+    "ko": "프랑코니아 노치",
+    "ja": "フランコニア・ノッチ"
+   },
+   "sources": [
+    {
+     "title": "Franconia Notch State Park (NH State Parks)",
+     "url": "https://www.nhstateparks.org/find-parks-trails/franconia-notch-state-park"
+    },
+    {
+     "title": "Flume Gorge (NH State Parks)",
+     "url": "https://www.nhstateparks.org/find-parks-trails/flume-gorge"
+    },
+    {
+     "title": "Cannon Mountain Aerial Tramway",
+     "url": "https://www.cannonmt.com/things-to-do/attractions/tram"
+    },
+    {
+     "title": "Hiking & Hiker Parking (Cannon Mountain)",
+     "url": "https://www.cannonmt.com/attractions/hiking-hiker-parking"
+    }
+   ]
+  },
+  "delawaregap": {
+   "name": "德拉瓦水峽 Delaware Water Gap",
+   "state": "PA",
+   "lat": 40.9702,
+   "lon": -75.1282,
+   "summary": "德拉瓦河切穿山脊的峽口，兩岸有瀑布、河灘和 19 世紀村落，賓州與紐澤西州各一條縱貫路。",
+   "hours": "出入口全天開放；河灘與多數景點 6:00–20:00 或日出到日落；多數設施 6 月到 10 月中開放（2022 年手冊）",
+   "cutoff": "Dingmans Falls 整區封閉，行人單車也不能進，無重開日；冬季第一場大雪後，River Road 與部分 Old Mine Road 封閉",
+   "reserve": "無需預約",
+   "resUrl": "https://www.nps.gov/dewa/planyourvisit/conditions.htm",
+   "truth": {
+    "badge": "丁曼斯瀑布整區封閉中",
+    "fact": "熱門停車場在週末和假日常在早上 9 點前停滿；5 到 10 月的 9:00–15:00 人最多。"
+   },
+   "i18n": {
+    "ko": "델라웨어 워터갭",
+    "ja": "デラウェア・ウォーター・ギャップ"
+   },
+   "sources": [
+    {
+     "title": "Current Conditions - Delaware Water Gap NRA",
+     "url": "https://www.nps.gov/dewa/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "Fees & Passes - Delaware Water Gap NRA",
+     "url": "https://www.nps.gov/dewa/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Winter Services 2025-26",
+     "url": "https://www.nps.gov/dewa/learn/news/winterservices2026.htm"
+    },
+    {
+     "title": "Guide to the Gap 2022",
+     "url": "https://www.nps.gov/dewa/learn/news/upload/Guide-to-Gap-2022-Final-508-Compliant-Reduced-File-Size.pdf"
+    }
+   ]
+  },
+  "gettysburg": {
+   "name": "蓋茨堡國家軍事公園 Gettysburg",
+   "state": "PA",
+   "lat": 39.81021,
+   "lon": -77.22392,
+   "summary": "1863 年南北戰爭關鍵戰場。先看博物館與環形畫，再沿 16 站自駕路線走一圈。",
+   "hours": "戰場、道路與國家公墓：日出前 30 分到日落後 30 分，每天開放。遊客中心時間官網沒列，出發前查",
+   "cutoff": "執照導遊隨車團至少 3 天前預約；11 月中紀念活動會封部分自駕路線（2026 年為 11/14、11/19）",
+   "reserve": "無需預約；建議預約（執照導遊，至少 3 天前）",
+   "resUrl": "https://www.nps.gov/gett/planyourvisit/fees.htm",
+   "truth": {
+    "badge": "戰場免費，博物館收費",
+    "fact": "RV 停遊客中心 C 區（56 格大型車位）；Little Round Top 只有 7 格大型車位，Devil's Den 一格都沒有。"
+   },
+   "i18n": {
+    "ko": "게티즈버그 국립군사공원",
+    "ja": "ゲティスバーグ国立軍事公園"
+   },
+   "sources": [
+    {
+     "title": "Directions & Parking - Gettysburg NMP",
+     "url": "https://www.nps.gov/gett/planyourvisit/directions.htm"
+    },
+    {
+     "title": "Fees & Passes - Gettysburg NMP",
+     "url": "https://www.nps.gov/gett/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Operating Hours & Seasons",
+     "url": "https://www.nps.gov/gett/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Auto Tour of Gettysburg",
+     "url": "https://www.nps.gov/tours/view.htm?id=FEA56ACE-C373-F78E-5A3491D9146E882B"
+    }
+   ]
+  },
+  "assateague": {
+   "name": "阿薩蒂格島國家海岸 Assateague Island",
+   "state": "MD",
+   "lat": 38.2476,
+   "lon": -75.1545,
+   "summary": "野馬自由走動的大西洋沙洲島。馬里蘭、維吉尼亞各一個入口，島上道路不相通。",
+   "hours": "馬里蘭側全年 24 小時；維吉尼亞側依月份：11 月–3 月上旬 6–18 點，5–9 月 5–22 點。馬里蘭遊客中心 9–16 點",
+   "cutoff": "維吉尼亞側冬季 18 點關門，關門前要離開；換另一端得繞回本土。夏季週末 11–14 點常要排隊進場",
+   "reserve": "無需預約；必須預約（3/15–11/15 露營）",
+   "resUrl": "https://www.nps.gov/asis/planyourvisit/fees.htm",
+   "truth": {
+    "badge": "兩個入口，島上不通",
+    "fact": "維吉尼亞側海灘將北移 2.5 英里（約 4 公里），最快 2027 春啟用，約 961 個車位，另有 RV 位；啟用前舊海灘照開。"
+   },
+   "i18n": {
+    "ko": "애서티그섬 국립해안",
+    "ja": "アサティーグ島国定海岸",
+    "fr": "Île d’Assateague",
+    "es": "Isla Assateague"
+   },
+   "sources": [
+    {
+     "title": "Operating Hours & Seasons - Assateague Island NS",
+     "url": "https://www.nps.gov/asis/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Fees & Passes - Assateague Island NS",
+     "url": "https://www.nps.gov/asis/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Safety - Assateague Island NS",
+     "url": "https://www.nps.gov/asis/planyourvisit/safety.htm"
+    },
+    {
+     "title": "Over Sand Vehicle Zone",
+     "url": "https://www.nps.gov/asis/planyourvisit/osv.htm"
+    }
+   ]
+  },
+  "harpersferry": {
+   "name": "哈珀斯費里 Harpers Ferry",
+   "state": "WV",
+   "lat": 39.31667,
+   "lon": -77.75639,
+   "summary": "兩河交會處的 19 世紀老鎮，1859 年約翰．布朗起義就在這裡。停遊客中心搭接駁進城。",
+   "hours": "遊客中心與博物館 9:00–17:00；步道與停車場日出前 30 分到日落後 30 分；感恩節、12/25、1/1 休",
+   "cutoff": "接駁車末班 17:30 離開下城（到 2027/3/14；2026 年夏令時間為 19:00），錯過要走 1.6 英里回停車場",
+   "reserve": "無需預約",
+   "resUrl": "https://www.nps.gov/hafe/planyourvisit/gettingaround.htm",
+   "truth": {
+    "badge": "停遊客中心搭接駁",
+    "fact": "下城街道窄，比一般家用車大的車很難走；遊客中心有約 1,000 格停車位，其中 35 格大型車位。"
+   },
+   "i18n": {
+    "ko": "하퍼스 페리",
+    "ja": "ハーパーズ・フェリー"
+   },
+   "sources": [
+    {
+     "title": "Operating Hours & Seasons - Harpers Ferry NHP",
+     "url": "https://www.nps.gov/hafe/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Getting Around - Harpers Ferry NHP",
+     "url": "https://www.nps.gov/hafe/planyourvisit/gettingaround.htm"
+    },
+    {
+     "title": "Fees & Passes - Harpers Ferry NHP",
+     "url": "https://www.nps.gov/hafe/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Parking - Harpers Ferry NHP",
+     "url": "https://www.nps.gov/hafe/planyourvisit/parking.htm"
+    }
+   ]
+  },
+  "blackwater": {
+   "name": "黑水瀑布與迦南谷 Blackwater Falls",
+   "state": "WV",
+   "lat": 39.1105,
+   "lon": -79.49592,
+   "summary": "琥珀色瀑布、高原荒野和直立石壁一次看齊；四個景點分散，各要開車。",
+   "hours": "黑水瀑布、迦南谷兩座州立公園 6:00–22:00。塞內卡岩遊客中心 2025 年為 5/19–9/1，2027 年未公布",
+   "cutoff": "Dolly Sods 的林道每年約 1 月到 4 月中關閘門；從 Davis 直通的 FR 19 正在整修，公告封到 2027/6/15，要改走 Jordan Run Road",
+   "reserve": "無需預約；建議預約（營地）",
+   "resUrl": "https://wvstateparks.com/parks/blackwater-falls-state-park/lodging/camping-at-blackwater-falls/",
+   "truth": {
+    "badge": "Dolly Sods 要繞路",
+    "fact": "主瀑布木棧道有 200 多階；不想爬就走 Gentle Trail，0.25 英里（約 0.4 公里）鋪面路到觀景台。"
+   },
+   "i18n": {
+    "ko": "블랙워터 폭포 주립공원",
+    "ja": "ブラックウォーター・フォールズ州立公園"
+   },
+   "sources": [
+    {
+     "title": "Blackwater Falls State Park",
+     "url": "https://wvstateparks.com/parks/blackwater-falls-state-park/"
+    },
+    {
+     "title": "Blackwater Falls State Park Trails",
+     "url": "https://wvstateparks.com/parks/blackwater-falls-state-park/trails/"
+    },
+    {
+     "title": "Camping at Blackwater Falls",
+     "url": "https://wvstateparks.com/parks/blackwater-falls-state-park/lodging/camping-at-blackwater-falls/"
+    },
+    {
+     "title": "Camping - Canaan Valley Resort",
+     "url": "https://www.canaanresort.com/stay/camping"
+    }
+   ]
+  },
+  "outerbanks": {
+   "name": "外灘群島與哈特拉斯角 Outer Banks",
+   "state": "NC",
+   "lat": 35.90435,
+   "lon": -75.59761,
+   "summary": "沿 NC-12 往南串起的沙洲列島，有燈塔、長沙灘和汽車渡輪；北邊是萊特兄弟首飛地。",
+   "hours": "國家海岸全年開放；兩座燈塔的戶外園區可進，登塔另看季節。萊特兄弟紀念園區 9:00–17:00，12/25 休",
+   "cutoff": "NC-12 遇風暴會淹水封路，2026 年秋季封了 3 次；哈特拉斯渡輪不能預約，12 月曾因淤沙停航 19 天",
+   "reserve": "無需預約；必須預約（從本土直達的兩條渡輪）",
+   "resUrl": "https://www.nps.gov/caha/planyourvisit/conditions.htm",
+   "truth": {
+    "badge": "出發前先查 NC-12",
+    "fact": "2027/1/1 起哈特拉斯—奧克拉科克渡輪開始收費，標準車單程 10 美元；先到先上，至少提早 15 分鐘到。"
+   },
+   "i18n": {
+    "ko": "아우터뱅크스",
+    "ja": "アウターバンクス"
+   },
+   "sources": [
+    {
+     "title": "Current Conditions - Cape Hatteras NS",
+     "url": "https://www.nps.gov/caha/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "Lighthouse Climbs - Cape Hatteras NS",
+     "url": "https://www.nps.gov/caha/planyourvisit/lighthouseclimbs.htm"
+    },
+    {
+     "title": "Fees & Passes - Cape Hatteras NS",
+     "url": "https://www.nps.gov/caha/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Fees & Passes - Wright Brothers NMem",
+     "url": "https://www.nps.gov/wrbr/planyourvisit/fees.htm"
+    }
+   ]
+  },
+  "cumberlandgap": {
+   "name": "坎伯蘭岬口 Cumberland Gap",
+   "state": "KY",
+   "lat": 36.6026,
+   "lon": -83.6954,
+   "summary": "拓荒者翻過阿帕拉契山的隘口，在三州交界；開車上 Pinnacle 觀景台可俯瞰山谷",
+   "hours": "遊客中心每日 9:00–16:00，感恩節、聖誕節、元旦休；戶外園區每日開放",
+   "cutoff": "車長 20 呎（6.1 公尺）以上或拖拖車，不能上 Pinnacle Road；洞穴導覽前一天中午前要訂",
+   "reserve": "建議預約（Gap Cave 洞穴導覽，可提前一個月）",
+   "resUrl": "https://www.nps.gov/cuga/planyourvisit/gap-cave-tours.htm",
+   "truth": {
+    "badge": "免門票，RV 上不了觀景台",
+    "fact": "RV 上不去；有人手時園方可安排接駁車到觀景台，每人 5 美元，先打 606-248-2817 問。"
+   },
+   "i18n": {
+    "ko": "컴벌랜드 갭",
+    "ja": "カンバーランド・ギャップ"
+   },
+   "sources": [
+    {
+     "title": "Operating Hours - Cumberland Gap National Historical Park",
+     "url": "https://www.nps.gov/cuga/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Superintendent's Compendium - Cumberland Gap",
+     "url": "https://www.nps.gov/cuga/learn/management/compendium.htm"
+    },
+    {
+     "title": "Traffic & Travel Tips - Cumberland Gap",
+     "url": "https://www.nps.gov/cuga/planyourvisit/trafficandtraveltips.htm"
+    },
+    {
+     "title": "Overlooks - Cumberland Gap",
+     "url": "https://www.nps.gov/cuga/planyourvisit/overlooks.htm"
+    }
+   ]
+  },
+  "redriver": {
+   "name": "紅河峽谷與天然橋 Red River Gorge",
+   "state": "KY",
+   "lat": 37.7757,
+   "lon": -83.6802,
+   "summary": "砂岩拱門與懸崖峽谷：州立公園看 Natural Bridge，國家森林裡開車看河谷",
+   "hours": "Gladie 遊客中心每日 10:00–17:00，聯邦假日休；步道全年開，部分道路冬天關",
+   "cutoff": "KY 77 的 Nada Tunnel 標示限高 12 呎（3.66 公尺）、單線；Skylift 只開 4 月初到 10 月底",
+   "reserve": "無需預約；露營要訂",
+   "resUrl": "https://parks.ky.gov/explore/natural-bridge-state-resort-park-7796",
+   "truth": {
+    "badge": "高車別走 Nada 隧道",
+    "fact": "Nada Tunnel 長約 900 呎（274 公尺）、寬 12 呎（3.66 公尺），來車要互等；高車改走 KY 715。"
+   },
+   "i18n": {
+    "ko": "레드리버 협곡",
+    "ja": "レッドリバー渓谷"
+   },
+   "sources": [
+    {
+     "title": "Red River Gorge Corridor Study (Kentucky Transportation Cabinet, 2023)",
+     "url": "https://transportation.ky.gov/Planning/Planning%20Studies%20and%20Reports/RRG%20Study_20230719_Final.pdf"
+    },
+    {
+     "title": "Nada Tunnel closure and alternate routes (KYTC)",
+     "url": "https://content.govdelivery.com/accounts/KYTC/bulletins/3ea6b17"
+    },
+    {
+     "title": "Red River Gorge - Daniel Boone National Forest",
+     "url": "https://www.fs.usda.gov/r08/danielboone/recreation/red-river-gorge"
+    },
+    {
+     "title": "Winter Road Closures - Daniel Boone National Forest",
+     "url": "https://www.fs.usda.gov/r08/danielboone/alerts/red-river-gorge-indian-creek-winter-road-closures"
+    }
+   ]
+  },
+  "bigsouthfork": {
+   "name": "大南叉國家河流 Big South Fork",
+   "state": "TN",
+   "lat": 36.4882,
+   "lon": -84.697,
+   "summary": "坎伯蘭高原上的河谷：崖頂看台下車就到，也能走去看美東最大的砂岩拱",
+   "hours": "園區全年開；Bandy Creek 遊客中心每日 9:00–17:00（東岸時間），感恩節、聖誕節休",
+   "cutoff": "Blue Heron 解說中心只開陣亡將士紀念日週末到 10/31，週一、週二休；戶外礦村全年可看",
+   "reserve": "無需預約；露營、觀光火車要訂",
+   "resUrl": "https://www.nps.gov/biso/planyourvisit/index.htm",
+   "truth": {
+    "badge": "免門票，峽谷路陡",
+    "fact": "連拖車超過 40 呎（12.2 公尺）的車，園方建議從東側 Oneida 進；西側有連續髮夾彎。"
+   },
+   "i18n": {
+    "ko": "빅 사우스 포크",
+    "ja": "ビッグ・サウス・フォーク"
+   },
+   "sources": [
+    {
+     "title": "Visitor Centers - Big South Fork NRRA",
+     "url": "https://www.nps.gov/biso/planyourvisit/visitorcenters.htm"
+    },
+    {
+     "title": "Directions - Big South Fork NRRA",
+     "url": "https://www.nps.gov/biso/planyourvisit/directions.htm"
+    },
+    {
+     "title": "Your Safety - Big South Fork NRRA",
+     "url": "https://www.nps.gov/biso/planyourvisit/safety.htm"
+    },
+    {
+     "title": "Food Storage - Big South Fork NRRA",
+     "url": "https://www.nps.gov/biso/planyourvisit/foodstorage.htm"
+    }
+   ]
+  },
+  "tallulah": {
+   "name": "塔盧拉峽谷 Tallulah Gorge",
+   "state": "GA",
+   "lat": 34.73975,
+   "lon": -83.39523,
+   "summary": "深近 1,000 呎（305 公尺）的峽谷，沿崖邊看瀑布；下谷底要領當天許可",
+   "hours": "園區 8:00–天黑；Interpretive Center 遊客中心 8:00–17:00",
+   "cutoff": "谷底許可一天 100 張，只能當天現領，8、10、12 點準時講習，常一早發完；放水日不發",
+   "reserve": "無需預約；谷底許可不能預約，當天現領",
+   "resUrl": "https://gastateparks.org/TallulahGorge",
+   "truth": {
+    "badge": "下谷底要一早領許可",
+    "fact": "下谷底要走 1,000 多階；穿拖鞋、Crocs 不發許可，狗不能下，8 歲以下不建議。"
+   },
+   "i18n": {
+    "ko": "탈룰라 협곡",
+    "ja": "タルーラ渓谷"
+   },
+   "sources": [
+    {
+     "title": "Tallulah Gorge State Park - Georgia State Parks",
+     "url": "https://gastateparks.org/TallulahGorge"
+    },
+    {
+     "title": "Trails - Tallulah Gorge State Park",
+     "url": "https://gastateparks.org/TallulahGorge/Trails"
+    },
+    {
+     "title": "ParkPass - Georgia State Parks",
+     "url": "https://gastateparks.org/parkpass"
+    },
+    {
+     "title": "2027 Southeast Advanced Release Schedule - American Whitewater",
+     "url": "https://www.americanwhitewater.org/article/2027-southeast-advanced-release-schedule/"
+    }
+   ]
+  },
+  "okefenokee": {
+   "name": "奧克弗諾基沼澤 Okefenokee Swamp",
+   "state": "GA",
+   "lat": 30.73995,
+   "lon": -82.12706,
+   "summary": "北美最大的黑水沼澤：開車、走木棧道或搭船看短吻鱷，已列世界遺產",
+   "hours": "東門日出前 30 分開，3–10 月到 19:30、11–2 月到 17:30；西門州立公園 7:00–22:00",
+   "cutoff": "東門準時關門，船 18:00（11–2 月 16:00）前要上岸；西門 22:00 鎖門後進出都不行",
+   "reserve": "建議預約（遊船；西門只收 7 天內電話訂）",
+   "resUrl": "https://www.fws.gov/locations/okefenokee-national-wildlife-refuge/plan-your-visit",
+   "truth": {
+    "badge": "東西兩門相距一小時多",
+    "fact": "水位低，2026/12/8 公告多條水道和水上營台關閉；自己划船前先看保護區公告。"
+   },
+   "i18n": {
+    "ko": "오케페노키 습지",
+    "ja": "オケフェノキー湿地"
+   },
+   "sources": [
+    {
+     "title": "Okefenokee National Wildlife Refuge - U.S. Fish & Wildlife Service",
+     "url": "https://www.fws.gov/refuge/okefenokee"
+    },
+    {
+     "title": "Plan Your Visit - Okefenokee NWR",
+     "url": "https://www.fws.gov/locations/okefenokee-national-wildlife-refuge/plan-your-visit"
+    },
+    {
+     "title": "Auto tour - Okefenokee NWR",
+     "url": "https://www.fws.gov/locations/okefenokee-national-wildlife-refuge/auto-tour"
+    },
+    {
+     "title": "Hiking - Okefenokee NWR",
+     "url": "https://www.fws.gov/locations/okefenokee-national-wildlife-refuge/hiking"
+    }
+   ]
+  },
+  "cumberlandisland": {
+   "name": "坎伯蘭島國家海岸 Cumberland Island",
+   "state": "GA",
+   "lat": 30.7203,
+   "lon": -81.5494,
+   "summary": "這裡是本土碼頭；島上沒有橋，搭 45 分鐘渡輪去看野馬、豪宅廢墟和無人海灘",
+   "hours": "本土遊客中心每日 8:00–16:00，12/25 休；渡輪 3–11 月每天，12–2 月週四到週一",
+   "cutoff": "去程只有 9:00、11:45；回程末班 16:45；開船前 30 分鐘沒報到就取消",
+   "reserve": "建議預約（渡輪位子少，6 個月前開放）",
+   "resUrl": "https://www.cumberlandislandferry.com/ferry-schedule/",
+   "truth": {
+    "badge": "只能搭船，車留岸上",
+    "fact": "每人先付 15 美元入園費，不收現金；自備水壺、食物、防蟲液、防曬和垃圾袋。"
+   },
+   "i18n": {
+    "ko": "컴벌랜드섬 국립해안",
+    "ja": "カンバーランド島国定海岸"
+   },
+   "byBoat": true,
+   "sources": [
+    {
+     "title": "Ferry Schedule - Cumberland Island Ferry",
+     "url": "https://www.cumberlandislandferry.com/ferry-schedule/"
+    },
+    {
+     "title": "Fees & Passes - Cumberland Island National Seashore",
+     "url": "https://www.nps.gov/cuis/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Directions - Cumberland Island National Seashore",
+     "url": "https://www.nps.gov/cuis/planyourvisit/directions.htm"
+    },
+    {
+     "title": "Be Ready - Cumberland Island National Seashore",
+     "url": "https://www.nps.gov/cuis/planyourvisit/be-ready.htm"
+    }
+   ]
+  },
+  "biscayne": {
+   "name": "比斯坎國家公園 Biscayne",
+   "state": "FL",
+   "lat": 25.46447,
+   "lon": -80.33476,
+   "summary": "公園 95% 是水域，開車只能到 Dante Fascell 遊客中心，島與珊瑚礁要搭船",
+   "hours": "遊客中心每日 9:00–17:00；Convoy Point 園區與步道 7:00–17:30",
+   "cutoff": "出海要另訂遊船，從遊客中心出發的航班一天只有兩班（9:30、13:30）；17:30 清場關園",
+   "reserve": "入園無需預約；建議預約遊船",
+   "resUrl": "https://www.nps.gov/bisc/planyourvisit/guidedtours.htm",
+   "truth": {
+    "badge": "沒訂船只看得到岸邊",
+    "fact": "Boca Chita 島遊船另有一班從 Coconut Grove 的 Dinner Key Marina 開，不是遊客中心，訂票先看碼頭。"
+   },
+   "i18n": {
+    "ko": "비스케인 국립공원",
+    "ja": "ビスケーン国立公園"
+   },
+   "sources": [
+    {
+     "title": "Operating Hours & Seasons (NPS)",
+     "url": "https://www.nps.gov/bisc/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Fees & Passes (NPS)",
+     "url": "https://www.nps.gov/bisc/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Guided Tours (NPS)",
+     "url": "https://www.nps.gov/bisc/planyourvisit/guidedtours.htm"
+    },
+    {
+     "title": "Superintendent's Compendium (NPS)",
+     "url": "https://www.nps.gov/bisc/learn/management/superintendents-compendium.htm"
+    }
+   ]
+  },
+  "drytortugas": {
+   "name": "海龜國家公園 Dry Tortugas",
+   "state": "FL",
+   "lat": 24.56251,
+   "lon": -81.79894,
+   "summary": "外海 113 公里的海上堡壘與珊瑚礁；沒有路，車停 Key West，在渡輪碼頭上船",
+   "hours": "渡輪全年每日 8:00 開、約 17:30 回港；堡壘日出到日落，遊客中心 8:30–16:30",
+   "cutoff": "7:00 報到、8:00 準時開船，遲到不退款；保留位只留到 7:45。出發前 60 天內取消不能全額退費",
+   "reserve": "必須預約（渡輪或水上飛機座位）",
+   "resUrl": "https://www.drytortugas.com/",
+   "truth": {
+    "badge": "一天一班船，先訂位",
+    "fact": "Key West 市區街道與停車場禁停 RV；渡輪旅客停 300 Grinnell St 市立車庫，每天 40 美元。"
+   },
+   "i18n": {
+    "ko": "드라이토르투가스 국립공원",
+    "ja": "ドライ・トートゥガス国立公園"
+   },
+   "byBoat": true,
+   "sources": [
+    {
+     "title": "Yankee Freedom ferry schedule",
+     "url": "https://www.drytortugas.com/"
+    },
+    {
+     "title": "Reservation & cancellation policies",
+     "url": "https://www.drytortugas.com/reservation-cancellation-policies/"
+    },
+    {
+     "title": "Fees & Passes (NPS)",
+     "url": "https://www.nps.gov/drto/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Operating Hours (NPS)",
+     "url": "https://www.nps.gov/drto/planyourvisit/hours.htm"
+    }
+   ]
+  },
+  "canaveral": {
+   "name": "卡納維爾國家海岸 Canaveral Seashore",
+   "state": "FL",
+   "lat": 28.645,
+   "lon": -80.6834,
+   "summary": "甘迺迪太空中心北側的天然海灘，旁邊是賞鳥保護區；南北兩個入口不相通",
+   "hours": "目前每日 6:00–18:00，最後入園 17:00；Apollo 遊客中心 9:00–17:00",
+   "cutoff": "火箭發射日南區會封路，出門前先查；目前 17:00 後不能入園，停車場滿了也會關",
+   "reserve": "無需預約",
+   "resUrl": "https://www.nps.gov/cana/planyourvisit/conditions.htm",
+   "truth": {
+    "badge": "先選南北，再查發射",
+    "fact": "南區 Playalinda 與北區 Apollo 中間約 12 哩（19 公里）沙路全年封閉，走路也不行，要繞 I-95。"
+   },
+   "i18n": {
+    "ko": "커내버럴 국립해안",
+    "ja": "カナベラル国定海岸"
+   },
+   "sources": [
+    {
+     "title": "Current Conditions (NPS)",
+     "url": "https://www.nps.gov/cana/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "Fees & Passes (NPS)",
+     "url": "https://www.nps.gov/cana/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Directions (NPS)",
+     "url": "https://www.nps.gov/cana/planyourvisit/directions.htm"
+    },
+    {
+     "title": "Rocket Launch Viewing (NPS)",
+     "url": "https://www.nps.gov/cana/planyourvisit/rocket-launch-viewing.htm"
+    }
+   ]
+  },
+  "gulfislands": {
+   "name": "墨西哥灣群島國家海岸 Gulf Islands",
+   "state": "FL",
+   "lat": 30.32585,
+   "lon": -87.18022,
+   "summary": "Pensacola 外海沙洲上的白沙灘與 Fort Pickens 磚造堡壘，入口站再開 7 哩",
+   "hours": "Fort Pickens 區 3–10 月 5:00–20:00、11–2 月到 18:00；堡壘 8:00–日落",
+   "cutoff": "Fort Pickens Road 會淹水，颱風前整區關閉，出發前先查路況；12/25 與 1/1 商店與服務站不開",
+   "reserve": "無需預約；營地與渡輪另訂",
+   "resUrl": "https://www.nps.gov/guis/planyourvisit/conditions.htm",
+   "truth": {
+    "badge": "RV 不能停 Johnson",
+    "fact": "Johnson Beach（Perdido Key）完全沒有 RV 車位，也禁止路邊停車；4–9 月常停滿就關閉。"
+   },
+   "i18n": {
+    "ko": "걸프 아일랜즈 국립해안",
+    "ja": "ガルフ・アイランズ国定海岸"
+   },
+   "sources": [
+    {
+     "title": "Fort Pickens Area (NPS)",
+     "url": "https://www.nps.gov/guis/planyourvisit/fort-pickens-area.htm"
+    },
+    {
+     "title": "Perdido Key Area (NPS)",
+     "url": "https://www.nps.gov/guis/planyourvisit/perdido-key-area.htm"
+    },
+    {
+     "title": "Current Conditions, updated 2026-11-23 (NPS)",
+     "url": "https://www.nps.gov/guis/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "Fees & Passes (NPS)",
+     "url": "https://www.nps.gov/guis/planyourvisit/fees.htm"
+    }
+   ]
+  },
+  "hockinghills": {
+   "name": "霍金丘陵州立公園 Hocking Hills",
+   "state": "OH",
+   "lat": 39.43448,
+   "lon": -82.54175,
+   "summary": "俄亥俄東南的砂岩峽谷、岩洞與瀑布，六個景點分散，沿 SR-374 與 SR-664 開車串起",
+   "hours": "步道日出前半小時到日落後半小時；遊客中心每日 10:00–16:00，隨季節調整",
+   "cutoff": "步道多為單行，走錯不能回頭；冬天步道結冰要冰爪。天黑後只有天文公園可留",
+   "reserve": "步道無需預約；營地建議提早 6 個月訂",
+   "resUrl": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/hocking-hills-state-park",
+   "truth": {
+    "badge": "步道單行，跟著箭頭走",
+    "fact": "只有 Ash Cave 峽谷步道官方列為輪椅可走（1/4 哩，0.4 公里），帶長輩小孩先去這裡。"
+   },
+   "i18n": {
+    "ko": "호킹 힐스 주립공원",
+    "ja": "ホッキング・ヒルズ州立公園"
+   },
+   "sources": [
+    {
+     "title": "Hocking Hills State Park (ODNR)",
+     "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/hocking-hills-state-park"
+    },
+    {
+     "title": "Hocking Hills State Park Campground (ODNR)",
+     "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/hocking-hills-state-park-campground"
+    },
+    {
+     "title": "Conkles Hollow State Nature Preserve (ODNR)",
+     "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/conkles-hollow-state-nature-preserve"
+    },
+    {
+     "title": "Hocking State Forest (ODNR)",
+     "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/hocking-state-forest"
+    }
+   ]
+  },
+  "indianadunes": {
+   "name": "印第安納沙丘國家公園 Indiana Dunes",
+   "state": "IN",
+   "lat": 41.6338,
+   "lon": -87.05443,
+   "summary": "密西根湖南岸的沙丘、沙灘與濕地；國家公園與州立公園相鄰，門票各收各的",
+   "hours": "國家公園 6:00–23:00，West Beach、Porter Beach 到 21:00；遊客中心 8:30–16:30，夏季 8:00–18:00",
+   "cutoff": "夏季海灘停車場常在 9:00 前停滿，建議 6:00–8:00 到；多數海灘停車場沒有大型車位",
+   "reserve": "無需預約",
+   "resUrl": "https://www.nps.gov/indu/planyourvisit/index.htm",
+   "truth": {
+    "badge": "兩座公園分開收費",
+    "fact": "開 RV 去 West Beach：642 格含 25 格大型車位；Kemil、Dunbar、Porter、Lake View 都是 0 格。"
+   },
+   "i18n": {
+    "ko": "인디애나 듄스 국립공원",
+    "ja": "インディアナ・デューンズ国立公園"
+   },
+   "sources": [
+    {
+     "title": "Singing Sands 2026-27 Park Guide (NPS)",
+     "url": "https://www.nps.gov/indu/learn/news/upload/Singing-Sands-2026-27-Web2-508.pdf"
+    },
+    {
+     "title": "Superintendent's Compendium (NPS)",
+     "url": "https://www.nps.gov/indu/learn/management/compendium.htm"
+    },
+    {
+     "title": "Lake View Beach (NPS)",
+     "url": "https://www.nps.gov/indu/planyourvisit/lakeview.htm"
+    },
+    {
+     "title": "Portage Lakefront Beach (NPS)",
+     "url": "https://www.nps.gov/indu/planyourvisit/portage-beach.htm"
+    }
+   ]
+  },
+  "starvedrock": {
+   "name": "飢餓岩州立公園 Starved Rock",
+   "state": "IL",
+   "lat": 41.32197,
+   "lon": -88.98565,
+   "summary": "伊利諾河邊的砂岩峽谷與崖頂步道，旁邊是 Matthiessen 州立公園",
+   "hours": "兩園步道 7:00 到日落；Starved Rock 遊客中心每日 9:00–16:00，冬季國定假日休",
+   "cutoff": "LaSalle、Tonti 峽谷封到 2027 年夏季；週五到週日 11:00–15:00 停車場停滿就關，15:00 後才再開",
+   "reserve": "步道無需預約；20 人以上團體要申請許可",
+   "resUrl": "https://dnr.illinois.gov/parks/park.starvedrock.html",
+   "truth": {
+    "badge": "東側峽谷封到夏天",
+    "fact": "瀑布約 3–6 月有水，6–10 月初多半乾掉；要看水選春天，要看冰瀑選 1 月。"
+   },
+   "i18n": {
+    "ko": "스타브드록 주립공원",
+    "ja": "スターブドロック州立公園"
+   },
+   "sources": [
+    {
+     "title": "Trail improvement closures (Illinois DNR)",
+     "url": "https://dnr.illinois.gov/closures/starved-rock-trail-improvement.html"
+    },
+    {
+     "title": "Starved Rock State Park (Illinois DNR)",
+     "url": "https://dnr.illinois.gov/parks/park.starvedrock.html"
+    },
+    {
+     "title": "Common Q&A PDF (Illinois DNR)",
+     "url": "https://dnr.illinois.gov/content/dam/soi/en/web/dnr/parks/documents/starvedrock-common-park-qa.pdf"
+    },
+    {
+     "title": "Matthiessen State Park (Illinois DNR)",
+     "url": "https://dnr.illinois.gov/parks/park.matthiessen.html"
+    }
+   ]
+  },
+  "picturedrocks": {
+   "name": "圖畫岩國家湖岸 Pictured Rocks",
+   "state": "MI",
+   "lat": 46.42372,
+   "lon": -86.62382,
+   "summary": "蘇必略湖南岸的彩色砂岩懸崖、瀑布與沙丘；懸崖最好從水上看，陸路重點是礦工城堡。",
+   "hours": "園區全年 24 小時；Munising Falls 遊客中心夏季 9:00–17:00，冬季縮減；冬季多數道路因雪封閉",
+   "cutoff": "遊船 2027 季為 5/8–10/24，常賣完；12/1–3/31 除 Sand Point Road 外不剷雪，汽車到不了礦工城堡",
+   "reserve": "建議預約（遊船）；必須預約（園內營地）",
+   "resUrl": "https://www.picturedrocks.com/fares-schedule/",
+   "truth": {
+    "badge": "懸崖要搭船才看得全",
+    "fact": "導航請輸入 Munising Falls Visitor Center；只輸入國家湖岸名稱，不會帶你到遊客中心。"
+   },
+   "i18n": {
+    "ko": "픽처드 록스 국립호안",
+    "ja": "ピクチャード・ロックス国定湖岸"
+   },
+   "sources": [
+    {
+     "title": "Winter Road Closures - Pictured Rocks National Lakeshore",
+     "url": "https://www.nps.gov/piro/planyourvisit/winter-road-closures.htm"
+    },
+    {
+     "title": "Directions - Pictured Rocks National Lakeshore",
+     "url": "https://www.nps.gov/piro/planyourvisit/directions.htm"
+    },
+    {
+     "title": "Fees & Passes - Pictured Rocks National Lakeshore",
+     "url": "https://www.nps.gov/piro/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Hiking at Pictured Rocks",
+     "url": "https://www.nps.gov/piro/planyourvisit/hikes.htm"
+    }
+   ]
+  },
+  "sleepingbear": {
+   "name": "睡熊沙丘國家湖岸 Sleeping Bear Dunes",
+   "state": "MI",
+   "lat": 44.81154,
+   "lon": -86.05624,
+   "summary": "密西根湖東岸的高大沙丘；開皮爾斯斯托金景觀公路看湖景，或爬 Dune Climb 沙坡。",
+   "hours": "湖岸區全年 24 小時；遊客中心每日 9:00–16:00，感恩節、聖誕節、元旦休息",
+   "cutoff": "景觀公路大約 5 月下旬至 10 月下旬才開放車輛，且禁止拖車；夏天 10 點前或 16 點後較好停車",
+   "reserve": "無需預約",
+   "resUrl": "https://www.nps.gov/places/000/pierce-stocking-scenic-drive.htm",
+   "truth": {
+    "badge": "夏秋沿路看沙丘大湖",
+    "fact": "景觀公路禁止拖車，淨高上限 13 英尺 6 吋（約 4.11 公尺）；拖車可先停在入口停車場。"
+   },
+   "i18n": {
+    "ko": "슬리핑 베어 듄스 국립호안",
+    "ja": "スリーピング・ベア砂丘国定湖岸"
+   },
+   "sources": [
+    {
+     "title": "Pierce Stocking Scenic Drive",
+     "url": "https://www.nps.gov/places/000/pierce-stocking-scenic-drive.htm"
+    },
+    {
+     "title": "Dune Climb",
+     "url": "https://www.nps.gov/places/000/dune-climb.htm"
+    },
+    {
+     "title": "Empire Bluff Trail",
+     "url": "https://www.nps.gov/places/000/empire-bluff-trail.htm"
+    },
+    {
+     "title": "Fees & Passes - Sleeping Bear Dunes National Lakeshore",
+     "url": "https://www.nps.gov/slbe/planyourvisit/fees.htm"
+    }
+   ]
+  },
+  "isleroyale": {
+   "name": "皇家島國家公園 Isle Royale",
+   "state": "MI",
+   "lat": 47.12294,
+   "lon": -88.56375,
+   "summary": "蘇必略湖中的荒野島，島上沒有車。這裡是本土 Houghton 的 Ranger III 碼頭，要搭船上島。",
+   "hours": "島上 4/16–10/31 開放；Houghton 遊客中心夏季週一至五 8:00–17:00、週六 10:00–17:00",
+   "cutoff": "11/1–4/15 全島關閉；Ranger III 8:45 停止登船，2027 年 5/25–9/11 行駛，沒有當日來回",
+   "reserve": "必須預約（渡輪或水上飛機）",
+   "resUrl": "https://www.nps.gov/isro/planyourvisit/ranger-iii-reservation-availability.htm",
+   "truth": {
+    "badge": "要搭船，至少留兩天",
+    "fact": "車子可免費長期停在 Houghton 總部；拖車停上層停車場，大型 RV 訂船時要註明。"
+   },
+   "i18n": {
+    "ko": "아일로열 국립공원",
+    "ja": "アイル・ロイヤル国立公園"
+   },
+   "byBoat": true,
+   "sources": [
+    {
+     "title": "Ranger III Schedule",
+     "url": "https://www.nps.gov/isro/planyourvisit/ranger-iii-schedule.htm"
+    },
+    {
+     "title": "Fees & Passes - Isle Royale National Park",
+     "url": "https://www.nps.gov/isro/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Operating Hours & Seasons - Isle Royale National Park",
+     "url": "https://www.nps.gov/isro/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Isle Royale Queen IV Schedules",
+     "url": "https://www.isleroyale.com/schedules.php"
+    }
+   ]
+  },
+  "mackinac": {
+   "name": "麥基諾島 Mackinac Island",
+   "state": "MI",
+   "lat": 45.78143,
+   "lon": -84.72354,
+   "summary": "島上禁止汽車，只能步行、騎單車或搭馬車。這裡是本土 Mackinaw City 的渡輪碼頭。",
+   "hours": "島上州立公園全年 24 小時；麥基諾堡 2027 年 4/30–10/23；本土渡輪 2026 季為 4/21–10/31",
+   "cutoff": "2027 渡輪班表、票價都未公布，業者與市府合約 6/30 到期，曾表示可能停駛；上島前務必確認",
+   "reserve": "無需預約（渡輪不劃位）",
+   "resUrl": "https://www.mackinacparks.com/visit/plan/seasonal-hours/",
+   "truth": {
+    "badge": "停好車搭船，島上無汽車",
+    "fact": "露營車或帶拖車停 Arnold 碼頭區，2026 年價格為每日 25 美元起，靠碼頭車位 50 美元。"
+   },
+   "i18n": {
+    "ko": "매키노섬",
+    "ja": "マキノー島",
+    "fr": "Île Mackinac",
+    "es": "Isla Mackinac"
+   },
+   "byBoat": true,
+   "sources": [
+    {
+     "title": "Seasonal Hours - Mackinac State Historic Parks",
+     "url": "https://www.mackinacparks.com/visit/plan/seasonal-hours/"
+    },
+    {
+     "title": "Roads and Trails - Mackinac Island State Park",
+     "url": "https://www.mackinacparks.com/visit/plan/mackinac-island-state-park-visitation-tips/roads-and-trails/"
+    },
+    {
+     "title": "Mackinac Island State Park Visitation Tips",
+     "url": "https://www.mackinacparks.com/visit/plan/mackinac-island-state-park-visitation-tips/"
+    },
+    {
+     "title": "Arnold Transit Company Winter Schedule",
+     "url": "https://www.arnoldtransitcompany.com/winter-schedule/"
+    }
+   ]
+  },
+  "apostleislands": {
+   "name": "使徒群島 Apostle Islands",
+   "state": "WI",
+   "lat": 46.81302,
+   "lon": -90.82053,
+   "summary": "蘇必略湖 21 座島、海蝕洞與燈塔，多半要搭船。Bayfield 是本土遊客中心與遊船碼頭。",
+   "hours": "水陸域全年 24 小時；Bayfield 遊客中心夏季每日 9:00–16:30，2027/5/15 前休館",
+   "cutoff": "遊船約 5 月中至 10 月中才開，常賣完；冬季冰洞極少開放，2026 年只開 1 天，目前關閉",
+   "reserve": "建議預約（遊船）",
+   "resUrl": "https://www.apostleisland.com/fares-schedules/",
+   "truth": {
+    "badge": "搭船才看得到島與洞",
+    "fact": "Meyers Beach 停車場車長上限 45 英尺（13.7 公尺）；20 英尺以上含拖車收 8 美元，以下 5 美元。"
+   },
+   "i18n": {
+    "ko": "아포슬 제도",
+    "ja": "アポストル諸島",
+    "fr": "Îles des Apôtres",
+    "es": "Islas Apóstol"
+   },
+   "sources": [
+    {
+     "title": "Fees & Passes - Apostle Islands National Lakeshore",
+     "url": "https://www.nps.gov/apis/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Hiking in the Apostle Islands",
+     "url": "https://www.nps.gov/apis/planyourvisit/hiking.htm"
+    },
+    {
+     "title": "Mainland Caves - Winter",
+     "url": "https://www.nps.gov/apis/planyourvisit/mainland-caves-winter.htm"
+    },
+    {
+     "title": "Infrastructure Projects - Apostle Islands National Lakeshore",
+     "url": "https://www.nps.gov/apis/learn/infrastructure-projects.htm"
+    }
+   ]
+  },
+  "doorcounty": {
+   "name": "多爾縣與半島州立公園 Door County",
+   "state": "WI",
+   "lat": 45.1277,
+   "lon": -87.2366,
+   "summary": "密西根湖與綠灣之間的半島，看湖崖、燈塔與小鎮。這裡是半島州立公園 Fish Creek 入口。",
+   "hours": "州立公園全年 6:00–23:00；鷹塔約 5/1–10/31，冬季關閉；鷹崖燈塔約 5 月中至 10 月中",
+   "cutoff": "進州立公園的車都要貼入園證；12/21–3/11 開車搭華盛頓島渡輪必須先訂位，夏季則排隊先到先上",
+   "reserve": "入園無需預約；必須預約（州立公園營位）",
+   "resUrl": "https://wisconsin.goingtocamp.com/",
+   "truth": {
+    "badge": "適合住兩三天慢慢逛",
+    "fact": "鷹塔可走 100 級樓梯，或 850 英尺（約 259 公尺）無障礙坡道上去，輪椅也能到頂。"
+   },
+   "i18n": {
+    "ko": "도어 카운티",
+    "ja": "ドア郡"
+   },
+   "sources": [
+    {
+     "title": "Sightseeing and Touring - Peninsula State Park",
+     "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/recreation/sightseeing"
+    },
+    {
+     "title": "Camping - Peninsula State Park",
+     "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/recreation/camping"
+    },
+    {
+     "title": "Eagle Tower - Peninsula State Park",
+     "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/tower"
+    },
+    {
+     "title": "Admission Pass - Wisconsin State Park System",
+     "url": "https://dnr.wisconsin.gov/topic/parks/admission"
+    }
+   ]
+  },
+  "voyageurs": {
+   "name": "探險家國家公園 Voyageurs",
+   "state": "MN",
+   "lat": 48.58478,
+   "lon": -93.16113,
+   "summary": "加拿大邊界上的湖泊國家公園，多數地方要搭船。這裡是冬季也開放的雨湖遊客中心。",
+   "hours": "園區全年開放；雨湖遊客中心夏季每日 9:00–17:00，冬季五六日 10:00–16:00，4/1–5/28 關閉",
+   "cutoff": "遊船約 6 月中至 9 月底，票 4/15 上午 9 點開賣、常賣完；開船前 30 分鐘停止售票",
+   "reserve": "建議預約（遊船）；必須預約（營地、船屋過夜）",
+   "resUrl": "https://www.recreation.gov/ticket/facility/233405",
+   "truth": {
+    "badge": "不搭船只看得到邊緣",
+    "fact": "2027 年 Kettle Falls 旅館與餐廳全年不營業，商店也可能關閉；園方遊船仍會前往。"
+   },
+   "i18n": {
+    "ko": "보야저스 국립공원",
+    "ja": "ボエジャーズ国立公園"
+   },
+   "sources": [
+    {
+     "title": "Operating Hours & Seasons - Voyageurs National Park",
+     "url": "https://www.nps.gov/voya/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Guided Tours - Voyageurs National Park",
+     "url": "https://www.nps.gov/voya/planyourvisit/guided-tours.htm"
+    },
+    {
+     "title": "Fees & Passes - Voyageurs National Park",
+     "url": "https://www.nps.gov/voya/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Reduced Operations Planned for Kettle Falls During 2027 Season",
+     "url": "https://www.nps.gov/voya/learn/news/reduced-operations-planned-for-kettle-falls-during-2027-season.htm"
+    }
+   ]
+  },
+  "bruce": {
+   "name": "布魯斯半島國家公園 Bruce Peninsula",
+   "state": "CA-ON",
+   "lat": 45.25741,
+   "lon": -81.65563,
+   "summary": "喬治亞灣的石灰岩崖岸、石窟與清澈藍水；花瓶島屬五噚國家海洋公園，要從托伯莫里搭船。",
+   "hours": "遊客中心每日 9–17 時（冬季至 2027-04-30，12/24–26、1/1 休）；2027 夏季時間未公布",
+   "cutoff": "石窟停車 5/1–10/31 全預約，時段結束前 2 小時要報到，否則作廢；停滿就進不去，也不能走路進",
+   "reserve": "必須預約（石窟、Halfway Log Dump、Little Cove 停車）",
+   "resUrl": "https://parks.canada.ca/pn-np/on/bruce/activ/emplacements-locations/parking",
+   "truth": {
+    "badge": "沒訂到停車就別去",
+    "fact": "遊客中心旁的觀景塔自 2026 年 6 月檢查後關閉，未公布重開日；遊客中心照常開放。"
+   },
+   "i18n": {
+    "ko": "브루스반도 국립공원",
+    "ja": "ブルース半島国立公園",
+    "fr": "Péninsule-Bruce",
+    "es": "Península Bruce"
+   },
+   "sources": [
+    {
+     "title": "Planning your trip to the Grotto & Cyprus Lake area (Parks Canada)",
+     "url": "https://parks.canada.ca/pn-np/on/bruce/activ/emplacements-locations/parking"
+    },
+    {
+     "title": "Hours of operation - Bruce Peninsula",
+     "url": "https://parks.canada.ca/pn-np/on/bruce/visit/heures-hours"
+    },
+    {
+     "title": "Fees - Bruce Peninsula",
+     "url": "https://parks.canada.ca/pn-np/on/bruce/visit/tarifs-fees"
+    },
+    {
+     "title": "Cyprus Lake Campground",
+     "url": "https://parks.canada.ca/pn-np/on/bruce/activ/camping/cyprus"
+    }
+   ]
+  },
+  "thousandislands": {
+   "name": "千島國家公園 Thousand Islands",
+   "state": "CA-ON",
+   "lat": 44.45486,
+   "lon": -75.85909,
+   "summary": "聖羅倫斯河上的花崗岩小島群；岸上有三處步道區，要上島得自己安排船。",
+   "hours": "2026 年遊客中心 5/15–9/7 每日 9–16 時；感恩節後到維多利亞日設施關閉，步道全年可走。2027 未公布",
+   "cutoff": "國家公園的島沒有橋也沒有固定渡輪；遊船到博爾特城堡下船算入境美國，要帶護照",
+   "reserve": "無需預約；島上露營與 oTENTik 必須預約",
+   "resUrl": "https://parks.canada.ca/pn-np/on/1000/visit",
+   "truth": {
+    "badge": "看河景，上島要搭船",
+    "fact": "官方說 Landons Bay 觀景步道是千島地區最好的天然視野；三處停車證通用，每車 9.50 加幣。"
+   },
+   "i18n": {
+    "ko": "사우전드 아일랜즈 국립공원",
+    "ja": "サウザンド・アイランズ国立公園",
+    "fr": "Mille-Îles",
+    "es": "Mil Islas"
+   },
+   "sources": [
+    {
+     "title": "Hours of operation - Thousand Islands",
+     "url": "https://parks.canada.ca/pn-np/on/1000/visit/heures-hours"
+    },
+    {
+     "title": "Fees - Thousand Islands",
+     "url": "https://parks.canada.ca/pn-np/on/1000/visit/tarifs-fees"
+    },
+    {
+     "title": "Hiking - Thousand Islands",
+     "url": "https://parks.canada.ca/pn-np/on/1000/activ/randon-hike"
+    },
+    {
+     "title": "Facilities and services - Thousand Islands",
+     "url": "https://parks.canada.ca/pn-np/on/1000/visit/services"
+    }
+   ]
+  },
+  "killarney": {
+   "name": "基拉尼省立公園 Killarney",
+   "state": "CA-ON",
+   "lat": 46.01568,
+   "lon": -81.40055,
+   "summary": "白色石英岩山脊與藍湖；最有名的是 The Crack 步道，從岩縫爬上山頂看喬治亞灣。",
+   "hours": "2026 年全年開放（1/1–12/31），日間許可一般 8–22 時有效；2027 年日期未列",
+   "cutoff": "日間許可要在前 5 天早上 7 時（東部時間）起上網搶；滿了只能等，路邊不准停。The Crack 夏天 17 時後別出發",
+   "reserve": "必須預約（日間停車許可，按地點分開）",
+   "resUrl": "https://reservations.ontarioparks.ca",
+   "truth": {
+    "badge": "先搶許可再出發",
+    "fact": "許可只限訂的那個地點，買 Bell Lake 的不能停 The Crack 或 Chikanishing；逾 2 小時不退。"
+   },
+   "i18n": {
+    "ko": "킬라니 주립공원",
+    "ja": "キラーニー州立公園"
+   },
+   "sources": [
+    {
+     "title": "Killarney Provincial Park (Ontario Parks)",
+     "url": "https://www.ontarioparks.ca/park/killarney"
+    },
+    {
+     "title": "Killarney alerts (Ontario Parks)",
+     "url": "https://www.ontarioparks.ca/park/killarney/alerts"
+    },
+    {
+     "title": "Hike The Crack (Ontario Parks Blog)",
+     "url": "https://blog.ontarioparks.ca/hike-the-crack-killarney/"
+    },
+    {
+     "title": "Day use FAQ (Ontario Parks)",
+     "url": "https://www.ontarioparks.ca/dayuse/faq"
+    }
+   ]
+  },
+  "forillon": {
+   "name": "佛里昂國家公園與佩爾塞 Forillon & Percé",
+   "state": "CA-QC",
+   "lat": 48.829,
+   "lon": -64.219,
+   "summary": "加斯佩半島盡頭的海崖、海豹與賞鯨；南邊 1.5 小時車程的佩爾塞有穿孔岩與塘鵝島。",
+   "hours": "2026 年營運季 5/30–10/13；2027 未公布。淡季可步行進入，南北兩區大門首場雪後關閉",
+   "cutoff": "10 月中到 5 月底營地、遊客中心都關，南北區道路封閉；塘鵝島船票只在佩爾塞現場賣",
+   "reserve": "建議預約（露營、賞鯨船）",
+   "resUrl": "https://parks.canada.ca/pn-np/qc/forillon/visit",
+   "truth": {
+    "badge": "夏天去，至少留一天",
+    "fact": "2021、2022 年 5–10 月每年近 3,000 隻動物死在園區一帶路上，開慢點；營地水有時不能喝，自備水。"
+   },
+   "i18n": {
+    "ko": "포리용 국립공원과 페르세",
+    "ja": "フォリヨン国立公園とペルセ",
+    "fr": "Forillon et Percé",
+    "es": "Forillon y Percé"
+   },
+   "sources": [
+    {
+     "title": "Dates and hours of operation - Forillon",
+     "url": "https://parks.canada.ca/pn-np/qc/forillon/visit/heures-hours"
+    },
+    {
+     "title": "Fees - Forillon",
+     "url": "https://parks.canada.ca/pn-np/qc/forillon/visit/tarifs-fees"
+    },
+    {
+     "title": "Wildlife safety - Forillon",
+     "url": "https://parks.canada.ca/pn-np/qc/forillon/securite-safety/faune-wildlife"
+    },
+    {
+     "title": "Hiking - Forillon",
+     "url": "https://parks.canada.ca/pn-np/qc/forillon/activ/randonnee-hiking"
+    }
+   ]
+  },
+  "mauricie": {
+   "name": "莫里斯國家公園 La Mauricie",
+   "state": "CA-QC",
+   "lat": 46.72688,
+   "lon": -72.76752,
+   "summary": "勞倫丘陵的湖與林，63 公里園區公路串起觀景台、瀑布和泳灘。",
+   "hours": "園區公路 2027-05-28 至 10-11 全線開；其餘時間只開頭 6–8 公里。日間日出到 22 時",
+   "cutoff": "10/12 起到隔年 5/27 不能貫穿全線，Saint-Mathieu 入口關閉；最近加油站離入口約 15 公里",
+   "reserve": "無需預約；露營建議預約",
+   "resUrl": "https://parks.canada.ca/pn-np/qc/mauricie/visit/heures-hours",
+   "truth": {
+    "badge": "10/11 前走全線",
+    "fact": "最有名的 Le Passage 觀景台自 2025 年 5 月起重建，預定 2027 年春天重開，出發前要再查。"
+   },
+   "i18n": {
+    "ko": "라모리시 국립공원",
+    "ja": "ラ・モーリシー国立公園"
+   },
+   "sources": [
+    {
+     "title": "Dates and hours of operation - La Mauricie",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/visit/heures-hours"
+    },
+    {
+     "title": "Lookouts - La Mauricie",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/visit/belvedere-lookout"
+    },
+    {
+     "title": "Bulletin: temporary closure of a section of the Parkway",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/securite-safety/bulletins/4EBCF38E-B2EC-4981-8437-E3F84BF93307"
+    },
+    {
+     "title": "Bulletin: M bridge closed",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/securite-safety/bulletins/23CAFDD8-8B48-487E-8825-F0BA97E54E45"
+    }
+   ]
+  },
+  "kouchibouguac": {
+   "name": "庫奇布格瓦克國家公園 Kouchibouguac",
+   "state": "CA-NB",
+   "lat": 46.7735,
+   "lon": -65.006,
+   "summary": "諾森伯蘭海峽邊的沙洲、潟湖、鹽沼與泥炭沼澤，路平好走，夏天海水溫暖。",
+   "hours": "公園全年開放；遊客中心冬季關閉，2027 夏季時間未公布。South 營地 5/20–10/12",
+   "cutoff": "海灘道路與營地冬季關閉；Kellys Beach 七、八月最熱門，救生員與餐飲只在夏季",
+   "reserve": "無需預約；露營建議預約",
+   "resUrl": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit",
+   "truth": {
+    "badge": "夏天玩水留一整天",
+    "fact": "官方建議至少留一整天；帶狗只能去 Callanders，Kellys 木棧道與沙洲禁狗。"
+   },
+   "i18n": {
+    "ko": "쿠시부과크 국립공원",
+    "ja": "クーシブーグワック国立公園"
+   },
+   "sources": [
+    {
+     "title": "Plan your visit - Kouchibouguac",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit"
+    },
+    {
+     "title": "Hours of operation - Kouchibouguac",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit/heures-hours"
+    },
+    {
+     "title": "Trail and road conditions - Kouchibouguac",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit/etat-sentiers-trail-conditions"
+    },
+    {
+     "title": "Fees - Kouchibouguac",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit/tarifs-fees"
+    }
+   ]
+  },
+  "kejimkujik": {
+   "name": "克吉姆庫吉克國家公園 Kejimkujik",
+   "state": "CA-NS",
+   "lat": 44.43829,
+   "lon": -65.2086,
+   "summary": "湖、河與老鐵杉林，米克馬克岩刻要跟導覽看；海岸園區另在約 100 公里外。",
+   "hours": "公園全年開放；遊客中心 2027-05-21 至 10-31 每日 8:30–16:30。7、8 月服務最齊",
+   "cutoff": "11/1 起到 5 月下旬主幹道在 Mill Falls 路口上鎖，營地、遊客中心、沖水廁所都關",
+   "reserve": "無需預約；露營與岩刻導覽必須預約",
+   "resUrl": "https://parks.canada.ca/pn-np/ns/kejimkujik/visit",
+   "truth": {
+    "badge": "內陸和海岸分兩天",
+    "fact": "岩刻區平時不開放，只有 7、8 月跟導覽能進；名額少，要先打電話或到遊客中心登記。"
+   },
+   "i18n": {
+    "ko": "케지미쿠직 국립공원",
+    "ja": "ケジムクジク国立公園"
+   },
+   "sources": [
+    {
+     "title": "Hours of operation - Kejimkujik",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/visit/heures-hours"
+    },
+    {
+     "title": "Late fall, winter and spring at Kejimkujik",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/activ/hivernales-printemps-winter-spring"
+    },
+    {
+     "title": "Hiking - Kejimkujik",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/activ/rando-hiking"
+    },
+    {
+     "title": "Fees - Kejimkujik",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/visit/tarifs-fees"
+    }
+   ]
+  }
+ }
+}

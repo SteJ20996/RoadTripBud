@@ -3825,6 +3825,1588 @@
      "osfuGjmj}MhBfUvHl`@tCtH|L|QdCbIhBvi@pGdbArB~Nz[d~Ap[hfAp@zHiA`MmD`K}j@vn@gDnGuZpcB}Cbg@kShi@k@rF^|Jff@nkBbAtv@vJtaAfFvJp]zd@hPh\\x_@lgAp@tEJhFgMnsAHzMxh@|kBlCtFjIhJfCjGjNj`AdB|[^bc@|Cd_As@bLaMhv@YzL`D~QlLvOx@hGO~Kx@vFjs@vuBjB|JXlPkG`cAhCjlApFf}@pDpJzQnUxGdDp}@rWjEfFnG~OrPhKdErE"
     ]
    }
+  },
+  "adirondacks": {
+   "roads": [
+    {
+     "name": "白面山退伍軍人紀念公路 Whiteface Veterans' Memorial Highway",
+     "stretch": "NY-431 收費站到山頂停車場",
+     "from": "10-13",
+     "to": "05-14",
+     "fixed": false,
+     "how": "收費站閘門關閉；開放期 8:45–17:30 才能上山",
+     "kind": "shut",
+     "url": "https://whiteface.com/todo/whiteface-veterans-memorial-highway/",
+     "title": "Whiteface Veterans' Memorial Highway",
+     "unread": true,
+     "line": [
+      "o{|mGllqaMqE`XsJnXuCfGaY|_@iMz]sB|LOrHb@jIfErS`@lFiBlU?xv@}AzLsGpRoCrZQ~Hf@xHpKtq@|Bbj@|@`IbIzVrA|KdBzCpBhAlBFzKuCfHI`CyApCeFvC}@tBn@hFtGxFhEzFgA`CXlMxOrDxAdC_@dYcPhCWxBn@xMdRhKvH~Ffj@z@hAhAsAwA_NBeKzBgW[_E{EyPu@eKpAuD|AOzAzAnC~PtG~NXzFy@xE^nBi@c@H}A"
+     ]
+    },
+    {
+     "name": "阿第倫達克小屋路 Adirondack Loj Road",
+     "stretch": "收費亭到 Heart Lake 停車場",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "停車場禁止 RV 與巴士；收費亭到 Meadows Lane 路邊禁停",
+     "kind": "limited",
+     "url": "https://adk.org/hiker-parking-at-heart-lake/",
+     "title": "Hiker Parking at Heart Lake (ADK)",
+     "line": [
+      "ytwlG`nkbMdNoFhHXhL|DfFM~T`SzKhQjD`J|EnGpBb@bE_B"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "基恩谷 Keene Valley",
+    "why": "I-87 30 號出口接 High Peaks Byway，一路到 Lake Placid",
+    "url": "https://dot.ny.gov/high-peaks-byway-route-73",
+    "title": "High Peaks Byway (NYSDOT)"
+   },
+   "drive": {
+    "name": "高峰景觀公路 High Peaks Byway",
+    "stops": [
+     "教堂池 Chapel Pond",
+     "咆哮溪瀑布 Roaring Brook Falls",
+     "瀑布雙湖 Cascade Lakes",
+     "白面山山頂 Whiteface Mountain Summit"
+    ],
+    "note": "NY-73 全長 30 英里（48 公里），再接 NY-86、NY-431 上山",
+    "url": "https://dot.ny.gov/high-peaks-byway-route-73",
+    "title": "High Peaks Byway (NYSDOT)",
+    "line": [
+     "cillGbzbaMkEnLmHrIuD~G}DvMoEdJ}CdMiHjQwCpWsClHiFnDqJ\\gErAiW|\\{RrLyO`PaQ`FeG|HcDzBge@v@e]|JeOv@uOxHiEz@}Lg@eh@b@aQgCs_@vNcJn@aNsBg|@qDwOmD{QKqe@wNyp@}JuYqNeOo@iVtFkHjEk[lp@}MpPiEvLwKjL_LlFuItBoFhEcHZkDjCwCdKLlHjCpEnLbCrClENvE}B`RXzKlBbHvIzNvFrUnKxNbH`Q`NjQvTrSzLhGrJbNtHjRzKvo@fFxIrK`Z|I`l@vFnQrVhYnGjK`MlKxQhSfO`^",
+     "uxdmGlamaMM_AaLnD{EdEcOdGqD~EUfK|Dlw@wCXsGvF}AP}F{E_Eg@gKnBkGfDulA`Lsb@sB}IvBi^cWwAqG[}OVa[i@}K{JmEwEgG{FoEkOgW}c@sTaLyAkGuC_Ju@_a@hCsPiBiI_Dh@`FEdPmA|EwJ~L{MrLqWjNqMbQuGzSmHfKgCdCsRbKoSl_@yWjTyO`QeDL}j@qHiSkEghAi[eZoRcG`j@sF|ZgNz]oT~XgE~HsKxZsB|LOrHb@jIfErS`@lFiBlU?xv@}AzLsGpRoCrZQ~Hf@xHnLbw@`Cnk@~IbZrA|KdBzCpBhAlBFzKuCfHI`CyApCeFvC}@tBn@hFtGxFhEzFgA`CXlMxOrDxAdC_@dYcPhCWxBn@xMdRhKvH~Ffj@z@hAhAsAwA_NBeKzBgW[_E{EyPu@eKpAuD|AOzAzAnC~PtG~NXzFgAnFLbA^K"
+    ]
+   }
+  },
+  "apostleislands": {
+   "roads": [
+    {
+     "name": "邁爾斯海灘停車場 Meyers Beach",
+     "stretch": "WI-13 旁的 Meyers Road 停車場",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "車長（含拖車）超過 45 英尺（13.7 公尺）不可進入",
+     "kind": "limited",
+     "url": "https://www.nps.gov/places/meyers-beach.htm",
+     "title": "Meyers Beach",
+     "line": [
+      "uac}GbxtjPgA^iSz["
+     ]
+    }
+   ],
+   "gate": {
+    "name": "貝菲爾德 Bayfield",
+    "why": "園區總部、遊客中心與遊船碼頭都在這裡，總部停車免費",
+    "url": "https://www.nps.gov/apis/planyourvisit/placestogo.htm",
+    "title": "Places To Go - Apostle Islands National Lakeshore"
+   }
+  },
+  "assateague": {
+   "roads": [
+    {
+     "name": "野生動物環道 Wildlife Loop",
+     "stretch": "全線 3.25 英里（約 5.2 公里）",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "汽車每天只能在下午 3 點到黃昏進入，其他時間步行和單車",
+     "kind": "limited",
+     "url": "https://www.nps.gov/asis/planyourvisit/hours.htm",
+     "title": "Operating Hours & Seasons",
+     "line": [
+      "mdlfFtoyjMl@wD|A_B|^yMxBx@pDe@|Bl@`OvIdAhDAjDf@dBxGhC|@nBu@rJrFzBj@jBgJle@_MlNm]_FmHyO_U{z@",
+      "_pkfFbz{jMtCwArAd@"
+     ]
+    },
+    {
+     "name": "海灘路 Beach Road",
+     "stretch": "保護區入口到海灘，含 Service Road",
+     "from": "10-01",
+     "to": "04-30",
+     "fixed": false,
+     "how": "新海灘道路施工，可能延誤改道；Service Road 可能臨時封閉",
+     "kind": "limited",
+     "year": 2026,
+     "url": "https://www.fws.gov/locations/chincoteague-national-wildlife-refuge/beach-relocation-and-habitat-restoration-projects",
+     "title": "Beach Relocation and Habitat Restoration Projects",
+     "line": [
+      "migfF|mzjMyPxd@gA|TcEj[wCrDqJ~BgfAlJwAgByJsd@yA}M_FgOaDg@}a@xL",
+      "w_mfFla|jMdCy@",
+      "icmfFxb|jMpBk@",
+      "q{lfFr_|jMeCx@",
+      "mdlfFtoyjMa]eaAsLsJgOkH"
+     ]
+    },
+    {
+     "name": "南端沙灘車區 South OSV Zone",
+     "stretch": "維吉尼亞側 Toms Cove Hook",
+     "from": "03-15",
+     "to": "09-15",
+     "fixed": true,
+     "how": "鳥類繁殖期禁車；新海灘啟用後實施，國家公園署頁面寫到 8/31",
+     "kind": "shut",
+     "url": "https://www.fws.gov/locations/chincoteague-national-wildlife-refuge/beach-relocation-and-habitat-restoration-projects",
+     "title": "Beach Relocation and Habitat Restoration Projects"
+    }
+   ],
+   "gate": {
+    "name": "馬里蘭入口 Maryland Entrance",
+    "why": "24 小時開放，野馬自由走動，島上露營地也在這側",
+    "url": "https://www.nps.gov/asis/planyourvisit/hours.htm",
+    "title": "Operating Hours & Seasons"
+   }
+  },
+  "baxter": {
+   "roads": [
+    {
+     "name": "公園公路 Park Tote Road",
+     "stretch": "Togue Pond Gate 到 Matagamon Gate",
+     "from": "11-01",
+     "to": "06-05",
+     "fixed": false,
+     "how": "11 月封 Abol Hill 以北，12 月起全線封；春天分段開",
+     "kind": "shut",
+     "url": "https://baxterstatepark.org/2026/12/09/all-park-roads-are-closed-to-vehicular-traffic-for-the-season/",
+     "title": "All Park roads are closed to vehicular traffic for the season (2026-12-09)",
+     "line": [
+      "w~rwGnhrdLzGaHtB_HpBo@dSuVbHgL~@oDtKmBdJoJzF{MrLkIjMk@|LyFz@wC|E_EpEgIlHgFr@mDhEmB`DuF`DkAnCqD|LiBhBiCrI{BrCyCtH{MbBmAdBrBjBa@~AbAdCm@nF{F|GoN~EoBpByCnDr@pFg@vEh@tErGrBzLtD`EvG?bDxBlDh@pGk@lDkExILdDjDlEc@nOtF~PF~KoKbEkI`Hr@pBmHfMkHpA_D|KwGzDk@r@nEpBhBhAB`F}ErIeBtIgIx@cBGkHtCgF|@{HxP}TbK}XpByB?_IjAuFdFoCxAgDG}DqFyRcCiB_@yBvJiHlB_DtGeVrIuLB_Gb@eAbA}@vDObE{EVcKoF_ObHeo@k@oh@vBoIKqIjFsOlCaRbJmMfOaDzAsGzDkHpGkCrCoFbCi@fFqFxC@nBjBdCpFfF\\bCsEvFoE~@wCOyHzFiFjHmBfE_ErPuDfDmC~IuNA_FhBoAbB}KrIgCzH`AfLyD`GwHrDuB|CoGvK_JbD}E`BeDj@aHpBgC~F{SzCyHdEgDzE}[tMw^HoJ_AeF_EcIQqGdDqPnDi\\j@oRxBmJt@kQbDoQzC_LzAsB~QeKnFqGdPyIt@cCYgM",
+      "w`swGzjrdLaGcBsHjD}FA_f@hKsUdCcFcBmOfEsGaBoQxEiLo@kCj@}EqCeNWcGyH}@aHg@qO`@uL_Bqb@uGkMuQuP_DI_HjCeId@eB~@{EhO_D|B_JiCmEqFqH_@}OfDsXtBeD|BiEyAmCZiE}AiDPsIgEqLVmFsEiDVuNkHeFmJuGsEwEbCgM{AuCbC_BlF_D`@s@jK}@jCoDfE{FvBgf@zCeLcDoFhBwPAgHwCgUJyH|CgQmLge@gImN_JaIuYc@yGrBqHrD}@`DcM`@yCc@}ScCgPwM}K{DgFwAwGMw\\lEkf@iG`@uYsLsBgDmFCcGqE}C}@eI}HmKyG_@iCLgM|AuLZ}K[mReCqTeFcLw@yGaG}HqPaGkGGk@sB_@gQgCmH{@}Ff@eFy@qE^qW{@oK{Gic@}CsLWgI{AiLqGoTHaKjGsIGgGwIwNyBeHe@_F}GgNgDwNyDwFoGuOWsQaA_GaPsM_DcEmAeFmCwCqJiBwLoKmEiLg@sDj@qDKqE_GqVoLgSSoK{AyO{Po^z@qMw@qAuMcDmF}HDwO|DiQw@iI_BoEcDaEuGmCeFuGeH}]kNqLf@iNYcKr@uEDcHmBgXv@aHyM{n@aA]aGhCeEJoPsHwBaDsTkLcL}CsHP}C{BcEs\\oDce@fCiKn@e_@e@mEkDaIA_Fy@iCrBqWsCiQO_Nr@oL|BeEbByF~@kItAmCb@qKrCoInCqX"
+     ]
+    },
+    {
+     "name": "咆哮溪路 Roaring Brook Road",
+     "stretch": "保護區界線到 Roaring Brook 營地",
+     "from": "11-01",
+     "to": "05-14",
+     "fixed": false,
+     "how": "獵鹿季在保護區界線設閘，12 月起全線不通車",
+     "kind": "shut",
+     "url": "https://baxterstatepark.org/2026/11/02/its-deer-hunting-season",
+     "title": "It's Deer Season (Baxter State Park, 2026-11-02)",
+     "line": [
+      "sxuvGlancLsKpHoBCqUeZaQuNkJM_RcDwFwKmDq]qLcLaVmOm@sCGcGwEqNqL{MqSgFgMb@aJkRcR}GoEkE}N{S{KgCoHtCgIwFkHbDmLIkC}DwA{IuJiImDaGkLwFaDeEwJa@uCkAiDmIoGyDmDyE}Cb@_EsAqCDcD`DcGrCcBBeNoKyEiGgEsAaJBiJzKyCjBw@|G_C|DaEvPyA~KyDrCcDjGyFWuEpA_GtNoEq@aEzAqMd@kGmCgMbJ"
+     ]
+    },
+    {
+     "name": "公園公路車輛限制 Park Tote Road",
+     "stretch": "兩個大門以內全部道路",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "高 9、寬 7、長 22 呎以上禁入，拖車總長 44 呎；摩托車禁入",
+     "kind": "limited",
+     "url": "https://baxterstatepark.org/wp-content/uploads/2024/03/Chapter-1-Rules-and-Regs-2024.docx.pdf",
+     "title": "Baxter State Park Rules and Regulations",
+     "line": [
+      "w~rwGnhrdLzGaHtB_HpBo@dSuVbHgL~@oDtKmBdJoJzF{MrLkIjMk@|LyFz@wC|E_EpEgIlHgFr@mDhEmB`DuF`DkAnCqD|LiBhBiCrI{BrCyCtH{MbBmAdBrBjBa@~AbAdCm@nF{F|GoN~EoBpByCnDr@pFg@vEh@tErGrBzLtD`EvG?bDxBlDh@pGk@lDkExILdDjDlEc@nOtF~PF~KoKbEkI`Hr@pBmHfMkHpA_D|KwGzDk@r@nEpBhBhAB`F}ErIeBtIgIx@cBGkHtCgF|@{HxP}TbK}XpByB?_IjAuFdFoCxAgDG}DqFyRcCiB_@yBvJiHlB_DtGeVrIuLB_Gb@eAbA}@vDObE{EVcKoF_ObHeo@k@oh@vBoIKqIjFsOlCaRbJmMfOaDzAsGzDkHpGkCrCoFbCi@fFqFxC@nBjBdCpFfF\\bCsEvFoE~@wCOyHzFiFjHmBfE_ErPuDfDmC~IuNA_FhBoAbB}KrIgCzH`AfLyD`GwHrDuB|CoGvK_JbD}E`BeDj@aHpBgC~F{SzCyHdEgDzE}[tMw^HoJ_AeF_EcIQqGdDqPnDi\\j@oRxBmJt@kQbDoQzC_LzAsB~QeKnFqGdPyIt@cCYgM",
+      "w`swGzjrdLaGcBsHjD}FA_f@hKsUdCcFcBmOfEsGaBoQxEiLo@kCj@}EqCeNWcGyH}@aHg@qO`@uL_Bqb@uGkMuQuP_DI_HjCeId@eB~@{EhO_D|B_JiCmEqFqH_@}OfDsXtBeD|BiEyAmCZiE}AiDPsIgEqLVmFsEiDVuNkHeFmJuGsEwEbCgM{AuCbC_BlF_D`@s@jK}@jCoDfE{FvBgf@zCeLcDoFhBwPAgHwCgUJyH|CgQmLge@gImN_JaIuYc@yGrBqHrD}@`DcM`@yCc@}ScCgPwM}K{DgFwAwGMw\\lEkf@iG`@uYsLsBgDmFCcGqE}C}@eI}HmKyG_@iCLgM|AuLZ}K[mReCqTeFcLw@yGaG}HqPaGkGGk@sB_@gQgCmH{@}Ff@eFy@qE^qW{@oK{Gic@}CsLWgI{AiLqGoTHaKjGsIGgGwIwNyBeHe@_F}GgNgDwNyDwFoGuOWsQaA_GaPsM_DcEmAeFmCwCqJiBwLoKmEiLg@sDj@qDKqE_GqVoLgSSoK{AyO{Po^z@qMw@qAuMcDmF}HDwO|DiQw@iI_BoEcDaEuGmCeFuGeH}]kNqLf@iNYcKr@uEDcHmBgXv@aHyM{n@aA]aGhCeEJoPsHwBaDsTkLcL}CsHP}C{BcEs\\oDce@fCiKn@e_@e@mEkDaIA_Fy@iCrBqWsCiQO_Nr@oL|BeEbByF~@kItAmCb@qKrCoInCqX"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "托格池南門 Togue Pond Gate",
+    "why": "Katahdin 登山口停車證只能從這個門進，最早 6:00",
+    "url": "https://baxterstatepark.org/general-info/",
+    "title": "General Info - Baxter State Park"
+   },
+   "drive": {
+    "name": "公園公路 Park Tote Road",
+    "stops": [
+     "阿波爾池涵洞 Abol Pond Culverts",
+     "樹樁池 Stump Pond",
+     "黛西池 Daicey Pond"
+    ],
+    "note": "南門到 Daicey Pond 10.4 英里（17 公里），碎石窄路",
+    "url": "https://baxterstatepark.org/general-info/",
+    "title": "General Info - Baxter State Park",
+    "line": [
+     "mxuvGr`ncLShEf@vGu@bCePxIoFpG_RdK{ArB{C~KcDnQu@jQyBlJk@nRoDh\\eDpPPpG~DbI~@dFInJuMv^{E|[eEfD{CxH_GzSqBfCk@`HaBdDcD|EwK~I}CnGsDtBaGvHgLxD{HaAsIfCcB|KiBnA@~E_JtNgDlCsPtDgE~DkHlB{FhFNxH_AvCwFnEcCrEgF]eCqFoBkByCAgFpFcCh@sCnFqGjC{DjH{ArGgO`DcJlMmC`RkFrOJpIwBnIj@nh@cHdo@nF~NWbKcEzEwDNcA|@c@dAC~FsItLuGdVmB~CwJhH^xBbChBpFxRF|DyAfDeFnCkAtFM|IcBzAgLxZuO`S_@dFsD|HOrBp@~BhLaNfIhCvEqBdEwEjDKdRjEjO_A`EcC~E[fBl@rFzHtAyBfCmAxDmHI{@"
+    ]
+   }
+  },
+  "bigsouthfork": {
+   "roads": [],
+   "gate": {
+    "name": "東側入口 Oneida（TN-297 東）",
+    "why": "園方建議超過 40 呎（12.2 公尺）的車從東側進，避開西側髮夾彎",
+    "url": "https://www.nps.gov/biso/planyourvisit/directions.htm",
+    "title": "Directions - Big South Fork NRRA"
+   },
+   "drive": {
+    "name": "297 號公路峽谷段 TN-297",
+    "stops": [
+     "東緣觀景台 East Rim Overlook",
+     "革木渡口 Leatherwood Ford"
+    ],
+    "note": "峽谷段約 5 英里（8 公里），坡度最陡 13%、有髮夾彎",
+    "url": "https://www.nps.gov/biso/planyourvisit/safety.htm",
+    "title": "Your Safety - Big South Fork NRRA",
+    "line": [
+     "sxs}EvqqcObBoD`He@pEwB`FoJ|Ee@bAeClBfBvGl@|BdC~D`e@a@xEaDtJDdCvDtKdGfF`EnVo@tCqArAiQzE{AbLyD~Hb@`I_A|FzDxIrEZtEhErAK",
+     "}gr}EtutcOsIL}LbFiLUsJzJ]vCtBrCTmAu@gB`Ab@`A`J_CrOgEtI^P`BgBj@PZpJdFzLdC~Af@tAiAhAKp@p@z@q@p@"
+    ]
+   }
+  },
+  "biscayne": {
+   "roads": [],
+   "gate": {
+    "name": "但丁法賽爾遊客中心 Dante Fascell Visitor Center",
+    "why": "唯一開車能到的入口，遊船也在這裡報到",
+    "url": "https://www.nps.gov/bisc/planyourvisit/directions.htm",
+    "title": "Directions - Biscayne National Park (NPS)"
+   }
+  },
+  "blackwater": {
+   "roads": [
+    {
+     "name": "19 號林道 Forest Road 19（西段整修）",
+     "stretch": "Laneville 閘門到 FR 75 路口",
+     "from": "06-22",
+     "to": "06-15",
+     "fixed": false,
+     "how": "汽車禁行，可步行；公告列到 2027/6/15，但也寫時程未定",
+     "kind": "shut",
+     "year": 2026,
+     "url": "https://www.fs.usda.gov/r09/monongahela/alerts/forest-road-19-closed-maintenance-starting-june-22-2026",
+     "title": "Forest Road 19 Closed for Maintenance",
+     "unread": true,
+     "line": [
+      "cyzlF~mrcNtC`D~FcA~FiGrReIfQiTbRcd@nFwPrCs_@n@w\\e@gI_E{SxBmb@WmDfByJ{IaNeQ}OsAiDs@uM_AoDwNiSgD}L"
+     ]
+    },
+    {
+     "name": "75 號與 19 號林道 Forest Roads 75 and 19（冬季）",
+     "stretch": "Dolly Sods 高原全線，含往 Bear Rocks",
+     "from": "01-01",
+     "to": "04-15",
+     "fixed": false,
+     "how": "冬季關閘門不剷雪，可步行；約 4 月上中旬視天氣重開",
+     "kind": "shut",
+     "url": "https://monforesttowns.org/places/bear-rocks-and-allegheny-front-preserve/",
+     "title": "Bear Rocks and Allegheny Front Preserve",
+     "line": [
+      "cyzlF~mrcNtC`D~FcA~FiGrReIfQiTbRcd@nFwPrCs_@n@w\\e@gI_E{SxBmb@WmDfByJ{IaNeQ}OsAiDs@uM_AoDwNiSgD}L",
+      "_wylFhdhcN}sBoaBmfCwMmFcCmBsBcD}W{EoFi`Eww@_z@gMqQcAogAco@PwA",
+      "_wylFhdhcNdBeB|FvAt@_A@uAeCgH@kC{BaKiCaUgA_CiGaGiBcKkFkN}Au@kJK_LgHqFwKaLmCiHuH}A_ESaIkB{FgFk\\uAa@eJpAoKyFoUcEyPgIg@iCNeIw@wEqCcFoGqEqAsDLyDvBmD`Cg@nKfAdBqARwFkCkQv@mFjBgClLeG`B}JzBaGbBkBzCy@rAsHwAoB_CUeLzJa@e@dOwZnILhJiIpK{]KqL"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "黑水瀑布入口 Blackwater Falls Road",
+    "why": "離 Davis 最近、全年可進，瀑布與營地都在裡面",
+    "url": "https://wvstateparks.com/parks/blackwater-falls-state-park/",
+    "title": "Blackwater Falls State Park"
+   }
+  },
+  "bruce": {
+   "roads": [
+    {
+     "name": "賽普勒斯湖路 Cyprus Lake Road",
+     "stretch": "6 號公路到石窟停車場",
+     "from": "05-01",
+     "to": "10-31",
+     "fixed": true,
+     "how": "沒有停車或露營預約不得進入，也不准步行或下客",
+     "kind": "limited",
+     "url": "https://parks.canada.ca/pn-np/on/bruce/activ/emplacements-locations/parking",
+     "title": "Planning your trip to the Grotto & Cyprus Lake area",
+     "line": [
+      "s|zrGxvwpN{G{EoFm@wGwEcJqO}De@yCoCmCN{@o@oDaGwAcIyCkIeHkIoKe^sOwP_SwFgBcBaEeGuCoW_DcDyN}KoHK",
+      "o`zrGjpxpNyCkGsFcDiDiE",
+      "s|zrGxvwpNxDz@pCzB",
+      "s|zrGxvwpNjIvD",
+      "etzrGhzwpNoCmA"
+     ]
+    },
+    {
+     "name": "艾米特湖路 Emmett Lake Road",
+     "stretch": "6 號公路到 Halfway Log Dump",
+     "from": "06-19",
+     "to": "09-07",
+     "fixed": false,
+     "how": "須訂 6 小時停車；禁止步行。冬季不養護，有雪勿入",
+     "kind": "limited",
+     "url": "https://parks.canada.ca/pn-np/on/bruce/activ/emplacements-locations/parking",
+     "title": "Planning your trip to the Grotto & Cyprus Lake area",
+     "line": [
+      "isvrGx~qpNq[aZwKiC_FaMydBs}AoLkMoDcAoRmVsIkHkFgBsCgDw@cBgDySgJsKqCeOeBuEqLoMeLsRy@}DmAsg@|AoKm@qFJgIdCwCfLs@fA|JpB?"
+     ]
+    },
+    {
+     "name": "小灣路 Little Cove Road",
+     "stretch": "6 號公路到 Little Cove",
+     "from": "05-15",
+     "to": "09-15",
+     "fixed": false,
+     "how": "須向市政府訂 4 小時停車；路邊禁停，冬季不養護",
+     "kind": "limited",
+     "url": "https://parks.canada.ca/pn-np/on/bruce/activ/emplacements-locations",
+     "title": "Places to visit - Bruce Peninsula National Park",
+     "line": [
+      "seasGhkfqNscBu{A"
+     ]
+    },
+    {
+     "name": "多卡斯灣路 Dorcas Bay Road",
+     "stretch": "6 號公路到 Singing Sands",
+     "from": "11-01",
+     "to": "05-19",
+     "fixed": false,
+     "how": "Singing Sands 只在 5/20–10/31 營運，冬季不養護",
+     "kind": "limited",
+     "url": "https://parks.canada.ca/pn-np/on/bruce/activ/emplacements-locations",
+     "title": "Places to visit - Bruce Peninsula National Park",
+     "guess": true,
+     "line": [
+      "uzzrGjczpNvtAhoAn@QvHiQhC{@zKrGhQtOxa@|NpFdDpO~O~EvBvHrO~{@soB|@OjJtIx@{@pJac@`A_BbDOpDhCbXvYlK}B"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "賽普勒斯湖路入口 Cyprus Lake Road",
+    "why": "石窟停車場與園內唯一可停露營車的營地都在這條路上",
+    "url": "https://parks.canada.ca/pn-np/on/bruce/activ/emplacements-locations/parking",
+    "title": "Planning your trip to the Grotto & Cyprus Lake area"
+   }
+  },
+  "canaveral": {
+   "roads": [
+    {
+     "name": "普拉亞林達海灘路北段 Playalinda Beach Road",
+     "stretch": "Eddy Creek 到 13 號停車場",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": false,
+     "how": "積沙積水，車、人、單車都禁止；2026-10-25 起關，未定重開日",
+     "kind": "shut",
+     "url": "https://www.nps.gov/cana/planyourvisit/conditions.htm",
+     "title": "Current Conditions - Canaveral National Seashore (NPS)",
+     "open": true,
+     "line": [
+      "aa`nD~sfkNaX`OaMtKkGtHoOxLipAny@aKbIx@oA"
+     ]
+    },
+    {
+     "name": "普拉亞林達海灘路（發射日）Playalinda Beach Road",
+     "stretch": "南區入口站到 1 號停車場",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": false,
+     "how": "發射前 30 分鐘封路；NASA 可不預告關閉整個南區",
+     "kind": "limited",
+     "url": "https://www.nps.gov/cana/planyourvisit/rocket-launch-viewing.htm",
+     "title": "Rocket Launch Viewing - Canaveral National Seashore (NPS)",
+     "line": [
+      "avymDlnmkNjA`EmA{IWoNuAcIac@miAgBeJ@_cEd@mIzBwJkAcAkEjC"
+     ]
+    },
+    {
+     "name": "沙路 Sand Road",
+     "stretch": "Apollo 5 號停車場到 Playalinda 北端，約 12 哩（19 公里）",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "全年封閉，車與行人都不能走，南北不相通",
+     "kind": "shut",
+     "url": "https://www.nps.gov/cana/learn/management/superintendent-s-compendium.htm",
+     "title": "Superintendent's Compendium - Canaveral National Seashore (NPS)"
+    },
+    {
+     "name": "黑點野生動物車道 Black Point Wildlife Drive",
+     "stretch": "全線 7 哩（11 公里）單行",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "禁止超過 29 呎（8.8 公尺）的車輛",
+     "kind": "limited",
+     "url": "https://npshistory.com/brochures/nwr/merritt-island-black-point-drive-2019.pdf",
+     "title": "Black Point Wildlife Drive brochure, 2019 (U.S. Fish & Wildlife Service)",
+     "line": [
+      "uc|mDxi{kNYZ_Be@eC~@cAbCnAtBdEbAZfEdEnDMfC}AlA\\xD{BvCVlJdChD`D[pBnAwA|DsHhJ\\fNi@zNRr@nDnBr@rDIvEfCxDCpG_AtB{@Rac@gI{ZiKml@iG{LMaE_DqB@eBkFdEeD~Io@NeAs@eCVmBpCyAq@aXw@uB_CuBwDFiDvEqALqCgB?aG_BkG{BqBsB_GkG{Fg@wBk@Mw@qWhcA_zA",
+      "w``nDbu~kNoDfA"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "梅里特島保護區西口 Merritt Island NWR",
+    "why": "從 I-95 出口 220 進來，先賞鳥車道再到南區海灘",
+    "url": "https://www.fws.gov/locations/merritt-island-national-wildlife-refuge/auto-tour",
+    "title": "Auto Tour - Merritt Island National Wildlife Refuge (FWS)"
+   },
+   "drive": {
+    "name": "黑點賞鳥車道與普拉亞林達海灘 Black Point and Playalinda",
+    "stops": [
+     "黑點野生動物車道 Black Point Wildlife Drive",
+     "普拉亞林達海灘 Playalinda Beach",
+     "艾迪溪 Eddy Creek"
+    ],
+    "note": "Black Point 單行 7 哩（11 公里），之後走 SR-402 到海灘，另付入園費",
+    "url": "https://www.fws.gov/locations/merritt-island-national-wildlife-refuge/auto-tour",
+    "title": "Auto Tour - Merritt Island National Wildlife Refuge (FWS)",
+    "line": [
+     "_rxmDn|_lN`G|B|ByBu|ByqCYZ_Be@eC~@cAbCnAtBdEbAZfEdEnDMfC}AlA\\xD{BvCVlJdChD`D[pBnAwA|DsHhJ\\fNi@zNRr@nDnBr@rDIvEfCxDCpG_AtB{@Rac@gI{ZiKml@iG{LMaE_DqB@iBaEv@kBpCcB~Io@NeAs@eCVmBpCyAJeBu@uEGeNw@uB_CuBwDFiDvEqALqCgB?aG_BkG{BqBsB_GkG{Fg@wBk@Mw@qWhcA_zA{uAieBxLwAxpAmn@d|CecB~F}B?w|@q@aEcEyKoBi\\kd@mmAgBeJ@_cEPsFjC{KEmAwAe@w}@bm@eTlLuMbL{^xUaPrHuMrK"
+    ]
+   }
+  },
+  "capecod": {
+   "roads": [
+    {
+     "name": "海岸防衛隊海灘停車場 Coast Guard Beach",
+     "stretch": "Little Creek 停車場到海灘停車場",
+     "from": "05-31",
+     "to": "09-15",
+     "fixed": false,
+     "how": "海灘停車場只限居民與身障證，其他人轉乘接駁車",
+     "kind": "limited",
+     "url": "https://www.nps.gov/caco/planyourvisit/coast-guard-beach-eastham.htm",
+     "title": "Coast Guard Beach - Eastham (NPS)",
+     "line": [
+      "}{k~Fnb~iLo@pF",
+      "gxk~Fnu~iLeDmJmCoS_@cFn@mOi@sD|@u@zHg@",
+      "cuk~Fjv|iLt@E[a@Yf@"
+     ]
+    },
+    {
+     "name": "馬可尼海灘停車場 Marconi Beach",
+     "stretch": "海灘停車場",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "禁停 RV 與巴士",
+     "kind": "limited",
+     "url": "https://home.nps.gov/caco/learn/news/upload/2026_VISITOR_GUIDE_508.pdf",
+     "title": "Cape Cod National Seashore 2026 Visitor Guide (NPS)",
+     "line": [
+      "kzt~Fvn`jLlB{FVsGgAiDsBc@C|AtCx@l@lB"
+     ]
+    },
+    {
+     "name": "草地之首海灘停車場 Head of the Meadow Beach",
+     "stretch": "海灘停車場",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "禁停 RV 與巴士",
+     "kind": "limited",
+     "url": "https://home.nps.gov/caco/learn/news/upload/2026_VISITOR_GUIDE_508.pdf",
+     "title": "Cape Cod National Seashore 2026 Visitor Guide (NPS)",
+     "line": [
+      "cjs_Gv~vjLyKgFmCG"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "鹽池遊客中心 Salt Pond Visitor Center",
+    "why": "遊客中心全年開放，就在 US-6 旁",
+    "url": "https://www.nps.gov/caco/planyourvisit/directions.htm",
+    "title": "Directions - Cape Cod National Seashore (NPS)"
+   },
+   "drive": {
+    "name": "6 號公路海岸線 US-6, Eastham to Provincetown",
+    "stops": [
+     "堡壘丘 Fort Hill",
+     "海岸防衛隊海灘 Coast Guard Beach",
+     "瑙塞特燈塔海灘 Nauset Light Beach",
+     "高地燈塔 Highland Light",
+     "競賽角海灘 Race Point Beach",
+     "鯡魚灣海灘 Herring Cove Beach"
+    ],
+    "note": "多數景點從 US-6 轉入，Eastham 往 Provincetown",
+    "url": "https://www.nps.gov/caco/planyourvisit/directions.htm",
+    "title": "Directions - Cape Cod National Seashore (NPS)",
+    "line": [
+     "{lj~FprajLaAxDb@vAbA`@lJiD~Mb@rRe@lJ_BrO{IjYwDvNuHdAgKKqOy@}BXiInBS",
+     "}nj~FjxajLgDaK]eEhBaK?mD_BcKwF}MkBwLmC}DqH_DgEmDyCkFgDiLoCkUj@kQi@sDvHgBjFlA",
+     "ubl~Fjx|iLk]`H}NdKuH|BmXhC_AmArAo@KuB",
+     "}rn~F~u}iLpJfoBcB~B}ArGiFdLkItYsRdNgDnHcDtCSfAeELsdAzSqn@zDcKi@_kAaWiKaAcXfBkTvFyRjBiMzCwDlDcCfGeCzScGlz@iDnNyDdIcIxJkz@vz@iStLqUpFcNbIsIvL{Of^cGrHmL~EqNf@{KqBqWmL}ToD_V}HgMm@iO`DaGpDgFpFck@p{@cP~OkKvEg]dI_X~Luf@rEoHdCsGfEcGfH{EdKePdm@_LvXkPzRyQjKgJbCk^lFeHqDkLmMiFmDaRg@{M}IaD}@sR}@cSXJkJ{C}K",
+     "esq_GfysjLyItAnK`n@|Qnq@?`CaBzAsB@c@m@PeB{o@piAwIlSqE`OoE`UkHpt@uCnRmg@flByIzVoc@vy@cDpKqBxM_B|fAnAv_@xRxvAdFpRbLtWLjB_EfFoKnGo[rFmQlNiSzp@OdGtCbRUtCeBxAiGIkDlCcLdh@iDhHRxIu@rC`CdDzIzYbArL~GtUbKjT|G~IfBnK|N|N~M`H",
+     "chx_GtsokLdAq@`EnDdNlHxHjSdClDld@dPlFPrKiFdFNxGzDtNbR~ClAnCo@|P_M"
+    ]
+   }
+  },
+  "cumberlandgap": {
+   "roads": [
+    {
+     "name": "尖峰路 Pinnacle Road",
+     "stretch": "遊客中心上方閘門到 Pinnacle Overlook，4 英里（6.4 公里）",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "車長 20 呎（6.1 公尺）以上及所有拖車禁入；冬天天候差會臨時關",
+     "kind": "limited",
+     "url": "https://www.nps.gov/cuga/learn/management/compendium.htm",
+     "title": "Superintendent's Compendium - Cumberland Gap National Historical Park",
+     "line": [
+      "gil~Epdz}NwERs@gAHiAtAMf@rBDdG}@fFwDnFaHrBhDMzEwCbGuKXyFzByAqA_EJoNbCaMA{De@oCoGgL_HaGiDaFkFaD}CsHo@cFfCiIXgG}Ac@oHl@uAoBaBiGz@y@`BzBlK_E~Ea@pDaH~IsFgEeBoDtDoCz@u@pBoDVYqAlAu@Eo@kD`@iDwAwEuHZs@|CCbBgERzDhAKTuKlDrExDmErBUAg@qAI{CrAqA{GzBtCxF_MvA@Nv@"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "遊客中心入口 Visitor Center（US-25E）",
+    "why": "遊客中心和上山的 Pinnacle Road 都從這裡進",
+    "url": "https://www.nps.gov/cuga/planyourvisit/trafficandtraveltips.htm",
+    "title": "Traffic & Travel Tips - Cumberland Gap National Historical Park"
+   },
+   "drive": {
+    "name": "尖峰路 Pinnacle Road",
+    "stops": [
+     "尖峰觀景台 Pinnacle Overlook",
+     "鮑威爾谷觀景台 Powell Valley Overlook"
+    ],
+    "note": "單程 4 英里（6.4 公里），限 20 呎（6.1 公尺）以下、沒拖車的車",
+    "url": "https://www.nps.gov/cuga/planyourvisit/trafficandtraveltips.htm",
+    "title": "Traffic & Travel Tips - Cumberland Gap National Historical Park",
+    "line": [
+     "o~k~Ezyy}NcHCTqNbCqLm@uGkHgMcGaFiDaF{FuDgD_JUcDfCiI\\_GaBk@oHl@uAoBaBiGz@y@`BzBlK_E~Ea@pDaH~IsFgEeBoDtDoCz@u@pBoDVYqAlAu@Eo@kD`@iDwAwEuHZs@|CCbBgERzDhAKTuKlDrExDmErBUAg@qAI{CrAqA{GzBtCxF_MvA@Nv@"
+    ]
+   }
+  },
+  "cumberlandisland": {
+   "roads": [],
+   "gate": {
+    "name": "聖瑪麗斯渡輪碼頭 St. Marys Ferry Dock",
+    "why": "國家公園特許渡輪的碼頭；導航要打 113 St. Marys Street，只打島名會走錯",
+    "url": "https://www.nps.gov/cuis/planyourvisit/directions.htm",
+    "title": "Directions - Cumberland Island National Seashore"
+   }
+  },
+  "delawaregap": {
+   "roads": [
+    {
+     "name": "河濱路 River Road（賓州）",
+     "stretch": "Hialeah Recreation Site 到園區總部",
+     "from": "01-02",
+     "to": "04-15",
+     "fixed": false,
+     "how": "冬季不剷雪；暴風雪前封閉，融雪後才重開，日期看天氣",
+     "kind": "shut",
+     "url": "https://www.nps.gov/dewa/planyourvisit/conditions.htm",
+     "title": "Current Conditions",
+     "line": [
+      "uciyFp`miMoAaAkDgNeFke@_EqWiJu`@sCmXiDoMy@aNiNoa@{DcTyN{i@kCgGm@{JuCyPmLoX}M_c@mFmEoNwVkNq_@yGgM_DeLyOqXgL}Jej@ss@kDoBaVqDsEnFgF`CuHgLgJcI}Ay@sDGsG{DyIqMyJsE}At@oFlN}C|BsDl@gM]OpAxCvOy@vFaE|BoGjJ_Hf@{GpM"
+     ]
+    },
+    {
+     "name": "老礦路 Old Mine Road（中段）",
+     "stretch": "Worthington 州有林界到 Millbrook Village",
+     "from": "01-02",
+     "to": "04-15",
+     "fixed": false,
+     "how": "第一場大雪後封到融雪；過 Van Campen Inn 的泥土路段也封",
+     "kind": "shut",
+     "url": "https://www.nps.gov/dewa/planyourvisit/conditions.htm",
+     "title": "Current Conditions",
+     "line": [
+      "sulyFrb_iMyQk]iMoYiLoKkDuQyPi`@yGmLoJoLoKmEsJsKmO_HiMuSkNmIyEcJcFiT}BuQkH_^uHuQkPoReVai@_FqGiH_ReEua@}FmUEyP",
+      "aduyFdiphMqEkA"
+     ]
+    },
+    {
+     "name": "老礦路 Old Mine Road（北段）",
+     "stretch": "US-206 到 Jager Road / Mettler Road",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": false,
+     "how": "重鋪路面封閉；原訂夏末完工，2026/12/16 仍封，無重開日",
+     "kind": "shut",
+     "url": "https://www.nps.gov/dewa/planyourvisit/conditions.htm",
+     "title": "Current Conditions",
+     "open": true,
+     "line": [
+      "inszFpszgMu}@ce@uBn@gEnF{AE}HmEs]uZmU_HuG_HaFeIkOwJ}SgXoJcBgMkRaEKmPsL}]}M_SqDyPwFeCVu@m@"
+     ]
+    },
+    {
+     "name": "老礦路 Old Mine Road（Van Campens Glen）",
+     "stretch": "Van Campens Glen 步道附近",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": false,
+     "how": "修橋，單線通行，偶爾全封；完工日未公布",
+     "kind": "limited",
+     "url": "https://www.nps.gov/dewa/planyourvisit/conditions.htm",
+     "title": "Current Conditions",
+     "line": [
+      "kspyFduyhMyDcC{MgTwLuGyEcJcFiTsH}e@uBwIwFmN"
+     ]
+    },
+    {
+     "name": "丁曼斯瀑布聯絡路 Dingmans Falls Road",
+     "stretch": "整條聯絡路、遊客中心與步道",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": false,
+     "how": "換橋與步道整修；車輛、行人、單車都禁止，無重開日",
+     "kind": "shut",
+     "url": "https://www.nps.gov/dewa/planyourvisit/conditions.htm",
+     "title": "Current Conditions",
+     "open": true,
+     "line": [
+      "inrzFly_hMuB^eCzCqAzJ{JjC}BrHIxJcAlBaD~@"
+     ]
+    },
+    {
+     "name": "國家公園路 National Park Drive",
+     "stretch": "含 Slateford Bridge",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": false,
+     "how": "施工封閉，重開日未公布",
+     "kind": "shut",
+     "url": "https://www.nps.gov/dewa/planyourvisit/conditions.htm",
+     "title": "Current Conditions",
+     "open": true,
+     "line": [
+      "og{xFnpwiMaB_KqFyLwAmUgJs[}AkRtGoPl@qJ~@qBSsCsD{LyDsH^{QlF{NZyGi@aLu@aCcEyEaEgAkDuCRyRj@wEy@s@zA_IAgDyBeDqGPrFm@`ChBf@~EoApJ"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "基塔廷尼角 Kittatinny Point",
+    "why": "I-80 旁就能看峽口，也接 Old Mine Road 南端",
+    "url": "https://www.nps.gov/dewa/planyourvisit/the-water-gap.htm",
+    "title": "The Water Gap"
+   },
+   "drive": {
+    "name": "老礦路 Old Mine Road",
+    "stops": [
+     "基塔廷尼角 Kittatinny Point",
+     "米爾布魯克村 Millbrook Village",
+     "范坎彭客棧 Van Campen Inn"
+    ],
+    "note": "官方未寫長度與時間；雪季中段封閉，北段 US-206 附近施工",
+    "url": "https://www.nps.gov/dewa/planyourvisit/scenic-drives.htm",
+    "title": "Scenic Drives",
+    "line": [
+     "y_ayFlnpiMBfMeAxEoBtDmSlMaKQsHmDgNsNmZ{CgNwFmY{RwHaJwDqJ}CmRuDaGmEgNya@yu@eD}KeE_\\iJm[_b@a`AeHyRoCaOqOkg@}Smy@cIuToGsUgQyb@sDcPuKg\\{FaUoOeYaRua@iLoKkDuQyPi`@yGmLoJoLoKmEsJsKmO_HiMuSkNmIyEcJcFiT}BuQkH_^uHuQkPoReVai@_FqGiH_ReEua@}FmUEyPmO{E{IuGgIoAaU`CmH[uWbC_S}NqLuA{Ez@{JyEwEKmPjMqExLnDzCzBzFfBjZ~BfMj@fOfAbJO|ByDvDyC`@aCo@sOoWeGgOcSsKiDgFiEiDmJaQiFqReRwPcQiTsI{S}MkTaL{UiCwJgEcIwHmT_DoOkKuUaCcI{_@q`@}EmKiE_OgLwVyBc@{BwBaC\\eAdBiPiG}NsMyh@si@{OkRoYyg@yNmR"
+    ]
+   }
+  },
+  "doorcounty": {
+   "roads": [],
+   "gate": {
+    "name": "半島州立公園 Peninsula State Park (Fish Creek)",
+    "why": "公園辦公室與 Shore Road 起點在這裡，觀景點都在園內環線上",
+    "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/info",
+    "title": "Peninsula State Park Info"
+   },
+   "drive": {
+    "name": "湖岸路與天際路 Shore Road and Skyline Road",
+    "stops": [
+     "鷹崖燈塔 Eagle Bluff Light Station",
+     "鷹景觀景台 Eagle Panorama",
+     "鷹塔 Eagle Tower",
+     "斯文崖 Sven's Bluff"
+    ],
+    "note": "Shore Road 沿低處湖岸，Skyline Road 走全園高處；長度未載",
+    "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/recreation/sightseeing",
+    "title": "Sightseeing and Touring - Peninsula State Park",
+    "line": [
+     "a_mrGzkmsO|Ag@{CSgBdC_A~DuCpBaK[mCmB}BDgGfGiKsBqSdKeW|Deg@xDqZsNaMkMmAkFuA{g@s@qBaBWeVdBoDdWmKnBwItJiLA",
+     "ozrrGt}ksOmCsKuBcPkLcMoEyJkAiXlFe]lBm^zBkJwEsM{CoBkCqFc@kEh@iG",
+     "axsrGxlfsOdExE",
+     "gjsrG~dgsOn@rEcAhIc@tOkGfo@bDzI|CbEtLpJnD|@tFiAvMpAjA|Aw@tEkFxEeG~ZJlK~@vHdHtQs@dH|@pE"
+    ]
+   }
+  },
+  "drytortugas": {
+   "roads": [],
+   "gate": {
+    "name": "西礁島渡輪碼頭 Key West Ferry Terminal",
+    "why": "公園指定渡輪從這裡出發，沒有陸路",
+    "url": "https://www.nps.gov/drto/planyourvisit/directions.htm",
+    "title": "Directions - Dry Tortugas National Park (NPS)"
+   }
+  },
+  "forillon": {
+   "roads": [
+    {
+     "name": "公園北區與南區道路 North and South Area roads",
+     "stretch": "兩座收費站以內",
+     "from": "10-14",
+     "to": "05-29",
+     "fixed": false,
+     "how": "非營運季封路，首場雪後鎖門；可步行進入但不養護",
+     "kind": "shut",
+     "url": "https://parks.canada.ca/pn-np/qc/forillon/visit/heures-hours",
+     "title": "Dates and hours of operation - Forillon",
+     "guess": true,
+     "line": [
+      "qfthHx{xfKMtGq@xCo_@j]_HvNuAfJ}AlDq[|\\iKpT}O~NkJ~F_IbN}U~VmgA~jBqA`EIzCrA|KJ`MkFrDuFzOiLlBwFfEyP~]NdA`D|BoEdInHrAfB`H?zCyCdL",
+      "ghaiH~}tgKhBeIFuTfCqT|EcO|OwUtBiGjNw{Ah@o]zBgSzQep@r@i@`Jc_@pJeV|J{[vVgg@bJg\\",
+      "se|hH~e~fKoG~EqHj@aOzGaK`OaNcDeEv@iF]{NcEwGzEiMhCoJhG}FPsEaCwC_FsAmGiAgVkB}GaF_HkHeDiAmH",
+      "}_biHdj~fKdC_CpAyc@bC_@hAbA"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "北區收費站 North Area",
+    "why": "遊客中心、無障礙海濱步道與 Cap-Bon-Ami 都在這裡",
+    "url": "https://parks.canada.ca/pn-np/qc/forillon/visit",
+    "title": "Plan your visit - Forillon National Park"
+   },
+   "drive": {
+    "name": "132 號公路：Forillon 到佩爾塞 Route 132",
+    "stops": [
+     "邦納米角 Cap-Bon-Ami",
+     "大格拉夫漁村 Grande-Grave",
+     "佩爾塞穿孔岩 Percé Rock"
+    ],
+    "note": "Forillon 到佩爾塞約 1.5 小時",
+    "url": "https://www.tourisme-gaspesie.com/en/gaspesie-tours/outdoor-family-fun/",
+    "title": "Outdoor family fun tour (Tourisme Gaspésie)",
+    "line": [
+     "se|hH~e~fKoG~EqHj@aOzGaK`OaNcDeEv@iF]{NcEwGzEiMhCoJhG}FPsEaCwC_FsAmGiAgVkB}GaF_HkHeDs@wFmBmEkD\\mAjc@eC~BnAhNjJ~^dDbSfArR_@zVeDfUaDhM}S`a@wBlH_Cdt@uAnfAvAxDdFdEvDzFtC|AnLzAnSoF|HzClBxCdBbH}@vUlAhOtBtG|FrFd_@pIlBzCb@~Er@i@`Jc_@pJeV|J{[nYem@nMgg@cAwKoAeAcGs@nEeIaD}BGaBpPc]vFgEhLmBtF{OjFsDKaMsA}Kp@kGf_@_q@te@{v@",
+     "m}~hHtxkgKgMfc@{EdTaA`Q[lW_Oz}AaBdE}OvU}CvIsApFsBjRGtTuIh^yB|FwPpQqFfKsc@~zA}DfSsDfa@yGbYqJlWyGzG_AtC_@vKhBtVKlOyAxThB~QS~MoC`WwBp]kSziBaGbY}@tKG|[tIt`@VrE{E~l@kA|FsMp^e[v|Ag@dH?vS{En_@{AfZoAbGoFlM{BlQf@tV_@vHsLxl@oN|dAaNfk@xjAp~@xGqR~GiXje@whA|GeHb]eOvEgDzT{g@fNka@|b@myBlDsFhCYpBt@bDjEnDdJ`XzSp@mBzO_MbQ_DzI~BlIjNfXpz@`C`FtG~E`IH`{@wf@bNgMtG_Np]iiAjJcOlbAwt@fRmP`HwB~IxBzChDhCxGrK`wApBfHlDzDbF|@lD{@dEcFxTkgA`M{UtAmFv@_JGqGmH}y@mLar@wC{qAyBoOkKe`@qAoKc@gMz@oTxVsxBxEylBjBkVle@}jBzG_SnVgi@hMq_@lEiEhUyIzSiWlNgFhEiEtQo]fXqyAvOgUtR}Jx`@am@~IoP|NhNh^vFvOtFxKq@~HqFf|@o`@fEkD~HsLxMcBrNgMhWoKv|ByrAr^mLzSiLhJaAbNaM`d@}t@fK_T|d@ql@~v@w`AtB}@xD`@PtIjDrZWxl@jB~b@jE|\\vUzkApMddAE`u@}Dxn@`@tt@lAdTlKvz@ZfJi@tYTdGfB`KtOvd@fHjGvEl@xCa@nI_G|t@y{@jFeOdKsy@jCeKtCmFnNcQzTaXvFsErFeAxE~@tIfJ|GtTvCvF`EbDtG|@|WaGhLmGpf@ei@dSoOhLyF~Lm@tVtDvDrCvD|HjBr@rC_AhE{G|FeExB_JxGyLr@mLhEeMlAuNvKuU|AoJPiQ|BkIlFeKb@gKvJyc@PeDcAeHEqt@vPcq@tAwL`AoUnB{BxFv@rGc@n@sAAqCeBsF`CaHx@uGRwc@kAuP\\uG|Uwl@jG{C~GuItEc@iCeG|E}BFmDdBeEkDyG"
+    ]
+   }
+  },
+  "franconia": {
+   "roads": [],
+   "gate": {
+    "name": "弗魯姆峽谷 Flume Gorge (Exit 34A)",
+    "why": "公園路從最南端的 Flume 開始，往北到 Echo Lake",
+    "url": "https://www.nhstateparks.org/find-parks-trails/franconia-notch-state-park",
+    "title": "Franconia Notch State Park (NH State Parks)"
+   },
+   "drive": {
+    "name": "弗蘭科尼亞谷公路 Franconia Notch Parkway (I-93)",
+    "stops": [
+     "壺穴 The Basin",
+     "山中老人紀念廣場 Old Man of the Mountain Profile Plaza",
+     "回音湖沙灘 Echo Lake Beach"
+    ],
+    "note": "Flume 到 Echo Lake 共 8 英里（13 公里）",
+    "url": "https://www.nhstateparks.org/find-parks-trails/franconia-notch-state-park",
+    "title": "Franconia Notch State Park (NH State Parks)",
+    "line": [
+     "gtclG`kotLWtCaKw@mNjAuPg@oKf@a`@qDqn@v@ys@_CmPiFaGe@uJvBs[~SoGr@kFwAeNuLmFgCqSeBqQyGca@gHoR_Gc[u@aEn@_D~BuBlDqHnT_PvKfApFCpDnEhCdF}JhAkFm@c@_F~PeBP",
+     "s~qlG~sotLaB~CmErR}C~E{_@zPgHRA~HxArL"
+    ]
+   }
+  },
+  "gettysburg": {
+   "roads": [],
+   "gate": {
+    "name": "遊客中心正門 Baltimore Pike",
+    "why": "自駕導覽從遊客中心出發，RV 也有專用停車區",
+    "url": "https://www.nps.gov/tours/view.htm?id=FEA56ACE-C373-F78E-5A3491D9146E882B",
+    "title": "Auto Tour of Gettysburg"
+   },
+   "drive": {
+    "name": "蓋茨堡自駕導覽 Gettysburg Auto Tour",
+    "stops": [
+     "永恆和平之光紀念碑 Eternal Light Peace Memorial",
+     "維吉尼亞州紀念碑 Virginia Memorial",
+     "小圓頂 Little Round Top",
+     "賓州紀念碑 Pennsylvania Memorial",
+     "寇普丘觀景塔 Culp's Hill Tower",
+     "國家公墓 Soldiers' National Cemetery"
+    ],
+    "note": "24 英里（約 39 公里）、16 站；官方建議至少留 3 小時",
+    "url": "https://www.nps.gov/tours/view.htm?id=FEA56ACE-C373-F78E-5A3491D9146E882B",
+    "title": "Auto Tour of Gettysburg",
+    "line": [
+     "ky~qFniivMqaA|y@ob@Z@zLis@JFvLyHHoDdCia@bc@aP|SeCuC@kB~D{HvV{BnXjJa@lHgCpGvUzMhKsYrJP|P_D~XfEzThAlq@z_@xk@xb@rTgArKt@cAiDwAyVpMce@jQad@d@mFXa@vBjBzDV|H|GrGrB`CgH|LiOaPwByQkLoJl@gCpA}C?iBgAwSQuZvBuIlHvBed@`RiATqe@w@mIFiYmBmCqFm@oBsAmMvMuBaPeCgAoGEKcBaD}DoBdImFtEmAq@iCrEwDhAx@hD_ANaAdBmEiAqDz@{ClK_A{@`@aEg@a@_@b@`@nB",
+     "mi`rFpjivM~AzES~Jh@zAwBnFzCbG",
+     "s{`rFfdkvMnBjEo@nAbEdCpJo@"
+    ]
+   }
+  },
+  "gulfislands": {
+   "roads": [
+    {
+     "name": "234 砲台環路 Battery 234 Loop Road",
+     "stretch": "Battery 234 與 Battery Cooper 一帶",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": false,
+     "how": "塔樓傾斜，車、單車、行人全部禁止；2026-06-12 起關",
+     "kind": "shut",
+     "url": "https://www.nps.gov/guis/planyourvisit/conditions.htm",
+     "title": "Current Conditions - Gulf Islands National Seashore (NPS)",
+     "open": true
+    },
+    {
+     "name": "強森海灘路 Johnson Beach Road",
+     "stretch": "Perdido Key 園區入口到迴轉處，約 1.5 哩（2.4 公里）",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "沒有 RV 車位，禁止路邊停車；4–9 月停滿就關",
+     "kind": "limited",
+     "url": "https://www.nps.gov/guis/planyourvisit/perdido-key-area.htm",
+     "title": "Perdido Key Area - Gulf Islands National Seashore (NPS)",
+     "line": [
+      "gx|wDhtptOYcGqDwCcAaCgAuOdAaO]_IkJ}o@sVuqAkF__@",
+      "kx|wD`urtOBky@",
+      "gx|wDtzptO?kE",
+      "gx|wDhtptO?jE",
+      "ul~wDxtitOd@UQi@e@RPj@"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "皮肯斯堡入口 Fort Pickens Area",
+    "why": "堡壘、海灘與營地都在這條路上，全年開放",
+    "url": "https://www.nps.gov/guis/planyourvisit/fort-pickens-area.htm",
+    "title": "Fort Pickens Area - Gulf Islands National Seashore (NPS)"
+   },
+   "drive": {
+    "name": "皮肯斯堡路 Fort Pickens Road",
+    "stops": [
+     "蘭登海灘 Langdon Beach",
+     "沃斯砲台 Battery Worth",
+     "皮肯斯堡 Fort Pickens"
+    ],
+    "note": "入口站到堡壘 7 哩（11 公里），限速 25 哩（40 公里）",
+    "url": "https://www.nps.gov/guis/planyourvisit/fort-pickens-area.htm",
+    "title": "Fort Pickens Area - Gulf Islands National Seashore (NPS)",
+    "line": [
+     "w_bxDdjbsO~@zP{Brq@l@lYtHhq@nFjY~Fdb@CtRp@pIw@p[y@lH\\bBrEzDz@tETpG}@tHjBzG|@~HsAxEpAlGg@rK~BdOnCzCCbVtDvSR~m@oAt[zCp@XvDFzNWt@cC`@kAvKArUaDhJSnFoEbHu@fEoDfGyC~OgAZiE_@",
+     "qlaxDdtusOZh@qDnIoBjOsJl_@QhJ"
+    ]
+   }
+  },
+  "harpersferry": {
+   "roads": [],
+   "gate": {
+    "name": "遊客中心 Visitor Center",
+    "why": "約 1,000 格停車、35 格大型車位，接駁從這裡發車",
+    "url": "https://www.nps.gov/hafe/planyourvisit/parking.htm",
+    "title": "Parking"
+   }
+  },
+  "hockinghills": {
+   "roads": [],
+   "gate": {
+    "name": "老人洞停車場 Old Man's Cave",
+    "why": "遊客中心與最大的停車場都在這裡",
+    "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/hocking-hills-state-park",
+    "title": "Hocking Hills State Park (ODNR)"
+   }
+  },
+  "indianadunes": {
+   "roads": [],
+   "gate": {
+    "name": "印第安納沙丘遊客中心 Indiana Dunes Visitor Center",
+    "why": "園方兩條自駕路線都從這裡開始，可先問停車狀況",
+    "url": "https://www.nps.gov/indu/learn/news/upload/Singing-Sands-2026-27-Web2-508.pdf",
+    "title": "Singing Sands 2026-27 Park Guide (NPS)"
+   },
+   "drive": {
+    "name": "東側自駕路線 East Side Driving Tour",
+    "stops": [
+     "湖景海灘 Lake View Beach",
+     "世紀進步博覽會老屋 Century of Progress Homes",
+     "禿山 Mount Baldy"
+    ],
+    "note": "全程 14 哩（22.5 公里），約 1–2 小時",
+    "url": "https://www.nps.gov/indu/learn/news/upload/Singing-Sands-2026-27-Web2-508.pdf",
+    "title": "Singing Sands 2026-27 Park Guide (NPS)",
+    "line": [
+     "{pb}F~xirOp@kC~BrCuB|DoAb@{FyB_GpAgA_Am@mFIwb@mjAHcF_NkFqSi@{Ps@sD{Rmp@_Ii\\{F{Ni_@ovAyoBCghAc}D|EyGvDiR`CaEdAcJhAmBkIuR}@mEOia@i@cEeBmE{F{GmjAehDoE_a@?pA",
+     "eil}Fzv_rOxAqB{BuF"
+    ]
+   }
+  },
+  "isleroyale": {
+   "roads": [],
+   "gate": {
+    "name": "霍頓碼頭 Houghton (Ranger III)",
+    "why": "國家公園自營的船，可免費長期停車；只想當天來回請改走 Copper Harbor",
+    "url": "https://www.nps.gov/isro/planyourvisit/ranger-iii-schedule.htm",
+    "title": "Ranger III Schedule"
+   }
+  },
+  "kejimkujik": {
+   "roads": [
+    {
+     "name": "園區主幹道 Main Parkway",
+     "stretch": "Mill Falls Road 路口以南到湖區",
+     "from": "11-01",
+     "to": "05-20",
+     "fixed": false,
+     "how": "閘門上鎖到春天，步行到步道口會變遠；營地禁止車輛",
+     "kind": "shut",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/activ/hivernales-printemps-winter-spring",
+     "title": "Late fall, winter and spring at Kejimkujik",
+     "guess": true,
+     "line": [
+      "gifnGnz~lKpSdj@nAnGg@rLaMzZgAlIn@tIlJd[bBtV~CrGnYhVjUjZfGlDvHx@`GgAzS_LzFwH|AkK]mr@rAsIjDiG`R{JrLcObEsC`T{Ez`As\\~To[dTiIxEaEvCeGzCiN~CgFbEqBnG[",
+      "ycfnGtk|lKnG`Qj@dFOdEoCdHuJpGwAhDe@zE",
+      "qnfnG`i~lKd@pHbCzF",
+      "gifnGnz~lKeCaIc@kF"
+     ]
+    },
+    {
+     "name": "大壩路 Big Dam Road",
+     "stretch": "北側，往鐵杉步道",
+     "from": "11-01",
+     "to": "05-20",
+     "fixed": false,
+     "how": "閘門上鎖到春天，要走路進去",
+     "kind": "shut",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/activ/hivernales-printemps-winter-spring",
+     "title": "Late fall, winter and spring at Kejimkujik",
+     "guess": true,
+     "line": [
+      "mpcnG`xgmKSjAqBt@{I{@aCtE_JoAcHaGCkKgBmDiCgC_Cg@eFd@eKxH{CQaFvAwAW{B{CeDeAcE~GuGbD_EbE"
+     ]
+    },
+    {
+     "name": "鰻堰路 Eel Weir Road",
+     "stretch": "南側",
+     "from": "11-01",
+     "to": "05-20",
+     "fixed": false,
+     "how": "閘門上鎖到春天，要走路進去",
+     "kind": "shut",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/activ/hivernales-printemps-winter-spring",
+     "title": "Late fall, winter and spring at Kejimkujik",
+     "guess": true
+    },
+    {
+     "name": "聖凱瑟琳河路 St Catherines River Road",
+     "stretch": "海岸園區入口路與停車場",
+     "from": "11-01",
+     "to": "05-20",
+     "fixed": false,
+     "how": "冬季不鏟雪也不養護，積雪時可能開不進去",
+     "kind": "limited",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/visit/seaside-bord-de-mer",
+     "title": "Kejimkujik National Park Seaside",
+     "guess": true
+    }
+   ],
+   "gate": {
+    "name": "內陸園區主入口 Main Parkway",
+    "why": "內陸唯一主入口，遊客中心在這裡，也在此登記岩刻導覽",
+    "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/visit/directions",
+    "title": "Getting here - Kejimkujik"
+   }
+  },
+  "killarney": {
+   "roads": [
+    {
+     "name": "喬治湖營地車道 George Lake Campground Road",
+     "stretch": "大門到營位",
+     "from": "11-30",
+     "to": "05-05",
+     "fixed": false,
+     "how": "雪季關大門，營位要走進去；停供水、淋浴與排污站",
+     "kind": "limited",
+     "url": "https://www.ontarioparks.ca/park/killarney",
+     "title": "Killarney Provincial Park (Ontario Parks)"
+    }
+   ],
+   "gate": {
+    "name": "喬治湖大門 George Lake Gate",
+    "why": "公園辦公室、營地、沙灘都在這裡，也在此領許可",
+    "url": "https://www.ontarioparks.ca/park/killarney",
+    "title": "Killarney Provincial Park (Ontario Parks)"
+   }
+  },
+  "kouchibouguac": {
+   "roads": [
+    {
+     "name": "南庫希布瓜克營地道路 South Kouchibouguac Campground Road",
+     "stretch": "營地入口以內",
+     "from": "10-13",
+     "to": "05-19",
+     "fixed": false,
+     "how": "季節關閉；Kellys、Callanders、Ryans 道路 12/22 也關",
+     "kind": "shut",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit/etat-sentiers-trail-conditions",
+     "title": "Trail conditions - Kouchibouguac",
+     "guess": true,
+     "line": [
+      "epw|GfvikKuFg@"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "117 號公路主入口 Route 117 Main Entrance",
+    "why": "遊客中心在這裡，也是進海灘與營地的唯一主路",
+    "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit",
+    "title": "Plan your visit - Kouchibouguac National Park"
+   }
+  },
+  "letchworth": {
+   "roads": [
+    {
+     "name": "公園路 Park Road",
+     "stretch": "Perry 入口到 Castile 入口",
+     "from": "11-01",
+     "to": "04-30",
+     "fixed": false,
+     "how": "冬季不通車，南北兩段要繞園外道路",
+     "kind": "shut",
+     "url": "https://goeast.ems.com/?p=85034",
+     "title": "goEast (EMS): Letchworth State Park winter guide",
+     "unread": true,
+     "guess": true,
+     "line": [
+      "ml_cGfqg{McH|DkETiFeBiIaIgHaSw@oS{@qFiCaH]oJ_CsDeUsMmA{IAsIm@aB}JiA@gAhBaAfC}FfB_A~DeJRaDu@sLiDqQmC{GcKoOoEsAyToAmI}F{SmBkOaDo[yLmLoCeMsMgSsE}J}J}IuDaIuFuNQ}EqEsGkCiJkHsIBmJjHmFVmDqCcGcOeG{FgH}BqMo@iLsE{JaBwBaB}EoI_DyBaH}@oM}EwWu@qPaCgDgDwE}SoEiIgCuBc\\mJkIeJ_H_O"
+     ]
+    },
+    {
+     "name": "波蒂奇維爾入口 Portageville Entrance",
+     "stretch": "Portageville 入口到 Upper Falls 一帶",
+     "from": "11-01",
+     "to": "04-30",
+     "fixed": false,
+     "how": "冬季閘門關閉，改走 Castile 入口",
+     "kind": "shut",
+     "url": "https://parks.ny.gov/sites/default/files/2026-10/Letchworth_South_TrailMap.pdf",
+     "title": "Letchworth State Park South Trail Map, Oct 2026",
+     "guess": true,
+     "line": [
+      "{{ybGnqk{MwNv@oJmCaIoGmCn@cBi@",
+      "{{ybGnqk{MhKeG~@BaAY",
+      "glybGjdk{MkBfCgKzG"
+     ]
+    },
+    {
+     "name": "東側公園路 East Park Road",
+     "stretch": "Parade Grounds 入口",
+     "from": "11-01",
+     "to": "04-30",
+     "fixed": false,
+     "how": "冬季閘門關閉",
+     "kind": "shut",
+     "url": "https://parks.ny.gov/sites/default/files/2026-10/Letchworth_South_TrailMap.pdf",
+     "title": "Letchworth State Park South Trail Map, Oct 2026",
+     "guess": true,
+     "line": [
+      "wa|bGzpg{MgGgEcBmHPqEbEiPrEu]yA_Lk@}LuDoTSqQiBoLCuHg@uAeH_JmF{CyWyDsDSgExAeM^_M]cOzA",
+      "yyccGvaj{M{Og@eUzEsHhEmBdPwB|E"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "卡斯蒂爾入口 Castile Entrance",
+    "why": "全年開放，離遊客中心與 Lower Falls 最近",
+    "url": "https://parks.ny.gov/sites/default/files/2026-10/Letchworth_South_TrailMap.pdf",
+    "title": "Letchworth State Park South Trail Map, Oct 2026"
+   },
+   "drive": {
+    "name": "公園路 Letchworth Park Road",
+    "stops": [
+     "射箭場觀景台 Archery Field Overlook",
+     "靈感點 Inspiration Point",
+     "中瀑布 Middle Falls",
+     "上瀑布 Upper Falls"
+    ],
+    "note": "這是南段；全線 19.5 英里（31.4 公里），約 37 分鐘",
+    "url": "https://www.aaa.com/roadtrips/great-lakes/letchworth-state-park-scenic-road-SB564914",
+    "title": "Letchworth State Park Scenic Road (AAA)",
+    "line": [
+     "eo_cGpsh{MYsMdAqQdCsC|@aErAgBtADlM_EjKgHhGgArGNpFbCjAzC~BbY|ErYjDbFfC~GrBzA`A`CdH|AFxBmAzG`A~Ib@~@`Eb@zHxDbDPLaAgAcCkMyJgDyO}A_AwA|@",
+     "gh|bG`ej{M|KdP`EhBjC`FdI`FnDk@"
+    ]
+   }
+  },
+  "mackinac": {
+   "roads": [
+    {
+     "name": "環島湖岸路 M-185 Lake Shore Boulevard",
+     "stretch": "麥基諾島全島 8.2 英里（13.2 公里）",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "全年禁止汽車，只能步行、騎單車或搭馬車",
+     "kind": "shut",
+     "url": "https://www.mackinacparks.com/visit/plan/mackinac-island-state-park-visitation-tips/",
+     "title": "Mackinac Island State Park Visitation Tips",
+     "line": [
+      "_oyvGj_ocOy@~CkNdSeEhLiAhH}Cra@iDzN}LjR{HxQcCfLsKxO_FLiLzCkKoFsEsFq[ZkBwCcFuC{IyImKgCuFH}F~AeITwZxEmB_@oA_C]_TdL}`@pC}`@rAyIfMiPnDmItIqMlD}A`FyHfEoBtMkOrNeJjQyQjKkF|HkGlGiMzKoCtHeFd\\mNxJxDdG`R`@rDBzHqDrT\\dSnKlIlHl@v@~@\\vIiB`O"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "麥基諾城碼頭 Mackinaw City (Shepler's)",
+    "why": "I-75 過橋前就到，停車場多；冬季則要改到 St. Ignace",
+    "url": "https://www.sheplersferry.com/",
+    "title": "Shepler's Mackinac Island Ferry"
+   }
+  },
+  "mauricie": {
+   "roads": [
+    {
+     "name": "園區公路 Parkway",
+     "stretch": "km 8（10/25 後 km 6）到 Saint-Mathieu 入口",
+     "from": "10-12",
+     "to": "05-27",
+     "fixed": true,
+     "how": "封閉；10/12–24 可到 km 8，之後只到 km 6 服務中心",
+     "kind": "shut",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/visit/heures-hours",
+     "title": "Dates and hours of operation - La Mauricie",
+     "line": [
+      "gem|Gd}p{LcIkAyFaDuG`BwHZuCxFyCl_@CpHfChRpAlEhEjFXrGmBrFwFbFuBpOyExNQnDtA`KeA~LfBdF`I~@rBbBt@bCKhIb@hEvBvC~FbDjC~IlF`HbAzHkAfGcJbIsDjNmBrAsGHeDxDc@~]}FjKm@tI~Ed]hMxV`@zMaFbc@TjBnDxGfHbY_AbKuGhKKjEv@zN_@lDuDbLIpKLhGt@jCtIhF`FvNlA|c@}CnSoIvSuDfFMzDv@nBbTpUlNfUbSbMnJdUdCrO`DdHxEzCtGj@lDfCpBrFjC~U`CzCpGjBhB`C~ChVw@jGcIxGaCpEsCtToCrGgB|@eE{@oHqP{Dc@gC~AmAhFv@`JFlLgCrMgF|OsEd_@ApE`AnEbJzMT~a@h@zD~JhZbAdGg@fG{B`DqG`EeCbKb@~JfEdNYfFeAvCaDtBqEi@_GcDwCDwGpFqHJqA~CHjClCxH_AtMtCzFvWjFpDsCtCyIpE}AhWrCfBzAbAbDdDlVkAhGyCjB}GhAoKkCeG`@yEfCsA~DM`Cn@xDvDrCxi@I|CdD~D|OOnFiB`E{LrFo^kToCAkCdCq@~Ct@fHrUtW]vFsG~GKrCfAvCfDTvFiG`KoB~EuFvCQdBr@tN`_@tApShCpKh@zRxBdE|Dn@lVaSr^eInQqHdHu@~UcH`HaNdCuB`Q_JjFl@rCe@xBwDlFq`@~A{BjCa@pCtBt@hDEbM}@tJhAdJpBxDdDrCfF`PlCpBfEUbBsAtA}DPoPtHaZtAmNr@{YfGuNU}GiDwJG{E`AeE~NyN|K}QpC_AhLQtH{BpD_HrJqLlCiAfDrAxAzCxEhl@t@tCpEfFtAvDhB`e@~Ddl@bDfEvEu@vAeCpC{OzF_EdAwCnBchAdB}XLcNlGqi@bBoExC_BtBPpB|AzAjGYdFoFtZUbH^fL`E|]oBnY^|CfBfDbElA`EqBhLij@hGkTpByClM{DxHoEtBdBjInTrBRtAmAn@kLyAgRDcKrAaKlBuGjF{HvFz@rCu@lEwHdN_N~A{EGiJv@sDxK}HnK_SfEeQbKeN`C{GlGe]{Cs^RmRhDyRf@kR|DiRpCs[bG}Lj@_K"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "聖讓德皮勒入口 Saint-Jean-des-Piles",
+    "why": "全年開放，官方看景路線從這一端排起，6 公里到服務中心",
+    "url": "https://parks.canada.ca/pn-np/qc/mauricie/activ/itineraires-itineraries",
+    "title": "Summer visit itineraries - La Mauricie"
+   },
+   "drive": {
+    "name": "莫里斯園區公路 La Mauricie Parkway",
+    "stops": [
+     "聖莫里斯觀景台 Saint-Maurice Lookout",
+     "布夏湖野餐區 Lac Bouchard",
+     "空瓶觀景台 Vide-Bouteille Lookout"
+    ],
+    "note": "全長 63 公里、限速 50；園外接回另一入口 41 公里",
+    "url": "https://parks.canada.ca/pn-np/qc/mauricie/activ/itineraires-itineraries",
+    "title": "Summer visit itineraries - La Mauricie",
+    "line": [
+     "yje|G`lc{LwDp@aOs@qZpLeCtCwDrJwJpJ_CjQiBxEyFhFqEhAsNrHi]f_@cFdIw@lEbBfWq@xFgDzCwICmD~B{@fFDrImClL|BtL[fFgClD{Hv@eDhDc@bGrBdJ?`EuDbIwB`MoI~JoBzFb@nNaBlH_AzMh@lCrOvTKvNdDdVq@fFcDvBaLyB{LP}UdJsIgAgHsDuG`BwHZuCxFyCl_@CpHfChRpAlEhEjFXrGmBrFwFbFuBpOyExNQnDtA`KeA~LfBdF`I~@rBbBt@bCKhIb@hEvBvC~FbDjC~IlF`HbAzHkAfGcJbIsDjNmBrAsGH_CpB}@fFK~X}FjKm@|D?vC~Ed]`CfG`HjK`AbFD|IaFbc@TjBnDxGfHbY_AbKuGhKKjEv@zN_@lDuDbLIpKLhGt@jCtIhF`FvNlA|c@}CnSoIvSuDfFMzDv@nBbTpUlNfUbSbMnJdUdCrO`DdHxEzCtGj@lDfCpBrFjC~U`CzCpGjBhB`C~ChVw@jGcIxGaCpEsCtToCrGgB|@eE{@oHqPsBi@mC^yBxDWvDx@~GFlLqLbf@qCrWApE`AnEbJzMT~a@h@zDlLn^JtHyCrFqG`EqBtGIxJ`FxQAjC}ArFaDtBqA@_KoEwCDwGpFqHJy@jAYtCxCbKaAzHPtElAhClCzA`UdEpDsCtCyIpE}AhWrCbCjClE`ZkAhGyCjB}GhAoKkCeG`@yEfCq@|Ao@bFRtBx@|BxCxAxi@I|CdDlDxMXjCk@|EgCvDoIbEeBCc[eS_Cg@oAFkCdCq@~CRnE~BlEtR~S]vFeFjEy@`CJ~CjBbChDu@`GkGdIgA~EuFvCQ`CrAxM`^tApShCpKh@zRjAzCxD~A~A]~TiRr^eInQqHdHu@~UcH`HaNdCuB`Q_JjFl@rCe@xBwDvEu^x@yBtBwAtDp@bBdFEbM}@tJhAdJpBxDdDrCzDzMrApBfDnAvDaAfCoFPoPtEsOnCyPxA}a@fGuNU}GiDwJN}HrB}DtL_L`JoO"
+    ]
+   }
+  },
+  "okefenokee": {
+   "roads": [],
+   "gate": {
+    "name": "東門 Suwannee Canal Recreation Area",
+    "why": "保護區的主要入口，自駕路線、木棧道和遊船都在這裡",
+    "url": "https://www.fws.gov/locations/okefenokee-national-wildlife-refuge/facilities/suwannee-canal-recreation-area",
+    "title": "Suwannee Canal Recreation Area - U.S. Fish & Wildlife Service"
+   },
+   "drive": {
+    "name": "沼澤島自駕路線 Swamp Island Drive",
+    "stops": [
+     "短吻鱷池 Alligator Pond",
+     "切瑟島農莊 Chesser Island Homestead"
+    ],
+    "note": "7.4 英里（11.9 公里）鋪面，12 站，限速 15 英里（24 公里）",
+    "url": "https://www.fws.gov/locations/okefenokee-national-wildlife-refuge/auto-tour",
+    "title": "Auto tour - Okefenokee National Wildlife Refuge",
+    "line": [
+     "uqrzDrfjtNgBaGsBmAaAaGdE}GfCEtJcDtBTzElC~Ew@zCcBfN@jHnH`@nCbWvG|J\\hIuEbLnIdRz@`Hi@pGhCpFa@`AhB[bD\\`ErPhKz@rAVfH?nG}AdJuKlLaEpH"
+    ]
+   }
+  },
+  "outerbanks": {
+   "roads": [
+    {
+     "name": "12 號公路 NC-12（風暴封路）",
+     "stretch": "Marc Basnight Bridge 到 Ocracoke",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": false,
+     "how": "風暴潮淹水時會全封；先看 DriveNC.gov，12 月路面仍有施工",
+     "kind": "limited",
+     "url": "https://www.ncdot.gov/news/press-releases/Pages/2026/2026-11-28-nc12-reopening-phases.aspx",
+     "title": "N.C. 12 to Reopen to Traffic in Phases Sunday",
+     "line": [
+      "wriuEh}wnMT{AfCmAjBkCfFmKnKm@rDkMzIeO`DkIzK_j@|AcNHgRwCwUiDeKaqBqsEsG}IcN{IoMuZsVebAuScg@eh@urBg_@{bBy[saAsu@{mCugBm{GuCgFoFyDii@gR{@Hc@dA",
+      "wriuEh}wnMcCd@u@xAHlA",
+      "kniuEbbxnMqBv@",
+      "wriuEh}wnMXpE",
+      "eniuErcxnMwBF",
+      "sz{uE|{_mMjEZ`DhBlAtBdBnIsDzCqARhEqEDmAmB}GaEmCgQiBwF~BoHp@aDuE}EgDwPiUuAyNPqD~IsNvIgKfDiHv@cED_KuEcm@eEu^kh@gaCaZ{nAoD{HqSo\\yEgQyCoFovAyqAeBoE{Jof@oKcYoJim@aE}GaW_T{D{IsEoYeAie@kC}XeCeUaFcZyDakAsYqlAJcMqBgJn@kG~S}WhC}IEqe@oB}HeFeFiEeAqh@eD{oAaMqpAaQmyAiLoXgHghAaJinA}Sc|@uEc{AgX}d@wLkx@mKglCme@awAkGkvGcTu_Fk[_iEgg@sHKuQlB_GKiZcHib@yPsGkAwxAl@c_@oGk\\kB{bAAeZxEy_@}A{NeE",
+      "ieiyE`y_lMzFyJfCwIpGgo@~DiNxGiJvo@aj@vQwJfiAaf@|bBog@~b@_ObVkKd^iEjqAq_@tMoC~f@gIt`@qAtW}KfIyBdt@mJhbAiDxdAuOhp@cPde@uE|QqAvHVnHxB|RjLpLrBhzBaCfHsCvE}GxAoH^sS",
+      "o{gxE|urkMhBqB",
+      "gygxEfqrkMgAtC",
+      "ergxElrrkM{CeA",
+      "ewgxExqrkM~CR"
+     ]
+    },
+    {
+     "name": "沙灘車坡道 ORV Ramps 23, 34, 68",
+     "stretch": "這三條坡道與連接的沙灘",
+     "from": "04-15",
+     "to": "10-14",
+     "fixed": true,
+     "how": "這段期間禁車；其餘坡道需 ORV 許可，5 月到 11 月中限時段",
+     "kind": "shut",
+     "url": "https://www.nps.gov/caha/planyourvisit/hours.htm",
+     "title": "Operating Hours & Seasons",
+     "line": [
+      "cgkuEdlknMwEpI",
+      "sn|vEdtwkMyEhS",
+      "yuzwE~xrkMiBtR}AhEKjF"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "鯨骨路口 Whalebone Junction",
+    "why": "官方北入口，開車可到；南入口只能搭渡輪抵達",
+    "url": "https://www.nps.gov/caha/planyourvisit/directions.htm",
+    "title": "Directions"
+   },
+   "drive": {
+    "name": "外灘景觀公路 Outer Banks Scenic Byway",
+    "stops": [
+     "博迪島燈塔 Bodie Island Lighthouse",
+     "哈特拉斯角燈塔 Cape Hatteras Lighthouse",
+     "奧克拉科克馬場 Ocracoke Pony Pens",
+     "奧克拉科克燈塔 Ocracoke Lighthouse"
+    ],
+    "note": "全線 137.8 英里（約 222 公里），約 5.5 小時，含兩段渡輪 3.5 小時",
+    "url": "https://fhwaapps.fhwa.dot.gov/bywaysp/byway/12834",
+    "title": "Outer Banks Scenic Byway - FHWA",
+    "line": [
+     "_~czEvjllMxLyGbIcCdc@iEzX}G~ViLnx@ei@fb@_Src@cOvq@{N`^gLvXwN~MqJxRaQbQkR|K{HzI_Enb@uKvUwI`B|DvGnGbEtKfDtCf^bMrS{Al@_@HyAsA}@sBZqF~E",
+     "a|tyEvmdlMhy@g[h_AiUdl@iWtc@f@|R|Adh@dAfVwB`QwFzKqGvHqG|o@kw@zD{IhB{HvFgl@~DiNxGiJvm@oh@vSiLfiAaf@|bBog@~b@_ObVkKd^iEjqAq_@tMoC~f@gIt`@qAtW}KfIyBdt@mJhbAiDxdAuOhp@cPde@uE|QqAvHVnHxB|RjLpLrBhzBaCfHsCxDeFvBgJRsRjAwBhBu@zRbFx_@|AdZyEzbA@j\\jBb_@nGvxAm@rGjAhb@xPhZbH~FJtQmBrHJ~hEfg@t_Fj[jvGbT`wAjGflCle@jx@lK|d@vLb{AfXb|@tEhnA|SfhA`JnXfHlyAhL~xArRlgAnKrj@rDnG`DrCfF~@xFHzPrRz@`VzGbE^vFgApHqHpCk@lBx@bAnBTjKlDl@`Bk@",
+     "{zouExranMV]fPpt@dh@trBtSbg@jYfhAvJrTbNzIrG|I`qBpsEhDdKxB~Md@rICvJ}@zL}Mtq@iNvWcAnDXb@"
+    ]
+   }
+  },
+  "picturedrocks": {
+   "roads": [
+    {
+     "name": "H-58 公路東段 County Road H-58",
+     "stretch": "Adams Trail 至 Grand Marais",
+     "from": "12-01",
+     "to": "03-31",
+     "fixed": false,
+     "how": "不剷雪，只准雪上摩托車；融雪後才重開",
+     "kind": "shut",
+     "url": "https://www.nps.gov/piro/planyourvisit/winter-road-closures.htm",
+     "title": "Winter Road Closures - Pictured Rocks National Lakeshore",
+     "line": [
+      "si~zGdmgmOgEcE}GgByaAnAqDc@svAc|@yaAn@_k@kLuDbAcErGcCrAmTuAmDjAaTn]cNv[wFhGkXOaSsB}G}B{LuIsMcT_OaIgDUeGnDiCPuBu@}HyHyGU{CjAeHbJ}HZqC}AyCmGiBaBcMWyEmB_B}BgDgMqFqEmGAmWnG_PbAgElBkDSaCsByCwFqPoLmF}UcLwH{EgRsKcIqJuRiDqAiC\\iGpImFrC}Gg@}DqDgJiUeBcH}J}RsNcb@oMmPqFwMu@wFEsRyDcUcCcE_GkBqByBmAwEBcGdCsJj@yLrAmEtTyQxIsKnGaD|GkPdCgA`DTnMtIpLIxIuAvT{VzB_M~AaDdIkC`CaChCaJT}Ea@sDqIyVl@oVnCmLlQiZlJwJfFyIhAuE@{H{DgQcF}L{EuH{FqFqGmPgIoFeBqFa@uITiCrG{F|A}FXuIe@u]kDqO{A}M}CyJ\\_~@yGe^g@_j@sD{OoKuRGwEfDsc@yB{b@iAcGgDuIuF_Iw@{JsB}JsBiD{F_EAmRgDqSmOq]}MuJAgtAqUCIqaC}YU}D_D_FiLuCwCoOe@"
+     ]
+    },
+    {
+     "name": "礦工城堡路 Miners Castle Road",
+     "stretch": "H-58 至礦工城堡停車場",
+     "from": "12-01",
+     "to": "03-31",
+     "fixed": false,
+     "how": "不剷雪，只准雪上摩托車；融雪後才重開",
+     "kind": "shut",
+     "url": "https://www.nps.gov/piro/planyourvisit/winter-road-closures.htm",
+     "title": "Winter Road Closures - Pictured Rocks National Lakeshore",
+     "line": [
+      "}iizGb{goOa`LA{EuAaDqEmAmGOqLuA{CaB?sSrJsAnHnAlChB_Be@uFPsC"
+     ]
+    },
+    {
+     "name": "礦工瀑布路 Miners Falls Road",
+     "stretch": "Miners Castle Road 至瀑布停車場",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "全年禁止長度超過 32 英尺（9.75 公尺）的車輛",
+     "kind": "limited",
+     "url": "https://www.nps.gov/piro/planyourvisit/directions.htm",
+     "title": "Directions - Pictured Rocks National Lakeshore",
+     "line": [
+      "c{szGzzgoOPkPbA{MsBgJn@kF]mFg@uCuAM"
+     ]
+    },
+    {
+     "name": "教堂路 Chapel Road",
+     "stretch": "H-58 至 Chapel 步道停車場",
+     "from": "06-15",
+     "to": "09-15",
+     "fixed": true,
+     "how": "單一車輛逾 36 英尺（11 公尺）、連結車逾 42 英尺（12.8 公尺）禁入",
+     "kind": "limited",
+     "url": "https://www.nps.gov/piro/planyourvisit/directions.htm",
+     "title": "Directions - Pictured Rocks National Lakeshore",
+     "line": [
+      "kkrzGxdmnOiE~S_LdQyFfU{DxGiDnAg]`@aDbXiD|NuCpGmAzHuClH{HxIcIbSgCfTwJbOsCbAed@{K}DnAsDhByCfDgF|T}BxFmCfEmGrE}EsA{FIuRrGoQbAaHvB}De@cIjBaHHwAyAAoFcAiCoNyC}BzLoFnNcDjE"
+     ]
+    },
+    {
+     "name": "小海狸湖路 Little Beaver Lake Road",
+     "stretch": "H-58 至 Little Beaver Lake 營地",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "單一車輛逾 36 英尺（11 公尺）、連結車逾 42 英尺（12.8 公尺）禁入",
+     "kind": "limited",
+     "url": "https://www.nps.gov/piro/planyourvisit/directions.htm",
+     "title": "Directions - Pictured Rocks National Lakeshore",
+     "line": [
+      "gkd{GhxbnOhApCfBGxH~FnP{B`AjBtE|@vHlIjBiE~DuDbBcFdDwA~@}BpDiCvD}FzA_FbGwDhGKnGmBxEaDdSaZnAd@bCxHtB`D~F`DlRbBfUJjHiDpA{BpC{ArDbFdBY"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "穆尼辛（西側） Munising",
+    "why": "遊船碼頭在此，離礦工城堡近，也是冬季唯一有剷雪園區道路的一側",
+    "url": "https://www.nps.gov/piro/planyourvisit/directions.htm",
+    "title": "Directions - Pictured Rocks National Lakeshore"
+   },
+   "drive": {
+    "name": "H-58 湖岸公路 County Road H-58",
+    "stops": [
+     "礦工城堡 Miners Castle",
+     "蘇必略湖觀景台 Lake Superior Overlook",
+     "滑木道觀景點 Log Slide Overlook"
+    ],
+    "note": "由 Munising 往東到 Grand Marais，各種長度車輛可走；支線另有限制",
+    "url": "https://www.nps.gov/piro/planyourvisit/directions.htm",
+    "title": "Directions - Pictured Rocks National Lakeshore",
+    "line": [
+     "eejzGbzuoOj@hHpExEhb@`Sp@g@kPuRqC}KdB_k@M{{@kA_EaQ{U}DcSp@uFbEgGt@}C`B_k@bK}U`AeFj@mgEa`LA{EuAaDqEmAmGOqLuA{CaB?sSrJsAnHnAlChB_Be@uFPsC",
+     "}iizGb{goOl@yqReBmLkC_EsEsBwaAAaDk@wGcHmHmMi[w^usAox@iSm[oFaRqTqf@_F}BsXf@cHuAi_Ak_AmJmP}x@mhB_Xia@iHuSsz@k~@yGiRwB}C}E}Bc~@yKaOmG{E_IiKie@UcKv@cGpCiGdMgHbD}DvDiO|Akn@lBuMrFkRfA_IZ_rAe@mImAaGkPy^_Gi`@{@gRWifBzAe]Xg`AiAmU}Gu[ePwgBiB_xAo@uGoBoGqFaH{G}B_cAhAqDc@svAc|@yaAn@_k@kLuDbAcErGcCrAmTuAmDjAaTn]cNv[wFhGkXOaSsB}G}B{LuIsMcT_OaIgDUeGnDiCPuBu@}HyHyGU{CjAeHbJ}HZqC}AyCmGiBaBcMWyEmB_B}BgDgMqFqEmGAmWnG_PbAgElBkDSaCsByCwFqPoLmF}UcLwH{EgRsKcIuCsH{F{IiCw@iC\\iGpImEhCuFE}CmAuBuCyIoTeBcHsJiR}Nwb@oMmPqFwMu@wFEsRyDcUcCcE_GkBqByBmAwEBcGdCsJj@yLrAmEtTyQxIsKnGaD|GkPdCgA`DTnMtIpLIxIuAvT{VzB_M~AaDdIkC`CaChCaJT}Ea@sDqIyVl@oVnCmLlQiZlJwJfFyIpAgIc@uI}C{LcF}L{EuH{FqFqGmPgIoFwGjH{CfH}B`BqJd@oEo@mNrBsBW"
+    ]
+   }
+  },
+  "redriver": {
+   "roads": [
+    {
+     "name": "納達隧道 Nada Tunnel（KY 77）",
+     "stretch": "Powell County，KY 77 里程 2.2，長約 900 呎（274 公尺）",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "標示限高 12 呎（3.66 公尺）、寬 12 呎，單線輪流過",
+     "kind": "limited",
+     "url": "https://transportation.ky.gov/Planning/Planning%20Studies%20and%20Reports/RRG%20Study_20230719_Final.pdf",
+     "title": "Red River Gorge Corridor Study (KYTC, 2023)",
+     "line": [
+      "_dyeF|dw}Nk@sN"
+     ]
+    },
+    {
+     "name": "隧道嶺路 Tunnel Ridge Road",
+     "stretch": "Grays Arch 野餐區／步道口以後",
+     "from": "12-10",
+     "to": "05-24",
+     "fixed": false,
+     "how": "閘門關，走路、騎車可進；春天路況好轉才開",
+     "kind": "shut",
+     "url": "https://www.fs.usda.gov/r08/danielboone/alerts/red-river-gorge-indian-creek-winter-road-closures",
+     "title": "Red River Gorge & Indian Creek Winter Road Closures - Daniel Boone National Forest",
+     "unread": true,
+     "guess": true,
+     "line": [
+      "_iweFvjr}NpHfC~AvGcBxKnBlJWbIaBxB}DMy@jBl@nFtEdH`AxHgCdFFzFsHzIh@hDxGnBp@zIc@zBcDxGyGtDw@~DZzCi@|AqBxBwHnD_GkC_CcFwG^}Ce@wKyHyE~@s@`FmDb@{C_EMaAr@aB"
+     ]
+    },
+    {
+     "name": "煙囪頂路 Chimney Top Road",
+     "stretch": "FR 10 全段，路底是 Chimney Top 觀景台",
+     "from": "12-10",
+     "to": "05-24",
+     "fixed": false,
+     "how": "閘門關，走路、騎車可進；春天路況好轉才開",
+     "kind": "shut",
+     "url": "https://www.fs.usda.gov/r08/danielboone/alerts/red-river-gorge-indian-creek-winter-road-closures",
+     "title": "Red River Gorge & Indian Creek Winter Road Closures - Daniel Boone National Forest",
+     "unread": true,
+     "guess": true,
+     "line": [
+      "q_seFjah}NeEbBKbIiDxF{HdCeEfGwBb@_DgA_DnByDo@}QvHoD{AyBcJ}G}KiHt@oFrF{Ed@mA~BuAd@qIcD{DuFqN}AcGrJkBLqEwAoOfBe@hDzAnCfBtHmEdEaNHkBuAuCU}CeCeGA_ApAKxHiAhDwDjAgIjGsEf@m@lA",
+      "stzeFzuj}No@iC?xBn@N"
+     ]
+    },
+    {
+     "name": "岩橋路 Rock Bridge Road",
+     "stretch": "全段",
+     "from": "12-10",
+     "to": "05-24",
+     "fixed": false,
+     "how": "閘門關，走路、騎車可進；春天路況好轉才開",
+     "kind": "shut",
+     "url": "https://www.fs.usda.gov/r08/danielboone/alerts/red-river-gorge-indian-creek-winter-road-closures",
+     "title": "Red River Gorge & Indian Creek Winter Road Closures - Daniel Boone National Forest",
+     "unread": true,
+     "guess": true,
+     "line": [
+      "spoeFt|h}Nf@{FsH{RCaFaBgCyBSMiAtAmEHaEjCqGeAgL{AoDC_Bf@oAhEwAj@cBwE_PPqB`DsBd@uA}AeFBsI{@uEn@uFm@eHu@mBmCB_GqCLkLoIeFW{Ab@eEcBwBnAiDfDk@tBqE|GSdLuJTyDmAqLqKuNfBgDv@nAmA|AFdB"
+     ]
+    },
+    {
+     "name": "印第安溪森林路 Indian Creek（FR 9、9A、9B）",
+     "stretch": "Indian Creek 一帶全段",
+     "from": "12-10",
+     "to": "05-24",
+     "fixed": false,
+     "how": "閘門關，走路、騎車可進；春天路況好轉才開",
+     "kind": "shut",
+     "url": "https://www.fs.usda.gov/r08/danielboone/alerts/red-river-gorge-indian-creek-winter-road-closures",
+     "title": "Red River Gorge & Indian Creek Winter Road Closures - Daniel Boone National Forest",
+     "unread": true,
+     "guess": true,
+     "line": [
+      "ak_fFnww}NeJyCaIGyBiAkDkNoGcH{FuR{B{Mw@MsEjBeFk@iCwCgBA",
+      "{tafFxqu}NFrDaAnD_GrGmDz@sKgDeEgCsS_BuCyDkEiC{L_QgBiAkAH",
+      "{tafFxqu}N{A{GmCuCeBkKeHgEaD?sFhDkG_CgK]yBmIgEyFa@gMuFeKcAeWqA{@iI?cG`CaIsFgA_Cw@qH_GuGc@iOm@}AmMcCuNyGgJj@uC_A"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "松嶺入口 Pine Ridge（KY 715）",
+    "why": "進峽谷不用穿 Nada Tunnel；州公路局把它列為隧道的替代路線",
+    "url": "https://content.govdelivery.com/accounts/KYTC/bulletins/3ea6b17",
+    "title": "Nada Tunnel on KY 77 in Powell County to be closed (KYTC)"
+   },
+   "drive": {
+    "name": "紅河峽谷景觀路 Red River Gorge Scenic Byway（KY 715）",
+    "stops": [
+     "惡魔峽谷觀景台 Devils Canyon Overlook",
+     "天空橋 Sky Bridge",
+     "格萊迪遊客中心 Gladie Visitor Center"
+    ],
+    "note": "KY 77／715 全線 18.2 英里（29 公里）約 50 分鐘；高車到 Gladie 折返",
+    "url": "https://transportation.ky.gov/Planning/Planning%20Studies%20and%20Reports/RRG%20Study_20230719_Final.pdf",
+    "title": "Red River Gorge Corridor Study (KYTC, 2023)",
+    "line": [
+     "yvneFnzi}NaAmAzBkB}BiL}EqDeKwEcBHmEvDwGI}I|HcEaBwAeCqAkGkEaGyCHyGzEkJ}@_BeD`@uE_AuGcIuC}DX{CqGcHwGkBp@qA|N}@t@y@OiEkJ_E_D^oMaDmAiDgDwCCeBuAs@_B]}E_C}CNoBbEuAl@eAOmD~@cKgBqDeBAuD`BsGaBcBbBuCjIqBv@qK_FqBuCaMsAmCwDmI`DgIyAiL_Ku@^k@nGu@bAiGcA}Hz@oF_AqEp@oCaCuA_PwDwCuBeHaEoAwBz@?lB",
+     "u~xeFdbd}NsE}FxBqL",
+     "iwweFree}NzA{@@y@wDkB{@oC}Au@gAiJPcEaBcCQ}FuJ_CyEkD]aBPcGiBaHwA{A{ExAeKcXiH~BqArAYrBlAlb@yBrByHmFuDa@}DdAm@jAsC|Tp@fDhBdBrXxBvDzAbEdN{BxGs@zKgE`NqFrFoFtA}FaA_IB_HtEmJ`BoErCqApD~A~QjBrKwGoDsEPaBjCaA~HiBX"
+    ]
+   }
+  },
+  "sleepingbear": {
+   "roads": [
+    {
+     "name": "皮爾斯斯托金景觀公路 Pierce Stocking Scenic Drive",
+     "stretch": "全線 7.4 英里（11.9 公里）單向環線",
+     "from": "10-25",
+     "to": "05-25",
+     "fixed": false,
+     "how": "車輛禁入，可步行；2026–27 冬季施工時部分路段可能全關",
+     "kind": "shut",
+     "url": "https://www.nps.gov/places/000/pierce-stocking-scenic-drive.htm",
+     "title": "Pierce Stocking Scenic Drive",
+     "line": [
+      "k}xpGvmdlO?oN]cA{IyAmEtPoF`HsBhAcA~DsPbGeEq@cKvJwArEeCpBUlDl@pAvDjAfBxBrH`VvDnBdFgGBoEyBsCuDeBoCeGZ_BbFuH`J{GbImJvFyBpFsF|DNzCxChBfIE|L`A|NzAt@hGWxF`JbFtLJnU{LvNQjGxDlEzKeBbB{Da@oK~DaDb@{HnJqOJ}AeBaByH~CcDaDqA{UI{S}CwLgMmHkJpDcCsDUwE",
+      "{|wpGn|dlOlDwDhDaLrE}F",
+      "mhwpGl~clObD_Fv@kGq@sD_DiES}C",
+      "okwpGvadlO`BiB",
+      "mhwpGl~clOaBhB"
+     ]
+    },
+    {
+     "name": "皮爾斯斯托金景觀公路車輛限制 Pierce Stocking Scenic Drive",
+     "stretch": "全線",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": true,
+     "how": "禁止拖車，淨高上限 4.11 公尺（13 英尺 6 吋），速限 20 英里",
+     "kind": "limited",
+     "url": "https://www.nps.gov/places/000/pierce-stocking-scenic-drive.htm",
+     "title": "Pierce Stocking Scenic Drive",
+     "line": [
+      "k}xpGvmdlO?oN]cA{IyAmEtPoF`HsBhAcA~DsPbGeEq@cKvJwArEeCpBUlDl@pAvDjAfBxBrH`VvDnBdFgGBoEyBsCuDeBoCeGZ_BbFuH`J{GbImJvFyBpFsF|DNzCxChBfIE|L`A|NzAt@hGWxF`JbFtLJnU{LvNQjGxDlEzKeBbB{Da@oK~DaDb@{HnJqOJ}AeBaByH~CcDaDqA{UI{S}CwLgMmHkJpDcCsDUwE",
+      "{|wpGn|dlOlDwDhDaLrE}F",
+      "mhwpGl~clObD_Fv@kGq@sD_DiES}C",
+      "okwpGvadlO`BiB",
+      "mhwpGl~clOaBhB"
+     ]
+    }
+   ],
+   "gate": {
+    "name": "皮爾斯斯托金景觀公路入口 Pierce Stocking Scenic Drive Entrance",
+    "why": "單向環線只能從這裡進，入口旁可先放下拖車",
+    "url": "https://www.nps.gov/places/000/pierce-stocking-scenic-drive.htm",
+    "title": "Pierce Stocking Scenic Drive"
+   },
+   "drive": {
+    "name": "皮爾斯斯托金景觀公路 Pierce Stocking Scenic Drive",
+    "stops": [
+     "格倫湖觀景台 Glen Lake Overlook",
+     "密西根湖觀景台 Lake Michigan Overlook",
+     "北沙洲湖觀景台 North Bar Lake Overlook"
+    ],
+    "note": "7.4 英里（11.9 公里）單向環線，12 站全停約 2 小時",
+    "url": "https://www.nps.gov/places/000/pierce-stocking-scenic-drive.htm",
+    "title": "Pierce Stocking Scenic Drive",
+    "line": [
+     "qawpG`oclO{AlI_L~M_EfMkFjEkMqGkJpDsC_FUeU{@}@mHu@mEtPoF`HsBhAcA~DsPbGeEq@cKvJiA|DsCfCWtA^xCfEzArCzDxG|TdDpAdFgGBoEyBsCuDeBoCeGZ_BbFuH`J{GbImJvFyBpFsFvCA`EjD|AxG\\|EWlG`A|NzAt@hGWxF`JbFtLJnU{LvN]jEh@dCzCfCxLyBjAwEo@_IfEaEt@_J"
+    ]
+   }
+  },
+  "starvedrock": {
+   "roads": [
+    {
+     "name": "拉薩爾峽谷停車場 Parkman's Plain / LaSalle Canyon Lot",
+     "stretch": "IL-71 旁的停車場與往 LaSalle、Tonti 峽谷的步道",
+     "from": "01-01",
+     "to": "12-31",
+     "fixed": false,
+     "how": "步道工程封閉，官方只說到 2027 年夏季，沒有確切日期",
+     "kind": "shut",
+     "url": "https://dnr.illinois.gov/closures/starved-rock-trail-improvement.html",
+     "title": "Starved Rock Trail Improvement closures (Illinois DNR)",
+     "open": true
+    }
+   ],
+   "gate": {
+    "name": "飢餓岩遊客中心 Starved Rock Visitor Center",
+    "why": "有遊客中心、地圖與最多步道起點，全年開放",
+    "url": "https://dnr.illinois.gov/parks/visitorcenter/park.starvedrock.html",
+    "title": "Starved Rock Visitor Center (Illinois DNR)"
+   }
+  },
+  "tallulah": {
+   "roads": [],
+   "gate": {
+    "name": "遊客中心入口 Jane Hurt Yarn Interpretive Center",
+    "why": "許可、停車、崖邊步道都從這裡開始",
+    "url": "https://gastateparks.org/TallulahGorge",
+    "title": "Tallulah Gorge State Park"
+   }
+  },
+  "thousandislands": {
+   "roads": [],
+   "gate": {
+    "name": "馬洛里敦碼頭 Mallorytown Landing",
+    "why": "岸上唯一有遊客中心、廁所與停車收費站的地方",
+    "url": "https://parks.canada.ca/pn-np/on/1000/activ/mallorytown",
+    "title": "Mallorytown Landing day-use area"
+   },
+   "drive": {
+    "name": "千島公園大道 1000 Islands Parkway",
+    "stops": [
+     "馬洛里敦碼頭 Mallorytown Landing",
+     "羅克波特遊船碼頭 Rockport",
+     "加納諾克遊船碼頭 Gananoque"
+    ],
+    "note": "布羅克維爾到加納諾克的沿河路；官方沒寫車程",
+    "url": "https://parks.canada.ca/voyage-travel/region/ontario/itin/itin3",
+    "title": "Discover corners of paradise (Parks Canada itinerary)",
+    "line": [
+     "}qinGdf_nMzq@vk@xFdI|KpUrF`HzYlSnHdLtKfV|X`^hp@~\\lYpXb_A~tAfrCjlChD{BdH?pPjD`BbCqBhL{CjEvH|IfFvL`CnLbKfu@h[p~@hD`PlD~a@NfIgGvfBHdKlRppAvFno@rWrs@hR`gA`Wzc@zVz|@~CfQv@tV}Cvv@yPz`B@dPxSpuAfQbh@lr@jsAjNnu@~@vV_Axd@yFzZkChIcHrM|DnK`Aha@n}@`aBbJNjEsJvBrC~AmD"
+    ]
+   }
+  },
+  "voyageurs": {
+   "roads": [],
+   "gate": {
+    "name": "雨湖遊客中心 Rainy Lake Visitor Center",
+    "why": "唯一冬季也開的遊客中心，雨湖遊船與步道都從這裡出發",
+    "url": "https://www.nps.gov/voya/planyourvisit/hours.htm",
+    "title": "Operating Hours & Seasons - Voyageurs National Park"
+   }
+  },
+  "watkinsglen": {
+   "roads": [
+    {
+     "name": "峽谷步道 Gorge Trail",
+     "stretch": "主入口隧道到上入口 Jacob's Ladder",
+     "from": "10-25",
+     "to": "05-31",
+     "fixed": false,
+     "how": "步道閘門關閉，因落石與結冰；兩側 Rim Trail 仍可走",
+     "kind": "shut",
+     "url": "https://parks.ny.gov/visit/state-parks/watkins-glen-state-park",
+     "title": "Watkins Glen State Park (NYS Parks)"
+    }
+   ],
+   "gate": {
+    "name": "主入口 Main (Lower) Entrance",
+    "why": "峽谷步道從這裡的隧道開始，就在鎮上 NY-14 旁",
+    "url": "https://parks.ny.gov/documents/parks/WatkinsGlenWatkinsGlenTrailMap.pdf",
+    "title": "Watkins Glen State Park Trail Map"
+   }
   }
  }
 }

@@ -640,7 +640,7 @@ function createCore(DATA) {
   // Places for a trip that starts somewhere new, nearest first. Those across the water count
   // only when too few can be reached by road.
   function nearbyIds(originId) {
-    const near = Object.values(POIS).filter(p => p.id !== originId)
+    const near = Object.values(POIS).filter(p => p.id !== originId && !p.byBoat)
       .map(p => ({ id: p.id, d: straightMiles(POIS[originId], p) })).filter(x => x.d < 700).sort((a, b) => a.d - b.d);
     const byRoad = near.filter(x => !seaLegType(originId, x.id));
     return (byRoad.length >= 4 ? byRoad : near).slice(0, 40).map(x => x.id);
@@ -695,7 +695,8 @@ function createCore(DATA) {
     const given = [origin, ...fixed, end], countries = new Set(given.map(id => countryOf(POIS[id])));
     const inReach = end === origin ? p => straightMiles(POIS[origin], p) <= opts.radius
       : p => given.slice(1).some((b, i) => nearLine(POIS[given[i]], POIS[b], p, opts.radius));
-    const near = Object.values(POIS).filter(p => !given.includes(p.id) && inReach(p) &&
+    // An island that takes the whole day by boat, on the boat's own timetable, is only visited when asked for.
+    const near = Object.values(POIS).filter(p => !given.includes(p.id) && !p.byBoat && inReach(p) &&
       (p.type === 'city' ? opts.mixPct > 0 : opts.mixPct < 100) &&
       // North American borders need papers and often other insurance, so crossing one is the traveller's call
       (continentOf(p) !== 'NA' || countries.has(countryOf(p))));

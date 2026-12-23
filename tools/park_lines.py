@@ -5,6 +5,7 @@ Writes data/park_roads.json. Road shapes come from OpenStreetMap (ODbL).
 
 trace.json tells which OSM ways belong to a closure, because the research names roads in words:
   { parkId: { "<English road name>": { "match": "regex on name or ref", "box": [s, w, n, e], "path": [[lat, lon], ...] } } }
+The full name works too, for a road with several closures.
 "DRIVE" in place of a road name gives the points of a recommended drive whose stops are reached on foot.
 "match" takes every way with that name (inside the box, if given); "path" drives from point to point instead.
 """
@@ -155,7 +156,8 @@ def pack(lines, tol=14, least=60):
     return [encode(l) for l in lines], sum(map(long, lines)) / 1609.344
 
 def english(name):
-    return re.search(r"[A-Za-zÀ-žʻ'][^\u4e00-\u9fff]*$", name).group(0).strip()
+    m = re.search(r"[A-Za-zÀ-žʻ'][^\u4e00-\u9fff]*$", name)
+    return m.group(0).strip() if m else name
 
 def main(osm, research, trace, out):
     guides = json.load(open('data/parks.json'))['parks']
@@ -165,7 +167,7 @@ def main(osm, research, trace, out):
         roads = Roads(json.load(open(f'{osm}/{park}.json')))
         spot = {x['name']: (x['lat'], x['lon']) for k in ('entrances', 'viewpoints') for x in guides[park][k]}
         for road in r['roads']:
-            how = trace.get(park, {}).get(english(road['name']))
+            how = trace.get(park, {}).get(road['name']) or trace.get(park, {}).get(english(road['name']))
             if not how:
                 report.append(f'{park}: no line for {road["name"]}')
                 continue

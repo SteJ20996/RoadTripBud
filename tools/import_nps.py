@@ -15,8 +15,11 @@ PARKS = dict(gc='grca', zion='zion', bryce='brca', arches='arch', canyonlands='c
   greatsanddunes='grsa', blackcanyon='blca', whitesands='whsa', bigbend='bibe', badlands='badl', windcave='wica',
   theodoreroosevelt='thro', hotsprings='hosp', smokies='grsm', mammothcave='maca', newrivergorge='neri', shenandoah='shen',
   congaree='cong', everglades='ever', acadia='acad', denali='dena', glacierbay='glba', haleakala='hale', maui='hale',
-  hawaiivolcanoes='havo', asheville='blri', kenaifjords='kefj')
-MAX_KM = {'hb': 60, 'ac': 60, 'vof': 60, 'hoover': 60, 'asheville': 90, 'seq': 45, 'kings': 45}
+  hawaiivolcanoes='havo', asheville='blri', kenaifjords='kefj',
+  capecod='caco', delawaregap='dewa', gettysburg='gett', assateague='asis', harpersferry='hafe', outerbanks='caha', cumberlandgap='cuga',
+  bigsouthfork='biso', cumberlandisland='cuis', biscayne='bisc', drytortugas='drto', canaveral='cana', gulfislands='guis', indianadunes='indu',
+  picturedrocks='piro', sleepingbear='slbe', isleroyale='isro', apostleislands='apis', voyageurs='voya')
+MAX_KM = {'hb': 60, 'ac': 60, 'vof': 60, 'hoover': 60, 'asheville': 90, 'seq': 45, 'kings': 45, 'gulfislands': 60}
 
 # links in the NPS data that answered 404 on 2026-12-23
 DEAD = {'https://www.chisosmountainslodge.com/rv-park-and-campground', 'https://www.recreation.gov/camping/poi/258798'}
@@ -44,7 +47,7 @@ def closures(c):
     return sorted(list(x) for x in spans if x[1] > x[0] and int(x[1][:4]) - int(x[0][:4]) < 2)
 
 def main(path, checked):
-    pois = json.load(open(f'{ROOT}/data/sjrt01_full_geo_data.json'))['POIS']
+    pois = {**json.load(open(f'{ROOT}/data/sjrt01_full_geo_data.json'))['POIS'], **json.load(open(f'{ROOT}/data/east_parks.json'))['stops']}
     by_park = collections.defaultdict(list)
     for c in json.load(open(path))['data']:
         by_park[c['parkCode']].append(c)
