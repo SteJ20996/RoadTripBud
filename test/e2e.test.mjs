@@ -62,7 +62,7 @@ test('browser', opts, async s => {
       await p.click('#card [data-card=toggle]');
       assert.equal(+await text(p, '#figStops'), before);
       await p.click('#card [data-card=origin]');
-      assert.equal(await p.inputValue('#originSelect'), 'sf');
+      assert.equal(await text(p, '#originName'), '舊金山');
       assert.equal(await p.locator('#card [data-card=toggle]').count(), 0);
       await p.keyboard.press('Escape');
       assert.ok(await p.locator('#card').isHidden());
@@ -206,13 +206,41 @@ test('browser', opts, async s => {
       assert.ok(tiles.length > 4 && tiles.every(x => x.ok && x.z === 13 && x.w === 512), JSON.stringify(tiles.slice(0, 5)));
       assert.ok(!(await p.locator('#toast').innerText()).trim());
     }),
+    s.test('the start is picked by region, state and place, and a far start offers a nearby trip', async t => {
+      const p = await open(t);
+      const go = sel => p.click(`#originBody ${sel}`);
+      await p.click('#originBtn');
+      assert.match(await text(p, '#originBody'), /美國西部[\s\S]*加州[\s\S]*16 站[\s\S]*美國東北部[\s\S]*加拿大[\s\S]*墨西哥/);
+      await go('[data-area=CA]');
+      assert.equal(await text(p, '#originTitle'), '加州');
+      assert.equal(await p.locator('#originBody [data-origin]').count(), 16);
+      await p.click('#originBack');
+      await p.click('#originRegions [data-region=EA]');
+      await go('[data-area=EA-KR]');
+      await go('[data-origin=seoul]');
+      assert.match(await text(p, '#originBody'), /公里|英里/);
+      await p.click('[data-far=near]');
+      assert.equal(await text(p, '#originName'), '首爾');
+      const stops = await p.evaluate(() => JSON.parse(localStorage.sjrt01_state).selected);
+      assert.ok(stops.length >= 5 && !stops.includes('la') && !stops.includes('lv'), stops.join());
+      await p.click('#originBtn');
+      assert.match(await text(p, '#originBody'), /最近用過\s*洛杉磯/);
+      await p.fill('#originSearch', '德國');
+      assert.equal(await p.locator('#originBody [data-origin]').count(), 3);
+      await p.click('#originDialog [data-close]');
+      assert.ok(await p.locator('#originDialog').isHidden());
+      assert.equal(await text(p, '#originName'), '首爾');
+    }),
     s.test('trip and language survive a reload', async t => {
       const p = await open(t);
       await p.selectOption('#langSelect', 'ko');
-      await p.selectOption('#originSelect', 'seoul');
+      await p.click('#originBtn');
+      await p.fill('#originSearch', '부산');
+      await p.keyboard.press('Enter');
+      await p.click('[data-far=keep]');
       await p.reload();
       assert.equal(await p.inputValue('#langSelect'), 'ko');
-      assert.equal(await p.inputValue('#originSelect'), 'seoul');
+      assert.equal(await text(p, '#originName'), '부산');
     }),
     s.test('phone: nothing overflows, sheet opens, controls do not overlap', async t => {
       const p = await open(t, { phone: true });

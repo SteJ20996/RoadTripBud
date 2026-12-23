@@ -45,6 +45,11 @@ for (const line of read('data/names_extra.txt').split('\n')) {
   names[id] = { ko, ja, ...(fr && { fr }), ...(es && { es }) };
 }
 
+const states = Object.fromEntries(read('data/states.txt').trim().split('\n').filter(l => l[0] !== '#').map(l => {
+  const [code, area, ...labels] = l.split('|');
+  return [code, { area, names: labels }];
+}));
+
 const font = (file, range) => `@font-face{font-family:Overpass;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,${b64(`vendor/overpass/${file}`)}) format("woff2");unicode-range:${range}}`;
 // U+00B7 is left to the system font: Overpass draws the middle dot too small for Korean text.
 const fonts = font('overpass-latin-wght-normal.woff2', 'U+0000-00B6,U+00B8-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212') +
@@ -54,7 +59,7 @@ const leafletCss = read('vendor/leaflet/leaflet.css').replace(/background-image:
 
 const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
 const script = code => `<script>\n${code.replace(/<\/script/gi, '<\\/script')}\n</script>`;
-const app = `(() => {\n'use strict';\nconst DATA = ${json(data)};\nconst EXTRA_NAMES = ${json(names)};\nconst T2S = ${read('data/t2s_chars.json').trim()};\n${read('src/core.js')}\n${read('src/i18n.js')}\n${read('src/app.js')}\n})();`;
+const app = `(() => {\n'use strict';\nconst DATA = ${json(data)};\nconst EXTRA_NAMES = ${json(names)};\nconst STATES = ${json(states)};\nconst T2S = ${read('data/t2s_chars.json').trim()};\n${read('src/core.js')}\n${read('src/i18n.js')}\n${read('src/app.js')}\n})();`;
 
 const html = read('src/index.html')
   .replace('<!-- build:styles -->', () => `<style>\n${leafletCss}\n${fonts}\n${read('src/style.css')}</style>`)

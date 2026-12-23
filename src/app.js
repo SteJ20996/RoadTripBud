@@ -21,12 +21,12 @@ const DEFAULTS = {
   origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'],
   originPlay: false, idealHours: 6.5, limitHours: 9, colorMode: 'day',
   safetyWeight: 75, mixPct: 30, flexPct: 150, camps: true,
-  group: 'NA', states: ['CA', 'NV', 'UT', 'AZ']
+  group: 'NA', states: ['CA', 'NV', 'UT', 'AZ'], recent: []
 };
 const state = { ...DEFAULTS, engine: 'leaflet', tab: 'trip', type: 'all', preset: '', query: '', card: null, zoom: 5 };
 try {
   const saved = JSON.parse(store.get(STORE) || '{}');
-  for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === typeof DEFAULTS[k]) state[k] = saved[k];
+  for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === typeof DEFAULTS[k] && Array.isArray(saved[k]) === Array.isArray(DEFAULTS[k])) state[k] = saved[k];
 } catch { /* unreadable state: start fresh */ }
 if (!POIS[state.origin]) state.origin = DEFAULTS.origin;
 if (!LANG_COL.hasOwnProperty(state.lang)) state.lang = DEFAULTS.lang;
@@ -73,7 +73,7 @@ function stateName(code) {
   const p = Object.values(POIS).find(x => x.state === code);
   const country = core.countryOf(p);
   if (code === 'EA-HK') return `${nameOf(POIS.hongkong)}, ${nameOf(POIS.macau)}`;
-  if (['US', 'CA', 'MX'].includes(country)) return code.split('-').pop();
+  if (STATES[code]) return STATES[code].names[LANG_IDS.indexOf(state.lang)];
   return countryName(country);
 }
 function countryName(iso) {
@@ -81,7 +81,8 @@ function countryName(iso) {
 }
 function placeLine(p) {
   const c = core.countryOf(p), s = stateName(p.state);
-  return ['US', 'CA', 'MX'].includes(c) ? `${s}, ${countryName(c)}` : s;
+  if (!STATES[p.state]) return s;
+  return /^(zh|ja|ko)/.test(state.lang) ? `${countryName(c)} ${s}` : `${s}, ${countryName(c)}`;
 }
 const presetName = r => state.lang.startsWith('zh') ? content(noEmoji(r.label)) : PRESET_NAMES[r.id][LANG_COL[state.lang] - 1];
 
@@ -107,7 +108,6 @@ function applyLanguage() {
     const list = groupOf[g].filter(keep);
     return list.length ? `<optgroup label="${esc(t('reg' + g))}">${list.map(p => `<option value="${p.id}">${esc(nameOf(p))}</option>`).join('')}</optgroup>` : '';
   }).join('');
-  $('originSelect').innerHTML = options(() => true);
   $('flySelect').innerHTML = `<option value="">${esc(t('flyTo'))} (${Object.keys(CITY_MICRO).length})</option>` + options(p => CITY_MICRO[p.id]);
   $('langSelect').value = state.lang;
 }
@@ -150,6 +150,7 @@ function toggleStop(id) {
   toast(t(had ? 'toastRemoved' : 'toastAdded', { name: nameOf(POIS[id]) }));
 }
 function setOrigin(id) {
+  state.recent = [state.origin, ...state.recent].filter((x, i, a) => x !== id && a.indexOf(x) === i).slice(0, 4);
   state.origin = id;
   if (!state.selected.includes(id)) state.selected = [id, ...state.selected];
   tripChanged();
@@ -177,7 +178,8 @@ function renderSummary() {
   const sum = k => plan.days.reduce((s, d) => s + d[k], 0);
   const ids = [...order.keys()];
   const miles = sum('miles'), sea = sum('seaHours');
-  $('originSelect').value = state.origin;
+  $('originName').textContent = nameOf(POIS[state.origin]);
+  $('originPlace').textContent = stateName(POIS[state.origin].state);
   $('figDays').textContent = plan.days.length;
   $('figStops').textContent = ids.length;
   $('figHours').textContent = new Intl.NumberFormat(state.lang, { maximumFractionDigits: 0 }).format(sum('driveHours'));
@@ -229,9 +231,19 @@ const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase
 const haystack = new Map(Object.values(POIS).map(p => [p.id,
   fold([p.name, toSimplified(p.zh), p.latinName, p.localName, ...Object.values(p.i18n || {})].join(' '))]));
 
+// Places whose own name matches come before those that only share a state or country.
+const areaWords = new Map([...new Set(Object.values(POIS).map(p => p.state))].map(code => {
+  const iso = core.countryOf(Object.values(POIS).find(p => p.state === code));
+  const countries = LANG_IDS.map(l => { try { return new Intl.DisplayNames([l], { type: 'region' }).of(iso); } catch { return iso; } });
+  return [code, fold([...(STATES[code]?.names || []), ...countries].join(' '))];
+}));
+function findPlaces(q) {
+  const all = Object.values(POIS), named = all.filter(p => haystack.get(p.id).includes(q));
+  return [...named, ...all.filter(p => areaWords.get(p.state).includes(q) && !haystack.get(p.id).includes(q))];
+}
 function listedPlaces() {
   const q = fold(state.query.trim());
-  const pool = q ? Object.values(POIS).filter(p => haystack.get(p.id).includes(q)) : core.poisInStates(scopeStates());
+  const pool = q ? findPlaces(q) : core.poisInStates(scopeStates());
   return pool.filter(p => state.type === 'all' || (state.type === 'micro' ? CITY_MICRO[p.id] : p.type === state.type));
 }
 const presetGroup = r => r.id === 'all_global' ? 'ALL' : core.continentOf(POIS[r.origin]);
@@ -274,6 +286,94 @@ function useListed() {
   state.selected = [...new Set([state.origin, ...list.map(p => p.id)])];
   state.preset = '';
   tripChanged({ fit: true });
+}
+
+// ===================================================================== start picker
+// Region, then state or country, then place; a search skips all three.
+const FAR_MILES = 600;
+const picker = { group: 'NA', area: '', q: '', far: '' };
+const byName = (a, b) => a.localeCompare(b, state.lang);
+
+function openOrigin(far = '') {
+  Object.assign(picker, { group: core.continentOf(POIS[state.origin]), area: '', q: '', far });
+  $('originSearch').value = '';
+  renderOrigin();
+  $('originDialog').showModal();
+  $(far || matchMedia('(pointer: coarse)').matches ? 'originTitle' : 'originSearch').focus();
+}
+function showOrigin(change) {
+  Object.assign(picker, change);
+  renderOrigin();
+  $('originBody').scrollTop = 0;
+  $('originTitle').focus();
+}
+// Changing the start alone would leave a trip on another continent, so ask first.
+function chooseOrigin(id) {
+  const stops = state.selected.filter(x => x !== id);
+  if (id !== state.origin && stops.length && Math.min(...stops.map(x => core.straightMiles(POIS[id], POIS[x]))) > FAR_MILES) {
+    return $('originDialog').open ? showOrigin({ far: id }) : openOrigin(id);
+  }
+  $('originDialog').close();
+  if (id !== state.origin) setOrigin(id);
+}
+function tripNear(id) {
+  const pool = core.nearbyIds(id);
+  return { states: [...new Set([id, ...pool].map(x => POIS[x].state))], selected: pool.length <= 8 ? [id, ...pool] // few enough to visit them all
+    : core.autoSelect({ origin: id, pool, safetyWeight: state.safetyWeight, mixPct: state.mixPct, flexPct: state.flexPct }) };
+}
+function startNear(id) {
+  Object.assign(state, tripNear(id), { group: core.continentOf(POIS[id]), preset: '' });
+  setOrigin(id);
+  fitRoute();
+}
+function originRows(list, line) {
+  return `<ul>${list.map(p => `<li><button type="button" data-origin="${p.id}"${p.id === state.origin ? ' aria-current="true"' : ''}><b>${esc(nameOf(p))}</b><small>${esc([p.id === state.origin && t('currentStart'), line(p)].filter(Boolean).join(' / '))}</small>${score(p.safety)}</button></li>`).join('')}</ul>`;
+}
+function renderOrigin() {
+  const { group, area, far } = picker, q = fold(picker.q.trim());
+  $('originSearch').hidden = !!far;
+  $('originRegions').hidden = !!(far || q || area);
+  $('originBack').hidden = !far && (!area || !!q);
+  $('originTitle').textContent = far ? t('farTitle', { name: nameOf(POIS[far]) }) : area && !q ? stateName(area) : t('originTitle');
+  if (far) {
+    const miles = Math.min(...state.selected.filter(x => x !== far).map(x => core.straightMiles(POIS[far], POIS[x])));
+    const stops = tripNear(far).selected;
+    $('originBody').innerHTML = `<p>${esc(t('farText', { d: distText(miles) }))}</p>
+      ${stops.length < 3 ? '' : `<button type="button" class="wide primary" data-far="near">${esc(t('farNearby', { n: stops.length }))}</button>
+      <p class="hint">${dots(...stops.map(id => nameOf(POIS[id])))}</p>`}
+      <button type="button" class="wide" data-far="keep">${esc(t('farKeep'))}</button>`;
+    return;
+  }
+  if (q) {
+    const found = findPlaces(q);
+    $('originBody').innerHTML = found.length ? originRows(found, placeLine) : `<p class="empty">${esc(t('noResults', { q: picker.q.trim() }))}</p>`;
+    return;
+  }
+  const inGroup = {};
+  core.poisInStates(statesOfGroup(group)).forEach(p => (inGroup[p.state] ||= []).push(p));
+  if (area) {
+    const latin = p => nameOf(p) === p.latinName ? '' : p.latinName;
+    $('originBody').innerHTML = [['city', 'typeCity'], ['park', 'typePark']].map(([type, label]) => {
+      const list = inGroup[area].filter(p => p.type === type).sort((a, b) => byName(nameOf(a), nameOf(b)));
+      return list.length ? `<h3>${esc(t(label))}</h3>${originRows(list, latin)}` : '';
+    }).join('');
+    return;
+  }
+  $('originRegions').innerHTML = GROUPS.filter(g => g !== 'ALL').map(g => `<button type="button" data-region="${g}" aria-pressed="${g === group}">${esc(t('reg' + g))}</button>`).join('');
+  const sections = {};
+  Object.keys(inGroup).forEach(s => {
+    const iso = core.countryOf(inGroup[s][0]);
+    (sections[group !== 'NA' ? '' : iso === 'US' ? t('area' + STATES[s].area) : countryName(iso)] ||= []).push(s);
+  });
+  const rank = title => ['areaW', 'areaM', 'areaS', 'areaN'].findIndex(k => t(k) === title) + 1 || 9;
+  const tile = s => {
+    const list = inGroup[s], only = list.length === 1 && list[0], here = s === POIS[state.origin].state;
+    return `<button type="button" ${only ? `data-origin="${only.id}"` : `data-area="${s}"`}${here ? ' aria-current="true"' : ''}><b>${esc(stateName(s))}</b><small>${esc(only ? nameOf(only) : t('placesN', { n: list.length }))}</small></button>`;
+  };
+  const recent = state.recent.filter(id => POIS[id]);
+  $('originBody').innerHTML = (recent.length ? `<h3>${esc(t('recentStarts'))}</h3><div class="chips small">${recent.map(id => `<button type="button" data-origin="${id}">${esc(nameOf(POIS[id]))}</button>`).join('')}</div>` : '') +
+    Object.keys(sections).sort((a, b) => rank(a) - rank(b)).map(title =>
+      `${title ? `<h3>${esc(title)}</h3>` : ''}<div class="tiles">${sections[title].sort((a, b) => byName(stateName(a), stateName(b))).map(tile).join('')}</div>`).join('');
 }
 
 // ===================================================================== panel: preferences
@@ -905,7 +1005,27 @@ on('langSelect', 'change', e => {
   applyLanguage();
   tripChanged();
 });
-on('originSelect', 'change', e => setOrigin(e.target.value));
+on('originBtn', 'click', () => openOrigin());
+on('originDialog', 'click', e => {
+  if (e.target === e.currentTarget || e.target.closest('[data-close]')) return $('originDialog').close();
+  const b = e.target.closest('button');
+  if (!b) return;
+  const { origin, area, region, far } = b.dataset;
+  if (region) showOrigin({ group: region, area: '' });
+  else if (area) showOrigin({ area });
+  else if (origin) chooseOrigin(origin);
+  else if (b.id === 'originBack') showOrigin(picker.far ? { far: '' } : { area: '' });
+  else if (far) {
+    const id = picker.far;
+    $('originDialog').close();
+    far === 'near' ? startNear(id) : setOrigin(id);
+  }
+});
+on('originSearch', 'input', e => { picker.q = e.target.value; renderOrigin(); });
+on('originSearch', 'keydown', e => {
+  const first = e.key === 'Enter' && picker.q.trim() && $('originBody').querySelector('[data-origin]');
+  if (first) { e.preventDefault(); chooseOrigin(first.dataset.origin); }
+});
 document.querySelector('.tabs').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]');
   if (b) { showTab(b.dataset.tab); openSheet(true); }
@@ -961,9 +1081,9 @@ on('card', 'click', e => {
   const { id } = state.card;
   if (b.dataset.sight) return openCard(id, b.dataset.sight);
   if (b.dataset.go) return goToPoint(...b.dataset.go.split(',').map(Number));
-  ({ close: closeCard, back: () => openCard(id), toggle: () => toggleStop(id), origin: () => setOrigin(id), fly: () => flyToCity(id), park: () => flyToPark(id) })[b.dataset.card]();
+  ({ close: closeCard, back: () => openCard(id), toggle: () => toggleStop(id), origin: () => chooseOrigin(id), fly: () => flyToCity(id), park: () => flyToPark(id) })[b.dataset.card]();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.card && !$('engineDialog').open) closeCard(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.card && !document.querySelector('dialog[open]')) closeCard(); });
 
 $('card').addEventListener('toggle', e => { // does not bubble, so listen on the way down
   const { section: key } = e.target.dataset;

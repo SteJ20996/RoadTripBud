@@ -95,6 +95,18 @@ test('later research only adds to the catalogue, and every entry has a source', 
   }
 });
 
+test('every state has a name in seven languages, and a new start gets stops nearby', () => {
+  const rows = Object.fromEntries(read('data/states.txt').trim().split('\n').filter(l => l[0] !== '#').map(l => { const [c, ...r] = l.split('|'); return [c, r]; }));
+  for (const p of Object.values(D.POIS)) {
+    if (!['US', 'CA', 'MX'].includes(core.countryOf(p))) continue;
+    assert.ok(rows[p.state]?.length === 8 && rows[p.state].slice(1).every(Boolean), p.state);
+    assert.equal(core.countryOf(p) === 'US', 'WMSN'.includes(rows[p.state][0]) && !!rows[p.state][0], p.state);
+  }
+  const trip = id => core.autoSelect({ origin: id, pool: core.nearbyIds(id), safetyWeight: 75, mixPct: 30, flexPct: 150 });
+  assert.ok(trip('seoul').every(x => D.POIS[x].state === 'EA-KR'), 'Japan is not a drive from Seoul');
+  for (const id of Object.keys(D.POIS)) for (const x of trip(id)) assert.ok(core.straightMiles(D.POIS[id], D.POIS[x]) < 700, `${id} to ${x}`);
+});
+
 test('visitors never see the internal project code', () => {
   const page = read('index.html');
   assert.ok(!page.includes('SJRT') && !page.includes('GCJ-02 偏移'));

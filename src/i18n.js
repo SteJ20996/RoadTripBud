@@ -3,6 +3,8 @@ const LANGS = [
   ['zh-TW', '繁體中文'], ['zh-CN', '简体中文'], ['en', 'English'], ['ko', '한국어'],
   ['ja', '日本語'], ['fr-FR', 'Français'], ['es-MX', 'Español']
 ];
+// column order of data/states.txt
+const LANG_IDS = ['zh-TW', 'zh-CN', 'en', 'ko', 'ja', 'fr-FR', 'es-MX'];
 const LANG_COL = { 'zh-TW': 0, 'zh-CN': 0, en: 1, ko: 2, ja: 3, 'fr-FR': 4, 'es-MX': 5 };
 
 const STRINGS = {
@@ -32,6 +34,20 @@ const STRINGS = {
   estimatedRoad: ['估算路線', 'Estimated route', '추정 경로', '推定ルート', 'Itinéraire estimé', 'Ruta estimada'],
   emptyTrip: ['還沒有停靠站。到「選站」加入，或點地圖上的任一站。', 'No stops yet. Add some under Stops, or tap any place on the map.', '아직 경유지가 없습니다. 경유지 탭이나 지도에서 추가하세요.', '立ち寄り先がありません。「立ち寄り先」か地図から追加してください。', 'Aucune étape. Ajoutez-en dans Étapes ou touchez un lieu sur la carte.', 'Aún no hay paradas. Agrégalas en Paradas o toca un lugar en el mapa.'],
 
+  originTitle: ['選擇起點', 'Choose a start', '출발지 선택', '出発地を選ぶ', 'Choisir le départ', 'Elegir la salida'],
+  originSearch: ['搜尋城市、公園、州或國家', 'Search a city, park, state, or country', '도시, 공원, 주, 국가 검색', '都市・公園・州・国を検索', 'Ville, parc, État ou pays', 'Ciudad, parque, estado o país'],
+  recentStarts: ['最近用過', 'Recent', '최근 사용', '最近使った場所', 'Récents', 'Recientes'],
+  placesN: ['{n} 站', '{n} places', '{n}곳', '{n} か所', '{n} lieux', '{n} lugares'],
+  currentStart: ['目前起點', 'Current start', '현재 출발지', '現在の出発地', 'Départ actuel', 'Salida actual'],
+  back: ['返回', 'Back', '뒤로', '戻る', 'Retour', 'Volver'],
+  areaW: ['美國西部', 'U.S. West', '미국 서부', 'アメリカ西部', 'Ouest des États-Unis', 'Oeste de EE. UU.'],
+  areaM: ['美國中西部', 'U.S. Midwest', '미국 중서부', 'アメリカ中西部', 'Midwest des États-Unis', 'Medio Oeste de EE. UU.'],
+  areaS: ['美國南部', 'U.S. South', '미국 남부', 'アメリカ南部', 'Sud des États-Unis', 'Sur de EE. UU.'],
+  areaN: ['美國東北部', 'U.S. Northeast', '미국 북동부', 'アメリカ北東部', 'Nord-Est des États-Unis', 'Noreste de EE. UU.'],
+  farTitle: ['{name}離目前的行程很遠', '{name} is far from your stops', '{name}: 현재 일정에서 멉니다', '{name}は今の行程から離れています', '{name} est loin de vos étapes', '{name} está lejos de tus paradas'],
+  farText: ['離最近的一站也有 {d}。', 'The nearest stop is {d} away.', '가장 가까운 곳도 {d} 떨어져 있습니다.', 'いちばん近い立ち寄り先でも {d} あります。', 'L’étape la plus proche est à {d}.', 'La parada más cercana está a {d}.'],
+  farNearby: ['改排附近的行程（{n} 站）', 'Plan a trip nearby ({n} stops)', '근처 일정으로 변경 ({n}곳)', '近くの行程に変える（{n} か所）', 'Planifier un trajet proche ({n} étapes)', 'Planear un viaje cercano ({n} paradas)'],
+  farKeep: ['只換起點，保留原來的站', 'Change only the start, keep my stops', '출발지만 바꾸고 기존 장소 유지', '出発地だけ変えて、立ち寄り先は残す', 'Changer le départ, garder mes étapes', 'Cambiar solo la salida, conservar mis paradas'],
   searchPlaces: ['搜尋 317 站', 'Search 317 places', '317곳 검색', '317 か所を検索', 'Chercher parmi 317 lieux', 'Buscar entre 317 lugares'],
   noResults: ['找不到「{q}」。換個名稱，或改用英文試試。', 'Nothing matches “{q}”. Try another name or spelling.', '‘{q}’ 결과가 없습니다. 다른 이름으로 검색해 보세요.', '「{q}」は見つかりません。別の表記でお試しください。', 'Aucun résultat pour « {q} ». Essayez un autre nom.', 'Nada coincide con “{q}”. Prueba con otro nombre.'],
   presets: ['快捷路線', 'Ready-made trips', '추천 코스', 'おすすめコース', 'Trajets prêts à partir', 'Viajes listos'],

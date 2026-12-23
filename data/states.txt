@@ -1,0 +1,71 @@
+# code|area|zh-TW|zh-CN|en|ko|ja|fr|es   area groups the US states: W west, M midwest, S south, N northeast
+CA|W|加州|加利福尼亚州|California|캘리포니아주|カリフォルニア州|Californie|California
+NV|W|內華達州|内华达州|Nevada|네바다주|ネバダ州|Nevada|Nevada
+UT|W|猶他州|犹他州|Utah|유타주|ユタ州|Utah|Utah
+AZ|W|亞利桑那州|亚利桑那州|Arizona|애리조나주|アリゾナ州|Arizona|Arizona
+OR|W|奧勒岡州|俄勒冈州|Oregon|오리건주|オレゴン州|Oregon|Oregón
+WA|W|華盛頓州|华盛顿州|Washington|워싱턴주|ワシントン州|État de Washington|Washington
+ID|W|愛達荷州|爱达荷州|Idaho|아이다호주|アイダホ州|Idaho|Idaho
+MT|W|蒙大拿州|蒙大拿州|Montana|몬태나주|モンタナ州|Montana|Montana
+WY|W|懷俄明州|怀俄明州|Wyoming|와이오밍주|ワイオミング州|Wyoming|Wyoming
+CO|W|科羅拉多州|科罗拉多州|Colorado|콜로라도주|コロラド州|Colorado|Colorado
+NM|W|新墨西哥州|新墨西哥州|New Mexico|뉴멕시코주|ニューメキシコ州|Nouveau-Mexique|Nuevo México
+AK|W|阿拉斯加州|阿拉斯加州|Alaska|알래스카주|アラスカ州|Alaska|Alaska
+HI|W|夏威夷州|夏威夷州|Hawaii|하와이주|ハワイ州|Hawaï|Hawái
+KS|M|堪薩斯州|堪萨斯州|Kansas|캔자스주|カンザス州|Kansas|Kansas
+NE|M|內布拉斯加州|内布拉斯加州|Nebraska|네브래스카주|ネブラスカ州|Nebraska|Nebraska
+SD|M|南達科他州|南达科他州|South Dakota|사우스다코타주|サウスダコタ州|Dakota du Sud|Dakota del Sur
+ND|M|北達科他州|北达科他州|North Dakota|노스다코타주|ノースダコタ州|Dakota du Nord|Dakota del Norte
+MN|M|明尼蘇達州|明尼苏达州|Minnesota|미네소타주|ミネソタ州|Minnesota|Minnesota
+IA|M|愛荷華州|艾奥瓦州|Iowa|아이오와주|アイオワ州|Iowa|Iowa
+MO|M|密蘇里州|密苏里州|Missouri|미주리주|ミズーリ州|Missouri|Misuri
+IL|M|伊利諾州|伊利诺伊州|Illinois|일리노이주|イリノイ州|Illinois|Illinois
+WI|M|威斯康辛州|威斯康星州|Wisconsin|위스콘신주|ウィスコンシン州|Wisconsin|Wisconsin
+MI|M|密西根州|密歇根州|Michigan|미시간주|ミシガン州|Michigan|Míchigan
+IN|M|印第安納州|印第安纳州|Indiana|인디애나주|インディアナ州|Indiana|Indiana
+OH|M|俄亥俄州|俄亥俄州|Ohio|오하이오주|オハイオ州|Ohio|Ohio
+TX|S|德州|得克萨斯州|Texas|텍사스주|テキサス州|Texas|Texas
+OK|S|奧克拉荷馬州|俄克拉何马州|Oklahoma|오클라호마주|オクラホマ州|Oklahoma|Oklahoma
+AR|S|阿肯色州|阿肯色州|Arkansas|아칸소주|アーカンソー州|Arkansas|Arkansas
+LA|S|路易斯安那州|路易斯安那州|Louisiana|루이지애나주|ルイジアナ州|Louisiane|Luisiana
+MS|S|密西西比州|密西西比州|Mississippi|미시시피주|ミシシッピ州|Mississippi|Misisipi
+AL|S|阿拉巴馬州|亚拉巴马州|Alabama|앨라배마주|アラバマ州|Alabama|Alabama
+TN|S|田納西州|田纳西州|Tennessee|테네시주|テネシー州|Tennessee|Tennessee
+KY|S|肯塔基州|肯塔基州|Kentucky|켄터키주|ケンタッキー州|Kentucky|Kentucky
+WV|S|西維吉尼亞州|西弗吉尼亚州|West Virginia|웨스트버지니아주|ウェストバージニア州|Virginie-Occidentale|Virginia Occidental
+VA|S|維吉尼亞州|弗吉尼亚州|Virginia|버지니아주|バージニア州|Virginie|Virginia
+NC|S|北卡羅來納州|北卡罗来纳州|North Carolina|노스캐롤라이나주|ノースカロライナ州|Caroline du Nord|Carolina del Norte
+SC|S|南卡羅來納州|南卡罗来纳州|South Carolina|사우스캐롤라이나주|サウスカロライナ州|Caroline du Sud|Carolina del Sur
+GA|S|喬治亞州|佐治亚州|Georgia|조지아주|ジョージア州|Géorgie|Georgia
+FL|S|佛羅里達州|佛罗里达州|Florida|플로리다주|フロリダ州|Floride|Florida
+DC|S|華盛頓特區|华盛顿特区|Washington, D.C.|워싱턴 D.C.|ワシントンD.C.|Washington, D.C.|Washington D. C.
+MD|S|馬里蘭州|马里兰州|Maryland|메릴랜드주|メリーランド州|Maryland|Maryland
+DE|S|德拉瓦州|特拉华州|Delaware|델라웨어주|デラウェア州|Delaware|Delaware
+PA|N|賓州|宾夕法尼亚州|Pennsylvania|펜실베이니아주|ペンシルベニア州|Pennsylvanie|Pensilvania
+NJ|N|紐澤西州|新泽西州|New Jersey|뉴저지주|ニュージャージー州|New Jersey|Nueva Jersey
+NY|N|紐約州|纽约州|New York State|뉴욕주|ニューヨーク州|État de New York|Estado de Nueva York
+CT|N|康乃狄克州|康涅狄格州|Connecticut|코네티컷주|コネチカット州|Connecticut|Connecticut
+RI|N|羅德島州|罗得岛州|Rhode Island|로드아일랜드주|ロードアイランド州|Rhode Island|Rhode Island
+MA|N|麻州|马萨诸塞州|Massachusetts|매사추세츠주|マサチューセッツ州|Massachusetts|Massachusetts
+VT|N|佛蒙特州|佛蒙特州|Vermont|버몬트주|バーモント州|Vermont|Vermont
+NH|N|新罕布夏州|新罕布什尔州|New Hampshire|뉴햄프셔주|ニューハンプシャー州|New Hampshire|Nuevo Hampshire
+ME|N|緬因州|缅因州|Maine|메인주|メイン州|Maine|Maine
+CA-BC||卑詩省|不列颠哥伦比亚省|British Columbia|브리티시컬럼비아주|ブリティッシュコロンビア州|Colombie-Britannique|Columbia Británica
+CA-AB||亞伯達省|艾伯塔省|Alberta|앨버타주|アルバータ州|Alberta|Alberta
+CA-SK||薩斯喀徹溫省|萨斯喀彻温省|Saskatchewan|서스캐처원주|サスカチュワン州|Saskatchewan|Saskatchewan
+CA-MB||曼尼托巴省|马尼托巴省|Manitoba|매니토바주|マニトバ州|Manitoba|Manitoba
+CA-ON||安大略省|安大略省|Ontario|온타리오주|オンタリオ州|Ontario|Ontario
+CA-QC||魁北克省|魁北克省|Quebec|퀘벡주|ケベック州|Québec|Quebec
+CA-NB||新布藍茲維省|新不伦瑞克省|New Brunswick|뉴브런즈윅주|ニューブランズウィック州|Nouveau-Brunswick|Nuevo Brunswick
+CA-NS||新斯科細亞省|新斯科舍省|Nova Scotia|노바스코샤주|ノバスコシア州|Nouvelle-Écosse|Nueva Escocia
+CA-PE||愛德華王子島省|爱德华王子岛省|Prince Edward Island|프린스에드워드아일랜드주|プリンスエドワードアイランド州|Île-du-Prince-Édouard|Isla del Príncipe Eduardo
+CA-NL||紐芬蘭與拉布拉多省|纽芬兰与拉布拉多省|Newfoundland and Labrador|뉴펀들랜드 래브라도주|ニューファンドランド・ラブラドール州|Terre-Neuve-et-Labrador|Terranova y Labrador
+MX-BC||下加利福尼亞州|下加利福尼亚州|Baja California|바하칼리포르니아주|バハ・カリフォルニア州|Basse-Californie|Baja California
+MX-BCS||南下加利福尼亞州|南下加利福尼亚州|Baja California Sur|바하칼리포르니아수르주|バハ・カリフォルニア・スル州|Basse-Californie du Sud|Baja California Sur
+MX-NL||新萊昂州|新莱昂州|Nuevo León|누에보레온주|ヌエボ・レオン州|Nuevo León|Nuevo León
+MX-JAL||哈利斯科州|哈利斯科州|Jalisco|할리스코주|ハリスコ州|Jalisco|Jalisco
+MX-GTO||瓜納華托州|瓜纳华托州|Guanajuato|과나후아토주|グアナフアト州|Guanajuato|Guanajuato
+MX-CDMX||墨西哥城與周邊|墨西哥城及周边|Mexico City area|멕시코시티 일대|メキシコシティ周辺|Mexico et environs|Ciudad de México y alrededores
+MX-OAX||瓦哈卡州|瓦哈卡州|Oaxaca|오악사카주|オアハカ州|Oaxaca|Oaxaca
+MX-QROO||金塔納羅奧州|金塔纳罗奥州|Quintana Roo|킨타나로오주|キンタナ・ロー州|Quintana Roo|Quintana Roo
+MX-YUC||猶加敦州|尤卡坦州|Yucatán|유카탄주|ユカタン州|Yucatán|Yucatán
