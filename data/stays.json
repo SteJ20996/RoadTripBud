@@ -1237,6 +1237,245 @@
    "note": "看錫安峽谷精華；加Kolob或東區要四至五天",
    "url": "https://www.visitutah.com/places-to-go/parks-outdoors/zion",
    "title": "Zion National Park - Visit Utah"
+  },
+  "adirondacks": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "Whiteface 旅遊局建議住兩到三晚",
+   "url": "https://www.whitefaceregion.com/story/your-guide-to-rving-the-whiteface-region",
+   "title": "Your Guide to RVing the Whiteface Region"
+  },
+  "apostleislands": {
+   "min": 4,
+   "basis": "official",
+   "note": "遊船 2.5–3 小時，加候船約半天",
+   "url": "https://www.apostleisland.com/fares-schedules/",
+   "title": "Apostle Islands Cruises Fares & Schedules"
+  },
+  "baxter": {
+   "min": 4,
+   "max": 12,
+   "basis": "official",
+   "note": "園方有 4 小時玩法；登 Katahdin 平均 8–12 小時",
+   "url": "https://baxterstatepark.org/general-info/",
+   "title": "General Info - Baxter State Park"
+  },
+  "biscayne": {
+   "min": 4,
+   "max": 8,
+   "basis": "guide",
+   "note": "寂寞星球：多數人玩一天或半天，半天約兩個地點",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-biscayne-national-park-florida",
+   "title": "Lonely Planet: A guide to Florida's Biscayne National Park",
+   "unread": true
+  },
+  "blackwater": {
+   "min": 24,
+   "basis": "guide",
+   "note": "當地觀光組織的三日環線，還含 Thomas 與 Petersburg",
+   "url": "https://monforesttowns.org/itineraries/canaan-valley-heritage/",
+   "title": "Canaan Valley Heritage Loop - Mon Forest Towns"
+  },
+  "bruce": {
+   "min": 4,
+   "max": 8,
+   "basis": "official",
+   "note": "石窟一個時段 4 小時；加花瓶島要再半天到一天",
+   "url": "https://parks.canada.ca/pn-np/on/bruce/activ/emplacements-locations/parking",
+   "title": "Planning your trip to the Grotto & Cyprus Lake area"
+  },
+  "capecod": {
+   "min": 16,
+   "basis": "guide",
+   "note": "寂寞星球：長週末夠玩沙灘與一兩座燈塔，指整個 Cape Cod",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-cape-cod",
+   "title": "Lonely Planet: Guide to Cape Cod",
+   "unread": true
+  },
+  "cumberlandisland": {
+   "min": 8,
+   "basis": "guide",
+   "note": "搭 9:00 去、16:45 回，等於一整天",
+   "url": "https://exploregeorgia.org/things-to-do/article/cumberland-island-day-trip",
+   "title": "How to Spend One Amazing Day on Cumberland Island - Explore Georgia",
+   "unread": true
+  },
+  "delawaregap": {
+   "min": 4,
+   "max": 8,
+   "basis": "official",
+   "note": "官方列有半日與全日行程；開 Old Mine Road 屬全日",
+   "url": "https://www.nps.gov/dewa/learn/news/upload/Guide-to-Gap-2022-Final-508-Compliant-Reduced-File-Size.pdf",
+   "title": "Guide to the Gap 2022"
+  },
+  "doorcounty": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "旅遊局行程多排 2–3 天",
+   "url": "https://www.doorcounty.com/discover/itineraries/",
+   "title": "Door County Itineraries - Destination Door County",
+   "unread": true
+  },
+  "drytortugas": {
+   "min": 10.5,
+   "basis": "official",
+   "note": "渡輪一日行程：7:00 報到，約 17:30 回港，島上約 4.5 小時",
+   "url": "https://www.drytortugas.com/",
+   "title": "Dry Tortugas National Park Ferry (Yankee Freedom)"
+  },
+  "forillon": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "觀光局建議至少一整天；佩爾塞與塘鵝島另抓 3.5 小時",
+   "url": "https://www.tourisme-gaspesie.com/en/discover/can-t-miss-experiences/the-forillon-cliffs/",
+   "title": "The Forillon cliffs (Tourisme Gaspésie)"
+  },
+  "franconia": {
+   "min": 8,
+   "basis": "official",
+   "note": "官方手冊寫：玩一天，或露營一週",
+   "url": "https://www.nhstateparks.org/NHStateParks/media/NHStateParks/PDFs/Parks/Franconia%20Notch/2025_FranconiaNotch_Brochure_Print.pdf",
+   "title": "Franconia Notch State Park Brochure 2025"
+  },
+  "gettysburg": {
+   "min": 6,
+   "basis": "official",
+   "note": "官方：博物館至少 3 小時，自駕導覽至少 3 小時",
+   "url": "https://www.nps.gov/tours/view.htm?id=FEA56ACE-C373-F78E-5A3491D9146E882B",
+   "title": "Auto Tour of Gettysburg"
+  },
+  "harpersferry": {
+   "min": 8,
+   "basis": "official",
+   "note": "官方有一日行程頁；確切時數沒讀到",
+   "url": "https://www.nps.gov/articles/000/plan-like-a-park-ranger-1-day-itinerary-harpers-ferry.htm",
+   "title": "Plan Like a Park Ranger: 1-Day Itinerary Harpers Ferry",
+   "unread": true
+  },
+  "hockinghills": {
+   "min": 16,
+   "basis": "guide",
+   "note": "當地觀光協會排 36 小時的週末行程",
+   "url": "https://www.explorehockinghills.com/blog/outdoor-activity/how-to-spend-36-ish-hours-in-hocking-hills-in-the-winter",
+   "title": "How to spend 36-ish hours in Hocking Hills in the winter (Explore Hocking Hills)"
+  },
+  "indianadunes": {
+   "min": 8,
+   "max": 16,
+   "basis": "official",
+   "note": "園方行程建議以 1–2 天安排",
+   "url": "https://www.nps.gov/tripideas/day-trips.htm",
+   "title": "1 to 2 Day Trips at Indiana Dunes (NPS)"
+  },
+  "isleroyale": {
+   "min": 16,
+   "basis": "official",
+   "note": "Houghton 出發最快隔天回；單程約 6 小時",
+   "url": "https://www.nps.gov/isro/planyourvisit/ranger-iii-schedule.htm",
+   "title": "Ranger III Schedule"
+  },
+  "kejimkujik": {
+   "min": 8,
+   "basis": "official",
+   "note": "官方：內陸園區一整天到數天；海岸園區另抓半天到一天",
+   "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/visit",
+   "title": "Plan your visit - Kejimkujik"
+  },
+  "killarney": {
+   "min": 4,
+   "basis": "official",
+   "note": "只算 The Crack 步道的官方時間 4 小時",
+   "url": "https://blog.ontarioparks.ca/hike-the-crack-killarney/",
+   "title": "Hike The Crack (Ontario Parks Blog)"
+  },
+  "kouchibouguac": {
+   "min": 8,
+   "basis": "official",
+   "note": "官方：至少留一整天",
+   "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit",
+   "title": "Plan your visit - Kouchibouguac National Park"
+  },
+  "mackinac": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "旅遊局：可當天來回，但建議住一晚",
+   "url": "https://www.mackinacisland.org/blog/post/how-many-days-should-i-plan-to-visit-mackinac-island/",
+   "title": "How Many Days Should I Plan to Visit Mackinac Island?",
+   "unread": true
+  },
+  "mauricie": {
+   "min": 8,
+   "max": 16,
+   "basis": "official",
+   "note": "官方三日行程把公路排在其中一天，另一天玩水健行",
+   "url": "https://parks.canada.ca/voyage-travel/region/quebec/itin/itin7",
+   "title": "Escape to the heart of nature (Parks Canada itinerary)"
+  },
+  "outerbanks": {
+   "min": 8,
+   "basis": "guide",
+   "note": "觀光局一日行程 8:00 出發、21:00 回旅館，含渡輪",
+   "url": "https://www.outerbanks.org/plan-your-trip/trip-ideas/history-and-lighthouses/lighthouses-and-life-savers/",
+   "title": "Lighthouses & Life Savers - outerbanks.org"
+  },
+  "picturedrocks": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "當地旅遊局排兩天；遊船業者另有一日行程",
+   "url": "https://www.munising.org/blog/48-hours-in-munising-how-to-see-the-best-of-the-pictured-rocks-in-a-weekend/",
+   "title": "48 Hours in Munising: How to See the Best of the Pictured Rocks in a Weekend"
+  },
+  "sleepingbear": {
+   "min": 2,
+   "max": 4,
+   "basis": "official",
+   "note": "只算景觀公路，每站都停約 2 小時；沙丘與步道另計",
+   "url": "https://www.nps.gov/places/000/pierce-stocking-scenic-drive.htm",
+   "title": "Pierce Stocking Scenic Drive"
+  },
+  "starvedrock": {
+   "min": 4,
+   "basis": "guide",
+   "note": "觀光局兩日行程排約半天在公園，其餘在周邊小鎮",
+   "url": "https://www.hcdestinations.com/blog/itinerary-two-day-starved-rock-country",
+   "title": "Itinerary: Two Days in Starved Rock Country (Heritage Corridor Destinations)",
+   "unread": true
+  },
+  "tallulah": {
+   "min": 2,
+   "basis": "official",
+   "note": "只算南北緣步道；下谷底要另外多留時間",
+   "url": "https://gastateparks.org/TallulahGorge/Trails",
+   "title": "Trails - Tallulah Gorge State Park"
+  },
+  "thousandislands": {
+   "min": 8,
+   "max": 16,
+   "basis": "official",
+   "note": "官方行程排兩天：岸上步道一天，搭船或划船一天",
+   "url": "https://parks.canada.ca/voyage-travel/region/ontario/itin/itin3",
+   "title": "Discover corners of paradise (Parks Canada itinerary)"
+  },
+  "voyageurs": {
+   "min": 4,
+   "max": 8,
+   "basis": "official",
+   "note": "園方有半日行程；整日遊船 6.5 小時",
+   "url": "https://www.nps.gov/tripideas/half-day-at-voyageurs.htm",
+   "title": "Half Day at Voyageurs National Park",
+   "unread": true
+  },
+  "watkinsglen": {
+   "min": 1.5,
+   "basis": "official",
+   "note": "官方峽谷導覽約 1.5 小時，走約 1.6 公里",
+   "url": "https://parks.ny.gov/visit/state-parks/watkins-glen-state-park",
+   "title": "Watkins Glen State Park (NYS Parks)"
   }
  },
  "sights": {

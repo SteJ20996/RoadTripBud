@@ -100,8 +100,8 @@ test('browser', opts, async s => {
         return out;
       });
       assert.equal(Object.keys(res).length, 33);
-      assert.equal(res.all_global, 317);
-      assert.equal(res.all_na, 181);
+      assert.equal(res.all_global, 317 + 39);
+      assert.equal(res.all_na, 181 + 39);
       assert.equal(res.sa_patagonia, 5);
     }),
     s.test('all seven languages, and label modes leave the interface alone', async t => {
@@ -246,6 +246,19 @@ test('browser', opts, async s => {
       assert.ok(await pins('scenic') >= 4);
       await p.reload();
       assert.equal(await p.evaluate(() => JSON.parse(localStorage.sjrt01_state).camps), false);
+    }),
+    s.test('a park added later is found, scored as an estimate, and dates nobody published are marked', async t => {
+      const p = await open(t, { state: { lang: 'en' } });
+      await p.click('#tab-places');
+      assert.match(await p.getAttribute('#placeSearch', 'placeholder'), /356/);
+      await p.fill('#placeSearch', 'Letchworth');
+      await p.click('[data-open=letchworth]');
+      const card = await p.locator('#card').textContent();
+      assert.match(card, /Safety \(estimate\)/);
+      assert.match(card, /estimated: the park only says closed in winter/);
+      assert.doesNotMatch(card, /The details below are older/);
+      await p.click('[data-card=toggle]');
+      assert.match(await p.locator('#dayList').textContent(), /Letchworth/);
     }),
     s.test('hotel or RV changes the overnight advice and checks the vehicle length', async t => {
       const p = await open(t);

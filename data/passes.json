@@ -284,6 +284,36 @@
    "price": "US$62 for 3 days, US$72 for 7 days",
    "covers": "吳哥遺址公園50多座寺廟；3日票10天內、7日票30天內用完。",
    "url": "https://www.angkorenterprise.gov.kh/en/available-tickets"
+  },
+  "baxter_season": {
+   "name": "Baxter State Park non-resident season pass",
+   "price": "US$50 a season（2025 年報所列）",
+   "covers": "一輛外州車一季內不限次數入園；登山口停車費與露營另計。",
+   "url": "https://baxterstatepark.org/wp-content/uploads/2026/04/Annual-Report-2025-1.pdf"
+  },
+  "ga_parkpass": {
+   "name": "Georgia State Parks Annual ParkPass",
+   "price": "US$70 a year",
+   "covers": "抵喬治亞州立公園的停車費；聯邦土地與露營不含。",
+   "url": "https://gastateparks.org/parkpass"
+  },
+  "minwr_annual": {
+   "name": "Merritt Island National Wildlife Refuge Annual Pass",
+   "price": "US$25 a year",
+   "covers": "抵梅里特島保護區（含黑點車道）的每日車輛費，不含國家海岸。",
+   "url": "https://www.fws.gov/locations/merritt-island-national-wildlife-refuge"
+  },
+  "wi_sticker": {
+   "name": "Wisconsin State Parks annual vehicle admission sticker",
+   "price": "US$50（外州車牌）／US$28（本州車牌），12 個月",
+   "covers": "一輛車進入威斯康辛各州立公園；渡輪、露營與燈塔導覽另計。",
+   "url": "https://dnr.wisconsin.gov/topic/parks/admission"
+  },
+  "in_annual": {
+   "name": "Indiana State Parks Annual Entrance Permit",
+   "price": "US$120（外州車）／US$50（本州車）",
+   "covers": "一輛車進入印第安納各州立公園；不能用在隔壁的國家公園。",
+   "url": "https://www.in.gov/dnr/state-parks/rates-and-fees/entrance-fees/"
   }
  },
  "stops": {
@@ -1323,6 +1353,321 @@
    "url": "https://jeju.go.kr/hallasan/notice/faq.htm",
    "title": "자주하는 질문 - 한라산국립공원관리소",
    "unread": true
+  },
+  "adirondacks": {
+   "atb": "no",
+   "note": "園區免門票；Whiteface 公路每車含駕駛 25 美元、第二人 20、其他每人 10；Loj 停車 25",
+   "url": "https://whitefaceregion.com/story/2022/make-a-day-of-the-whiteface-memorial-highway",
+   "title": "Make a Day of the Whiteface Veterans' Memorial Highway (updated June 2026)"
+  },
+  "apostleislands": {
+   "atb": "free",
+   "park": "apis",
+   "note": "不收入園費；Meyers Beach 停車 5 或 8 美元，遊船另計；Bayfield 免費。",
+   "url": "https://www.nps.gov/apis/planyourvisit/fees.htm",
+   "title": "Fees & Passes - Apostle Islands National Lakeshore"
+  },
+  "assateague": {
+   "atb": "yes",
+   "park": "asis",
+   "car": 25,
+   "own": 45,
+   "note": "每車 25 美元、7 天，兩端通用；維吉尼亞側另售 10 美元一日票。沙灘車許可另計。",
+   "url": "https://www.nps.gov/asis/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "baxter": {
+   "atb": "no",
+   "passes": [
+    "baxter_season"
+   ],
+   "note": "外州車每輛 20 美元，緬因居民免費；登山口停車另收 10 美元，露營另計",
+   "url": "https://baxterstatepark.org/wp-content/uploads/2026/04/Annual-Report-2025-1.pdf",
+   "title": "Baxter State Park 2025 Annual Report"
+  },
+  "bigsouthfork": {
+   "atb": "free",
+   "park": "biso",
+   "note": "不收入園費，也不用年票；露營、野外過夜許可、觀光火車另外收費",
+   "url": "https://www.nps.gov/biso/planyourvisit/fees.htm",
+   "title": "Fees & Passes - Big South Fork NRRA"
+  },
+  "biscayne": {
+   "atb": "free",
+   "park": "bisc",
+   "note": "免門票、免停車費，不需通行證；遊船與島上停船、露營另計",
+   "url": "https://www.nps.gov/bisc/planyourvisit/fees.htm",
+   "title": "Fees & Passes - Biscayne National Park (NPS)"
+  },
+  "blackwater": {
+   "atb": "unknown",
+   "note": "西維吉尼亞州立公園 2026 年免收入場費；露營、雪橇另計。",
+   "url": "https://www.americasstateparks.org/state-park-fees-study/",
+   "title": "State Park Fees 2026"
+  },
+  "bruce": {
+   "passes": [
+    "parkscan",
+    "canadastrong"
+   ],
+   "note": "成人 10.00 加幣/日、停車 17.50；預約費 3.50 不退，市有停車場與船票不含",
+   "url": "https://parks.canada.ca/pn-np/on/bruce/visit/tarifs-fees",
+   "title": "Fees - Bruce Peninsula National Park"
+  },
+  "canaveral": {
+   "atb": "yes",
+   "park": "cana",
+   "car": 25,
+   "own": 45,
+   "passes": [
+    "minwr_annual"
+   ],
+   "note": "海岸每車 25 美元，7 天南北通用，只收卡；保護區另收每車每日 10 美元，兩者都收國家公園年票",
+   "url": "https://www.nps.gov/cana/planyourvisit/fees.htm",
+   "title": "Fees & Passes - Canaveral National Seashore (NPS)"
+  },
+  "capecod": {
+   "atb": "yes",
+   "park": "caco",
+   "car": 25,
+   "own": 60,
+   "note": "只有六處海灘在春末到初秋收費，每車 25 美元，只收卡；其他地點免費",
+   "url": "https://www.nps.gov/caco/planyourvisit/fees.htm",
+   "title": "Fees & Passes - Cape Cod National Seashore (NPS)"
+  },
+  "cumberlandgap": {
+   "atb": "free",
+   "park": "cuga",
+   "note": "不收門票，不必買年票；Gap Cave 導覽成人 8、兒童與長者 4 美元，露營另計",
+   "url": "https://www.nps.gov/cuga/planyourvisit/fees.htm",
+   "title": "Fees & Passes - Cumberland Gap National Historical Park"
+  },
+  "cumberlandisland": {
+   "atb": "yes",
+   "park": "cuis",
+   "person": 15,
+   "note": "每人 15 美元（16 歲以上，7 天）；年票含持卡人加 3 位大人，不含渡輪成人來回 44 美元",
+   "url": "https://www.nps.gov/cuis/planyourvisit/fees.htm",
+   "title": "Fees & Passes - Cumberland Island National Seashore"
+  },
+  "delawaregap": {
+   "atb": "no",
+   "park": "dewa",
+   "note": "無入園費；5 處河灘與碼頭每車每天 10 美元，不收年票，2027 春季起才收費。",
+   "url": "https://www.nps.gov/dewa/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "doorcounty": {
+   "atb": "no",
+   "passes": [
+    "wi_sticker"
+   ],
+   "note": "每車日票外州 16、本州 13 美元；華盛頓島渡輪與燈塔導覽另計。",
+   "url": "https://dnr.wisconsin.gov/topic/parks/admission",
+   "title": "Vehicle Admission Passes - Wisconsin State Park System"
+  },
+  "drytortugas": {
+   "atb": "yes",
+   "park": "drto",
+   "person": 15,
+   "note": "入園每人 15 美元（16 歲以上，7 天有效）；通行證最多抵 4 人，不含渡輪票",
+   "url": "https://www.nps.gov/drto/planyourvisit/fees.htm",
+   "title": "Fees & Passes - Dry Tortugas National Park (NPS)"
+  },
+  "forillon": {
+   "passes": [
+    "parkscan",
+    "canadastrong"
+   ],
+   "note": "旺季成人 10.00、淡季 7.25 加幣；不含露營、賞鯨船，也不含佩爾塞省立公園",
+   "url": "https://parks.canada.ca/pn-np/qc/forillon/visit/tarifs-fees",
+   "title": "Fees - Forillon National Park"
+  },
+  "franconia": {
+   "atb": "no",
+   "note": "公園免門票；Flume 線上 18、現場 21 美元（13 歲起）；Echo Lake 沙灘 4 美元",
+   "url": "https://www.nhstateparks.org/find-parks-trails/flume-gorge",
+   "title": "Flume Gorge (NH State Parks)"
+  },
+  "gettysburg": {
+   "atb": "free",
+   "park": "gett",
+   "note": "戰場與停車免費；博物館、影片加環形畫成人 20.75 美元，不收美麗美國年票。",
+   "url": "https://www.nps.gov/gett/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "gulfislands": {
+   "atb": "yes",
+   "park": "guis",
+   "car": 25,
+   "own": 45,
+   "note": "每車 25 美元，7 天，佛州各收費區通用，只收卡；不含進 Pensacola Beach 的過橋費與渡輪票",
+   "url": "https://www.nps.gov/guis/planyourvisit/fees.htm",
+   "title": "Fees & Passes - Gulf Islands National Seashore (NPS)"
+  },
+  "harpersferry": {
+   "atb": "yes",
+   "park": "hafe",
+   "car": 20,
+   "own": 35,
+   "note": "每車 20 美元、連續 3 天，含接駁；不收現金。停鎮上計時車位仍要付入園費。",
+   "url": "https://www.nps.gov/hafe/planyourvisit/fees.htm",
+   "title": "Fees & Passes"
+  },
+  "hockinghills": {
+   "atb": "free",
+   "note": "州立公園免門票、免停車費；國家公園年票用不到",
+   "url": "https://www.hockinghills.com/faq.html",
+   "title": "Hocking Hills FAQ"
+  },
+  "indianadunes": {
+   "atb": "yes",
+   "park": "indu",
+   "car": 25,
+   "own": 45,
+   "passes": [
+    "in_annual"
+   ],
+   "note": "國家公園每車 25 美元，7 天；州立公園另收外州車每日 20 美元（本州 7），通行證不能用",
+   "url": "https://www.nps.gov/indu/learn/news/upload/Singing-Sands-2026-27-Web2-508.pdf",
+   "title": "Singing Sands 2026-27 Park Guide (NPS)"
+  },
+  "isleroyale": {
+   "atb": "yes",
+   "park": "isro",
+   "person": 7,
+   "own": 60,
+   "note": "每人每日 7 美元（16 歲以上），季票 60 美元；年票含持卡人加 3 名成人；船票另計。",
+   "url": "https://www.nps.gov/isro/planyourvisit/fees.htm",
+   "title": "Fees & Passes - Isle Royale National Park"
+  },
+  "kejimkujik": {
+   "passes": [
+    "parkscan",
+    "canadastrong"
+   ],
+   "note": "內陸成人 7.25、一車家庭 15.00 加幣/日；海岸園區免費；不含露營",
+   "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/visit/tarifs-fees",
+   "title": "Fees - Kejimkujik"
+  },
+  "killarney": {
+   "passes": [
+    "on_annual"
+   ],
+   "note": "省立公園，日間車輛許可 18.00 加幣含稅；有季票也要先訂位，露營另計",
+   "url": "https://www.ontarioparks.ca/fees/dayuse/2027",
+   "title": "2027 Daily vehicle permit fees (Ontario Parks)"
+  },
+  "kouchibouguac": {
+   "passes": [
+    "parkscan",
+    "canadastrong"
+   ],
+   "note": "旺季成人 10.00、一車家庭 19.50；淡季 5.00／10.00 加幣；不含露營",
+   "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit/tarifs-fees",
+   "title": "Fees - Kouchibouguac National Park"
+  },
+  "letchworth": {
+   "atb": "no",
+   "passes": [
+    "ny_empire"
+   ],
+   "note": "每車 10 美元，2026 年只在 5/8–10/25 的 9:00–17:00 收",
+   "url": "https://parks.ny.gov/visit/state-parks/letchworth-state-park",
+   "title": "Letchworth State Park (NYS Parks)"
+  },
+  "mackinac": {
+   "atb": "no",
+   "note": "島上公園未列門票；渡輪 2026 年來回成人 39 美元，停車另計；麥基諾堡 18 美元。",
+   "url": "https://www.mackinacparks.com/visit/plan/seasonal-hours/",
+   "title": "Seasonal Hours & Admission - Mackinac State Historic Parks"
+  },
+  "mauricie": {
+   "passes": [
+    "parkscan",
+    "canadastrong"
+   ],
+   "note": "成人 10.00、一車家庭 19.50 加幣/日；不含露營與越野滑雪 11.25",
+   "url": "https://parks.canada.ca/pn-np/qc/mauricie/visit/tarifs-fees",
+   "title": "Fees - La Mauricie National Park"
+  },
+  "okefenokee": {
+   "atb": "yes",
+   "passes": [
+    "ga_parkpass"
+   ],
+   "note": "每車 5 美元可用 7 天，保護區年票 15 美元；遊船、租船另計，西門另有停車費規定",
+   "url": "https://www.recreation.gov/sitepass/okefenokee-national-wildlife-refuge",
+   "title": "Okefenokee National Wildlife Refuge - Recreation.gov Site Pass"
+  },
+  "outerbanks": {
+   "atb": "yes",
+   "park": "wrbr",
+   "note": "國家海岸免費；萊特兄弟紀念園區 16 歲以上每人 10 美元，收年票、不收現金。",
+   "url": "https://www.nps.gov/wrbr/planyourvisit/fees.htm",
+   "title": "Fees & Passes - Wright Brothers National Memorial",
+   "person": 10
+  },
+  "picturedrocks": {
+   "atb": "yes",
+   "park": "piro",
+   "car": 25,
+   "own": 45,
+   "note": "每車 25 美元（7 天）、機車 20、步行 15，不收現金；遊船與露營另計。",
+   "url": "https://www.nps.gov/piro/planyourvisit/fees.htm",
+   "title": "Fees & Passes - Pictured Rocks National Lakeshore"
+  },
+  "redriver": {
+   "atb": "unknown",
+   "note": "兩處都不收入園費；22:00–6:00 把車停在峽谷要買許可，1 天 5、3 天 7 美元",
+   "url": "https://www.fs.usda.gov/r08/danielboone/passes",
+   "title": "Passes - Daniel Boone National Forest",
+   "unread": true
+  },
+  "sleepingbear": {
+   "atb": "yes",
+   "park": "slbe",
+   "car": 25,
+   "own": 45,
+   "note": "每車 25 美元（7 天）、機車 20、步行 15，不收現金；露營另計。",
+   "url": "https://www.nps.gov/slbe/planyourvisit/fees.htm",
+   "title": "Fees & Passes - Sleeping Bear Dunes National Lakeshore"
+  },
+  "starvedrock": {
+   "atb": "free",
+   "note": "伊利諾州立公園都免門票、免停車證；天黑後或離開步道罰 195 美元起",
+   "url": "https://dnr.illinois.gov/content/dam/soi/en/web/dnr/parks/documents/starvedrock-common-park-qa.pdf",
+   "title": "Starved Rock State Park Common Q&A (Illinois DNR)"
+  },
+  "tallulah": {
+   "atb": "no",
+   "passes": [
+    "ga_parkpass"
+   ],
+   "note": "停車費每車每天 10 美元，不收 America the Beautiful；露營另計",
+   "url": "https://gastateparks.org/parkpass",
+   "title": "ParkPass - Georgia State Parks"
+  },
+  "thousandislands": {
+   "note": "不收門票；停車 9.50 加幣/日（含船拖車 24.50）；園方沒有寫 Discovery Pass 能不能抵停車費",
+   "url": "https://parks.canada.ca/pn-np/on/1000/visit/tarifs-fees",
+   "title": "Fees - Thousand Islands National Park"
+  },
+  "voyageurs": {
+   "atb": "free",
+   "park": "voya",
+   "note": "免入園費；遊船、露營與船屋許可另計。只有 Senior、Access 卡遊船半價。",
+   "url": "https://www.nps.gov/voya/planyourvisit/fees.htm",
+   "title": "Fees & Passes - Voyageurs National Park"
+  },
+  "watkinsglen": {
+   "atb": "no",
+   "passes": [
+    "ny_empire"
+   ],
+   "note": "每車 10 美元，5 月中到 10 月中日出到日落收；接駁車另計",
+   "url": "https://parks.ny.gov/visit/state-parks/watkins-glen-state-park",
+   "title": "Watkins Glen State Park (NYS Parks)"
   }
  }
 }

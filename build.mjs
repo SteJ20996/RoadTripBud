@@ -1,5 +1,6 @@
 // Assembles src/, data/ and vendor/ into one self-contained HTML file: node build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
+import { addStops } from './tools/add_stops.mjs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const b64 = p => readFileSync(new URL(p, import.meta.url)).toString('base64');
 
@@ -16,6 +17,7 @@ for (const [id, city] of Object.entries(more.cities)) {
   }
   if (city.notice) (data.NOTICES ||= {})[id] = city.notice;
 }
+addStops(data, JSON.parse(read('data/east_parks.json')));
 
 // Two original texts name the project's internal code or a map standard; visitors get plain words.
 for (const [o, key, from, to] of [

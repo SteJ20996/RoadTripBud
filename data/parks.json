@@ -8238,6 +8238,6387 @@
      "url": "https://www.nps.gov/zion/planyourvisit/wildlife-viewing-safety.htm"
     }
    ]
+  },
+  "adirondacks": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "permit",
+    "note": "AMR（St. Huberts，往 Indian Head、Rainbow Falls 等）每年 5/1–10/31 必須在 hikeamr.org 免費預約，走路、騎車、被載去也一樣；最早兩週前開放，每天 70 個名額，停車場 5:00–19:00，禁帶狗。High Peaks 其他步道不需預約，但停車場很早就滿。",
+    "url": "https://dec.ny.gov/places/adirondack-mountain-reserve-conservation-easement-tract"
+   },
+   "entrances": [
+    {
+     "name": "基恩谷 Keene Valley",
+     "lat": 44.18997,
+     "lon": -73.78633,
+     "road": "NY-73",
+     "season": "全年",
+     "note": "從 I-87 30 號出口進來；NY-73 路邊禁停區會取締"
+    },
+    {
+     "name": "白面山公路收費站 Whiteface Veterans' Memorial Highway Toll House",
+     "lat": 44.4025,
+     "lon": -73.8823,
+     "road": "NY-431",
+     "season": "約 10 月中到 5 月中關閉",
+     "note": "不要拖拖車上山",
+     "approx": "Whiteface Veterans Memorial Highway toll house, Wilmington, New York, USA"
+    },
+    {
+     "name": "高峰資訊中心 High Peaks Information Center (Adirondack Loj)",
+     "lat": 44.1828,
+     "lon": -73.96394,
+     "road": "Adirondack Loj Road",
+     "season": "全年",
+     "note": "禁止 RV 與巴士；夏季平日 9 點前、週末 6 點前就滿"
+    },
+    {
+     "name": "AMR 停車場 Adirondack Mountain Reserve",
+     "lat": 44.1497,
+     "lon": -73.7681,
+     "road": "NY-73",
+     "season": "5/1–10/31 需預約",
+     "note": "停車場 5:00–19:00",
+     "approx": "Adirondack Mountain Reserve parking, St. Huberts, New York, USA"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "教堂池 Chapel Pond",
+     "lat": 44.14017,
+     "lon": -73.74826,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "NY-73 路邊的山中湖"
+    },
+    {
+     "name": "咆哮溪瀑布 Roaring Brook Falls",
+     "lat": 44.15057,
+     "lon": -73.76018,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "NY-73 沿線瀑布"
+    },
+    {
+     "name": "瀑布雙湖 Cascade Lakes",
+     "lat": 44.22346,
+     "lon": -73.87828,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "公路夾在湖與山壁之間"
+    },
+    {
+     "name": "高瀑峽谷 High Falls Gorge",
+     "lat": 44.34754,
+     "lon": -73.87686,
+     "reach": "walk",
+     "walk": "約 30 分鐘步道",
+     "rv": "unknown",
+     "note": "需購票，看四座瀑布"
+    },
+    {
+     "name": "白面山山頂 Whiteface Mountain Summit",
+     "lat": 44.36729,
+     "lon": -73.9062,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "停車後搭電梯或走約 0.3 公里"
+    },
+    {
+     "name": "心湖 Heart Lake",
+     "lat": 44.18194,
+     "lon": -73.96484,
+     "reach": "drive",
+     "rv": "no",
+     "note": "停車 25 美元，13 點後 15 美元"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "note": "過夜食物放熊罐；煮食與存放離營地 200 呎（61 公尺）"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "強風倒木",
+     "note": "2026-12-07 暴風吹倒大量樹木，步道未全部清完"
+    },
+    {
+     "name": "積雪與結冰",
+     "note": "High Peaks 積雪 8 吋（20 公分）以上須穿雪鞋或滑雪板"
+    },
+    {
+     "name": "長下坡",
+     "note": "山頂公路下山用低速檔，避免煞車過熱"
+    },
+    {
+     "name": "溪水暴漲",
+     "note": "雨後與融雪期渡溪危險，水高就折返"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Lake Placid / Whiteface Mountain KOA Holiday",
+     "lat": 44.38525,
+     "lon": -73.83346,
+     "rv": true,
+     "rvMaxM": 13.7,
+     "hookups": true,
+     "reserve": "向營地直接訂位；開放日期未讀到",
+     "bookUrl": "https://koa.com/campgrounds/lake-placid/",
+     "url": "https://www.whitefaceregion.com/story/your-guide-to-rving-the-whiteface-region"
+    },
+    {
+     "name": "Wilmington Notch Campground",
+     "lat": 44.35084,
+     "lon": -73.86042,
+     "sites": 54,
+     "rv": true,
+     "rvMaxM": 10.7,
+     "dump": true,
+     "showers": true,
+     "season": "2027/5/7–10/11",
+     "reserve": "ReserveAmerica，最早 9 個月前；每晚 18 美元，外州加 5 美元",
+     "bookUrl": "https://newyorkstateparks.reserveamerica.com/",
+     "url": "https://dec.ny.gov/places/wilmington-notch-campground-and-day-use-area"
+    },
+    {
+     "name": "Meadowbrook Campground",
+     "lat": 44.29749,
+     "lon": -74.07589,
+     "sites": 62,
+     "dump": true,
+     "showers": true,
+     "season": "2027/5/14–9/6",
+     "reserve": "ReserveAmerica，最早 9 個月前；每晚 18 美元，外州加 5 美元",
+     "bookUrl": "https://newyorkstateparks.reserveamerica.com/",
+     "url": "https://dec.ny.gov/places/meadowbrook-campground-and-day-use-area"
+    },
+    {
+     "name": "Taylor Pond Campground",
+     "lat": 44.49363,
+     "lon": -73.83179,
+     "sites": 30,
+     "rv": true,
+     "rvMaxM": 9.1,
+     "season": "2027/5/14–9/6",
+     "reserve": "ReserveAmerica，最早 9 個月前；每晚 16 美元，外州加 5 美元",
+     "bookUrl": "https://newyorkstateparks.reserveamerica.com/",
+     "url": "https://dec.ny.gov/things-to-do/camping/campground-day-use-schedule"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Adirondack Mountain Reserve Conservation Easement Tract (NYSDEC)",
+     "url": "https://dec.ny.gov/places/adirondack-mountain-reserve-conservation-easement-tract"
+    },
+    {
+     "title": "Backcountry Information for the Adirondack Park, 2026-12-17 (NYSDEC)",
+     "url": "https://dec.ny.gov/things-to-do/hiking/adirondack-backcountry/backcountry-information-for-adirondack-park"
+    },
+    {
+     "title": "Hiker Parking at Heart Lake (ADK)",
+     "url": "https://adk.org/hiker-parking-at-heart-lake/"
+    },
+    {
+     "title": "Make a Day of the Whiteface Veterans' Memorial Highway",
+     "url": "https://whitefaceregion.com/story/2022/make-a-day-of-the-whiteface-memorial-highway"
+    },
+    {
+     "title": "Your Guide to RVing the Whiteface Region",
+     "url": "https://www.whitefaceregion.com/story/your-guide-to-rving-the-whiteface-region"
+    },
+    {
+     "title": "High Peaks Byway (NYSDOT)",
+     "url": "https://dot.ny.gov/high-peaks-byway-route-73"
+    },
+    {
+     "title": "2027 Campground Schedule (NYSDEC)",
+     "url": "https://dec.ny.gov/things-to-do/camping/campground-day-use-schedule"
+    }
+   ]
+  },
+  "apostleislands": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "seasonal",
+    "note": "入園不需預約。遊船 2026 季為 5/9–10/18，業者只寫 2027 年見，新日期與票價未公布，旺季常賣完。島上露營須先在 Recreation.gov 取得許可（每晚 15 美元，另收 10 美元訂位費）。",
+    "url": "https://www.apostleisland.com/fares-schedules/"
+   },
+   "entrances": [
+    {
+     "name": "貝菲爾德 Bayfield",
+     "lat": 46.81098,
+     "lon": -90.81586,
+     "road": "WI-13",
+     "season": "全年；遊客中心約 5 月中至 9 月",
+     "note": "園區總部停車免費；遊船在鎮上碼頭搭"
+    },
+    {
+     "name": "邁爾斯海灘 Meyers Beach",
+     "lat": 46.88356,
+     "lon": -91.04898,
+     "road": "WI-13 / Meyers Road",
+     "season": "全年；冬季剷雪情況未載明",
+     "note": "車長上限 45 英尺（13.7 公尺），停車要付費"
+    },
+    {
+     "name": "小沙灣 Little Sand Bay",
+     "lat": 46.94649,
+     "lon": -90.88964,
+     "road": "Little Sand Bay Road",
+     "season": "遊客中心 2026 全年因碼頭整修關閉，2027 年未公布",
+     "note": "施工期間停車位減少"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "貝菲爾德碼頭 Bayfield City Dock",
+     "lat": 46.81071,
+     "lon": -90.81231,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "遊船與麥德林島渡輪都從鎮上出發"
+    },
+    {
+     "name": "邁爾斯海灘 Meyers Beach",
+     "lat": 46.88356,
+     "lon": -91.04898,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "階梯下到沙灘；車長上限 13.7 公尺"
+    },
+    {
+     "name": "本土海蝕洞步道 Lakeshore Trail Sea Caves",
+     "lat": 46.9005,
+     "lon": -91.015,
+     "reach": "walk",
+     "walk": "來回約 8 公里（單程 2.5 英里）",
+     "rv": "no",
+     "note": "從崖頂往下看洞穴；路滑陡，遠離崖邊",
+     "approx": "Mainland Sea Caves, Lakeshore Trail, Bayfield County, Wisconsin, USA"
+    },
+    {
+     "name": "魔鬼島海蝕洞 Devils Island Sea Caves",
+     "lat": 47.07152,
+     "lon": -90.72612,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "大環島遊船（約 89 公里）從水上看"
+    },
+    {
+     "name": "覆盆子島燈塔 Raspberry Island Lighthouse",
+     "lat": 46.97053,
+     "lon": -90.80497,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "大環島遊船航線會經過"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "distance_m": 46,
+     "distance_text": "50 碼（約 46 公尺）",
+     "note": "Stockton 島黑熊密度高，食物要收進防熊箱"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "海蝕洞划船意外",
+     "note": "曾有獨木舟死亡事故；只能用 16 英尺以上海洋獨木舟並穿防寒衣"
+    },
+    {
+     "name": "湖水極冷",
+     "note": "5–6 月水溫華氏 40 多度（約 4–9°C），很少超過 16°C"
+    },
+    {
+     "name": "突然的風暴",
+     "note": "湖面風浪可能突然變大，出航前看海洋預報"
+    },
+    {
+     "name": "冰面不穩",
+     "note": "冰洞沒有公告開放時不要走上冰面；電話 715-779-3398 轉 6"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Fees & Passes - Apostle Islands National Lakeshore",
+     "url": "https://www.nps.gov/apis/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Hiking in the Apostle Islands",
+     "url": "https://www.nps.gov/apis/planyourvisit/hiking.htm"
+    },
+    {
+     "title": "Mainland Caves - Winter",
+     "url": "https://www.nps.gov/apis/planyourvisit/mainland-caves-winter.htm"
+    },
+    {
+     "title": "Infrastructure Projects - Apostle Islands National Lakeshore",
+     "url": "https://www.nps.gov/apis/learn/infrastructure-projects.htm"
+    },
+    {
+     "title": "Meyers Beach",
+     "url": "https://www.nps.gov/places/meyers-beach.htm"
+    },
+    {
+     "title": "Apostle Islands Cruises Fares & Schedules",
+     "url": "https://www.apostleisland.com/fares-schedules/"
+    }
+   ]
+  },
+  "assateague": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "入園不用預約。開車上沙灘（OSV）要在 recreation.gov 買許可，110 美元；限四驅或全驅、2 軸、長 26 呎（約 7.9 公尺）以內，租車不行。",
+    "url": "https://www.nps.gov/asis/planyourvisit/osv.htm"
+   },
+   "entrances": [
+    {
+     "name": "馬里蘭入口 Maryland Entrance",
+     "lat": 38.24712,
+     "lon": -75.15607,
+     "road": "MD-611",
+     "season": "全年",
+     "note": "大洋城以南 8 英里（約 13 公里）"
+    },
+    {
+     "name": "維吉尼亞入口 Virginia Entrance",
+     "lat": 37.9188,
+     "lon": -75.3514,
+     "road": "VA-175",
+     "season": "全年，夜間關門",
+     "note": "整個維吉尼亞側禁寵物，留在車上也不行"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "沼澤生命步道 Life of the Marsh Trail",
+     "lat": 38.2085,
+     "lon": -75.156,
+     "reach": "walk",
+     "walk": "環線約 0.8 公里（0.5 英里）",
+     "rv": "unknown",
+     "note": "馬里蘭側，鹽沼步道",
+     "approx": "Life of the Marsh Trail, Assateague Island, Maryland, USA"
+    },
+    {
+     "name": "沙丘生命步道 Life of the Dunes Trail",
+     "lat": 38.199,
+     "lon": -75.156,
+     "reach": "walk",
+     "walk": "環線約 1.2 公里（0.75 英里）",
+     "rv": "unknown",
+     "note": "馬里蘭側，沙丘步道",
+     "approx": "Life of the Dunes Trail, Assateague Island, Maryland, USA"
+    },
+    {
+     "name": "林地步道 Woodland Trail",
+     "lat": 37.89704,
+     "lon": -75.37262,
+     "reach": "walk",
+     "walk": "環線約 2.4 公里（1.5 英里）",
+     "rv": "unknown",
+     "note": "觀景台可看圍欄內的小馬"
+    },
+    {
+     "name": "阿薩提格燈塔 Assateague Lighthouse",
+     "lat": 37.91118,
+     "lon": -75.35603,
+     "reach": "walk",
+     "walk": "環線約 0.4 公里（0.25 英里）",
+     "rv": "unknown",
+     "note": "142 呎（約 43 公尺）紅白燈塔"
+    },
+    {
+     "name": "野生動物環道 Wildlife Loop",
+     "lat": 37.9095,
+     "lon": -75.3505,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "下午 3 點到黃昏才准汽車進入"
+    },
+    {
+     "name": "維吉尼亞側海灘 Toms Cove Beach",
+     "lat": 37.89002,
+     "lon": -75.3449,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "Beach Road 盡頭，2027 年將北遷"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "野馬",
+     "distance_m": 12,
+     "distance_text": "40 呎（約 12 公尺）",
+     "note": "會踢會咬；餵食、給水、觸摸都違法"
+    },
+    {
+     "name": "海豹",
+     "distance_m": 46,
+     "distance_text": "150 呎（約 46 公尺）",
+     "note": "在沙灘休息時不要靠近"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "離岸流",
+     "note": "浪大流強；目前兩側沙灘都沒有救生員"
+    },
+    {
+     "name": "蚊蟲",
+     "note": "5–11 月蚊子與叮咬昆蟲很多"
+    },
+    {
+     "name": "蜱蟲",
+     "note": "會傳染萊姆病，走完步道檢查身體"
+    },
+    {
+     "name": "雷擊",
+     "note": "聽到雷聲就代表有閃電，立刻離開沙灘"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Operating Hours & Seasons - Assateague Island NS",
+     "url": "https://www.nps.gov/asis/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Fees & Passes - Assateague Island NS",
+     "url": "https://www.nps.gov/asis/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Safety - Assateague Island NS",
+     "url": "https://www.nps.gov/asis/planyourvisit/safety.htm"
+    },
+    {
+     "title": "Over Sand Vehicle Zone",
+     "url": "https://www.nps.gov/asis/planyourvisit/osv.htm"
+    },
+    {
+     "title": "Take a Hike!",
+     "url": "https://www.nps.gov/asis/planyourvisit/hiking.htm"
+    },
+    {
+     "title": "Beach Relocation - Chincoteague NWR (FWS)",
+     "url": "https://www.fws.gov/locations/chincoteague-national-wildlife-refuge/beach-relocation-and-habitat-restoration-projects"
+    },
+    {
+     "title": "Chincoteague NWR Fees (FWS)",
+     "url": "https://www.fws.gov/locations/chincoteague-national-wildlife-refuge/chincoteague-fees"
+    }
+   ]
+  },
+  "baxter": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "permit",
+    "note": "6–10 月把車停在 Roaring Brook、Abol、Katahdin Stream 登 Katahdin，要先買 Katahdin Trailhead Pass（每車 10 美元，不退）。4/1 起可訂整個夏天，網路、電話 207-723-5140 或現場，每人每月最多 2 張。當天 7:00 前要排進 Togue Pond Gate，過時作廢。前一晚住園內營地則不用。其他登山口先到先停。",
+    "url": "https://baxterstatepark.org/general-info/#reserve"
+   },
+   "entrances": [
+    {
+     "name": "托格池南門 Togue Pond Gate",
+     "lat": 45.82804,
+     "lon": -68.88988,
+     "road": "Baxter State Park Road",
+     "season": "約 5 月中到 12 月初，冬季不通車",
+     "note": "限高 9、寬 7、長 22 呎；拖車總長 44 呎（13.4 公尺）"
+    },
+    {
+     "name": "馬塔加蒙北門 Matagamon Gate",
+     "lat": 46.14,
+     "lon": -68.79,
+     "road": "Grand Lake Road",
+     "season": "約 5 月中到 12 月初，冬季不通車",
+     "note": "離 Patten 24 英里（39 公里），車輛限制相同",
+     "approx": "Matagamon Gate, Baxter State Park, Maine, USA"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "阿波爾池涵洞 Abol Pond Culverts",
+     "lat": 45.848,
+     "lon": -68.925,
+     "reach": "drive",
+     "rv": "no",
+     "note": "南門進來 2.5 英里（4 公里），看山",
+     "approx": "Abol Pond, Baxter State Park, Maine, USA"
+    },
+    {
+     "name": "樹樁池 Stump Pond",
+     "lat": 45.86,
+     "lon": -68.96,
+     "reach": "drive",
+     "rv": "no",
+     "note": "南門約 5 英里（8 公里），有觀景台",
+     "approx": "Stump Pond, Baxter State Park, Maine, USA"
+    },
+    {
+     "name": "黛西池 Daicey Pond",
+     "lat": 45.88176,
+     "lon": -69.02557,
+     "reach": "drive",
+     "rv": "no",
+     "note": "南門 17 公里，看 Katahdin"
+    },
+    {
+     "name": "沙溪池 Sandy Stream Pond",
+     "lat": 45.92615,
+     "lon": -68.85745,
+     "reach": "walk",
+     "walk": "單程約 0.8 公里",
+     "rv": "no",
+     "note": "找駝鹿；限停 3 小時的票在南門拿"
+    },
+    {
+     "name": "卡塔丁溪瀑布 Katahdin Stream Falls",
+     "lat": 45.896,
+     "lon": -68.982,
+     "reach": "walk",
+     "walk": "來回約 3.2 公里",
+     "rv": "no",
+     "note": "停車場常被登山客停滿",
+     "approx": "Katahdin Stream Falls, Baxter State Park, Maine, USA"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "駝鹿與黑熊",
+     "note": "園方未寫距離；鄰近國家紀念區要求 120 呎（37 公尺）"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "Katahdin 高山路線",
+     "note": "爬升約 4,000 呎（1,219 公尺），八成救援發生在下山"
+    },
+    {
+     "name": "離開步道",
+     "note": "超過 75% 的最嚴重事故從離開步道開始"
+    },
+    {
+     "name": "林線以上",
+     "note": "6 歲以下禁止上林線；每人都要帶手電筒"
+    },
+    {
+     "name": "生水",
+     "note": "園內沒有飲用水，溪水湖水都要先處理"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Wilderness Edge Campground",
+     "lat": 45.685,
+     "lon": -68.74,
+     "sites": 47,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "reserve": "官網或電話 207-447-8485；離公園約 15 分鐘，另有 64 個帳篷位",
+     "bookUrl": "https://www.wildernessedgecampground.com/",
+     "url": "https://www.wildernessedgecampground.com/",
+     "approx": "Wilderness Edge Campground, Millinocket, Maine, USA"
+    },
+    {
+     "name": "Big Moose Inn Cabins & Campground",
+     "lat": 45.723,
+     "lon": -68.82,
+     "sites": 47,
+     "rv": true,
+     "rvMaxM": 21.3,
+     "hookups": true,
+     "showers": true,
+     "season": "2027/5/27 開",
+     "reserve": "官網；只有 6 個水電營位，另有 35 個帳篷位、6 個棚屋；30 天內不退費",
+     "bookUrl": "https://bigmoosecabins.com/lodging/campground/",
+     "url": "https://bigmoosecabins.com/lodging/campground/",
+     "approx": "Big Moose Inn, Millinocket, Maine, USA"
+    },
+    {
+     "name": "Shin Pond Village",
+     "lat": 46.10716,
+     "lon": -68.56011,
+     "sites": 32,
+     "rv": true,
+     "hookups": true,
+     "reserve": "官網或電話 207-528-2900；25 個水電營位（30/50A），靠近北門",
+     "bookUrl": "https://www.shinpond.com/camping",
+     "url": "https://www.shinpond.com/camping"
+    },
+    {
+     "name": "Katahdin Stream Campground",
+     "lat": 45.88712,
+     "lon": -68.99882,
+     "sites": 22,
+     "season": "約 5/15–10/22",
+     "reserve": "4 個月前當日 6:00（美東）開放；棚屋與帳篷位每晚 38 美元；20:30 前入園",
+     "bookUrl": "https://reservation.baxterstatepark.org/",
+     "url": "https://baxterstatepark.org/camp-summer/"
+    },
+    {
+     "name": "South Branch Pond Campground",
+     "lat": 46.10897,
+     "lon": -68.89991,
+     "sites": 33,
+     "season": "約 5/15–10/15",
+     "reserve": "4 個月前當日 6:00（美東）開放；棚屋與帳篷位每晚 38 美元；從北門進",
+     "bookUrl": "https://reservation.baxterstatepark.org/",
+     "url": "https://baxterstatepark.org/camp-summer/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "General Info - Baxter State Park",
+     "url": "https://baxterstatepark.org/general-info/"
+    },
+    {
+     "title": "Baxter State Park Rules and Regulations",
+     "url": "https://baxterstatepark.org/wp-content/uploads/2024/03/Chapter-1-Rules-and-Regs-2024.docx.pdf"
+    },
+    {
+     "title": "Camping (summer) - Baxter State Park",
+     "url": "https://baxterstatepark.org/camp-summer/"
+    },
+    {
+     "title": "All Park roads are closed to vehicular traffic for the season (2026-12-09)",
+     "url": "https://baxterstatepark.org/2026/12/09/all-park-roads-are-closed-to-vehicular-traffic-for-the-season/"
+    },
+    {
+     "title": "Baxter State Park 2025 Annual Report (fee schedule)",
+     "url": "https://baxterstatepark.org/wp-content/uploads/2026/04/Annual-Report-2025-1.pdf"
+    },
+    {
+     "title": "Draft October 3, 2026 BSPA Meeting Minutes",
+     "url": "https://baxterstatepark.org/wp-content/uploads/2026/11/Draft-October-3-2026-BSPA-Meeting-Minutes.pdf"
+    }
+   ]
+  },
+  "bigsouthfork": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "白天玩、開車看觀景台、健行都不用預約。野外過夜要辦許可。從 Stearns 坐觀光火車到 Blue Heron 單程約 45 分鐘、停約 1 小時，向 Big South Fork Scenic Railway 訂（800-462-5664）；2027 年班表今天還查不到。",
+    "url": "https://www.nps.gov/biso/planyourvisit/fees.htm"
+   },
+   "entrances": [
+    {
+     "name": "東側入口 Oneida（TN-297 東）",
+     "lat": 36.4895,
+     "lon": -84.642,
+     "road": "TN-297",
+     "season": "全年",
+     "note": "超過 40 呎（12.2 公尺）的車走這邊；下峽谷仍有 13% 陡坡",
+     "approx": "East Rim Overlook Road, Oneida, Tennessee, USA"
+    },
+    {
+     "name": "西側入口 Jamestown（TN-297 西）",
+     "lat": 36.479,
+     "lon": -84.708,
+     "road": "TN-297",
+     "season": "全年",
+     "note": "髮夾彎多，大車不建議",
+     "approx": "Bandy Creek Road, Oneida, Tennessee, USA"
+    },
+    {
+     "name": "藍鷺入口 Blue Heron（KY 742）",
+     "lat": 36.67145,
+     "lon": -84.54777,
+     "road": "KY 742",
+     "season": "全年",
+     "note": "肯塔基側，下到礦村的坡同樣陡、彎同樣急"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "東緣觀景台 East Rim Overlook",
+     "lat": 36.46937,
+     "lon": -84.66199,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "停車後走 300 呎鋪面，輪椅可到"
+    },
+    {
+     "name": "革木渡口 Leatherwood Ford",
+     "lat": 36.4774,
+     "lon": -84.669,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "谷底河邊木棧道、舊低水橋",
+     "approx": "Leatherwood Ford, Big South Fork, Tennessee, USA"
+    },
+    {
+     "name": "惡魔跳觀景台 Devils Jump Overlook",
+     "lat": 36.67418,
+     "lon": -84.53702,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "KY 742 旁，短鋪面，輪椅可到"
+    },
+    {
+     "name": "藍鷺礦村 Blue Heron Mining Community",
+     "lat": 36.67145,
+     "lon": -84.54777,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "戶外礦村博物館，也可坐火車來"
+    },
+    {
+     "name": "雙拱 Twin Arches",
+     "lat": 36.5417,
+     "lon": -84.73567,
+     "reach": "walk",
+     "walk": "來回 2.3 公里",
+     "rv": "unknown",
+     "note": "約 1 小時，有很陡的階梯"
+    },
+    {
+     "name": "雅胡瀑布 Yahoo Falls",
+     "lat": 36.77209,
+     "lon": -84.51941,
+     "reach": "walk",
+     "walk": "環線 1.6 公里",
+     "rv": "unknown",
+     "note": "高 113 呎，乾季水量很小"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "distance_m": 46,
+     "distance_text": "50 碼（約 46 公尺）",
+     "note": "食物、鍋具、冰桶離開時都要收進車或防熊箱"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "陡坡與髮夾彎",
+     "note": "TN-297 約 5 英里（8 公里）坡度 13%，用低速檔"
+    },
+    {
+     "name": "河水暴漲",
+     "note": "河上沒有水壩調節，大雨後會淹；水下有石縫與暗流"
+    },
+    {
+     "name": "崖邊沒欄杆",
+     "note": "Sunset Overlook 完全沒有護欄，小孩和狗要看好"
+    },
+    {
+     "name": "毒蛇與蜱蟲",
+     "note": "有銅頭蝮和響尾蛇；蜱蟲會傳萊姆病"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Visitor Centers - Big South Fork NRRA",
+     "url": "https://www.nps.gov/biso/planyourvisit/visitorcenters.htm"
+    },
+    {
+     "title": "Directions - Big South Fork NRRA",
+     "url": "https://www.nps.gov/biso/planyourvisit/directions.htm"
+    },
+    {
+     "title": "Your Safety - Big South Fork NRRA",
+     "url": "https://www.nps.gov/biso/planyourvisit/safety.htm"
+    },
+    {
+     "title": "Food Storage - Big South Fork NRRA",
+     "url": "https://www.nps.gov/biso/planyourvisit/foodstorage.htm"
+    },
+    {
+     "title": "Tennessee Trails - Big South Fork NRRA",
+     "url": "https://www.nps.gov/biso/planyourvisit/tntrails.htm"
+    },
+    {
+     "title": "Kentucky Trails - Big South Fork NRRA",
+     "url": "https://www.nps.gov/biso/planyourvisit/kytrails.htm"
+    },
+    {
+     "title": "Big South Fork Scenic Railway",
+     "url": "https://bsfsry.com"
+    }
+   ]
+  },
+  "biscayne": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "入園不用預約。遊船由 Biscayne National Park Institute 經營，園方建議先訂（786-335-3644）；Heritage of Biscayne Cruise 9:30 與 13:30 出發，全程 3.5 小時，開船前 30 分鐘到遊客中心二樓商店報到。Adams Key 因火災自 2026-11-07 起連碼頭一起關閉，未公布重開日。",
+    "url": "https://www.nps.gov/bisc/planyourvisit/guidedtours.htm"
+   },
+   "entrances": [
+    {
+     "name": "但丁法賽爾遊客中心 Dante Fascell Visitor Center",
+     "lat": 25.46447,
+     "lon": -80.33476,
+     "road": "SW 328th Street (North Canal Drive)",
+     "season": "全年",
+     "note": "路肩與遊客中心前消防通道禁停，只能停畫線車位"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "康沃伊角 Convoy Point",
+     "lat": 25.464,
+     "lon": -80.3342,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "岸邊看比斯坎灣，有野餐桌",
+     "approx": "Convoy Point, Biscayne National Park, Florida, USA"
+    },
+    {
+     "name": "堤岸步道 Jetty Trail",
+     "lat": 25.4637,
+     "lon": -80.33,
+     "reach": "walk",
+     "walk": "來回約 0.8 公里（1/2 哩）",
+     "rv": "unknown",
+     "note": "木棧道沿海灣走，沿途有長椅",
+     "approx": "Convoy Point Jetty Trail, Biscayne National Park, Florida, USA"
+    },
+    {
+     "name": "博卡奇塔島 Boca Chita Key",
+     "lat": 25.52326,
+     "lon": -80.17436,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "65 呎燈塔，有人員才開放登頂"
+    },
+    {
+     "name": "艾略特島 Elliott Key",
+     "lat": 25.44214,
+     "lon": -80.1981,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "只能搭船到，有步道與營地"
+    },
+    {
+     "name": "高腳屋區 Stiltsville",
+     "lat": 25.653,
+     "lon": -80.174,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "海上高腳屋，搭遊船看",
+     "approx": "Stiltsville, Biscayne Bay, Florida, USA"
+    },
+    {
+     "name": "瓊斯潟湖 Jones Lagoon",
+     "lat": 25.3735,
+     "lon": -80.2408,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "禁動力船，跟導覽划槳進入",
+     "approx": "Jones Lagoon, Biscayne National Park, Florida, USA"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "營巢水鳥",
+     "distance_m": 91,
+     "distance_text": "300 呎（約 91 公尺）",
+     "note": "營巢島外 300 呎禁止任何船隻進入，獨木舟也算"
+    },
+    {
+     "name": "海牛",
+     "distance_m": 15,
+     "distance_text": "50 呎（約 15 公尺）",
+     "note": "佛州 FWC 對動力船的準則；牠有反應就是太近"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "蚊蟲",
+     "note": "島上全年有蚊子，天氣暖時更多，帶防蚊液"
+    },
+    {
+     "name": "島上沒有補給",
+     "note": "Boca Chita 島沒有飲水、電、水槽與淋浴，垃圾自行帶走"
+    },
+    {
+     "name": "禁止下水區",
+     "note": "Convoy Point 港內禁止游泳、涉水與浮潛"
+    },
+    {
+     "name": "航道標誌缺失",
+     "note": "園方提醒部分航標不見，自駕船要特別小心"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Operating Hours & Seasons (NPS)",
+     "url": "https://www.nps.gov/bisc/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Fees & Passes (NPS)",
+     "url": "https://www.nps.gov/bisc/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Guided Tours (NPS)",
+     "url": "https://www.nps.gov/bisc/planyourvisit/guidedtours.htm"
+    },
+    {
+     "title": "Superintendent's Compendium (NPS)",
+     "url": "https://www.nps.gov/bisc/learn/management/superintendents-compendium.htm"
+    },
+    {
+     "title": "Boca Chita Key (NPS)",
+     "url": "https://www.nps.gov/bisc/planyourvisit/bocachita.htm"
+    },
+    {
+     "title": "Heritage of Biscayne Cruise (Biscayne National Park Institute)",
+     "url": "https://www.biscaynenationalparkinstitute.org/heritage-of-biscayne-cruise/"
+    },
+    {
+     "title": "FWC: Information for Boaters (search summary)",
+     "url": "https://myfwc.com/education/wildlife/manatee/for-boaters/"
+    }
+   ]
+  },
+  "blackwater": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "seasonal",
+    "note": "州立公園全年可進。Dolly Sods 林道約 1/1 到 4 月中關閉，Bear Rocks 這時開車到不了。",
+    "url": "https://monforesttowns.org/places/bear-rocks-and-allegheny-front-preserve/"
+   },
+   "entrances": [
+    {
+     "name": "黑水瀑布入口 Blackwater Falls Road",
+     "lat": 39.1245,
+     "lon": -79.466,
+     "road": "WV-32",
+     "season": "全年",
+     "approx": "Blackwater Falls State Park, Davis, West Virginia, USA"
+    },
+    {
+     "name": "迦南谷 Canaan Valley Resort",
+     "lat": 39.02686,
+     "lon": -79.46524,
+     "road": "WV-32",
+     "season": "全年"
+    },
+    {
+     "name": "多利草原東側 Jordan Run Road",
+     "lat": 38.985,
+     "lon": -79.235,
+     "road": "WV-28",
+     "season": "約 1 月到 4 月中封閉",
+     "note": "FR 19 整修期間上 Dolly Sods 走這側",
+     "approx": "Jordan Run Road, Grant County, West Virginia, USA"
+    },
+    {
+     "name": "塞內卡岩 Seneca Rocks",
+     "lat": 38.83379,
+     "lon": -79.37435,
+     "road": "US-33",
+     "season": "全年；遊客中心季節開放"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "黑水瀑布木棧道 Blackwater Falls Boardwalk",
+     "lat": 39.11351,
+     "lon": -79.48301,
+     "reach": "walk",
+     "walk": "來回約 0.8 公里（0.5 英里）",
+     "rv": "unknown",
+     "note": "下 200 多階到瀑布旁觀景台"
+    },
+    {
+     "name": "緩坡步道觀景台 Gentle Trail Overlook",
+     "lat": 39.11333,
+     "lon": -79.48044,
+     "reach": "walk",
+     "walk": "來回約 0.8 公里（0.5 英里）",
+     "rv": "unknown",
+     "note": "鋪面平緩，從上方看瀑布"
+    },
+    {
+     "name": "林迪角 Lindy Point",
+     "lat": 39.10019,
+     "lon": -79.53158,
+     "reach": "walk",
+     "walk": "來回約 1 公里（0.6 英里）",
+     "rv": "unknown",
+     "note": "俯瞰黑水峽谷，停車場很小"
+    },
+    {
+     "name": "熊岩 Bear Rocks",
+     "lat": 39.06598,
+     "lon": -79.3016,
+     "reach": "walk",
+     "walk": "環線約 1.2 公里（0.75 英里）",
+     "rv": "unknown",
+     "light": "sunrise",
+     "note": "砂岩平台，日出日落都有名"
+    },
+    {
+     "name": "塞內卡岩遊客中心 Seneca Rocks Discovery Center",
+     "lat": 38.83379,
+     "lon": -79.37435,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "展示地質與攀岩史，石壁高 900 呎"
+    },
+    {
+     "name": "塞內卡岩步道 Seneca Rocks Trail",
+     "lat": 38.83879,
+     "lon": -79.36585,
+     "reach": "walk",
+     "walk": "來回約 5.8 公里（3.6 英里）",
+     "rv": "unknown",
+     "note": "爬升約 274 公尺到觀景平台"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "note": "州政府只寫不可靠近、不可餵；食物鎖車內或防熊箱"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "懸崖",
+     "note": "熊岩步道旁是陡崖，沒有把握別走到邊緣"
+    },
+    {
+     "name": "天氣驟變",
+     "note": "海拔 4,000 呎（約 1,219 公尺），夏天也會起濃霧、冷雨"
+    },
+    {
+     "name": "沒有手機訊號",
+     "note": "Dolly Sods 步道標示少，先下載地圖"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Canaan Valley Resort Campground",
+     "lat": 39.02686,
+     "lon": -79.46524,
+     "sites": 59,
+     "rv": true,
+     "rvMaxM": 25.9,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "春到秋，看天氣；10 月到 4 月停水",
+     "reserve": "線上訂位，訂位時全額付款；各營位車長上限 15–85 呎不等，要逐格看",
+     "bookUrl": "https://www.canaanresort.com/stay/camping",
+     "url": "https://wvstateparks.com/parks/canaan-valley-resort-state-park/lodging/camping-at-canaan-valley-resort-state-park/"
+    },
+    {
+     "name": "Blackwater Falls State Park Campground",
+     "lat": 39.11624,
+     "lon": -79.48928,
+     "sites": 65,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "1–30 號全年（11 月到 3 月設施受限）；31–65 號 4/1–10/31",
+     "reserve": "線上隨時可訂；週五、週六至少連訂 2 晚；只有電力",
+     "bookUrl": "https://wvstateparks.com/parks/blackwater-falls-state-park/lodging/camping-at-blackwater-falls/",
+     "url": "https://wvstateparks.com/parks/blackwater-falls-state-park/lodging/camping-at-blackwater-falls/"
+    },
+    {
+     "name": "Seneca Shadows Campground",
+     "lat": 38.82822,
+     "lon": -79.38484,
+     "sites": 81,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "約 4/10–10/31",
+     "reserve": "C 區 13 個營位有電；部分先到先得，能否線上訂位出發前查",
+     "bookUrl": "https://www.recreation.gov/camping/campgrounds/232095",
+     "url": "https://www.recreation.gov/camping/campgrounds/232095"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Blackwater Falls State Park",
+     "url": "https://wvstateparks.com/parks/blackwater-falls-state-park/"
+    },
+    {
+     "title": "Blackwater Falls State Park Trails",
+     "url": "https://wvstateparks.com/parks/blackwater-falls-state-park/trails/"
+    },
+    {
+     "title": "Camping at Blackwater Falls",
+     "url": "https://wvstateparks.com/parks/blackwater-falls-state-park/lodging/camping-at-blackwater-falls/"
+    },
+    {
+     "title": "Camping - Canaan Valley Resort",
+     "url": "https://www.canaanresort.com/stay/camping"
+    },
+    {
+     "title": "Bear Rocks and Allegheny Front Preserve - Mon Forest Towns",
+     "url": "https://monforesttowns.org/places/bear-rocks-and-allegheny-front-preserve/"
+    },
+    {
+     "title": "Major access road to Dolly Sods closing for repairs - WV Explorer",
+     "url": "https://wvexplorer.com/major-access-road-to-dolly-sods-closing-for-repairs/"
+    },
+    {
+     "title": "Seneca Shadows - Recreation.gov",
+     "url": "https://www.recreation.gov/camping/campgrounds/232095"
+    },
+    {
+     "title": "BearWise tips - WVDNR",
+     "url": "https://wvdnr.gov/bearwise-tips/"
+    },
+    {
+     "title": "State Park Fees 2026",
+     "url": "https://www.americasstateparks.org/state-park-fees-study/"
+    }
+   ]
+  },
+  "bruce": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "timed",
+    "note": "石窟停車 5/1–10/31 分 6 個 4 小時時段（8、9、12、13、16、17 時起）；Halfway Log Dump 6/19–9/7（2026 日期）6 小時；2027 年訂位 2/3 美東時間 8 時開放。持 Discovery Pass 可當日到營地辦公室退停車與入園費。",
+    "url": "https://parks.canada.ca/pn-np/on/bruce/activ/emplacements-locations/parking"
+   },
+   "entrances": [
+    {
+     "name": "賽普勒斯湖路入口 Cyprus Lake Road",
+     "lat": 45.22552,
+     "lon": -81.52478,
+     "road": "Cyprus Lake Road（接 Hwy 6）",
+     "season": "5/1–10/31 憑預約進入；冬季只留走入式營位",
+     "note": "石窟與露營地都由此進；路上禁止步行與接駁下客"
+    },
+    {
+     "name": "托伯莫里遊客中心 Tobermory Visitor Centre",
+     "lat": 45.25741,
+     "lon": -81.65563,
+     "road": "Chi sin tib dek Road（接 Hwy 6）",
+     "season": "全年（12/24–26、1/1 休）",
+     "note": "停車先到先停，清早就滿；不能通往石窟"
+    },
+    {
+     "name": "艾米特湖路入口 Emmett Lake Road",
+     "lat": 45.2095,
+     "lon": -81.469,
+     "road": "Emmett Lake Road",
+     "season": "冬季不養護，有積雪不要開進去",
+     "note": "約 8 公里彎曲碎石路，到 Halfway Log Dump",
+     "approx": "Halfway Log Dump parking, Emmett Lake Road, Ontario, Canada"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "石窟 The Grotto",
+     "lat": 45.2452,
+     "lon": -81.52419,
+     "reach": "walk",
+     "walk": "來回約 2 公里（單程約 1 公里）",
+     "rv": "unknown",
+     "note": "海蝕洞與藍水，須先訂停車"
+    },
+    {
+     "name": "印地安角灣 Indian Head Cove",
+     "lat": 45.2453,
+     "lon": -81.52294,
+     "reach": "walk",
+     "walk": "與石窟同一趟，來回約 1 小時",
+     "rv": "unknown",
+     "note": "礫石海灣，與石窟同一停車時段"
+    },
+    {
+     "name": "小鄧克斯灣觀景台 Little Dunks Bay Lookout",
+     "lat": 45.2579,
+     "lon": -81.64268,
+     "reach": "walk",
+     "walk": "來回 1.6 公里（單程 0.8 公里）",
+     "rv": "unknown",
+     "note": "好走，從遊客中心出發"
+    },
+    {
+     "name": "唱沙海灘 Singing Sands",
+     "lat": 45.19139,
+     "lon": -81.57756,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "淺灘沙岸，車位清早就滿"
+    },
+    {
+     "name": "半途木場海岸 Halfway Log Dump",
+     "lat": 45.219,
+     "lon": -81.456,
+     "reach": "walk",
+     "walk": "來回約 2 公里（單程約 1 公里）",
+     "rv": "unknown",
+     "note": "礫石灘與崖岸，旺季須預約",
+     "approx": "Halfway Log Dump, Bruce Peninsula National Park, Ontario, Canada"
+    },
+    {
+     "name": "花瓶島 Flowerpot Island",
+     "lat": 45.30071,
+     "lon": -81.62595,
+     "reach": "shuttle",
+     "rv": "unknown",
+     "note": "搭民營船，看花瓶狀岩柱"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "distance_m": 100,
+     "distance_text": "100 公尺（約 10 輛公車）",
+     "note": "加拿大公園署全國規定；園區頁沒有另訂距離。"
+    },
+    {
+     "name": "東部侏響尾蛇 Massasauga",
+     "note": "安大略唯一毒蛇，早春到晚秋活動；牠會躲會退，聽到響尾聲就停下離開。"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "冷水與大浪",
+     "note": "夏天水也冷，浪會把人打上岩石；沒有救生員，救援可能要一小時以上。"
+    },
+    {
+     "name": "崖岸長程步道",
+     "note": "Halfway 到石窟 9.5 公里，來回至少 8 小時，屬困難路線。"
+    },
+    {
+     "name": "有毒植物",
+     "note": "6 號公路沿線有野生防風草與大豬草，汁液別碰皮膚。"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Cyprus Lake Campground",
+     "lat": 45.22552,
+     "lon": -81.52478,
+     "sites": 232,
+     "rv": true,
+     "rvMaxM": 8,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "5/1–10/31 可開車進入；冬季只有走入式帳篷位",
+     "reserve": "2027 年訂位 2/3 美東時間 8 時開放；27 呎（8 公尺）以下只限特定營位",
+     "bookUrl": "https://reservation.pc.gc.ca",
+     "url": "https://parks.canada.ca/pn-np/on/bruce/activ/camping/cyprus"
+    },
+    {
+     "name": "Tobermory Village Campground & Cabins",
+     "lat": 45.23184,
+     "lon": -81.64452,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "season": "2026 年 5/8–10/12；2027 未公布",
+     "reserve": "電話 519-596-2689 或官網",
+     "bookUrl": "https://www.tobermoryvillagecamp.com/",
+     "url": "https://www.tobermoryvillagecamp.com/rates",
+     "unread": true
+    },
+    {
+     "name": "Happy Hearts Park",
+     "lat": 45.23519,
+     "lon": -81.65598,
+     "rv": true,
+     "hookups": true,
+     "season": "5/1–10/16（名錄資料）",
+     "reserve": "向營地訂位",
+     "url": "https://www.goodsam.com/campgrounds-rv-parks/ontario/tobermory/happy-hearts-park-820003822",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Planning your trip to the Grotto & Cyprus Lake area (Parks Canada)",
+     "url": "https://parks.canada.ca/pn-np/on/bruce/activ/emplacements-locations/parking"
+    },
+    {
+     "title": "Hours of operation - Bruce Peninsula",
+     "url": "https://parks.canada.ca/pn-np/on/bruce/visit/heures-hours"
+    },
+    {
+     "title": "Fees - Bruce Peninsula",
+     "url": "https://parks.canada.ca/pn-np/on/bruce/visit/tarifs-fees"
+    },
+    {
+     "title": "Cyprus Lake Campground",
+     "url": "https://parks.canada.ca/pn-np/on/bruce/activ/camping/cyprus"
+    },
+    {
+     "title": "Fathom Five National Marine Park",
+     "url": "https://parks.canada.ca/amnc-nmca/on/fathomfive"
+    },
+    {
+     "title": "2027 reservation launch dates (Parks Canada)",
+     "url": "https://parks.canada.ca/voyage-travel/reserve"
+    },
+    {
+     "title": "Top tips to respect wildlife (Parks Canada)",
+     "url": "https://parks.canada.ca/voyage-travel/conseils-tips/faune-wildlife"
+    },
+    {
+     "title": "parks.canada.ca",
+     "url": "https://parks.canada.ca/pn-np/on/bruce/securite-safety/bulletins/45E7A550-8723-497B-BECC-8C42E4ADDE05"
+    }
+   ]
+  },
+  "canaveral": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "不需預約。發射前 30 分鐘封閉南區入口到 1 號停車場的路，NASA 可不預告就關閉整個南區；2026 年 Artemis II 期間關了好幾天。南區 Eddy Creek 以北的路、8–13 號停車場與海灘自 2026-10-25 起因積沙積水關閉，未公布重開日。",
+    "url": "https://www.nps.gov/cana/planyourvisit/rocket-launch-viewing.htm"
+   },
+   "entrances": [
+    {
+     "name": "南口 普拉亞林達 Playalinda District",
+     "lat": 28.645,
+     "lon": -80.6834,
+     "road": "SR-406 / SR-402",
+     "season": "全年；發射日會封閉",
+     "note": "RV 車位有限，園內不能過夜",
+     "approx": "Playalinda Beach Road entrance station, Titusville, Florida, USA"
+    },
+    {
+     "name": "北口 阿波羅海灘 Apollo District",
+     "lat": 28.9368,
+     "lon": -80.8302,
+     "road": "SR-A1A",
+     "season": "全年",
+     "note": "RV 車位有限，園內不能過夜",
+     "approx": "Apollo Beach entrance, Canaveral National Seashore, New Smyrna Beach, Florida, USA"
+    },
+    {
+     "name": "梅里特島保護區西口 Merritt Island NWR",
+     "lat": 28.64,
+     "lon": -80.779,
+     "road": "SR-406",
+     "season": "全年日出到日落；遊客中心週二到週六 8:30–16:00",
+     "note": "Black Point 車道禁止超過 29 呎（8.8 公尺）的車",
+     "approx": "Max Brewer Memorial Parkway, Titusville, Florida, USA"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "黑點野生動物車道 Black Point Wildlife Drive",
+     "lat": 28.6586,
+     "lon": -80.7547,
+     "reach": "drive",
+     "rv": "no",
+     "note": "7 哩單行賞鳥車道，限長 29 呎",
+     "approx": "Black Point Wildlife Drive, Merritt Island, Florida, USA"
+    },
+    {
+     "name": "霍洛弗運河海牛觀景台 Haulover Canal",
+     "lat": 28.7369,
+     "lon": -80.7545,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "SR-3 路旁，看海牛",
+     "approx": "Haulover Canal Manatee Observation Area, Merritt Island, Florida, USA"
+    },
+    {
+     "name": "普拉亞林達海灘 Playalinda Beach",
+     "lat": 28.6569,
+     "lon": -80.6335,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "2 號停車場列 3 個大型車位",
+     "approx": "Playalinda Beach, Titusville, Florida, USA"
+    },
+    {
+     "name": "艾迪溪 Eddy Creek",
+     "lat": 28.676,
+     "lon": -80.647,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "目前南區能開到的最北點",
+     "approx": "Eddy Creek, Canaveral National Seashore, Florida, USA"
+    },
+    {
+     "name": "龜丘 Turtle Mound",
+     "lat": 28.93082,
+     "lon": -80.827,
+     "reach": "walk",
+     "rv": "unknown",
+     "note": "木棧道上 35 呎貝塚，看海與潟湖"
+    },
+    {
+     "name": "阿波羅海灘 Apollo Beach",
+     "lat": 28.8989,
+     "lon": -80.80289,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "北區五個停車場都有木棧道下海灘"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "短吻鱷",
+     "note": "Black Point 沿線常見，禁止餵食、引誘或驚擾"
+    },
+    {
+     "name": "海牛",
+     "distance_m": 15,
+     "distance_text": "50 呎（約 15 公尺）",
+     "note": "佛州 FWC 對動力船的準則；禁止餵食與給水"
+    },
+    {
+     "name": "海龜",
+     "note": "4 到 10 月上岸產卵，夜間只能參加巡守員帶隊的導覽"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "離岸流",
+     "note": "浪大時常見，園方公告提醒；海灘平常沒有救生員"
+    },
+    {
+     "name": "水母與僧帽水母",
+     "note": "園方列為海灘常見危險，看到不要碰"
+    },
+    {
+     "name": "雷雨與高溫",
+     "note": "聽到雷聲立刻離開海灘；沿線沒有商店，水要自備"
+    },
+    {
+     "name": "發射封路",
+     "note": "1 號停車場往南 1/4 哩（0.4 公里）到太空中心邊界的海灘也關"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Current Conditions (NPS)",
+     "url": "https://www.nps.gov/cana/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "Fees & Passes (NPS)",
+     "url": "https://www.nps.gov/cana/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Directions (NPS)",
+     "url": "https://www.nps.gov/cana/planyourvisit/directions.htm"
+    },
+    {
+     "title": "Rocket Launch Viewing (NPS)",
+     "url": "https://www.nps.gov/cana/planyourvisit/rocket-launch-viewing.htm"
+    },
+    {
+     "title": "Frequently Asked Questions (NPS)",
+     "url": "https://www.nps.gov/cana/faqs.htm"
+    },
+    {
+     "title": "Superintendent's Compendium (NPS)",
+     "url": "https://www.nps.gov/cana/learn/management/superintendent-s-compendium.htm"
+    },
+    {
+     "title": "Merritt Island NWR (FWS)",
+     "url": "https://www.fws.gov/locations/merritt-island-national-wildlife-refuge"
+    },
+    {
+     "title": "Black Point auto tour (FWS)",
+     "url": "https://www.fws.gov/locations/merritt-island-national-wildlife-refuge/auto-tour"
+    },
+    {
+     "title": "Black Point Wildlife Drive brochure 2019 (FWS)",
+     "url": "https://npshistory.com/brochures/nwr/merritt-island-black-point-drive-2019.pdf"
+    }
+   ]
+  },
+  "capecod": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "不需預約入園。六處海灘約 5 月下旬到 9 月中收費；2027 年免費日為 2/15、6/14、8/25、10/27、11/11。Marconi、Head of the Meadow 停車場禁停 RV，Nauset Light 停車場與 Fort Hill 限長 20 呎（6.1 公尺）。Highland Light 2027 年春季重開。",
+    "url": "https://www.nps.gov/caco/planyourvisit/conditions.htm"
+   },
+   "entrances": [
+    {
+     "name": "鹽池遊客中心 Salt Pond Visitor Center",
+     "lat": 41.83724,
+     "lon": -69.97279,
+     "road": "US-6",
+     "season": "全年"
+    },
+    {
+     "name": "馬可尼海灘入口 Marconi Beach",
+     "lat": 41.89111,
+     "lon": -69.96277,
+     "road": "US-6 / Marconi Beach Road",
+     "season": "全年，春末到初秋收費",
+     "note": "海灘停車場禁停 RV 與巴士"
+    },
+    {
+     "name": "省地遊客中心 Province Lands Visitor Center",
+     "lat": 42.07405,
+     "lon": -70.20527,
+     "road": "US-6 / Race Point Road",
+     "season": "室內約 5 月到 10 月開放；戶外露台全年可上（視天氣）"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "堡壘丘 Fort Hill",
+     "lat": 41.81818,
+     "lon": -69.96205,
+     "reach": "drive",
+     "rv": "no",
+     "note": "看鹽沼與海；車長限 20 呎（6.1 公尺）"
+    },
+    {
+     "name": "海岸防衛隊海灘 Coast Guard Beach",
+     "lat": 41.8433,
+     "lon": -69.94826,
+     "reach": "shuttle",
+     "rv": "unknown",
+     "light": "sunrise",
+     "note": "夏季停 Little Creek 搭接駁"
+    },
+    {
+     "name": "瑙塞特燈塔海灘 Nauset Light Beach",
+     "lat": 41.85905,
+     "lon": -69.95117,
+     "reach": "drive",
+     "rv": "no",
+     "light": "sunrise",
+     "note": "車長限 20 呎（6.1 公尺），很早停滿"
+    },
+    {
+     "name": "高地燈塔 Highland Light",
+     "lat": 42.03921,
+     "lon": -70.06211,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "入塔參觀需 48 吋（122 公分）高"
+    },
+    {
+     "name": "競賽角海灘 Race Point Beach",
+     "lat": 42.06631,
+     "lon": -70.24471,
+     "reach": "drive",
+     "rv": "unknown",
+     "light": "sunset",
+     "note": "停車場大，日出日落都能看"
+    },
+    {
+     "name": "鯡魚灣海灘 Herring Cove Beach",
+     "lat": 42.04753,
+     "lon": -70.22029,
+     "reach": "drive",
+     "rv": "unknown",
+     "light": "sunset",
+     "note": "看日落，浪較小，停車場大"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "海豹與其他野生動物",
+     "distance_m": 46,
+     "distance_text": "150 呎（約 46 公尺）",
+     "note": "有海豹的水域可能有鯊魚，離遠一點"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "鯊魚",
+     "note": "會到水深 3 呎（0.9 公尺）處獵海豹，待在岸邊"
+    },
+    {
+     "name": "離岸流",
+     "note": "救生員只在 6 月下旬到 9 月初值勤，其他時間沒人看守"
+    },
+    {
+     "name": "陡階與沙崖",
+     "note": "Marconi 樓梯陡；Nauset Light 步道坡度 11%"
+    },
+    {
+     "name": "蜱蟲與毒漆藤",
+     "note": "走步道後檢查身體，不要碰路邊植物"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cape Cod National Seashore 2026 Visitor Guide (NPS)",
+     "url": "https://home.nps.gov/caco/learn/news/upload/2026_VISITOR_GUIDE_508.pdf"
+    },
+    {
+     "title": "Fees & Passes (NPS)",
+     "url": "https://www.nps.gov/caco/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Current Conditions, updated 2026-12-04 (NPS)",
+     "url": "https://www.nps.gov/caco/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "Coast Guard Beach - Eastham (NPS)",
+     "url": "https://www.nps.gov/caco/planyourvisit/coast-guard-beach-eastham.htm"
+    },
+    {
+     "title": "Proposed Work: Cape Cod Bridges Program (MassDOT)",
+     "url": "https://www.mass.gov/info-details/proposed-work-cape-cod-bridges-program"
+    }
+   ]
+  },
+  "cumberlandgap": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "入園、開車上山、健行都不用預約。Gap Cave 導覽 5–8 月辦，每團 20 人、2 小時、走 1.5 英里（2.4 公里）、183 階，滿 5 歲才能參加；可提前一個月用電話 606-248-2817 或現場訂，最晚前一天中午。2027 年日期還沒公布。",
+    "url": "https://www.nps.gov/cuga/planyourvisit/gap-cave-tours.htm"
+   },
+   "entrances": [
+    {
+     "name": "遊客中心入口 Visitor Center（US-25E）",
+     "lat": 36.6026,
+     "lon": -83.6954,
+     "road": "US-25E",
+     "season": "全年",
+     "note": "RV 可走坎伯蘭隧道，先關瓦斯；寬過 8 呎 6 吋（2.59 公尺）要有人引導",
+     "approx": "Cumberland Gap National Historical Park Visitor Center, Middlesboro, Kentucky, USA"
+    },
+    {
+     "name": "荒野路入口 Wilderness Road（US-58）",
+     "lat": 36.60272,
+     "lon": -83.63098,
+     "road": "US-58",
+     "season": "全年；營地部分區段冬天關",
+     "note": "維吉尼亞州側，離遊客中心 3 英里（4.8 公里）"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "尖峰觀景台 Pinnacle Overlook",
+     "lat": 36.60528,
+     "lon": -83.66716,
+     "reach": "drive",
+     "rv": "no",
+     "light": "sunrise",
+     "note": "海拔 2,440 呎，停車後走一小段鋪面路"
+    },
+    {
+     "name": "鮑威爾谷觀景台 Powell Valley Overlook",
+     "lat": 36.6075,
+     "lon": -83.668,
+     "reach": "drive",
+     "rv": "no",
+     "note": "同一個停車場，步道窄、有階梯",
+     "approx": "Powell Valley Overlook, Cumberland Gap National Historical Park, USA"
+    },
+    {
+     "name": "鐵爐遺址 Iron Furnace",
+     "lat": 36.6013,
+     "lon": -83.669,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "1819 年煉鐵爐，輪椅可到",
+     "approx": "Iron Furnace, Cumberland Gap, Tennessee, USA"
+    },
+    {
+     "name": "三州峰 Tri-State Peak",
+     "lat": 36.60136,
+     "lon": -83.67525,
+     "reach": "walk",
+     "walk": "來回 3.9 公里",
+     "rv": "unknown",
+     "note": "肯塔基、田納西、維吉尼亞交界"
+    },
+    {
+     "name": "白岩 White Rocks",
+     "lat": 36.66703,
+     "lon": -83.44199,
+     "reach": "walk",
+     "walk": "來回 8 公里",
+     "rv": "unknown",
+     "note": "從 Civic Park 上，路很陡"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "distance_m": 46,
+     "distance_text": "50 碼（150 呎，約 46 公尺）",
+     "note": "50 碼內停留、觀看、拍照都違規；熊靠近時人要退開"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "窄路與髮夾彎",
+     "note": "Pinnacle Road 很窄、彎很急，限速 20 英里（32 公里）"
+    },
+    {
+     "name": "冬天封路",
+     "note": "天候不好 Pinnacle Road 會臨時關，出發前先打電話"
+    },
+    {
+     "name": "毒蛇",
+     "note": "有銅頭蝮和木紋響尾蛇，手腳別伸進石縫"
+    },
+    {
+     "name": "蜱蟲與毒漆藤",
+     "note": "走步道穿長褲，回車上檢查身體"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Operating Hours - Cumberland Gap National Historical Park",
+     "url": "https://www.nps.gov/cuga/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Superintendent's Compendium - Cumberland Gap",
+     "url": "https://www.nps.gov/cuga/learn/management/compendium.htm"
+    },
+    {
+     "title": "Traffic & Travel Tips - Cumberland Gap",
+     "url": "https://www.nps.gov/cuga/planyourvisit/trafficandtraveltips.htm"
+    },
+    {
+     "title": "Overlooks - Cumberland Gap",
+     "url": "https://www.nps.gov/cuga/planyourvisit/overlooks.htm"
+    },
+    {
+     "title": "Hiking - Cumberland Gap",
+     "url": "https://www.nps.gov/cuga/planyourvisit/hiking.htm"
+    },
+    {
+     "title": "Gap Cave Tours - Cumberland Gap",
+     "url": "https://www.nps.gov/cuga/planyourvisit/gap-cave-tours.htm"
+    }
+   ]
+  },
+  "cumberlandisland": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "timed",
+    "note": "渡輪位子有限，園方強烈建議先訂：最早 6 個月前，網路或 877-860-6787。開船 9:00、11:45；回程 16:45，3/1–9/30 週一到週六多一班 14:45。12/1–2/28 週二、週三停航。來回含稅前成人 44、62 歲以上 42、6–15 歲 34 美元，5 歲以下免費，腳踏車 10 美元。提前 60 分鐘報到。10 天前可退，扣 20%。車、獨木舟、寵物都不能上船。",
+    "url": "https://www.cumberlandislandferry.com/ferry-schedule/"
+   },
+   "entrances": [
+    {
+     "name": "聖瑪麗斯渡輪碼頭 St. Marys Ferry Dock",
+     "lat": 30.72015,
+     "lon": -81.54923,
+     "road": "GA-40",
+     "season": "渡輪 3/1–11/30 每天；12–2 月週二、三停",
+     "note": "免費停車場在西邊一個街區；RV、大車停 Seagrove Street"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "鄧傑內斯廢墟 Dungeness Ruins",
+     "lat": 30.7475,
+     "lon": -81.4725,
+     "reach": "walk",
+     "walk": "來回 3.2 公里",
+     "rv": "no",
+     "note": "卡內基家豪宅廢墟，常見野馬",
+     "approx": "Dungeness Ruins, Cumberland Island, Georgia, USA"
+    },
+    {
+     "name": "冰屋博物館 Ice House Museum",
+     "lat": 30.75438,
+     "lon": -81.47337,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "Dungeness 碼頭旁，9:45–16:30"
+    },
+    {
+     "name": "海營碼頭 Sea Camp Dock",
+     "lat": 30.76422,
+     "lon": -81.47067,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "渡輪第二站，有巡守站，往海灘走"
+    },
+    {
+     "name": "海營海灘 Sea Camp Beach",
+     "lat": 30.76428,
+     "lon": -81.46236,
+     "reach": "walk",
+     "rv": "no",
+     "note": "全島 18 英里沙灘，沒有開發"
+    },
+    {
+     "name": "李園莊園 Plum Orchard Mansion",
+     "lat": 30.85613,
+     "lon": -81.46528,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "離碼頭 7 英里，搭導覽車或騎車"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "野馬",
+     "distance_m": 15,
+     "distance_text": "至少 50 呎（約 15 公尺）",
+     "note": "不要摸、不要餵；一日遊多在 Dungeness 廢墟看到"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "沒有救生員",
+     "note": "可以下水，但全島沒有救生員，自負風險"
+    },
+    {
+     "name": "蚊子、小黑蚊、蜱蟲",
+     "note": "一定要帶防蟲液，走完檢查身體"
+    },
+    {
+     "name": "雷雨與高溫",
+     "note": "午後可能有雷雨，看到閃電或聽到雷聲就找遮蔽"
+    },
+    {
+     "name": "錯過末班船",
+     "note": "16:45 是最後一班，提前 15 分鐘到島上碼頭"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Ferry Schedule - Cumberland Island Ferry",
+     "url": "https://www.cumberlandislandferry.com/ferry-schedule/"
+    },
+    {
+     "title": "Fees & Passes - Cumberland Island National Seashore",
+     "url": "https://www.nps.gov/cuis/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Directions - Cumberland Island National Seashore",
+     "url": "https://www.nps.gov/cuis/planyourvisit/directions.htm"
+    },
+    {
+     "title": "Be Ready - Cumberland Island National Seashore",
+     "url": "https://www.nps.gov/cuis/planyourvisit/be-ready.htm"
+    },
+    {
+     "title": "FAQs - Cumberland Island National Seashore",
+     "url": "https://www.nps.gov/cuis/faqs.htm"
+    },
+    {
+     "title": "Managed Hunts - Cumberland Island National Seashore",
+     "url": "https://www.nps.gov/cuis/planyourvisit/managed-hunts.htm"
+    },
+    {
+     "title": "New Visitor Use Management Plan - Cumberland Island National Seashore",
+     "url": "https://www.nps.gov/cuis/learn/news/cumberland-island-national-seashore-finalizes-new-comprehensive-visitor-use-management-plan.htm"
+    }
+   ]
+  },
+  "delawaregap": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "入園不用預約。1/2 或第一場大雪起，部分停車場與道路封閉；多數 4/15 重開，其餘 5 月。",
+    "url": "https://www.nps.gov/dewa/learn/news/winterservices2026.htm"
+   },
+   "entrances": [
+    {
+     "name": "基塔廷尼角 Kittatinny Point",
+     "lat": 40.9702,
+     "lon": -75.1282,
+     "road": "I-80",
+     "season": "全年",
+     "note": "紐澤西側南端，往 Old Mine Road"
+    },
+    {
+     "name": "布什基爾 Bushkill",
+     "lat": 41.09343,
+     "lon": -75.00184,
+     "road": "US-209",
+     "season": "全年",
+     "note": "Bushkill Falls Road 到 US-206 之間禁商用車"
+    },
+    {
+     "name": "米爾福德 Milford",
+     "lat": 41.31044,
+     "lon": -74.79553,
+     "road": "US-209",
+     "season": "全年",
+     "note": "賓州側北端，近 I-84"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "基塔廷尼角 Kittatinny Point",
+     "lat": 40.9702,
+     "lon": -75.1282,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "I-80 旁，從上游側看峽口"
+    },
+    {
+     "name": "峽口觀景台 Point of Gap Overlook",
+     "lat": 40.96676,
+     "lon": -75.1217,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "PA-611 旁，在峽口正中央"
+    },
+    {
+     "name": "米爾布魯克村 Millbrook Village",
+     "lat": 41.0735,
+     "lon": -74.9636,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "19 世紀村落，夏季週末開放屋內",
+     "approx": "Millbrook Village, Hardwick Township, New Jersey, USA"
+    },
+    {
+     "name": "范坎彭客棧 Van Campen Inn",
+     "lat": 41.1483,
+     "lon": -74.8947,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "殖民時期石屋，夏季週日有導覽",
+     "approx": "Van Campen Inn, Walpack Township, New Jersey, USA"
+    },
+    {
+     "name": "雷蒙茲基爾瀑布 Raymondskill Falls",
+     "lat": 41.29011,
+     "lon": -74.84116,
+     "reach": "walk",
+     "walk": "環線約 0.5 公里（0.3 英里）",
+     "rv": "unknown",
+     "note": "賓州最高瀑布，路陡，禁寵物"
+    },
+    {
+     "name": "米爾福德河灘 Milford Beach",
+     "lat": 41.31044,
+     "lon": -74.79553,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "河灘；開放收費期每車 10 美元"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "distance_m": 91,
+     "distance_text": "100 碼（約 91 公尺）",
+     "note": "官方 2022 年手冊的數字；不可餵食"
+    },
+    {
+     "name": "其他野生動物",
+     "distance_m": 23,
+     "distance_text": "25 碼（約 23 公尺）",
+     "note": "官方 2022 年手冊的數字；不可餵食"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "河流",
+     "note": "水流強、河床突然變深；勿游泳或涉水過河，12 歲以下在河上須穿救生衣"
+    },
+    {
+     "name": "瀑布邊濕滑",
+     "note": "瀑布上游 50 呎（約 15 公尺）內禁游泳；Raymondskill 全面禁泳"
+    },
+    {
+     "name": "蜱蟲、蛇、毒藤",
+     "note": "官方列為步道常見危害"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Current Conditions - Delaware Water Gap NRA",
+     "url": "https://www.nps.gov/dewa/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "Fees & Passes - Delaware Water Gap NRA",
+     "url": "https://www.nps.gov/dewa/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Winter Services 2025-26",
+     "url": "https://www.nps.gov/dewa/learn/news/winterservices2026.htm"
+    },
+    {
+     "title": "Guide to the Gap 2022",
+     "url": "https://www.nps.gov/dewa/learn/news/upload/Guide-to-Gap-2022-Final-508-Compliant-Reduced-File-Size.pdf"
+    },
+    {
+     "title": "The Water Gap",
+     "url": "https://www.nps.gov/dewa/planyourvisit/the-water-gap.htm"
+    },
+    {
+     "title": "Scenic Drives",
+     "url": "https://www.nps.gov/dewa/planyourvisit/scenic-drives.htm"
+    },
+    {
+     "title": "Raymondskill Falls",
+     "url": "https://www.nps.gov/places/raymondskill-falls.htm"
+    },
+    {
+     "title": "Old Mine Road North Construction 2026",
+     "url": "https://www.nps.gov/dewa/learn/news/old-mine-road-north-construction-2026.htm"
+    }
+   ]
+  },
+  "doorcounty": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "入園不需預約，但每輛車都要有入園證。營位可在 11 個月前預訂。華盛頓島渡輪夏季不接受訂位，提早 15 分鐘排隊；2026/12/21–2027/3/11 開車上船必須先訂位。",
+    "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/"
+   },
+   "entrances": [
+    {
+     "name": "半島州立公園 Peninsula State Park (Fish Creek)",
+     "lat": 45.1277,
+     "lon": -87.2366,
+     "road": "WI-42 / Shore Road",
+     "season": "全年 6:00–23:00",
+     "note": "需入園證；園內道路車長限制未載明",
+     "approx": "Peninsula State Park, Fish Creek, Wisconsin, USA"
+    },
+    {
+     "name": "白魚沙丘州立公園 Whitefish Dunes State Park",
+     "lat": 44.92457,
+     "lon": -87.19812,
+     "road": "Clark Lake Road",
+     "season": "全年 6:00–20:00，大門 8:00 才開",
+     "note": "需入園證；不能從 South Cave Point Drive 進"
+    },
+    {
+     "name": "北港渡輪碼頭 Northport Pier",
+     "lat": 45.29,
+     "lon": -86.977,
+     "road": "WI-42",
+     "season": "全年有船，冬季班次少",
+     "note": "往華盛頓島約 30 分；RV 依車長計價，最長列到 60 英尺",
+     "approx": "Washington Island Ferry, 215 Wisconsin 42, Ellison Bay, Wisconsin, USA"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "鷹崖燈塔 Eagle Bluff Light Station",
+     "lat": 45.1682,
+     "lon": -87.2366,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "1868 年燈塔，2026 年整修完成，參觀收費",
+     "approx": "Eagle Bluff Lighthouse, Peninsula State Park, Wisconsin, USA"
+    },
+    {
+     "name": "鷹景觀景台 Eagle Panorama",
+     "lat": 45.162,
+     "lon": -87.2,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "園方推薦的觀景點，看綠灣與島嶼",
+     "approx": "Eagle Panorama, Shore Road, Peninsula State Park, Wisconsin, USA"
+    },
+    {
+     "name": "鷹塔 Eagle Tower",
+     "lat": 45.158,
+     "lon": -87.197,
+     "reach": "drive",
+     "rv": "unknown",
+     "light": "sunset",
+     "note": "平台高出湖面 253 英尺（約 77 公尺）",
+     "approx": "Eagle Tower, Peninsula State Park, Wisconsin, USA"
+    },
+    {
+     "name": "斯文崖 Sven's Bluff",
+     "lat": 45.151,
+     "lon": -87.233,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "Skyline Road 高處，天黑後適合看星星",
+     "approx": "Sven's Bluff, Skyline Road, Peninsula State Park, Wisconsin, USA"
+    },
+    {
+     "name": "洞穴角郡立公園 Cave Point County Park",
+     "lat": 44.932,
+     "lon": -87.174,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "免費；石灰岩湖崖，禁止過夜停車",
+     "approx": "Cave Point County Park, Sturgeon Bay, Wisconsin, USA"
+    },
+    {
+     "name": "華盛頓島鵝卵石灘 Schoolhouse Beach",
+     "lat": 45.398,
+     "lon": -86.927,
+     "reach": "shuttle",
+     "rv": "unknown",
+     "note": "搭渡輪到華盛頓島，可開車上船",
+     "approx": "Schoolhouse Beach, Washington Island, Wisconsin, USA"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "白頭海鵰與水鴨",
+     "note": "8 英里湖岸常見鵲鴨、秋沙鴨與白頭海鵰"
+    },
+    {
+     "name": "野火雞",
+     "note": "Nicolet Bay 步道的森林裡可留意"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "湖灘無救生員",
+     "note": "Nicolet 海灘與郡立公園都沒有救生員"
+    },
+    {
+     "name": "Eagle Trail 懸崖陡坡",
+     "note": "150 英尺（約 46 公尺）懸崖，部分路段陡峭多岩石"
+    },
+    {
+     "name": "冬季湖冰",
+     "note": "冰況變化快，園方要求在冰上極度小心"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Tennison Bay Campground (Peninsula State Park)",
+     "lat": 45.158,
+     "lon": -87.236,
+     "sites": 188,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "全年可露營，冬季只開部分營位；排污站冬季關閉",
+     "reserve": "必須預訂，可提前 11 個月；97 個營位有 20/30/50 安培電，沒有寫水與污水接頭",
+     "bookUrl": "https://wisconsin.goingtocamp.com/",
+     "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/recreation/camping",
+     "approx": "Tennison Bay Campground, Peninsula State Park, Wisconsin, USA"
+    },
+    {
+     "name": "South Nicolet Bay Campground (Peninsula State Park)",
+     "lat": 45.161,
+     "lon": -87.213,
+     "sites": 143,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "reserve": "必須預訂，可提前 11 個月；77 個營位有 20/30/50 安培電；排污站在 Tennison Bay 東側",
+     "bookUrl": "https://wisconsin.goingtocamp.com/",
+     "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/recreation/camping",
+     "approx": "South Nicolet Bay Campground, Peninsula State Park, Wisconsin, USA"
+    },
+    {
+     "name": "Weborg Point Campground (Peninsula State Park)",
+     "lat": 45.137,
+     "lon": -87.243,
+     "sites": 12,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "reserve": "必須預訂，可提前 11 個月；12 個營位全部有電",
+     "bookUrl": "https://wisconsin.goingtocamp.com/",
+     "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/recreation/camping",
+     "approx": "Weborg Point Campground, Peninsula State Park, Wisconsin, USA"
+    },
+    {
+     "name": "Daisy Field Campground (Potawatomi State Park)",
+     "lat": 44.852,
+     "lon": -87.426,
+     "sites": 123,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "冬季（11/2 起）只留 1–31 號營位，淋浴與排污站關閉",
+     "reserve": "必須預訂，可提前 11 個月；40 個營位有電",
+     "bookUrl": "https://wisconsin.goingtocamp.com/",
+     "url": "https://dnr.wisconsin.gov/topic/parks/potawatomi/recreation/camping",
+     "approx": "Daisy Field Campground, Potawatomi State Park, Sturgeon Bay, Wisconsin, USA"
+    },
+    {
+     "name": "Rustic Timbers Door County Camping",
+     "lat": 45.02,
+     "lon": -87.31,
+     "rv": true,
+     "rvMaxM": 30.4,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "reserve": "線上訂位；有水電污水全接頭營位，也有直通式營位",
+     "bookUrl": "https://app.fireflyreservations.com/reserveexternal/reserveamerica/00366408-dab0-4f96-8edc-2bf9925831a8",
+     "url": "https://www.travelwisconsin.com/stay/campgrounds-rv-parks/rustic-timbers-door-county-camping",
+     "approx": "Rustic Timbers Door County Camping, 4906 Court Road, Egg Harbor, Wisconsin, USA"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Sightseeing and Touring - Peninsula State Park",
+     "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/recreation/sightseeing"
+    },
+    {
+     "title": "Camping - Peninsula State Park",
+     "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/recreation/camping"
+    },
+    {
+     "title": "Eagle Tower - Peninsula State Park",
+     "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/tower"
+    },
+    {
+     "title": "Admission Pass - Wisconsin State Park System",
+     "url": "https://dnr.wisconsin.gov/topic/parks/admission"
+    },
+    {
+     "title": "Camping Rules - Wisconsin State Park System",
+     "url": "https://dnr.wisconsin.gov/topic/parks/camping/rules"
+    },
+    {
+     "title": "Washington Island Ferry Line",
+     "url": "https://wisferry.com/"
+    },
+    {
+     "title": "WIS 42 Resurfacing - WisDOT",
+     "url": "https://wisconsindot.gov/Pages/projects/by-region/ne/42curveyroad/default.aspx"
+    },
+    {
+     "title": "Door County Parks",
+     "url": "https://www.co.door.wi.gov/267/County-Parks"
+    }
+   ]
+  },
+  "drytortugas": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "timed",
+    "note": "公園本身不需預約，但只有渡輪、水上飛機或自備船能到。渡輪一天一班，要訂特定日期；當天 7:00 報到，成人要帶有照片的證件。候補只能當天早上現場排。露營客搭渡輪每天限 10 人，6:00 報到，該月船位約提前 6 個月開放。",
+    "url": "https://www.nps.gov/drto/planyourvisit/directions.htm"
+   },
+   "entrances": [
+    {
+     "name": "西礁島渡輪碼頭 Key West Ferry Terminal",
+     "lat": 24.56251,
+     "lon": -81.79894,
+     "road": "Grinnell Street",
+     "season": "全年，每日一班",
+     "note": "市區禁停 RV；300 Grinnell St 車庫每天 40 美元，只收信用卡"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "傑佛遜堡 Fort Jefferson",
+     "lat": 24.6285,
+     "lon": -82.8732,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "渡輪停在堡壘旁，票含 45 分鐘導覽",
+     "approx": "Fort Jefferson, Dry Tortugas National Park, Florida, USA"
+    },
+    {
+     "name": "護城河牆 Moat Wall",
+     "lat": 24.6293,
+     "lon": -82.8747,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "繞堡壘走；颶風受損路段封閉中",
+     "approx": "Fort Jefferson moat wall, Garden Key, Florida, USA"
+    },
+    {
+     "name": "舊煤碼頭浮潛區 Coaling Dock Ruins",
+     "lat": 24.627,
+     "lon": -82.8724,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "樁柱間有大魚，不可獨自浮潛",
+     "approx": "South Coaling Dock ruins, Garden Key, Florida, USA"
+    },
+    {
+     "name": "灌木島 Bush Key",
+     "lat": 24.6265,
+     "lon": -82.866,
+     "reach": "walk",
+     "rv": "no",
+     "note": "只在約 10 月中到 1 月中開放",
+     "approx": "Bush Key, Dry Tortugas National Park, Florida, USA"
+    },
+    {
+     "name": "洛格海德島 Loggerhead Key",
+     "lat": 24.6332,
+     "lon": -82.9205,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "渡輪不到，要自備船；建築全關",
+     "approx": "Loggerhead Key, Dry Tortugas National Park, Florida, USA"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "營巢海鳥",
+     "distance_m": 30,
+     "distance_text": "100 呎（約 30 公尺）",
+     "note": "封閉島嶼的低潮線外 100 呎內，人與船都不可靠近"
+    },
+    {
+     "name": "海龜",
+     "note": "保持距離、不要碰觸，園方沒有給數字"
+    },
+    {
+     "name": "鯊魚與水母",
+     "note": "不要靠近；珊瑚也不能摸、不能踩，火珊瑚會螫人"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "離醫院很遠",
+     "note": "離岸 68 哩（109 公里）以上，沒有手機訊號，藥要自備"
+    },
+    {
+     "name": "沒有救生員",
+     "note": "下水自負風險，不可獨自浮潛；護城河內禁止下水"
+    },
+    {
+     "name": "島上沒有商店與淡水",
+     "note": "10:00–15:00 廁所改用渡輪上的，飲水食物自備"
+    },
+    {
+     "name": "鬆動磚塊與暈船",
+     "note": "堡壘老舊勿靠牆邊；船程約 2 小時 15 分，先吃暈船藥"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Yankee Freedom ferry schedule",
+     "url": "https://www.drytortugas.com/"
+    },
+    {
+     "title": "Reservation & cancellation policies",
+     "url": "https://www.drytortugas.com/reservation-cancellation-policies/"
+    },
+    {
+     "title": "Fees & Passes (NPS)",
+     "url": "https://www.nps.gov/drto/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Operating Hours (NPS)",
+     "url": "https://www.nps.gov/drto/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Safety (NPS)",
+     "url": "https://www.nps.gov/drto/planyourvisit/safety.htm"
+    },
+    {
+     "title": "Superintendent's Compendium (NPS)",
+     "url": "https://www.nps.gov/drto/learn/management/superintendent-s-compendium.htm"
+    },
+    {
+     "title": "Camping (NPS)",
+     "url": "https://www.nps.gov/drto/planyourvisit/camping.htm"
+    }
+   ]
+  },
+  "forillon": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "seasonal",
+    "note": "2026 年營運季 5/30–10/13，2027 年日期未公布。2027 年露營訂位 2/4 美東時間 8 時開放。佩爾塞的省立公園 2027 年 5/30–10/11 開放（觀光局資料），門票可線上買，船票只能在佩爾塞售票亭買。",
+    "url": "https://parks.canada.ca/pn-np/qc/forillon/visit/heures-hours"
+   },
+   "entrances": [
+    {
+     "name": "北區收費站 North Area",
+     "lat": 48.837,
+     "lon": -64.2215,
+     "road": "Route 132",
+     "season": "約 5 月底到 10 月中",
+     "note": "遊客中心與 Cap-Bon-Ami 在這一區",
+     "approx": "1440 boulevard de Cap-des-Rosiers, Gaspé, Quebec, Canada"
+    },
+    {
+     "name": "南區收費站 South Area",
+     "lat": 48.81338,
+     "lon": -64.26789,
+     "road": "Route 132",
+     "season": "約 5 月底到 10 月中",
+     "note": "往 Petit-Gaspé、Grande-Grave 與 Cap-Gaspé"
+    },
+    {
+     "name": "佩努伊 Penouille",
+     "lat": 48.85892,
+     "lon": -64.42471,
+     "road": "Route 132",
+     "season": "遊客中心淡季關閉",
+     "note": "沙嘴與海灘，沒有救生員"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "邦納米角 Cap-Bon-Ami",
+     "lat": 48.80884,
+     "lon": -64.22009,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "海崖觀景台與礫石灘"
+    },
+    {
+     "name": "聖阿爾班山塔 Mont-Saint-Alban",
+     "lat": 48.81261,
+     "lon": -64.22782,
+     "reach": "walk",
+     "walk": "來回 3.6 公里（從 Cap-Bon-Ami）",
+     "rv": "unknown",
+     "note": "285 公尺觀景塔，前段很陡"
+    },
+    {
+     "name": "大格拉夫漁村 Grande-Grave",
+     "lat": 48.79385,
+     "lon": -64.2253,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "老漁村商店，賞鯨船碼頭"
+    },
+    {
+     "name": "加斯佩角燈塔 Cap-Gaspé",
+     "lat": 48.7511,
+     "lon": -64.16263,
+     "reach": "walk",
+     "walk": "來回 6.4 公里（從 L'Anse-aux-Amérindiens）",
+     "rv": "unknown",
+     "note": "95 公尺海崖上的燈塔"
+    },
+    {
+     "name": "玫瑰角燈塔 Cap-des-Rosiers",
+     "lat": 48.85628,
+     "lon": -64.20102,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "燈塔與南望的 Forillon 海崖"
+    },
+    {
+     "name": "佩爾塞穿孔岩 Percé Rock",
+     "lat": 48.52393,
+     "lon": -64.19924,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "從碼頭看；岩下禁止步行"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "海豹",
+     "distance_m": 100,
+     "distance_text": "100 公尺（水中或岸上都一樣）",
+     "note": "公園規定；常在岸邊岩石上休息或哺乳。"
+    },
+    {
+     "name": "黑熊",
+     "distance_m": 100,
+     "distance_text": "100 公尺（約 10 輛公車）",
+     "note": "園內約 130 隻；公園手冊寫 50 公尺，這裡採較嚴的全國規定。"
+    },
+    {
+     "name": "駝鹿",
+     "distance_m": 50,
+     "distance_text": "50 公尺",
+     "note": "園內約 520 隻，清晨與傍晚開車要慢。"
+    },
+    {
+     "name": "白尾鹿",
+     "distance_m": 50,
+     "distance_text": "50 公尺",
+     "note": "常在路邊與草地出現，不要餵。"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "海崖與落石",
+     "note": "待在圍欄內，不要到崖下；佩爾塞岩與 Mont Joli 一帶因落石禁止步行。"
+    },
+    {
+     "name": "冷水、急流與霧",
+     "note": "風與霧來得快，Cap-Gaspé 附近流很強；划船要老手。"
+    },
+    {
+     "name": "大白鯊",
+     "note": "近年在加斯佩灣與園區近岸有目擊紀錄，下海前先看公告。"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Petit-Gaspé Campground",
+     "lat": 48.80802,
+     "lon": -64.25185,
+     "sites": 167,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "2026 年已結束；2027 日期未公布",
+     "reserve": "2027 年訂位 2/4 美東時間 8 時開放；35 個有電、31 個水電（15/30 安培），發電機限 17–19 時",
+     "bookUrl": "https://reservation.pc.gc.ca",
+     "url": "https://parks.canada.ca/pn-np/qc/forillon/activ/camping/avant-front"
+    },
+    {
+     "name": "Des-Rosiers Campground",
+     "lat": 48.84502,
+     "lon": -64.20978,
+     "sites": 146,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "2026 年已結束；2027 日期未公布",
+     "reserve": "2027 年訂位 2/4 美東時間 8 時開放；42 個營位有電",
+     "bookUrl": "https://reservation.pc.gc.ca",
+     "url": "https://parks.canada.ca/pn-np/qc/forillon/activ/camping/avant-front"
+    },
+    {
+     "name": "Camping Baie de Percé",
+     "lat": 48.52316,
+     "lon": -64.21694,
+     "sites": 138,
+     "rv": true,
+     "hookups": true,
+     "season": "2027-05-14 至 10-17",
+     "reserve": "電話 418-782-5102；每晚 50–60 加幣",
+     "url": "https://www.tourisme-gaspesie.com/en/accommodations/camping-baie-de-perce/"
+    },
+    {
+     "name": "Camping du Phare à Percé",
+     "lat": 48.50332,
+     "lon": -64.21957,
+     "sites": 140,
+     "rv": true,
+     "rvMaxM": 16.8,
+     "hookups": true,
+     "season": "未查到 2027 年日期",
+     "reserve": "向營地訂位",
+     "url": "https://www.aaa.com/tripcanvas/campground/camping-du-phare-a-perce-257275",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Dates and hours of operation - Forillon",
+     "url": "https://parks.canada.ca/pn-np/qc/forillon/visit/heures-hours"
+    },
+    {
+     "title": "Fees - Forillon",
+     "url": "https://parks.canada.ca/pn-np/qc/forillon/visit/tarifs-fees"
+    },
+    {
+     "title": "Wildlife safety - Forillon",
+     "url": "https://parks.canada.ca/pn-np/qc/forillon/securite-safety/faune-wildlife"
+    },
+    {
+     "title": "Hiking - Forillon",
+     "url": "https://parks.canada.ca/pn-np/qc/forillon/activ/randonnee-hiking"
+    },
+    {
+     "title": "Front-country camping - Forillon",
+     "url": "https://parks.canada.ca/pn-np/qc/forillon/activ/camping/avant-front"
+    },
+    {
+     "title": "Forillon Visitor Guide 2026 (PDF)",
+     "url": "https://pcweb2.azureedge.net/-/media/pn-np/qc/forillon/PDF/2026/guide-visit-forillon-2026.pdf"
+    },
+    {
+     "title": "The Forillon cliffs (Tourisme Gaspésie)",
+     "url": "https://www.tourisme-gaspesie.com/en/discover/can-t-miss-experiences/the-forillon-cliffs/"
+    },
+    {
+     "title": "Parc national de l'Île-Bonaventure-et-du-Rocher-Percé (Tourisme Gaspésie)",
+     "url": "https://www.tourisme-gaspesie.com/en/parks-and-gardens/parc-national-de-lile-bonaventure-et-du-rocher-perce/"
+    },
+    {
+     "title": "Percé tide schedule and rock-fall notice",
+     "url": "https://perce.info/en/useful-information/tide-schedule/"
+    },
+    {
+     "title": "parks.canada.ca",
+     "url": "https://parks.canada.ca/pn-np/qc/forillon/securite-safety"
+    }
+   ]
+  },
+  "franconia": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "timed",
+    "note": "只有 Flume 峽谷要買票選到達時段（例如 13:00–14:00），網路票較便宜；現場票不保證有，可能售完，錯過時段不保證入場。約 5 月到 10 月中開放，冬天木棧道拆除，禁止進谷。其他景點不需預約。",
+    "url": "https://www.nhstateparks.org/find-parks-trails/flume-gorge"
+   },
+   "entrances": [
+    {
+     "name": "弗魯姆峽谷 Flume Gorge (Exit 34A)",
+     "lat": 44.09712,
+     "lon": -71.67979,
+     "road": "I-93 Exit 34A / US-3",
+     "season": "道路全年；遊客中心約 5 月到 10 月中"
+    },
+    {
+     "name": "纜車站與老人紀念廣場 Tramway Drive (Exit 34B)",
+     "lat": 44.17008,
+     "lon": -71.68444,
+     "road": "I-93 Exit 34B",
+     "season": "全年",
+     "note": "纜車停駛；登山客滿車時改停這裡"
+    },
+    {
+     "name": "回音湖 Echo Lake (Exit 34C)",
+     "lat": 44.1779,
+     "lon": -71.69487,
+     "road": "I-93 Exit 34C / NH-18",
+     "season": "全年；沙灘 2026 年為 5/22–10/12"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "弗魯姆峽谷 Flume Gorge",
+     "lat": 44.10013,
+     "lon": -71.66965,
+     "reach": "walk",
+     "walk": "環線 3.2 公里，約 1.5 小時",
+     "rv": "unknown",
+     "note": "上坡與樓梯多，禁帶寵物"
+    },
+    {
+     "name": "壺穴 The Basin",
+     "lat": 44.12108,
+     "lon": -71.68295,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "20 呎（6 公尺）寬壺穴，雙向都有出口"
+    },
+    {
+     "name": "山中老人紀念廣場 Old Man of the Mountain Profile Plaza",
+     "lat": 44.163,
+     "lon": -71.683,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "岩石人臉 2003 年已崩落，現為紀念裝置",
+     "approx": "Old Man of the Mountain Profile Plaza, Franconia, New Hampshire, USA"
+    },
+    {
+     "name": "回音湖沙灘 Echo Lake Beach",
+     "lat": 44.1779,
+     "lon": -71.69487,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "看 Lafayette 山與 Cannon 山"
+    },
+    {
+     "name": "藝術家崖 Artist's Bluff",
+     "lat": 44.181,
+     "lon": -71.7,
+     "reach": "walk",
+     "walk": "環線 2.4 公里",
+     "rv": "unknown",
+     "note": "停 NH-18 旁大停車場",
+     "approx": "Artists Bluff Trailhead, NH-18, Franconia, New Hampshire, USA"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊與浣熊",
+     "note": "營地會來翻食物，夜間食物與冰桶都要鎖進車內"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "I-93 路邊停車",
+     "note": "任何時候都違法；停車場很早就滿"
+    },
+    {
+     "name": "Flume 岩石濕滑",
+     "note": "留在步道上；冬季木棧道拆除，禁止入谷"
+    },
+    {
+     "name": "單向出入口",
+     "note": "Lafayette Place 只有南下出口，北上到 34B 折返"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Cannon Mountain RV Park",
+     "lat": 44.17748,
+     "lon": -71.69659,
+     "sites": 7,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "season": "全年；水、電、污水約 5 月底到 10 月中，其他時間只有電",
+     "reserve": "必須在 ReserveAmerica 預約；旺季每晚 50 美元，淡季 25；車輛要自備衛浴，禁帶寵物",
+     "bookUrl": "https://newhampshirestateparks.reserveamerica.com/camping/cannon-mountain-rv-park/r/campgroundDetails.do?contractCode=NH&parkId=270121",
+     "url": "https://cannonmt.com/winter-camping-rv-park"
+    },
+    {
+     "name": "Lafayette Place Campground",
+     "lat": 44.1427,
+     "lon": -71.68529,
+     "sites": 97,
+     "showers": true,
+     "season": "約 5 月底到 10 月中；冬季只有簡易露營",
+     "reserve": "ReserveAmerica 或 877-647-2757，最早 11 個月前；林間帳篷位，禁帶寵物",
+     "bookUrl": "https://newhampshirestateparks.reserveamerica.com/camping/lafayette-place-campground/r/campgroundDetails.do?contractCode=NH&parkId=270044",
+     "url": "https://www.nhstateparks.org/getmedia/87f53197-6adf-4b1e-b6fe-515cfa19a66a/Lafayette-Place_Camping-Info.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Franconia Notch State Park (NH State Parks)",
+     "url": "https://www.nhstateparks.org/find-parks-trails/franconia-notch-state-park"
+    },
+    {
+     "title": "Flume Gorge (NH State Parks)",
+     "url": "https://www.nhstateparks.org/find-parks-trails/flume-gorge"
+    },
+    {
+     "title": "Cannon Mountain Aerial Tramway",
+     "url": "https://www.cannonmt.com/things-to-do/attractions/tram"
+    },
+    {
+     "title": "Hiking & Hiker Parking (Cannon Mountain)",
+     "url": "https://www.cannonmt.com/attractions/hiking-hiker-parking"
+    },
+    {
+     "title": "Camping & RV Park (Cannon Mountain)",
+     "url": "https://cannonmt.com/winter-camping-rv-park"
+    },
+    {
+     "title": "NH DOT I-93 Franconia Pavement Rehabilitation (ConstructConnect)",
+     "url": "https://projects.constructconnect.com/details/6729441-franconia&find_loc=new-hampshire-03251"
+    }
+   ]
+  },
+  "gettysburg": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "戰場不用預約或門票。執照導遊開你的車導覽：1–6 人 2 小時 82 美元、3 小時 117 美元，至少 3 天前訂。",
+    "url": "https://www.nps.gov/gett/planyourvisit/fees.htm"
+   },
+   "entrances": [
+    {
+     "name": "遊客中心正門 Baltimore Pike",
+     "lat": 39.81182,
+     "lon": -77.22116,
+     "road": "PA-97",
+     "season": "全年",
+     "note": "RV 與巴士停 C 區，56 格"
+    },
+    {
+     "name": "遊客中心後門 Taneytown Road",
+     "lat": 39.81753,
+     "lon": -77.23246,
+     "road": "PA-134",
+     "season": "全年"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "永恆和平之光紀念碑 Eternal Light Peace Memorial",
+     "lat": 39.84843,
+     "lon": -77.24346,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "自駕第 2 站，5 格 RV／巴士位"
+    },
+    {
+     "name": "維吉尼亞州紀念碑 Virginia Memorial",
+     "lat": 39.81396,
+     "lon": -77.25043,
+     "reach": "drive",
+     "rv": "no",
+     "note": "自駕第 5 站，沒有大型車位"
+    },
+    {
+     "name": "小圓頂 Little Round Top",
+     "lat": 39.79184,
+     "lon": -77.23636,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "第 8 站，31 格中 7 格大型車位"
+    },
+    {
+     "name": "賓州紀念碑 Pennsylvania Memorial",
+     "lat": 39.80763,
+     "lon": -77.23517,
+     "reach": "drive",
+     "rv": "no",
+     "note": "沒有大型車位"
+    },
+    {
+     "name": "寇普丘觀景塔 Culp's Hill Tower",
+     "lat": 39.82002,
+     "lon": -77.22013,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "3 格大型車位"
+    },
+    {
+     "name": "國家公墓 Soldiers' National Cemetery",
+     "lat": 39.81932,
+     "lon": -77.23192,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "自駕終點，4 格大型車位"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "野生動物",
+     "distance_m": 23,
+     "distance_text": "25 碼（約 23 公尺）",
+     "note": "國家公園署多數園區的規定；本園頁面沒有另寫數字"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "戰場單行道",
+     "note": "只能停在行進方向右側；雙向道路只能停劃設的停車彎"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Directions & Parking - Gettysburg NMP",
+     "url": "https://www.nps.gov/gett/planyourvisit/directions.htm"
+    },
+    {
+     "title": "Fees & Passes - Gettysburg NMP",
+     "url": "https://www.nps.gov/gett/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Operating Hours & Seasons",
+     "url": "https://www.nps.gov/gett/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Auto Tour of Gettysburg",
+     "url": "https://www.nps.gov/tours/view.htm?id=FEA56ACE-C373-F78E-5A3491D9146E882B"
+    },
+    {
+     "title": "Frequently Asked Questions",
+     "url": "https://www.nps.gov/gett/planyourvisit/faqs.htm"
+    },
+    {
+     "title": "Current Conditions",
+     "url": "https://www.nps.gov/gett/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "7 Ways to Safely Watch Wildlife",
+     "url": "https://www.nps.gov/subjects/watchingwildlife/7ways.htm"
+    }
+   ]
+  },
+  "gulfislands": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "入園不需預約。Fort Barrancas 遊客中心、堡壘與水岸砲台自 2026-11-30 起季節關閉，2027 年春季重開；它在海軍航空站內，外國人要由持證件的美國公民陪同才能進。Pensacola Bay City Ferry 為季節性，2027 年班表未公布。",
+    "url": "https://www.nps.gov/guis/planyourvisit/conditions.htm"
+   },
+   "entrances": [
+    {
+     "name": "皮肯斯堡入口 Fort Pickens Area",
+     "lat": 30.3247,
+     "lon": -87.1745,
+     "road": "Fort Pickens Road",
+     "season": "全年，夜間關門",
+     "note": "園內限速 25 哩（40 公里）；堡壘停車場 30 格含 4 格大型車位",
+     "approx": "Fort Pickens Road, Pensacola Beach, Florida, USA"
+    },
+    {
+     "name": "歐珀海灘 Opal Beach",
+     "lat": 30.3632,
+     "lon": -86.9695,
+     "road": "Highway 399 (J. Earle Bowden Way)",
+     "season": "全年 8:00–20:00",
+     "approx": "Opal Beach, Santa Rosa Island, Florida, USA"
+    },
+    {
+     "name": "強森海灘 Johnson Beach",
+     "lat": 30.3,
+     "lon": -87.414,
+     "road": "Johnson Beach Road",
+     "season": "全年，夜間關門",
+     "note": "沒有 RV 車位，禁止路邊停車",
+     "approx": "Johnson Beach, Perdido Key, Florida, USA"
+    },
+    {
+     "name": "巴蘭卡斯堡 Fort Barrancas",
+     "lat": 30.3494,
+     "lon": -87.2981,
+     "road": "Blue Angel Parkway (SR-173) 西門",
+     "season": "2026-11-30 起關閉到 2027 年春季",
+     "note": "在海軍基地內，外國人需美國公民陪同",
+     "approx": "Fort Barrancas Visitor Center, Pensacola, Florida, USA"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "蘭登海灘 Langdon Beach",
+     "lat": 30.3175,
+     "lon": -87.2617,
+     "reach": "drive",
+     "rv": "no",
+     "note": "60 個車位，沒有大型車位",
+     "approx": "Langdon Beach, Fort Pickens, Florida, USA"
+    },
+    {
+     "name": "沃斯砲台 Battery Worth",
+     "lat": 30.32342,
+     "lon": -87.27939,
+     "reach": "drive",
+     "rv": "no",
+     "note": "80 個車位；涼亭因施工關閉"
+    },
+    {
+     "name": "皮肯斯堡 Fort Pickens",
+     "lat": 30.3285,
+     "lon": -87.2899,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "磚造堡壘自由參觀，帶手電筒",
+     "approx": "Fort Pickens, Pensacola Beach, Florida, USA"
+    },
+    {
+     "name": "歐珀海灘 Opal Beach",
+     "lat": 30.3632,
+     "lon": -86.9695,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "兩側都是保護區海岸；C 涼亭停用",
+     "approx": "Opal Beach, Santa Rosa Island, Florida, USA"
+    },
+    {
+     "name": "強森海灘 Johnson Beach",
+     "lat": 30.3,
+     "lon": -87.414,
+     "reach": "drive",
+     "rv": "no",
+     "note": "路約 1.5 哩到底；禁停 RV",
+     "approx": "Johnson Beach, Perdido Key, Florida, USA"
+    },
+    {
+     "name": "海軍橡樹林 Naval Live Oaks",
+     "lat": 30.36907,
+     "lon": -87.14239,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "免費；60 格含 10 格大型車位"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "短吻鱷",
+     "distance_m": 9,
+     "distance_text": "20–30 呎（約 6–9 公尺）",
+     "note": "至少退到這個距離；牠發出嘶聲就是太近，慢慢後退"
+    },
+    {
+     "name": "海濱築巢鳥",
+     "note": "立牌圍起的區域不可進入；399 號公路築巢路段限速 25 哩（40 公里）"
+    },
+    {
+     "name": "海龜",
+     "note": "園方要求與所有動物保持安全距離，沒有給數字"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "離岸流",
+     "note": "風險常態偏高，下水前看旗號；救生員只在陣亡將士日到勞動節"
+    },
+    {
+     "name": "道路淹水",
+     "note": "Fort Pickens Road 地勢低，大浪或暴雨後會封路"
+    },
+    {
+     "name": "堡壘內昏暗",
+     "note": "地面不平、樓梯沒有扶手，沒帶手電筒不要進暗處"
+    },
+    {
+     "name": "飲水公告",
+     "note": "Fort Pickens 自來水三鹵甲烷超標（2026-11-18），不必煮沸"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Fort Pickens Area (NPS)",
+     "url": "https://www.nps.gov/guis/planyourvisit/fort-pickens-area.htm"
+    },
+    {
+     "title": "Perdido Key Area (NPS)",
+     "url": "https://www.nps.gov/guis/planyourvisit/perdido-key-area.htm"
+    },
+    {
+     "title": "Current Conditions, updated 2026-11-23 (NPS)",
+     "url": "https://www.nps.gov/guis/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "Fees & Passes (NPS)",
+     "url": "https://www.nps.gov/guis/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Superintendent's Compendium (NPS)",
+     "url": "https://www.nps.gov/guis/learn/management/compendium.htm"
+    },
+    {
+     "title": "Fort Barrancas Area (NPS)",
+     "url": "https://www.nps.gov/guis/planyourvisit/fort-barrancas-area.htm"
+    },
+    {
+     "title": "Alligators (NPS)",
+     "url": "https://www.nps.gov/guis/learn/nature/alligators.htm"
+    },
+    {
+     "title": "Pensacola Bay City Ferry (NPS)",
+     "url": "https://www.nps.gov/guis/planyourvisit/pensacolabaycityferry.htm"
+    },
+    {
+     "title": "Areas reopen after Hurricane Isaias, 2026-10-18 (NPS)",
+     "url": "https://www.nps.gov/guis/learn/news/portions-of-gulf-islands-national-seashore-reopen-after-hurricane-isaias.htm"
+    }
+   ]
+  },
+  "harpersferry": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "不用預約。接駁車 9:00 起每 10–15 分一班，只停遊客中心與下城，寵物不能上車。",
+    "url": "https://www.nps.gov/hafe/planyourvisit/gettingaround.htm"
+   },
+   "entrances": [
+    {
+     "name": "遊客中心 Visitor Center",
+     "lat": 39.31577,
+     "lon": -77.75718,
+     "road": "US-340",
+     "season": "感恩節、12/25、1/1 休",
+     "note": "35 格大型車位；禁止在車上過夜"
+    },
+    {
+     "name": "火車站停車場 Train Station Lot",
+     "lat": 39.32452,
+     "lon": -77.73101,
+     "road": "Potomac Street",
+     "season": "全年",
+     "note": "81 格，沒有大型車位，RV 不要開進來"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "下城與匯流點 Lower Town and The Point",
+     "lat": 39.323,
+     "lon": -77.7285,
+     "reach": "shuttle",
+     "rv": "ok",
+     "note": "接駁下車，看兩河交會",
+     "approx": "The Point, Harpers Ferry, West Virginia, USA"
+    },
+    {
+     "name": "約翰．布朗堡 John Brown's Fort",
+     "lat": 39.32305,
+     "lon": -77.72953,
+     "reach": "shuttle",
+     "rv": "ok",
+     "note": "起義時的消防機房，在下城"
+    },
+    {
+     "name": "玻利瓦高地 Bolivar Heights",
+     "lat": 39.32377,
+     "lon": -77.76119,
+     "reach": "drive",
+     "rv": "no",
+     "note": "內戰砲陣地，只有 8 格停車位"
+    },
+    {
+     "name": "墨菲錢伯斯農場 Murphy-Chambers Farm",
+     "lat": 39.31159,
+     "lon": -77.76134,
+     "reach": "walk",
+     "walk": "來回 1.6–4.8 公里（1–3 英里）",
+     "rv": "no",
+     "note": "觀景步道，停車場只有 7 格"
+    },
+    {
+     "name": "馬里蘭高地 Maryland Heights",
+     "lat": 39.32528,
+     "lon": -77.7257,
+     "reach": "walk",
+     "walk": "來回 7.2–10.5 公里（4.5–6.5 英里）",
+     "rv": "unknown",
+     "note": "俯瞰老鎮，陡且多石，3–4 小時"
+    },
+    {
+     "name": "維吉尼厄斯島 Virginius Island",
+     "lat": 39.32149,
+     "lon": -77.73916,
+     "reach": "walk",
+     "walk": "來回最長 3.2 公里（2 英里）",
+     "rv": "ok",
+     "note": "工廠遺跡；近接駁站的橋封閉"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "野生動物",
+     "distance_m": 23,
+     "distance_text": "25 碼（約 23 公尺）",
+     "note": "國家公園署多數園區的規定；本園只寫保持距離"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "河流",
+     "note": "官方強烈勸阻下水，有溺水風險；大雨後會淹水"
+    },
+    {
+     "name": "鐵道",
+     "note": "火車每天多班，走有標示的穿越道"
+    },
+    {
+     "name": "毒蛇與蜱蟲",
+     "note": "步道有銅頭蝮、響尾蛇和蜱蟲，走在步道上"
+    },
+    {
+     "name": "懸崖邊緣",
+     "note": "岩石濕滑、風大，離崖邊遠一點"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Operating Hours & Seasons - Harpers Ferry NHP",
+     "url": "https://www.nps.gov/hafe/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Getting Around - Harpers Ferry NHP",
+     "url": "https://www.nps.gov/hafe/planyourvisit/gettingaround.htm"
+    },
+    {
+     "title": "Fees & Passes - Harpers Ferry NHP",
+     "url": "https://www.nps.gov/hafe/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Parking - Harpers Ferry NHP",
+     "url": "https://www.nps.gov/hafe/planyourvisit/parking.htm"
+    },
+    {
+     "title": "Hikes - Harpers Ferry NHP",
+     "url": "https://www.nps.gov/hafe/planyourvisit/hikes.htm"
+    },
+    {
+     "title": "Current Conditions - Harpers Ferry NHP",
+     "url": "https://www.nps.gov/hafe/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "7 Ways to Safely Watch Wildlife",
+     "url": "https://www.nps.gov/subjects/watchingwildlife/7ways.htm"
+    }
+   ]
+  },
+  "hockinghills": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "步道不需預約。John Glenn 天文公園的觀星活動（3 月到 11 月下旬，晴天的週五、週六晚上）要先登記停車。冬季健行 2027-01-16，去年約 5,600 人參加，當天 Old Man's Cave 一帶會很擠。",
+    "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/hocking-hills-state-park"
+   },
+   "entrances": [
+    {
+     "name": "老人洞停車場 Old Man's Cave",
+     "lat": 39.43066,
+     "lon": -82.53854,
+     "road": "SR-664",
+     "season": "全年",
+     "note": "最大的停車場，遊客中心在這裡"
+    },
+    {
+     "name": "灰洞停車場 Ash Cave",
+     "lat": 39.3961,
+     "lon": -82.5454,
+     "road": "SR-56",
+     "season": "全年",
+     "approx": "Ash Cave, South Bloomingville, Ohio, USA"
+    },
+    {
+     "name": "雪松瀑布停車場 Cedar Falls",
+     "lat": 39.4181,
+     "lon": -82.5263,
+     "road": "SR-374",
+     "season": "全年",
+     "approx": "Cedar Falls, Logan, Ohio, USA"
+    },
+    {
+     "name": "岩屋停車場 Rock House",
+     "lat": 39.4957,
+     "lon": -82.6122,
+     "road": "SR-374",
+     "season": "全年",
+     "approx": "Rock House, Hocking Hills State Park, Ohio, USA"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "老人洞 Old Man's Cave",
+     "lat": 39.43066,
+     "lon": -82.53854,
+     "reach": "walk",
+     "walk": "官方步道長 1.6 公里（1 哩）",
+     "rv": "unknown",
+     "note": "峽谷、岩洞與瀑布，單行步道"
+    },
+    {
+     "name": "灰洞 Ash Cave",
+     "lat": 39.3995,
+     "lon": -82.5437,
+     "reach": "walk",
+     "walk": "官方步道長 0.4 公里（1/4 哩）",
+     "rv": "unknown",
+     "note": "大型岩洞，峽谷步道輪椅可走",
+     "approx": "Ash Cave, South Bloomingville, Ohio, USA"
+    },
+    {
+     "name": "雪松瀑布 Cedar Falls",
+     "lat": 39.4186,
+     "lon": -82.529,
+     "reach": "walk",
+     "walk": "官方步道長 1.6 公里（1 哩）",
+     "rv": "unknown",
+     "note": "當地水量最大的瀑布，落差 50 呎",
+     "approx": "Cedar Falls, Logan, Ohio, USA"
+    },
+    {
+     "name": "岩屋 Rock House",
+     "lat": 39.4965,
+     "lon": -82.615,
+     "reach": "walk",
+     "walk": "官方步道長 1.6 公里（1 哩）",
+     "rv": "unknown",
+     "note": "崖壁中段的隧道狀岩洞，有石窗",
+     "approx": "Rock House, Hocking Hills State Park, Ohio, USA"
+    },
+    {
+     "name": "康克爾斯谷 Conkles Hollow",
+     "lat": 39.4527,
+     "lon": -82.5716,
+     "reach": "walk",
+     "walk": "來回約 1.6 公里（1 哩）",
+     "rv": "unknown",
+     "note": "深峽谷，部分鋪面；不准帶寵物",
+     "approx": "Conkles Hollow State Nature Preserve, Rockbridge, Ohio, USA"
+    },
+    {
+     "name": "約翰葛倫天文公園 John Glenn Astronomy Park",
+     "lat": 39.43122,
+     "lon": -82.55273,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "園內唯一夜間開放處，看星空"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "野生動物",
+     "note": "遠遠看、不要餵、不離開步道；沒有給距離數字"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "懸崖",
+     "note": "Conkles Hollow 崖高近 200 呎（61 公尺），牽好小孩"
+    },
+    {
+     "name": "冰",
+     "note": "冬天步道多半結冰，官方建議帶冰爪"
+    },
+    {
+     "name": "禁止下水",
+     "note": "瀑布與水潭都不能游泳"
+    },
+    {
+     "name": "暴洪",
+     "note": "2025 年 7 月暴雨曾讓峽谷步道關閉，下大雨別進峽谷"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Hocking Hills State Park Campground",
+     "lat": 39.4381,
+     "lon": -82.5384,
+     "sites": 169,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年；11/1–4/1 只有 1 號淋浴間供水，汙水站照開",
+     "reserve": "必須預約，最早 6 個月前，線上或電話 866-644-6727",
+     "bookUrl": "https://www.reserveohio.com",
+     "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/hocking-hills-state-park-campground",
+     "approx": "Hocking Hills State Park Campground, Logan, Ohio, USA"
+    },
+    {
+     "name": "Hocking Hills KOA Holiday",
+     "lat": 39.518,
+     "lon": -82.46,
+     "rv": true,
+     "rvMaxM": 12.2,
+     "hookups": true,
+     "dump": true,
+     "season": "約 4 月到 10 月（第三方列表）",
+     "reserve": "線上或電話 740-385-4295，早訂",
+     "bookUrl": "https://koa.com/campgrounds/hocking-hills/",
+     "url": "https://koa.com/campgrounds/hocking-hills/",
+     "approx": "Hocking Hills KOA, 29150 Pattor Road, Logan, Ohio, USA"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hocking Hills State Park (ODNR)",
+     "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/hocking-hills-state-park"
+    },
+    {
+     "title": "Hocking Hills State Park Campground (ODNR)",
+     "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/hocking-hills-state-park-campground"
+    },
+    {
+     "title": "Conkles Hollow State Nature Preserve (ODNR)",
+     "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/conkles-hollow-state-nature-preserve"
+    },
+    {
+     "title": "Hocking State Forest (ODNR)",
+     "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/hocking-state-forest"
+    },
+    {
+     "title": "Scenic Byway Driving Tour (Hocking Hills Tourism Association)",
+     "url": "https://www.explorehockinghills.com/media/edogft5r/scenic-byway-driving-tour.pdf"
+    },
+    {
+     "title": "Hocking Hills FAQ",
+     "url": "https://www.hockinghills.com/faq.html"
+    },
+    {
+     "title": "Winter Hike 2027",
+     "url": "https://www.hockinghills.com/winter_hike.html"
+    }
+   ]
+  },
+  "indianadunes": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "兩座公園都不需預約，但票與年票互不通用，要各付一次。國家公園年票非美國居民 250 美元、美國居民 80 美元。Mount Baldy 山頂只能跟巡守員帶隊上去，沙灘步道已於 2026-06-15 重開。冬天禁止走上湖邊的浮冰（shelf ice）。",
+    "url": "https://www.nps.gov/indu/planyourvisit/index.htm"
+   },
+   "entrances": [
+    {
+     "name": "印第安納沙丘遊客中心 Indiana Dunes Visitor Center",
+     "lat": 41.6338,
+     "lon": -87.05443,
+     "road": "IN-49",
+     "season": "全年；感恩節、聖誕節、元旦休館"
+    },
+    {
+     "name": "西海灘 West Beach",
+     "lat": 41.6229,
+     "lon": -87.2077,
+     "road": "North County Line Road",
+     "season": "全年 6:00–21:00",
+     "note": "25 格大型車位，RV 首選",
+     "approx": "West Beach, Indiana Dunes National Park, Gary, Indiana, USA"
+    },
+    {
+     "name": "印第安納沙丘州立公園 Indiana Dunes State Park",
+     "lat": 41.656,
+     "lon": -87.0625,
+     "road": "IN-49",
+     "season": "全年",
+     "note": "另外收費，國家公園票與年票都不能用",
+     "approx": "Indiana Dunes State Park, Chesterton, Indiana, USA"
+    },
+    {
+     "name": "禿山 Mount Baldy",
+     "lat": 41.70823,
+     "lon": -86.92733,
+     "road": "US-12",
+     "season": "全年",
+     "note": "3 格大型車位；停車場限總重 32,000 磅（14.5 公噸）"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "湖景海灘 Lake View Beach",
+     "lat": 41.68679,
+     "lon": -86.99613,
+     "reach": "drive",
+     "rv": "no",
+     "light": "sunset",
+     "note": "只有 27 格，看日落與芝加哥天際線"
+    },
+    {
+     "name": "世紀進步博覽會老屋 Century of Progress Homes",
+     "lat": 41.68402,
+     "lon": -87.0012,
+     "reach": "drive",
+     "rv": "no",
+     "note": "1933 年博覽會五棟屋，限停 15 分鐘"
+    },
+    {
+     "name": "禿山 Mount Baldy",
+     "lat": 41.70823,
+     "lon": -86.92733,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "會移動的大沙丘；山頂封閉"
+    },
+    {
+     "name": "西海灘 West Beach",
+     "lat": 41.6229,
+     "lon": -87.2077,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "沙丘步道與有救生員的沙灘",
+     "approx": "West Beach, Indiana Dunes National Park, Gary, Indiana, USA"
+    },
+    {
+     "name": "波蒂奇湖濱 Portage Lakefront and Riverwalk",
+     "lat": 41.631,
+     "lon": -87.1784,
+     "reach": "drive",
+     "rv": "no",
+     "light": "sunset",
+     "note": "看日落；河邊步道因水損封閉",
+     "approx": "Portage Lakefront and Riverwalk, Portage, Indiana, USA"
+    },
+    {
+     "name": "考爾斯沼澤步道 Cowles Bog Trail",
+     "lat": 41.63814,
+     "lon": -87.10097,
+     "reach": "walk",
+     "walk": "全程 7.6 公里（4.7 哩）",
+     "rv": "unknown",
+     "note": "濕地、沙丘到湖岸，約 4 小時"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "鹿與其他野生動物",
+     "distance_m": 23,
+     "distance_text": "25 碼（約 23 公尺）",
+     "note": "NPS 對多數動物的通用距離，本園沒有另訂數字"
+    },
+    {
+     "name": "蜱蟲",
+     "note": "全年都有，走完步道檢查身體與寵物"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "離岸流",
+     "note": "園方稱密西根湖是五大湖中最致命的；只有 West Beach 與州立公園有救生員"
+    },
+    {
+     "name": "岸邊浮冰",
+     "note": "shelf ice 極度危險，禁止走上去，站遠處看就好"
+    },
+    {
+     "name": "沙丘塌陷",
+     "note": "Mount Baldy 山頂與沙坡有塌陷風險，禁止進入"
+    },
+    {
+     "name": "毒漆藤",
+     "note": "停車場與步道邊就有，不要碰路邊植物"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Singing Sands 2026-27 Park Guide (NPS)",
+     "url": "https://www.nps.gov/indu/learn/news/upload/Singing-Sands-2026-27-Web2-508.pdf"
+    },
+    {
+     "title": "Superintendent's Compendium (NPS)",
+     "url": "https://www.nps.gov/indu/learn/management/compendium.htm"
+    },
+    {
+     "title": "Lake View Beach (NPS)",
+     "url": "https://www.nps.gov/indu/planyourvisit/lakeview.htm"
+    },
+    {
+     "title": "Portage Lakefront Beach (NPS)",
+     "url": "https://www.nps.gov/indu/planyourvisit/portage-beach.htm"
+    },
+    {
+     "title": "Mount Baldy reopens, 2026-06-15 (NPS)",
+     "url": "https://www.nps.gov/indu/learn/news/mountbaldyreopens2026.htm"
+    },
+    {
+     "title": "Entrance Fees (Indiana DNR)",
+     "url": "https://www.in.gov/dnr/state-parks/rates-and-fees/entrance-fees/"
+    },
+    {
+     "title": "Indiana Dunes State Park (Indiana DNR)",
+     "url": "https://www.in.gov/dnr/state-parks/parks-lakes/indiana-dunes-state-park/"
+    }
+   ]
+  },
+  "isleroyale": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "seasonal",
+    "note": "11/1–4/15 全島關閉。船位要先訂：Ranger III 2027 年預訂目標 2/1 開放（換新訂位系統）；Queen IV（Copper Harbor）5/14–9/30；Grand Portage 的船已開放 2027 年訂位。7 人以上露營須事先預訂。",
+    "url": "https://www.nps.gov/isro/planyourvisit/ranger-iii-schedule.htm"
+   },
+   "entrances": [
+    {
+     "name": "霍頓碼頭 Houghton (Ranger III)",
+     "lat": 47.12187,
+     "lon": -88.56901,
+     "road": "US-41",
+     "season": "2027 年 5/25–9/11 行駛",
+     "note": "單程約 6 小時；免費長期停車，大型 RV 訂位時註明"
+    },
+    {
+     "name": "銅港碼頭 Copper Harbor (Queen IV)",
+     "lat": 47.46807,
+     "lon": -87.8888,
+     "road": "US-41",
+     "season": "2027 年 5/14–9/30，非每日",
+     "note": "單程約 3 小時 45 分；停車每晚 10 美元，RV 與拖車較貴，付現"
+    },
+    {
+     "name": "大波蒂奇碼頭 Grand Portage (Voyageur II / Sea Hunter III)",
+     "lat": 47.95503,
+     "lon": -89.69239,
+     "road": "MN-61",
+     "season": "約 5 月至 9 月；2027 年日期未見公布",
+     "note": "到 Windigo 約 1.5–2 小時；碼頭用中部時間，島上用東部時間"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "岩港 Rock Harbor",
+     "lat": 48.14602,
+     "lon": -88.48613,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "島東主要碼頭，有旅館、遊客中心與步道"
+    },
+    {
+     "name": "溫迪哥 Windigo",
+     "lat": 47.91184,
+     "lon": -89.15675,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "島西碼頭，從 Grand Portage 最快到"
+    },
+    {
+     "name": "斯科維爾角 Scoville Point",
+     "lat": 48.16332,
+     "lon": -88.44925,
+     "reach": "walk",
+     "walk": "環線 6.8 公里（4.2 英里）",
+     "rv": "no",
+     "note": "岩岸盡頭看蘇必略湖，從岩港出發"
+    },
+    {
+     "name": "蘇西洞 Suzy's Cave",
+     "lat": 48.136,
+     "lon": -88.517,
+     "reach": "walk",
+     "walk": "環線 6.1 公里（3.8 英里）",
+     "rv": "no",
+     "note": "約四千年前湖浪沖成的石拱，從岩港出發",
+     "approx": "Suzy's Cave, Isle Royale National Park, Michigan, USA"
+    },
+    {
+     "name": "露易絲瞭望點 Lookout Louise",
+     "lat": 48.16433,
+     "lon": -88.48267,
+     "reach": "walk",
+     "walk": "來回 3.2 公里（2 英里）",
+     "rv": "no",
+     "note": "先搭水上計程車或划船，可看到加拿大"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "駝鹿",
+     "note": "動物一改變行為，就表示你太近了，要退開"
+    },
+    {
+     "name": "狼",
+     "note": "有狼已習慣人類食物；食物放進儲物箱，不可餵食"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "求援困難",
+     "note": "救援可能要數小時到數天，手機訊號不可靠"
+    },
+    {
+     "name": "湖水冰冷與風浪",
+     "note": "航程可能顛簸或因天候改期，回程日要留彈性"
+    },
+    {
+     "name": "飲用水",
+     "note": "湖水須煮沸，或過濾後再化學消毒；留意有毒藻類"
+    },
+    {
+     "name": "蚊子與黑蠅",
+     "note": "6 月下旬至 7 月初最嚴重"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Ranger III Schedule",
+     "url": "https://www.nps.gov/isro/planyourvisit/ranger-iii-schedule.htm"
+    },
+    {
+     "title": "Fees & Passes - Isle Royale National Park",
+     "url": "https://www.nps.gov/isro/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Operating Hours & Seasons - Isle Royale National Park",
+     "url": "https://www.nps.gov/isro/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Isle Royale Queen IV Schedules",
+     "url": "https://www.isleroyale.com/schedules.php"
+    },
+    {
+     "title": "Rock Harbor Area Guide 2026",
+     "url": "https://www.nps.gov/isro/planyourvisit/upload/FINAL-Rock-Harbor-Area-Guide-2026.pdf"
+    },
+    {
+     "title": "nps.gov",
+     "url": "https://www.nps.gov/isro/planyourvisit/ranger-iii-departure-preparation.htm"
+    }
+   ]
+  },
+  "kejimkujik": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "seasonal",
+    "note": "11/1 到維多利亞日長週末不收門票，但設施關閉、禁止露營、步道不養護。2027 年露營訂位 2/11 大西洋時間 8 時開放。火險高時可能隨時封步道，出發前看公告。",
+    "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/activ/hivernales-printemps-winter-spring"
+   },
+   "entrances": [
+    {
+     "name": "內陸園區主入口 Main Parkway",
+     "lat": 44.43829,
+     "lon": -65.2086,
+     "road": "Route 8",
+     "season": "全年；11 月到 5 月下旬只能開到 Mill Falls",
+     "note": "園內最高限速 60 公里",
+     "approx": "Kejimkujik National Park Visitor Centre, 3005 Main Parkway, Maitland Bridge, Nova Scotia, Canada"
+    },
+    {
+     "name": "海岸園區 Kejimkujik Seaside",
+     "lat": 43.8379,
+     "lon": -64.85619,
+     "road": "St Catherines River Road（接 Highway 103）",
+     "season": "全年；冬季道路與停車場不鏟雪",
+     "note": "只限日間，禁止露營與生火"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "磨坊瀑布 Mill Falls",
+     "lat": 44.43815,
+     "lon": -65.21608,
+     "reach": "walk",
+     "walk": "來回 2 公里",
+     "rv": "unknown",
+     "note": "從遊客中心後方沿河走，有紅椅"
+    },
+    {
+     "name": "傑克斯碼頭 Jakes Landing",
+     "lat": 44.40097,
+     "lon": -65.21991,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "租獨木舟與單車的河口碼頭"
+    },
+    {
+     "name": "梅里梅克奇湖灘 Merrymakedge",
+     "lat": 44.383,
+     "lon": -65.20635,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "湖灘、餐廳與紅椅"
+    },
+    {
+     "name": "彼得角 Peter Point",
+     "lat": 44.37636,
+     "lon": -65.20844,
+     "reach": "walk",
+     "walk": "來回 3.8 公里（單程 1.9 公里）",
+     "rv": "unknown",
+     "note": "湖邊沙岬，鳥多"
+    },
+    {
+     "name": "鐵杉與硬木步道 Hemlocks and Hardwoods",
+     "lat": 44.45097,
+     "lon": -65.26202,
+     "reach": "walk",
+     "walk": "環線 5 公里",
+     "rv": "unknown",
+     "note": "300 年老鐵杉，走木棧道"
+    },
+    {
+     "name": "海港岩海灘 Harbour Rocks",
+     "lat": 43.82986,
+     "lon": -64.83632,
+     "reach": "walk",
+     "walk": "來回 5.6 公里（單程 2.8 公里）",
+     "rv": "unknown",
+     "note": "海岸園區白沙灘與紅椅"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "distance_m": 100,
+     "distance_text": "100 公尺（約 10 輛公車）",
+     "note": "內陸與海岸都有；慢慢退開不要跑。距離是全國規定。"
+    },
+    {
+     "name": "郊狼",
+     "distance_m": 100,
+     "distance_text": "100 公尺（約 10 輛公車）",
+     "note": "不要跑，站大、出聲、慢慢後退；距離是全國規定。"
+    },
+    {
+     "name": "海豹",
+     "note": "海岸園區會靠岸，官方說靠近有危險；沒寫幾公尺。"
+    },
+    {
+     "name": "笛鴴",
+     "note": "4–8 月繁殖，St. Catherines River 部分海灘封閉。"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "海岸大浪與暗流",
+     "note": "岬角岩石上可能被大浪捲走；水冷、底流強，不建議下水。"
+    },
+    {
+     "name": "藍綠藻",
+     "note": "湖河可能有，下水與讓狗喝水前先看公告；湖灘沒有救生員。"
+    },
+    {
+     "name": "蜱",
+     "note": "留在步道上，穿長袖長褲並噴防蟲液，離開後檢查全身。"
+    },
+    {
+     "name": "淡季倒木與淹水",
+     "note": "11 月到 5 月下旬步道不養護不巡邏，救援可能很久才到。"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Jeremy's Bay Campground",
+     "lat": 44.43829,
+     "lon": -65.2086,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "維多利亞日長週末（2027 年 5 月下旬）至 10-30",
+     "reserve": "2027 年訂位 2/11 大西洋時間 8 時開放；部分營位有電",
+     "bookUrl": "https://reservation.pc.gc.ca",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/activ/camping/jeremys",
+     "approx": "Jeremys Bay Campground, Kejimkujik National Park, Nova Scotia, Canada"
+    },
+    {
+     "name": "Thomas Raddall Provincial Park",
+     "lat": 43.829,
+     "lon": -64.889,
+     "sites": 68,
+     "rv": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "2026 年 5/15–10/12；2027 未公布",
+     "reserve": "2027 年訂位 4 月開放；電話 1-888-544-3434",
+     "bookUrl": "https://parks.novascotia.ca/make-reservation",
+     "url": "https://parks.novascotia.ca/park/thomas-raddall",
+     "approx": "Thomas Raddall Provincial Park, 529 Raddall Park Road, Port Joli, Nova Scotia, Canada"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hours of operation - Kejimkujik",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/visit/heures-hours"
+    },
+    {
+     "title": "Late fall, winter and spring at Kejimkujik",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/activ/hivernales-printemps-winter-spring"
+    },
+    {
+     "title": "Hiking - Kejimkujik",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/activ/rando-hiking"
+    },
+    {
+     "title": "Fees - Kejimkujik",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/visit/tarifs-fees"
+    },
+    {
+     "title": "Facilities and services - Kejimkujik",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/visit/services"
+    },
+    {
+     "title": "Kejimkujik National Park Seaside",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/visit/seaside-bord-de-mer"
+    },
+    {
+     "title": "Seaside safety",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/securite-safety/securite-borddemer-safety-seaside"
+    },
+    {
+     "title": "The changing forest of Jeremy's Bay Campground",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/activ/camping/pruche-hemlock"
+    },
+    {
+     "title": "Bulletin: temporary closures and partial fire ban lifted",
+     "url": "https://parks.canada.ca/voyage-travel/securite-safety/bulletins/7756ae15-b83d-4605-8681-3bfae88978f1"
+    },
+    {
+     "title": "Thomas Raddall Provincial Park",
+     "url": "https://parks.novascotia.ca/park/thomas-raddall"
+    },
+    {
+     "title": "Top tips to respect wildlife (Parks Canada)",
+     "url": "https://parks.canada.ca/voyage-travel/conseils-tips/faune-wildlife"
+    },
+    {
+     "title": "parks.canada.ca",
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/visit/cartes-maps/guideduvisiteur-kejimkujik-visitorguide"
+    }
+   ]
+  },
+  "killarney": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "permit",
+    "note": "日間車輛許可每車 18.00 加幣，前 5 天早上 7 時（東部時間）起線上開放，共 10 個地點分開賣；官方說要保證有位就得先訂。在園內露營的人入營時告訴門口，可免費領 The Crack 或 Chikanishing 的日間許可。",
+    "url": "https://www.ontarioparks.ca/dayuse/faq"
+   },
+   "entrances": [
+    {
+     "name": "喬治湖大門 George Lake Gate",
+     "lat": 46.01568,
+     "lon": -81.40055,
+     "road": "Highway 637",
+     "season": "全年；營地車道約 11 月底到 5 月初關閉，改步行進入"
+    },
+    {
+     "name": "裂縫步道口 The Crack Trailhead",
+     "lat": 46.0265,
+     "lon": -81.323,
+     "road": "Highway 637",
+     "season": "全年，須有此地點的許可",
+     "note": "在喬治湖辦公室東邊 7 公里",
+     "approx": "The Crack Trail parking, Highway 637, Killarney, Ontario, Canada"
+    },
+    {
+     "name": "奇卡尼辛出入口 Chikanishing Access",
+     "lat": 45.99332,
+     "lon": -81.41004,
+     "road": "Chikanishing Road",
+     "season": "未列關閉日期",
+     "note": "有下水坡道，通喬治亞灣"
+    },
+    {
+     "name": "鐘湖出入口 Bell Lake Access",
+     "lat": 46.124,
+     "lon": -81.206,
+     "road": "Bell Lake Road",
+     "season": "未列關閉日期",
+     "note": "許可與其他地點不通用",
+     "approx": "Bell Lake, Killarney Provincial Park, Ontario, Canada"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "裂縫步道 The Crack",
+     "lat": 46.06148,
+     "lon": -81.34816,
+     "reach": "walk",
+     "walk": "來回 6 公里",
+     "rv": "unknown",
+     "note": "石英岩山頂，困難，約 4 小時"
+    },
+    {
+     "name": "奇卡尼辛步道 Chikanishing Trail",
+     "lat": 45.99332,
+     "lon": -81.41004,
+     "reach": "walk",
+     "walk": "全程 3 公里",
+     "rv": "unknown",
+     "note": "中等難度，約 1.5 小時"
+    },
+    {
+     "name": "花崗岩山脊步道 Granite Ridge Trail",
+     "lat": 46.00628,
+     "lon": -81.40611,
+     "reach": "walk",
+     "walk": "全程 2 公里",
+     "rv": "unknown",
+     "note": "兩個觀景點，約 1 小時"
+    },
+    {
+     "name": "喬治湖沙灘 George Lake Beach",
+     "lat": 46.0137,
+     "lon": -81.3995,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "湖邊沙灘，對岸是山脊",
+     "approx": "George Lake, Killarney Provincial Park, Ontario, Canada"
+    },
+    {
+     "name": "基拉尼村 Killarney Village",
+     "lat": 45.9712,
+     "lon": -81.51306,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "離公園 10 公里，有魚餐館"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "note": "省立公園頁沒寫距離；遇到要慢慢退開，不要跑，狗繩不超過 2 公尺。"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "濕滑岩石",
+     "note": "The Crack 下雨會很滑，最後一段要手腳並用爬大石。"
+    },
+    {
+     "name": "走錯路",
+     "note": "The Crack 跟紅色標記走，不要跟藍色；天黑前 1 小時要回到車上。"
+    },
+    {
+     "name": "水不夠",
+     "note": "The Crack 每人至少帶 2 公升水，不准帶罐裝或玻璃容器。"
+    },
+    {
+     "name": "湖水細菌",
+     "note": "2026 年 6 月與 8 月兩處沙灘都貼過細菌超標公告，下水前看公告。"
+    }
+   ],
+   "camps": [
+    {
+     "name": "George Lake Campground",
+     "lat": 46.01568,
+     "lon": -81.40055,
+     "rv": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年；約 11 月底到 5 月初只能步行進入，停供水與排污站",
+     "reserve": "可提前 5 個月訂；電話 1-888-668-7275",
+     "bookUrl": "https://reservations.ontarioparks.ca",
+     "url": "https://www.ontarioparks.ca/park/killarney/camping"
+    },
+    {
+     "name": "Roche Rouge Campground",
+     "lat": 45.97657,
+     "lon": -81.51417,
+     "rv": true,
+     "hookups": true,
+     "season": "5/1–11/1（名錄資料）",
+     "reserve": "電話 705-287-2332",
+     "url": "https://campgrounds.rvlife.com/regions/ontario/killarney/roche-rouge-campground-14194",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Killarney Provincial Park (Ontario Parks)",
+     "url": "https://www.ontarioparks.ca/park/killarney"
+    },
+    {
+     "title": "Killarney alerts (Ontario Parks)",
+     "url": "https://www.ontarioparks.ca/park/killarney/alerts"
+    },
+    {
+     "title": "Hike The Crack (Ontario Parks Blog)",
+     "url": "https://blog.ontarioparks.ca/hike-the-crack-killarney/"
+    },
+    {
+     "title": "Day use FAQ (Ontario Parks)",
+     "url": "https://www.ontarioparks.ca/dayuse/faq"
+    },
+    {
+     "title": "2027 Day use fees (Ontario Parks)",
+     "url": "https://www.ontarioparks.ca/fees/dayuse/2027"
+    },
+    {
+     "title": "RV camping at Killarney (Northern Ontario Travel)",
+     "url": "https://northernontario.travel/rv-canada/camping-and-rving-killarney-provincial-park"
+    },
+    {
+     "title": "Northern Highways Program 2025-2028 (MTO)",
+     "url": "https://www.ontario.ca/files/2026-01/mto-2025-2028-northern-ohp-en-2026-01-27.pdf"
+    }
+   ]
+  },
+  "kouchibouguac": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "seasonal",
+    "note": "入園不用預約。海灘與營地道路冬季關閉，12/22 路況頁列為季節關閉。2027 年露營訂位 2/5 大西洋時間 8 時開放。",
+    "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit/etat-sentiers-trail-conditions"
+   },
+   "entrances": [
+    {
+     "name": "117 號公路主入口 Route 117 Main Entrance",
+     "lat": 46.7727,
+     "lon": -65.00513,
+     "road": "Route 117（接 Highway 11）",
+     "season": "全年",
+     "note": "離 Moncton 約 1 小時車程"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "凱利海灘木棧道 Kellys Beach Boardwalk",
+     "lat": 46.82683,
+     "lon": -64.9063,
+     "reach": "walk",
+     "walk": "來回 2.4 公里（單程 1.2 公里）",
+     "rv": "unknown",
+     "note": "跨潟湖到沙洲，30–45 分"
+    },
+    {
+     "name": "卡蘭德海灘 Callanders Beach",
+     "lat": 46.80962,
+     "lon": -64.90595,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "淺潟湖與草地，可帶狗"
+    },
+    {
+     "name": "沼澤步道觀景塔 Bog Trail",
+     "lat": 46.829,
+     "lon": -65.012,
+     "reach": "walk",
+     "walk": "來回 3.8 公里（單程 1.9 公里）",
+     "rv": "unknown",
+     "note": "6 公尺高塔俯看泥炭沼澤",
+     "approx": "Bog Trail, Kouchibouguac National Park, New Brunswick, Canada"
+    },
+    {
+     "name": "鹽沼步道 Salt Marsh Trail",
+     "lat": 46.833,
+     "lon": -64.93,
+     "reach": "walk",
+     "walk": "全程 0.9 公里",
+     "rv": "unknown",
+     "note": "鹽沼與潟湖短步道",
+     "approx": "Salt Marsh Trail, Kouchibouguac National Park, New Brunswick, Canada"
+    },
+    {
+     "name": "米格瑪雪松步道 Mi'gmaq Cedar Trail",
+     "lat": 46.81,
+     "lon": -64.904,
+     "reach": "walk",
+     "walk": "環線 0.9 公里",
+     "rv": "unknown",
+     "note": "從 Callanders 草地邊出發",
+     "approx": "Mi'gmaq Cedar Trail, Kouchibouguac National Park, New Brunswick, Canada"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "distance_m": 100,
+     "distance_text": "100 公尺（約 10 輛公車）",
+     "note": "距離是全國規定；熊靠到 7 公尺（25 呎）內才噴防熊噴霧。"
+    },
+    {
+     "name": "郊狼",
+     "distance_m": 100,
+     "distance_text": "100 公尺（約 10 輛公車）",
+     "note": "園內有郊狼，狗要全程牽繩；距離是全國規定。"
+    },
+    {
+     "name": "駝鹿",
+     "distance_m": 30,
+     "distance_text": "30 公尺（約 3 輛公車）",
+     "note": "會衝撞人與車；清晨在沼澤步道可能遇到。"
+    },
+    {
+     "name": "灰海豹",
+     "note": "夏天 Blacklands Gully 常有數百隻；園區頁沒寫距離，要搭船才近。"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "強流",
+     "note": "水流連會游泳的人都可能擋不住；Callanders 沒有救生員。"
+    },
+    {
+     "name": "水母",
+     "note": "獅鬃水母會刺痛；官方說用濕沙搓揉可緩解。"
+    },
+    {
+     "name": "蜱與蚊蚋",
+     "note": "4–11 月有萊姆病風險；春夏黑蠅、蚊子多，穿長袖。"
+    },
+    {
+     "name": "毒藤",
+     "note": "沙岸與林緣都有，狗毛也會沾到汁液。"
+    }
+   ],
+   "camps": [
+    {
+     "name": "South Kouchibouguac Campground",
+     "lat": 46.82555,
+     "lon": -64.93688,
+     "sites": 311,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "5/20–10/12（頁面沒寫年份）",
+     "reserve": "2027 年訂位 2/5 大西洋時間 8 時開放；126 個水電排污、59 個有電",
+     "bookUrl": "https://reservation.pc.gc.ca",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit/heures-hours"
+    },
+    {
+     "name": "Côte-à-Fabien Campground",
+     "lat": 46.83666,
+     "lon": -64.93831,
+     "sites": 34,
+     "season": "6/24–9/6（頁面沒寫年份）",
+     "reserve": "2027 年訂位 2/5 大西洋時間 8 時開放；井水要煮沸，只有乾式廁所",
+     "bookUrl": "https://reservation.pc.gc.ca",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit/heures-hours"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Plan your visit - Kouchibouguac",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit"
+    },
+    {
+     "title": "Hours of operation - Kouchibouguac",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit/heures-hours"
+    },
+    {
+     "title": "Trail and road conditions - Kouchibouguac",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit/etat-sentiers-trail-conditions"
+    },
+    {
+     "title": "Fees - Kouchibouguac",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit/tarifs-fees"
+    },
+    {
+     "title": "Kellys Beach",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/activ/plages-beaches/kellys"
+    },
+    {
+     "title": "Bog trail",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/activ/randonnee-hiking/tourbiere-bog"
+    },
+    {
+     "title": "Water safety - Kouchibouguac",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit/securite-safety/eau-water"
+    },
+    {
+     "title": "Black bear - Kouchibouguac",
+     "url": "https://parks.canada.ca/pn-np/nb/kouchibouguac/visit/securite-safety/faune-wildlife/ours-bear"
+    },
+    {
+     "title": "Top tips to respect wildlife (Parks Canada)",
+     "url": "https://parks.canada.ca/voyage-travel/conseils-tips/faune-wildlife"
+    }
+   ]
+  },
+  "letchworth": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "不需預約入園。冬季只有 Castile、Mt. Morris 等入口開放，Portageville、Parade Grounds、Mt. Morris Dam 入口關閉，官方地圖標有冬季改道，沒有寫確切日期。",
+    "url": "https://parks.ny.gov/sites/default/files/2026-10/Letchworth_South_TrailMap.pdf"
+   },
+   "entrances": [
+    {
+     "name": "卡斯蒂爾入口 Castile Entrance",
+     "lat": 42.60106,
+     "lon": -78.03719,
+     "road": "Park Road",
+     "season": "全年",
+     "note": "離遊客中心與 Lower Falls 最近"
+    },
+    {
+     "name": "波蒂奇維爾入口 Portageville Entrance",
+     "lat": 42.57029,
+     "lon": -78.05079,
+     "road": "Park Road",
+     "season": "冬季關閉",
+     "note": "直通 Middle Falls、Upper Falls 與博物館"
+    },
+    {
+     "name": "芒特莫里斯入口 Mt. Morris Entrance",
+     "lat": 42.74166,
+     "lon": -77.88318,
+     "road": "NY-36",
+     "season": "全年"
+    },
+    {
+     "name": "佩里入口 Perry Entrance",
+     "lat": 42.69357,
+     "lon": -77.95916,
+     "road": "Perry Entrance Road",
+     "season": "官方地圖未標冬季關閉",
+     "note": "直達 Highbanks 營地"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "射箭場觀景台 Archery Field Overlook",
+     "lat": 42.59929,
+     "lon": -78.02953,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "從 Castile 口進來就到"
+    },
+    {
+     "name": "靈感點 Inspiration Point",
+     "lat": 42.58811,
+     "lon": -78.03463,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "遠看 Middle Falls 與鐵路拱橋"
+    },
+    {
+     "name": "中瀑布 Middle Falls",
+     "lat": 42.5831,
+     "lon": -78.04258,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "停車場最擠"
+    },
+    {
+     "name": "上瀑布 Upper Falls",
+     "lat": 42.57807,
+     "lon": -78.04914,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "旁邊就是鐵路拱橋"
+    },
+    {
+     "name": "大彎觀景台 Great Bend Overlook",
+     "lat": 42.60731,
+     "lon": -78.02395,
+     "reach": "drive",
+     "rv": "unknown",
+     "light": "sunrise",
+     "note": "靠近射箭場，攝影網站推薦日出"
+    },
+    {
+     "name": "豬背嶺觀景台 Hogsback Overlook",
+     "lat": 42.72195,
+     "lon": -77.91224,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "北段，看河繞過窄嶺"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "浣熊、臭鼬與狐狸",
+     "note": "可能帶狂犬病，禁止餵食，食物收進密封容器"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "峽谷懸崖",
+     "note": "谷深達 600 呎（183 公尺），小孩要牽好"
+    },
+    {
+     "name": "Genesee 河",
+     "note": "全河段禁止游泳，要玩水到園內泳池"
+    },
+    {
+     "name": "7 號步道封閉",
+     "note": "Middle Falls 到鐵路拱橋一段永久封閉"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Letchworth State Park Highbanks Campground",
+     "lat": 42.6937,
+     "lon": -77.95548,
+     "sites": 270,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "2027 年 100、200、700 區 5/21 開；其他區暫定 7/2 開",
+     "reserve": "ReserveAmerica，1 天到 9 個月前；最少住 2 晚；只接電（30/50A），每晚 30–32 美元起",
+     "bookUrl": "https://newyorkstateparks.reserveamerica.com/",
+     "url": "https://parks.ny.gov/visit/state-parks/letchworth-state-park"
+    },
+    {
+     "name": "Darien Lakes State Park Campground",
+     "lat": 42.908,
+     "lon": -78.43,
+     "sites": 154,
+     "rv": true,
+     "hookups": true,
+     "season": "2026 年為 5/15–10/12",
+     "reserve": "ReserveAmerica；141 個電力營位（30/50A）每晚 30–32 美元起，外州加 5 美元",
+     "bookUrl": "https://newyorkstateparks.reserveamerica.com/",
+     "url": "https://parks.ny.gov/sites/default/files/2026-02/2026%20Letchworth%20Camping%20Brochure.pdf",
+     "approx": "Darien Lakes State Park, Darien Center, New York, USA"
+    },
+    {
+     "name": "Hamlin Beach State Park Campground",
+     "lat": 43.36212,
+     "lon": -77.95478,
+     "sites": 264,
+     "rv": true,
+     "hookups": true,
+     "season": "2026 年為 5/15–10/12",
+     "reserve": "ReserveAmerica；全部電力營位，每晚 30–32 美元起，外州加 5 美元",
+     "bookUrl": "https://newyorkstateparks.reserveamerica.com/",
+     "url": "https://parks.ny.gov/sites/default/files/2026-02/2026%20Letchworth%20Camping%20Brochure.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Letchworth State Park (NYS Parks)",
+     "url": "https://parks.ny.gov/visit/state-parks/letchworth-state-park"
+    },
+    {
+     "title": "Letchworth South Trail Map, Oct 2026",
+     "url": "https://parks.ny.gov/sites/default/files/2026-10/Letchworth_South_TrailMap.pdf"
+    },
+    {
+     "title": "Letchworth North Trail Map, Oct 2026",
+     "url": "https://parks.ny.gov/sites/default/files/2026-10/Letchworth_North_TrailMap_0.pdf"
+    },
+    {
+     "title": "2026 Letchworth / Darien Lakes / Hamlin Beach / Lakeside Camping Brochure",
+     "url": "https://parks.ny.gov/sites/default/files/2026-02/2026%20Letchworth%20Camping%20Brochure.pdf"
+    },
+    {
+     "title": "Letchworth State Park Scenic Road (AAA)",
+     "url": "https://www.aaa.com/roadtrips/great-lakes/letchworth-state-park-scenic-road-SB564914"
+    }
+   ]
+  },
+  "mackinac": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "seasonal",
+    "note": "渡輪不必劃位，2026 年建議提早 1 小時到碼頭。Mackinaw City 渡輪冬季停開；2026/11/1–2027/4/20 只有 St. Ignace 的 Classic Dock 有船。2027 年旺季班表尚未公布。",
+    "url": "https://www.arnoldtransitcompany.com/winter-schedule/"
+   },
+   "entrances": [
+    {
+     "name": "麥基諾城碼頭 Mackinaw City (Shepler's)",
+     "lat": 45.7805,
+     "lon": -84.7245,
+     "road": "I-75",
+     "season": "約 4 月下旬至 10 月底，冬季無船",
+     "note": "2026 年船程 16–26 分；日間停車場在 311 S. Nicolet St，有免費接駁",
+     "approx": "Shepler's Mackinac Island Ferry, 556 East Central Avenue, Mackinaw City, Michigan, USA"
+    },
+    {
+     "name": "麥基諾城碼頭 Mackinaw City (Arnold Transit)",
+     "lat": 45.774,
+     "lon": -84.721,
+     "road": "US-23",
+     "season": "冬季無船",
+     "note": "2026 年露營車或帶拖車每日 25 美元，靠碼頭 50 美元",
+     "approx": "Arnold Transit Company, 801 South Huron Street, Mackinaw City, Michigan, USA"
+    },
+    {
+     "name": "聖伊格納斯碼頭 St. Ignace (Shepler's)",
+     "lat": 45.8739,
+     "lon": -84.728,
+     "road": "I-75 BL",
+     "season": "約 4 月下旬至 10 月底"
+    },
+    {
+     "name": "聖伊格納斯冬季碼頭 St. Ignace (Classic Dock)",
+     "lat": 45.866,
+     "lon": -84.7195,
+     "road": "I-75 BL",
+     "season": "冬季唯一有船的碼頭（至 2027/4/20，聖誕節停航）",
+     "approx": "Arnold Transit Classic Dock, 99 North State Street, St. Ignace, Michigan, USA"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "老麥基諾角燈塔 Old Mackinac Point Lighthouse",
+     "lat": 45.78751,
+     "lon": -84.72947,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "本土看大橋；2027/5/4–10/10 開"
+    },
+    {
+     "name": "拱石 Arch Rock",
+     "lat": 45.85773,
+     "lon": -84.60675,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "高出湖面 146 英尺（約 45 公尺）的天然石拱"
+    },
+    {
+     "name": "麥基諾堡 Fort Mackinac",
+     "lat": 45.85216,
+     "lon": -84.61736,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "搭渡輪後步行；2027 年成人 18 美元"
+    },
+    {
+     "name": "霍姆斯堡 Fort Holmes",
+     "lat": 45.85813,
+     "lon": -84.61637,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "全島最高處；木堡 5/7–10/24 開放"
+    },
+    {
+     "name": "環島湖岸路 M-185 Lake Shore Boulevard",
+     "lat": 45.85063,
+     "lon": -84.61418,
+     "reach": "walk",
+     "walk": "環島 13.2 公里（8.2 英里）",
+     "rv": "no",
+     "note": "大致平坦，步行 1.5–3 小時，也可騎車"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "遷徙的猛禽與水鳥",
+     "note": "春秋兩季有大量鷹、水鳥與鳴禽沿崖邊飛過"
+    },
+    {
+     "name": "赤狐、浣熊、雪鞋兔",
+     "note": "島上陸地動物種類比本土少，赤狐與浣熊較少見"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "馬匹與單車混行",
+     "note": "數百匹馬與 2,500 多輛單車共用道路，單車要讓馬與行人"
+    },
+    {
+     "name": "麥基諾大橋強風",
+     "note": "強風警示時，露營車與拖車限速 20 英里（32 公里），走外側車道"
+    },
+    {
+     "name": "電動自行車限制",
+     "note": "島上原則禁用；身心障礙者可用 Class I，有油門的不准"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Mackinaw Mill Creek Camping",
+     "lat": 45.75072,
+     "lon": -84.6888,
+     "sites": 600,
+     "rv": true,
+     "hookups": true,
+     "water": true,
+     "showers": true,
+     "season": "2027 年 5 月起（結束日未公布）；600 多個營位含木屋",
+     "reserve": "官網線上訂位或電話 231-436-5584；渡輪業者已不再接駁到營地",
+     "bookUrl": "https://www.campmackinaw.com/rates",
+     "url": "https://www.campmackinaw.com/"
+    },
+    {
+     "name": "Straits State Park Campground",
+     "lat": 45.85298,
+     "lon": -84.71802,
+     "sites": 270,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "衛浴約 5 月中至 10 月中（非官方整理）",
+     "reserve": "可提前 6 個月，線上或電話 800-447-2757；湖濱營位沒有電，營位有 20/30 安培、部分 50 安培",
+     "bookUrl": "https://www.midnrreservations.com/",
+     "url": "https://www.michigan.gov/straits",
+     "unread": true
+    }
+   ],
+   "sources": [
+    {
+     "title": "Seasonal Hours - Mackinac State Historic Parks",
+     "url": "https://www.mackinacparks.com/visit/plan/seasonal-hours/"
+    },
+    {
+     "title": "Roads and Trails - Mackinac Island State Park",
+     "url": "https://www.mackinacparks.com/visit/plan/mackinac-island-state-park-visitation-tips/roads-and-trails/"
+    },
+    {
+     "title": "Mackinac Island State Park Visitation Tips",
+     "url": "https://www.mackinacparks.com/visit/plan/mackinac-island-state-park-visitation-tips/"
+    },
+    {
+     "title": "Arnold Transit Company Winter Schedule",
+     "url": "https://www.arnoldtransitcompany.com/winter-schedule/"
+    },
+    {
+     "title": "Settlement unlikely in Mackinac Island ferry dispute, city says",
+     "url": "https://bridgemi.com/business-watch/settlement-unlikely-in-mackinac-island-ferry-dispute-city-says/"
+    },
+    {
+     "title": "Mackinac Bridge Authority Rules & Regulations",
+     "url": "https://www.mackinacbridge.org/fares-traffic/rules-regulations/"
+    },
+    {
+     "title": "arnoldtransitcompany.com",
+     "url": "https://www.arnoldtransitcompany.com/summer-parking/"
+    }
+   ]
+  },
+  "mauricie": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "seasonal",
+    "note": "園區公路 2027-05-28 至 10-11 開 km 0–63；10/12–24 只開 km 0–8；2026-10-26 至 2027-05-27 只開 km 0–6。Saint-Jean-des-Piles 入口全年。2027 年露營訂位 2/4 美東時間 8 時開放。",
+    "url": "https://parks.canada.ca/pn-np/qc/mauricie/visit/heures-hours"
+   },
+   "entrances": [
+    {
+     "name": "聖讓德皮勒入口 Saint-Jean-des-Piles",
+     "lat": 46.72688,
+     "lon": -72.76752,
+     "road": "Highway 55 出口 226",
+     "season": "全年",
+     "note": "離 Rivière à la Pêche 服務中心 6 公里"
+    },
+    {
+     "name": "聖馬蒂厄入口 Saint-Mathieu",
+     "lat": 46.64844,
+     "lon": -72.96586,
+     "road": "Highway 55 出口 217",
+     "season": "2027-05-28 至 10-11",
+     "note": "離瀑布與泳灘最近"
+    },
+    {
+     "name": "聖傑拉爾入口 Saint-Gérard",
+     "lat": 46.65273,
+     "lon": -72.8472,
+     "road": "Saint-Gérard-des-Laurentides",
+     "season": "全年",
+     "note": "不通園區公路，車不能開進去"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "聖莫里斯觀景台 Saint-Maurice Lookout",
+     "lat": 46.742,
+     "lon": -72.779,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "短走即到，俯看聖莫里斯河",
+     "approx": "Belvédère du Saint-Maurice, La Mauricie National Park, Quebec, Canada"
+    },
+    {
+     "name": "布夏湖野餐區 Lac Bouchard",
+     "lat": 46.792,
+     "lon": -72.835,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "湖邊野餐區，旁有小瀑布",
+     "approx": "Lac Bouchard, La Mauricie National Park, Quebec, Canada"
+    },
+    {
+     "name": "空瓶觀景台 Vide-Bouteille Lookout",
+     "lat": 46.70869,
+     "lon": -73.03369,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "好走，有巨大紅椅"
+    },
+    {
+     "name": "松島觀景台 Île-aux-Pins Lookout",
+     "lat": 46.705,
+     "lon": -73.02,
+     "reach": "walk",
+     "walk": "來回 0.8 公里（單程 400 公尺，有階梯）",
+     "rv": "unknown",
+     "note": "下樓梯看 Wapizagonke 湖",
+     "approx": "Belvédère Île-aux-Pins, La Mauricie National Park, Quebec, Canada"
+    },
+    {
+     "name": "瀑布群 Les Cascades",
+     "lat": 46.6755,
+     "lon": -73.01337,
+     "reach": "walk",
+     "walk": "環線 2.2 公里，另加 Les Falaises 接駁段",
+     "rv": "unknown",
+     "note": "橋關閉，要從步道繞進去"
+    },
+    {
+     "name": "通道觀景台 Le Passage Lookout",
+     "lat": 46.793,
+     "lon": -72.975,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "重建關閉，預定 2027 春重開",
+     "approx": "Belvédère Le Passage, La Mauricie National Park, Quebec, Canada"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "distance_m": 100,
+     "distance_text": "100 公尺（約 10 輛公車）",
+     "note": "會上路面；加拿大公園署全國規定，園區頁沒另訂。"
+    },
+    {
+     "name": "駝鹿",
+     "distance_m": 30,
+     "distance_text": "30 公尺（約 3 輛公車）",
+     "note": "會上路面，限速 50 公里要遵守；距離是全國規定。"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "彎路與單車",
+     "note": "公路限速 50 公里，彎多坡多，與單車共用車道。"
+    },
+    {
+     "name": "沒有救生員",
+     "note": "泳灘無人看守，天氣變化快。"
+    },
+    {
+     "name": "手機收訊有限",
+     "note": "只有部分區域有訊號；園內緊急電話 819-536-3180。"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Rivière à la Pêche Campground",
+     "lat": 46.7552,
+     "lon": -72.8092,
+     "sites": 222,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "2027-05-14 至 10-10；10/11–23 無服務",
+     "reserve": "2027 年訂位 2/4 美東時間 8 時開放；98 個有電（15/20、30 安培）",
+     "bookUrl": "https://reservation.pc.gc.ca",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/activ/camping/camping-campground",
+     "approx": "Rivière à la Pêche Campground, La Mauricie National Park, Quebec, Canada"
+    },
+    {
+     "name": "Mistagance Campground",
+     "lat": 46.66514,
+     "lon": -72.99345,
+     "sites": 91,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "2027-05-28 至 10-10",
+     "reserve": "2027 年訂位 2/4 美東時間 8 時開放；26 個有電",
+     "bookUrl": "https://reservation.pc.gc.ca",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/activ/camping/camping-campground"
+    },
+    {
+     "name": "Wapizagonke Campground",
+     "lat": 46.74987,
+     "lon": -73.05532,
+     "sites": 217,
+     "rv": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "2027-06-18 至 09-05",
+     "reserve": "2027 年訂位 2/4 美東時間 8 時開放；發電機限 9–12、17–20 時",
+     "bookUrl": "https://reservation.pc.gc.ca",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/activ/camping/camping-campground"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Dates and hours of operation - La Mauricie",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/visit/heures-hours"
+    },
+    {
+     "title": "Lookouts - La Mauricie",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/visit/belvedere-lookout"
+    },
+    {
+     "title": "Bulletin: temporary closure of a section of the Parkway",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/securite-safety/bulletins/4EBCF38E-B2EC-4981-8437-E3F84BF93307"
+    },
+    {
+     "title": "Bulletin: M bridge closed",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/securite-safety/bulletins/23CAFDD8-8B48-487E-8825-F0BA97E54E45"
+    },
+    {
+     "title": "Bulletin: closure of Le Passage Lookout area",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/securite-safety/bulletins/43DC4E3A-5563-467D-A52D-D5EEAF451DAF"
+    },
+    {
+     "title": "Summer visit itineraries - La Mauricie",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/activ/itineraires-itineraries"
+    },
+    {
+     "title": "Fees - La Mauricie",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/visit/tarifs-fees"
+    },
+    {
+     "title": "Semi-serviced campgrounds - La Mauricie",
+     "url": "https://parks.canada.ca/pn-np/qc/mauricie/activ/camping/camping-campground"
+    },
+    {
+     "title": "Top tips to respect wildlife (Parks Canada)",
+     "url": "https://parks.canada.ca/voyage-travel/conseils-tips/faune-wildlife"
+    }
+   ]
+  },
+  "okefenokee": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "開車、走步道不用預約。西門州立公園遊船 90 分鐘，12 歲以上 22.5 美元、5–11 歲 15 美元，只收 7 天內電話預約（912-637-5274），不退款。東門遊船找 Okefenokee Adventures（912-496-7156）。水上過夜要許可，最早一個月前打 912-496-3331，週二到週四 7:00–10:00。",
+    "url": "https://www.fws.gov/locations/okefenokee-national-wildlife-refuge/plan-your-visit"
+   },
+   "entrances": [
+    {
+     "name": "東門 Suwannee Canal Recreation Area",
+     "lat": 30.73995,
+     "lon": -82.12706,
+     "road": "GA-121／GA-23",
+     "season": "全年，每天關門時間不同",
+     "note": "Folkston 西南 11 英里（18 公里）；導航用 4155 Suwannee Canal Rd"
+    },
+    {
+     "name": "西門 Okefenokee State Park",
+     "lat": 30.82322,
+     "lon": -82.3648,
+     "road": "GA-177",
+     "season": "全年 7:00–22:00",
+     "note": "GA-177 是 17 英里（27 公里）死路，正在重鋪，進出會等"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "短吻鱷池 Alligator Pond",
+     "lat": 30.72344,
+     "lon": -82.13995,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "自駕路線第 4 站，常看到短吻鱷"
+    },
+    {
+     "name": "切瑟島農莊 Chesser Island Homestead",
+     "lat": 30.71539,
+     "lon": -82.1554,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "第 11 站，沼澤人家老屋，有廁所"
+    },
+    {
+     "name": "切瑟島木棧道 Chesser Island Boardwalk",
+     "lat": 30.71239,
+     "lon": -82.16245,
+     "reach": "walk",
+     "walk": "來回 2.4 公里",
+     "rv": "ok",
+     "note": "盡頭有 40 呎觀景塔，可停拖車"
+    },
+    {
+     "name": "顫土步道 Trembling Earth Trail",
+     "lat": 30.82872,
+     "lon": -82.36163,
+     "reach": "walk",
+     "walk": "環線 1.1 公里",
+     "rv": "unknown",
+     "note": "西門碼頭後方，長段高架木棧道"
+    },
+    {
+     "name": "比利島 Billys Island",
+     "lat": 30.80522,
+     "lon": -82.3404,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "從西門搭船或租船，看水位"
+    },
+    {
+     "name": "蘇萬尼河堰 Suwannee River Sill",
+     "lat": 30.8045,
+     "lon": -82.417,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "日出到日落開，前 1.5 英里有鋪面",
+     "approx": "Suwannee River Sill, Fargo, Georgia, USA"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "美洲短吻鱷",
+     "distance_m": 6,
+     "distance_text": "20 呎（約 6 公尺）",
+     "note": "不能餵、不能騷擾；坐船時手腳留在船內"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "短吻鱷水域",
+     "note": "禁止游泳，也禁止立槳；寵物不能上船"
+    },
+    {
+     "name": "蚊蟲與蜱蟲",
+     "note": "帶防蟲液，走完步道檢查身體"
+    },
+    {
+     "name": "高溫與雷雨",
+     "note": "天熱時午後常有雷雨；自駕路線沿途沒水，自己帶夠"
+    },
+    {
+     "name": "毒蛇",
+     "note": "留在步道和木棧道上，看清楚再下腳"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Okefenokee State Park（原 Stephen C. Foster）",
+     "lat": 30.82322,
+     "lon": -82.3648,
+     "sites": 52,
+     "rv": true,
+     "rvMaxM": 15.2,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年；22:00–7:00 鎖門",
+     "reserve": "最早 13 個月前訂，網路或 800-864-7275；週末至少 2 晚、連假 3 晚",
+     "bookUrl": "https://gastateparks.reserveamerica.com/camping/stephen-c-foster-state-park/r/campgroundDetails.do?contractCode=GA&parkId=530194",
+     "url": "https://gastateparks.org/Okefenokee"
+    },
+    {
+     "name": "Laura S. Walker State Park",
+     "lat": 31.14347,
+     "lon": -82.21453,
+     "sites": 44,
+     "rv": true,
+     "rvMaxM": 12.1,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "最早 13 個月前訂，網路或 800-864-7275；週末至少 2 晚、連假 3 晚",
+     "bookUrl": "https://gastateparks.reserveamerica.com/camping/laura-s-walker-state-park/r/campgroundDetails.do?contractCode=GA&parkId=530177",
+     "url": "https://gastateparks.org/LauraSWalker"
+    },
+    {
+     "name": "Traders Hill Recreation Area",
+     "lat": 30.783,
+     "lon": -82.027,
+     "rv": true,
+     "rvMaxM": 12.1,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "season": "未查到，先打 912-496-3412",
+     "reserve": "電話 912-496-3412 問郡政府",
+     "bookUrl": "https://exploregeorgia.org/folkston/places-to-stay/campgrounds-rv-parks/traders-hill-campground-recreation-area",
+     "url": "https://exploregeorgia.org/folkston/places-to-stay/campgrounds-rv-parks/traders-hill-campground-recreation-area",
+     "unread": true,
+     "approx": "Traders Hill Recreation Area, Folkston, Georgia, USA"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Okefenokee National Wildlife Refuge - U.S. Fish & Wildlife Service",
+     "url": "https://www.fws.gov/refuge/okefenokee"
+    },
+    {
+     "title": "Plan Your Visit - Okefenokee NWR",
+     "url": "https://www.fws.gov/locations/okefenokee-national-wildlife-refuge/plan-your-visit"
+    },
+    {
+     "title": "Auto tour - Okefenokee NWR",
+     "url": "https://www.fws.gov/locations/okefenokee-national-wildlife-refuge/auto-tour"
+    },
+    {
+     "title": "Hiking - Okefenokee NWR",
+     "url": "https://www.fws.gov/locations/okefenokee-national-wildlife-refuge/hiking"
+    },
+    {
+     "title": "Okefenokee NWR general brochure (2025)",
+     "url": "https://www.fws.gov/carp/sites/default/files/documents/2025-05/general-brochure-2025-okefenokee-nwr.pdf"
+    },
+    {
+     "title": "Okefenokee State Park - Georgia State Parks",
+     "url": "https://gastateparks.org/Okefenokee"
+    },
+    {
+     "title": "Stephen C. Foster State Park renamed Okefenokee State Park",
+     "url": "https://gastateparks.org/press-release-parks/Stephen-C-Foster-State-Park-Officially-Renamed-Okefenokee-State-Park"
+    }
+   ]
+  },
+  "outerbanks": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "一般入園不用許可。開車上沙灘要買 ORV 許可（10 天 50 美元、一年 120 美元）。Bodie 島燈塔登塔票當天 7:00 起在 recreation.gov 開賣。",
+    "url": "https://www.nps.gov/caha/planyourvisit/fees.htm"
+   },
+   "entrances": [
+    {
+     "name": "鯨骨路口 Whalebone Junction",
+     "lat": 35.9064,
+     "lon": -75.59868,
+     "road": "NC-12",
+     "season": "全年",
+     "note": "US-64 與 NC-12 交會，國家海岸北口"
+    },
+    {
+     "name": "奧克拉科克渡輪碼頭 Ocracoke Silver Lake Terminal",
+     "lat": 35.11578,
+     "lon": -75.98663,
+     "road": "NC-12",
+     "season": "全年，依渡輪班次",
+     "note": "從 Cedar Island、Swan Quarter 搭船，須預約；依車長收費"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "萊特兄弟國家紀念園區 Wright Brothers National Memorial",
+     "lat": 36.01998,
+     "lon": -75.66752,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "首飛地點，在鯨骨路口以北",
+     "approx": "Wright Brothers National Memorial, Kill Devil Hills, North Carolina, USA"
+    },
+    {
+     "name": "博迪島燈塔 Bodie Island Lighthouse",
+     "lat": 35.81828,
+     "lon": -75.56398,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "遊客中心因火災關到 2027 夏中"
+    },
+    {
+     "name": "哈特拉斯角燈塔 Cape Hatteras Lighthouse",
+     "lat": 35.25054,
+     "lon": -75.52882,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "整修中不能登塔，外面全天開放"
+    },
+    {
+     "name": "奧克拉科克馬場 Ocracoke Pony Pens",
+     "lat": 35.14871,
+     "lon": -75.8712,
+     "reach": "shuttle",
+     "rv": "unknown",
+     "note": "搭渡輪過去；木棧道末端受損"
+    },
+    {
+     "name": "奧克拉科克燈塔 Ocracoke Lighthouse",
+     "lat": 35.1111,
+     "lon": -75.98068,
+     "reach": "shuttle",
+     "rv": "unknown",
+     "note": "搭渡輪過去；不開放登塔"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "野生動物",
+     "distance_m": 23,
+     "distance_text": "25 碼（約 23 公尺）",
+     "note": "國家公園署多數園區的規定；本園只寫保持距離"
+    },
+    {
+     "name": "濱鳥與海龜巢區",
+     "note": "3–9 月圍起的沙灘不能進，封閉範圍每天可能變"
+    },
+    {
+     "name": "奧克拉科克馬",
+     "note": "馬場圍欄內禁止進入，只能在外面看"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "離岸流",
+     "note": "被帶走就沿岸平行游；夏季選有救生員的 5 處沙灘"
+    },
+    {
+     "name": "風暴殘骸",
+     "note": "Rodanthe 到 Hatteras 有房屋殘骸；破損化糞池可能汙染沙灘"
+    },
+    {
+     "name": "毒蛇",
+     "note": "有響尾蛇、銅頭蝮和棉口蛇，注意警告牌"
+    },
+    {
+     "name": "沙洞坍塌",
+     "note": "挖洞不要深過膝蓋，離開前填平"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Current Conditions - Cape Hatteras NS",
+     "url": "https://www.nps.gov/caha/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "Lighthouse Climbs - Cape Hatteras NS",
+     "url": "https://www.nps.gov/caha/planyourvisit/lighthouseclimbs.htm"
+    },
+    {
+     "title": "Fees & Passes - Cape Hatteras NS",
+     "url": "https://www.nps.gov/caha/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Fees & Passes - Wright Brothers NMem",
+     "url": "https://www.nps.gov/wrbr/planyourvisit/fees.htm"
+    },
+    {
+     "title": "NCDOT Ferry Tolls",
+     "url": "https://www.ncdot.gov/divisions/ferry/Pages/ferry-tolls.aspx"
+    },
+    {
+     "title": "NCDOT to begin collecting ferry tolls Jan. 1 - Coastal Review",
+     "url": "https://coastalreview.org/2026/12/ncdot-to-begin-collecting-state-mandated-ferry-tolls-jan-1/"
+    },
+    {
+     "title": "Hatteras-Ocracoke vehicle ferry resumes service - Ocracoke Observer",
+     "url": "https://ocracokeobserver.com/2026/12/15/hatteras-ocracoke-vehicle-ferry-resumes-service/"
+    },
+    {
+     "title": "Hatteras Lighthouse Restoration Update, Fall 2026",
+     "url": "https://www.nps.gov/articles/000/hatteras-lighthouse-restoration-update-fall-2026.htm"
+    },
+    {
+     "title": "Thanksgiving Storm Recovery Updates",
+     "url": "https://www.nps.gov/caha/learn/news/cape-hatteras-national-seashore-provides-thanksgiving-storm-recovery-updates.htm"
+    },
+    {
+     "title": "Safety - Cape Hatteras NS",
+     "url": "https://www.nps.gov/caha/planyourvisit/safety.htm"
+    },
+    {
+     "title": "7 Ways to Safely Watch Wildlife",
+     "url": "https://www.nps.gov/subjects/watchingwildlife/7ways.htm"
+    }
+   ]
+  },
+  "picturedrocks": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "seasonal",
+    "note": "入園不需預約。12/1–3/31 只有 Sand Point Road 剷雪，其他未剷雪園區道路改為雪上摩托車道，汽車禁入，融雪後才重開。三處可開車到的營地 5/15–10/15 開放，一律先在 Recreation.gov 預訂（6 個月前開放）。",
+    "url": "https://www.nps.gov/piro/planyourvisit/winter-road-closures.htm"
+   },
+   "entrances": [
+    {
+     "name": "穆尼辛（西側） Munising",
+     "lat": 46.42372,
+     "lon": -86.62382,
+     "road": "H-58 / Sand Point Road",
+     "season": "全年（Sand Point Road 冬季會剷雪）",
+     "note": "遊客中心停車場可停大型 RV；2027 年步道施工期間車位可能減少"
+    },
+    {
+     "name": "大馬雷（東側） Grand Marais",
+     "lat": 46.65768,
+     "lon": -86.02102,
+     "road": "H-58 / M-77",
+     "season": "遊客中心 6/1 起開放；冬季 H-58 往西不剷雪",
+     "note": "Grand Sable 遊客中心停車位有限，不適合大型車"
+    },
+    {
+     "name": "礦工城堡路口 Miners Castle Road",
+     "lat": 46.49548,
+     "lon": -86.55128,
+     "road": "H-11 Miners Castle Road",
+     "season": "冬季因雪封閉",
+     "note": "停車場可停大型 RV"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "礦工城堡 Miners Castle",
+     "lat": 46.49548,
+     "lon": -86.55128,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "唯一能開車抵達的懸崖觀景台，共三處平台"
+    },
+    {
+     "name": "蘇必略湖觀景台 Lake Superior Overlook",
+     "lat": 46.65625,
+     "lon": -86.18207,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "停車場旁平台可推輪椅，有樓梯下沙灘"
+    },
+    {
+     "name": "滑木道觀景點 Log Slide Overlook",
+     "lat": 46.65359,
+     "lon": -86.11108,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "再走來回 0.4 公里，看沙丘與燈塔"
+    },
+    {
+     "name": "薩布爾瀑布 Sable Falls",
+     "lat": 46.66815,
+     "lon": -86.01438,
+     "reach": "walk",
+     "walk": "需下 168 級階梯，回程爬回",
+     "rv": "ok",
+     "note": "75 英尺（約 23 公尺）瀑布"
+    },
+    {
+     "name": "礦工瀑布 Miners Falls",
+     "lat": 46.47472,
+     "lon": -86.53141,
+     "reach": "walk",
+     "walk": "來回 1.9 公里（1.2 英里）",
+     "rv": "ok",
+     "note": "長逾 32 英尺（9.75 公尺）的車禁入"
+    },
+    {
+     "name": "彩岩懸崖遊船 Pictured Rocks Cruises",
+     "lat": 46.41278,
+     "lon": -86.65449,
+     "reach": "shuttle",
+     "rv": "unknown",
+     "note": "約 2 小時，從湖上看懸崖與 Spray 瀑布"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "note": "食物鎖在車內或防熊箱；看到熊請通報，並保持足夠距離"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "離岸流",
+     "note": "湖邊沒有救生員，會有離岸流"
+    },
+    {
+     "name": "懸崖邊緣崩落",
+     "note": "崖緣持續侵蝕，不要靠近邊緣"
+    },
+    {
+     "name": "小船下湖",
+     "note": "蘇必略湖只適合海洋獨木舟，不可用休閒型小艇"
+    },
+    {
+     "name": "黑蠅與山毛櫸斷枝",
+     "note": "5 月中至 6 月中黑蠅多；枯死山毛櫸會突然掉枝"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Winter Road Closures - Pictured Rocks National Lakeshore",
+     "url": "https://www.nps.gov/piro/planyourvisit/winter-road-closures.htm"
+    },
+    {
+     "title": "Directions - Pictured Rocks National Lakeshore",
+     "url": "https://www.nps.gov/piro/planyourvisit/directions.htm"
+    },
+    {
+     "title": "Fees & Passes - Pictured Rocks National Lakeshore",
+     "url": "https://www.nps.gov/piro/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Hiking at Pictured Rocks",
+     "url": "https://www.nps.gov/piro/planyourvisit/hikes.htm"
+    },
+    {
+     "title": "Munising Falls Trail Construction Contract Awarded (2026-09-03)",
+     "url": "https://www.nps.gov/piro/learn/news/2026-09-03-munising-falls-contract-awarded.htm"
+    },
+    {
+     "title": "2027 Pictured Rocks Cruise Schedule",
+     "url": "https://www.picturedrocks.com/fares-schedule/"
+    },
+    {
+     "title": "nps.gov",
+     "url": "https://www.nps.gov/piro/planyourvisit/basicinfo.htm"
+    }
+   ]
+  },
+  "redriver": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "白天玩不用預約。車子 22:00–6:00 停在峽谷區或 Indian Creek（KY 15 以北），每輛車要有過夜許可：1 天 5 美元、3 天 7 美元、一年 50 美元。離道路與步道 300 呎（91 公尺）內、離 Gray's Arch 600 呎（183 公尺）內禁止露營。",
+    "url": "https://www.fs.usda.gov/r08/danielboone/recreation/red-river-gorge"
+   },
+   "entrances": [
+    {
+     "name": "斯萊德入口 Slade（KY 11）",
+     "lat": 37.79508,
+     "lon": -83.70408,
+     "road": "KY 11",
+     "season": "全年",
+     "note": "Mountain Parkway 33 號出口，往南約 2 英里（3.2 公里）到 Natural Bridge"
+    },
+    {
+     "name": "松嶺入口 Pine Ridge（KY 715）",
+     "lat": 37.76397,
+     "lon": -83.6138,
+     "road": "KY 715",
+     "season": "全年；冬天除雪順位低",
+     "note": "不經隧道，但車道只有 8–9 呎（2.4–2.7 公尺）寬、急彎多"
+    },
+    {
+     "name": "納達隧道入口 Nada Tunnel（KY 77）",
+     "lat": 37.81723,
+     "lon": -83.68098,
+     "road": "KY 77",
+     "season": "全年",
+     "note": "標示限高 12 呎（3.66 公尺），寬 12 呎，單線會車"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "惡魔峽谷觀景台 Devils Canyon Overlook",
+     "lat": 37.816,
+     "lon": -83.585,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "Sky Bridge Road 旁，有停車位",
+     "approx": "Devils Canyon Overlook, Red River Gorge, Kentucky, USA"
+    },
+    {
+     "name": "天空橋 Sky Bridge",
+     "lat": 37.8181,
+     "lon": -83.5805,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "路底停車，環線步道走拱上拱下",
+     "approx": "Sky Bridge, Red River Gorge, Kentucky, USA"
+    },
+    {
+     "name": "格萊迪遊客中心 Gladie Visitor Center",
+     "lat": 37.83394,
+     "lon": -83.60856,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "KY 715 河谷段，拿地圖問路況"
+    },
+    {
+     "name": "天然橋 Natural Bridge",
+     "lat": 37.77312,
+     "lon": -83.68541,
+     "reach": "walk",
+     "walk": "來回 2.4 公里",
+     "rv": "unknown",
+     "note": "長 78、高 65 呎；可搭 Skylift 上去"
+    },
+    {
+     "name": "煙囪頂觀景台 Chimney Top Overlook",
+     "lat": 37.82276,
+     "lon": -83.62268,
+     "reach": "walk",
+     "walk": "來回 1 公里",
+     "rv": "unknown",
+     "note": "崖邊看河谷，冬天路不通"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "note": "遠遠看到就改道、慢慢退，不要跑；食物鎖進車裡"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "懸崖",
+     "note": "拱頂與崖邊很多沒有欄杆，小孩要牽好"
+    },
+    {
+     "name": "窄路急彎",
+     "note": "KY 77／715 車道 8–9 呎（2.4–2.7 公尺）寬，限速 35 英里"
+    },
+    {
+     "name": "隧道口結冰",
+     "note": "Nada Tunnel 東口冬天會積水結冰"
+    },
+    {
+     "name": "毒蛇",
+     "note": "州自然保護區列為危險之一，手腳別伸進岩縫"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Natural Bridge State Resort Park（Middle Fork、Whittleton）",
+     "lat": 37.78046,
+     "lon": -83.67385,
+     "sites": 86,
+     "rv": true,
+     "rvMaxM": 17.6,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "season": "3 月中到 11 月中；2027 年關到 3/14",
+     "reserve": "網路或電話，最早 12 個月前、最晚 2 天前；多數電力營位短於 13 公尺，先看各位長度",
+     "bookUrl": "https://kentuckystateparks.reserveamerica.com/camping/natural-bridge-state-resort-park/r/campgroundDetails.do?contractCode=KY&parkId=91912",
+     "url": "https://kentuckystateparks.reserveamerica.com/camping/natural-bridge-state-resort-park/r/campgroundDetails.do?contractCode=KY&parkId=91912"
+    },
+    {
+     "name": "Koomer Ridge Campground",
+     "lat": 37.7845,
+     "lon": -83.6318,
+     "sites": 54,
+     "rv": true,
+     "water": true,
+     "showers": true,
+     "season": "全年；沖水廁所與淋浴只在 4/1–10/31",
+     "reserve": "Recreation.gov 訂；54 個營位只有 19 個可能停得下 RV",
+     "bookUrl": "https://www.recreation.gov/camping/campgrounds/10311270",
+     "url": "https://www.fs.usda.gov/r08/danielboone/recreation/koomer-ridge-campground",
+     "unread": true,
+     "approx": "Koomer Ridge Campground, Kentucky, USA"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Red River Gorge Corridor Study (Kentucky Transportation Cabinet, 2023)",
+     "url": "https://transportation.ky.gov/Planning/Planning%20Studies%20and%20Reports/RRG%20Study_20230719_Final.pdf"
+    },
+    {
+     "title": "Nada Tunnel closure and alternate routes (KYTC)",
+     "url": "https://content.govdelivery.com/accounts/KYTC/bulletins/3ea6b17"
+    },
+    {
+     "title": "Red River Gorge - Daniel Boone National Forest",
+     "url": "https://www.fs.usda.gov/r08/danielboone/recreation/red-river-gorge"
+    },
+    {
+     "title": "Winter Road Closures - Daniel Boone National Forest",
+     "url": "https://www.fs.usda.gov/r08/danielboone/alerts/red-river-gorge-indian-creek-winter-road-closures"
+    },
+    {
+     "title": "Natural Bridge campground - Kentucky State Parks reservations",
+     "url": "https://kentuckystateparks.reserveamerica.com/camping/natural-bridge-state-resort-park/r/campgroundDetails.do?contractCode=KY&parkId=91912"
+    },
+    {
+     "title": "Natural Bridge - Kentucky Tourism",
+     "url": "https://www.kentuckytourism.com/places-to-go/natural-attractions/natural-bridge"
+    },
+    {
+     "title": "Natural Bridge State Resort Park - America's State Parks（非官方）",
+     "url": "https://www.americasstateparks.org/state-park/natural-bridge-state-resort-park"
+    }
+   ]
+  },
+  "sleepingbear": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "seasonal",
+    "note": "入園不需預約。皮爾斯斯托金景觀公路約 5 月下旬至 10 月下旬開放車輛，冬春只能步行進入，2026–27 冬季施工時部分路段連步行也可能關閉。2027 年確切開放日尚未公布。",
+    "url": "https://www.nps.gov/places/000/pierce-stocking-scenic-drive.htm"
+   },
+   "entrances": [
+    {
+     "name": "恩派爾遊客中心 Empire",
+     "lat": 44.81154,
+     "lon": -86.05624,
+     "road": "M-72 / M-22",
+     "season": "全年"
+    },
+    {
+     "name": "皮爾斯斯托金景觀公路入口 Pierce Stocking Scenic Drive Entrance",
+     "lat": 44.85163,
+     "lon": -86.03891,
+     "road": "M-109",
+     "season": "約 10 月下旬至 5 月下旬不開放車輛",
+     "note": "禁止拖車；淨高上限 4.11 公尺（13 英尺 6 吋）"
+    },
+    {
+     "name": "沙丘攀登區 Dune Climb",
+     "lat": 44.87525,
+     "lon": -86.04247,
+     "road": "M-109",
+     "season": "湖岸區全年開放",
+     "note": "停車場有大客車與 RV 車位"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "格倫湖觀景台 Glen Lake Overlook",
+     "lat": 44.8542,
+     "lon": -86.048,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "公路第 2 站；禁拖車、限高 4.11 公尺",
+     "approx": "Glen Lake Overlook, Pierce Stocking Scenic Drive, Michigan, USA"
+    },
+    {
+     "name": "密西根湖觀景台 Lake Michigan Overlook",
+     "lat": 44.8437,
+     "lon": -86.0685,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "第 9 站；要走陡坡與鬆沙，禁拖車",
+     "approx": "Lake Michigan Overlook, Pierce Stocking Scenic Drive, Michigan, USA"
+    },
+    {
+     "name": "北沙洲湖觀景台 North Bar Lake Overlook",
+     "lat": 44.85293,
+     "lon": -86.0597,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "公路第 11 站；禁拖車、限高 4.11 公尺"
+    },
+    {
+     "name": "沙丘攀登區 Dune Climb",
+     "lat": 44.87525,
+     "lon": -86.04247,
+     "reach": "drive",
+     "rv": "ok",
+     "note": "284 英尺（約 87 公尺）沙坡就在停車場旁"
+    },
+    {
+     "name": "恩派爾崖步道 Empire Bluff Trail",
+     "lat": 44.7993,
+     "lon": -86.0587,
+     "reach": "walk",
+     "walk": "來回 2.4 公里（1.5 英里）",
+     "rv": "unknown",
+     "light": "sunset",
+     "note": "高崖木棧道看湖，步道口只列小客車位",
+     "approx": "Empire Bluff Trailhead, Empire, Michigan, USA"
+    },
+    {
+     "name": "金字塔角觀景台 Pyramid Point Overlook",
+     "lat": 44.9613,
+     "lon": -85.9305,
+     "reach": "walk",
+     "walk": "來回約 1.9 公里（1.2 英里）",
+     "rv": "unknown",
+     "note": "陡上一段沙地，崖頂看密西根湖",
+     "approx": "Pyramid Point Trailhead, Maple City, Michigan, USA"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "distance_m": 46,
+     "distance_text": "150 英尺／50 碼（約 46 公尺）",
+     "note": "少見；遇到時至少保持這個距離"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "離岸流",
+     "note": "所有湖灘都沒有救生員，下水前先看風浪"
+    },
+    {
+     "name": "不要走下高崖",
+     "note": "園方要求不要從崖頂往湖邊走；沙坡陡，回程很難爬"
+    },
+    {
+     "name": "Dune Climb 低估路程",
+     "note": "到湖邊還要翻 5 座沙丘，來回約 3 小時；每人帶 2 公升水"
+    },
+    {
+     "name": "禁帶玻璃",
+     "note": "5/1–10/31 Dune Climb 禁止攜帶玻璃容器"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Pierce Stocking Scenic Drive",
+     "url": "https://www.nps.gov/places/000/pierce-stocking-scenic-drive.htm"
+    },
+    {
+     "title": "Dune Climb",
+     "url": "https://www.nps.gov/places/000/dune-climb.htm"
+    },
+    {
+     "title": "Empire Bluff Trail",
+     "url": "https://www.nps.gov/places/000/empire-bluff-trail.htm"
+    },
+    {
+     "title": "Fees & Passes - Sleeping Bear Dunes National Lakeshore",
+     "url": "https://www.nps.gov/slbe/planyourvisit/fees.htm"
+    },
+    {
+     "title": "If You See a Bear - Sleeping Bear Dunes National Lakeshore",
+     "url": "https://www.nps.gov/slbe/learn/nature/if-you-see-a-bear.htm"
+    },
+    {
+     "title": "South Manitou Island - Sleeping Bear Dunes National Lakeshore",
+     "url": "https://www.nps.gov/slbe/planyourvisit/southmanitouisland.htm"
+    }
+   ]
+  },
+  "starvedrock": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "不需預約。步道工程自 2025 年冬季做到 2027 年夏季：LaSalle、Tonti 峽谷與 Route 71 的 Parkman's Plain／LaSalle 停車場關閉；Starved Rock、French、Wildcat、St. Louis、Ottawa、Kaskaskia、Illinois 峽谷照常開放。Matthiessen 在 11–12 月獵鹿季會整園關閉（2026 年為 11/20–22、12/3–6、12/11–13）。",
+    "url": "https://dnr.illinois.gov/closures/starved-rock-trail-improvement.html"
+   },
+   "entrances": [
+    {
+     "name": "飢餓岩遊客中心 Starved Rock Visitor Center",
+     "lat": 41.3206,
+     "lon": -88.9946,
+     "road": "IL-178",
+     "season": "全年；河邊低處停車場淹水時關閉",
+     "note": "週末 11:00–15:00 常停滿關閉",
+     "approx": "Starved Rock Visitor Center, Oglesby, Illinois, USA"
+    },
+    {
+     "name": "聖路易峽谷停車場 St. Louis Canyon Lot",
+     "lat": 41.3135,
+     "lon": -89.0085,
+     "road": "IL-178",
+     "season": "全年",
+     "approx": "Saint Louis Canyon parking, Starved Rock State Park, Illinois, USA"
+    },
+    {
+     "name": "伊利諾峽谷停車場 Illinois Canyon Lot",
+     "lat": 41.3065,
+     "lon": -88.9155,
+     "road": "IL-71",
+     "season": "全年",
+     "note": "去 Ottawa、Kaskaskia、Illinois 峽谷，沒有樓梯",
+     "approx": "Illinois Canyon, Starved Rock State Park, Illinois, USA"
+    },
+    {
+     "name": "馬西森州立公園 Matthiessen State Park",
+     "lat": 41.2975,
+     "lon": -89.0256,
+     "road": "IL-178",
+     "season": "全年；11–12 月獵鹿季部分日期關閉",
+     "note": "Dells 區廁所建物關閉，改用流動廁所",
+     "approx": "Matthiessen State Park Dells Area, Oglesby, Illinois, USA"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "飢餓岩 Starved Rock",
+     "lat": 41.3211,
+     "lon": -88.9906,
+     "reach": "walk",
+     "walk": "來回約 1 公里（0.6 哩）",
+     "rv": "unknown",
+     "note": "崖頂看河，要爬樓梯；1 月看鷹",
+     "approx": "Starved Rock, Oglesby, Illinois, USA"
+    },
+    {
+     "name": "法國峽谷 French Canyon",
+     "lat": 41.3192,
+     "lon": -88.9857,
+     "reach": "walk",
+     "walk": "來回約 1.3 公里（0.8 哩）",
+     "rv": "unknown",
+     "note": "離遊客中心最近的峽谷，地面濕滑",
+     "approx": "French Canyon, Starved Rock State Park, Illinois, USA"
+    },
+    {
+     "name": "鷹崖觀景台 Eagle Cliff Overlook",
+     "lat": 41.3207,
+     "lon": -88.9759,
+     "reach": "walk",
+     "walk": "單程約 1.3 公里（0.8 哩）",
+     "rv": "unknown",
+     "note": "崖頂看伊利諾河與秋色",
+     "approx": "Eagle Cliff Overlook, Starved Rock State Park, Illinois, USA"
+    },
+    {
+     "name": "野貓峽谷 Wildcat Canyon",
+     "lat": 41.3188,
+     "lon": -88.9723,
+     "reach": "walk",
+     "walk": "一圈約 3.2 公里（2 哩）",
+     "rv": "unknown",
+     "note": "峽谷瀑布，春天水量較大",
+     "approx": "Wildcat Canyon, Starved Rock State Park, Illinois, USA"
+    },
+    {
+     "name": "聖路易峽谷 St. Louis Canyon",
+     "lat": 41.311,
+     "lon": -89.004,
+     "reach": "walk",
+     "walk": "從遊客中心來回約 4.8 公里（3 哩）",
+     "rv": "unknown",
+     "note": "春天瀑布、1 月冰瀑",
+     "approx": "Saint Louis Canyon, Starved Rock State Park, Illinois, USA"
+    },
+    {
+     "name": "馬西森 Cascade Falls Matthiessen Cascade Falls",
+     "lat": 41.296,
+     "lon": -89.0245,
+     "reach": "walk",
+     "rv": "unknown",
+     "note": "從 Dells 區停車場下峽谷",
+     "approx": "Cascade Falls, Matthiessen State Park, Illinois, USA"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "白頭海鵰",
+     "note": "1 月河面結冰時聚在河中小島，從 Starved Rock 崖頂遠看"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "懸崖墜落",
+     "note": "離開步道會罰款；園方說多人在 Matthiessen 重傷或死亡"
+    },
+    {
+     "name": "冬天結冰",
+     "note": "步道與樓梯結冰積雪，官方建議鞋底加冰爪"
+    },
+    {
+     "name": "禁止下水",
+     "note": "瀑布、溪水與水潭都不能涉水或游泳"
+    },
+    {
+     "name": "夏季高溫",
+     "note": "步道上沒有飲水與廁所，人和狗都曾熱衰竭"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Starved Rock Campground",
+     "lat": 41.306,
+     "lon": -88.974,
+     "sites": 133,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "West Loop 全年；East Loop 感恩節前的週末關到 4/1",
+     "reserve": "必須預約，6 個月前到 4 天前線上訂，手續費 10 美元；2 天內可現場",
+     "bookUrl": "https://camp.exploremoreil.com",
+     "url": "https://dnr.illinois.gov/parks/camp/park.starvedrock.html",
+     "approx": "Starved Rock Campground, Oglesby, Illinois, USA"
+    },
+    {
+     "name": "Illini State Park Campground",
+     "lat": 41.319,
+     "lon": -88.711,
+     "rv": true,
+     "hookups": true,
+     "season": "官方頁未寫；部分營區可能 11/1–4/30 關閉，訂位前先問",
+     "reserve": "線上預約，手續費 10 美元不退",
+     "bookUrl": "https://camp.exploremoreil.com",
+     "url": "https://dnr.illinois.gov/parks/camp/park.illini.html",
+     "approx": "Illini State Park, Marseilles, Illinois, USA"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Trail improvement closures (Illinois DNR)",
+     "url": "https://dnr.illinois.gov/closures/starved-rock-trail-improvement.html"
+    },
+    {
+     "title": "Starved Rock State Park (Illinois DNR)",
+     "url": "https://dnr.illinois.gov/parks/park.starvedrock.html"
+    },
+    {
+     "title": "Common Q&A PDF (Illinois DNR)",
+     "url": "https://dnr.illinois.gov/content/dam/soi/en/web/dnr/parks/documents/starvedrock-common-park-qa.pdf"
+    },
+    {
+     "title": "Matthiessen State Park (Illinois DNR)",
+     "url": "https://dnr.illinois.gov/parks/park.matthiessen.html"
+    },
+    {
+     "title": "Matthiessen activities & rules (Illinois DNR)",
+     "url": "https://dnr.illinois.gov/parks/activity/park.matthiessen.html"
+    },
+    {
+     "title": "Starved Rock camping (Illinois DNR)",
+     "url": "https://dnr.illinois.gov/parks/camp/park.starvedrock.html"
+    }
+   ]
+  },
+  "tallulah": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "permit",
+    "note": "崖邊步道不用許可。下谷底（Sliding Rock）要免費許可：每天 100 張，當天到遊客中心現領，8:00、10:00、12:00 講習準時開始。夏天酷熱指數到「Extreme Caution」那天只在 8:00 發，中午前要出谷。放水日不發許可、不能下谷，2027 年泛舟放水日：4/3、4、10、11，11/6、7、13、14、20、21；4 月中到陣亡將士紀念日前、9 月、10 月另有景觀放水日，去前打 706-754-7981。",
+    "url": "https://gastateparks.org/TallulahGorge"
+   },
+   "entrances": [
+    {
+     "name": "遊客中心入口 Jane Hurt Yarn Interpretive Center",
+     "lat": 34.73985,
+     "lon": -83.39061,
+     "road": "US-441",
+     "season": "全年",
+     "note": "從 US-441 轉 Jane Hurt Yarn Drive"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "北緣觀景點 1 Oceana Falls",
+     "lat": 34.7385,
+     "lon": -83.391,
+     "reach": "walk",
+     "walk": "來回 2.4 公里",
+     "rv": "unknown",
+     "note": "峽谷深 750 呎，往南視野最好",
+     "approx": "Tallulah Gorge Overlook 1, Tallulah Falls, Georgia, USA"
+    },
+    {
+     "name": "北緣觀景點 2、3 L'Eau d'Or Falls",
+     "lat": 34.74,
+     "lon": -83.3945,
+     "reach": "walk",
+     "rv": "unknown",
+     "note": "遊客中心後方橡膠鋪面步道可到",
+     "approx": "L'Eau d'Or Falls, Tallulah Gorge, Georgia, USA"
+    },
+    {
+     "name": "懸索橋 Suspension Bridge",
+     "lat": 34.7393,
+     "lon": -83.393,
+     "reach": "walk",
+     "walk": "來回 3.2 公里",
+     "rv": "unknown",
+     "note": "離谷底 80 呎，階梯多，狗不能走",
+     "approx": "Tallulah Gorge Suspension Bridge, Georgia, USA"
+    },
+    {
+     "name": "南緣觀景點 8 Hurricane Falls",
+     "lat": 34.73805,
+     "lon": -83.3907,
+     "reach": "walk",
+     "walk": "來回 2.4 公里",
+     "rv": "unknown",
+     "note": "峽谷深 500 呎，正對遊客中心"
+    },
+    {
+     "name": "塔盧拉岬觀景台 Tallulah Point Overlook",
+     "lat": 34.7365,
+     "lon": -83.389,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "舊 US-441 旁的私人商店，下車就看到",
+     "approx": "Tallulah Point Overlook, Tallulah Falls, Georgia, USA"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "遊隼",
+     "note": "2/1 到 3 月第三週築巢，攀岩區關閉，可能延到 6 月初"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "放水",
+     "note": "泛舟放水 500–700 cfs（平常 35–40），放水日不能下谷"
+    },
+    {
+     "name": "溼滑岩石",
+     "note": "谷底全是石頭，溼了特別滑；下雨也可能不開放"
+    },
+    {
+     "name": "大量階梯",
+     "note": "Hurricane Falls 環線共 1,099 階，有慢性病別走"
+    },
+    {
+     "name": "夏天酷熱",
+     "note": "酷熱指數高的日子，階梯中午關閉"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Tallulah Gorge State Park Campground",
+     "lat": 34.744,
+     "lon": -83.401,
+     "sites": 52,
+     "rv": true,
+     "rvMaxM": 15.2,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "最早 13 個月前訂，網路或 800-864-7275；週末至少 2 晚、連假 3 晚",
+     "bookUrl": "https://gastateparks.reserveamerica.com/camping/tallulah-gorge-state-park/r/campgroundDetails.do?contractCode=GA&parkId=530196",
+     "url": "https://gastateparks.org/TallulahGorge",
+     "approx": "Tallulah Gorge State Park Campground, Tallulah Falls, Georgia, USA"
+    },
+    {
+     "name": "Moccasin Creek State Park",
+     "lat": 34.84616,
+     "lon": -83.58733,
+     "sites": 53,
+     "rv": true,
+     "rvMaxM": 15.2,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "全年",
+     "reserve": "最早 13 個月前訂，網路或 800-864-7275；週末至少 2 晚、連假 3 晚",
+     "bookUrl": "https://gastateparks.reserveamerica.com/camping/moccasin-creek-state-park/r/campgroundDetails.do?contractCode=GA&parkId=530181",
+     "url": "https://gastateparks.org/MoccasinCreek"
+    },
+    {
+     "name": "Black Rock Mountain State Park",
+     "lat": 34.91195,
+     "lon": -83.4171,
+     "sites": 44,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "全年；結冰時可能關閉",
+     "reserve": "最早 13 個月前訂，網路或 800-864-7275；週末至少 2 晚、連假 3 晚；上山路陡又彎",
+     "bookUrl": "https://gastateparks.reserveamerica.com/camping/black-rock-mountain-state-park/r/campgroundDetails.do?contractCode=GA&parkId=530146",
+     "url": "https://gastateparks.org/BlackRockMountain"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Tallulah Gorge State Park - Georgia State Parks",
+     "url": "https://gastateparks.org/TallulahGorge"
+    },
+    {
+     "title": "Trails - Tallulah Gorge State Park",
+     "url": "https://gastateparks.org/TallulahGorge/Trails"
+    },
+    {
+     "title": "ParkPass - Georgia State Parks",
+     "url": "https://gastateparks.org/parkpass"
+    },
+    {
+     "title": "2027 Southeast Advanced Release Schedule - American Whitewater",
+     "url": "https://www.americanwhitewater.org/article/2027-southeast-advanced-release-schedule/"
+    },
+    {
+     "title": "Tallulah Gorge campground - reservations",
+     "url": "https://gastateparks.reserveamerica.com/camping/tallulah-gorge-state-park/r/campgroundDetails.do?contractCode=GA&parkId=530196"
+    }
+   ]
+  },
+  "thousandislands": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "岸上三處不用預約，到場付停車費或自助投幣箱登記。島上只能搭船，船要自己找業者；2027 年露營訂位 2/3 美東時間 8 時開放。",
+    "url": "https://parks.canada.ca/pn-np/on/1000/visit/heures-hours"
+   },
+   "entrances": [
+    {
+     "name": "馬洛里敦碼頭 Mallorytown Landing",
+     "lat": 44.45486,
+     "lon": -75.85909,
+     "road": "1000 Islands Parkway（401 號公路 675 出口）",
+     "season": "設施 5 月中到 10 月中；2027 未公布",
+     "note": "有船隻下水坡道與遊客中心"
+    },
+    {
+     "name": "瓊斯溪步道 Jones Creek",
+     "lat": 44.49082,
+     "lon": -75.82255,
+     "road": "1000 Islands Parkway（675 或 685 出口）",
+     "season": "步道全年，淡季不養護"
+    },
+    {
+     "name": "蘭登灣 Landons Bay",
+     "lat": 44.35893,
+     "lon": -76.06825,
+     "road": "1000 Islands Parkway（647 出口）",
+     "season": "步道全年，淡季不養護"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "馬洛里敦碼頭 Mallorytown Landing",
+     "lat": 44.45486,
+     "lon": -75.85909,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "河岸觀景台、岩刻與壁畫"
+    },
+    {
+     "name": "羅克波特遊船碼頭 Rockport",
+     "lat": 44.37874,
+     "lon": -75.93269,
+     "reach": "shuttle",
+     "rv": "unknown",
+     "note": "搭民營遊船看群島"
+    },
+    {
+     "name": "加納諾克遊船碼頭 Gananoque",
+     "lat": 44.3245,
+     "lon": -76.1625,
+     "reach": "shuttle",
+     "rv": "unknown",
+     "note": "博爾特城堡船班要帶護照",
+     "approx": "City Cruises Gananoque, 280 Main Street, Gananoque, Ontario, Canada"
+    },
+    {
+     "name": "蘭登灣觀景步道 Landons Bay Lookout Trail",
+     "lat": 44.35505,
+     "lon": -76.06775,
+     "reach": "walk",
+     "walk": "步道網共 7 公里，單條長度未列",
+     "rv": "unknown",
+     "note": "官方稱區內最好的天然視野"
+    },
+    {
+     "name": "瓊斯溪步道 Jones Creek",
+     "lat": 44.4954,
+     "lon": -75.8286,
+     "reach": "walk",
+     "walk": "步道網共 12 公里，20 分到 2 小時",
+     "rv": "unknown",
+     "note": "有觀景點與紅椅",
+     "approx": "Jones Creek, Thousand Islands National Park, Ontario, Canada"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "distance_m": 100,
+     "distance_text": "100 公尺（約 10 輛公車）",
+     "note": "偶爾出現；距離是加拿大公園署全國規定。"
+    },
+    {
+     "name": "郊狼",
+     "distance_m": 100,
+     "distance_text": "100 公尺（約 10 輛公車）",
+     "note": "退開，不要跑；距離是全國規定。"
+    },
+    {
+     "name": "浣熊",
+     "note": "可能帶狂犬病，不要餵也不要碰。"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "黑腳蜱",
+     "note": "4–11 月活動，會傳萊姆病；走步道穿長褲並檢查身體。"
+    },
+    {
+     "name": "暗礁與亂流",
+     "note": "千島大橋、Georgina 島與 Hill 島附近水流強又難測，只適合老手划船。"
+    },
+    {
+     "name": "河水不能直接喝",
+     "note": "島上沒有飲用水，要自備或過濾後煮沸。"
+    }
+   ],
+   "camps": [
+    {
+     "name": "1000 Islands / Ivy Lea KOA Holiday",
+     "lat": 44.36554,
+     "lon": -76.02336,
+     "rv": true,
+     "rvMaxM": 18.3,
+     "hookups": true,
+     "season": "4/30–10/12",
+     "reserve": "2027 年已開放訂位；電話 1-800-562-2471",
+     "bookUrl": "https://koa.com/campgrounds/ivy-lea/",
+     "url": "https://koa.com/campgrounds/ivy-lea/"
+    },
+    {
+     "name": "Ivy Lea Campground",
+     "lat": 44.364,
+     "lon": -75.987,
+     "sites": 146,
+     "rv": true,
+     "hookups": true,
+     "dump": true,
+     "water": true,
+     "showers": true,
+     "season": "2026 年 5/8–10/17；2027 未公布",
+     "reserve": "2026 年是 3/19 開放訂位；2027 未公布",
+     "bookUrl": "https://www.stlawrenceparks.com",
+     "url": "https://visit1000islands.com/listing/ivy-lea-campground/",
+     "unread": true,
+     "approx": "Ivy Lea Campground, Lansdowne, Ontario, Canada"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hours of operation - Thousand Islands",
+     "url": "https://parks.canada.ca/pn-np/on/1000/visit/heures-hours"
+    },
+    {
+     "title": "Fees - Thousand Islands",
+     "url": "https://parks.canada.ca/pn-np/on/1000/visit/tarifs-fees"
+    },
+    {
+     "title": "Hiking - Thousand Islands",
+     "url": "https://parks.canada.ca/pn-np/on/1000/activ/randon-hike"
+    },
+    {
+     "title": "Facilities and services - Thousand Islands",
+     "url": "https://parks.canada.ca/pn-np/on/1000/visit/services"
+    },
+    {
+     "title": "Mallorytown Landing day-use area",
+     "url": "https://parks.canada.ca/pn-np/on/1000/activ/mallorytown"
+    },
+    {
+     "title": "Cruises - Thousand Islands",
+     "url": "https://parks.canada.ca/pn-np/on/1000/activ/cruise"
+    },
+    {
+     "title": "Discovery Pass admission list (Parks Canada)",
+     "url": "https://parks.canada.ca/voyage-travel/admission"
+    },
+    {
+     "title": "1000 Islands / Ivy Lea KOA",
+     "url": "https://koa.com/campgrounds/ivy-lea/"
+    }
+   ]
+  },
+  "voyageurs": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "none",
+    "note": "入園與開車可到的步道不需預約。遊船票每年 4/15 上午 9 點在 Recreation.gov 或 877-444-6777 開賣。帳篷營地要預訂且只能搭船抵達：旺季（釣魚季開放前的週五至 10/15）於前一年 11/15 開放。船屋等過夜船隻 5/1–10/31 需許可，每晚 15 美元。",
+    "url": "https://www.nps.gov/voya/planyourvisit/permitsandreservations.htm"
+   },
+   "entrances": [
+    {
+     "name": "雨湖遊客中心 Rainy Lake Visitor Center",
+     "lat": 48.58471,
+     "lon": -93.16115,
+     "road": "MN-11",
+     "season": "4/1–5/28 關閉；冬季只開五六日"
+    },
+    {
+     "name": "卡貝托加馬湖遊客中心 Kabetogama Lake Visitor Center",
+     "lat": 48.445,
+     "lon": -93.02999,
+     "road": "US-53",
+     "season": "2027/5/29 重開，至 9 月下旬"
+    },
+    {
+     "name": "灰河遊客中心 Ash River Visitor Center",
+     "lat": 48.4356,
+     "lon": -92.85043,
+     "road": "US-53 / Ash River Trail (County Road 129)",
+     "season": "2027/5/29 重開，至 9 月下旬"
+    },
+    {
+     "name": "鶴湖遊客中心 Crane Lake Visitor Center",
+     "lat": 48.26371,
+     "lon": -92.48849,
+     "season": "2027/5/29 重開，至 9 月下旬",
+     "road": "Crane Lake Road / Gold Coast Road"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "奧伯霍爾澤步道 Oberholtzer Trail",
+     "lat": 48.584,
+     "lon": -93.1615,
+     "reach": "walk",
+     "walk": "來回 2.6 公里（1.6 英里）",
+     "rv": "unknown",
+     "note": "兩處看濕地與湖；前 0.4 公里可推輪椅",
+     "approx": "Oberholtzer Trail, Rainy Lake Visitor Center, Minnesota, USA"
+    },
+    {
+     "name": "卡貝托加馬湖觀景點 Kabetogama Lake Overlook",
+     "lat": 48.433,
+     "lon": -92.854,
+     "reach": "walk",
+     "walk": "來回 0.6 公里（0.4 英里）",
+     "rv": "unknown",
+     "note": "松林碎石步道到長椅看湖，輪椅可行",
+     "approx": "Kabetogama Lake Overlook, Ash River, Minnesota, USA"
+    },
+    {
+     "name": "海狸塘觀景點 Beaver Pond Overlook",
+     "lat": 48.419,
+     "lon": -92.848,
+     "reach": "walk",
+     "walk": "來回 0.6 公里（0.4 英里）",
+     "rv": "unknown",
+     "note": "上岩台往下看池塘，最後一段有樓梯",
+     "approx": "Beaver Pond Overlook, Ash River, Minnesota, USA"
+    },
+    {
+     "name": "雨湖遊船 Rainy Lake Grand Tour",
+     "lat": 48.5847,
+     "lon": -93.161,
+     "reach": "shuttle",
+     "rv": "unknown",
+     "note": "2.5 小時，看湖上小島與野生動物",
+     "approx": "Rainy Lake Visitor Center boat dock, International Falls, Minnesota, USA"
+    },
+    {
+     "name": "艾爾斯沃斯岩石花園 Ellsworth Rock Gardens",
+     "lat": 48.4796,
+     "lon": -92.918,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "從卡貝托加馬湖搭船，全程 2.5 小時",
+     "approx": "Ellsworth Rock Gardens, Voyageurs National Park, Minnesota, USA"
+    },
+    {
+     "name": "壺瀑 Kettle Falls",
+     "lat": 48.4985,
+     "lon": -92.6436,
+     "reach": "shuttle",
+     "rv": "no",
+     "note": "遊船 5.5–6.5 小時；2027 年要自備午餐",
+     "approx": "Kettle Falls Hotel, Voyageurs National Park, Minnesota, USA"
+    }
+   ],
+   "wildlife": [
+    {
+     "name": "黑熊",
+     "distance_m": 46,
+     "distance_text": "至少 50 碼（約 46 公尺）",
+     "note": "約 150 隻；食物鎖車內或防熊箱，冰桶擋不住熊"
+    },
+    {
+     "name": "駝鹿",
+     "note": "約 40–50 隻，多在卡貝托加馬半島；安靜遠觀，不可騷擾"
+    },
+    {
+     "name": "狼",
+     "note": "步道禁帶寵物，部分原因是避免把疾病傳給狼"
+    }
+   ],
+   "hazards": [
+    {
+     "name": "薄冰",
+     "note": "冰厚不到 4 英寸（約 10 公分）不要走；園方說沒有冰是百分之百安全"
+    },
+    {
+     "name": "冰上道路",
+     "note": "只限總重 7,000 磅（約 3,175 公斤）以下的車；多數 RV 超重"
+    },
+    {
+     "name": "大湖行船",
+     "note": "最遠營地離下水處 27 英里（約 43 公里），量力選點"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Operating Hours & Seasons - Voyageurs National Park",
+     "url": "https://www.nps.gov/voya/planyourvisit/hours.htm"
+    },
+    {
+     "title": "Guided Tours - Voyageurs National Park",
+     "url": "https://www.nps.gov/voya/planyourvisit/guided-tours.htm"
+    },
+    {
+     "title": "Fees & Passes - Voyageurs National Park",
+     "url": "https://www.nps.gov/voya/planyourvisit/fees.htm"
+    },
+    {
+     "title": "Reduced Operations Planned for Kettle Falls During 2027 Season",
+     "url": "https://www.nps.gov/voya/learn/news/reduced-operations-planned-for-kettle-falls-during-2027-season.htm"
+    },
+    {
+     "title": "Bears and Food Storage - Voyageurs National Park",
+     "url": "https://www.nps.gov/voya/planyourvisit/bears-and-food-storage.htm"
+    },
+    {
+     "title": "Winter Activities - Voyageurs National Park",
+     "url": "https://www.nps.gov/voya/planyourvisit/winter-activities.htm"
+    },
+    {
+     "title": "Oberholtzer Trail",
+     "url": "https://www.nps.gov/thingstodo/oberholtzer-trail.htm"
+    }
+   ]
+  },
+  "watkinsglen": {
+   "checked": "2026-12-23",
+   "access": {
+    "need": "seasonal",
+    "note": "不需預約。Gorge Trail 自 2026-10-25 18:00 起關閉，2027 年 5 月中下旬重開。兩側 Rim Trail 全年可走，但冬季不能下到峽谷與瀑布。接駁車 2027 年：5/22–6/26 週末、6/26–9/6 每日、9/7 到 10 月中週末。",
+    "url": "https://parks.ny.gov/visit/state-parks/watkins-glen-state-park"
+   },
+   "entrances": [
+    {
+     "name": "主入口 Main (Lower) Entrance",
+     "lat": 42.37592,
+     "lon": -76.8711,
+     "road": "NY-14 (Franklin Street)",
+     "season": "全年；峽谷步道冬季關閉",
+     "note": "RV 與巴士停 106 S. Franklin Street"
+    },
+    {
+     "name": "南入口與營地 South Entrance / Campground",
+     "lat": 42.36956,
+     "lon": -76.87385,
+     "road": "NY-419",
+     "season": "營地 2027 年 5/14 開"
+    },
+    {
+     "name": "上入口 Upper Entrance",
+     "lat": 42.37425,
+     "lon": -76.89223,
+     "road": "NY-409",
+     "season": "全年日出到日落",
+     "note": "比主入口高約 400 呎（122 公尺），可搭接駁車"
+    }
+   ],
+   "viewpoints": [
+    {
+     "name": "洞穴瀑布 Cavern Cascade",
+     "lat": 42.37445,
+     "lon": -76.87519,
+     "reach": "walk",
+     "rv": "no",
+     "note": "可走到水簾後面",
+     "walk": "在單程 1.8 公里的峽谷步道上"
+    },
+    {
+     "name": "中央瀑布 Central Cascade",
+     "lat": 42.37348,
+     "lon": -76.88089,
+     "reach": "walk",
+     "rv": "no",
+     "note": "谷內最高，超過 60 呎（18 公尺）",
+     "walk": "在單程 1.8 公里的峽谷步道上"
+    },
+    {
+     "name": "彩虹瀑布 Rainbow Falls",
+     "lat": 42.37262,
+     "lon": -76.88281,
+     "reach": "walk",
+     "rv": "no",
+     "note": "晴天下午陽光照到時最好看",
+     "walk": "在單程 1.8 公里的峽谷步道上"
+    },
+    {
+     "name": "塔格漢諾克瀑布觀景台 Taughannock Falls Overlook",
+     "lat": 42.5383,
+     "lon": -76.60801,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "落差 215 呎（66 公尺），車可到"
+    },
+    {
+     "name": "奶油牛奶瀑布 Buttermilk Falls",
+     "lat": 42.41606,
+     "lon": -76.52052,
+     "reach": "drive",
+     "rv": "unknown",
+     "note": "主入口通往瀑布與泳池"
+    }
+   ],
+   "wildlife": [],
+   "hazards": [
+    {
+     "name": "濕滑石階",
+     "note": "光 Couch's Staircase 就有 120 階，穿防滑鞋"
+    },
+    {
+     "name": "落石",
+     "note": "冬季關閉峽谷步道的原因，不要翻越閘門"
+    },
+    {
+     "name": "禁止下水",
+     "note": "在峽谷游泳或離開步道，每人罰 250 美元"
+    }
+   ],
+   "camps": [
+    {
+     "name": "Watkins Glen State Park Campground",
+     "lat": 42.36861,
+     "lon": -76.90111,
+     "rv": true,
+     "rvMaxM": 12.2,
+     "hookups": true,
+     "dump": true,
+     "showers": true,
+     "season": "2027/5/14 開放",
+     "reserve": "ReserveAmerica，最早 9 個月前；部分營區有電（30/50A），無水與污水；18–30 美元，外州加 5",
+     "bookUrl": "https://newyorkstateparks.reserveamerica.com/",
+     "url": "https://parks.ny.gov/visit/state-parks/watkins-glen-state-park"
+    },
+    {
+     "name": "Robert H. Treman State Park Campground",
+     "lat": 42.4,
+     "lon": -76.555,
+     "rv": true,
+     "hookups": true,
+     "season": "2026 年為 5/15–11/7",
+     "reserve": "ReserveAmerica；每晚 20–24 美元，30A 電加 7、50A 電加 9",
+     "bookUrl": "https://newyorkstateparks.reserveamerica.com/",
+     "url": "https://parks.ny.gov/visit/state-parks/robert-h-treman-state-park",
+     "approx": "Robert H. Treman State Park, Ithaca, New York, USA"
+    },
+    {
+     "name": "Taughannock Falls State Park Campground",
+     "lat": 42.53685,
+     "lon": -76.60837,
+     "showers": true,
+     "season": "2026 年為 5/15–10/12",
+     "reserve": "ReserveAmerica；每晚 20–27 美元",
+     "bookUrl": "https://newyorkstateparks.reserveamerica.com/",
+     "url": "https://parks.ny.gov/visit/state-parks/taughannock-falls-state-park"
+    },
+    {
+     "name": "Buttermilk Falls State Park Campground",
+     "lat": 42.40633,
+     "lon": -76.51192,
+     "season": "2026 年為 5/15–10/11",
+     "reserve": "ReserveAmerica；每晚 17–21 美元",
+     "bookUrl": "https://newyorkstateparks.reserveamerica.com/",
+     "url": "https://parks.ny.gov/visit/state-parks/buttermilk-falls-state-park"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Watkins Glen State Park (NYS Parks)",
+     "url": "https://parks.ny.gov/visit/state-parks/watkins-glen-state-park"
+    },
+    {
+     "title": "Watkins Glen State Park Trail Map",
+     "url": "https://parks.ny.gov/documents/parks/WatkinsGlenWatkinsGlenTrailMap.pdf"
+    },
+    {
+     "title": "Completion of Watkins Glen State Park's Sentry Bridge (NYS Parks)",
+     "url": "https://parks.ny.gov/news/press-releases/new-york-state-parks-announces-completion-watkins-glen-state-parks-sentry"
+    },
+    {
+     "title": "Taughannock Falls State Park (NYS Parks)",
+     "url": "https://parks.ny.gov/visit/state-parks/taughannock-falls-state-park"
+    },
+    {
+     "title": "Robert H. Treman State Park (NYS Parks)",
+     "url": "https://parks.ny.gov/visit/state-parks/robert-h-treman-state-park"
+    },
+    {
+     "title": "Buttermilk Falls State Park (NYS Parks)",
+     "url": "https://parks.ny.gov/visit/state-parks/buttermilk-falls-state-park"
+    }
+   ]
   }
  }
 }

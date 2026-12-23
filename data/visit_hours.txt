@@ -1,4 +1,5 @@
-# When a stop can be visited. Read from the hours and cutoff texts of the original catalogue (sjrt01_full_geo_data.json).
+# When a stop can be visited. Read from the hours and cutoff texts of the original catalogue (sjrt01_full_geo_data.json)
+# and of the eastern parks added later (east_parks.json).
 # Only stops that shut as a whole, or whose main sight (kind starts with m) does. A stop that is not listed is open all
 # day or its text gives no usable time, and then nothing is checked. Months the text does not cover are left out,
 # except where the stricter time is used.
@@ -51,3 +52,19 @@ petra|06:00|18:00|c|
 serengeti|06:00|18:00|c|
 elcalafate|08:00|18:00|mc|
 iguazu|08:00|18:00|c|
+letchworth|06:00|23:00|c|
+watkinsglen|sr|ss|c|
+baxter|06:00|22:00|c|5-10
+gettysburg|sr|ss|c|
+harpersferry|09:00|17:00|mc|
+tallulah|08:00|ss|c|
+okefenokee|sr|19:30|c|3-10
+okefenokee|sr|17:30|c|11-2
+cumberlandisland|08:00|11:15|e|
+biscayne|07:00|17:30|c|
+drytortugas|07:00|07:45|e|
+canaveral|06:00|17:00|e|
+isleroyale|08:00|08:45|e|6-8
+doorcounty|06:00|23:00|c|
+killarney|08:00|22:00|c|
+mauricie|sr|22:00|c|

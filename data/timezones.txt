@@ -9,12 +9,12 @@ America/Argentina/Cordoba|iguazu
 America/Argentina/Rio_Gallegos|elcalafate
 America/Boise|boise,cratersmoon,shoshone
 America/Cancun|cancun,tulum,bacalar
-America/Chicago|austin,houston,dallas,bigbend,okc,wichita,omaha,minneapolis,desmoines,stlouis,kansascity,chicago,milwaukee,hotsprings,neworleans,jackson_ms,montgomery,nashville,mammothcave
+America/Chicago|austin,houston,dallas,bigbend,okc,wichita,omaha,minneapolis,desmoines,stlouis,kansascity,chicago,milwaukee,hotsprings,neworleans,jackson_ms,montgomery,nashville,mammothcave,gulfislands,indianadunes,starvedrock,apostleislands,doorcounty,voyageurs
 America/Denver|slc,parkcity,zion,bryce,arches,canyonlands,capitolreef,mv,fourcorners,bonn,glacier,bozeman,helena,yellowstone,grandteton,devilstower,denver,rmnp,mesaverde,greatsanddunes,blackcanyon,gardengods,santafe,abq,whitesands,carlsbad,badlands,windcave,theodoreroosevelt,jacksonhole,aspen
-America/Detroit|detroit
+America/Detroit|detroit,picturedrocks,sleepingbear,isleroyale,mackinac
 America/Edmonton|banff,jasper,calgary,yoho,waterton,drumheller
 America/Glace_Bay|capebreton
-America/Halifax|halifax,charlottetown
+America/Halifax|halifax,charlottetown,kejimkujik
 America/Indiana/Indianapolis|indianapolis
 America/Juneau|glacierbay
 America/Kentucky/Louisville|louisville
@@ -24,9 +24,9 @@ America/Los_Angeles|la,lv,sf,sd,sb,reno,napa,vof,rrc,hoover,greatbasin,jt,dv,yos
 America/Mazatlan|loscabos,lapaz
 America/Merida|chichenitza,merida
 America/Mexico_City|guadalajara,guanajuato,cdmx,teotihuacan,oaxaca,sanmiguel,puertovallarta,puertoescondido
-America/Moncton|fundy,fredericton
+America/Moncton|fundy,fredericton,kouchibouguac
 America/Monterrey|monterrey
-America/New_York|cleveland,columbus,smokies,newrivergorge,shenandoah,charlotte,congaree,atlanta,savannah,miami,orlando,everglades,dc,baltimore,dover,philadelphia,pittsburgh,jerseycity,nyc,buffalo,hartford,providence,boston,montpelier,concord,acadia,keywest,charleston,asheville
+America/New_York|cleveland,columbus,smokies,newrivergorge,shenandoah,charlotte,congaree,atlanta,savannah,miami,orlando,everglades,dc,baltimore,dover,philadelphia,pittsburgh,jerseycity,nyc,buffalo,hartford,providence,boston,montpelier,concord,acadia,keywest,charleston,asheville,capecod,adirondacks,letchworth,watkinsglen,baxter,franconia,delawaregap,gettysburg,assateague,harpersferry,blackwater,outerbanks,cumberlandgap,redriver,bigsouthfork,tallulah,okefenokee,cumberlandisland,biscayne,drytortugas,canaveral,hockinghills
 America/Phoenix|ac,phx,sedona,flag,tucson,gc,hb,petrified,saguaro
 America/Punta_Arenas|patagonia_cl
 America/Regina|saskatoon,regina
@@ -34,7 +34,7 @@ America/Santiago|atacama,santiago
 America/Sao_Paulo|rio
 America/St_Johns|stjohns,grosmorne
 America/Tijuana|tijuana,ensenada,valledeguadalupe
-America/Toronto|toronto,niagara_ca,ottawa,montreal,quebec_city,algonquin,monttremblant
+America/Toronto|toronto,niagara_ca,ottawa,montreal,quebec_city,algonquin,monttremblant,bruce,thousandislands,killarney,forillon,mauricie
 America/Vancouver|vancouver,victoria_bc,kelowna,whistler,tofino
 America/Winnipeg|winnipeg
 Asia/Amman|petra
