@@ -40,5 +40,7 @@ export function addSights(data, more) {
     data.CITY_ATTRACTIONS[id] = [...(data.CITY_ATTRACTIONS[id] || []),
       ...list.map((s, i) => ({ id: `see_${id}_${i + 1}`, brief: true, ...s, checked: more.checked }))];
   }
+  // news about places the original data already lists
+  for (const [id, n] of Object.entries(more.notices || {})) (data.NOTICES ||= {})[id] ||= { ...n, checked: more.checked };
   return data;
 }

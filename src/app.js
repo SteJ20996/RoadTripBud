@@ -1609,6 +1609,11 @@ function sightsMiddle(id) {
   const mid = k => CITY_ATTRACTIONS[id].map(a => a[k]).sort((a, b) => a - b)[CITY_ATTRACTIONS[id].length >> 1];
   return [mid('lat'), mid('lon')];
 }
+// On a wide screen the card stays open over the left of the map, so aim at the middle of what is left.
+function showSights(id, zoom = 12) {
+  const [lat, lon] = sightsMiddle(id), hidden = isPhone() ? 0 : $('card').getBoundingClientRect().right - $('stage').getBoundingClientRect().left;
+  goToPoint(lat, lon - hidden / 2 * 360 / (256 * 2 ** zoom), zoom);
+}
 function goToPoint(lat, lon, zoom = 14) {
   engine().setView({ lat, lon, zoom }, true);
   if (isPhone()) { openSheet(false); closeCard(); }
@@ -1833,7 +1838,7 @@ on('card', 'click', e => {
   if (b.dataset.open) return openCard(b.dataset.open);
   if (b.dataset.sight) return openCard(id, b.dataset.sight);
   if (b.dataset.go) return goToPoint(...b.dataset.go.split(',').map(Number));
-  ({ close: closeCard, back: () => openCard(id), toggle: () => toggleStop(id), origin: () => chooseOrigin(id), end: () => chooseEnd(id), loop: () => setEnd(''), fly: () => flyToCity(id), park: () => flyToPark(id), drive: () => flyToDrive(id), date: showDate, sights: () => goToPoint(...sightsMiddle(id), 12),
+  ({ close: closeCard, back: () => openCard(id), toggle: () => toggleStop(id), origin: () => chooseOrigin(id), end: () => chooseEnd(id), loop: () => setEnd(''), fly: () => flyToCity(id), park: () => flyToPark(id), drive: () => flyToDrive(id), date: showDate, sights: () => showSights(id),
     show: () => { const at = state.card.sight ? CITY_ATTRACTIONS[id].find(x => x.id === state.card.sight) : POIS[id]; goToPoint(at.lat, at.lon); } })[b.dataset.card]();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.card && !document.querySelector('dialog[open]')) closeCard(); });
