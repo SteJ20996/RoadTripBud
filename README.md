@@ -2,7 +2,7 @@
 
 一個 HTML 檔就能用的自駕規劃地圖：317 個站點、77 座有治安分區的城市、33 組快捷路線、186 條公路走廊，另有 44 座美加國家公園的指南，以及 55 座城市的露營車資料。
 
-正式網址是 <https://roadtripbutler.com>（由 Cloudflare Pages 從 `main` 發布）。也可以下載 `index.html`，用瀏覽器直接開啟，手機同樣能用。地圖圖磚需要連網；預設用免金鑰的 Esri，右下角可換成 Google Maps（要自己的 API 金鑰，只存在你的瀏覽器）。
+正式網址是 <https://roadtripbutler.com>（合併到 `main` 後由 Cloudflare Workers 自動發布）。也可以下載 `index.html`，用瀏覽器直接開啟，手機同樣能用。地圖圖磚需要連網；預設用免金鑰的 Esri，右下角可換成 Google Maps（要自己的 API 金鑰，只存在你的瀏覽器）。
 
 ## 修改與建置
 
@@ -36,6 +36,7 @@ npm run test:e2e
 | `src/i18n.js` | 七種語言的介面文字 |
 | `src/app.js` | 介面與兩個地圖引擎 |
 | `build.mjs` | 合併成單一 HTML |
+| `wrangler.jsonc`、`.assetsignore` | Cloudflare 的發布設定：網域，以及只公開 `index.html` 和 `share.png` |
 
 ## 不能改壞的規則
 

@@ -1,0 +1,9 @@
+{
+  // Cloudflare publishes these files on every push to main; .assetsignore decides which ones.
+  "name": "roadtripbutler",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" },
+  // Connects the domain on deploy. The workers.dev address stays on for checking.
+  "routes": [{ "pattern": "roadtripbutler.com", "custom_domain": true }],
+  "workers_dev": true
+}
