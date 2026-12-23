@@ -1,8 +1,8 @@
-# SJRT01 全球自駕與旅遊規劃系統
+# RoadTrip Butler 全球自駕規劃
 
 一個 HTML 檔就能用的自駕規劃地圖：317 個站點、77 座有治安分區的城市、33 組快捷路線、186 條公路走廊。
 
-下載 `dist/sjrt01_google_maps.html`，用瀏覽器開啟即可。如果儲存庫已開通 GitHub Pages（Settings → Pages → `main` / root），也可以直接開網址，手機同樣能用。地圖圖磚需要連網；預設用免金鑰的 Esri，右下角可換成 Google Maps（要自己的 API 金鑰，只存在你的瀏覽器）。
+正式網址是 <https://roadtripbutler.com>（由 Cloudflare Pages 從 `main` 發布）。也可以下載 `index.html`，用瀏覽器直接開啟，手機同樣能用。地圖圖磚需要連網；預設用免金鑰的 Esri，右下角可換成 Google Maps（要自己的 API 金鑰，只存在你的瀏覽器）。
 
 ## 修改與建置
 

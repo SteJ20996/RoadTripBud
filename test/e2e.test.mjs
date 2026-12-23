@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const PAGE = new URL('../dist/sjrt01_google_maps.html', import.meta.url).href;
+const PAGE = new URL('../index.html', import.meta.url).href;
 const FAKE = readFileSync(new URL('fake-google.js', import.meta.url), 'utf8');
 const D = JSON.parse(readFileSync(new URL('../data/sjrt01_full_geo_data.json', import.meta.url), 'utf8'));
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');

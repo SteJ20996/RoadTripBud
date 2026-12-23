@@ -1,5 +1,5 @@
 // Assembles src/, data/ and vendor/ into one self-contained HTML file: node build.mjs
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const b64 = p => readFileSync(new URL(p, import.meta.url)).toString('base64');
 
@@ -15,6 +15,15 @@ for (const [id, city] of Object.entries(more.cities)) {
     data[key][id] = value;
   }
   if (city.notice) (data.NOTICES ||= {})[id] = city.notice;
+}
+
+// Two original texts name the project's internal code or a map standard; visitors get plain words.
+for (const [o, key, from, to] of [
+  [data.CITY_MICRO.shanghai.zones[0], 'note', 'Google 路圖有 GCJ-02 偏移，SJRT01 已自動校正', 'Google 路圖在中國大陸會偏移，本站已自動校正'],
+  [data.POIS.beijing, 'summary', 'Google 地圖中國大陸路網採用 GCJ-02 偏移且更新滯後', 'Google 地圖在中國大陸的道路位置會偏移，更新也較慢'],
+]) {
+  if (!o[key].includes(from)) throw new Error(`text to reword not found: ${from}`);
+  o[key] = o[key].replace(from, to);
 }
 
 // Park guides and campgrounds. Stations with neither simply show no park section.
@@ -50,6 +59,5 @@ const app = `(() => {\n'use strict';\nconst DATA = ${json(data)};\nconst EXTRA_N
 const html = read('src/index.html')
   .replace('<!-- build:styles -->', () => `<style>\n${leafletCss}\n${fonts}\n${read('src/style.css')}</style>`)
   .replace('<!-- build:scripts -->', () => `${script(read('vendor/leaflet/leaflet.js').replace(/\/\/# sourceMappingURL.*/, ''))}\n${script(app)}`);
-mkdirSync(new URL('dist/', import.meta.url), { recursive: true });
-writeFileSync(new URL('dist/sjrt01_google_maps.html', import.meta.url), html);
-console.log(`dist/sjrt01_google_maps.html  ${(html.length / 1024).toFixed(0)} KB`);
+writeFileSync(new URL('index.html', import.meta.url), html); // the site root is the app itself
+console.log(`index.html  ${(html.length / 1024).toFixed(0)} KB`);

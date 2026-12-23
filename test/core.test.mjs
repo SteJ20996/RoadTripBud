@@ -95,6 +95,12 @@ test('later research only adds to the catalogue, and every entry has a source', 
   }
 });
 
+test('visitors never see the internal project code', () => {
+  const page = read('index.html');
+  assert.ok(!page.includes('SJRT') && !page.includes('GCJ-02 偏移'));
+  assert.match(page, /<title>RoadTrip Butler/);
+});
+
 test('park guides are complete, sourced and safe to act on', () => {
   const { parks } = JSON.parse(read('data/parks.json')), { cities: rv } = JSON.parse(read('data/rv_cities.json')), us = JSON.parse(read('data/campgrounds_us.json')).parks;
   const near = (o, p) => Math.hypot(o.lat - p.lat, (o.lon - p.lon) * Math.cos(p.lat * Math.PI / 180)) < 1.4; // about 150 km

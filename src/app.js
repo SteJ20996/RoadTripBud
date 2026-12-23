@@ -10,6 +10,7 @@ const isPhone = () => matchMedia('(max-width: 860px)').matches;
 for (const [id, names] of Object.entries(EXTRA_NAMES)) POIS[id].i18n = { ...names, ...POIS[id].i18n };
 
 // ===================================================================== state
+// storage names are never shown; changing them would lose saved trips
 const STORE = 'sjrt01_state', KEY_STORE = 'sjrt01_gmaps_key';
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -95,7 +96,7 @@ function score(n, tier = core.scoreTier(n)) { return `<span class="score t-${tie
 
 function applyLanguage() {
   document.documentElement.lang = { 'zh-TW': 'zh-Hant', 'zh-CN': 'zh-Hans' }[state.lang] || state.lang;
-  document.title = `SJRT01 ${t('appName')}`;
+  document.title = `RoadTrip Butler ${t('appName')}`;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.aria)));
   document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t(el.dataset.ph); });
