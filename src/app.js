@@ -25,10 +25,11 @@ const DEFAULTS = {
   group: 'NA', states: ['CA', 'NV', 'UT', 'AZ'], recent: [],
   end: '', // empty for a loop
   tripDays: 0, radius: 300, detour: 150, reverse: false, timed: false, startDate: '', departHour: 9,
+  planned: false, via: '', // whether the planner picked the stops, and the place it had to include
   started: false // true once the first questions have been answered or put aside
 };
 // Settings that belong to one particular set of stops; a new set starts without them.
-const FRESH = { tripDays: 0, reverse: false, timed: false };
+const FRESH = { tripDays: 0, reverse: false, timed: false, planned: false, via: '' };
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 // A first visit starts in the browser's language when it is one of the seven, otherwise in English.
 function browserLang() {
@@ -187,7 +188,7 @@ function toggleStop(id) {
   if (id === state.end) return toast(t('toastEndLocked'));
   const had = state.selected.includes(id);
   state.selected = had ? state.selected.filter(x => x !== id) : [...state.selected, id];
-  state.preset = '';
+  Object.assign(state, { preset: '', planned: false });
   tripChanged();
   toast(t(had ? 'toastRemoved' : 'toastAdded', { name: nameOf(POIS[id]) }));
 }
@@ -195,7 +196,7 @@ function rememberStart(next) {
   state.recent = [state.origin, ...state.recent].filter((x, i, a) => x !== next && a.indexOf(x) === i).slice(0, 4);
 }
 function setEnd(id) {
-  Object.assign(state, { end: id, reverse: false });
+  Object.assign(state, { end: id, reverse: false, planned: false });
   tripChanged({ fit: true });
   toast(id ? t('toastEnd', { name: nameOf(POIS[id]) }) : t('toastLoop'));
 }
@@ -213,7 +214,7 @@ function swapEnds() {
 }
 function setOrigin(id) {
   rememberStart(id);
-  state.origin = id;
+  Object.assign(state, { origin: id, planned: false });
   if (state.end === id) state.end = '';
   if (!state.selected.includes(id)) state.selected = [id, ...state.selected];
   tripChanged();
@@ -610,10 +611,10 @@ function renderPlan() {
     }).join('')}</ol>${core.continentOf(POIS[origin]) === 'NA' ? `<p class="hint">${esc(t('planBorder'))}</p>` : ''}`;
 }
 function applyPlan() {
-  const { origin, end, loop, days, radius, detour, result: r } = draft;
+  const { origin, end, via, loop, days, radius, detour, result } = draft;
   if (origin !== state.origin) rememberStart(origin);
-  Object.assign(state, FRESH, draft.prefs, { origin, end: loop ? '' : end, selected: [origin, ...r.stops], tripDays: days, radius, detour, reverse: r.reverse,
-    preset: '', group: core.continentOf(POIS[origin]), states: [...new Set(r.route.map(id => POIS[id].state))] });
+  Object.assign(state, FRESH, draft.prefs, { origin, end: loop ? '' : end, via, tripDays: days, radius, detour, preset: '', planned: true });
+  takePlan(result);
   $('planDialog').close();
   renderPrefs();
   tripChanged({ fit: true });
@@ -621,11 +622,31 @@ function applyPlan() {
   toast(t('toastPlanned', { days: daysText(plan.days.length) }));
 }
 
+function takePlan(r) {
+  Object.assign(state, { selected: [state.origin, ...r.stops], reverse: !!r.reverse, group: core.continentOf(POIS[state.origin]), states: [...new Set(r.route.map(id => POIS[id].state))] });
+}
+// Stops the planner picked are picked again when a preference changes, for the same number of days.
+function repick() {
+  const r = core.planTrip({ ...tripOpts(), safetyWeight: state.safetyWeight, mixPct: state.mixPct, via: state.via, radius: state.end ? state.detour : state.radius });
+  if (r.route.length > 1) takePlan(r); // nothing close enough: keep the stops and let the days grow
+}
+// Longer or shorter days must show on the map. Stops chosen by hand stay, so there the number of days follows the hours.
+function hoursChanged() {
+  if (state.planned) repick(); else state.tripDays = 0;
+  tripChanged();
+}
+function hoursSettled() {
+  fitRoute();
+  const sum = k => plan.days.reduce((s, d) => s + d[k], 0);
+  toast(t('toastHours', { h: hoursText(state.idealHours), days: daysText(plan.days.length), n: order.size, d: distText(sum('miles')) }));
+}
+
 // ===================================================================== panel: preferences
 function renderPrefs() {
   const set = (id, value, out, text) => { $(id).value = value; $(out).textContent = text; };
   set('idealSlider', state.idealHours, 'idealOut', hoursText(state.idealHours));
   set('limitSlider', state.limitHours, 'limitOut', hoursText(state.limitHours));
+  $('hoursEffect').textContent = t(state.planned ? 'hoursPlanned' : 'hoursByHand', { days: daysText(state.tripDays || plan.days.length) });
   set('safetySlider', state.safetyWeight, 'safetyOut', `${state.safetyWeight}%`);
   set('mixSlider', state.mixPct, 'mixOut', t('mixValue', { p: 100 - state.mixPct, c: state.mixPct }));
   set('flexSlider', state.flexPct, 'flexOut', `${state.flexPct}%`);
@@ -1095,6 +1116,27 @@ function stationItems() {
     };
   });
 }
+// How long each day's drive is, half-way along its longest stretch, and where a long drive stops for the night.
+function dayItems() {
+  const items = [];
+  plan.days.forEach((d, i) => {
+    const drives = d.legs.filter(l => !l.sea), last = d.legs[d.legs.length - 1];
+    if (!drives.length) return;
+    const pathOf = l => core.slicePath(core.roadPath(l.from, l.to), l.fracFrom, l.fracTo);
+    const [lat, lon] = halfWay(pathOf(drives.reduce((a, b) => b.hours > a.hours ? b : a))), name = `${t('dayN', { n: i + 1 })} ${hoursText(d.driveHours)}`;
+    items.push({ lat, lon, z: 1000, open: () => fitDay(i), html: `<div class="item lbl day" data-p="25" style="--day:${d.color}">${esc(name)}</div>` });
+    if (last.part < last.parts) {
+      const [lat, lon] = pathOf(last).pop();
+      items.push({ lat, lon, z: 900, title: t('overnight'), open: () => fitDay(i), html: '<div class="item bed"></div>' });
+    }
+  });
+  return items;
+}
+function halfWay(path) {
+  const step = path.map((p, i) => i ? Math.hypot(p[0] - path[i - 1][0], (p[1] - path[i - 1][1]) * Math.cos(p[0] * Math.PI / 180)) : 0);
+  let left = step.reduce((a, b) => a + b, 0) / 2;
+  return path[Math.max(0, step.findIndex(s => (left -= s) <= 0))];
+}
 function microCities(center) {
   return Object.keys(CITY_MICRO).filter(id => {
     const [lat, lon] = CITY_MICRO[id].center;
@@ -1270,7 +1312,7 @@ const leafletEngine = {
     }));
     this.lines = [...make('casing'), ...make('colour')];
     this.styleLines();
-    stationItems().forEach(it => this.marker(it).addTo(this.stations));
+    [...stationItems(), ...dayItems()].forEach(it => this.marker(it).addTo(this.stations));
     this.cityKey = '';
     this.drawMicro();
     this.tidy();
@@ -1290,7 +1332,12 @@ const leafletEngine = {
     renderLegend(zones, parks);
   },
   refreshMicro() { if (this.map) { this.drawMicro(); this.tidy(); } },
-  tidy() { declutter($('leafletMap')); },
+  tidy() {
+    declutter($('leafletMap'));
+    // Leaflet reports the end of a zoom while its markers are still gliding, so look again once they are at rest.
+    clearTimeout(this.settle);
+    this.settle = setTimeout(() => declutter($('leafletMap')), 320);
+  },
   onZoom() { this.styleLines(); this.drawMicro(); }
 };
 let tileErrors = 0;
@@ -1382,7 +1429,7 @@ const googleEngine = {
     });
     this.lines = [...make('casing'), ...make('colour')];
     this.styleLines();
-    this.stations.set(stationItems());
+    this.stations.set([...stationItems(), ...dayItems()]);
     this.cityKey = '';
     this.drawMicro();
   },
@@ -1478,7 +1525,7 @@ function goToPoint(lat, lon, zoom = 14) {
   if (isPhone()) { openSheet(false); closeCard(); }
 }
 function renderLegend(zones, parks) {
-  $('legend').innerHTML = !isMicro() ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li></ul><p>${esc(t('legZoomHint'))}</p>`
+  $('legend').innerHTML = !isMicro() ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li>${plan.days.some(d => d.legs.some(l => l.parts > 1)) ? `<li><i class="bed"></i>${esc(t('overnight'))}</li>` : ''}</ul><p>${esc(t('legZoomHint'))}</p>`
     : (zones || !parks.length ? `<ul>${[['safe', 'legSafe'], ['warn', 'legWarn'], ['danger', 'legDanger']].map(([k, s]) => `<li class="t-${k}"><i class="box"></i>${esc(t(s))}</li>`).join('')}</ul><p>${esc(t('legApprox'))}</p>` : '')
     + (parks.length ? `<ul>${[['gate', 'entrances'], ['scenic', 'viewpoints']].map(([k, s]) => `<li><i class="spot ${k}"></i>${esc(t(s))}</li>`).join('')}
       ${parks.some(id => ROADS.parks[id]) ? `<li><i class="ln drive"></i>${esc(t('bestDrive'))}</li><li><i class="ln shut"></i>${esc(t('legShut'))}</li>` : ''}
@@ -1660,10 +1707,12 @@ on('rvLenSlider', 'input', e => { state.rvFt = +e.target.value; travelChanged();
 document.querySelectorAll('[name=startMode]').forEach(r => r.addEventListener('change', () => { state.originPlay = r.value === 'tourist'; tripChanged(); }));
 const slider = (id, key, after) => on(id, 'input', e => { state[key] = +e.target.value; after(); });
 slider('departSlider', 'departHour', () => tripChanged());
-slider('idealSlider', 'idealHours', () => { state.limitHours = Math.max(state.limitHours, state.idealHours); tripChanged(); });
-slider('limitSlider', 'limitHours', () => { state.idealHours = Math.min(state.limitHours, state.idealHours); tripChanged(); });
+slider('idealSlider', 'idealHours', () => { state.limitHours = Math.max(state.limitHours, state.idealHours); hoursChanged(); });
+slider('limitSlider', 'limitHours', () => { state.idealHours = Math.min(state.limitHours, state.idealHours); hoursChanged(); });
+for (const id of ['idealSlider', 'limitSlider']) on(id, 'change', hoursSettled);
+on('hoursSee', 'click', () => { openSheet(false); fitRoute(); });
 for (const [id, key] of [['safetySlider', 'safetyWeight'], ['mixSlider', 'mixPct'], ['flexSlider', 'flexPct']]) {
-  slider(id, key, () => { autoSelect(); tripChanged(); });
+  slider(id, key, () => { if (state.planned && key !== 'flexPct') repick(); else autoSelect(); tripChanged(); });
   on(id, 'change', fitRoute);
 }
 pickFrom('colorMode', 'color', v => { state.colorMode = v; tripChanged(); });

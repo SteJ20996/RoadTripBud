@@ -115,7 +115,7 @@ test('browser', opts, async s => {
       assert.equal(seen.size, 7);
       await p.selectOption('#langSelect', 'en');
       const tab = await text(p, '#tab-trip');
-      const start = () => p.evaluate(() => [...document.querySelectorAll('#leafletMap .lbl')].map(e => e.textContent));
+      const start = () => p.evaluate(() => [...document.querySelectorAll('#leafletMap .lbl:not(.day)')].map(e => e.textContent));
       assert.ok((await start()).includes('Tokyo'));
       await p.click('[data-label=local]');
       assert.ok((await start()).includes('東京'));
@@ -158,6 +158,41 @@ test('browser', opts, async s => {
       assert.equal(await p.inputValue('#limitSlider'), '10');
       await p.fill('#limitSlider', '5');
       assert.equal(await p.inputValue('#idealSlider'), '5');
+    }),
+    s.test('driving hours change the route on the map', async t => {
+      const shape = p => p.$$eval('#leafletMap .leaflet-overlay-pane path', l => l.map(e => e.getAttribute('d')).join());
+      const slide = (p, v) => p.$eval('#idealSlider', (el, v) => { el.value = v; for (const e of ['input', 'change']) el.dispatchEvent(new Event(e, { bubbles: true })); }, v);
+      const figures = async p => [+await text(p, '#figDays'), +await text(p, '#figStops')];
+      // a trip the planner picked: same days, other stops
+      const p = await open(t, { state: null, locale: 'zh-TW' });
+      await p.click('#planApply');
+      await p.click('#tab-prefs');
+      await slide(p, 4);
+      const [days, few] = await figures(p), near = await shape(p);
+      await slide(p, 9);
+      const [same, more] = await figures(p);
+      assert.equal(same, days);
+      assert.ok(more > few, `${more} stops at 9 hours, ${few} at 4`);
+      assert.notEqual(await shape(p), near);
+      assert.match(await text(p, '#toast'), /每天開 9/);
+      const tags = await p.locator('#leafletMap .lbl.day').allTextContents();
+      assert.equal(tags.length, days);
+      assert.match(tags[0], /^第 1 天 [\d.]+/);
+      // stops chosen by hand: same stops, other number of days
+      const q = await open(t, { state: { origin: 'nyc', selected: ['nyc', 'boston', 'acadia', 'montreal', 'toronto'], tripDays: 5 } });
+      await q.click('#tab-prefs');
+      await slide(q, 10);
+      const [short, stops] = await figures(q);
+      await slide(q, 3);
+      const [long, still] = await figures(q);
+      assert.equal(still, stops);
+      assert.ok(long > short, `${long} days at 3 hours, ${short} at 10`);
+      assert.equal(await q.locator('#leafletMap .bed').count(), await q.locator('.stop.night').count() / 2, 'nights on the way are on the map');
+      // a phone hides the map behind the sheet
+      const m = await open(t, { phone: true });
+      await m.click('#tab-prefs');
+      await m.click('#hoursSee');
+      assert.equal(await m.locator('#panel.open').count(), 0);
     }),
     s.test('social links carry a real tag', async t => {
       const p = await open(t);
