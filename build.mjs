@@ -1,0 +1,33 @@
+// Assembles src/, data/ and vendor/ into one self-contained HTML file: node build.mjs
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
+const b64 = p => readFileSync(new URL(p, import.meta.url)).toString('base64');
+
+const all = JSON.parse(read('data/sjrt01_full_geo_data.json'));
+const keep = ['POIS', 'CITY_MICRO', 'HWY_CORRIDORS', 'CITY_ATTRACTIONS', 'REGION_PRESETS', 'DAY_COLORS', 'WEEK_COLORS'];
+const data = Object.fromEntries(keep.map(k => [k, all[k]]));
+
+const names = {};
+for (const line of read('data/names_extra.txt').split('\n')) {
+  if (!line || line.startsWith('#')) continue;
+  const [id, ko, ja, fr, es] = line.split('|');
+  names[id] = { ko, ja, ...(fr && { fr }), ...(es && { es }) };
+}
+
+const font = (file, range) => `@font-face{font-family:Overpass;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,${b64(`vendor/overpass/${file}`)}) format("woff2");unicode-range:${range}}`;
+// U+00B7 is left to the system font: Overpass draws the middle dot too small for Korean text.
+const fonts = font('overpass-latin-wght-normal.woff2', 'U+0000-00B6,U+00B8-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212') +
+  font('overpass-latin-ext-wght-normal.woff2', 'U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF');
+// The app never uses Leaflet's bundled images; drop the references so nothing 404s.
+const leafletCss = read('vendor/leaflet/leaflet.css').replace(/background-image:\s*url\(images[^)]*\);?/g, '');
+
+const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
+const script = code => `<script>\n${code.replace(/<\/script/gi, '<\\/script')}\n</script>`;
+const app = `(() => {\n'use strict';\nconst DATA = ${json(data)};\nconst EXTRA_NAMES = ${json(names)};\nconst T2S = ${read('data/t2s_chars.json').trim()};\n${read('src/core.js')}\n${read('src/i18n.js')}\n${read('src/app.js')}\n})();`;
+
+const html = read('src/index.html')
+  .replace('<!-- build:styles -->', () => `<style>\n${leafletCss}\n${fonts}\n${read('src/style.css')}</style>`)
+  .replace('<!-- build:scripts -->', () => `${script(read('vendor/leaflet/leaflet.js').replace(/\/\/# sourceMappingURL.*/, ''))}\n${script(app)}`);
+mkdirSync(new URL('dist/', import.meta.url), { recursive: true });
+writeFileSync(new URL('dist/sjrt01_google_maps.html', import.meta.url), html);
+console.log(`dist/sjrt01_google_maps.html  ${(html.length / 1024).toFixed(0)} KB`);

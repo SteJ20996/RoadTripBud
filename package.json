@@ -1,0 +1,10 @@
+{
+  "name": "sjrt01",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/core.test.mjs",
+    "test:e2e": "node --test test/e2e.test.mjs"
+  }
+}

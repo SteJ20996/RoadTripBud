@@ -1,0 +1,161 @@
+# Korean and Japanese names (and French / Spanish ones where they differ from the Latin name)
+# for the stations whose record in sjrt01_full_geo_data.json has no i18n block.
+# id|ko|ja|fr|es
+la|로스앤젤레스|ロサンゼルス||Los Ángeles
+lv|라스베이거스|ラスベガス||
+sf|샌프란시스코|サンフランシスコ||
+slc|솔트레이크시티|ソルトレイクシティ||
+phx|피닉스|フェニックス||
+sd|샌디에이고|サンディエゴ||
+sb|샌타바버라|サンタバーバラ||Santa Bárbara
+sedona|세도나|セドナ||
+flag|플래그스태프|フラッグスタッフ||
+reno|리노|リノ||
+parkcity|파크시티|パークシティ||
+tucson|투손|ツーソン||
+napa|나파 밸리|ナパバレー||
+gc|그랜드 캐니언|グランドキャニオン||Gran Cañón
+zion|자이언 국립공원|ザイオン国立公園||
+bryce|브라이스 캐니언|ブライスキャニオン||
+arches|아치스 국립공원|アーチーズ国立公園||
+canyonlands|캐니언랜즈|キャニオンランズ||
+capitolreef|캐피톨 리프|キャピトルリーフ||
+hb|호스슈 벤드|ホースシューベンド||
+ac|앤털로프 캐니언|アンテロープキャニオン||
+mv|모뉴먼트 밸리|モニュメントバレー||
+fourcorners|포 코너스|フォーコーナーズ||
+petrified|화석의 숲|化石の森国立公園||
+saguaro|사와로 국립공원|サワロ国立公園||
+vof|밸리 오브 파이어|バレー・オブ・ファイヤー||
+rrc|레드록 캐니언|レッドロックキャニオン||
+hoover|후버 댐|フーバーダム||
+greatbasin|그레이트베이슨|グレートベースン||
+bonn|보너빌 소금평원|ボンネビル塩原||
+jt|조슈아 트리|ジョシュアツリー||
+dv|데스밸리|デスバレー|Vallée de la Mort|Valle de la Muerte
+yose|요세미티|ヨセミテ||
+seq|세쿼이아 국립공원|セコイア国立公園||
+kings|킹스 캐니언|キングスキャニオン||
+pinnacles|피너클스 국립공원|ピナクルズ国立公園||
+bigsur|빅서|ビッグサー||
+redwood|레드우드 국립공원|レッドウッド国立公園||
+lassen|래슨 화산|ラッセン火山||
+tahoe|타호호|タホ湖|Lac Tahoe|Lago Tahoe
+portland|포틀랜드|ポートランド||
+craterlake|크레이터 레이크|クレーターレイク||
+cannonbeach|캐넌비치|キャノンビーチ||
+multnomah|멀트노마 폭포|マルトノマ滝||
+seattle|시애틀|シアトル||
+olympic|올림픽 국립공원|オリンピック国立公園||
+rainier|레이니어산|マウントレーニア|Mont Rainier|Monte Rainier
+northcascades|노스캐스케이즈|ノースカスケード||
+boise|보이시|ボイシ||
+cratersmoon|크레이터스 오브 더 문|クレーターズ・オブ・ザ・ムーン||
+shoshone|쇼쇼니 폭포|ショショーニ滝||
+glacier|글레이셔 국립공원|グレイシャー国立公園||
+bozeman|보즈먼|ボーズマン||
+helena|헬레나|ヘレナ||
+yellowstone|옐로스톤|イエローストーン||
+grandteton|그랜드 티턴|グランドティトン||
+devilstower|데블스 타워|デビルズタワー||
+denver|덴버|デンバー||
+rmnp|로키산 국립공원|ロッキーマウンテン国立公園|Montagnes Rocheuses|Montañas Rocosas
+mesaverde|메사버드|メサベルデ||
+greatsanddunes|그레이트 샌드듄스|グレートサンドデューンズ||
+blackcanyon|블랙 캐니언|ブラックキャニオン||
+gardengods|신들의 정원|ガーデン・オブ・ザ・ゴッズ||
+santafe|샌타페이|サンタフェ||
+abq|앨버커키|アルバカーキ||
+whitesands|화이트샌즈|ホワイトサンズ||
+carlsbad|칼즈배드 동굴|カールズバッド洞窟||
+austin|오스틴|オースティン||
+houston|휴스턴|ヒューストン||
+dallas|댈러스|ダラス||
+bigbend|빅벤드 국립공원|ビッグベンド国立公園||
+okc|오클라호마시티|オクラホマシティ||
+wichita|위치토|ウィチタ||
+omaha|오마하|オマハ||
+badlands|배드랜즈 국립공원|バッドランズ国立公園||
+windcave|블랙힐스|ブラックヒルズ||
+theodoreroosevelt|시어도어 루스벨트 국립공원|セオドア・ルーズベルト国立公園||
+minneapolis|미니애폴리스|ミネアポリス||
+desmoines|디모인|デモイン||
+stlouis|세인트루이스 게이트웨이 아치|セントルイス・ゲートウェイアーチ||
+kansascity|캔자스시티|カンザスシティ||
+chicago|시카고|シカゴ||
+milwaukee|밀워키|ミルウォーキー||
+detroit|디트로이트|デトロイト||
+indianapolis|인디애나폴리스|インディアナポリス||
+cleveland|클리블랜드·카이아호가밸리|クリーブランド・カヤホガバレー||
+columbus|콜럼버스|コロンバス||
+hotsprings|핫스프링스|ホットスプリングス||
+neworleans|뉴올리언스|ニューオーリンズ|La Nouvelle-Orléans|Nueva Orleans
+jackson_ms|잭슨|ジャクソン||
+montgomery|몽고메리|モンゴメリー||
+nashville|내슈빌|ナッシュビル||
+smokies|그레이트스모키산맥|グレートスモーキー山脈||
+mammothcave|매머드 동굴|マンモスケーブ||
+louisville|루이빌|ルイビル||
+newrivergorge|뉴리버고지|ニューリバーゴージ||
+shenandoah|셰넌도어 국립공원|シェナンドー国立公園||
+charlotte|샬럿·블루리지 파크웨이|シャーロット・ブルーリッジ||
+congaree|콩가리 국립공원|コンガリー国立公園||
+atlanta|애틀랜타|アトランタ||
+savannah|서배너|サバンナ||
+miami|마이애미|マイアミ||
+orlando|올랜도|オーランド||
+everglades|에버글레이즈|エバーグレーズ||
+dc|워싱턴 D.C.|ワシントン D.C.||
+baltimore|볼티모어·아나폴리스|ボルチモア・アナポリス||
+dover|델라웨어|デラウェア||
+philadelphia|필라델피아|フィラデルフィア|Philadelphie|Filadelfia
+pittsburgh|피츠버그|ピッツバーグ||
+jerseycity|뉴저지|ニュージャージー||Nueva Jersey
+nyc|뉴욕|ニューヨーク|New York|Nueva York
+buffalo|나이아가라 폭포|ナイアガラの滝|Chutes du Niagara|Cataratas del Niágara
+hartford|코네티컷|コネチカット||
+providence|로드아일랜드|ロードアイランド||
+boston|보스턴|ボストン||
+montpelier|버몬트 그린산맥|バーモント・グリーン山脈||
+concord|뉴햄프셔 화이트산맥|ホワイト山地||
+acadia|아카디아 국립공원|アカディア国立公園||
+anchorage|앵커리지|アンカレッジ||
+denali|디날리|デナリ||
+glacierbay|글레이셔베이·주노|グレイシャーベイ・ジュノー||
+honolulu|호놀룰루|ホノルル||
+haleakala|할레아칼라|ハレアカラ||
+hawaiivolcanoes|하와이 화산|ハワイ火山|Volcans d’Hawaï|Volcanes de Hawái
+vancouver|밴쿠버|バンクーバー||
+victoria_bc|빅토리아|ビクトリア||
+kelowna|켈로나|ケロウナ||
+banff|밴프 국립공원|バンフ国立公園|Parc national Banff|Parque Nacional Banff
+jasper|재스퍼 국립공원|ジャスパー国立公園|Parc national Jasper|Parque Nacional Jasper
+calgary|캘거리|カルガリー||
+saskatoon|새스커툰|サスカトゥーン||
+regina|리자이나|レジャイナ||
+winnipeg|위니펙|ウィニペグ||
+toronto|토론토|トロント||
+niagara_ca|나이아가라 폭포 (캐나다)|ナイアガラの滝（カナダ側）|Chutes du Niagara (Ontario)|Cataratas del Niágara (Ontario)
+ottawa|오타와|オタワ||
+montreal|몬트리올|モントリオール|Montréal|
+quebec_city|퀘벡시티|ケベックシティ|Québec|Quebec
+fundy|펀디 국립공원|ファンディ国立公園|Parc national Fundy|Parque Nacional Fundy
+fredericton|프레더릭턴|フレデリクトン||
+halifax|핼리팩스|ハリファックス||
+capebreton|케이프브레턴 고원|ケープブレトン高地|Hautes-Terres-du-Cap-Breton|
+charlottetown|샬럿타운·프린스에드워드섬|シャーロットタウン・プリンスエドワード島|Charlottetown et Î.-P.-É.|
+stjohns|세인트존스|セントジョンズ||
+grosmorne|그로스몬 국립공원|グロスモーン国立公園|Parc national du Gros-Morne|Parque Nacional Gros Morne
+tijuana|티후아나|ティフアナ||
+ensenada|엔세나다|エンセナダ||
+loscabos|로스카보스|ロスカボス||
+monterrey|몬테레이|モンテレイ||
+guadalajara|과달라하라|グアダラハラ||
+guanajuato|과나후아토|グアナファト||
+cdmx|멕시코시티|メキシコシティ|Mexico|Ciudad de México
+teotihuacan|테오티우아칸|テオティワカン||Teotihuacán
+oaxaca|오아하카|オアハカ||
+cancun|칸쿤|カンクン||
+tulum|툴룸 유적|トゥルム遺跡||
+chichenitza|치첸이트사|チチェン・イッツァ||
+merida|메리다|メリダ||

@@ -1,0 +1,114 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+const D = JSON.parse(read('data/sjrt01_full_geo_data.json'));
+const core = new Function(read('src/core.js') + ';return createCore')()(D);
+const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LANG_COL }')();
+const P = Object.values(D.POIS);
+
+test('nothing from the catalogue is missing', () => {
+  assert.equal(P.length, 317);
+  const by = {};
+  P.forEach(p => { by[core.continentOf(p)] = (by[core.continentOf(p)] || 0) + 1; });
+  assert.deepEqual(by, { NA: 181, EU: 39, EA: 40, OC: 24, SEA: 12, MEA: 10, SA: 11 });
+  assert.equal(Object.keys(D.CITY_MICRO).length, 48);
+  assert.equal(D.REGION_PRESETS.length, 33);
+  assert.equal(Object.keys(D.HWY_CORRIDORS).length, 186);
+  for (const k of Object.keys(D.HWY_CORRIDORS)) assert.ok(k.split('|').every(id => D.POIS[id]), k);
+  for (const id of Object.keys(D.CITY_MICRO)) assert.ok(D.POIS[id], id);
+});
+
+test('every string, preset and station has a name in every language', () => {
+  for (const [k, v] of Object.entries(text.STRINGS)) {
+    assert.equal(v.length, 6, k);
+    if (k !== 'contentNote') assert.ok(v.every(Boolean), k);
+    const vars = s => [...s.matchAll(/\{\w+\}/g)].map(m => m[0]).sort().join();
+    assert.ok(v.every(s => !s || vars(s) === vars(v[0])), `placeholders differ: ${k}`);
+  }
+  for (const r of D.REGION_PRESETS) assert.equal(text.PRESET_NAMES[r.id]?.filter(Boolean).length, 5, r.id);
+  const extra = new Set(read('data/names_extra.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')[0]));
+  for (const p of P) assert.ok(p.i18n || extra.has(p.id), p.id);
+});
+
+test('only mainland China is shifted to GCJ-02', () => {
+  for (const p of P) assert.equal(core.isInMainlandChina(p.lat, p.lon), p.state === 'EA-CN', p.id);
+  const inside = { Dandong: [40.13, 124.37], Harbin: [45.8, 126.53], Urumqi: [43.82, 87.62], Kashgar: [39.47, 75.99], Sanya: [18.25, 109.51], Shenzhen: [22.54, 114.06], Zhuhai: [22.27, 113.57], Xiamen: [24.48, 118.09], Qingdao: [36.07, 120.38], Nanning: [22.82, 108.32] };
+  const outside = { Pyongyang: [39.02, 125.75], Ulaanbaatar: [47.89, 106.91], Vladivostok: [43.12, 131.89], Kathmandu: [27.71, 85.32], Kinmen: [24.44, 118.38], HongKongIsland: [22.28, 114.16], HKAirport: [22.31, 113.92], Macau: [22.19, 113.55], Taichung: [24.15, 120.67], Almaty: [43.24, 76.89] };
+  for (const [n, c] of Object.entries(inside)) assert.ok(core.isInMainlandChina(...c), n);
+  for (const [n, c] of Object.entries(outside)) assert.ok(!core.isInMainlandChina(...c), n);
+  for (const [id, m] of Object.entries(D.CITY_MICRO)) {
+    const pts = [...m.zones.flatMap(z => z.coords), ...[...(m.viral || []), ...(m.foods || [])].map(s => [s.lat, s.lon])];
+    assert.ok(pts.every(c => core.isInMainlandChina(...c) === (D.POIS[id].state === 'EA-CN')), id);
+  }
+  // Tiananmen, a published reference pair
+  const g = core.wgs84ToGcj02(39.90734, 116.39089);
+  assert.ok(Math.abs(g.lat - 39.90874) < 2e-4 && Math.abs(g.lng - 116.39713) < 2e-4, JSON.stringify(g));
+});
+
+test('legs over water are never drawn as roads', () => {
+  const sea = [['honolulu', 'la'], ['reykjavik', 'london'], ['okinawa', 'tokyo'], ['jeju', 'seoul'], ['taipei', 'hongkong'], ['santorini', 'athens'], ['bali', 'singapore'], ['hobart', 'melbourne'], ['galapagos', 'lima'], ['wellington', 'christchurch'], ['london', 'paris'], ['anchorage', 'seattle'], ['stjohns', 'halifax'], ['vancouver', 'victoria_bc'], ['lapaz', 'guadalajara'], ['cairo', 'petra'], ['cancun', 'miami'], ['cancun', 'toronto'], ['maui', 'honolulu'], ['paris', 'nyc']];
+  const road = [['maui', 'haleakala'], ['victoria_bc', 'tofino'], ['la', 'lv'], ['singapore', 'kualalumpur'], ['stjohns', 'grosmorne'], ['cancun', 'cdmx'], ['auckland', 'rotorua'], ['tijuana', 'lapaz'], ['hongkong', 'macau'], ['london', 'edinburgh']];
+  for (const l of sea) assert.ok(core.seaLegType(...l), l.join());
+  for (const l of road) assert.equal(core.seaLegType(...l), null, l.join());
+  for (const k of Object.keys(D.HWY_CORRIDORS)) assert.equal(core.seaLegType(...k.split('|')), null, k);
+});
+
+test('a leg across the Pacific is drawn as two short lines', () => {
+  const paths = core.seaPaths('auckland', 'la');
+  assert.equal(paths.length, 2);
+  for (const p of paths) assert.ok(Math.abs(p[0][1] - p.at(-1)[1]) < 180);
+  assert.equal(core.seaPaths('paris', 'nyc').length, 1);
+});
+
+test('every preset gives a complete plan inside the driving limit', () => {
+  for (const r of D.REGION_PRESETS) {
+    for (const [ideal, limit] of [[6.5, 9], [3, 4], [10, 14]]) {
+      const ids = core.presetStops(r);
+      const { route, days } = core.buildItinerary({ origin: r.origin, selectedIds: ids, idealHours: ideal, limitHours: limit, colorMode: 'day' });
+      assert.equal(route[0], r.origin);
+      assert.equal(route.at(-1), r.origin);
+      assert.deepEqual(new Set(route), new Set([r.origin, ...ids]), r.id);
+      for (const d of days) assert.ok(d.driveHours <= limit + 1e-9, `${r.id}: ${d.driveHours}`);
+      // legs chain without a gap and each split leg is driven in full
+      const legs = days.flatMap(d => d.legs);
+      assert.equal(legs.filter(l => l.part === l.parts).length, route.length - 1);
+      legs.forEach((l, i) => { if (i) assert.equal(l.from, legs[i - 1].part < legs[i - 1].parts ? legs[i - 1].from : legs[i - 1].to); });
+    }
+  }
+});
+
+test('route colours stay blue to violet', () => {
+  const hue = hex => {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+    return 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+  };
+  for (const colorMode of ['day', 'week']) {
+    const { days } = core.buildItinerary({ origin: 'la', selectedIds: P.map(p => p.id), idealHours: 6.5, limitHours: 9, colorMode });
+    for (const c of new Set(days.map(d => d.color))) assert.ok(hue(c) >= 185 && hue(c) <= 275, `${c} hue ${hue(c)}`);
+  }
+});
+
+test('preferences change the automatic selection', () => {
+  const pick = o => core.autoSelect({ origin: 'la', activeStates: ['CA', 'NV', 'UT', 'AZ'], safetyWeight: 75, mixPct: 30, flexPct: 150, ...o });
+  const type = (ids, k) => ids.slice(1).filter(id => D.POIS[id].type === k).length;
+  assert.equal(type(pick({ mixPct: 0 }), 'city'), 0);
+  assert.equal(type(pick({ mixPct: 100 }), 'park'), 0);
+  assert.ok(pick({ flexPct: 200 }).length > pick({ flexPct: 100 }).length);
+  assert.equal(pick({ flexPct: 300, mixPct: 50 })[0], 'la');
+  const avg = ids => ids.reduce((s, id) => s + D.POIS[id].safety, 0) / ids.length;
+  assert.ok(avg(pick({ safetyWeight: 100, mixPct: 60 })) > avg(pick({ safetyWeight: 0, mixPct: 60 })));
+});
+
+test('slicing a path keeps its ends and joins up', () => {
+  const pts = core.roadPath('la', 'lv');
+  const a = core.slicePath(pts, 0, 0.5), b = core.slicePath(pts, 0.5, 1);
+  assert.deepEqual(a[0], pts[0]);
+  assert.deepEqual(a.at(-1), b[0]);
+  assert.ok(Math.abs(b.at(-1)[0] - pts.at(-1)[0]) < 1e-9);
+});
+
+test('an unlisted road leg is marked as an estimate', () => {
+  const { days } = core.buildItinerary({ origin: 'nyc', selectedIds: ['boston'], idealHours: 6.5, limitHours: 9, colorMode: 'day' });
+  assert.ok(days.flatMap(d => d.legs).every(l => l.estimated && !l.hwy));
+});
