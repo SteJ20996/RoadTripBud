@@ -237,7 +237,7 @@ test('browser', opts, async s => {
     s.test('where Esri has no close-up tiles, the last real one is enlarged', async t => {
       const p = await open(t, { tilesUpTo: 13 });
       await fly(p, 'chongqing');
-      await p.waitForTimeout(1500);
+      await p.waitForFunction(() => { const l = [...document.querySelectorAll('#leafletMap .leaflet-tile img')]; return l.length > 4 && l.every(i => i.naturalWidth && i.src.includes('/tile/13/')); });
       const tiles = await p.locator('#leafletMap .leaflet-tile img').evaluateAll(els => els.map(i => ({ z: +i.src.match(/tile\/(\d+)/)[1], w: i.offsetWidth, ok: i.naturalWidth > 0 })));
       assert.ok(tiles.length > 4 && tiles.every(x => x.ok && x.z === 13 && x.w === 512), JSON.stringify(tiles.slice(0, 5)));
       assert.ok(!(await p.locator('#toast').innerText()).trim());
