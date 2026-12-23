@@ -18,6 +18,9 @@ PARKS = dict(gc='grca', zion='zion', bryce='brca', arches='arch', canyonlands='c
   hawaiivolcanoes='havo', asheville='blri', kenaifjords='kefj')
 MAX_KM = {'hb': 60, 'ac': 60, 'vof': 60, 'hoover': 60, 'asheville': 90, 'seq': 45, 'kings': 45}
 
+# links in the NPS data that answered 404 on 2026-12-23
+DEAD = {'https://www.chisosmountainslodge.com/rv-park-and-campground', 'https://www.recreation.gov/camping/poi/258798'}
+
 def km(a, b, c, d):
     r = math.radians
     x = math.sin(r(c - a) / 2) ** 2 + math.cos(r(a)) * math.cos(r(c)) * math.sin(r(d - b) / 2) ** 2
@@ -69,7 +72,7 @@ def main(path, checked):
                 'rv': a['rvAllowed'] == '1', 'rvMaxFt': rv_max, 'trailerMaxFt': trailer_max,
                 'hookups': num(s['electricalHookups']), 'dump': has(am['dumpStation']), 'water': has(am['potableWater']),
                 'showers': has(am['showers']), 'walkIn': bool(total and walk >= total), 'closed': closures(c),
-                'bookUrl': url, 'url': c['url'] if c['url'].startswith('https://') else '',
+                'bookUrl': '' if url in DEAD else url, 'url': c['url'] if c['url'].startswith('https://') and c['url'] not in DEAD else '',
             }.items() if v not in (0, '', False, [])})
         rows.sort(key=lambda r: (not r.get('rv'), bool(r.get('walkIn')), -r.get('sites', 0)))
         if rows:
