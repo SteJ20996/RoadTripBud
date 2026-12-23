@@ -48,7 +48,7 @@ a { color: var(--act); text-underline-offset: 3px; }
 .sign select { background: transparent; border: 0; color: #fff; padding: 6px 4px; border-radius: 6px; cursor: pointer; text-overflow: ellipsis; }
 .sign select option { color: #15181d; background: #fff; }
 .lang select { font-size: 13px; text-align: right; }
-.origin { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; width: 100%; text-align: left; border-radius: 6px; }
+.origin { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; padding: 1px 0; width: 100%; text-align: left; border-radius: 6px; }
 .origin span { color: var(--sign-soft); font-size: 14px; flex: none; }
 .origin b { font-size: 24px; font-weight: 750; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .origin small { flex: 1; color: var(--sign-soft); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -94,6 +94,15 @@ a { color: var(--act); text-underline-offset: 3px; }
 .stop .score { margin-left: auto; }
 .t-safe { --k: var(--safe); } .t-warn { --k: var(--warn); } .t-danger { --k: var(--danger); }
 .empty { padding: 28px 8px; text-align: center; color: var(--muted); }
+
+/* where to sleep after the day's last stop */
+.sleep { margin: 8px 0 0 38px; padding: 9px 12px; background: var(--sunk); border-radius: 9px; font-size: 14px; line-height: 1.4; }
+.sleep > b { display: block; font-size: 13px; font-weight: 650; }
+.sleep ul { list-style: none; }
+.sleep .link { padding: 3px 0; text-align: left; }
+.sleep small { display: block; color: var(--muted); font-size: 13px; }
+.sleep li + li { margin-top: 4px; }
+#rvSetup { margin: 8px 0 0 30px; }
 
 /* ---- places ---- */
 input[type=search], #keyInput { width: 100%; padding: 11px 14px; font-size: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--sunk); }
@@ -352,6 +361,8 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 .guide li > .link { text-align: left; font-weight: 650; }
 .guide li b.dim, .zone-pop b.dim { color: var(--muted); font-weight: 500; }
 .guide li > b { display: block; }
+.guide li b.fit2, .zone-pop b.fit2 { color: light-dark(#b91c3c, #ff8da1); }
+.spot.camp.off { opacity: .45; }
 .guide em { font-style: normal; color: var(--muted); font-weight: 650; }
 .acts a + a { margin-left: 14px; }
 .guide details > p + .lines { margin-top: -8px; }

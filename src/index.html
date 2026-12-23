@@ -68,6 +68,19 @@
 
       <section id="pane-prefs" role="tabpanel" aria-labelledby="tab-prefs" hidden>
         <fieldset>
+          <legend data-t="travelTitle"></legend>
+          <label class="choice"><input type="radio" name="travel" id="travelCar" value="car" checked><span><span data-t="travelCar"></span><small data-t="travelCarNote"></small></span></label>
+          <label class="choice"><input type="radio" name="travel" id="travelRv" value="rv"><span><span data-t="travelRv"></span><small data-t="travelRvNote"></small></span></label>
+          <div id="rvSetup" hidden>
+            <div id="rvType" class="segmented">
+              <button type="button" data-rv="motor" data-t="rvMotor"></button>
+              <button type="button" data-rv="trailer" data-t="rvTrailer"></button>
+            </div>
+            <label class="slider"><span id="rvLenLabel"></span><output id="rvLenOut"></output><input type="range" id="rvLenSlider" min="16" max="45" step="1"></label>
+            <p class="hint" data-t="rvTimeHint"></p>
+          </div>
+        </fieldset>
+        <fieldset>
           <legend data-t="startMode"></legend>
           <label class="choice"><input type="radio" name="startMode" id="startLocal" value="local" checked><span data-t="startLocal"></span></label>
           <label class="choice"><input type="radio" name="startMode" id="startTourist" value="tourist"><span data-t="startTourist"></span></label>

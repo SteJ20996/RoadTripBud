@@ -173,6 +173,8 @@ test('browser', opts, async s => {
     s.test('a park shows its guide, its pins, and a switch for campgrounds', async t => {
       const p = await open(t); // seeding state here would overwrite it again on reload
       await p.selectOption('#langSelect', 'en');
+      await p.click('#tab-prefs');
+      await p.check('#travelRv');
       await p.click('#tab-places');
       await p.fill('#placeSearch', 'Yosemite');
       await p.click('#placeList [data-open=yose]');
@@ -181,9 +183,8 @@ test('browser', opts, async s => {
       await card.locator('[data-section=entrances] summary').click();
       const south = card.locator('[data-section=entrances] li', { hasText: 'South Entrance' });
       assert.match(await south.innerText(), /Approximate pin/);
-      await card.locator('[data-section=camps] summary').click();
       assert.match(await card.innerText(), /Upper Pines/);
-      assert.match(await card.innerText(), /RVs up to 10\.6 m \(35 ft\)/);
+      assert.match(await card.innerText(), /Fits, limit 10\.6 m \(35 ft\)/);
       await card.locator('[data-card=toggle]').click(); // redrawing the card keeps the section open
       assert.ok(await card.locator('[data-section=camps][open]').count());
       await card.locator('[data-card=park]').click();
@@ -197,6 +198,28 @@ test('browser', opts, async s => {
       assert.ok(await pins('scenic') >= 4);
       await p.reload();
       assert.equal(await p.evaluate(() => JSON.parse(localStorage.sjrt01_state).camps), false);
+    }),
+    s.test('hotel or RV changes the overnight advice and checks the vehicle length', async t => {
+      const p = await open(t);
+      const days = () => p.locator('#dayList .sleep').allTextContents(); // off-screen days have no innerText
+      assert.ok((await days()).some(x => /適合過夜的街區/.test(x)) && !(await days()).some(x => /營地/.test(x)));
+      await p.click('#tab-prefs');
+      await p.check('#travelRv');
+      await p.click('#tab-trip');
+      assert.ok((await days()).some(x => /過夜營地[\s\S]*(放得下|車長上限)/.test(x)), (await days()).join('|'));
+      assert.ok((await days()).some(x => /直線約 \d+/.test(x)), 'a campground outside the stop shows how far it is');
+      const fits = async () => { await p.click('#tab-places'); await p.fill('#placeSearch', '優勝美地'); await p.click('#placeList [data-open=yose]'); return p.locator('#card b.fit0').count(); };
+      const at25 = await fits();
+      await p.keyboard.press('Escape');
+      await p.click('#tab-prefs');
+      await p.locator('#rvLenSlider').fill('40');
+      assert.match(await text(p, '#rvLenOut'), /12\.1 m \(40 ft\)/);
+      const at40 = await fits();
+      assert.ok(at25 > at40, `${at25} then ${at40}`);
+      assert.match(await text(p, '#card'), /放不下/);
+      await p.reload();
+      await p.click('#tab-prefs');
+      assert.ok(await p.isChecked('#travelRv'));
     }),
     s.test('where Esri has no close-up tiles, the last real one is enlarged', async t => {
       const p = await open(t, { tilesUpTo: 13 });

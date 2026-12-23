@@ -20,7 +20,8 @@ const DEFAULTS = {
   lang: 'zh-TW', labelMode: 'sys', base: 'roadmap',
   origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'],
   originPlay: false, idealHours: 6.5, limitHours: 9, colorMode: 'day',
-  safetyWeight: 75, mixPct: 30, flexPct: 150, camps: true,
+  safetyWeight: 75, mixPct: 30, flexPct: 150,
+  travel: 'car', rvType: 'motor', rvFt: 25, camps: false,
   group: 'NA', states: ['CA', 'NV', 'UT', 'AZ'], recent: []
 };
 const state = { ...DEFAULTS, engine: 'leaflet', tab: 'trip', type: 'all', preset: '', query: '', card: null, zoom: 5 };
@@ -141,6 +142,15 @@ function tripChanged({ fit = false } = {}) {
   drawMap();
   if (fit) fitRoute();
 }
+// The route stays the same; only what is shown about nights and campgrounds changes.
+function travelChanged() {
+  save();
+  renderTrip();
+  renderPrefs();
+  renderCard();
+  engine().drawMicro();
+  engine().tidy();
+}
 function toggleStop(id) {
   if (id === state.origin) return toast(t('toastOriginLocked'));
   const had = state.selected.includes(id);
@@ -203,6 +213,33 @@ function legRow(l) {
   const part = l.parts > 1 ? t('partOf', { part: l.part, parts: l.parts }) : '';
   return `<li class="leg${l.sea ? ' sea' : ''}">${l.estimated ? esc(road) : `<b>${esc(road)}</b>`}<span>${dots(distText(l.miles), hoursText(l.hours), part)}</span></li>`;
 }
+// Every known RV campground near a stop, whichever station lists it, so the distance is honest.
+const NIGHT_MILES = 50;
+const campsAround = id => {
+  const found = new Map();
+  for (const x of new Set([...Object.keys(GUIDES), ...Object.keys(US_CAMPS.parks)])) {
+    for (const c of campsOf(x)) {
+      const d = core.straightMiles(POIS[id], c);
+      if (c.rv && d <= NIGHT_MILES) found.set(`${c.lat},${c.lon}`, { c, d });
+    }
+  }
+  return [...found.values()];
+};
+// Where to sleep after a day's last stop: campgrounds for an RV, green zones for everyone else.
+function nightHtml(d) {
+  const last = d.legs.at(-1), id = d.originPlay ? state.origin : last && last.part === last.parts && last.to;
+  if (!id) return '';
+  if (!isRv()) {
+    const green = (CITY_MICRO[id]?.zones || []).filter(z => z.tier === 'safe').sort((a, b) => b.score - a.score).slice(0, 2);
+    return green.length ? `<div class="sleep"><b>${esc(t('nightArea'))}</b><button type="button" class="link" data-open="${id}">${dots(...green.map(z => content(z.name)))}</button></div>` : '';
+  }
+  const all = campsAround(id), ok = all.filter(x => campFit(x.c) < 2).sort((a, b) => campFit(a.c) - campFit(b.c) || a.d - b.d), within = { d: distText(NIGHT_MILES) };
+  const line = ({ c, d }) => dots(d > 5 && t('distAway', { d: distText(d) }), campLimitFt(c) ? t('fitYes', { n: lengthText(state.rvType === 'trailer' && c.trailerMaxFt || c.rvMaxFt, c.rvMaxM) }) : t('fitUnknown'));
+  const body = !all.length ? `<span>${esc(t('noCampData', within))}</span>`
+    : (ok.length ? `<ul>${ok.slice(0, 3).map(x => `<li>${goTo(x.c, x.c.name)}<small>${line(x)}</small></li>`).join('')}</ul>` : `<span>${esc(t('noCampFit', within))}</span>`) +
+      (campsOf(id).length > 3 ? `<button type="button" class="link" data-open="${id}">${esc(t('seeAll', { n: campsOf(id).length }))}</button>` : '');
+  return `<div class="sleep"><b>${esc(t('nightCamp'))}</b>${body}</div>`;
+}
 function renderTrip() {
   if (plan.route.length < 2 && !state.originPlay) {
     $('dayList').innerHTML = `<p class="empty">${esc(t('emptyTrip'))}</p>`;
@@ -221,7 +258,7 @@ function renderTrip() {
     const totals = d.originPlay ? '' : `<span>${dots(distText(d.miles), hoursText(d.driveHours + d.seaHours))}</span>`;
     return `<section class="day" style="--c:${d.color}">
       <button type="button" class="day-head" data-day="${i}" title="${esc(t('showDay', { n: i + 1 }))}"><b>${esc(t('dayN', { n: i + 1 }))}</b>${totals}${d.overIdeal ? `<em>${esc(t('overIdeal'))}</em>` : ''}</button>
-      <ol class="strip" style="--c:${d.color}">${rows}</ol>
+      <ol class="strip" style="--c:${d.color}">${rows}</ol>${i < plan.days.length - 1 ? nightHtml(d) : ''}
     </section>`;
   }).join('');
 }
@@ -385,6 +422,11 @@ function renderPrefs() {
   set('mixSlider', state.mixPct, 'mixOut', t('mixValue', { p: 100 - state.mixPct, c: state.mixPct }));
   set('flexSlider', state.flexPct, 'flexOut', `${state.flexPct}%`);
   $(state.originPlay ? 'startTourist' : 'startLocal').checked = true;
+  $(isRv() ? 'travelRv' : 'travelCar').checked = true;
+  $('rvSetup').hidden = !isRv();
+  $('rvLenLabel').textContent = t(state.rvType === 'trailer' ? 'trailerLength' : 'rvLength');
+  set('rvLenSlider', state.rvFt, 'rvLenOut', lengthText(state.rvFt));
+  press('#rvType button', 'rv', state.rvType);
   press('#colorMode button', 'color', state.colorMode);
 }
 function press(selector, field, value) {
@@ -467,31 +509,46 @@ const directions = o => outLink(`https://www.google.com/maps/dir/?api=1&destinat
 const approxNote = o => o.approx ? `<span class="dim">${esc(t('approx'))}</span>` : '';
 const goTo = (o, name) => `<button type="button" class="link" data-go="${o.lat},${o.lon}">${esc(name)}</button>`;
 
+const isRv = () => state.travel === 'rv';
+const campLimitFt = c => (state.rvType === 'trailer' && c.trailerMaxFt) || c.rvMaxFt || (c.rvMaxM ? c.rvMaxM / 0.3048 : 0);
+// 0 fits, 1 no published limit, 2 does not fit
+function campFit(c) {
+  if (!c.rv) return 2;
+  const limit = campLimitFt(c);
+  return !limit ? 1 : state.rvFt <= limit + 0.05 ? 0 : 2;
+}
+const byFit = camps => isRv() ? [...camps].sort((a, b) => campFit(a) - campFit(b)) : camps;
+const unreadNote = o => o.unread ? `<span class="dim">${esc(t('unread'))}</span>` : '';
+function campHeadline(c) {
+  const limit = campLimitFt(c), own = isRv() && c.rv;
+  if (own) return `<b class="fit${campFit(c)}">${esc(limit ? t(campFit(c) ? 'fitNo' : 'fitYes', { n: lengthText(state.rvType === 'trailer' && c.trailerMaxFt || c.rvMaxFt, c.rvMaxM) }) : t('fitUnknown'))}</b>`;
+  return `<b class="${c.rv ? '' : 'dim'}">${esc(!c.rv ? t(c.walkIn ? 'walkInCamp' : 'rvNotListed') : limit ? t('rvMax', { n: lengthText(c.rvMaxFt, c.rvMaxM) }) : t('rvNoLimit'))}</b>`;
+}
 function campHtml(c) {
   const today = new Date().toISOString().slice(0, 10);
   const amenity = k => c[k] && (c[k] === 'seasonal' ? `${t(k)} (${t('seasonal')})` : t(k));
-  const length = c.rvMaxFt || c.rvMaxM, trailer = c.trailerMaxFt && c.trailerMaxFt !== c.rvMaxFt;
+  const trailer = !(isRv() && state.rvType === 'trailer') && c.trailerMaxFt && c.trailerMaxFt !== c.rvMaxFt;
   const shut = c.closed?.find(([, end]) => end >= today);
-  return `<b class="${c.rv ? '' : 'dim'}">${esc(!c.rv ? t(c.walkIn ? 'walkInCamp' : 'rvNotListed') : length ? t('rvMax', { n: lengthText(c.rvMaxFt, c.rvMaxM) }) : t('rvNoLimit'))}</b>
+  return `${campHeadline(c)}
     <span>${dots(trailer && t('trailerMax', { n: lengthText(c.trailerMaxFt) }), c.sites && t('sites', { n: c.sites }), amenity('hookups') && t('hookups'), amenity('dump'), amenity('water'), amenity('showers'))}</span>
     ${c.season ? `<span>${esc(content(c.season))}</span>` : ''}${shut ? `<span>${esc(t('closedSpan', { a: dayText(shut[0]), b: dayText(shut[1]) }))}</span>` : ''}
     ${c.reserve ? `<span>${esc(content(c.reserve))}</span>` : !c.bookUrl && (c.reservable || c.firstCome) ? `<span>${esc(t(c.reservable ? 'reservableNoLink' : 'firstCome'))}</span>` : ''}
-    ${approxNote(c)}<span class="acts">${[c.bookUrl && outLink(c.bookUrl, t('bookCamp')), c.url && outLink(c.url, t('moreInfo')), directions(c)].filter(Boolean).join('')}</span>`;
+    ${unreadNote(c)}${approxNote(c)}<span class="acts">${[c.bookUrl && outLink(c.bookUrl, t('bookCamp')), c.url && outLink(c.url, t('moreInfo')), directions(c)].filter(Boolean).join('')}</span>`;
 }
 const viewFacts = v => `<span>${dots(t('reach_' + v.reach) + (v.walk ? ` ${content(v.walk)}` : ''), t('rv_' + v.rv), v.light && t(v.light))}</span>${approxNote(v)}`;
 const entranceFacts = e => `<span>${dots(content(e.road), content(e.season))}</span>${e.note ? `<span>${esc(content(e.note))}</span>` : ''}${approxNote(e)}`;
 
-const openSections = new Set(['access', 'wildlife', 'rules']);
+const openSections = new Set(['access', 'wildlife', ...(state.travel === 'rv' ? ['rules', 'camps'] : [])]);
 function section(key, n, html) {
   return `<details data-section="${key}"${openSections.has(key) ? ' open' : ''}><summary>${esc(t(key))}${n ? `<small>${n}</small>` : ''}</summary>${html}</details>`;
 }
 function parkHtml(id) {
-  const g = GUIDES[id], camps = campsOf(id);
+  const g = GUIDES[id], all = campsOf(id), camps = byFit(all);
   if (!hasPark(id)) return '';
   const rows = (list, fn) => `<ul>${list.map(x => `<li>${fn(x)}</li>`).join('')}</ul>`;
   const isPark = !g || !!g.access; // city entries hold only campgrounds and driving rules
   let html = `<div class="row-between"><h3>${esc(t(isPark ? 'guide' : 'rvGuide'))}</h3><button type="button" class="link" data-card="park">${esc(t(isPark ? 'viewPark' : 'viewCamps'))}</button></div><div class="guide">`;
-  if (g?.rules?.length) html += section('rules', g.rules.length, rows(g.rules, r => `<b>${esc(content(r.name))}</b><span>${esc(content(r.note))}</span><span>${outLink(r.url, t('moreInfo'))}</span>`));
+  if (g?.rules?.length) html += section('rules', g.rules.length, rows(g.rules, r => `<b>${esc(content(r.name))}</b><span>${esc(content(r.note))}</span>${unreadNote(r)}<span>${outLink(r.url, t('moreInfo'))}</span>`));
   if (g?.access) {
     const lines = g.access.note.match(/[^。]+。?/g);
     html += section('access', 0, `<p><b>${esc(t('need_' + g.access.need))}</b></p><ul class="lines">${lines.map(x => `<li>${esc(content(x))}</li>`).join('')}</ul><p>${outLink(g.access.url, t('officialSite'))}<br><small>${esc(t('checkedOn', { d: dayText(g.checked) }))}. ${esc(t('roadsChange'))}</small></p>`);
@@ -500,7 +557,7 @@ function parkHtml(id) {
     html += section('entrances', g.entrances.length, rows(g.entrances, e => goTo(e, guideName(e.name)) + entranceFacts(e)));
     html += section('viewpoints', g.viewpoints.length, rows(g.viewpoints, v => `${goTo(v, guideName(v.name))}<span>${esc(content(v.note))}</span>${viewFacts(v)}`));
   }
-  if (camps.length) html += section('camps', camps.length, rows(camps, c => goTo(c, c.name) + campHtml(c)) + (US_CAMPS.parks[id] === camps ? sourceHtml({ checked: US_CAMPS.checked, sources: [{ title: US_CAMPS.source, url: US_CAMPS.url }] }) + `<p class="hint">${esc(t('campSource'))}</p>` : ''));
+  if (camps.length) html += section('camps', camps.length, rows(camps, c => goTo(c, c.name) + campHtml(c)) + (US_CAMPS.parks[id] === all ? sourceHtml({ checked: US_CAMPS.checked, sources: [{ title: US_CAMPS.source, url: US_CAMPS.url }] }) + `<p class="hint">${esc(t('campSource'))}</p>` : ''));
   return `${html}</div>${g ? sourceHtml(g) : ''}${g?.access ? `<p class="hint">${esc(t('olderData'))}</p>` : ''}`;
 }
 
@@ -603,21 +660,21 @@ function nearby(center) {
   const cities = center && isMicro() ? microCities(center) : [], parks = center && isMicro() ? microParks(center) : [];
   // the zone colours need explaining only when zones are near enough to see
   const zones = cities.some(id => Math.abs(CITY_MICRO[id].center[0] - center[0]) < 0.5 && Math.abs(CITY_MICRO[id].center[1] - center[1]) < 0.8);
-  return { cities, parks, zones, key: `${cities}|${parks}|${zones}|${parks.length && state.camps}` };
+  return { cities, parks, zones, key: `${cities}|${parks}|${zones}|${parks.length && [state.camps, state.travel, state.rvType, state.rvFt]}` };
 }
 function parkItems(parks) {
   const items = [], seen = new Set();
-  const pin = (o, kind, name, prio, html) => {
+  const pin = (o, kind, name, prio, html, off) => {
     const key = `${kind} ${o.lat},${o.lon}`; // neighbouring parks can list the same campground
     if (seen.has(key)) return;
     seen.add(key);
-    items.push({ lat: o.lat, lon: o.lon, z: 250, title: name, popup: `<div class="zone-pop"><b>${esc(name)}</b>${html}</div>`, html: `<div class="item spot ${kind}"></div>${label('near', name, prio)}` });
+    items.push({ lat: o.lat, lon: o.lon, z: 250, title: name, popup: `<div class="zone-pop"><b>${esc(name)}</b>${html}</div>`, html: `<div class="item spot ${kind}${off ? ' off' : ''}"></div>${label('near', name, prio)}` });
   };
   for (const id of parks) {
     const g = GUIDES[id];
     g?.entrances?.forEach(e => pin(e, 'gate', guideName(e.name), 8, `${entranceFacts(e)}<span class="acts">${directions(e)}</span>`));
     g?.viewpoints?.forEach(v => pin(v, 'scenic', guideName(v.name), 9, `<span>${esc(content(v.note))}</span>${viewFacts(v)}<span class="acts">${directions(v)}</span>`));
-    if (state.camps) campsOf(id).forEach(c => pin(c, 'camp', c.name, c.rv ? 13 : 14, campHtml(c)));
+    if (state.camps) campsOf(id).forEach(c => pin(c, 'camp', c.name, c.rv ? 13 : 14, campHtml(c), isRv() && campFit(c) === 2));
   }
   return items;
 }
@@ -1051,6 +1108,7 @@ on('sheetHandle', 'click', () => openSheet(!$('panel').classList.contains('open'
 
 pickFrom('pane-trip', 'open', id => openCard(id));
 pickFrom('pane-trip', 'day', i => fitDay(+i));
+pickFrom('pane-trip', 'go', v => { const [lat, lon] = v.split(',').map(Number); openSheet(false); goToPoint(lat, lon); });
 pickFrom('placeList', 'open', id => openCard(id));
 pickFrom('placeList', 'pick', toggleStop);
 pickFrom('regionTabs', 'group', g => { state.group = g; state.states = []; save(); renderPlaces(); });
@@ -1065,6 +1123,14 @@ pickFrom('typeFilter', 'type', v => { state.type = v; renderPlaces(); });
 on('useThese', 'click', useListed);
 on('placeSearch', 'input', e => { state.query = e.target.value; renderPlaces(); });
 
+document.querySelectorAll('[name=travel]').forEach(r => r.addEventListener('change', () => {
+  state.travel = r.value;
+  state.camps = isRv();
+  for (const k of ['rules', 'camps']) openSections[isRv() ? 'add' : 'delete'](k);
+  travelChanged();
+}));
+pickFrom('rvType', 'rv', v => { state.rvType = v; travelChanged(); });
+on('rvLenSlider', 'input', e => { state.rvFt = +e.target.value; travelChanged(); });
 document.querySelectorAll('[name=startMode]').forEach(r => r.addEventListener('change', () => { state.originPlay = r.value === 'tourist'; tripChanged(); }));
 const slider = (id, key, after) => on(id, 'input', e => { state[key] = +e.target.value; after(); });
 slider('idealSlider', 'idealHours', () => { state.limitHours = Math.max(state.limitHours, state.idealHours); tripChanged(); });
