@@ -155,13 +155,15 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 
 /* ---- controls floating on the map ---- */
 .float { background: var(--bg); border-radius: 10px; box-shadow: var(--shadow); z-index: 1; }
-.map-top { position: absolute; top: 12px; left: 12px; right: 170px; display: flex; gap: 8px; pointer-events: none; }
+.map-top { position: absolute; top: 12px; left: 12px; right: 170px; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }
+.map-trip { display: flex; gap: 8px; }
 .map-top > * { pointer-events: auto; }
-.map-top button, .fly select { padding: 10px 14px; font-weight: 600; border: 0; background: transparent; border-radius: 10px; }
+.map-top button, .map-top select { padding: 10px 14px; font-weight: 600; border: 0; background: transparent; border-radius: 10px; }
 .map-top button { background: var(--bg); flex: none; }
 .map-top button:hover { background: var(--sunk); }
-.fly select { width: 100%; cursor: pointer; }
-.fly option, .fly optgroup { background: var(--bg); color: var(--ink); }
+.map-top select { width: 100%; cursor: pointer; text-overflow: ellipsis; }
+.recent { width: 164px; }
+.map-top option, .map-top optgroup { background: var(--bg); color: var(--ink); }
 #labelDock { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; padding: 8px 6px 6px; max-width: 150px; }
 #labelDock strong { font-size: 13px; padding: 0 8px 4px; }
 #labelDock button { padding: 8px; border-radius: 7px; text-align: left; font-size: 14px; line-height: 1.25; }
@@ -187,7 +189,7 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 #engineBtn:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---- place card ---- */
-#card { position: absolute; top: 66px; left: 12px; width: 404px; max-width: calc(100% - 24px); max-height: calc(100% - 66px - 34px - var(--foot, 56px)); z-index: 3; display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; outline: 0; }
+#card { position: absolute; top: calc(var(--head, 42px) + 24px); left: 12px; width: 404px; max-width: calc(100% - 24px); max-height: calc(100% - var(--head, 42px) - 58px - var(--foot, 56px)); z-index: 3; display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; outline: 0; }
 #card > header { display: flex; align-items: flex-start; gap: 8px; padding: 16px 8px 12px 18px; border-bottom: 1px solid var(--line); }
 #card > header div { flex: 1; }
 #card h2 { font-size: 21px; font-weight: 750; line-height: 1.2; text-wrap: balance; }
@@ -354,8 +356,10 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
   .figures dd { font-size: 21px; }
   #figDistance { display: none; }
   .tabs button { padding: 11px 6px; }
-  .map-top { right: 12px; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; }
-  .fly { flex: 1; }
+  .map-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; }
+  .map-trip { grid-column: 1 / -1; margin-right: 120px; } /* beside the label switch */
+  .map-trip button, .map-trip select { padding-inline: 9px; }
+  .recent { flex: 1; width: auto; min-width: 0; }
   #labelDock { top: calc(max(10px, env(safe-area-inset-top)) + 54px); right: 10px; padding: 4px; max-width: 112px; }
   #labelDock strong { display: none; }
   #labelDock button { min-height: 40px; font-size: 13px; padding: 6px 8px; }

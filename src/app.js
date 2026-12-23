@@ -27,6 +27,7 @@ const DEFAULTS = {
   tripDays: 0, radius: 300, detour: 150, reverse: false, timed: false, startDate: '', departHour: 9,
   uniQs: false, uniUs: false, // whether the universities of each ranking are shown
   planned: false, via: '', // whether the planner picked the stops, and the place it had to include
+  trips: [], // earlier routes, newest first
   started: false // true once the first questions have been answered or put aside
 };
 // Settings that belong to one particular set of stops; a new set starts without them.
@@ -53,6 +54,8 @@ if (!LANG_COL.hasOwnProperty(state.lang)) state.lang = DEFAULTS.lang;
 state.selected = state.selected.filter(id => POIS[id]);
 if (!POIS[state.end] || state.end === state.origin) state.end = '';
 if (!/^\d{4}-\d\d-\d\d$/.test(state.startDate) || state.startDate < today()) state.startDate = '';
+state.trips = state.trips.filter(r => POIS[r?.origin] && Array.isArray(r.selected))
+  .map(r => ({ ...r, selected: r.selected.filter(id => POIS[id]), end: POIS[r.end] ? r.end : '' }));
 const save = () => store.set(STORE, JSON.stringify(Object.fromEntries(Object.keys(DEFAULTS).map(k => [k, state[k]]))));
 
 let plan = null;
@@ -181,6 +184,7 @@ function tripChanged({ fit = false } = {}) {
   renderPlaces();
   renderPrefs();
   renderCard();
+  renderRecent();
   drawMap();
   if (fit) fitRoute();
   loadTripWeather();
@@ -445,6 +449,7 @@ function sightHits(q) {
 
 function applyPreset(id) {
   const r = core.REGION_PRESETS.find(x => x.id === id);
+  keepRoute();
   state.preset = id;
   state.states = [...r.states];
   state.group = presetGroup(r);
@@ -454,6 +459,7 @@ function applyPreset(id) {
 }
 function useListed() {
   const list = listedPlaces();
+  keepRoute();
   if (!list.some(p => p.state === POIS[state.origin].state)) state.origin = (list.find(p => p.type === 'city') || list[0]).id;
   state.selected = [...new Set([state.origin, ...list.map(p => p.id)])];
   Object.assign(state, FRESH, { preset: '' });
@@ -515,6 +521,7 @@ function tripNear(id) {
     : core.autoSelect({ origin: id, pool, safetyWeight: state.safetyWeight, mixPct: state.mixPct, flexPct: state.flexPct }) };
 }
 function startNear(id) {
+  keepRoute();
   Object.assign(state, tripNear(id), FRESH, { group: core.continentOf(POIS[id]), preset: '', end: '' });
   setOrigin(id);
   fitRoute();
@@ -578,7 +585,7 @@ const roundUp = mi => Math.ceil(mi / 25) * 25;
 const PLAN_PREFS = ['idealHours', 'limitHours', 'mixPct', 'safetyWeight', 'travel', 'startDate', 'departHour', 'originPlay'];
 // The first visit starts here with three questions; everything else waits behind the advanced button.
 function openPlan(change = {}) {
-  Object.assign(draft, { origin: state.origin, end: state.end, loop: !state.end, via: '', days: Math.min(21, state.tripDays || plan.days.length), radius: state.radius, detour: state.detour, more: false,
+  Object.assign(draft, { origin: state.origin, end: state.end, loop: !state.end, via: '', days: Math.min(21, state.tripDays || (plan.route.length > 1 ? plan.days.length : 5)), radius: state.radius, detour: state.detour, more: false,
     prefs: Object.fromEntries(PLAN_PREFS.map(k => [k, state[k]])) }, change);
   renderPlan();
   $('planDialog').showModal();
@@ -647,6 +654,7 @@ function renderPlan() {
 }
 function applyPlan() {
   const { origin, end, via, loop, days, radius, detour, result } = draft;
+  keepRoute();
   if (origin !== state.origin) rememberStart(origin);
   Object.assign(state, FRESH, draft.prefs, { origin, end: loop ? '' : end, via, tripDays: days, radius, detour, preset: '', planned: true });
   takePlan(result);
@@ -674,6 +682,58 @@ function hoursSettled() {
   fitRoute();
   const sum = k => plan.days.reduce((s, d) => s + d[k], 0);
   toast(t('toastHours', { h: hoursText(state.idealHours), days: daysText(plan.days.length), n: order.size, d: distText(sum('miles')) }));
+}
+
+// ===================================================================== recent routes and starting over
+// A route is kept when another takes its place. Adding or removing one stop is still the same route.
+const KEPT_ROUTES = 5;
+const ROUTE_KEYS = ['origin', 'end', 'selected', ...Object.keys(FRESH), 'radius', 'detour', ...PLAN_PREFS];
+const routeKey = r => [r.origin, r.end, r.tripDays, ...[...r.selected].sort()].join(' ');
+const recentRoutes = () => state.trips.filter(r => routeKey(r) !== routeKey(state)).slice(0, KEPT_ROUTES);
+function keepRoute() {
+  if (!state.started || plan.route.length < 2) return; // the example behind the first questions is nobody's route
+  const now = { ...Object.fromEntries(ROUTE_KEYS.map(k => [k, state[k]])), days: plan.days.length, stops: order.size, at: Date.now() };
+  // one more than is shown, because the route on the map may be among them
+  state.trips = [now, ...state.trips.filter(r => routeKey(r) !== routeKey(now))].slice(0, KEPT_ROUTES + 1);
+}
+function routeTitle(r) {
+  const away = id => core.straightMiles(POIS[r.origin], POIS[id]);
+  const turn = POIS[r.via] ? r.via : r.end ? '' : [...r.selected].sort((a, b) => away(b) - away(a))[0]; // a loop is known by its farthest stop
+  const names = [r.origin, turn, r.end || r.origin].filter(Boolean).map(id => nameOf(POIS[id]));
+  return t('recentRow', { route: names.join(' → '), days: daysText(r.days), n: r.stops });
+}
+function renderRecent() {
+  const list = recentRoutes(), titles = list.map(routeTitle);
+  const when = at => new Intl.DateTimeFormat(state.lang, { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(at);
+  const twice = s => titles.indexOf(s) !== titles.lastIndexOf(s);
+  $('recentSelect').innerHTML = `<option value="">${esc(t('recentRoutes'))}</option>` +
+    (titles.map((s, i) => `<option value="${i}">${esc(twice(s) ? `${s} ${when(list[i].at)}` : s)}</option>`).join('') || `<option disabled>${esc(t('recentNone'))}</option>`);
+}
+function reopenRoute(i) {
+  const r = recentRoutes()[i];
+  keepRoute();
+  if (r.origin !== state.origin) rememberStart(r.origin);
+  for (const k of ROUTE_KEYS) if (typeof r[k] === typeof DEFAULTS[k]) state[k] = r[k];
+  if (state.startDate < today()) state.startDate = '';
+  Object.assign(state, { preset: '', group: core.continentOf(POIS[r.origin]), states: [...new Set([r.origin, ...r.selected, r.end].filter(Boolean).map(id => POIS[id].state))] });
+  if (state.card) closeCard();
+  showTab('trip');
+  tripChanged({ fit: true });
+  toast(t('toastReopened', { route: routeTitle(r) }));
+}
+// Back to a clean map: no stops, filters or map settings. The start, the preferences and the language stay.
+function resetMap() {
+  const had = plan.route.length > 1, { lat, lon } = POIS[state.origin];
+  keepRoute();
+  Object.assign(state, FRESH, { selected: [state.origin], end: '', preset: '', group: core.continentOf(POIS[state.origin]), states: [], type: 'all', query: '',
+    labelMode: DEFAULTS.labelMode, base: DEFAULTS.base, camps: isRv() });
+  $('placeSearch').value = $('flySelect').value = '';
+  if (state.card) closeCard();
+  showTab('trip');
+  engine().setBase();
+  tripChanged();
+  engine().setView({ lat, lon, zoom: 6 });
+  toast(t(had ? 'toastResetKept' : 'toastReset'));
 }
 
 // ===================================================================== panel: preferences
@@ -1174,7 +1234,7 @@ function routeLines() {
   const lines = [];
   plan.days.forEach(d => d.legs.forEach(l => {
     if (l.sea) {
-      if (l.part === 1) core.seaPaths(l.from, l.to).forEach(pts => lines.push({ pts, color: d.color, sea: true, ends: [l.from, l.to] }));
+      if (l.part === 1) core.seaPaths(l.from, l.to).forEach((pts, i) => lines.push({ pts, color: d.color, sea: true, again: i > 0, ends: [l.from, l.to] }));
     } else {
       lines.push({ pts: core.slicePath(core.roadPath(l.from, l.to), l.fracFrom, l.fracTo), color: d.color, sea: false });
     }
@@ -1351,7 +1411,7 @@ const EsriTiles = L.TileLayer.extend({
   }
 });
 const leafletEngine = {
-  map: null, tiles: [], lines: [], cityKey: '',
+  map: null, tiles: [], lines: [], marks: [], cityKey: '',
   init() {
     if (this.map) return;
     const map = this.map = L.map('leafletMap', { center: [36.8, -115.6], zoom: 5, zoomControl: false, minZoom: 2, maxZoom: 18 });
@@ -1359,9 +1419,34 @@ const leafletEngine = {
     map.createPane('zones').style.zIndex = 390; // below the faded route line
     this.routes = L.layerGroup().addTo(map);
     this.stations = L.layerGroup().addTo(map);
+    this.copies = L.layerGroup().addTo(map);
     this.micro = L.layerGroup();
     map.on('zoomend', () => zoomChanged(map.getZoom()));
-    map.on('moveend', () => { this.drawMicro(); this.tidy(); });
+    map.on('move', () => { if (Math.abs(map.getCenter().lng - this.placedAt) > 30) this.place(); });
+    map.on('moveend', () => { this.place(); this.drawMicro(); this.tidy(); });
+  },
+  // The map repeats sideways without end: going west from America reaches a second Asia. So everything
+  // is drawn on the copy of the world that is nearest to the middle of the screen.
+  near(lon) { return lon + 360 * Math.round((this.map.getCenter().lng - lon) / 360); },
+  place() {
+    this.placedAt = this.map.getCenter().lng;
+    const moved = (l, by) => l.pts.map(([lat, lon]) => [lat, lon + by]);
+    for (const m of this.marks) {
+      const lon = this.near(m.it.lon);
+      if (lon !== m.lon) m.layer.setLatLng([m.it.lat, m.lon = lon]);
+    }
+    for (const l of this.lines) {
+      const by = this.near(l.mid) - l.mid;
+      if (by !== l.by) l.layer.setLatLngs(moved(l, l.by = by));
+    }
+    // Zoomed right out, a wide screen shows some places twice.
+    this.copies.clearLayers();
+    const b = this.map.getBounds(), west = b.getWest(), east = b.getEast(), style = lineStyle();
+    if (east - west > 360) for (const side of [-360, 360]) {
+      const seen = lon => lon + side > west && lon + side < east;
+      for (const l of this.lines) if (seen(l.mid + l.by)) L.polyline(moved(l, l.by + side), { ...l.layer.options, ...style[l.kind] }).addTo(this.copies);
+      for (const m of this.marks) if (seen(m.lon)) this.marker(m.it, m.lon + side).addTo(this.copies);
+    }
   },
   show(on) { $('leafletMap').hidden = !on; if (on) { this.init(); this.map.invalidateSize(); } },
   setBase() {
@@ -1374,15 +1459,18 @@ const leafletEngine = {
     else if (state.base === 'terrain') this.tiles = [add('plainRelief')];
     else this.tiles = [add('plainRelief', 0, MICRO_ZOOM - 1), add('plainStreets', MICRO_ZOOM)];
   },
-  view() { const c = this.map.getCenter(); return { lat: c.lat, lon: c.lng, zoom: this.map.getZoom() }; },
-  setView(v, smooth) { smooth ? this.map.flyTo([v.lat, v.lon], v.zoom, { duration: 0.9 }) : this.map.setView([v.lat, v.lon], v.zoom); },
+  view() { const c = this.map.getCenter().wrap(); return { lat: c.lat, lon: c.lng, zoom: this.map.getZoom() }; },
+  setView(v, smooth) { const at = [v.lat, this.near(v.lon)]; smooth ? this.map.flyTo(at, v.zoom, { duration: 0.9 }) : this.map.setView(at, v.zoom); },
   zoomBy(d) { this.map.setZoom(this.map.getZoom() + d); },
   fit(pts) {
-    if (pts.length === 1) return this.map.setView(pts[0], 8);
-    this.map.fitBounds(L.latLngBounds(pts), { padding: [44, 44], maxZoom: 9 });
+    if (pts.length === 1) return this.setView({ lat: pts[0][0], lon: pts[0][1], zoom: 8 });
+    // Los Angeles and Tokyo belong on one screen across the Pacific, not the long way round.
+    const span = list => Math.max(...list) - Math.min(...list), lons = pts.map(p => p[1]), east = lons.map(x => x < 0 ? x + 360 : x);
+    const use = span(east) < span(lons) ? east : lons, mid = (Math.max(...use) + Math.min(...use)) / 2, by = this.near(mid) - mid;
+    this.map.fitBounds(L.latLngBounds(pts.map((p, i) => [p[0], use[i] + by])), { paddingTopLeft: [44, underTop()], paddingBottomRight: [44, 44], maxZoom: 9 });
   },
-  marker(it) {
-    const m = L.marker([it.lat, it.lon], { icon: L.divIcon({ className: '', html: it.html, iconSize: [0, 0] }), keyboard: false, interactive: !!(it.open || it.popup), zIndexOffset: it.z });
+  marker(it, lon = this.near(it.lon)) {
+    const m = L.marker([it.lat, lon], { icon: L.divIcon({ className: '', html: it.html, iconSize: [0, 0] }), keyboard: false, interactive: !!(it.open || it.popup), zIndexOffset: it.z });
     if (it.title && !it.html.includes('"lbl poi')) m.bindTooltip(esc(it.title), { className: 'tip', direction: 'top', offset: [0, -8] });
     if (it.open) m.on('click', it.open);
     if (it.popup) m.bindPopup(it.popup, { maxWidth: 290 });
@@ -1391,12 +1479,14 @@ const leafletEngine = {
   draw() {
     this.routes.clearLayers();
     this.stations.clearLayers();
-    const make = kind => routeLines().map(l => ({
-      kind, layer: L.polyline(l.pts, { color: kind === 'casing' ? '#ffffff' : l.color, dashArray: l.sea ? '10 9' : null, lineCap: l.sea ? 'butt' : 'round', lineJoin: 'round', interactive: false }).addTo(this.routes)
+    // a flight over the date line comes twice, once for each side; one is enough here, as place() moves it
+    const make = kind => routeLines().filter(l => !l.again).map(l => ({
+      kind, pts: l.pts, mid: (l.pts[0][1] + l.pts.at(-1)[1]) / 2, by: 0, layer: L.polyline(l.pts, { color: kind === 'casing' ? '#ffffff' : l.color, dashArray: l.sea ? '10 9' : null, lineCap: l.sea ? 'butt' : 'round', lineJoin: 'round', interactive: false }).addTo(this.routes)
     }));
     this.lines = [...make('casing'), ...make('colour')];
     this.styleLines();
-    [...stationItems(), ...dayItems()].forEach(it => this.marker(it).addTo(this.stations));
+    this.marks = [...stationItems(), ...dayItems()].map(it => ({ it, lon: this.near(it.lon), layer: this.marker(it).addTo(this.stations) }));
+    this.place();
     this.cityKey = '';
     this.drawMicro();
     this.tidy();
@@ -1405,13 +1495,14 @@ const leafletEngine = {
   drawMicro() {
     if (!isMicro()) { this.micro.remove(); return; }
     this.micro.addTo(this.map);
-    const c = this.map.getCenter(), around = nearby([c.lat, c.lng]), { cities, parks, unis, key } = around;
+    const at = this.map.getCenter(), c = at.wrap(), by = Math.round(at.lng - c.lng), around = nearby([c.lat, c.lng]), { cities, parks, unis } = around, key = `${around.key}|${by}`;
     if (key === this.cityKey) return;
     this.cityKey = key;
+    const moved = pts => pts.map(p => Array.isArray(p[0]) ? moved(p) : [p[0], p[1] + by]);
     this.micro.clearLayers();
-    microZones(cities).forEach(z => L.polygon(z.coords, { pane: 'zones', color: TIER_COLOR[z.tier], weight: 2, fillOpacity: 0.28 }).bindPopup(zonePopup(z), { maxWidth: 290 }).addTo(this.micro));
+    microZones(cities).forEach(z => L.polygon(moved(z.coords), { pane: 'zones', color: TIER_COLOR[z.tier], weight: 2, fillOpacity: 0.28 }).bindPopup(zonePopup(z), { maxWidth: 290 }).addTo(this.micro));
     parkLines(parks).forEach(l => PARK_LINE[l.kind].forEach(({ dash, ...s }, i) =>
-      L.polyline(l.pts, { ...s, dashArray: dash?.join(' '), lineCap: dash ? 'butt' : 'round', interactive: !i }).bindPopup(l.popup, { maxWidth: 290 }).addTo(this.micro)));
+      L.polyline(moved(l.pts), { ...s, dashArray: dash?.join(' '), lineCap: dash ? 'butt' : 'round', interactive: !i }).bindPopup(l.popup, { maxWidth: 290 }).addTo(this.micro)));
     [...microItems(cities, unis), ...parkItems(parks)].forEach(it => this.marker(it).addTo(this.micro));
     renderLegend(around);
   },
@@ -1499,7 +1590,7 @@ const googleEngine = {
     if (pts.length === 1) return this.setView({ lat: pts[0][0], lon: pts[0][1], zoom: 8 });
     const b = new google.maps.LatLngBounds();
     pts.forEach(([lat, lon]) => b.extend(this.pos(lat, lon)));
-    this.map.fitBounds(b, 44);
+    this.map.fitBounds(b, { top: underTop(), right: 44, bottom: 44, left: 44 });
   },
   draw() {
     this.lines.forEach(l => l.layer.setMap(null));
@@ -1563,6 +1654,8 @@ function zoomChanged(z) {
   engine().onZoom();
   renderMapUi();
 }
+// Stops must not end up behind the buttons along the top of the map.
+const underTop = () => document.querySelector('.map-top').getBoundingClientRect().bottom - $('stage').getBoundingClientRect().top + 16;
 function fitRoute() {
   engine().fit([...order.keys()].map(id => [POIS[id].lat, POIS[id].lon]));
 }
@@ -1807,8 +1900,17 @@ slider('idealSlider', 'idealHours', () => { state.limitHours = Math.max(state.li
 slider('limitSlider', 'limitHours', () => { state.idealHours = Math.min(state.limitHours, state.idealHours); hoursChanged(); });
 for (const id of ['idealSlider', 'limitSlider']) on(id, 'change', hoursSettled);
 on('hoursSee', 'click', () => { openSheet(false); fitRoute(); });
+let sliderRoute = ''; // what a slider picked last
 for (const [id, key] of [['safetySlider', 'safetyWeight'], ['mixSlider', 'mixPct'], ['flexSlider', 'flexPct']]) {
-  slider(id, key, () => { if (state.planned && key !== 'flexPct') repick(); else autoSelect(); tripChanged(); });
+  slider(id, key, () => {
+    if (state.planned && key !== 'flexPct') repick();
+    else {
+      if (routeKey(state) !== sliderRoute) keepRoute(); // once, not at every step of the slider
+      autoSelect();
+      sliderRoute = routeKey(state);
+    }
+    tripChanged();
+  });
   on(id, 'change', fitRoute);
 }
 pickFrom('colorMode', 'color', v => { state.colorMode = v; tripChanged(); });
@@ -1857,8 +1959,12 @@ on('legend', 'change', e => {
 });
 on('flySelect', 'change', e => { if (e.target.value) flyToCity(e.target.value); });
 on('overviewBtn', 'click', fitRoute);
+on('recentSelect', 'change', e => { if (e.target.value) reopenRoute(+e.target.value); });
+on('resetBtn', 'click', resetMap);
 // the card stops above the legend, however many lines that takes
 new ResizeObserver(([e]) => $('stage').style.setProperty('--foot', `${e.target.offsetHeight}px`)).observe($('legend').parentElement);
+// and starts below the buttons, which take two rows on a narrow map
+new ResizeObserver(([e]) => $('stage').style.setProperty('--head', `${e.target.offsetHeight}px`)).observe(document.querySelector('.map-top'));
 on('zoomIn', 'click', () => engine().zoomBy(1));
 on('zoomOut', 'click', () => engine().zoomBy(-1));
 pickFrom('labelDock', 'label', m => { state.labelMode = m; save(); engine().setBase(); drawMap(); });

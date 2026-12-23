@@ -502,10 +502,101 @@ test('browser', opts, async s => {
       assert.equal(await p.inputValue('#langSelect'), 'ko');
       assert.equal(await text(p, '#originName'), '부산');
     }),
+    s.test('the last five routes can be brought back, and small edits are not listed', async t => {
+      const p = await open(t, { state: { lang: 'en' } }), stops = () => p.evaluate(() => { const s = JSON.parse(localStorage.sjrt01_state); return [s.origin, s.end, ...s.selected].join(); });
+      const rows = () => p.locator('#recentSelect option:not([value=""]):not([disabled])').allInnerTexts();
+      assert.deepEqual(await rows(), []);
+      assert.match(await p.locator('#recentSelect option[disabled]').innerText(), /kept here/);
+      await p.click('#dayList [data-open=zion]');
+      await p.click('#card [data-card=toggle]');
+      assert.deepEqual(await rows(), [], 'one stop less is still the same route');
+      const mine = await stops(), days = await text(p, '#figDays');
+      await p.click('#tab-places');
+      const presets = await p.locator('#presetList [data-preset]').evaluateAll(l => l.slice(0, 7).map(b => b.dataset.preset));
+      await p.click(`[data-preset="${presets[0]}"]`);
+      assert.equal((await rows()).length, 1);
+      assert.match((await rows())[0], new RegExp(`^Los Angeles → .+ → Los Angeles \\(${days} days, 11 stops\\)$`));
+      await p.selectOption('#recentSelect', '0');
+      assert.equal(await stops(), mine);
+      assert.equal(await text(p, '#figDays'), days);
+      assert.equal(await p.inputValue('#recentSelect'), '', 'ready to choose again');
+      await p.click('#tab-places');
+      for (const id of presets) await p.click(`[data-preset="${id}"]`);
+      assert.equal((await rows()).length, 5);
+      const before = await rows();
+      assert.equal(new Set(before).size, 5);
+      await p.reload();
+      assert.deepEqual(await rows(), before, 'kept in the browser');
+      // a preference slider picks new stops at every step, but leaves one entry behind
+      const now = await stops();
+      await p.click('#tab-prefs');
+      for (const v of [40, 60, 80]) await p.$eval('#mixSlider', (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+      assert.deepEqual((await rows()).slice(1), before.slice(0, 4));
+      await p.selectOption('#recentSelect', '0');
+      assert.equal(await stops(), now);
+    }),
+    s.test('reset clears the route and the map settings, keeps start and preferences, and can be undone', async t => {
+      const p = await open(t, { state: { lang: 'en', origin: 'denver', selected: ['denver', 'arches', 'slc'], end: 'slc', idealHours: 5, limitHours: 8, uniQs: true } });
+      await p.click('#labelDock [data-label=none]');
+      await p.click('#basemap [data-base=satellite]');
+      await p.click('#dayList [data-open=arches]');
+      await p.click('#resetBtn');
+      assert.match(await p.locator('#toast').textContent(), /Recent routes/);
+      assert.ok(await p.locator('#card').isHidden());
+      assert.match(await text(p, '#dayList'), /No stops yet/);
+      assert.equal(await text(p, '#originName'), 'Denver');
+      assert.equal(await text(p, '#endName'), 'Back to start');
+      assert.deepEqual(await p.evaluate(() => { const s = JSON.parse(localStorage.sjrt01_state); return [s.labelMode, s.base, s.idealHours, s.limitHours, s.uniQs]; }), ['sys', 'roadmap', 5, 8, true]);
+      await p.waitForFunction(() => document.getElementById('zoomLevel').textContent === '6');
+      await p.click('#resetBtn');
+      assert.equal(await p.locator('#recentSelect option').count(), 2, 'an empty map is not a route');
+      await p.click('#tripTools [data-tool=plan]');
+      assert.equal(await p.inputValue('#planDaysSlider'), '5');
+      await p.click('#planDialog [data-close]');
+      await p.selectOption('#recentSelect', '0');
+      assert.equal(await text(p, '#endName'), 'Salt Lake City');
+      assert.match(await p.locator('#toast').textContent(), /^Back to Denver → Salt Lake City/);
+    }),
+    s.test('stops stay on the map when it is dragged west across the Pacific and round the world', async t => {
+      const p = await open(t, { state: { lang: 'en' } });
+      const box = await p.locator('#stage').boundingBox(), y = box.y + 380;
+      const drag = async (from, to) => {
+        await p.mouse.move(box.x + from, y); await p.mouse.down(); await p.mouse.move(box.x + to, y, { steps: 5 }); await p.waitForTimeout(200); await p.mouse.up(); await p.waitForTimeout(250);
+      };
+      // what a visitor could tap: small pins inside the map, not under a button
+      const inView = () => p.evaluate(() => [...document.querySelectorAll('#leafletMap .item.dot')].filter(e => {
+        const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, hit = x > 0 && y > 0 && x < innerWidth && y < innerHeight && document.elementFromPoint(x, y);
+        return hit && (hit === e || e.contains(hit) || hit.contains(e) && hit.id !== 'leafletMap');
+      }).length);
+      while (+await text(p, '#zoomLevel') > 4) { await p.click('#zoomOut'); await p.waitForTimeout(350); }
+      const seen = [];
+      for (let i = 0; i < 12; i++) { await drag(250, 750); seen.push(await inView()); }
+      assert.ok(seen.filter(n => n >= 15).length >= 7, `pins on the way round: ${seen}`);
+      assert.ok(seen.slice(3, 6).every(n => n > 10), `East Asia to Europe: ${seen}`);
+      // a city opens where the map is now, with its zones
+      await fly(p, 'tokyo');
+      await p.waitForTimeout(700);
+      assert.ok(await p.locator('#leafletMap .leaflet-zones-pane path').count() > 0);
+      assert.ok(await p.evaluate(() => [...document.querySelectorAll('#leafletMap .leaflet-zones-pane path')].some(e => { const r = e.getBoundingClientRect(); return r.right > 420 && r.left < innerWidth && r.width > 5; })), 'zones are on the screen');
+    }),
+    s.test('zoomed right out on a wide screen, both sides carry pins; a Pacific trip fits on one screen', async t => {
+      const p = await open(t, { state: { lang: 'en', origin: 'la', selected: ['la', 'tokyo'], end: 'tokyo' } });
+      const pin = c => p.locator(`#leafletMap .pin${c}`).first().boundingBox();
+      await p.setViewportSize({ width: 1900, height: 900 });
+      await p.click('#overviewBtn');
+      await p.waitForTimeout(500);
+      const [la, tokyo] = [await pin('.start'), await pin('.end')];
+      assert.ok(tokyo.x > 400 && tokyo.x < la.x && la.x < 1900, 'Tokyo lies to the west');
+      assert.equal(await p.locator('#leafletMap .leaflet-overlay-pane path[stroke-dasharray]').count(), 2, 'one flight: a line and its casing');
+      while (+await text(p, '#zoomLevel') > 2) { await p.click('#zoomOut'); await p.waitForTimeout(350); }
+      const xs = await p.evaluate(() => [...document.querySelectorAll('#leafletMap .item.dot')].map(e => e.getBoundingClientRect().left).filter(x => x > 400 && x < innerWidth));
+      assert.ok(xs.length > 380, `${xs.length} pins`);
+      for (let x = 400; x < 1900; x += 375) assert.ok(xs.some(v => v >= x && v < x + 375), `pins from ${x}`);
+    }),
     s.test('phone: nothing overflows, sheet opens, controls do not overlap', async t => {
       const p = await open(t, { phone: true });
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
-      const boxes = await p.evaluate(() => ['#labelDock', '.fly', '#overviewBtn', '#legend', '.base', '.sign'].map(s => { const b = document.querySelector(s).getBoundingClientRect(); return { s, l: b.left, r: b.right, t: b.top, b: b.bottom }; }));
+      const boxes = await p.evaluate(() => ['#labelDock', '.fly', '#overviewBtn', '.recent', '#resetBtn', '#legend', '.base', '.sign'].map(s => { const b = document.querySelector(s).getBoundingClientRect(); return { s, l: b.left, r: b.right, t: b.top, b: b.bottom }; }));
       for (const a of boxes) {
         assert.ok(a.l >= 0 && a.r <= 390 && a.t >= 0 && a.b <= 844, a.s);
         for (const b of boxes) if (a.s < b.s) assert.ok(a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= a.t, `${a.s} over ${b.s}`);

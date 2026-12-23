@@ -221,6 +221,13 @@ const STRINGS = {
   colorWeek: ['每週換色', 'By week', '주별', '週ごと', 'Par semaine', 'Por semana'],
 
   overview: ['路線全覽', 'Whole route', '전체 경로', '全ルート', 'Tout le trajet', 'Ruta completa'],
+  recentRoutes: ['最近路線', 'Recent routes', '최근 경로', '最近のルート', 'Trajets récents', 'Rutas recientes'],
+  recentNone: ['換成新路線後，舊的會留在這裡', 'When you switch to a new route, the old one is kept here', '새 경로로 바꾸면 이전 경로가 여기에 남습니다', '新しいルートに変えると、前のルートがここに残ります', 'Quand vous changez de trajet, l’ancien reste ici', 'Al cambiar de ruta, la anterior queda aquí'],
+  recentRow: ['{route}（{days}、{n} 站）', '{route} ({days}, {n} stops)', '{route} ({days}, {n}곳)', '{route}（{days}、{n} か所）', '{route} ({days}, {n} étapes)', '{route} ({days}, {n} paradas)'],
+  resetMap: ['重置地圖', 'Reset map', '지도 초기화', 'リセット', 'Réinitialiser', 'Restablecer'],
+  toastReopened: ['已換回 {route}', 'Back to {route}', '{route} 경로로 돌아왔습니다', '{route} に戻しました', 'Retour à {route}', 'De vuelta a {route}'],
+  toastReset: ['地圖已重置', 'Map reset', '지도를 초기화했습니다', '地図をリセットしました', 'Carte réinitialisée', 'Mapa restablecido'],
+  toastResetKept: ['地圖已重置。剛才的路線留在「最近路線」裡。', 'Map reset. Your last route is under Recent routes.', '지도를 초기화했습니다. 방금 경로는 ‘최근 경로’에 있습니다.', '地図をリセットしました。直前のルートは「最近のルート」にあります。', 'Carte réinitialisée. Votre dernier trajet est dans « Trajets récents ».', 'Mapa restablecido. Tu última ruta está en «Rutas recientes».'],
   flyTo: ['飛入安全城', 'Go to a city', '도시로 이동', '都市へ移動', 'Aller à une ville', 'Ir a una ciudad'],
   zoomIn: ['放大', 'Zoom in', '확대', '拡大', 'Zoom avant', 'Acercar'],
   zoomOut: ['縮小', 'Zoom out', '축소', '縮小', 'Zoom arrière', 'Alejar'],
