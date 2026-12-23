@@ -40,6 +40,18 @@ test('stops added later say where they come from and that their safety score is 
   }
 });
 
+test('islands that take a whole day by boat are visited only when asked for', () => {
+  const boats = P.filter(p => p.byBoat).map(p => p.id);
+  assert.deepEqual(boats.sort(), ['cumberlandisland', 'drytortugas', 'isleroyale', 'mackinac']);
+  const plan = more => core.planTrip({ days: 9, radius: 900, idealHours: 6, limitHours: 9, safetyWeight: 60, mixPct: 50, ...more }).stops;
+  for (const origin of ['miami', 'chicago', 'savannah', 'detroit']) {
+    assert.ok(D.POIS[origin], origin);
+    assert.ok(!plan({ origin }).some(id => boats.includes(id)), origin);
+    assert.ok(!core.nearbyIds(origin).some(id => boats.includes(id)), origin);
+  }
+  assert.ok(plan({ origin: 'chicago', via: 'mackinac' }).includes('mackinac'));
+});
+
 test('every string, preset and station has a name in every language', () => {
   for (const [k, v] of Object.entries(text.STRINGS)) {
     assert.equal(v.length, 6, k);

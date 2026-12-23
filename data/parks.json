@@ -8475,8 +8475,8 @@
    "viewpoints": [
     {
      "name": "貝菲爾德碼頭 Bayfield City Dock",
-     "lat": 46.81071,
-     "lon": -90.81231,
+     "lat": 46.81113,
+     "lon": -90.81323,
      "reach": "drive",
      "rv": "unknown",
      "note": "遊船與麥德林島渡輪都從鎮上出發"
@@ -8579,8 +8579,8 @@
    "entrances": [
     {
      "name": "馬里蘭入口 Maryland Entrance",
-     "lat": 38.24712,
-     "lon": -75.15607,
+     "lat": 38.24579,
+     "lon": -75.14971,
      "road": "MD-611",
      "season": "全年",
      "note": "大洋城以南 8 英里（約 13 公里）"
@@ -8731,12 +8731,11 @@
     },
     {
      "name": "馬塔加蒙北門 Matagamon Gate",
-     "lat": 46.14,
-     "lon": -68.79,
+     "lat": 46.1549,
+     "lon": -68.8056,
      "road": "Grand Lake Road",
      "season": "約 5 月中到 12 月初，冬季不通車",
-     "note": "離 Patten 24 英里（39 公里），車輛限制相同",
-     "approx": "Matagamon Gate, Baxter State Park, Maine, USA"
+     "note": "離 Patten 24 英里（39 公里），車輛限制相同"
     }
    ],
    "viewpoints": [
@@ -8827,8 +8826,8 @@
     },
     {
      "name": "Big Moose Inn Cabins & Campground",
-     "lat": 45.723,
-     "lon": -68.82,
+     "lat": 45.7292,
+     "lon": -68.8377,
      "sites": 47,
      "rv": true,
      "rvMaxM": 21.3,
@@ -8837,8 +8836,7 @@
      "season": "2027/5/27 開",
      "reserve": "官網；只有 6 個水電營位，另有 35 個帳篷位、6 個棚屋；30 天內不退費",
      "bookUrl": "https://bigmoosecabins.com/lodging/campground/",
-     "url": "https://bigmoosecabins.com/lodging/campground/",
-     "approx": "Big Moose Inn, Millinocket, Maine, USA"
+     "url": "https://bigmoosecabins.com/lodging/campground/"
     },
     {
      "name": "Shin Pond Village",
@@ -9064,12 +9062,11 @@
    "viewpoints": [
     {
      "name": "康沃伊角 Convoy Point",
-     "lat": 25.464,
-     "lon": -80.3342,
+     "lat": 25.46397,
+     "lon": -80.33361,
      "reach": "drive",
      "rv": "unknown",
-     "note": "岸邊看比斯坎灣，有野餐桌",
-     "approx": "Convoy Point, Biscayne National Park, Florida, USA"
+     "note": "岸邊看比斯坎灣，有野餐桌"
     },
     {
      "name": "堤岸步道 Jetty Trail",
@@ -9099,21 +9096,19 @@
     },
     {
      "name": "高腳屋區 Stiltsville",
-     "lat": 25.653,
-     "lon": -80.174,
+     "lat": 25.65116,
+     "lon": -80.17052,
      "reach": "shuttle",
      "rv": "no",
-     "note": "海上高腳屋，搭遊船看",
-     "approx": "Stiltsville, Biscayne Bay, Florida, USA"
+     "note": "海上高腳屋，搭遊船看"
     },
     {
      "name": "瓊斯潟湖 Jones Lagoon",
-     "lat": 25.3735,
-     "lon": -80.2408,
+     "lat": 25.3693,
+     "lon": -80.2434,
      "reach": "shuttle",
      "rv": "no",
-     "note": "禁動力船，跟導覽划槳進入",
-     "approx": "Jones Lagoon, Biscayne National Park, Florida, USA"
+     "note": "禁動力船，跟導覽划槳進入"
     }
    ],
    "wildlife": [
@@ -9298,8 +9293,8 @@
    "camps": [
     {
      "name": "Canaan Valley Resort Campground",
-     "lat": 39.02686,
-     "lon": -79.46524,
+     "lat": 39.01671,
+     "lon": -79.45738,
      "sites": 59,
      "rv": true,
      "rvMaxM": 25.9,
@@ -9453,13 +9448,12 @@
     },
     {
      "name": "半途木場海岸 Halfway Log Dump",
-     "lat": 45.219,
-     "lon": -81.456,
+     "lat": 45.2326,
+     "lon": -81.4765,
      "reach": "walk",
      "walk": "來回約 2 公里（單程約 1 公里）",
      "rv": "unknown",
-     "note": "礫石灘與崖岸，旺季須預約",
-     "approx": "Halfway Log Dump, Bruce Peninsula National Park, Ontario, Canada"
+     "note": "礫石灘與崖岸，旺季須預約"
     },
     {
      "name": "花瓶島 Flowerpot Island",
@@ -9629,12 +9623,11 @@
     },
     {
      "name": "普拉亞林達海灘 Playalinda Beach",
-     "lat": 28.6569,
-     "lon": -80.6335,
+     "lat": 28.67732,
+     "lon": -80.64722,
      "reach": "drive",
      "rv": "unknown",
-     "note": "2 號停車場列 3 個大型車位",
-     "approx": "Playalinda Beach, Titusville, Florida, USA"
+     "note": "2 號停車場列 3 個大型車位"
     },
     {
      "name": "艾迪溪 Eddy Creek",
@@ -10174,12 +10167,11 @@
     },
     {
      "name": "范坎彭客棧 Van Campen Inn",
-     "lat": 41.1483,
-     "lon": -74.8947,
+     "lat": 41.1646,
+     "lon": -74.8919,
      "reach": "drive",
      "rv": "unknown",
-     "note": "殖民時期石屋，夏季週日有導覽",
-     "approx": "Van Campen Inn, Walpack Township, New Jersey, USA"
+     "note": "殖民時期石屋，夏季週日有導覽"
     },
     {
      "name": "雷蒙茲基爾瀑布 Raymondskill Falls",
@@ -10300,58 +10292,52 @@
    "viewpoints": [
     {
      "name": "鷹崖燈塔 Eagle Bluff Light Station",
-     "lat": 45.1682,
-     "lon": -87.2366,
+     "lat": 45.16868,
+     "lon": -87.23662,
      "reach": "drive",
      "rv": "unknown",
-     "note": "1868 年燈塔，2026 年整修完成，參觀收費",
-     "approx": "Eagle Bluff Lighthouse, Peninsula State Park, Wisconsin, USA"
+     "note": "1868 年燈塔，2026 年整修完成，參觀收費"
     },
     {
      "name": "鷹景觀景台 Eagle Panorama",
-     "lat": 45.162,
-     "lon": -87.2,
+     "lat": 45.16198,
+     "lon": -87.20175,
      "reach": "drive",
      "rv": "unknown",
-     "note": "園方推薦的觀景點，看綠灣與島嶼",
-     "approx": "Eagle Panorama, Shore Road, Peninsula State Park, Wisconsin, USA"
+     "note": "園方推薦的觀景點，看綠灣與島嶼"
     },
     {
      "name": "鷹塔 Eagle Tower",
-     "lat": 45.158,
-     "lon": -87.197,
+     "lat": 45.1628,
+     "lon": -87.19798,
      "reach": "drive",
      "rv": "unknown",
      "light": "sunset",
-     "note": "平台高出湖面 253 英尺（約 77 公尺）",
-     "approx": "Eagle Tower, Peninsula State Park, Wisconsin, USA"
+     "note": "平台高出湖面 253 英尺（約 77 公尺）"
     },
     {
      "name": "斯文崖 Sven's Bluff",
-     "lat": 45.151,
-     "lon": -87.233,
+     "lat": 45.15414,
+     "lon": -87.239,
      "reach": "drive",
      "rv": "unknown",
-     "note": "Skyline Road 高處，天黑後適合看星星",
-     "approx": "Sven's Bluff, Skyline Road, Peninsula State Park, Wisconsin, USA"
+     "note": "Skyline Road 高處，天黑後適合看星星"
     },
     {
      "name": "洞穴角郡立公園 Cave Point County Park",
-     "lat": 44.932,
-     "lon": -87.174,
+     "lat": 44.9312,
+     "lon": -87.17199,
      "reach": "drive",
      "rv": "unknown",
-     "note": "免費；石灰岩湖崖，禁止過夜停車",
-     "approx": "Cave Point County Park, Sturgeon Bay, Wisconsin, USA"
+     "note": "免費；石灰岩湖崖，禁止過夜停車"
     },
     {
      "name": "華盛頓島鵝卵石灘 Schoolhouse Beach",
-     "lat": 45.398,
-     "lon": -86.927,
+     "lat": 45.39662,
+     "lon": -86.92709,
      "reach": "shuttle",
      "rv": "unknown",
-     "note": "搭渡輪到華盛頓島，可開車上船",
-     "approx": "Schoolhouse Beach, Washington Island, Wisconsin, USA"
+     "note": "搭渡輪到華盛頓島，可開車上船"
     }
    ],
    "wildlife": [
@@ -10381,8 +10367,8 @@
    "camps": [
     {
      "name": "Tennison Bay Campground (Peninsula State Park)",
-     "lat": 45.158,
-     "lon": -87.236,
+     "lat": 45.15961,
+     "lon": -87.23263,
      "sites": 188,
      "rv": true,
      "hookups": true,
@@ -10391,13 +10377,12 @@
      "season": "全年可露營，冬季只開部分營位；排污站冬季關閉",
      "reserve": "必須預訂，可提前 11 個月；97 個營位有 20/30/50 安培電，沒有寫水與污水接頭",
      "bookUrl": "https://wisconsin.goingtocamp.com/",
-     "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/recreation/camping",
-     "approx": "Tennison Bay Campground, Peninsula State Park, Wisconsin, USA"
+     "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/recreation/camping"
     },
     {
      "name": "South Nicolet Bay Campground (Peninsula State Park)",
-     "lat": 45.161,
-     "lon": -87.213,
+     "lat": 45.16397,
+     "lon": -87.21897,
      "sites": 143,
      "rv": true,
      "hookups": true,
@@ -10405,8 +10390,7 @@
      "showers": true,
      "reserve": "必須預訂，可提前 11 個月；77 個營位有 20/30/50 安培電；排污站在 Tennison Bay 東側",
      "bookUrl": "https://wisconsin.goingtocamp.com/",
-     "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/recreation/camping",
-     "approx": "South Nicolet Bay Campground, Peninsula State Park, Wisconsin, USA"
+     "url": "https://dnr.wisconsin.gov/topic/parks/peninsula/recreation/camping"
     },
     {
      "name": "Weborg Point Campground (Peninsula State Park)",
@@ -10508,12 +10492,11 @@
    "viewpoints": [
     {
      "name": "傑佛遜堡 Fort Jefferson",
-     "lat": 24.6285,
-     "lon": -82.8732,
+     "lat": 24.6286,
+     "lon": -82.87221,
      "reach": "shuttle",
      "rv": "no",
-     "note": "渡輪停在堡壘旁，票含 45 分鐘導覽",
-     "approx": "Fort Jefferson, Dry Tortugas National Park, Florida, USA"
+     "note": "渡輪停在堡壘旁，票含 45 分鐘導覽"
     },
     {
      "name": "護城河牆 Moat Wall",
@@ -10526,30 +10509,27 @@
     },
     {
      "name": "舊煤碼頭浮潛區 Coaling Dock Ruins",
-     "lat": 24.627,
-     "lon": -82.8724,
+     "lat": 24.62652,
+     "lon": -82.87314,
      "reach": "shuttle",
      "rv": "no",
-     "note": "樁柱間有大魚，不可獨自浮潛",
-     "approx": "South Coaling Dock ruins, Garden Key, Florida, USA"
+     "note": "樁柱間有大魚，不可獨自浮潛"
     },
     {
      "name": "灌木島 Bush Key",
-     "lat": 24.6265,
-     "lon": -82.866,
+     "lat": 24.62771,
+     "lon": -82.86736,
      "reach": "walk",
      "rv": "no",
-     "note": "只在約 10 月中到 1 月中開放",
-     "approx": "Bush Key, Dry Tortugas National Park, Florida, USA"
+     "note": "只在約 10 月中到 1 月中開放"
     },
     {
      "name": "洛格海德島 Loggerhead Key",
-     "lat": 24.6332,
-     "lon": -82.9205,
+     "lat": 24.63203,
+     "lon": -82.92122,
      "reach": "shuttle",
      "rv": "no",
-     "note": "渡輪不到，要自備船；建築全關",
-     "approx": "Loggerhead Key, Dry Tortugas National Park, Florida, USA"
+     "note": "渡輪不到，要自備船；建築全關"
     }
    ],
    "wildlife": [
@@ -11035,8 +11015,8 @@
     },
     {
      "name": "小圓頂 Little Round Top",
-     "lat": 39.79184,
-     "lon": -77.23636,
+     "lat": 39.79109,
+     "lon": -77.23574,
      "reach": "drive",
      "rv": "ok",
      "note": "第 8 站，31 格中 7 格大型車位"
@@ -11121,38 +11101,34 @@
    "entrances": [
     {
      "name": "皮肯斯堡入口 Fort Pickens Area",
-     "lat": 30.3247,
-     "lon": -87.1745,
+     "lat": 30.32585,
+     "lon": -87.18022,
      "road": "Fort Pickens Road",
      "season": "全年，夜間關門",
-     "note": "園內限速 25 哩（40 公里）；堡壘停車場 30 格含 4 格大型車位",
-     "approx": "Fort Pickens Road, Pensacola Beach, Florida, USA"
+     "note": "園內限速 25 哩（40 公里）；堡壘停車場 30 格含 4 格大型車位"
     },
     {
      "name": "歐珀海灘 Opal Beach",
-     "lat": 30.3632,
-     "lon": -86.9695,
+     "lat": 30.36472,
+     "lon": -86.9625,
      "road": "Highway 399 (J. Earle Bowden Way)",
-     "season": "全年 8:00–20:00",
-     "approx": "Opal Beach, Santa Rosa Island, Florida, USA"
+     "season": "全年 8:00–20:00"
     },
     {
      "name": "強森海灘 Johnson Beach",
-     "lat": 30.3,
-     "lon": -87.414,
+     "lat": 30.29915,
+     "lon": -87.42763,
      "road": "Johnson Beach Road",
      "season": "全年，夜間關門",
-     "note": "沒有 RV 車位，禁止路邊停車",
-     "approx": "Johnson Beach, Perdido Key, Florida, USA"
+     "note": "沒有 RV 車位，禁止路邊停車"
     },
     {
      "name": "巴蘭卡斯堡 Fort Barrancas",
-     "lat": 30.3494,
-     "lon": -87.2981,
+     "lat": 30.34776,
+     "lon": -87.29726,
      "road": "Blue Angel Parkway (SR-173) 西門",
      "season": "2026-11-30 起關閉到 2027 年春季",
-     "note": "在海軍基地內，外國人需美國公民陪同",
-     "approx": "Fort Barrancas Visitor Center, Pensacola, Florida, USA"
+     "note": "在海軍基地內，外國人需美國公民陪同"
     }
    ],
    "viewpoints": [
@@ -11167,38 +11143,35 @@
     },
     {
      "name": "沃斯砲台 Battery Worth",
-     "lat": 30.32342,
-     "lon": -87.27939,
+     "lat": 30.3238,
+     "lon": -87.27911,
      "reach": "drive",
      "rv": "no",
      "note": "80 個車位；涼亭因施工關閉"
     },
     {
      "name": "皮肯斯堡 Fort Pickens",
-     "lat": 30.3285,
-     "lon": -87.2899,
+     "lat": 30.32695,
+     "lon": -87.29061,
      "reach": "drive",
      "rv": "ok",
-     "note": "磚造堡壘自由參觀，帶手電筒",
-     "approx": "Fort Pickens, Pensacola Beach, Florida, USA"
+     "note": "磚造堡壘自由參觀，帶手電筒"
     },
     {
      "name": "歐珀海灘 Opal Beach",
-     "lat": 30.3632,
-     "lon": -86.9695,
+     "lat": 30.36472,
+     "lon": -86.9625,
      "reach": "drive",
      "rv": "unknown",
-     "note": "兩側都是保護區海岸；C 涼亭停用",
-     "approx": "Opal Beach, Santa Rosa Island, Florida, USA"
+     "note": "兩側都是保護區海岸；C 涼亭停用"
     },
     {
      "name": "強森海灘 Johnson Beach",
-     "lat": 30.3,
-     "lon": -87.414,
+     "lat": 30.29915,
+     "lon": -87.42763,
      "reach": "drive",
      "rv": "no",
-     "note": "路約 1.5 哩到底；禁停 RV",
-     "approx": "Johnson Beach, Perdido Key, Florida, USA"
+     "note": "路約 1.5 哩到底；禁停 RV"
     },
     {
      "name": "海軍橡樹林 Naval Live Oaks",
@@ -11327,8 +11300,8 @@
     },
     {
      "name": "玻利瓦高地 Bolivar Heights",
-     "lat": 39.32377,
-     "lon": -77.76119,
+     "lat": 39.32186,
+     "lon": -77.76238,
      "reach": "drive",
      "rv": "no",
      "note": "內戰砲陣地，只有 8 格停車位"
@@ -11428,42 +11401,39 @@
    "entrances": [
     {
      "name": "老人洞停車場 Old Man's Cave",
-     "lat": 39.43066,
-     "lon": -82.53854,
+     "lat": 39.43344,
+     "lon": -82.54242,
      "road": "SR-664",
      "season": "全年",
      "note": "最大的停車場，遊客中心在這裡"
     },
     {
      "name": "灰洞停車場 Ash Cave",
-     "lat": 39.3961,
-     "lon": -82.5454,
+     "lat": 39.39939,
+     "lon": -82.54435,
      "road": "SR-56",
-     "season": "全年",
-     "approx": "Ash Cave, South Bloomingville, Ohio, USA"
+     "season": "全年"
     },
     {
      "name": "雪松瀑布停車場 Cedar Falls",
-     "lat": 39.4181,
-     "lon": -82.5263,
+     "lat": 39.41897,
+     "lon": -82.52485,
      "road": "SR-374",
-     "season": "全年",
-     "approx": "Cedar Falls, Logan, Ohio, USA"
+     "season": "全年"
     },
     {
      "name": "岩屋停車場 Rock House",
-     "lat": 39.4957,
-     "lon": -82.6122,
+     "lat": 39.49726,
+     "lon": -82.61416,
      "road": "SR-374",
-     "season": "全年",
-     "approx": "Rock House, Hocking Hills State Park, Ohio, USA"
+     "season": "全年"
     }
    ],
    "viewpoints": [
     {
      "name": "老人洞 Old Man's Cave",
-     "lat": 39.43066,
-     "lon": -82.53854,
+     "lat": 39.43344,
+     "lon": -82.54242,
      "reach": "walk",
      "walk": "官方步道長 1.6 公里（1 哩）",
      "rv": "unknown",
@@ -11471,43 +11441,39 @@
     },
     {
      "name": "灰洞 Ash Cave",
-     "lat": 39.3995,
-     "lon": -82.5437,
+     "lat": 39.39939,
+     "lon": -82.54435,
      "reach": "walk",
      "walk": "官方步道長 0.4 公里（1/4 哩）",
      "rv": "unknown",
-     "note": "大型岩洞，峽谷步道輪椅可走",
-     "approx": "Ash Cave, South Bloomingville, Ohio, USA"
+     "note": "大型岩洞，峽谷步道輪椅可走"
     },
     {
      "name": "雪松瀑布 Cedar Falls",
-     "lat": 39.4186,
-     "lon": -82.529,
+     "lat": 39.41897,
+     "lon": -82.52485,
      "reach": "walk",
      "walk": "官方步道長 1.6 公里（1 哩）",
      "rv": "unknown",
-     "note": "當地水量最大的瀑布，落差 50 呎",
-     "approx": "Cedar Falls, Logan, Ohio, USA"
+     "note": "當地水量最大的瀑布，落差 50 呎"
     },
     {
      "name": "岩屋 Rock House",
-     "lat": 39.4965,
-     "lon": -82.615,
+     "lat": 39.49726,
+     "lon": -82.61416,
      "reach": "walk",
      "walk": "官方步道長 1.6 公里（1 哩）",
      "rv": "unknown",
-     "note": "崖壁中段的隧道狀岩洞，有石窗",
-     "approx": "Rock House, Hocking Hills State Park, Ohio, USA"
+     "note": "崖壁中段的隧道狀岩洞，有石窗"
     },
     {
      "name": "康克爾斯谷 Conkles Hollow",
-     "lat": 39.4527,
-     "lon": -82.5716,
+     "lat": 39.45701,
+     "lon": -82.57599,
      "reach": "walk",
      "walk": "來回約 1.6 公里（1 哩）",
      "rv": "unknown",
-     "note": "深峽谷，部分鋪面；不准帶寵物",
-     "approx": "Conkles Hollow State Nature Preserve, Rockbridge, Ohio, USA"
+     "note": "深峽谷，部分鋪面；不准帶寵物"
     },
     {
      "name": "約翰葛倫天文公園 John Glenn Astronomy Park",
@@ -11545,8 +11511,8 @@
    "camps": [
     {
      "name": "Hocking Hills State Park Campground",
-     "lat": 39.4381,
-     "lon": -82.5384,
+     "lat": 39.4317,
+     "lon": -82.53823,
      "sites": 169,
      "rv": true,
      "hookups": true,
@@ -11556,8 +11522,7 @@
      "season": "全年；11/1–4/1 只有 1 號淋浴間供水，汙水站照開",
      "reserve": "必須預約，最早 6 個月前，線上或電話 866-644-6727",
      "bookUrl": "https://www.reserveohio.com",
-     "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/hocking-hills-state-park-campground",
-     "approx": "Hocking Hills State Park Campground, Logan, Ohio, USA"
+     "url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/hocking-hills-state-park-campground"
     },
     {
      "name": "Hocking Hills KOA Holiday",
@@ -11622,12 +11587,11 @@
     },
     {
      "name": "西海灘 West Beach",
-     "lat": 41.6229,
-     "lon": -87.2077,
+     "lat": 41.62575,
+     "lon": -87.21261,
      "road": "North County Line Road",
      "season": "全年 6:00–21:00",
-     "note": "25 格大型車位，RV 首選",
-     "approx": "West Beach, Indiana Dunes National Park, Gary, Indiana, USA"
+     "note": "25 格大型車位，RV 首選"
     },
     {
      "name": "印第安納沙丘州立公園 Indiana Dunes State Park",
@@ -11675,22 +11639,20 @@
     },
     {
      "name": "西海灘 West Beach",
-     "lat": 41.6229,
-     "lon": -87.2077,
+     "lat": 41.62575,
+     "lon": -87.21261,
      "reach": "drive",
      "rv": "ok",
-     "note": "沙丘步道與有救生員的沙灘",
-     "approx": "West Beach, Indiana Dunes National Park, Gary, Indiana, USA"
+     "note": "沙丘步道與有救生員的沙灘"
     },
     {
      "name": "波蒂奇湖濱 Portage Lakefront and Riverwalk",
-     "lat": 41.631,
-     "lon": -87.1784,
+     "lat": 41.63093,
+     "lon": -87.1787,
      "reach": "drive",
      "rv": "no",
      "light": "sunset",
-     "note": "看日落；河邊步道因水損封閉",
-     "approx": "Portage Lakefront and Riverwalk, Portage, Indiana, USA"
+     "note": "看日落；河邊步道因水損封閉"
     },
     {
      "name": "考爾斯沼澤步道 Cowles Bog Trail",
@@ -11807,8 +11769,8 @@
     },
     {
      "name": "溫迪哥 Windigo",
-     "lat": 47.91184,
-     "lon": -89.15675,
+     "lat": 47.91176,
+     "lon": -89.15721,
      "reach": "shuttle",
      "rv": "no",
      "note": "島西碼頭，從 Grand Portage 最快到"
@@ -12020,8 +11982,8 @@
    "camps": [
     {
      "name": "Jeremy's Bay Campground",
-     "lat": 44.43829,
-     "lon": -65.2086,
+     "lat": 44.4044,
+     "lon": -65.2459,
      "rv": true,
      "hookups": true,
      "dump": true,
@@ -12030,13 +11992,12 @@
      "season": "維多利亞日長週末（2027 年 5 月下旬）至 10-30",
      "reserve": "2027 年訂位 2/11 大西洋時間 8 時開放；部分營位有電",
      "bookUrl": "https://reservation.pc.gc.ca",
-     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/activ/camping/jeremys",
-     "approx": "Jeremys Bay Campground, Kejimkujik National Park, Nova Scotia, Canada"
+     "url": "https://parks.canada.ca/pn-np/ns/kejimkujik/activ/camping/jeremys"
     },
     {
      "name": "Thomas Raddall Provincial Park",
-     "lat": 43.829,
-     "lon": -64.889,
+     "lat": 43.8435,
+     "lon": -64.8851,
      "sites": 68,
      "rv": true,
      "dump": true,
@@ -12045,8 +12006,7 @@
      "season": "2026 年 5/15–10/12；2027 未公布",
      "reserve": "2027 年訂位 4 月開放；電話 1-888-544-3434",
      "bookUrl": "https://parks.novascotia.ca/make-reservation",
-     "url": "https://parks.novascotia.ca/park/thomas-raddall",
-     "approx": "Thomas Raddall Provincial Park, 529 Raddall Park Road, Port Joli, Nova Scotia, Canada"
+     "url": "https://parks.novascotia.ca/park/thomas-raddall"
     }
    ],
    "sources": [
@@ -12117,12 +12077,11 @@
     },
     {
      "name": "裂縫步道口 The Crack Trailhead",
-     "lat": 46.0265,
-     "lon": -81.323,
+     "lat": 46.0439,
+     "lon": -81.3248,
      "road": "Highway 637",
      "season": "全年，須有此地點的許可",
-     "note": "在喬治湖辦公室東邊 7 公里",
-     "approx": "The Crack Trail parking, Highway 637, Killarney, Ontario, Canada"
+     "note": "在喬治湖辦公室東邊 7 公里"
     },
     {
      "name": "奇卡尼辛出入口 Chikanishing Access",
@@ -12461,8 +12420,8 @@
     },
     {
      "name": "波蒂奇維爾入口 Portageville Entrance",
-     "lat": 42.57029,
-     "lon": -78.05079,
+     "lat": 42.56771,
+     "lon": -78.04181,
      "road": "Park Road",
      "season": "冬季關閉",
      "note": "直通 Middle Falls、Upper Falls 與博物館"
@@ -12629,12 +12588,11 @@
    "entrances": [
     {
      "name": "麥基諾城碼頭 Mackinaw City (Shepler's)",
-     "lat": 45.7805,
-     "lon": -84.7245,
+     "lat": 45.78143,
+     "lon": -84.72354,
      "road": "I-75",
      "season": "約 4 月下旬至 10 月底，冬季無船",
-     "note": "2026 年船程 16–26 分；日間停車場在 311 S. Nicolet St，有免費接駁",
-     "approx": "Shepler's Mackinac Island Ferry, 556 East Central Avenue, Mackinaw City, Michigan, USA"
+     "note": "2026 年船程 16–26 分；日間停車場在 311 S. Nicolet St，有免費接駁"
     },
     {
      "name": "麥基諾城碼頭 Mackinaw City (Arnold Transit)",
@@ -12696,8 +12654,8 @@
     },
     {
      "name": "環島湖岸路 M-185 Lake Shore Boulevard",
-     "lat": 45.85063,
-     "lon": -84.61418,
+     "lat": 45.8465,
+     "lon": -84.61988,
      "reach": "walk",
      "walk": "環島 13.2 公里（8.2 英里）",
      "rv": "no",
@@ -12731,8 +12689,8 @@
    "camps": [
     {
      "name": "Mackinaw Mill Creek Camping",
-     "lat": 45.75072,
-     "lon": -84.6888,
+     "lat": 45.75393,
+     "lon": -84.68606,
      "sites": 600,
      "rv": true,
      "hookups": true,
@@ -12852,13 +12810,12 @@
     },
     {
      "name": "松島觀景台 Île-aux-Pins Lookout",
-     "lat": 46.705,
-     "lon": -73.02,
+     "lat": 46.6866,
+     "lon": -73.0186,
      "reach": "walk",
      "walk": "來回 0.8 公里（單程 400 公尺，有階梯）",
      "rv": "unknown",
-     "note": "下樓梯看 Wapizagonke 湖",
-     "approx": "Belvédère Île-aux-Pins, La Mauricie National Park, Quebec, Canada"
+     "note": "下樓梯看 Wapizagonke 湖"
     },
     {
      "name": "瀑布群 Les Cascades",
@@ -12871,12 +12828,11 @@
     },
     {
      "name": "通道觀景台 Le Passage Lookout",
-     "lat": 46.793,
-     "lon": -72.975,
+     "lat": 46.7547,
+     "lon": -73.0488,
      "reach": "drive",
      "rv": "unknown",
-     "note": "重建關閉，預定 2027 春重開",
-     "approx": "Belvédère Le Passage, La Mauricie National Park, Quebec, Canada"
+     "note": "重建關閉，預定 2027 春重開"
     }
    ],
    "wildlife": [
@@ -13063,12 +13019,11 @@
     },
     {
      "name": "蘇萬尼河堰 Suwannee River Sill",
-     "lat": 30.8045,
-     "lon": -82.417,
+     "lat": 30.8331,
+     "lon": -82.4224,
      "reach": "drive",
      "rv": "unknown",
-     "note": "日出到日落開，前 1.5 英里有鋪面",
-     "approx": "Suwannee River Sill, Fargo, Georgia, USA"
+     "note": "日出到日落開，前 1.5 英里有鋪面"
     }
    ],
    "wildlife": [
@@ -13511,12 +13466,11 @@
     },
     {
      "name": "天空橋 Sky Bridge",
-     "lat": 37.8181,
-     "lon": -83.5805,
+     "lat": 37.81606,
+     "lon": -83.58085,
      "reach": "drive",
      "rv": "unknown",
-     "note": "路底停車，環線步道走拱上拱下",
-     "approx": "Sky Bridge, Red River Gorge, Kentucky, USA"
+     "note": "路底停車，環線步道走拱上拱下"
     },
     {
      "name": "格萊迪遊客中心 Gladie Visitor Center",
@@ -13667,21 +13621,19 @@
    "viewpoints": [
     {
      "name": "格倫湖觀景台 Glen Lake Overlook",
-     "lat": 44.8542,
-     "lon": -86.048,
+     "lat": 44.8681,
+     "lon": -86.0471,
      "reach": "drive",
      "rv": "ok",
-     "note": "公路第 2 站；禁拖車、限高 4.11 公尺",
-     "approx": "Glen Lake Overlook, Pierce Stocking Scenic Drive, Michigan, USA"
+     "note": "公路第 2 站；禁拖車、限高 4.11 公尺"
     },
     {
      "name": "密西根湖觀景台 Lake Michigan Overlook",
-     "lat": 44.8437,
-     "lon": -86.0685,
+     "lat": 44.85698,
+     "lon": -86.06551,
      "reach": "drive",
      "rv": "ok",
-     "note": "第 9 站；要走陡坡與鬆沙，禁拖車",
-     "approx": "Lake Michigan Overlook, Pierce Stocking Scenic Drive, Michigan, USA"
+     "note": "第 9 站；要走陡坡與鬆沙，禁拖車"
     },
     {
      "name": "北沙洲湖觀景台 North Bar Lake Overlook",
@@ -13701,24 +13653,22 @@
     },
     {
      "name": "恩派爾崖步道 Empire Bluff Trail",
-     "lat": 44.7993,
-     "lon": -86.0587,
+     "lat": 44.7992,
+     "lon": -86.05852,
      "reach": "walk",
      "walk": "來回 2.4 公里（1.5 英里）",
      "rv": "unknown",
      "light": "sunset",
-     "note": "高崖木棧道看湖，步道口只列小客車位",
-     "approx": "Empire Bluff Trailhead, Empire, Michigan, USA"
+     "note": "高崖木棧道看湖，步道口只列小客車位"
     },
     {
      "name": "金字塔角觀景台 Pyramid Point Overlook",
-     "lat": 44.9613,
-     "lon": -85.9305,
+     "lat": 44.968,
+     "lon": -85.93144,
      "reach": "walk",
      "walk": "來回約 1.9 公里（1.2 英里）",
      "rv": "unknown",
-     "note": "陡上一段沙地，崖頂看密西根湖",
-     "approx": "Pyramid Point Trailhead, Maple City, Michigan, USA"
+     "note": "陡上一段沙地，崖頂看密西根湖"
     }
    ],
    "wildlife": [
@@ -13784,12 +13734,11 @@
    "entrances": [
     {
      "name": "飢餓岩遊客中心 Starved Rock Visitor Center",
-     "lat": 41.3206,
-     "lon": -88.9946,
+     "lat": 41.32197,
+     "lon": -88.98565,
      "road": "IL-178",
      "season": "全年；河邊低處停車場淹水時關閉",
-     "note": "週末 11:00–15:00 常停滿關閉",
-     "approx": "Starved Rock Visitor Center, Oglesby, Illinois, USA"
+     "note": "週末 11:00–15:00 常停滿關閉"
     },
     {
      "name": "聖路易峽谷停車場 St. Louis Canyon Lot",
@@ -13810,73 +13759,66 @@
     },
     {
      "name": "馬西森州立公園 Matthiessen State Park",
-     "lat": 41.2975,
-     "lon": -89.0256,
+     "lat": 41.29613,
+     "lon": -89.02522,
      "road": "IL-178",
      "season": "全年；11–12 月獵鹿季部分日期關閉",
-     "note": "Dells 區廁所建物關閉，改用流動廁所",
-     "approx": "Matthiessen State Park Dells Area, Oglesby, Illinois, USA"
+     "note": "Dells 區廁所建物關閉，改用流動廁所"
     }
    ],
    "viewpoints": [
     {
      "name": "飢餓岩 Starved Rock",
-     "lat": 41.3211,
-     "lon": -88.9906,
+     "lat": 41.3213,
+     "lon": -88.99014,
      "reach": "walk",
      "walk": "來回約 1 公里（0.6 哩）",
      "rv": "unknown",
-     "note": "崖頂看河，要爬樓梯；1 月看鷹",
-     "approx": "Starved Rock, Oglesby, Illinois, USA"
+     "note": "崖頂看河，要爬樓梯；1 月看鷹"
     },
     {
      "name": "法國峽谷 French Canyon",
-     "lat": 41.3192,
-     "lon": -88.9857,
+     "lat": 41.31764,
+     "lon": -88.99113,
      "reach": "walk",
      "walk": "來回約 1.3 公里（0.8 哩）",
      "rv": "unknown",
-     "note": "離遊客中心最近的峽谷，地面濕滑",
-     "approx": "French Canyon, Starved Rock State Park, Illinois, USA"
+     "note": "離遊客中心最近的峽谷，地面濕滑"
     },
     {
      "name": "鷹崖觀景台 Eagle Cliff Overlook",
-     "lat": 41.3207,
-     "lon": -88.9759,
+     "lat": 41.3201,
+     "lon": -88.98583,
      "reach": "walk",
      "walk": "單程約 1.3 公里（0.8 哩）",
      "rv": "unknown",
-     "note": "崖頂看伊利諾河與秋色",
-     "approx": "Eagle Cliff Overlook, Starved Rock State Park, Illinois, USA"
+     "note": "崖頂看伊利諾河與秋色"
     },
     {
      "name": "野貓峽谷 Wildcat Canyon",
-     "lat": 41.3188,
-     "lon": -88.9723,
+     "lat": 41.31663,
+     "lon": -88.98298,
      "reach": "walk",
      "walk": "一圈約 3.2 公里（2 哩）",
      "rv": "unknown",
-     "note": "峽谷瀑布，春天水量較大",
-     "approx": "Wildcat Canyon, Starved Rock State Park, Illinois, USA"
+     "note": "峽谷瀑布，春天水量較大"
     },
     {
      "name": "聖路易峽谷 St. Louis Canyon",
-     "lat": 41.311,
-     "lon": -89.004,
+     "lat": 41.31847,
+     "lon": -89.00563,
      "reach": "walk",
      "walk": "從遊客中心來回約 4.8 公里（3 哩）",
      "rv": "unknown",
-     "note": "春天瀑布、1 月冰瀑",
-     "approx": "Saint Louis Canyon, Starved Rock State Park, Illinois, USA"
+     "note": "春天瀑布、1 月冰瀑"
     },
     {
      "name": "馬西森 Cascade Falls Matthiessen Cascade Falls",
-     "lat": 41.296,
-     "lon": -89.0245,
+     "lat": 41.297,
+     "lon": -89.02749,
      "reach": "walk",
      "rv": "unknown",
-     "note": "從 Dells 區停車場下峽谷",
-     "approx": "Cascade Falls, Matthiessen State Park, Illinois, USA"
+     "note": "從 Dells 區停車場下峽谷"
     }
    ],
    "wildlife": [
@@ -13906,8 +13848,8 @@
    "camps": [
     {
      "name": "Starved Rock Campground",
-     "lat": 41.306,
-     "lon": -88.974,
+     "lat": 41.30669,
+     "lon": -88.97637,
      "sites": 133,
      "rv": true,
      "hookups": true,
@@ -13917,8 +13859,7 @@
      "season": "West Loop 全年；East Loop 感恩節前的週末關到 4/1",
      "reserve": "必須預約，6 個月前到 4 天前線上訂，手續費 10 美元；2 天內可現場",
      "bookUrl": "https://camp.exploremoreil.com",
-     "url": "https://dnr.illinois.gov/parks/camp/park.starvedrock.html",
-     "approx": "Starved Rock Campground, Oglesby, Illinois, USA"
+     "url": "https://dnr.illinois.gov/parks/camp/park.starvedrock.html"
     },
     {
      "name": "Illini State Park Campground",
@@ -13980,22 +13921,20 @@
    "viewpoints": [
     {
      "name": "北緣觀景點 1 Oceana Falls",
-     "lat": 34.7385,
-     "lon": -83.391,
+     "lat": 34.73775,
+     "lon": -83.38826,
      "reach": "walk",
      "walk": "來回 2.4 公里",
      "rv": "unknown",
-     "note": "峽谷深 750 呎，往南視野最好",
-     "approx": "Tallulah Gorge Overlook 1, Tallulah Falls, Georgia, USA"
+     "note": "峽谷深 750 呎，往南視野最好"
     },
     {
      "name": "北緣觀景點 2、3 L'Eau d'Or Falls",
-     "lat": 34.74,
-     "lon": -83.3945,
+     "lat": 34.73985,
+     "lon": -83.39378,
      "reach": "walk",
      "rv": "unknown",
-     "note": "遊客中心後方橡膠鋪面步道可到",
-     "approx": "L'Eau d'Or Falls, Tallulah Gorge, Georgia, USA"
+     "note": "遊客中心後方橡膠鋪面步道可到"
     },
     {
      "name": "懸索橋 Suspension Bridge",
@@ -14018,12 +13957,11 @@
     },
     {
      "name": "塔盧拉岬觀景台 Tallulah Point Overlook",
-     "lat": 34.7365,
-     "lon": -83.389,
+     "lat": 34.73795,
+     "lon": -83.38611,
      "reach": "drive",
      "rv": "unknown",
-     "note": "舊 US-441 旁的私人商店，下車就看到",
-     "approx": "Tallulah Point Overlook, Tallulah Falls, Georgia, USA"
+     "note": "舊 US-441 旁的私人商店，下車就看到"
     }
    ],
    "wildlife": [
@@ -14086,8 +14024,8 @@
     },
     {
      "name": "Black Rock Mountain State Park",
-     "lat": 34.91195,
-     "lon": -83.4171,
+     "lat": 34.90488,
+     "lon": -83.41281,
      "sites": 44,
      "rv": true,
      "hookups": true,
@@ -14307,22 +14245,22 @@
    "entrances": [
     {
      "name": "雨湖遊客中心 Rainy Lake Visitor Center",
-     "lat": 48.58471,
-     "lon": -93.16115,
+     "lat": 48.58478,
+     "lon": -93.16113,
      "road": "MN-11",
      "season": "4/1–5/28 關閉；冬季只開五六日"
     },
     {
      "name": "卡貝托加馬湖遊客中心 Kabetogama Lake Visitor Center",
-     "lat": 48.445,
-     "lon": -93.02999,
+     "lat": 48.44487,
+     "lon": -93.03009,
      "road": "US-53",
      "season": "2027/5/29 重開，至 9 月下旬"
     },
     {
      "name": "灰河遊客中心 Ash River Visitor Center",
-     "lat": 48.4356,
-     "lon": -92.85043,
+     "lat": 48.43563,
+     "lon": -92.85021,
      "road": "US-53 / Ash River Trail (County Road 129)",
      "season": "2027/5/29 重開，至 9 月下旬"
     },
@@ -14337,13 +14275,12 @@
    "viewpoints": [
     {
      "name": "奧伯霍爾澤步道 Oberholtzer Trail",
-     "lat": 48.584,
-     "lon": -93.1615,
+     "lat": 48.58359,
+     "lon": -93.16748,
      "reach": "walk",
      "walk": "來回 2.6 公里（1.6 英里）",
      "rv": "unknown",
-     "note": "兩處看濕地與湖；前 0.4 公里可推輪椅",
-     "approx": "Oberholtzer Trail, Rainy Lake Visitor Center, Minnesota, USA"
+     "note": "兩處看濕地與湖；前 0.4 公里可推輪椅"
     },
     {
      "name": "卡貝托加馬湖觀景點 Kabetogama Lake Overlook",
@@ -14357,13 +14294,12 @@
     },
     {
      "name": "海狸塘觀景點 Beaver Pond Overlook",
-     "lat": 48.419,
-     "lon": -92.848,
+     "lat": 48.42289,
+     "lon": -92.84594,
      "reach": "walk",
      "walk": "來回 0.6 公里（0.4 英里）",
      "rv": "unknown",
-     "note": "上岩台往下看池塘，最後一段有樓梯",
-     "approx": "Beaver Pond Overlook, Ash River, Minnesota, USA"
+     "note": "上岩台往下看池塘，最後一段有樓梯"
     },
     {
      "name": "雨湖遊船 Rainy Lake Grand Tour",
@@ -14376,21 +14312,19 @@
     },
     {
      "name": "艾爾斯沃斯岩石花園 Ellsworth Rock Gardens",
-     "lat": 48.4796,
-     "lon": -92.918,
+     "lat": 48.4972,
+     "lon": -92.9791,
      "reach": "shuttle",
      "rv": "no",
-     "note": "從卡貝托加馬湖搭船，全程 2.5 小時",
-     "approx": "Ellsworth Rock Gardens, Voyageurs National Park, Minnesota, USA"
+     "note": "從卡貝托加馬湖搭船，全程 2.5 小時"
     },
     {
      "name": "壺瀑 Kettle Falls",
-     "lat": 48.4985,
-     "lon": -92.6436,
+     "lat": 48.5029,
+     "lon": -92.63999,
      "reach": "shuttle",
      "rv": "no",
-     "note": "遊船 5.5–6.5 小時；2027 年要自備午餐",
-     "approx": "Kettle Falls Hotel, Voyageurs National Park, Minnesota, USA"
+     "note": "遊船 5.5–6.5 小時；2027 年要自備午餐"
     }
    ],
    "wildlife": [
