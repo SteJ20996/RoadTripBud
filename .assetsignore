@@ -1,0 +1,4 @@
+# Publish only the app and its share image. Everything else stays in the repository.
+*
+!index.html
+!share.png
