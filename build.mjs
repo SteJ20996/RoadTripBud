@@ -17,6 +17,14 @@ for (const [id, city] of Object.entries(more.cities)) {
   if (city.notice) (data.NOTICES ||= {})[id] = city.notice;
 }
 
+// Park guides and campgrounds. Stations with neither simply show no park section.
+data.GUIDES = JSON.parse(read('data/parks.json')).parks;
+for (const [id, city] of Object.entries(JSON.parse(read('data/rv_cities.json')).cities)) {
+  if (data.GUIDES[id]) throw new Error(`${id} has both a park guide and a city RV guide`);
+  data.GUIDES[id] = city;
+}
+data.US_CAMPS = JSON.parse(read('data/campgrounds_us.json'));
+
 const names = {};
 for (const line of read('data/names_extra.txt').split('\n')) {
   if (!line || line.startsWith('#')) continue;

@@ -296,3 +296,33 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .cut + p { margin-top: 14px; }
 .zones li > div > span:last-child { white-space: nowrap; }
+
+/* park guide */
+:root { --park: #7a4a1e; }
+.spot.gate::before { rotate: 0deg; border-radius: 2px; background: var(--park); border: 2px solid #fff; }
+.spot.scenic::before { background: var(--park); border: 2px solid #fff; }
+.spot.camp { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 1px 1px rgb(0 0 0 / .5)); }
+.spot.camp::before { rotate: 0deg; width: 15px; height: 13px; border: 0; box-shadow: none; background: var(--park); clip-path: polygon(50% 0, 100% 100%, 62% 100%, 50% 62%, 38% 100%, 0 100%); }
+#legend i.spot { width: 16px; height: 16px; }
+#legend label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+#legend ul + ul, #legend p + ul { margin-top: 5px; }
+.guide { border: 1px solid var(--line); border-radius: 9px; margin-top: 8px; }
+.guide details + details { border-top: 1px solid var(--line); }
+.guide summary { padding: 11px 12px; font-weight: 650; cursor: pointer; display: flex; align-items: center; gap: 8px; list-style: none; }
+.guide summary::-webkit-details-marker { display: none; }
+.guide summary::after { content: ""; width: 7px; height: 7px; margin-left: auto; border: solid var(--muted); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; }
+.guide details[open] > summary::after { rotate: 225deg; translate: 0 2px; }
+.guide summary small { color: var(--muted); font-weight: 500; }
+.guide details > p, .guide details > .src { padding: 0 12px 12px; display: block; }
+.guide ul { list-style: none; padding: 0 12px 4px; }
+.guide li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.guide li > span, .zone-pop > span { display: block; }
+.guide li > .link { text-align: left; font-weight: 650; }
+.guide li b.dim, .zone-pop b.dim { color: var(--muted); font-weight: 500; }
+.guide li > b { display: block; }
+.guide em { font-style: normal; color: var(--muted); font-weight: 650; }
+.acts a + a { margin-left: 14px; }
+.guide details > p + .lines { margin-top: -8px; }
+.guide .lines li { border: 0; padding: 2px 0 2px 14px; position: relative; }
+.guide .lines li::before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 2px; background: var(--muted); }
+.guide .lines + p { padding-top: 4px; }

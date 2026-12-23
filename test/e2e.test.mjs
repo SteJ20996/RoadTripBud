@@ -170,6 +170,34 @@ test('browser', opts, async s => {
       assert.match(await card.innerText(), /最後入場與截停/);
       assert.match(await card.innerText(), /資料來源/);
     }),
+    s.test('a park shows its guide, its pins, and a switch for campgrounds', async t => {
+      const p = await open(t); // seeding state here would overwrite it again on reload
+      await p.selectOption('#langSelect', 'en');
+      await p.click('#tab-places');
+      await p.fill('#placeSearch', 'Yosemite');
+      await p.click('#placeList [data-open=yose]');
+      const card = p.locator('#card');
+      assert.match(await card.innerText(), /Stay at least 46 m \(50 yd\) away/);
+      await card.locator('[data-section=entrances] summary').click();
+      const south = card.locator('[data-section=entrances] li', { hasText: 'South Entrance' });
+      assert.match(await south.innerText(), /Approximate pin/);
+      await card.locator('[data-section=camps] summary').click();
+      assert.match(await card.innerText(), /Upper Pines/);
+      assert.match(await card.innerText(), /RVs up to 10\.6 m \(35 ft\)/);
+      await card.locator('[data-card=toggle]').click(); // redrawing the card keeps the section open
+      assert.ok(await card.locator('[data-section=camps][open]').count());
+      await card.locator('[data-card=park]').click();
+      await p.waitForFunction(() => +document.getElementById('zoomLevel').textContent === 11);
+      await p.waitForTimeout(400);
+      const pins = k => p.locator(`#leafletMap .spot.${k}`).count();
+      assert.ok(await pins('gate') >= 3 && await pins('scenic') >= 4 && await pins('camp') >= 5);
+      assert.ok(!(await p.locator('#legend').innerText()).includes('80'), 'no zone colours where there are no zones');
+      await p.uncheck('#campToggle');
+      assert.equal(await pins('camp'), 0);
+      assert.ok(await pins('scenic') >= 4);
+      await p.reload();
+      assert.equal(await p.evaluate(() => JSON.parse(localStorage.sjrt01_state).camps), false);
+    }),
     s.test('where Esri has no close-up tiles, the last real one is enlarged', async t => {
       const p = await open(t, { tilesUpTo: 13 });
       await fly(p, 'chongqing');
