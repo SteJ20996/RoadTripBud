@@ -1,0 +1,219 @@
+// Drives the built page in Chromium: npm run build && npm run test:e2e  (needs Playwright)
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const PAGE = new URL('../dist/sjrt01_google_maps.html', import.meta.url).href;
+const FAKE = readFileSync(new URL('fake-google.js', import.meta.url), 'utf8');
+const D = JSON.parse(readFileSync(new URL('../data/sjrt01_full_geo_data.json', import.meta.url), 'utf8'));
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+const KEY = 'test-key-not-real-0123456789-abcdef';
+
+let browser;
+before(async () => { browser = await chromium.launch(); });
+after(() => browser.close());
+
+async function open(t, { state, phone, google } = {}) {
+  const ctx = await browser.newContext(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
+  ctx.setDefaultTimeout(8000);
+  const page = await ctx.newPage(), errors = [], urls = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  await ctx.route(/^https?:/, r => {
+    const u = r.request().url();
+    urls.push(u);
+    if (u.includes('arcgisonline')) return r.fulfill({ contentType: 'image/png', body: PNG });
+    if (google && u.includes('maps.googleapis.com')) return r.fulfill({ contentType: 'text/javascript', body: FAKE });
+    return r.abort();
+  });
+  if (state) await page.addInitScript(s => { if (!localStorage.sjrt01_state) localStorage.sjrt01_state = JSON.stringify(s); }, state);
+  await page.goto(PAGE);
+  await page.waitForSelector('.day', { state: 'attached' });
+  t.after(async () => { await ctx.close(); assert.deepEqual(errors, []); });
+  page.urls = urls;
+  return page;
+}
+const text = (page, sel) => page.locator(sel).first().innerText();
+const fly = async (page, id) => {
+  await page.selectOption('#flySelect', id);
+  await page.waitForFunction(() => +document.getElementById('zoomLevel').textContent >= 10);
+  await page.waitForTimeout(300);
+};
+async function useGoogle(page) {
+  await page.click('#engineBtn');
+  await page.check('#engineGoogle');
+  await page.fill('#keyInput', KEY);
+  await page.click('#keyForm button[type=submit]');
+  await page.waitForFunction(() => document.getElementById('engineName').textContent === 'Google');
+}
+const opts = { concurrency: 4 };
+
+test('browser', opts, async s => {
+  await Promise.all([
+    s.test('add, remove and set start from the card', async t => {
+      const p = await open(t);
+      const before = +await text(p, '#figStops');
+      await p.click('#tab-places');
+      await p.click('#placeList [data-open=sf]');
+      await p.click('#card [data-card=toggle]');
+      assert.equal(+await text(p, '#figStops'), before + 1);
+      await p.click('#card [data-card=toggle]');
+      assert.equal(+await text(p, '#figStops'), before);
+      await p.click('#card [data-card=origin]');
+      assert.equal(await p.inputValue('#originSelect'), 'sf');
+      assert.equal(await p.locator('#card [data-card=toggle]').count(), 0);
+      await p.keyboard.press('Escape');
+      assert.ok(await p.locator('#card').isHidden());
+    }),
+    s.test('a map pin opens its card', async t => {
+      const p = await open(t);
+      await p.locator('#leafletMap .pin', { hasText: /^12$/ }).click();
+      assert.match(await text(p, '#cardTitle'), /鳳凰城/);
+    }),
+    s.test('every preset applies', async t => {
+      const p = await open(t);
+      await p.click('#tab-places');
+      const res = await p.evaluate(() => {
+        const out = {};
+        for (const g of [...document.querySelectorAll('[data-group]')].map(b => b.dataset.group)) {
+          document.querySelector(`[data-group=${g}]`).click();
+          for (const id of [...document.querySelectorAll('[data-preset]')].map(b => b.dataset.preset)) {
+            document.querySelector(`[data-preset=${id}]`).click();
+            out[id] = +document.getElementById('figStops').textContent;
+          }
+        }
+        return out;
+      });
+      assert.equal(Object.keys(res).length, 33);
+      assert.equal(res.all_global, 317);
+      assert.equal(res.all_na, 181);
+      assert.equal(res.sa_patagonia, 5);
+    }),
+    s.test('all seven languages, and label modes leave the interface alone', async t => {
+      const p = await open(t, { state: { origin: 'tokyo', selected: ['tokyo', 'kyoto', 'nikko'], states: [], group: 'EA' } });
+      const seen = new Set();
+      for (const l of ['zh-TW', 'zh-CN', 'en', 'ko', 'ja', 'fr-FR', 'es-MX']) {
+        await p.selectOption('#langSelect', l);
+        seen.add(await text(p, '#tab-prefs') + await text(p, '#overviewBtn'));
+        assert.equal(await p.evaluate(() => [...document.querySelectorAll('[data-t]')].filter(e => !e.textContent && e.dataset.t !== 'contentNote').length), 0);
+      }
+      assert.equal(seen.size, 7);
+      await p.selectOption('#langSelect', 'en');
+      const tab = await text(p, '#tab-trip');
+      const start = () => p.evaluate(() => [...document.querySelectorAll('#leafletMap .lbl')].map(e => e.textContent));
+      assert.ok((await start()).includes('Tokyo'));
+      await p.click('[data-label=local]');
+      assert.ok((await start()).includes('東京'));
+      assert.equal(await text(p, '#tab-trip'), tab);
+      await p.click('[data-label=none]');
+      assert.equal((await start()).length, 0);
+      assert.ok(p.urls.some(u => u.includes('World_Shaded_Relief')));
+    }),
+    s.test('Simplified Chinese leaves no Traditional characters', async t => {
+      const p = await open(t, { state: { lang: 'zh-CN' } });
+      await p.click('#tab-places');
+      for (const id of ['la', 'nyc']) {
+        await p.fill('#placeSearch', D.POIS[id].name.split(' ').slice(1).join(' '));
+        await p.click(`#placeList [data-open=${id}]`);
+        assert.doesNotMatch(await p.locator('#app').innerText(), /[園區國門車點際應時間開館預約話實灣億導覽訊]/);
+      }
+    }),
+    s.test('zooming into a city shows zones and fades the route to 0.34', async t => {
+      const p = await open(t);
+      const strokes = () => p.evaluate(() => [...document.querySelectorAll('#leafletMap .leaflet-overlay-pane path')].map(e => [e.getAttribute('stroke'), +e.getAttribute('stroke-opacity'), e.getAttribute('stroke-dasharray')]));
+      const zones = () => p.locator('#leafletMap .leaflet-zones-pane path').count();
+      assert.equal(await zones(), 0);
+      assert.ok((await strokes()).some(x => x[1] === 0.94));
+      await fly(p, 'la');
+      assert.ok(await zones() >= D.CITY_MICRO.la.zones.length);
+      const inCity = await strokes();
+      assert.ok(inCity.filter(x => x[0] !== '#ffffff').every(x => x[1] === 0.34));
+      assert.ok(inCity.every(x => !x[2]), 'roads stay solid; dashes mean water');
+      assert.ok(await p.locator('.lbl.zone.t-danger:not(.off)', { hasText: 'Skid Row' }).count(), 'red zone label is visible');
+      assert.match(await text(p, '#legend'), /10–39/);
+      await p.click('#overviewBtn');
+      await p.waitForFunction(() => +document.getElementById('zoomLevel').textContent < 10);
+      assert.equal(await zones(), 0);
+    }),
+    s.test('hours sliders respect each other and split long drives', async t => {
+      const p = await open(t, { state: { origin: 'santiago', selected: ['santiago', 'atacama', 'uyuni', 'patagonia_cl', 'elcalafate'], states: [], group: 'SA' } });
+      assert.ok(await p.locator('.stop.night').count() > 0);
+      await p.click('#tab-prefs');
+      await p.fill('#idealSlider', '10');
+      assert.equal(await p.inputValue('#limitSlider'), '10');
+      await p.fill('#limitSlider', '5');
+      assert.equal(await p.inputValue('#idealSlider'), '5');
+    }),
+    s.test('social links carry a real tag', async t => {
+      const p = await open(t);
+      await p.click('#tab-places');
+      await p.fill('#placeSearch', 'Cancún');
+      await p.click('#placeList [data-open=cancun]');
+      const hrefs = await p.locator('.social a').evaluateAll(a => a.map(x => x.href));
+      assert.equal(hrefs.length, 4);
+      assert.ok(hrefs[3].includes('/tags/cancunroadtrip/'), hrefs[3]);
+    }),
+    s.test('trip and language survive a reload', async t => {
+      const p = await open(t);
+      await p.selectOption('#langSelect', 'ko');
+      await p.selectOption('#originSelect', 'seoul');
+      await p.reload();
+      assert.equal(await p.inputValue('#langSelect'), 'ko');
+      assert.equal(await p.inputValue('#originSelect'), 'seoul');
+    }),
+    s.test('phone: nothing overflows, sheet opens, controls do not overlap', async t => {
+      const p = await open(t, { phone: true });
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
+      const boxes = await p.evaluate(() => ['#labelDock', '.fly', '#overviewBtn', '#legend', '.base', '.sign'].map(s => { const b = document.querySelector(s).getBoundingClientRect(); return { s, l: b.left, r: b.right, t: b.top, b: b.bottom }; }));
+      for (const a of boxes) {
+        assert.ok(a.l >= 0 && a.r <= 390 && a.t >= 0 && a.b <= 844, a.s);
+        for (const b of boxes) if (a.s < b.s) assert.ok(a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= a.t, `${a.s} over ${b.s}`);
+      }
+      await p.tap('#tab-places');
+      assert.ok(await p.locator('#panel').evaluate(e => e.classList.contains('open')));
+      await p.locator('#placeList [data-open=lv]').scrollIntoViewIfNeeded();
+      await p.waitForTimeout(350);
+      await p.tap('#placeList [data-open=lv]');
+      await p.tap('#card [data-card=fly]');
+      await p.waitForFunction(() => +document.getElementById('zoomLevel').textContent >= 10);
+      assert.ok(await p.locator('#card').isHidden());
+    }),
+    s.test('Google: China shifts on road maps only, Korea never, routes fade', async t => {
+      const p = await open(t, { google: true });
+      await useGoogle(p);
+      const poly = () => p.evaluate(() => [...window.__g.polys].map(x => x.o.paths[0]));
+      const near = (list, [lat, lon], tol) => list.some(c => Math.abs(c.lat - lat) < tol && Math.abs(c.lng - lon) < tol);
+      const seoul = D.CITY_MICRO.seoul.zones[0].coords[0], shanghai = D.CITY_MICRO.shanghai.zones[0].coords[0];
+
+      await fly(p, 'seoul');
+      assert.ok(near(await poly(), seoul, 1e-9), 'Seoul must stay on WGS-84');
+      await fly(p, 'shanghai');
+      assert.ok(!near(await poly(), shanghai, 1e-3) && near(await poly(), shanghai, 1e-2), 'Shanghai must shift');
+      await p.click('[data-base=satellite]');
+      assert.ok(near(await poly(), shanghai, 1e-9), 'satellite must not shift');
+      await p.click('[data-base=terrain]');
+      assert.ok(!near(await poly(), shanghai, 1e-3), 'terrain must shift again');
+
+      const opacity = () => p.evaluate(() => [...new Set([...window.__g.lines].filter(l => l.o.strokeColor && l.o.strokeColor !== '#ffffff').map(l => l.o.strokeOpacity))]);
+      assert.deepEqual(await opacity(), [0.34]);
+      await p.click('#overviewBtn');
+      assert.deepEqual(await opacity(), [0.94]);
+      assert.equal((await poly()).length, 0);
+      await p.locator('#googleMap .pin.start').click();
+      assert.match(await text(p, '#cardTitle'), /洛杉磯/);
+    }),
+    s.test('Google: switching keeps the view, and a refused key falls back to Esri', async t => {
+      const p = await open(t, { google: true });
+      await fly(p, 'paris');
+      await useGoogle(p);
+      const c = await p.evaluate(() => { const m = window.__g.maps.at(-1); return [m.c.lat, m.c.lng, m.z]; });
+      assert.ok(Math.abs(c[0] - 48.86) < 0.1 && Math.abs(c[1] - 2.34) < 0.1 && c[2] >= 10, String(c));
+      await p.evaluate(() => window.gm_authFailure());
+      assert.equal(await text(p, '#engineName'), 'Esri');
+      assert.equal(await p.evaluate(() => localStorage.sjrt01_gmaps_key), undefined);
+      assert.ok(await p.locator('#leafletMap .leaflet-zones-pane path').count() > 0);
+      await useGoogle(p); // a second key can be tried
+    })
+  ]);
+});

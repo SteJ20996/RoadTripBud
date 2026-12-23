@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SJRT01 全球自駕規劃</title>
+<!-- build:styles -->
+</head>
+<body>
+<div id="app">
+
+  <aside id="panel" aria-label="Trip planner">
+    <button id="sheetHandle" type="button" data-aria="panelToggle"><span></span></button>
+
+    <header class="sign">
+      <div class="sign-top">
+        <strong class="brand"><b>SJRT01</b> <span data-t="appName"></span></strong>
+        <label class="lang"><span class="sr" data-t="langLabel"></span><select id="langSelect"></select></label>
+      </div>
+      <label class="origin"><span data-t="originLabel"></span><select id="originSelect"></select></label>
+      <dl class="figures">
+        <div><dd id="figDays"></dd><dt data-t="days"></dt></div>
+        <div><dd id="figStops"></dd><dt data-t="stopsUnit"></dt></div>
+        <div><dd id="figHours"></dd><dt data-t="driveUnit"></dt></div>
+        <div><dd id="figSafety"></dd><dt data-t="safetyUnit"></dt></div>
+      </dl>
+      <p id="figDistance"></p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-trip" aria-controls="pane-trip" data-tab="trip" data-t="tabTrip"></button>
+      <button type="button" role="tab" id="tab-places" aria-controls="pane-places" data-tab="places" data-t="tabPlaces"></button>
+      <button type="button" role="tab" id="tab-prefs" aria-controls="pane-prefs" data-tab="prefs" data-t="tabPrefs"></button>
+    </div>
+
+    <div class="panes">
+      <section id="pane-trip" role="tabpanel" aria-labelledby="tab-trip">
+        <div id="dayList"></div>
+        <p class="note" data-t="estimateNote"></p>
+        <details class="note"><summary data-t="disclaimerTitle"></summary><p data-t="disclaimer"></p></details>
+      </section>
+
+      <section id="pane-places" role="tabpanel" aria-labelledby="tab-places" hidden>
+        <input id="placeSearch" type="search" autocomplete="off" data-ph="searchPlaces" data-aria="searchPlaces">
+        <div id="browse">
+          <div id="regionTabs" class="scroll-row"></div>
+          <h2 data-t="presets"></h2>
+          <div id="presetList" class="chips"></div>
+          <div class="row-between"><h2 data-t="filterStates"></h2><button type="button" id="clearFilter" class="link" data-t="clearFilter"></button></div>
+          <div id="stateList" class="chips small"></div>
+        </div>
+        <div id="typeFilter" class="segmented"></div>
+        <button type="button" id="useThese" class="wide"></button>
+        <ul id="placeList"></ul>
+      </section>
+
+      <section id="pane-prefs" role="tabpanel" aria-labelledby="tab-prefs" hidden>
+        <fieldset>
+          <legend data-t="startMode"></legend>
+          <label class="choice"><input type="radio" name="startMode" id="startLocal" value="local" checked><span data-t="startLocal"></span></label>
+          <label class="choice"><input type="radio" name="startMode" id="startTourist" value="tourist"><span data-t="startTourist"></span></label>
+        </fieldset>
+        <fieldset>
+          <legend data-t="hoursTitle"></legend>
+          <label class="slider"><span data-t="idealHours"></span><output id="idealOut"></output><input type="range" id="idealSlider" min="3" max="10" step="0.5"></label>
+          <label class="slider"><span data-t="limitHours"></span><output id="limitOut"></output><input type="range" id="limitSlider" min="4" max="14" step="0.5"></label>
+          <p class="hint" data-t="limitHint"></p>
+        </fieldset>
+        <fieldset>
+          <legend data-t="autoTitle"></legend>
+          <p class="hint" data-t="autoHint"></p>
+          <label class="slider"><span data-t="safetyWeight"></span><output id="safetyOut"></output><input type="range" id="safetySlider" min="0" max="100" step="5"></label>
+          <label class="slider"><span data-t="mix"></span><output id="mixOut"></output><input type="range" id="mixSlider" min="0" max="100" step="10"></label>
+          <label class="slider"><span data-t="flex"></span><output id="flexOut"></output><input type="range" id="flexSlider" min="100" max="300" step="25"></label>
+          <div class="axis"><span data-t="flexLow"></span><span data-t="flexHigh"></span></div>
+        </fieldset>
+        <fieldset>
+          <legend data-t="colorBy"></legend>
+          <div id="colorMode" class="segmented">
+            <button type="button" data-color="day" data-t="colorDay"></button>
+            <button type="button" data-color="week" data-t="colorWeek"></button>
+          </div>
+        </fieldset>
+      </section>
+    </div>
+  </aside>
+
+  <main id="stage">
+    <div id="leafletMap"></div>
+    <div id="googleMap" hidden></div>
+
+    <div class="map-top">
+      <label class="float fly"><span class="sr" data-t="flyTo"></span><select id="flySelect"></select></label>
+      <button type="button" class="float" id="overviewBtn" data-t="overview"></button>
+    </div>
+
+    <div id="labelDock" class="float" role="group" data-aria="labelsTitle">
+      <strong data-t="labelsTitle"></strong>
+      <button type="button" data-label="sys" data-t="labelsSys"></button>
+      <button type="button" data-label="local" data-t="labelsLocal"></button>
+      <button type="button" data-label="latin" data-t="labelsLatin"></button>
+      <button type="button" data-label="none" data-t="labelsNone"></button>
+    </div>
+
+    <div class="map-right">
+      <div class="float zoom">
+        <button type="button" id="zoomIn" data-aria="zoomIn">+</button>
+        <output id="zoomLevel"></output>
+        <button type="button" id="zoomOut" data-aria="zoomOut">−</button>
+      </div>
+    </div>
+
+    <div class="map-bottom">
+      <div id="legend" class="float"></div>
+      <div class="float base">
+        <div id="basemap" class="segmented">
+          <button type="button" data-base="roadmap" data-t="roadmap"></button>
+          <button type="button" data-base="terrain" data-t="terrain"></button>
+          <button type="button" data-base="satellite" data-t="satellite"></button>
+        </div>
+        <button type="button" id="engineBtn" aria-haspopup="dialog"><span class="sr" data-t="mapSettings"></span><span id="engineName"></span></button>
+      </div>
+    </div>
+
+    <article id="card" class="float" hidden tabindex="-1" aria-labelledby="cardTitle"></article>
+  </main>
+</div>
+
+<dialog id="engineDialog" aria-labelledby="engineTitle">
+  <header><h2 id="engineTitle" data-t="mapSettings"></h2><button type="button" class="x" data-close data-aria="close">×</button></header>
+  <label class="choice"><input type="radio" name="engine" value="leaflet" id="engineEsri"><span><b data-t="engineEsri"></b><small data-t="engineEsriNote"></small></span></label>
+  <label class="choice"><input type="radio" name="engine" value="gmaps" id="engineGoogle"><span><b>Google Maps</b><small data-t="engineGoogleNote"></small></span></label>
+  <form id="keyForm" hidden>
+    <label for="keyInput" data-t="keyLabel"></label>
+    <input id="keyInput" type="password" autocomplete="off" spellcheck="false">
+    <small data-t="keyStored"></small>
+    <button type="submit" class="wide primary" data-t="loadGoogle"></button>
+    <details><summary data-t="keyHowTitle"></summary>
+      <ol><li data-t="keyStep1"></li><li data-t="keyStep2"></li><li data-t="keyStep3"></li></ol>
+      <a href="https://console.cloud.google.com/google/maps-apis/overview" target="_blank" rel="noopener" data-t="openConsole"></a>
+    </details>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<!-- build:scripts -->
+</body>
+</html>
