@@ -118,8 +118,12 @@ function nameOf(p) {
 function mapName(p) {
   return state.labelMode === 'local' ? p.localName : state.labelMode === 'latin' ? p.latinName : nameOf(p);
 }
+// The lists go by US state and by country, and by region within the largest countries.
+const areaOf = p => p.area || p.state;
+const areasOf = codes => [...new Set(Object.values(POIS).filter(p => codes.includes(p.state) || codes.includes(p.area)).map(areaOf))];
+state.states = areasOf(state.states); // a saved country becomes its regions
 function stateName(code) {
-  const p = Object.values(POIS).find(x => x.state === code);
+  const p = Object.values(POIS).find(x => x.state === code || x.area === code);
   const country = core.countryOf(p);
   if (code === 'EA-HK') return `${nameOf(POIS.hongkong)}, ${nameOf(POIS.macau)}`;
   if (STATES[code]) return STATES[code].names[LANG_IDS.indexOf(state.lang)];
@@ -129,8 +133,8 @@ function countryName(iso) {
   try { return new Intl.DisplayNames([state.lang], { type: 'region' }).of(iso); } catch { return iso; }
 }
 function placeLine(p) {
-  const c = core.countryOf(p), s = stateName(p.state);
-  if (!STATES[p.state]) return s;
+  const c = core.countryOf(p), s = stateName(areaOf(p));
+  if (!STATES[areaOf(p)]) return s;
   return /^(zh|ja|ko)/.test(state.lang) ? `${countryName(c)} ${s}` : `${s}, ${countryName(c)}`;
 }
 const presetName = r => state.lang.startsWith('zh') ? content(noEmoji(r.label)) : PRESET_NAMES[r.id][LANG_COL[state.lang] - 1];
@@ -255,18 +259,18 @@ function setOrigin(id) {
   toast(t('toastOrigin', { name: nameOf(POIS[id]) }));
 }
 function statesOfGroup(g) {
-  return g === 'ALL' ? [] : [...new Set((state.type === 'campus' ? shownCampuses() : STOPS).filter(p => core.continentOf(p) === g).map(p => p.state))];
+  return g === 'ALL' ? [] : [...new Set((state.type === 'campus' ? shownCampuses() : STOPS).filter(p => core.continentOf(p) === g).map(areaOf))];
 }
 const scopeStates = () => state.states.length ? state.states : statesOfGroup(state.group);
 function autoSelect() {
   if (!state.origin) return;
   const scope = scopeStates();
-  if (scope.length && !scope.includes(POIS[state.origin].state)) {
+  if (scope.length && !scope.includes(areaOf(POIS[state.origin]))) {
     const pool = core.poisInStates(scope);
     state.origin = (pool.find(p => p.type === 'city') || pool[0]).id;
   }
   Object.assign(state, FRESH, { preset: '' });
-  if (state.end && scope.length && !scope.includes(POIS[state.end].state)) state.end = '';
+  if (state.end && scope.length && !scope.includes(areaOf(POIS[state.end]))) state.end = '';
   state.selected = core.autoSelect({
     origin: state.origin, activeStates: scope,
     safetyWeight: state.safetyWeight, mixPct: state.mixPct, flexPct: state.flexPct
@@ -417,23 +421,25 @@ const haystack = new Map(Object.values(POIS).map(p => [p.id,
   fold([p.name, p.cn || '', p.town || '', toSimplified(`${p.zh} ${p.town || ''}`), p.latinName, p.localName, ...Object.values(p.i18n || {})].join(' '))]));
 
 // Places whose own name matches come before those that only share a state or country.
-const areaWords = new Map([...new Set(Object.values(POIS).map(p => p.state))].map(code => {
-  const iso = core.countryOf(Object.values(POIS).find(p => p.state === code));
+const areaWords = new Map([...new Set(Object.values(POIS).map(areaOf))].map(code => {
+  const iso = core.countryOf(Object.values(POIS).find(p => areaOf(p) === code));
   const countries = LANG_IDS.map(l => { try { return new Intl.DisplayNames([l], { type: 'region' }).of(iso); } catch { return iso; } });
   return [code, fold([...(STATES[code]?.names || []), ...countries].join(' '))];
 }));
 function findPlaces(q) {
   const all = Object.values(POIS).filter(isShown), named = all.filter(p => haystack.get(p.id).includes(q));
-  return [...named, ...all.filter(p => areaWords.get(p.state).includes(q) && !haystack.get(p.id).includes(q))];
+  return [...named, ...all.filter(p => areaWords.get(areaOf(p)).includes(q) && !haystack.get(p.id).includes(q))];
 }
 function listedPlaces() {
   const q = fold(state.query.trim());
   const states = scopeStates();
-  const pool = q ? findPlaces(q) : state.type === 'campus' ? shownCampuses().filter(p => !states.length || states.includes(p.state)).sort(byRank) : core.poisInStates(states);
+  const pool = q ? findPlaces(q) : state.type === 'campus' ? shownCampuses().filter(p => !states.length || states.includes(areaOf(p))).sort(byRank) : core.poisInStates(states);
   return pool.filter(p => state.type === 'all' || (state.type === 'micro' ? CITY_MICRO[p.id] : p.type === state.type));
 }
 const presetGroup = r => r.id === 'all_global' ? 'ALL' : core.continentOf(POIS[r.origin]);
 
+// "North Island" or "Central" says little among all the countries of a continent.
+const chipName = code => { const p = Object.values(POIS).find(x => x.area === code); return p ? placeLine(p) : stateName(code); };
 function renderPlaces() {
   $('browse').hidden = !!state.query.trim();
   $('regionTabs').innerHTML = GROUPS.map(g => `<button type="button" data-group="${g}" aria-pressed="${g === state.group}">${esc(t('reg' + g))}</button>`).join('');
@@ -441,9 +447,9 @@ function renderPlaces() {
     `<button type="button" data-preset="${r.id}" aria-pressed="${r.id === state.preset}">${esc(presetName(r).replace(/\s*[（(]\d+ 站[)）]/, '').replace(/ (\d+) 站[)）]/, ')'))}<small>${core.presetStops(r).length}</small></button>`).join('');
   const counts = {};
   const inGroup = statesOfGroup(state.group);
-  (state.type === 'campus' ? shownCampuses().filter(p => !inGroup.length || inGroup.includes(p.state)) : core.poisInStates(inGroup)).forEach(p => { counts[p.state] = (counts[p.state] || 0) + 1; });
+  (state.type === 'campus' ? shownCampuses().filter(p => !inGroup.length || inGroup.includes(areaOf(p))) : core.poisInStates(inGroup)).forEach(p => { counts[areaOf(p)] = (counts[areaOf(p)] || 0) + 1; });
   $('stateList').innerHTML = Object.keys(counts).map(s =>
-    `<button type="button" data-state="${s}" aria-pressed="${state.states.includes(s)}">${esc(stateName(s))}<small>${counts[s]}</small></button>`).join('');
+    `<button type="button" data-state="${s}" aria-pressed="${state.states.includes(s)}">${esc(chipName(s))}<small>${counts[s]}</small></button>`).join('');
   $('clearFilter').hidden = !state.states.length;
   $('typeFilter').innerHTML = [['all', 'typeAll'], ['city', 'typeCity'], ['park', 'typePark'], ['micro', 'typeMicro'], ...(showsCampuses() ? [['campus', 'typeCampus']] : [])].map(([v, k]) =>
     `<button type="button" data-type="${v}" aria-pressed="${v === state.type}">${esc(t(k))}</button>`).join('');
@@ -471,7 +477,7 @@ function applyPreset(id) {
   const r = core.REGION_PRESETS.find(x => x.id === id);
   keepRoute();
   state.preset = id;
-  state.states = [...r.states];
+  state.states = areasOf(r.states);
   state.group = presetGroup(r);
   Object.assign(state, FRESH, { origin: r.origin, end: '' });
   state.selected = core.presetStops(r);
@@ -539,7 +545,7 @@ function chooseEnd(id) {
 }
 function tripNear(id) {
   const pool = core.nearbyIds(id);
-  return { states: [...new Set([id, ...pool].map(x => POIS[x].state))], selected: pool.length <= 8 ? [id, ...pool] // few enough to visit them all
+  return { states: [...new Set([id, ...pool].map(x => areaOf(POIS[x])))], selected: pool.length <= 8 ? [id, ...pool] // few enough to visit them all
     : core.autoSelect({ origin: id, pool, safetyWeight: state.safetyWeight, mixPct: state.mixPct, flexPct: state.flexPct }) };
 }
 function startNear(id) {
@@ -573,7 +579,7 @@ function renderOrigin() {
     return;
   }
   const inGroup = {};
-  core.poisInStates(statesOfGroup(group)).forEach(p => (inGroup[p.state] ||= []).push(p));
+  core.poisInStates(statesOfGroup(group)).forEach(p => (inGroup[areaOf(p)] ||= []).push(p));
   if (area) {
     const latin = p => nameOf(p) === p.latinName ? '' : p.latinName;
     $('originBody').innerHTML = [['city', 'typeCity'], ['park', 'typePark']].map(([type, label]) => {
@@ -586,19 +592,22 @@ function renderOrigin() {
   const sections = {};
   Object.keys(inGroup).forEach(s => {
     const iso = core.countryOf(inGroup[s][0]);
-    (sections[group !== 'NA' ? '' : iso === 'US' ? t('area' + STATES[s].area) : countryName(iso)] ||= []).push(s);
+    (sections[group !== 'NA' && !inGroup[s][0].area ? '' : iso === 'US' ? t('area' + STATES[s].area) : countryName(iso)] ||= []).push(s);
   });
-  const rank = title => ['areaW', 'areaM', 'areaS', 'areaN'].findIndex(k => t(k) === title) + 1 || 9;
+  const rank = title => ['areaW', 'areaM', 'areaS', 'areaN'].findIndex(k => t(k) === title) + 1 || (title ? 9 : 0);
+  // Regions keep the order of the file, which goes across the country; the country with the most places comes first.
+  const regions = Object.keys(STATES), inOrder = s => inGroup[s][0].area ? regions.indexOf(s) : 0;
+  const size = title => sections[title].reduce((n, s) => n + inGroup[s].length, 0);
   const tile = s => {
-    const list = inGroup[s], only = list.length === 1 && list[0], here = now && s === POIS[now].state;
+    const list = inGroup[s], only = list.length === 1 && list[0], here = now && s === areaOf(POIS[now]);
     return `<button type="button" ${only ? `data-origin="${only.id}"` : `data-area="${s}"`}${here ? ' aria-current="true"' : ''}><b>${esc(stateName(s))}</b><small>${esc(only ? nameOf(only) : t('placesN', { n: list.length }))}</small></button>`;
   };
   const isStart = pick.title === 'originTitle';
   const quick = isStart ? state.recent.filter(id => POIS[id]) : !pickerStart() ? [] : core.nearbyIds(pickerStart()).filter(id => POIS[id].type === 'city').slice(0, 8);
   $('originBody').innerHTML = (pick.none ? `<button type="button" class="wide none" data-origin=""${now ? '' : ' aria-current="true"'}>${esc(t(pick.none))}</button>` : '') +
     (quick.length ? `<h3>${esc(t(isStart ? 'recentStarts' : 'nearStart'))}</h3><div class="chips small">${quick.map(id => `<button type="button" data-origin="${id}">${esc(nameOf(POIS[id]))}</button>`).join('')}</div>` : '') +
-    Object.keys(sections).sort((a, b) => rank(a) - rank(b)).map(title =>
-      `${title ? `<h3>${esc(title)}</h3>` : ''}<div class="tiles">${sections[title].sort((a, b) => byName(stateName(a), stateName(b))).map(tile).join('')}</div>`).join('');
+    Object.keys(sections).sort((a, b) => rank(a) - rank(b) || size(b) - size(a)).map(title =>
+      `${title ? `<h3>${esc(title)}</h3>` : ''}<div class="tiles">${sections[title].sort((a, b) => inOrder(a) - inOrder(b) || byName(stateName(a), stateName(b))).map(tile).join('')}</div>`).join('');
 }
 
 // ===================================================================== plan by days and distance
@@ -695,7 +704,7 @@ function applyPlan() {
 }
 
 function takePlan(r) {
-  Object.assign(state, { selected: [state.origin, ...r.stops], reverse: !!r.reverse, group: core.continentOf(POIS[state.origin]), states: [...new Set(r.route.map(id => POIS[id].state))] });
+  Object.assign(state, { selected: [state.origin, ...r.stops], reverse: !!r.reverse, group: core.continentOf(POIS[state.origin]), states: [...new Set(r.route.map(id => areaOf(POIS[id])))] });
 }
 // Stops the planner picked are picked again when a preference changes, for the same number of days.
 function repick() {
@@ -745,7 +754,7 @@ function reopenRoute(i) {
   if (r.origin !== state.origin) rememberStart(r.origin);
   for (const k of ROUTE_KEYS) if (typeof r[k] === typeof DEFAULTS[k]) state[k] = r[k];
   if (state.startDate < today()) state.startDate = '';
-  Object.assign(state, { preset: '', group: core.continentOf(POIS[r.origin]), states: [...new Set([r.origin, ...r.selected, r.end].filter(Boolean).map(id => POIS[id].state))] });
+  Object.assign(state, { preset: '', group: core.continentOf(POIS[r.origin]), states: [...new Set([r.origin, ...r.selected, r.end].filter(Boolean).map(id => areaOf(POIS[id])))] });
   if (state.card) closeCard();
   showTab('trip');
   tripChanged({ fit: true });
@@ -842,6 +851,13 @@ function factsHtml(x) {
     <div class="cut"><h3>${esc(t('cutoff'))}</h3><p>${esc(content(x.cutoff))}</p></div>
     <h3>${esc(t('booking'))}</h3><p>${esc(content(x.reserve))}</p>
     <p><a href="${esc(x.resUrl)}" target="_blank" rel="noopener">${esc(t('officialSite'))}</a></p>`;
+}
+// A foreign licence is worth something different in every country of East Asia.
+function licenceHtml(p) {
+  const n = LICENCE_NOTES[core.countryOf(p)];
+  if (!n) return '';
+  const s = n.text[LANG_COL[state.lang]];
+  return `<h3>${esc(t('licence'))}</h3><p>${esc(content(s))}</p><p>${outLink(n.url, n.site)}</p>`;
 }
 const OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
 // Added places were located with OpenStreetMap, whose licence asks for a credit.
@@ -1161,7 +1177,7 @@ function poiCard(id) {
   let body = notice ? `<div class="cut"><h3>${esc(t('notice'))}</h3><p>${esc(content(notice.text))}</p>${sourceHtml(notice)}</div>` : '';
   body += `<p>${esc(content(p.summary))}</p>${stayHtml(DATA.STAYS.stops[id], id)}${sightsHtml(id)}${weatherHtml(id)}${passHtml(id)}${parkHtml(id)}`;
   body += `<h3>${esc(t('truth'))}</h3><p><b>${esc(content(noEmoji(p.truth.badge)))}</b><br>${esc(content(p.truth.fact))}</p>${p.estimated ? `<p class="hint">${esc(t('safetyGuessNote'))}</p>` : ''}`;
-  body += factsHtml(p);
+  body += factsHtml(p) + licenceHtml(p);
   if (micro) {
     body += `<div class="row-between"><h3>${esc(t('zonesTitle'))}</h3><button type="button" class="link" data-card="fly">${esc(t('viewZones'))}</button></div>
       <ul class="zones">${micro.zones.map(z => `<li class="t-${z.tier}"><div><span>${esc(content(z.name))}</span><span>${z.score} ${esc(z.grade)}</span></div>${esc(content(z.note))}<small>${zoneTip(z)}</small>${sourceHtml(z)}</li>`).join('')}</ul>

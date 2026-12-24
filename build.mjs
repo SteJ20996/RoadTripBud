@@ -1,6 +1,6 @@
 // Assembles src/, data/ and vendor/ into one self-contained HTML file: node build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
-import { addStops, addCampuses, addSights } from './tools/add_stops.mjs';
+import { addStops, addAreas, addCampuses, addSights } from './tools/add_stops.mjs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const b64 = p => readFileSync(new URL(p, import.meta.url)).toString('base64');
 
@@ -18,6 +18,7 @@ for (const [id, city] of Object.entries(more.cities)) {
   if (city.notice) (data.NOTICES ||= {})[id] = city.notice;
 }
 addStops(data, JSON.parse(read('data/east_parks.json')));
+addStops(data, JSON.parse(read('data/world_stops.json')));
 addSights(data, JSON.parse(read('data/city_sights.json')));
 
 // Two original texts name the project's internal code or a map standard; visitors get plain words.
@@ -70,6 +71,8 @@ const states = Object.fromEntries(read('data/states.txt').trim().split('\n').fil
   const [code, area, ...labels] = l.split('|');
   return [code, { area, names: labels }];
 }));
+
+Object.assign(states, addAreas(data, rows('data/areas.txt')));
 
 const font = (file, range) => `@font-face{font-family:Overpass;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,${b64(`vendor/overpass/${file}`)}) format("woff2");unicode-range:${range}}`;
 // U+00B7 is left to the system font: Overpass draws the middle dot too small for Korean text.

@@ -314,6 +314,126 @@
    "price": "US$120（外州車）／US$50（本州車）",
    "covers": "一輛車進入印第安納各州立公園；不能用在隔壁的國家公園。",
    "url": "https://www.in.gov/dnr/state-parks/rates-and-fees/entrance-fees/"
+  },
+  "EnglishHeritageOverseasVisit": {
+   "name": "English Heritage 海外旅客通行證 Overseas Visitor Pass",
+   "price": "成人 9 日 £58、16 日 £69（2026/3/25–2027/3/16）",
+   "covers": "英格蘭 English Heritage 古蹟，含約克 Clifford's Tower，不含大教堂",
+   "url": "https://www.english-heritage.org.uk/visit/overseas-visitors/"
+  },
+  "NationalTrustExplorerPass": {
+   "name": "National Trust Explorer Pass",
+   "price": "成人 4 日 £36、8 日 £48、14 日 £63",
+   "covers": "英格蘭、威爾斯、北愛多數 National Trust 景點門票與停車，約 50 處除外",
+   "url": "https://www.nationaltrust.org.uk/membership/explorer-pass"
+  },
+  "CadwExplorerPass": {
+   "name": "Cadw Explorer Pass",
+   "price": "成人 3 日 £28、7 日 £42（2026/4/1 起）",
+   "covers": "卡那封、康威、哈萊克等 Cadw 古蹟，7 日內任選 3 日或 14 日內任選 7 日",
+   "url": "https://cadw.gov.wales/visit/places-to-visit/admissions/explorer-pass-3-7-day"
+  },
+  "HistoricScotlandExplorerPass": {
+   "name": "Historic Scotland Explorer Pass",
+   "price": "成人 14 日 £48（4–10 月）、£38（冬季）",
+   "covers": "蘇格蘭歷史環境局古蹟，含厄克特城堡與喬治堡；不含卡洛登",
+   "url": "https://www.historicenvironment.scot/visit/membership-and-passes/explorer-pass/"
+  },
+  "BrusselsCard": {
+   "name": "Brussels Card",
+   "price": "41／53／59歐元（24／48／72小時）",
+   "covers": "市內40多座博物館免費；原子球塔與大眾運輸要加價",
+   "url": "https://shop.brusselscard.be/en"
+  },
+  "MuseaBruggeCard": {
+   "name": "Musea Brugge Card",
+   "price": "33歐元（2026年，18–25歲25歐元）",
+   "covers": "72小時內布魯日市立博物館各館一次；根特另有CityCard Gent",
+   "url": "https://www.museabrugge.be/en/tickets/museabruggecard"
+  },
+  "Luxembourgcard": {
+   "name": "LuxembourgCard",
+   "price": "14／22／31歐元（1／2／3天）",
+   "covers": "全國60多處博物館與景點免費；多日卡不必連續使用",
+   "url": "https://guichet.public.lu/en/citoyens/loisirs/culture/activites-culturelles-lux/luxembourg-card.html"
+  },
+  "Schwarzwaldcard": {
+   "name": "SchwarzwaldCard",
+   "price": "成人51歐元、兒童35歐元（到2027/10）",
+   "covers": "自選3天，合作景點各免費一次；連續住宿者另有KONUS卡可免費搭車",
+   "url": "https://www.schwarzwald-tourismus.info/planen-buchen/schwarzwaldcard/klassische-schwarzwaldcard"
+  },
+  "SalzburgCard": {
+   "name": "Salzburg Card",
+   "price": "旺季38／45／49歐元（24／48／72小時，2026年）",
+   "covers": "市內景點各免費一次，含要塞與海爾布倫宮，大眾運輸免費",
+   "url": "https://salzburg.info/en/hotels-offers/salzburg-card/prices"
+  },
+  "InnsbruckCard": {
+   "name": "Innsbruck Card",
+   "price": "48小時79歐元，2027/5/1起91歐元",
+   "covers": "22處博物館與景點免費，指定纜車上下各一次，含公車與水晶世界接駁車",
+   "url": "https://www.oebb.at/en/tickets-kundenkarten/freizeit-urlaub/oebb-plus/tirol/innsbruck-card-neu"
+  },
+  "SwissTravelPass": {
+   "name": "Swiss Travel Pass",
+   "price": "3日二等254瑞郎（2026/27）",
+   "covers": "全國火車、公車、遊船與500多座博物館；瑞吉山、施坦澤峰全免",
+   "url": "https://www.sbb.ch/en/offers/buy-swiss-travel-pass"
+  },
+  "": {
+   "name": "龐貝考古公園年票",
+   "price": "45 歐元",
+   "covers": "龐貝、奧普隆蒂斯、斯塔比亞、博斯科雷亞萊各遺址與接駁車，一年有效",
+   "url": "https://pompeiisites.org/en/visiting-info/timetables-and-tickets/"
+  },
+  "eskKrumlovCard": {
+   "name": "Český Krumlov Card",
+   "price": "490克朗",
+   "covers": "城堡博物館與塔樓、地區博物館、賽德爾照相館、席勒藝術中心、修道院各一次，12個月內有效；不含城堡導覽",
+   "url": "https://www.ckrumlov.info/en/frequently-asked-questions-faq/"
+  },
+  "NswMultiParkPass": {
+   "name": "NSW Multi Park Pass",
+   "price": "65澳元／年，115澳元／兩年",
+   "covers": "新南威爾斯州收費國家公園，科修斯科除外",
+   "url": "https://www.nationalparks.nsw.gov.au/passes-and-fees/annual-passes"
+  },
+  "BoodereeAnnualPass": {
+   "name": "Booderee Annual Pass",
+   "price": "80澳元／年，110澳元／兩年",
+   "covers": "布德里國家公園一輛車，期間內不限次進出",
+   "url": "https://parksaustralia.gov.au/booderee/plan/park-passes"
+  },
+  "KGariAndCooloolaVehicleAcces": {
+   "name": "K'gari and Cooloola Vehicle Access Permit",
+   "price": "1個月內99.25澳元",
+   "covers": "卡加利島加上對岸大沙國家公園庫盧拉沙灘路段",
+   "url": "https://parks.qld.gov.au/management/managed-areas/recreation/vehicle-permits"
+  },
+  "NtParksVisitorPass": {
+   "name": "NT Parks Visitor Pass",
+   "price": "成人1日10、3日20、2週30、1個月45澳元",
+   "covers": "北領地各州立公園；不含卡卡杜與烏魯魯",
+   "url": "https://nt.gov.au/parks/park-pass"
+  },
+  "WaHolidayParkPass": {
+   "name": "WA Holiday Park Pass",
+   "price": "5日32、14日52、4週72澳元",
+   "covers": "西澳收費國家公園；不含猴子米亞",
+   "url": "https://shop.dbca.wa.gov.au/products/holiday-pass"
+  },
+  "TasmaniaParksHolidayPass": {
+   "name": "Tasmania Parks Holiday Pass",
+   "price": "每車98.35澳元，最長兩個月",
+   "covers": "塔斯馬尼亞所有國家公園",
+   "url": "https://parks.tas.gov.au/explore-our-parks/know-before-you-go/park-passes-and-entry-fees"
+  },
+  "DocGeneralParkingPermit": {
+   "name": "DOC general parking permit",
+   "price": "NZ$60",
+   "covers": "一輛車在單一停車場一年內不限次（薄餅岩、法蘭士約瑟夫等擇一）",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/"
   }
  },
  "stops": {
@@ -1668,6 +1788,646 @@
    "note": "每車 10 美元，5 月中到 10 月中日出到日落收；接駁車另計",
    "url": "https://parks.ny.gov/visit/state-parks/watkins-glen-state-park",
    "title": "Watkins Glen State Park (NYS Parks)"
+  },
+  "york": {
+   "passes": [
+    "EnglishHeritageOverseasVisit"
+   ],
+   "note": "約克大教堂成人 £20、含中央塔 £26，票一年內有效（2026 年 12 月官網）",
+   "url": "https://yorkminster.org/visit/plan-your-visit/",
+   "title": "York Minster: Plan your visit"
+  },
+  "bath": {
+   "note": "羅馬浴場成人平日 £26.50、週末 £29（2026/12/19–24 線上價，依日期變動）",
+   "url": "https://www.romanbaths.co.uk/tickets",
+   "title": "The Roman Baths: Tickets"
+  },
+  "lakedistrict": {
+   "passes": [
+    "NationalTrustExplorerPass"
+   ],
+   "note": "國家公園本身未見入園費；停車與各故居分別收費，丘頂成人 £17（2026 年 12 月官網）",
+   "url": "https://www.nationaltrust.org.uk/visit/lake-district/hill-top",
+   "title": "National Trust: Hill Top"
+  },
+  "snowdonia": {
+   "passes": [
+    "CadwExplorerPass"
+   ],
+   "note": "卡那封城堡成人 £14.90（至 2027/3/31）；登山火車柴油車山頂來回 £46–50（2027）",
+   "url": "https://cadw.gov.wales/visit/places-to-visit/caernarfon-castle",
+   "title": "Cadw: Caernarfon Castle"
+  },
+  "cornwall": {
+   "note": "泰特聖艾夫斯成人 £14、18 歲以下免費（2026 年 12 月官網）；赫普沃斯雕塑園另購票",
+   "url": "https://www.tate.org.uk/visit/tate-st-ives",
+   "title": "Tate St Ives: Visit"
+  },
+  "glencoe": {
+   "note": "格倫科遊客中心免費入場，停車每車 £4（蘇格蘭國家信託會員免費）",
+   "url": "https://www.nts.org.uk/visit/places/glencoe/planning-your-visit",
+   "title": "National Trust for Scotland: Glencoe, planning your visit"
+  },
+  "inverness": {
+   "passes": [
+    "HistoricScotlandExplorerPass"
+   ],
+   "note": "厄克特城堡成人線上 £14、現場 £16；卡洛登遊客中心 £12.50、停車 £5（2026 年 12 月）",
+   "url": "https://www.historicenvironment.scot/visit/all/urquhart-castle/plan-your-visit/",
+   "title": "Historic Environment Scotland: Urquhart Castle, plan your visit"
+  },
+  "giantscauseway": {
+   "passes": [
+    "NationalTrustExplorerPass"
+   ],
+   "note": "步行免費；遊客體驗票成人 £15、孩童 £7.50，含停車（2026 年 12 月官網）",
+   "url": "https://www.nationaltrust.org.uk/visit/northern-ireland/giants-causeway",
+   "title": "National Trust: Giant's Causeway"
+  },
+  "cliffsofmoher": {
+   "note": "現場成人 €15、學生與長者 €12、家庭 €30，未滿 12 歲免費；線上較便宜（2026 年 12 月）",
+   "url": "https://www.cliffsofmoher.ie/book-online/",
+   "title": "Cliffs of Moher: Book online"
+  },
+  "kerry": {
+   "note": "國家公園與停車免費；莫克羅斯宅邸 €9、傳統農場 €11、聯票 €18（2026）",
+   "url": "https://www.muckross-house.ie/plan-your-visit/",
+   "title": "Muckross House: Plan your visit"
+  },
+  "loire": {
+   "note": "香波堡非歐洲經濟區訪客 €31、區內 €21（2026 年底前）；各城堡分開售票",
+   "url": "https://www.chambord.org/en/?p=1333",
+   "title": "Château de Chambord: Opening hours & rates"
+  },
+  "bordeaux": {
+   "note": "比拉沙丘免費；旺季停車轎車 €7／4 小時、€9／8 小時、€11／12 小時（2026）",
+   "url": "https://ladunedupilat.com/en/preparation/tarifs-et-abonnements/",
+   "title": "Dune du Pilat: Tarifs et abonnements"
+  },
+  "strasbourg": {
+   "note": "大教堂免費，平台成人 €10；上柯尼斯堡 €12（2026 年 12 月官網）",
+   "url": "https://www.strasbourg.eu/lieu/-/entity/id/686030/plateforme-de-la-cathedrale-de-strasbourg",
+   "title": "Ville de Strasbourg: Plateforme de la cathédrale"
+  },
+  "carcassonne": {
+   "note": "進城免費；伯爵城堡與城牆成人 €19（4–9 月）、€13（10–3 月），2026 年 12 月官網",
+   "url": "https://www.forteresse-royale-carcassonne.fr/en/visit/practical-information",
+   "title": "Forteresse royale de Carcassonne: Practical information"
+  },
+  "dordogne": {
+   "note": "拉斯科四號成人 €23、5–12 歲 €15、未滿 5 歲免費（2026 年 12 月官網）",
+   "url": "https://www.lascaux.fr/en/horaires-et-tarifs",
+   "title": "Lascaux: Horaires et tarifs"
+  },
+  "brussels": {
+   "passes": [
+    "BrusselsCard"
+   ],
+   "note": "布魯塞爾卡24／48／72小時41／53／59歐元（2026年）；原子球塔另計17歐元",
+   "url": "https://shop.brusselscard.be/en",
+   "title": "Brussels Card"
+  },
+  "bruges": {
+   "passes": [
+    "MuseaBruggeCard"
+   ],
+   "note": "布魯日鐘樓15–16歐元；根特祭壇畫12.5歐元，含AR導覽16歐元",
+   "url": "https://www.museabrugge.be/en/visit/locations/belfort",
+   "title": "Musea Brugge: Belfort"
+  },
+  "luxembourg": {
+   "passes": [
+    "Luxembourgcard"
+   ],
+   "note": "博克砲台成人11歐元（2026年）",
+   "url": "https://www.luxembourg-city.com/en/place/fortification/bock-casemates-lp",
+   "title": "LCTO: Bock Casemates"
+  },
+  "rotterdam": {
+   "note": "小孩堤防成人21歐元、4–12歲9歐元，上網買九折；停車9.75歐元",
+   "url": "https://kinderdijk.nl/en/ticket-information/",
+   "title": "Kinderdijk: ticket information"
+  },
+  "hamburg": {
+   "note": "微縮景觀世界成人22歐元、16歲以下13歐元（2026/12查）",
+   "url": "https://www.miniatur-wunderland.com/visiting/plan-your-visit/admission-fees",
+   "title": "Miniatur Wunderland: admission fees"
+  },
+  "cologne": {
+   "note": "大教堂參觀12歐元（2026/7起）",
+   "url": "https://www.adac.de/news/reise-koelner-dom-eintritt/",
+   "title": "ADAC: Kölner Dom Eintritt"
+  },
+  "rhinevalley": {
+   "note": "河谷免費；馬克斯堡導覽12歐元、優惠8歐元（2026年）",
+   "url": "https://www.marksburg.de/en/visitor-information/",
+   "title": "Marksburg: visitor information"
+  },
+  "blackforest": {
+   "passes": [
+    "Schwarzwaldcard"
+   ],
+   "note": "特里貝格瀑布夏季9歐元、冬季7歐元（2026/27）",
+   "url": "https://www.triberg.de/tourismus-freizeit/tourismus-freizeit/natur-erlebnis/deutschlands-hoechste-wasserfaelle",
+   "title": "Triberg: Wasserfälle"
+  },
+  "dresden": {
+   "note": "歷史綠穹館14歐元；柯尼希施泰因要塞17歐元（2027年）",
+   "url": "https://www.festung-koenigstein.de/index.php/en/opening-hours-admission-fees.html",
+   "title": "Festung Königstein: admission fees"
+  },
+  "berchtesgaden": {
+   "note": "遊船來回聖巴爾多祿茂23.4歐元，6–17歲半價（2026年起）",
+   "url": "https://www.seenschifffahrt.de/fileadmin/user_upload/Preislisten/KS_Fahrpreise.pdf",
+   "title": "Schifffahrt Königssee: prices (PDF)"
+  },
+  "salzburg": {
+   "passes": [
+    "SalzburgCard"
+   ],
+   "note": "要塞含纜車的基本票14.5歐元起（網站現價）",
+   "url": "https://www.festung-hohensalzburg.at/en/your-visit/tickets",
+   "title": "Festung Hohensalzburg: tickets"
+  },
+  "grossglockner": {
+   "note": "小客車一日48歐元、電動車42歐元、機車38歐元（2027年）",
+   "url": "https://www.grossglockner.at/en/for-your-visit/prices-opening-times",
+   "title": "Grossglockner: prices & opening times"
+  },
+  "innsbruck": {
+   "passes": [
+    "InnsbruckCard"
+   ],
+   "note": "安布拉斯城堡現場18歐元、線上16歐元",
+   "url": "https://www.schlossambras-innsbruck.at/en/visit-tickets",
+   "title": "Schloss Ambras: tickets"
+  },
+  "lucerne": {
+   "passes": [
+    "SwissTravelPass"
+   ],
+   "note": "瑞吉山一日券84瑞郎（2026年），持 Swiss Travel Pass 免費",
+   "url": "https://www.rigi.ch/en/inform/prices/discounts-for-individuals",
+   "title": "Rigi: discounts for individuals"
+  },
+  "geneva": {
+   "note": "西庸城堡18瑞郎（2027年）；萬國宮導覽25瑞郎",
+   "url": "https://www.chillon.ch/en/visit/",
+   "title": "Château de Chillon: visit"
+  },
+  "naples": {
+   "passes": [
+    ""
+   ],
+   "note": "2027/1/1 起龐貝單一票 26 歐元，30 天內周邊各遺址可各進一次",
+   "url": "https://pompeiisites.org/en/visiting-info/timetables-and-tickets/",
+   "title": "Pompeii Sites: Timetables and tickets"
+  },
+  "palermo": {
+   "note": "帕拉提那禮拜堂 15.5 歐元，含王宮房間 19 歐元（2025/11 市府公告）",
+   "url": "https://turismo.comune.palermo.it/js/server/uploads/new/_17112025093804.pdf",
+   "title": "Comune di Palermo: Orari dei principali luoghi di interesse（2025/11）"
+  },
+  "etna": {
+   "note": "纜車來回到 2,500 公尺 54 歐元（官網 2026/12 標價）",
+   "url": "https://www.funiviaetna.com/2500m/",
+   "title": "Funivia dell'Etna: 2,500 m"
+  },
+  "bilbao": {
+   "note": "古根漢全票 15 歐元，含語音導覽；18 歲以下免費（官網 2026/12）",
+   "url": "https://www.guggenheim-bilbao.eus/en/hours-and-admission",
+   "title": "Guggenheim Museum Bilbao: Hours and admission"
+  },
+  "ronda": {
+   "note": "市立聯票 12 歐元，含新橋展示館、阿拉伯浴場、蒙德拉貢宮（2025 價）",
+   "url": "https://turismoderonda.es/static/files/descargables/bono_municipal.pdf",
+   "title": "Turismo de Ronda: Bono Municipal"
+  },
+  "cordoba_es": {
+   "note": "清真寺主教座堂全票 15 歐元，10–14 歲 8 歐元（官網 2026/12）",
+   "url": "https://www.mezquita-catedraldecordoba.es/en/organiza-la-visita/entradas-y-horarios/mezquita-catedral/",
+   "title": "Mezquita-Catedral de Córdoba: tickets"
+  },
+  "ceskykrumlov": {
+   "passes": [
+    "eskKrumlovCard"
+   ],
+   "note": "城堡導覽路線I全票300克朗、6–17歲90克朗（2027年季）",
+   "url": "https://zamek-ceskykrumlov.cz/en/visitors-information/tours/1064-tour-route-i-of-cesky-krumlov-castle",
+   "title": "Tour Route I of Český Krumlov Castle"
+  },
+  "gdansk": {
+   "note": "馬爾堡城堡：全程路線80茲羅提，外圍路線35茲羅提（2026–27冬季）",
+   "url": "https://zamek.malbork.pl/en/home/visit/tickets/",
+   "title": "Tickets, Malbork Castle Museum"
+  },
+  "transylvania": {
+   "note": "布朗城堡全票100列伊，5–17歲40列伊（2026年底價，2027年可能調整）",
+   "url": "https://www.bran-castle.com/",
+   "title": "Visiting hours and tickets, Bran Castle"
+  },
+  "bucharest": {
+   "note": "國會宮全票85列伊（官網價目，2026年查）",
+   "url": "https://cic.cdep.ro//programe-si-tarife-de-vizitare.php?l=en",
+   "title": "Programmes and tariffs, Palace of the Parliament"
+  },
+  "meteora": {
+   "note": "每座修道院各收5歐元，現金（2026年查）",
+   "url": "https://visitmeteora.travel/monasteries-opening-hours-and-days/",
+   "title": "Monasteries opening hours and days, Visit Meteora"
+  },
+  "nafplio": {
+   "note": "邁錫尼、埃皮達魯斯（含博物館）、帕拉米迪各20歐元（2026年官網）",
+   "url": "https://www.hh.gr/en/?p=2364",
+   "title": "Mycenae, Hellenic Heritage"
+  },
+  "preikestolen": {
+   "note": "步道免費；停車費約 275 克朗（2026）",
+   "url": "https://campercontact.com/en/norway/rogaland/jrpeland/85837/parking-preikestolen",
+   "title": "Parking Preikestolen – Campercontact"
+  },
+  "rovaniemi": {
+   "note": "聖誕老人村免費進入，見聖誕老人也免費；官方照片另收費",
+   "url": "https://santaclausvillage.info/info-and-tips/faq/",
+   "title": "FAQ, Santa Claus Village"
+  },
+  "vilnius": {
+   "note": "特拉凱歷史博物館聯票17歐元（2026年）",
+   "url": "https://trakaimuziejus.lt/en/lankytojams/kainos/",
+   "title": "Prices, Trakai History Museum"
+  },
+  "jokulsarlon": {
+   "note": "區域費：5 人座以下 1,110 克朗、6–9 人座 1,440，當日有效；同日第二區半價",
+   "url": "https://www.vatnajokulsthjodgardur.is/en/communities--businesses/pricelist",
+   "title": "Pricelist – Vatnajökull National Park"
+  },
+  "chengde": {
+   "note": "山莊 130 元（4–10 月）、90 元（11–3 月）；山莊加寺廟四處聯票 260 元，效期各站說法不一（2026）",
+   "url": "https://www.sina.cn/news/article/nikkaai1979413.html",
+   "title": "承德暑期旅遊全攻略（新浪，2026）"
+  },
+  "datong": {
+   "note": "雲岡石窟 120 元（4–10 月）、100 元（11–3 月），當日有效（官網，2026）",
+   "url": "https://www.yungangmeta.cn/dzb/visit_guide.html",
+   "title": "導覽｜雲岡石窟官方網站"
+  },
+  "pingyao": {
+   "note": "古城聯票 125 元，3 天有效，含城牆、縣衙、日昇昌等 22 處，每處限一次",
+   "url": "https://www.travelchinaguide.com/attraction/shanxi/pingyao/index.htm",
+   "title": "Ancient City of Pingyao, Shanxi: Attractions, Things to Do"
+  },
+  "taishan": {
+   "note": "泰山 115 元（4–11 月）、100 元（12–3 月），含岱廟；3 天內可再入園但要重新預約",
+   "url": "https://travel.sina.cn/2026-11-15/detail-iniyupui2154078.d.html",
+   "title": "泰山門票與索道票價（新浪，2026-11）"
+  },
+  "qingdao": {
+   "note": "市區海濱免費；嶗山門票 90 元，觀光車與索道另計（2026）",
+   "url": "https://i.ifeng.com/c/8wqTSE2n1Bc",
+   "title": "嶗山國慶假期出遊全攻略丨先預約再出行"
+  },
+  "luoyang": {
+   "note": "龍門石窟 90 元，實名分時票；持台胞證（次數 01）首次入園免費（官網，2026）",
+   "url": "https://www.lmsk.cn/Pwxx_id_4.html",
+   "title": "票務說明－龍門石窟"
+  },
+  "songshan": {
+   "note": "少林景區 80 元，含塔林、三皇寨、初祖庵與武術表演（2026，攜程標價）",
+   "url": "https://gs.ctrip.com/html5/you/sight/1014/7954.html",
+   "title": "少林景區（攜程）"
+  },
+  "wuhan": {
+   "note": "湖北省博物館免費；黃鶴樓日場 70 元，夜場另購、120 元起（2026）",
+   "url": "https://gs.ctrip.com/html5/you/sight/145/8979.html",
+   "title": "武漢黃鶴樓（攜程）"
+  },
+  "fenghuang": {
+   "note": "進古城免費；九處景點聯票 128 元，3 天有效，夜遊船另計 80 元（2026）",
+   "url": "https://travel.sina.cn/2026-03-24/detail-inhrzivi3776678.d.html",
+   "title": "鳳凰古城旅遊區票務說明（新浪，2026-03）"
+  },
+  "wuyuan": {
+   "note": "各村分開收費；篁嶺門票加索道約 145–165 元（2026，攜程標價）",
+   "url": "https://gs.ctrip.com/html5/you/sight/446/141512.html",
+   "title": "婺源篁嶺景區（攜程）"
+  },
+  "xiamen": {
+   "note": "鼓浪嶼往返船票 35 元；土樓另計：華安二宜樓 60 元、南靖 90 元（2026）",
+   "url": "https://travel.sina.cn/2026-06-18/detail-inicvfcr6521760.d.html",
+   "title": "購買鼓浪嶼船票唯一的官方渠道是什麼？（新浪，2026-06）"
+  },
+  "wuyishan": {
+   "note": "2026 年免門票但要預約；觀光車 1／2／3 日 70／85／95 元，竹筏 130 元",
+   "url": "https://travel.sina.cn/2026-09-29/detail-initmuyi8012292.d.html",
+   "title": "武夷山主景區開放與票務（新浪，2026-09）"
+  },
+  "kunming": {
+   "note": "石林成人 130 元（含大小石林與地質博物館），電瓶車另計 25 元（2026 年查詢）",
+   "url": "https://m.km.bendibao.com/jingdian/kunmingshilin/",
+   "title": "昆明石林風景區：門票與開放時間（昆明本地寶）"
+  },
+  "shangrila": {
+   "note": "普達措門票 68 元加環保車 70 元，共 138 元（2026 年 12 月官網）",
+   "url": "https://www.pdcuo.cn/",
+   "title": "普達措國家公園官網"
+  },
+  "jiuzhaigou": {
+   "note": "淡季門票 80＋車票 80 元；旺季（4/1–11/15）190＋90 元（2026 年）",
+   "url": "https://feng.ifeng.com/c/8xy8RTbenYn",
+   "title": "九寨沟景区发布最新通告（2026–2027 淡季）"
+  },
+  "leshan": {
+   "note": "大佛 80 元、遊船 70 元；峨眉山 160 元，12/15–1/15 為 110 元（2026）",
+   "url": "https://feng.ifeng.com/c/8x3l3xj3JIJ",
+   "title": "10月8日起乐山大佛景区进入冬季运营时间（2026）"
+  },
+  "huangguoshu": {
+   "note": "160 元，12–2 月 150 元；觀光車 50 元，扶梯單程 30 元；門票 10 天內有效",
+   "url": "https://www.guizhou.gov.cn/ztzl/hxxcwf/hgs/lygl/202405/t20240513_84626488.html?isMobile=true",
+   "title": "黄果树旅游攻略（贵州省人民政府）"
+  },
+  "qinghailake": {
+   "note": "2026/9/1 起一票制，平均票價由 58 降為 48 元；11–3 月為淡季",
+   "url": "https://news.qq.com/rain/a/20260828V0AGJ100",
+   "title": "青海湖景区门票改革：2026年9月1日起实行一票制（腾讯新闻）"
+  },
+  "zhangye": {
+   "note": "門票 70 元（2026/1/5 起），觀光車另計；2026/11/11–2027/2/28 門票半價",
+   "url": "https://www.zhangye.gov.cn/fgw/dzdt/tzgg/202507/t20250711_1426087.html",
+   "title": "张掖市发改委：七彩丹霞景区门票价格"
+  },
+  "urumqi": {
+   "note": "天池門票 4–10 月 95 元、11–3 月 45 元（2026 年）；區間車來回 60 元",
+   "url": "https://www.fk.gov.cn/xwzx/jrfk/919643.htm",
+   "title": "天山天池景区2026年门票优惠政策 - 阜康市人民政府"
+  },
+  "kanas": {
+   "note": "冬季（到 2027/4/30）100 元，3 天內可進喀納斯、禾木、白哈巴；車資另計",
+   "url": "https://feng.ifeng.com/c/8x7M2YfpIUR",
+   "title": "10月16日起，喀纳斯景区将进入冬季旅游运营时段（2026）"
+  },
+  "harbin": {
+   "note": "冰雪大世界 2026/12/24 起 328 元（12/23 前為 298 元）",
+   "url": "https://wlt.hlj.gov.cn/wlt/c114254/202612/c00_32005014.shtml",
+   "title": "黑龙江省文旅厅：第28届哈尔滨冰雪大世界开园（2026-12）"
+  },
+  "changbaishan": {
+   "note": "北坡門票 105＋接駁 35＋環保車 85 元，上主峰另加 80 元（2025 年 8 月起）",
+   "url": "https://m.thepaper.cn/newsDetail_forward_31377093",
+   "title": "长白山景区购票服务与帮助（长白山景区官方发布）"
+  },
+  "hakodate": {
+   "note": "函館山纜車大人來回1,800日圓；五稜郭塔1,200日圓，2027年4月1日起1,500日圓",
+   "url": "https://334.co.jp/ropeway/price/",
+   "title": "函館山纜車 營業時間與票價"
+  },
+  "shiretoko": {
+   "note": "五湖高架木道免費；地面步道自行走450日圓，嚮導期約3,000至6,000日圓起；停車場收費",
+   "url": "https://www.goko.go.jp/ground_pathway.html",
+   "title": "知床五湖 地面步道"
+  },
+  "towada": {
+   "note": "湖與溪流免費；遊覽船大人1,760日圓（2026年）",
+   "url": "https://www.toutetsu.co.jp/ship/leaflet/lake_towada_cruise_chinese.pdf",
+   "title": "十和田湖遊覽船2026年時刻與票價"
+  },
+  "sendai": {
+   "note": "瑞巖寺大人1,000日圓（2026年4月調整）；瑞鳳殿570日圓；青葉城跡可自由進入",
+   "url": "https://www.zuiganji.or.jp/guide/",
+   "title": "瑞巖寺 參拜時間與費用"
+  },
+  "nagano": {
+   "note": "野猿公苑大人現場1,000日圓、線上880日圓（2026年12月起）；善光寺內陣券800日圓",
+   "url": "https://jigokudani-yaenkoen.co.jp/guide/",
+   "title": "地獄谷野猿公苑 時間與票價"
+  },
+  "nagoya": {
+   "note": "名古屋城大人1,000日圓、國中以下免費（2026年10月起）",
+   "url": "https://www.nagoyajo.city.nagoya.jp/info/fee/",
+   "title": "名古屋城 門票"
+  },
+  "koyasan": {
+   "passes": [
+    ""
+   ],
+   "note": "金剛峯寺大人1,000日圓，根本大塔與金堂各500日圓；奧之院可自由參拜",
+   "url": "https://www.koyasan.or.jp/kongobuji/charges/",
+   "title": "金剛峯寺 各所費用與時間"
+  },
+  "himeji": {
+   "passes": [
+    ""
+   ],
+   "note": "姬路城大人2,500日圓、未滿18歲免費（2026年3月起）",
+   "url": "https://www.city.himeji.lg.jp/castle/0000007671.html",
+   "title": "姬路城 使用說明"
+  },
+  "takamatsu": {
+   "note": "栗林公園大人500日圓；地中美術館線上平日2,500、假日2,700日圓；新美術館線上1,500日圓",
+   "url": "https://benesse-artsite.jp/art/chichu.html",
+   "title": "地中美術館"
+  },
+  "matsuyama": {
+   "note": "松山城天守大人520日圓，纜車另計；道後溫泉本館神之湯700日圓起",
+   "url": "https://www.matsuyamajo.jp/guide/",
+   "title": "松山城 參觀指南"
+  },
+  "izumo": {
+   "note": "松江城天守大人1,200日圓、中小學生免費（2026年7月起）；足立美術館大人2,500日圓",
+   "url": "https://www.matsue-castle.jp/userguide/index",
+   "title": "松江城 票價與時間"
+  },
+  "aso": {
+   "note": "火山博物館大人1,300日圓；高千穗小船一艘30分鐘4,100日圓起；熊本城800日圓",
+   "url": "https://asomuse.jp/guide/",
+   "title": "阿蘇火山博物館 入館案內"
+  },
+  "beppu": {
+   "passes": [
+    ""
+   ],
+   "note": "別府地獄要買票；共通券買票當天與隔天有效",
+   "url": "https://www.beppu-jigoku.com/fee/index.html",
+   "title": "別府地獄巡禮 營業與票價"
+  },
+  "nagasaki": {
+   "note": "哥拉巴園大人1,300、出島1,100、原爆資料館200日圓；稻佐山纜車來回1,900日圓",
+   "url": "https://glover-garden.jp/guide/",
+   "title": "哥拉巴園 開園時間與門票"
+  },
+  "kagoshima": {
+   "note": "仙巖園大人1,600、中小學與高中生800日圓；櫻島渡輪大人250日圓",
+   "url": "https://www.kagoshima-yokanavi.jp/spot/10006",
+   "title": "仙巖園（鹿兒島市觀光導覽）"
+  },
+  "gangneung": {
+   "note": "烏竹軒大人3,000、青少年2,000、兒童1,000韓元",
+   "url": "https://www.ktriptips.com/kor/culture/129784",
+   "title": "江陵市烏竹軒與市立博物館（K-Trip Tips）"
+  },
+  "andong": {
+   "note": "河回村大人5,000、青少年2,500、小學生1,500韓元；停車與接駁車免費",
+   "url": "https://www.tourandong.com/public/sub5/sub2.cshtml",
+   "title": "安東觀光 門票與停車費（安東市）"
+  },
+  "suncheon": {
+   "note": "大人10,000、青少年7,000、兒童5,000韓元，當天濕地和國家庭園都能進",
+   "url": "https://scbay.suncheon.go.kr/wetland/information/0002/0001/",
+   "title": "順天灣濕地 門票（官網）"
+  },
+  "yilan": {
+   "note": "太平山全票：平日 150、假日 200 元",
+   "url": "https://tps.forest.gov.tw/TPSWeb/wSite/ct?xItem=2996&ctNode=229&mp=1",
+   "title": "太平山國家森林遊樂區 – 收費標準"
+  },
+  "alishan": {
+   "note": "門票 300 元，本國籍 200 元；小型車停車 100 元",
+   "url": "https://recreation.forest.gov.tw/Forest/RA?typ=0&typ_id=0500001",
+   "title": "阿里山國家森林遊樂區 – 收費標準"
+  },
+  "bluemountains": {
+   "passes": [
+    "NswMultiParkPass"
+   ],
+   "note": "只有格倫布魯克區收費，每車每日8澳元（官網2026年12月）；黑石一帶不收",
+   "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/visitor-info",
+   "title": "NSW National Parks: Blue Mountains visitor info"
+  },
+  "jervisbay": {
+   "passes": [
+    "BoodereeAnnualPass"
+   ],
+   "note": "布德里每車20澳元／日（官網2026年12月）；步行與自行車免費",
+   "url": "https://parksaustralia.gov.au/booderee/plan/park-passes",
+   "title": "Booderee National Park: park passes"
+  },
+  "snowymountains": {
+   "passes": [
+    "NswMultiParkPass"
+   ],
+   "note": "每車24小時：6月到10月長週末29澳元，其餘17澳元（官網2026年12月）",
+   "url": "https://www.nationalparks.nsw.gov.au/passes-and-fees/fee-collecting-parks",
+   "title": "NSW National Parks: fee-collecting parks"
+  },
+  "kgari": {
+   "passes": [
+    "KGariAndCooloolaVehicleAcces"
+   ],
+   "note": "車輛通行證：1個月內61.80澳元、一年311澳元（2026年）",
+   "url": "https://parks.qld.gov.au/management/managed-areas/recreation/vehicle-permits",
+   "title": "Queensland Parks: vehicle access permits"
+  },
+  "daintree": {
+   "note": "戴恩樹河渡輪小客車來回約57澳元（2026年7月–2027年6月）",
+   "url": "https://www.newsport.com.au/2026/april/daintree-ferry-price-set-for-new-high-with-costs-of-gravesites-dump-fees-and-dog-regos-also-revealed",
+   "title": "Newsport: Daintree ferry price 2026–27"
+  },
+  "darwin": {
+   "passes": [
+    "NtParksVisitorPass"
+   ],
+   "note": "利奇菲爾德要北領地公園證：成人1日10、3日20澳元（官網2026年12月）",
+   "url": "https://nt.gov.au/parks/park-pass",
+   "title": "NT Government: Parks Pass"
+  },
+  "kakadu": {
+   "note": "7日證：11/1–5/14成人25、5/15–10/31成人40澳元（2026年官網）；北領地公園證不適用",
+   "url": "https://parksaustralia.gov.au/kakadu/plan/passes",
+   "title": "Parks Australia: Kakadu passes"
+  },
+  "alicesprings": {
+   "passes": [
+    "NtParksVisitorPass"
+   ],
+   "note": "西麥克唐奈山脈各峽谷要公園證：成人1日10、3日20澳元（官網2026年12月）",
+   "url": "https://nt.gov.au/parks/park-pass",
+   "title": "NT Government: Parks Pass"
+  },
+  "kingscanyon": {
+   "passes": [
+    "NtParksVisitorPass"
+   ],
+   "note": "要北領地公園證：成人1日10、3日20澳元，只在網上賣（官網2026年12月）",
+   "url": "https://nt.gov.au/parks/park-pass",
+   "title": "NT Government: Parks Pass"
+  },
+  "cooberpedy": {
+   "note": "Kanku-Breakaways每車13.50澳元，優待11.20澳元（官網2026年12月）",
+   "url": "https://www.parks.sa.gov.au/parks/kanku-breakaways-conservation-park",
+   "title": "SA National Parks: Kanku-Breakaways"
+  },
+  "flinders": {
+   "note": "每車14.40澳元（官網2026年12月）",
+   "url": "https://www.parks.sa.gov.au/parks/ikara-flinders-ranges-national-park",
+   "title": "SA National Parks: Ikara-Flinders Ranges"
+  },
+  "esperance": {
+   "passes": [
+    "WaHolidayParkPass"
+   ],
+   "note": "大帝角國家公園每車每日18澳元，同日可進多座公園（官網2026年8月）",
+   "url": "https://exploreparks.dbca.wa.gov.au/park-entry-fees",
+   "title": "Explore Parks WA: park entry fees"
+  },
+  "albany_au": {
+   "passes": [
+    "WaHolidayParkPass"
+   ],
+   "note": "托恩迪拉普與波隆古魯普國家公園每車每日18澳元，同日可進多座公園（官網2026年8月）",
+   "url": "https://exploreparks.dbca.wa.gov.au/park-entry-fees",
+   "title": "Explore Parks WA: park entry fees"
+  },
+  "kalbarri": {
+   "passes": [
+    "WaHolidayParkPass"
+   ],
+   "note": "每車每日18澳元，同日可進多座公園（官網2026年8月）",
+   "url": "https://exploreparks.dbca.wa.gov.au/park-entry-fees",
+   "title": "Explore Parks WA: park entry fees"
+  },
+  "sharkbay": {
+   "note": "猴子米亞每人每日15、兒童5、家庭35澳元，西澳公園通行證不適用（官網2026年）",
+   "url": "https://exploreparks.dbca.wa.gov.au/attraction-fees",
+   "title": "Explore Parks WA: attraction fees"
+  },
+  "karijini": {
+   "passes": [
+    "WaHolidayParkPass"
+   ],
+   "note": "每車每日18澳元，同日可進多座公園（官網2026年8月）",
+   "url": "https://exploreparks.dbca.wa.gov.au/park-entry-fees",
+   "title": "Explore Parks WA: park entry fees"
+  },
+  "freycinet": {
+   "passes": [
+    "TasmaniaParksHolidayPass"
+   ],
+   "note": "每車24小時49.15、最長兩個月98.35澳元，最多8人（官網2026年）",
+   "url": "https://parks.tas.gov.au/explore-our-parks/know-before-you-go/park-passes-and-entry-fees",
+   "title": "Parks Tasmania: park passes and entry fees"
+  },
+  "bayofislands": {
+   "note": "懷唐伊園區外國成人 78、13–17 歲 39 紐元，12 歲以下免費（2026/10–2027/9）",
+   "url": "https://www.waitangi.org.nz/book/waitangi-admissions",
+   "title": "Waitangi Treaty Grounds – Admission"
+  },
+  "waitomo": {
+   "note": "螢火蟲洞成人 85、兒童 39、二大二小 217 紐元（2026/12 官網價）",
+   "url": "https://www.waitomo.com/glowworms-and-caves/waitomo-glowworm-caves",
+   "title": "Waitomo Glowworm Caves – Discover Waitomo"
+  },
+  "punakaiki": {
+   "passes": [
+    "DocGeneralParkingPermit"
+   ],
+   "note": "步道免費，停車每 30 分 2.5 紐元、全日 20 紐元，10 分鐘內免費",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/",
+   "title": "Paid car parks – DOC"
+  },
+  "franzjosef": {
+   "note": "步道免費，停車每 30 分 2.5 紐元、全日 20 紐元，10 分鐘內免費",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/",
+   "title": "Paid car parks – DOC"
   }
  }
 }

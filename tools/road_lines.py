@@ -265,16 +265,23 @@ def corridor_line(net, c):
         named.add((kind if kind in ('I', 'US') else 'S', number))
     named |= {('S', n) for n in re.findall(r'(?:Hwy|Highway|Route|Ruta|Cuota|National|[AEGMSN])[ -]?(\d+)', c['hwy'])}
     on = np.array([bool(named & i[2]) for i in net.info])
-    cost = net.miles / net.speed * (1 + np.minimum(np.maximum(away - 3, 0) / 8, 6)) * np.where(on, 0.45, 1)
-    _, before = dijkstra(net.graph(cost), directed=False, indices=net.door[a], return_predecessors=True)
-    path = trail(before, net.door[a], net.door[b])
-    if not path:
-        return None
-    xy, used = join_up(net, path)
-    line = shapely.LineString(xy)
-    gap = max(shapely.distance(line, shapely.points(lon, lat)) * 60 for lat, lon in c['pts'])
-    length = net.miles[used].sum()
-    return {'line': xy, 'miles': length, 'gap': gap, 'on': net.miles[used][on[used]].sum() / length, 'named': named}
+    best = None
+    # Where the road map has holes near the guide line, holding on to it means a long way round: then hold less tightly.
+    for hold in (1, 0.3, 0.1, 0):
+        cost = net.miles / net.speed * (1 + hold * np.minimum(np.maximum(away - 3, 0) / 8, 6)) * np.where(on & (hold > 0), 0.45, 1)
+        _, before = dijkstra(net.graph(cost), directed=False, indices=net.door[a], return_predecessors=True)
+        path = trail(before, net.door[a], net.door[b])
+        if not path:
+            return None
+        xy, used = join_up(net, path)
+        line = shapely.LineString(xy)
+        gap = max(shapely.distance(line, shapely.points(lon, lat)) * 60 for lat, lon in c['pts'])
+        length = net.miles[used].sum()
+        r = {'line': xy, 'miles': length, 'gap': gap, 'on': net.miles[used][on[used]].sum() / length, 'named': named}
+        best = best or r
+        if hold < 1 and length < best['miles'] - 5:
+            best.setdefault('spare', []).append(r)
+    return best
 
 
 def main(half):
@@ -329,13 +336,19 @@ def finish():
     corridors, kept, edges = {}, [], []
     for c in PAIRS['cor']:
         r = next(h['lines'][c['k']] for h in halves if c['k'] in h['lines'])
+        tries = [r] + (r or {}).get('spare', [])
         xy = np.array([(lon, lat) for lat, lon in c['pts']])
         drawn = miles(xy[:-1], xy[1:]).sum()
         a, b = c['k'].split('|')
         off = max(h['off'].get(x, 0) for h in halves for x in (a, b))
         plain = min((h['plain'].get(k, 1e9) for h in halves for k in ((a, b), (b, a))), default=1e9)
         # A traced line has to pass where the corridor passes, without a long way round that the corridor does not have.
-        good = r and 0.85 <= r['miles'] / drawn <= (1.35 if r['gap'] > 6 else 1.8) and r['gap'] <= 40 and r['miles'] <= plain * 1.25 + 10
+        # One held less tightly may miss a town by more, but only if it is hardly longer than the corridor itself.
+        good = next((x for x in tries if x and x['miles'] <= plain * 1.25 + 10 and 0.85 <= x['miles'] / drawn and (
+            x['gap'] <= 40 and x['miles'] / drawn <= (1.35 if x['gap'] > 6 else 1.8) or x is not r and x['gap'] <= 55 and x['miles'] / drawn <= 1.1)), None)
+        if good and good is not r:
+            print('held less tightly', c['k'], round(drawn), round(r['miles']), '->', round(good['miles']), 'gap', round(good['gap']))
+        r = good or r
         if not good or off > 45:
             kept.append((c['k'], round(drawn), r and round(r['miles']), round(min(plain, 9999)), r and round(r['gap'])))
             continue

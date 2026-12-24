@@ -1,13 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { addStops, addCampuses, addSights } from '../tools/add_stops.mjs';
+import { addStops, addAreas, addCampuses, addSights } from '../tools/add_stops.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const EAST = JSON.parse(read('data/east_parks.json'));
-const D = addStops(JSON.parse(read('data/sjrt01_full_geo_data.json')), EAST);
+const WORLD = JSON.parse(read('data/world_stops.json'));
+const D = addStops(addStops(JSON.parse(read('data/sjrt01_full_geo_data.json')), EAST), WORLD);
 D.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
-const core = new Function(read('src/core.js') + ';return createCore')()(D);
-const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LANG_COL }')();
+const createCore = new Function(read('src/core.js') + ';return createCore')(), core = createCore(D);
+const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LICENCE_NOTES, LANG_COL }')();
 const P = Object.values(D.POIS);
 
 test('nothing from the catalogue is missing', () => {
@@ -24,7 +25,7 @@ test('nothing from the catalogue is missing', () => {
 });
 
 test('stops added later say where they come from and that their safety score is an estimate', () => {
-  const { parks } = JSON.parse(read('data/parks.json')), added = P.filter(p => p.estimated);
+  const { parks } = JSON.parse(read('data/parks.json')), added = P.filter(p => EAST.stops[p.id]);
   assert.equal(added.length, 39);
   assert.match(EAST.checked, /^\d{4}-\d\d-\d\d$/);
   const known = Object.values(D.POIS).filter(p => !p.estimated && p.type === 'park').map(p => p.safety);
@@ -37,6 +38,69 @@ test('stops added later say where they come from and that their safety score is 
     assert.ok(p.lon > -94 && ['US', 'CA'].includes(core.countryOf(p)), p.id);
     // (the boat to Dry Tortugas leaves from Key West, which is where the drive ends)
     for (const q of P) if (q !== p && p.id + q.id !== 'drytortugaskeywest') assert.ok(core.straightMiles(p, q) > 20, `${p.id} sits on ${q.id}`);
+  }
+});
+
+test('stops added in Europe, East Asia and Oceania are complete, sourced and apart from each other', () => {
+  const added = P.filter(p => WORLD.stops[p.id]), stays = JSON.parse(read('data/stays.json')).stops;
+  assert.equal(P.filter(p => p.estimated).length, added.length + Object.keys(EAST.stops).length);
+  const by = Object.fromEntries(['EU', 'EA', 'OC'].map(g => [g, P.filter(p => core.continentOf(p) === g).length]));
+  assert.ok(by.EU >= 120 && by.EA >= 90 && by.OC >= 50, JSON.stringify(by));
+  for (const type of ['city', 'park']) {
+    const known = P.filter(p => !p.estimated && p.type === type).map(p => p.safety);
+    for (const p of added.filter(p => p.type === type)) assert.ok(known.includes(p.safety), p.id);
+  }
+  for (const p of added) {
+    assert.ok(['EU', 'EA', 'OC'].includes(core.continentOf(p)) && ['city', 'park'].includes(p.type), p.id);
+    for (const k of ['name', 'local', 'summary', 'hours', 'cutoff', 'reserve']) assert.ok(p[k]?.length > 1, `${p.id} ${k}`);
+    assert.match(p.name, /^[^A-Za-z]*\p{Script=Han}\S* .*\p{Script=Latin}/u, p.id);
+    assert.match(p.resUrl, /^https?:/, p.id);
+    for (const l of ['ko', 'ja', 'fr', 'es']) assert.ok(p.i18n[l], `${p.id} ${l}`);
+    assert.ok(p.truth.badge && p.truth.fact, p.id);
+    assert.ok(p.sources.length >= 2 && p.sources.every(s => s.title && /^https?:/.test(s.url)), p.id);
+    assert.ok(SEE.cities[p.id]?.length >= 5, `${p.id} has ${SEE.cities[p.id]?.length || 0} sights`);
+    assert.ok(!stays[p.id] || stays[p.id].min > 0, p.id);
+    for (const q of P) if (q !== p) assert.ok(core.straightMiles(p, q) > 4, `${p.id} sits on ${q.id}`);
+  }
+  // the overviews take them all; the classic loops stay as they were
+  const of = id => core.presetStops(D.REGION_PRESETS.find(r => r.id === id)).length;
+  assert.deepEqual([of('eu_all'), of('ea_all'), of('oc_all'), of('all_global')], [by.EU, by.EA, by.OC, P.length]);
+  assert.deepEqual(['eu_west', 'eu_north', 'ea_jp', 'ea_tw', 'oc_nz'].map(of), [18, 7, 13, 7, 10]);
+  for (const r of D.REGION_PRESETS) for (const [, n] of r.label.matchAll(/(\d+) 站/g)) assert.equal(+n, of(r.id), r.label);
+});
+
+test('the largest countries are split into regions, each with a name in every language', () => {
+  const data = structuredClone(D);
+  addCampuses(data, UNI);
+  const lines = read('data/areas.txt').trim().split('\n').filter(l => l[0] !== '#').map(l => l.split('|')), names = addAreas(data, lines);
+  const all = Object.values(data.POIS), list = all.filter(p => p.type !== 'campus'), count = f => list.reduce((m, p) => (m[f(p)] = (m[f(p)] || 0) + 1, m), {});
+  for (const [code, n] of Object.entries(count(p => p.area || p.state))) assert.ok(n <= 24, `${code} lists ${n}`);
+  for (const [code, { names: l }] of Object.entries(names)) assert.ok(l.length === 7 && l.every(x => x.length > 1), code);
+  assert.deepEqual([...new Set(all.filter(p => p.area).map(p => p.state))].sort(), ['EA-CN', 'EA-JP', 'OC-AU', 'OC-NZ']);
+  assert.ok(all.every(p => p.area || !['EA-CN', 'EA-JP', 'OC-AU', 'OC-NZ'].includes(p.state)));
+  const split = createCore(data);
+  assert.equal(split.poisInStates(['EA-JP']).length, count(p => p.state)['EA-JP']);
+  assert.ok(split.poisInStates(['EA-JP-H']).every(p => p.state === 'EA-JP' && p.lat > 41));
+});
+
+test('the note on foreign licences covers East Asia in every language', () => {
+  assert.deepEqual(Object.keys(text.LICENCE_NOTES).sort(), ['CN', 'JP', 'KR', 'TW']);
+  for (const [iso, n] of Object.entries(text.LICENCE_NOTES)) {
+    assert.ok(P.some(p => core.countryOf(p) === iso), iso);
+    assert.ok(n.text.length === 6 && new Set(n.text).size === 6 && n.text.every(s => s.length > 30), iso);
+    assert.match(n.url, /^https:/);
+  }
+});
+
+test('new countries and islands: where there is a road, and where there is not', () => {
+  for (const [kind, pairs] of Object.entries({
+    null: 'rovaniemi|abisko rovaniemi|tromso tromso|lofoten helsinki|rovaniemi tallinn|vilnius stockholm|copenhagen copenhagen|hamburg dublin|giantscauseway skye|edinburgh palermo|naples hakodate|furano takamatsu|osaka kagoshima|fukuoka hobart|freycinet auckland|waitomo vik|reykjavik kaohsiung|taipei kotor|dubrovnik',
+    ferry: 'helsinki|tallinn helsinki|stockholm',
+    flight: 'abisko|stockholm helsinki|copenhagen riga|stockholm giantscauseway|edinburgh dublin|london crete|athens crete|santorini sanya|guangzhou hakodate|sendai freycinet|melbourne waitomo|christchurch vik|london jeju|suncheon'
+  })) for (const pair of pairs.split(' ')) {
+    const [a, b] = pair.split('|');
+    assert.equal(String(core.seaLegType(a, b)), kind, pair);
+    assert.equal(core.seaLegType(b, a), core.seaLegType(a, b), pair);
   }
 });
 

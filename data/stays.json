@@ -1476,6 +1476,1280 @@
    "note": "官方峽谷導覽約 1.5 小時，走約 1.6 公里",
    "url": "https://parks.ny.gov/visit/state-parks/watkins-glen-state-park",
    "title": "Watkins Glen State Park (NYS Parks)"
+  },
+  "york": {
+   "min": 8,
+   "basis": "official",
+   "note": "旅遊局的一日行程：大教堂、遊河、肉鋪街市集",
+   "url": "https://visityork.org/itineraries/must-see-do-in-york",
+   "title": "Visit York: Must See & Do in York"
+  },
+  "bath": {
+   "min": 24,
+   "basis": "official",
+   "note": "旅遊局的三日行程：巴斯加科茲窩",
+   "url": "https://www.visitbath.co.uk/blog/read/2026/03/itinerary-three-days-in-bath-and-the-cotswolds-b279",
+   "title": "Visit Bath: Three days in Bath and the Cotswolds"
+  },
+  "lakedistrict": {
+   "min": 24,
+   "basis": "official",
+   "note": "旅遊局網站的三日行程",
+   "url": "https://www.visitlakedistrict.com/ideas-and-inspiration/itineraries/all-itineraries",
+   "title": "Visit Lake District: All itineraries"
+  },
+  "snowdonia": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "兩天看北部山區與城堡，三天加南部",
+   "url": "https://www.theworldwasherefirst.com/snowdonia-itinerary/",
+   "title": "The World Was Here First: 2 to 3 Days in Snowdonia"
+  },
+  "cornwall": {
+   "min": 24,
+   "basis": "official",
+   "note": "英格蘭旅遊局三日行程：聖艾夫斯至聖邁克爾山",
+   "url": "https://www.visitengland.com/trip-ideas/places-visit-cornwalls-south-west-coastal-path",
+   "title": "VisitEngland: Cornwall's South West Coast Path"
+  },
+  "skye": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "至少 2–3 天才能走完各半島重點",
+   "url": "https://www.theworldwasherefirst.com/isle-of-skye-itinerary/",
+   "title": "The World Was Here First: 2 to 3 Days in Isle of Skye"
+  },
+  "glencoe": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "一至兩天走格倫科與威廉堡周邊",
+   "url": "https://www.theworldwasherefirst.com/things-to-do-in-fort-william-glencoe/",
+   "title": "The World Was Here First: The Perfect 1 or 2 Days in Fort William & Glencoe"
+  },
+  "inverness": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "兩至三天行程，以印威內斯為據點",
+   "url": "https://www.dangerous-business.com/inverness-itinerary/",
+   "title": "Dangerous Business: 2 or 3 Days in Inverness Itinerary"
+  },
+  "giantscauseway": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "安特里姆海岸一至兩天；全線要 3–5 天",
+   "url": "https://www.theirishroadtrip.com/the-causeway-costal-route/",
+   "title": "The Irish Road Trip: Causeway Coastal Route"
+  },
+  "dublin": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "兩到三天看市區與近郊",
+   "url": "https://www.theirishroadtrip.com/how-many-days-in-dublin/",
+   "title": "The Irish Road Trip: How many days in Dublin"
+  },
+  "cliffsofmoher": {
+   "min": 16,
+   "basis": "guide",
+   "note": "克雷爾郡兩日行程，含懸崖與巴倫",
+   "url": "https://www.theirishroadtrip.com/2-day-clare-itinerary/",
+   "title": "The Irish Road Trip: 2-day Clare itinerary"
+  },
+  "kerry": {
+   "min": 16,
+   "basis": "official",
+   "note": "愛爾蘭旅遊局兩日環線，從基拉尼出發",
+   "url": "https://www.ireland.com/en-us/plan-your-trip/trip-ideas/ring-of-kerry/",
+   "title": "Ireland.com: Ring of Kerry"
+  },
+  "loire": {
+   "min": 24,
+   "basis": "guide",
+   "note": "米其林指南的三日城堡行程",
+   "url": "https://guide.michelin.com/en/article/travel/3-days-in-the-loire-valley-on-the-trail-of-chateaux",
+   "title": "Michelin Guide: 3 days in the Loire Valley"
+  },
+  "bordeaux": {
+   "min": 24,
+   "basis": "guide",
+   "note": "三日行程，以波爾多為據點",
+   "url": "https://ryo.co/fr/articles/france/bordeaux/visiter-bordeaux-3-jours/",
+   "title": "Ryo: Visiter Bordeaux en 3 jours"
+  },
+  "lyon": {
+   "min": 16,
+   "basis": "guide",
+   "note": "48 小時看完市區重點",
+   "url": "https://www.lonelyplanet.fr/destinations/france/lyon/itineraires/visiter-lyon-en-un-week-end-les-incontournables-en-48-heures",
+   "title": "Lonely Planet: Visiter Lyon en un week-end"
+  },
+  "strasbourg": {
+   "min": 24,
+   "basis": "official",
+   "note": "法國旅遊局三日：史特拉斯堡、酒路、科爾馬",
+   "url": "https://www.france.fr/en/itinerary/exploring-alsace-over-a-long-weekend/",
+   "title": "France.fr: Exploring Alsace over a long weekend"
+  },
+  "carcassonne": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "一天看山城；兩天加下城與米迪運河",
+   "url": "https://ryo.co/en/articles/france/carcassonne/weekend-carcassonne/",
+   "title": "Ryo: Weekend in Carcassonne"
+  },
+  "verdon": {
+   "min": 8,
+   "basis": "official",
+   "note": "開車繞峽谷一圈需一整天，不含健行",
+   "url": "https://www.verdontourisme.com/en/preparer-mon-sejour/discover-verdon/discover-destination/les-gorges-du-verdon/les-gorges-du-verdon-en-voiture/",
+   "title": "Verdon Tourisme: Les Gorges du Verdon en voiture"
+  },
+  "normandy": {
+   "min": 24,
+   "max": 40,
+   "basis": "guide",
+   "note": "諾曼第海岸自駕三至五天",
+   "url": "https://www.theworldwasherefirst.com/normandy-itinerary/",
+   "title": "The World Was Here First: 3, 4 or 5 Day Normandy Road Trip"
+  },
+  "marseille": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "首日市區、次日群島與峽灣，第三日往內陸",
+   "url": "https://www.marseille-tourisme.com/en/where-to-go-for-3-days/",
+   "title": "Marseille Tourism: Where to go for 3 days"
+  },
+  "dordogne": {
+   "min": 24,
+   "basis": "official",
+   "note": "法國旅遊局三日自駕：薩爾拉與河谷城堡",
+   "url": "https://www.france.fr/en/article/sarlat-dordogne-valley/",
+   "title": "France.fr: Sarlat and the Dordogne Valley"
+  },
+  "brussels": {
+   "min": 16,
+   "basis": "guide",
+   "note": "比利時4天行程中，布魯塞爾排2天",
+   "url": "https://www.ricksteves.com/europe/belgium/itinerary",
+   "title": "Rick Steves: Belgium Itinerary"
+  },
+  "bruges": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "布魯日2天，行程較長時再加根特",
+   "url": "https://www.ricksteves.com/europe/belgium/itinerary",
+   "title": "Rick Steves: Belgium Itinerary"
+  },
+  "luxembourg": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "1天看主要景點，2天可加第二座博物館",
+   "url": "https://www.nextleveloftravel.com/luxembourg/luxembourg-city-guide/",
+   "title": "Next Level of Travel: Luxembourg City Guide"
+  },
+  "rotterdam": {
+   "min": 16,
+   "basis": "guide",
+   "note": "2天：市區一天，另含小孩堤防",
+   "url": "https://www.gpsmycity.com/blog/2-day-rotterdam-itinerary-mix-of-modern-and-authentic-dutch-10207.html",
+   "title": "GPSmyCity: 2-Day Rotterdam Itinerary"
+  },
+  "hamburg": {
+   "min": 16,
+   "basis": "guide",
+   "note": "2天：市區、倉庫城與港口",
+   "url": "https://directionallychallengedtraveler.com/2-days-in-hamburg-germany/",
+   "title": "Directionally Challenged Traveler: 2 Days in Hamburg"
+  },
+  "cologne": {
+   "min": 8,
+   "basis": "guide",
+   "note": "德國行程中列為看大教堂的一日遊",
+   "url": "https://www.ricksteves.com/europe/germany/itinerary",
+   "title": "Rick Steves: Germany Itinerary"
+  },
+  "rhinevalley": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "在巴哈拉赫住2晚、1個整天",
+   "url": "https://www.ricksteves.com/europe/germany/itinerary",
+   "title": "Rick Steves: Germany Itinerary"
+  },
+  "blackforest": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "至少2天，3天較從容",
+   "url": "https://www.theworldwasherefirst.com/black-forest-itinerary/",
+   "title": "The World Was Here First: Black Forest Itinerary"
+  },
+  "rothenburg": {
+   "min": 8,
+   "basis": "guide",
+   "note": "住2晚、1個整天，另接羅曼蒂克大道",
+   "url": "https://www.ricksteves.com/europe/germany/itinerary",
+   "title": "Rick Steves: Germany Itinerary"
+  },
+  "dresden": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "市區1個整天，小瑞士另加1天",
+   "url": "https://www.ricksteves.com/europe/germany/itinerary",
+   "title": "Rick Steves: Germany Itinerary"
+  },
+  "berchtesgaden": {
+   "min": 8,
+   "basis": "guide",
+   "note": "從薩爾斯堡出發的一日行程",
+   "url": "https://www.ricksteves.com/europe/austria/itinerary",
+   "title": "Rick Steves: Austria Itinerary"
+  },
+  "salzburg": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "住3晚，其中一天可去貝希特斯加登",
+   "url": "https://www.ricksteves.com/europe/austria/itinerary",
+   "title": "Rick Steves: Austria Itinerary"
+  },
+  "grossglockner": {
+   "min": 4,
+   "max": 8,
+   "basis": "official",
+   "note": "重點停留3–4小時，含展館與健行排一整天",
+   "url": "https://www.grossglockner.at/en/article/zeitplanung-ausflug_a829",
+   "title": "Grossglockner: how much time to plan"
+  },
+  "innsbruck": {
+   "min": 8,
+   "basis": "guide",
+   "note": "奧地利行程中住1晚",
+   "url": "https://www.ricksteves.com/europe/austria/itinerary",
+   "title": "Rick Steves: Austria Itinerary"
+  },
+  "lucerne": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "住2晚、1個整天，加一座山再多1天",
+   "url": "https://www.ricksteves.com/europe/switzerland/itinerary",
+   "title": "Rick Steves: Switzerland Itinerary"
+  },
+  "geneva": {
+   "min": 16,
+   "basis": "guide",
+   "note": "2天：市區1天，國際區或蒙特勒1天",
+   "url": "https://www.theworldwasherefirst.com/weekend-in-geneva-on-a-budget/",
+   "title": "The World Was Here First: 2 Days in Geneva"
+  },
+  "engadin": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "在 Pontresina 住2晚、1個整天",
+   "url": "https://www.ricksteves.com/europe/switzerland/itinerary",
+   "title": "Rick Steves: Switzerland Itinerary"
+  },
+  "naples": {
+   "min": 24,
+   "basis": "guide",
+   "note": "拿坡里兩天，再加龐貝與維蘇威",
+   "url": "https://www.lonelyplanet.com/articles/best-naples-amalfi-coast-itineraries",
+   "title": "Lonely Planet: Naples and the Amalfi Coast itineraries"
+  },
+  "verona": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "維洛納兩天，加爾達湖再加一天",
+   "url": "https://www.wearecravingadventure.com/blog/verona-itinerary/",
+   "title": "Craving Adventure: Verona Itinerary"
+  },
+  "bologna": {
+   "min": 16,
+   "basis": "official",
+   "note": "老城一天，聖路加聖殿與公園一天",
+   "url": "https://www.bolognawelcome.com/en/blog/visiting-bologna-in-48hours-en",
+   "title": "Bologna Welcome: Visiting Bologna in two days"
+  },
+  "valdorcia": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "托斯卡尼觀光局的兩天與三天行程，不含西恩納",
+   "url": "https://www.visittuscany.com/it/itinerari/tre-giorni-slow-in-val-dorcia-vino-terme-e-natura/",
+   "title": "Visit Tuscany: Tre giorni slow in Val d'Orcia"
+  },
+  "matera": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "兩區沙西一天，加峽谷對岸兩天",
+   "url": "https://www.wearecravingadventure.com/blog/matera-itinerary/",
+   "title": "Craving Adventure: Matera Itinerary"
+  },
+  "alberobello": {
+   "min": 2,
+   "max": 3,
+   "basis": "guide",
+   "note": "只看小鎮；周邊山城與海邊另計",
+   "url": "https://inbetweentravels.com/quick-guide-to-alberobello-in-puglia-italy/",
+   "title": "In Between Travels: Alberobello Travel Guide"
+  },
+  "palermo": {
+   "min": 24,
+   "basis": "official",
+   "note": "市區兩天多，第三天去蒙雷阿萊",
+   "url": "https://www.visitsicily.info/en/itinerario/cosa-fare-tre-giorni-a-palermo/",
+   "title": "Visit Sicily: What to do in Palermo in Three Days"
+  },
+  "etna": {
+   "min": 4,
+   "max": 8,
+   "basis": "guide",
+   "note": "纜車加西爾維斯特里火山口半天，嚮導團一天",
+   "url": "https://www.earthtrekkers.com/mount-etna/",
+   "title": "Earth Trekkers: How to Visit Mount Etna in 2027"
+  },
+  "bilbao": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "市區兩天，第三天走海岸；聖塞巴斯提安另計",
+   "url": "https://www.theworldwasherefirst.com/bilbao-itinerary/",
+   "title": "The World Was Here First: Bilbao Itinerary"
+  },
+  "valencia": {
+   "min": 24,
+   "basis": "official",
+   "note": "老城、藝術科學城、潟湖各一天",
+   "url": "https://www.visitvalencia.com/en/what-to-see-valencia/valencia-three-days",
+   "title": "Visit Valencia: 3 Days in Valencia"
+  },
+  "picosdeeuropa": {
+   "min": 24,
+   "max": 40,
+   "basis": "guide",
+   "note": "三天只夠湖區、峽谷、纜車各一天",
+   "url": "https://thetraveltinker.com/road-trip/picos-de-europa-road-trip/",
+   "title": "The Travel Tinker: Picos de Europa Road Trip"
+  },
+  "ronda": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "城裡一天，白色村莊再一天",
+   "url": "https://girlonazebra.com/how-many-days-in-ronda-do-you-really-need/",
+   "title": "Girl on a Zebra: How Many Days in Ronda"
+  },
+  "cordoba_es": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "老城一天；第二天去王城遺址與維亞納宮",
+   "url": "https://destinationlesstravel.com/one-or-two-days-in-cordoba-itinerary/",
+   "title": "Destinationless Travel: One or Two Days in Cordoba"
+  },
+  "santiago_es": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "老城一天，第二天開車去菲斯特拉海岸",
+   "url": "https://www.theworldwasherefirst.com/santiago-de-compostela-itinerary/",
+   "title": "The World Was Here First: Santiago de Compostela"
+  },
+  "algarve": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "拉古什至少兩天，三天較理想",
+   "url": "https://chasingwhereabouts.com/blog/lagos-portugal-itinerary",
+   "title": "Chasing Whereabouts: Lagos Portugal Itinerary"
+  },
+  "ljubljana": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "市區一天半，洞窟與洞窟城堡一天",
+   "url": "https://broganabroad.com/2-days-in-ljubljana-itinerary/",
+   "title": "Brogan Abroad: 2 Days in Ljubljana"
+  },
+  "bled": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "布萊德、波因湖、弗爾希奇山口各一天",
+   "url": "https://www.thesmoothescape.com/slovenia-road-trip-itinerary-5-days/",
+   "title": "The Smooth Escape: Slovenia Road Trip"
+  },
+  "split": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "老城一天，近郊或克爾卡再一兩天",
+   "url": "https://www.chasingthedonkey.com/how-many-days-in-split-is-enough/",
+   "title": "Chasing the Donkey: How Many Days in Split"
+  },
+  "kotor": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "老城與海灣一天，洛夫琴山或布德瓦一天",
+   "url": "https://www.earthtrekkers.com/2-days-in-montenegro-kotor-itinerary/",
+   "title": "Earth Trekkers: 2 Days in Montenegro"
+  },
+  "mostar": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "老城一天，布拉加伊與瀑布再一天",
+   "url": "https://www.chasingthedonkey.com/one-day-in-mostar-bosnia-and-herzegovina-blog/",
+   "title": "Chasing the Donkey: One Day in Mostar"
+  },
+  "ceskykrumlov": {
+   "min": 8,
+   "max": 16,
+   "basis": "official",
+   "note": "1天看老城、城堡、塔樓與花園；2天加博物館和觀景點",
+   "url": "https://www.ckrumlov.info/en/frequently-asked-questions-faq/",
+   "title": "Frequently Asked Questions, Český Krumlov"
+  },
+  "tatras": {
+   "min": 24,
+   "basis": "guide",
+   "note": "3天以上：健行、山腳小鎮與斯洛伐克天堂國家公園",
+   "url": "https://www.earthtrekkers.com/hike-high-tatras-of-slovakia-how-to-plan-your-visit/",
+   "title": "How to hike the High Tatras of Slovakia, Earth Trekkers"
+  },
+  "krakow": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "老城與猶太區2天，加鹽礦或奧斯威辛約3天",
+   "url": "https://fullsuitcase.com/weekend-in-krakow/",
+   "title": "Krakow itinerary for 2–3 days, Full Suitcase"
+  },
+  "warsaw": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "2天看老城、博物館與瓦津基；3天加布拉加區",
+   "url": "https://www.theworldwasherefirst.com/warsaw-itinerary/",
+   "title": "The ultimate 2 to 3 days in Warsaw itinerary"
+  },
+  "gdansk": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "老城與博物館2天，加馬爾堡或索波特共3天",
+   "url": "https://www.theworldwasherefirst.com/gdansk-itinerary/",
+   "title": "The perfect Gdansk itinerary, The World Was Here First"
+  },
+  "transylvania": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "在布拉索夫住約3晚，開車往返各城堡",
+   "url": "https://www.takeyourbackpack.com/backpacking-in-romania/5-day-itinerary/",
+   "title": "Romania 5-day itinerary, Take Your Backpack"
+  },
+  "bucharest": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "2天看國會宮、老城與鄉村博物館，3天較從容",
+   "url": "https://destinationlesstravel.com/three-days-in-bucharest-itinerary/",
+   "title": "Three days in Bucharest itinerary"
+  },
+  "sofia": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "市區1–2天，加1天去里拉修道院",
+   "url": "https://www.indietraveller.co/sofia-itinerary",
+   "title": "Sofia guide: 1 to 3 days, Indie Traveller"
+  },
+  "meteora": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "1整天看得完重點，2天較理想",
+   "url": "https://visitmeteora.travel/faq/",
+   "title": "Meteora FAQ, Visit Meteora"
+  },
+  "thessaloniki": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "2天看市區，第3天去郊外",
+   "url": "https://www.theworldwasherefirst.com/thessaloniki-itinerary/",
+   "title": "The perfect 1, 2 or 3 days in Thessaloniki itinerary"
+  },
+  "nafplio": {
+   "min": 16,
+   "max": 32,
+   "basis": "guide",
+   "note": "1天老城與要塞，1天邁錫尼或埃皮達魯斯",
+   "url": "https://www.thetraveler.org/best-things-to-do-in-nafplio-castles-walks-and-day-trips/",
+   "title": "Best things to do in Nafplio, The Traveler"
+  },
+  "crete": {
+   "min": 32,
+   "max": 40,
+   "basis": "guide",
+   "note": "老城、巴洛斯、薩馬利亞、埃拉福尼西各1天",
+   "url": "https://www.voyagetips.com/en/4-5-days-in-crete/",
+   "title": "How to spend 4 or 5 days in Crete, VoyageTips"
+  },
+  "copenhagen": {
+   "min": 24,
+   "max": 32,
+   "basis": "official",
+   "note": "三到四天可看主要景點與各街區",
+   "url": "https://www.visitcopenhagen.com/copenhagen/planning/inspiration/how-many-days-do-you-need-in-copenhagen",
+   "title": "How many days do you need in Copenhagen? – Visit Copenhagen"
+  },
+  "stockholm": {
+   "min": 16,
+   "basis": "guide",
+   "note": "兩天逛舊城、動物園島與南島",
+   "url": "https://www.timeout.com/stockholm/things-to-do/48-hours-in-stockholm",
+   "title": "48 hours in Stockholm – Time Out"
+  },
+  "abisko": {
+   "min": 24,
+   "max": 32,
+   "basis": "guide",
+   "note": "看極光至少三晚，建議四晚",
+   "url": "https://lightsoverlapland.com/booking/anytime-aurora-adventures/",
+   "title": "Anytime Aurora Adventures – Lights Over Lapland"
+  },
+  "geiranger": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "一到三晚：遊船、短健行、山路",
+   "url": "https://tripomatic.com/en/destinations/geirangerfjord",
+   "title": "Geirangerfjord Travel Guide – Tripomatic"
+  },
+  "preikestolen": {
+   "min": 5,
+   "basis": "official",
+   "note": "聖壇岩步道來回 4–5 小時",
+   "url": "https://preikestolen365.com/",
+   "title": "Preikestolen 365 – official website"
+  },
+  "tromso": {
+   "min": 24,
+   "max": 40,
+   "basis": "official",
+   "note": "建議三到五天，看極光多留幾晚",
+   "url": "https://www.visittromso.no/faq",
+   "title": "Tromsø FAQ – Visit Tromsø"
+  },
+  "helsinki": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "主要景點1天可看完，行程多安排住3晚",
+   "url": "https://www.theworldwasherefirst.com/finland-itinerary/",
+   "title": "The perfect 5 to 7 days in Finland itinerary"
+  },
+  "rovaniemi": {
+   "min": 16,
+   "max": 32,
+   "basis": "guide",
+   "note": "拉普蘭最少2整天，4天較充裕",
+   "url": "https://www.theworldwasherefirst.com/lapland-itinerary/",
+   "title": "The ultimate 2, 3 or 4 days in Lapland itinerary"
+  },
+  "tallinn": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "2天可行，3天較理想",
+   "url": "https://www.theworldwasherefirst.com/3-days-in-tallinn-itinerary/",
+   "title": "The ultimate 2 to 3 days in Tallinn itinerary"
+  },
+  "riga": {
+   "min": 16,
+   "basis": "guide",
+   "note": "波羅的海三國行程多建議每個首都2天",
+   "url": "https://www.machupicchu.org/baltic-states-itinerary-2026-vilnius-riga-tallinn-in-7-10-days.htm",
+   "title": "Baltic states itinerary 2026: Vilnius, Riga, Tallinn"
+  },
+  "vilnius": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "2天看市區，3天可加特拉凱等近郊",
+   "url": "https://www.theworldwasherefirst.com/great-things-to-do-in-vilnius/",
+   "title": "2 to 3 days in Vilnius itinerary"
+  },
+  "vik": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "南岸三天行程，第一晚住維克",
+   "url": "https://www.gocarrental.is/itinerary/south-coast/3-day-iceland-south-coast-itinerary/",
+   "title": "3-Day Iceland South Coast Itinerary – Go Car Rental"
+  },
+  "jokulsarlon": {
+   "min": 8,
+   "basis": "guide",
+   "note": "斯卡夫塔山、兩座冰河湖與鑽石沙灘一天",
+   "url": "https://www.gocarrental.is/itinerary/south-coast/3-day-iceland-south-coast-itinerary/",
+   "title": "3-Day Iceland South Coast Itinerary – Go Car Rental"
+  },
+  "myvatn": {
+   "min": 16,
+   "max": 32,
+   "basis": "official",
+   "note": "鑽石圈 250 公里環線兩到四天",
+   "url": "https://www.northiceland.is/en/news/the-perfect-north-iceland-itinerary",
+   "title": "The Perfect North Iceland Itinerary – Visit North Iceland"
+  },
+  "tianjin": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "一般行程排 1 到 2 天",
+   "url": "https://www.chinadiscovery.com/tianjin-tours/plan-tianjin-trip.html",
+   "title": "Tianjin Trip Planner | How to A Trip to Tianjin 2027/2028"
+  },
+  "chengde": {
+   "min": 16,
+   "basis": "guide",
+   "note": "山莊與外圍寺廟排兩天",
+   "url": "https://govt.chinadaily.com.cn/a/201812/19/WS5c199e50498ee2f0291e4050.html",
+   "title": "Mountain Resort and its outlying temples, Chengde（China Daily）"
+  },
+  "datong": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "大同與雲岡石窟排 1 到 2 天",
+   "url": "https://www.chinahighlights.com/datong/",
+   "title": "Datong Travel Guide: See the Yungang Grottoes and More"
+  },
+  "pingyao": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "城內一整天，加周邊寺廟大院共兩天",
+   "url": "https://www.chinahighlights.com/pingyao/",
+   "title": "2-Day Pingyao Travel Itinerary: Highlights & Insider Tips"
+  },
+  "taishan": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "只算泰山：一整天，細走兩天；曲阜另計",
+   "url": "https://www.chinadiscovery.com/shandong-tours/how-to-plan.html",
+   "title": "How to Plan a Shandong Tour | Shandong Trip Planner 2027/2028"
+  },
+  "qingdao": {
+   "min": 16,
+   "basis": "guide",
+   "note": "市區約兩天，嶗山另加 1 到 2 天",
+   "url": "https://www.chinadiscovery.com/qingdao-tours/how-to-plan.html",
+   "title": "Qingdao Trip Planner - How to Visit & Travel Qingdao 2027"
+  },
+  "nanjing": {
+   "min": 16,
+   "basis": "guide",
+   "note": "至少兩天",
+   "url": "https://www.chinadiscovery.com/nanjing-tours/how-to-plan.html",
+   "title": "How to Plan Nanjing Itinerary & Nanjing Trip Plan"
+  },
+  "suzhou": {
+   "min": 16,
+   "basis": "guide",
+   "note": "至少兩天",
+   "url": "https://www.chinadiscovery.com/suzhou-tours/how-to-plan.html",
+   "title": "How to Plan A Suzhou Tour | Suzhou Trip Plan"
+  },
+  "luoyang": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "洛陽市區與龍門石窟排 1 到 2 天",
+   "url": "https://www.chinahighlights.com/luoyang/",
+   "title": "Luoyang Travel Guide, Explore China's Ancient Culture"
+  },
+  "songshan": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "一天看寺院、表演、塔林，兩天加三皇寨",
+   "url": "https://us.trip.com/blog/shaolin-temple/",
+   "title": "Shaolin Temple in Henan: Tickets, Kung Fu Shows & Pagoda Forest"
+  },
+  "wuhan": {
+   "min": 24,
+   "basis": "guide",
+   "note": "省博物館、黃鶴樓、東湖一帶排三天",
+   "url": "https://govt.chinadaily.com.cn/s/201809/10/WS5c9f1993498e079e6801c946/a-3-day-trip-in-wuhan.html",
+   "title": "A 3-day trip in Wuhan（China Daily）"
+  },
+  "changsha": {
+   "min": 16,
+   "basis": "guide",
+   "note": "兩天一夜行程",
+   "url": "https://us.trip.com/blog/changsha-itinerary-twodays",
+   "title": "[Changsha Free Travel] How to travel in Changsha for 2 days and 1 night"
+  },
+  "fenghuang": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "古城本身排 1 到 2 天",
+   "url": "https://uk.trip.com/travel-guide/attraction/fenghuang/fenghuang-ancient-town-10558753/",
+   "title": "Fenghuang Ancient Town（Trip.com）"
+  },
+  "wuyuan": {
+   "min": 24,
+   "basis": "guide",
+   "note": "婺源各村至少三天，景德鎮另計",
+   "url": "https://www.chinahighlights.com/wuyuan/",
+   "title": "Wuyuan Travel Guide, Attractions, Hotel, How to Get"
+  },
+  "xiamen": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "廈門與鼓浪嶼 1–2 天，土樓另加一天",
+   "url": "https://www.nickkembel.com/things-to-do-in-xiamen/",
+   "title": "Xiamen, China: Top Things to Do & 1–3 Day Itinerary"
+  },
+  "wuyishan": {
+   "min": 16,
+   "basis": "guide",
+   "note": "主景區與竹筏排兩天",
+   "url": "https://uk.trip.com/moments/detail/wuyishan-22-131515287",
+   "title": "Experience the Splendor of Wuyi Mountain in Two Days"
+  },
+  "guangzhou": {
+   "min": 24,
+   "basis": "guide",
+   "note": "建議完整三天看市區",
+   "url": "https://www.thechinajourney.com/?p=26629",
+   "title": "2026 Guangzhou Travel Guide: 3 Days, Dim Sum & Pearl River Views"
+  },
+  "kunming": {
+   "min": 24,
+   "basis": "guide",
+   "note": "三天行程：市區、西山、石林與九鄉",
+   "url": "https://www.chinahighlights.com/kunming/tours/kunming-highlights.htm",
+   "title": "3-Day Essence of Kunming"
+  },
+  "shangrila": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "含虎跳峽、松贊林寺、普達措；加德欽要 6–7 天",
+   "url": "https://www.chinahighlights.com/shangri-la/plan-a-trip.htm",
+   "title": "How to Plan a Shangri-La Tour: Trip Planning Guide"
+  },
+  "xishuangbanna": {
+   "min": 24,
+   "max": 32,
+   "basis": "guide",
+   "note": "三到四天；11–4 月是乾季",
+   "url": "https://www.chinahighlights.com/xishuangbanna/",
+   "title": "How to Plan a Trip to Xishuangbanna: Itinerary Ideas and Planning Tips"
+  },
+  "jiuzhaigou": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "九寨溝一整天，黃龍再加一天",
+   "url": "https://www.bucketlistly.blog/posts/jiuzhaigou-huanglong-itinerary",
+   "title": "2 Days in Jiuzhaigou & Huanglong from Chengdu"
+  },
+  "leshan": {
+   "min": 4,
+   "max": 16,
+   "basis": "guide",
+   "note": "大佛半天到一天；連峨眉山共兩天",
+   "url": "https://www.sichuantravelguide.com/leshan/",
+   "title": "Leshan Travel Guide - Visit Leshan Giant Buddha"
+  },
+  "huangguoshu": {
+   "min": 5,
+   "basis": "guide",
+   "note": "大瀑布、陡坡塘、天星橋三區至少 5 小時",
+   "url": "https://www.chinahighlights.com/anshun/attraction/huangguoshu-waterfall.htm",
+   "title": "Huangguoshu Waterfall: Visit Smart for the Best Scenery"
+  },
+  "sanya": {
+   "min": 24,
+   "max": 40,
+   "basis": "guide",
+   "note": "三到五天，含海灘與離島",
+   "url": "https://us.trip.com/travel-guide/destination/sanya-61/",
+   "title": "Sanya Travel Guide 2026: Top Attractions, Local Food & Travel Tips | Trip.com"
+  },
+  "qinghailake": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "繞湖約 360 公里，兩到三天",
+   "url": "https://www.trip.com/travel-guide/city/qinghai-lake-78537/",
+   "title": "Qinghai Lake travel guide（Trip.com）"
+  },
+  "zhangye": {
+   "min": 16,
+   "basis": "guide",
+   "note": "兩天：冰溝與七彩丹霞、大佛寺與馬蹄寺",
+   "url": "https://chinadiscovery.com/gansu-tours/zhangye-tours/plan-zhangye-trip.html",
+   "title": "How to Plan a Zhangye Tour: Ultimate Zhangye Trip Planning Guide"
+  },
+  "urumqi": {
+   "min": 16,
+   "basis": "guide",
+   "note": "市區一天，天池一天",
+   "url": "https://www.thechinajourney.com/urumqi-travel-guide/",
+   "title": "Urumqi Travel Guide: Is It Worth Visiting & How to Plan Your Trip"
+  },
+  "kanas": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "喀納斯、禾木各一天，第三天備用",
+   "url": "https://www.thechinajourney.com/kanas-hemu-itinerary/",
+   "title": "Kanas and Hemu: How to Split Two or Three Days 2026"
+  },
+  "harbin": {
+   "min": 16,
+   "max": 32,
+   "basis": "guide",
+   "note": "二到四天，含冰雪大世界與中央大街",
+   "url": "https://us.trip.com/travel-guide/destination/harbin-151/",
+   "title": "Harbin Travel Guide（Trip.com）"
+  },
+  "changbaishan": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "單一坡面一到兩天，首次建議三天兩夜",
+   "url": "https://www.wanderinchina.com/destinations/changbai-mountain/itineraries/",
+   "title": "Changbai Mountain Itinerary: 1 to 5 Days Planning Guide"
+  },
+  "dalian": {
+   "min": 24,
+   "max": 32,
+   "basis": "guide",
+   "note": "市區三天，旅順再加一天",
+   "url": "https://us.trip.com/blog/dalian-itinerary-four-days/",
+   "title": "Dalian itinerary: four days（Trip.com）"
+  },
+  "hakodate": {
+   "min": 8,
+   "basis": "official",
+   "note": "官方一日行程：市區歷史、文化或拍照路線",
+   "url": "https://www.hakodate.travel/en/courses",
+   "title": "Recommended One-day Courses in Hakodate"
+  },
+  "furano": {
+   "min": 24,
+   "basis": "official",
+   "note": "旭川機場進出三天兩夜自駕行程，含層雲峽",
+   "url": "https://www.visit-hokkaido.jp/en/plan/detail_59.html",
+   "title": "Hokkaido Garden Highway, Farm Tomita, Blue Pond（2 Nights 3 Days）"
+  },
+  "shiretoko": {
+   "min": 24,
+   "basis": "official",
+   "note": "國家公園官網三天行程，含弗雷佩瀑布與羅臼",
+   "url": "https://www.japan.travel/national-parks/parks/shiretoko/see-and-do/itineraries/get-touch-intricate-cycle-life-midst-majestic-nature/",
+   "title": "Shiretoko itinerary（National Parks of Japan）"
+  },
+  "towada": {
+   "min": 16,
+   "basis": "official",
+   "note": "青森官方兩天行程：湖畔一天、奧入瀨一天",
+   "url": "https://aomori-tourism.com/en/feature/detail_131.html",
+   "title": "Towada & Oirase Travelogue（Amazing AOMORI）"
+  },
+  "sendai": {
+   "min": 16,
+   "basis": "guide",
+   "note": "仙台市區一天、鹽竈與松島一天",
+   "url": "https://rurubu.jp/andmore/article/15588",
+   "title": "仙台・松島 1泊2日モデルコース（るるぶ&more.）"
+  },
+  "nagano": {
+   "min": 16,
+   "basis": "guide",
+   "note": "兩天一夜，善光寺與雪猴公園",
+   "url": "https://www.veltra.com/jp/guide/domestic/spot-domestic/80895/",
+   "title": "長野観光モデルコース1泊2日冬 善光寺とスノーモンキー"
+  },
+  "nagoya": {
+   "min": 8,
+   "basis": "official",
+   "note": "官方市區名勝一日行程，不含犬山與吉卜力公園",
+   "url": "https://www.nagoya-info.jp/course/detail/17/",
+   "title": "サクッと観光名所コース（名古屋コンシェルジュ）"
+  },
+  "iseshima": {
+   "min": 16,
+   "basis": "official",
+   "note": "神宮、鳥羽水族館、橫山展望台兩天一夜",
+   "url": "https://www.kankomie.or.jp/course/48",
+   "title": "伊勢志摩定番コース 1泊2日（観光三重）"
+  },
+  "koyasan": {
+   "min": 24,
+   "max": 32,
+   "basis": "official",
+   "note": "官方四天三夜走高野山、本宮、那智、速玉",
+   "url": "https://visitwakayama.jp/en/itineraries/detail_4.html",
+   "title": "Koyasan to Kumano: the Ultimate Wakayama Itinerary"
+  },
+  "himeji": {
+   "min": 8,
+   "basis": "official",
+   "note": "官方一日行程只含姬路三處，神戶另加一天",
+   "url": "https://www.himeji-kanko.jp/modelcourse/1/",
+   "title": "【半日～1日】姫路まんきつ観光コース"
+  },
+  "takamatsu": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "香川官方海島與藝術行程排三天兩夜",
+   "url": "https://www.my-kagawa.jp/course/2410",
+   "title": "島旅からアートまでギュッ！欲張り2泊3日の旅"
+  },
+  "matsuyama": {
+   "min": 16,
+   "basis": "official",
+   "note": "松山一天，內子與大洲一天",
+   "url": "https://www.iyokannet.jp/course/6625",
+   "title": "松山から歴史情緒あふれる内子・大洲を訪ねる1泊2日"
+  },
+  "izumo": {
+   "min": 16,
+   "basis": "official",
+   "note": "出雲大社與松江一帶兩天一夜",
+   "url": "https://www.kankou-shimane.com/model-course/course01.html",
+   "title": "縁結び・パワースポット 1stay（しまね観光ナビ）"
+  },
+  "aso": {
+   "min": 16,
+   "basis": "official",
+   "note": "阿蘇官方兩天一夜，高千穗與熊本另計",
+   "url": "https://www.asocity-kanko.jp/course/natureplan/",
+   "title": "優雅に過ごす大自然満喫コース（阿蘇市観光協会）"
+  },
+  "beppu": {
+   "min": 16,
+   "basis": "guide",
+   "note": "別府一天、由布院一天",
+   "url": "https://www.veltra.com/jp/guide/domestic/spot-domestic/86462/",
+   "title": "湯布院と別府の観光モデルコース 2日間"
+  },
+  "nagasaki": {
+   "min": 16,
+   "basis": "guide",
+   "note": "市區兩天一夜；加軍艦島或雲仙要更久",
+   "url": "https://matcha-jp.com/jp/24165",
+   "title": "長崎の観光モデルコース(1泊2日＆日帰り)（MATCHA）"
+  },
+  "kagoshima": {
+   "min": 16,
+   "basis": "official",
+   "note": "從霧島經市區到指宿，開車兩天一夜",
+   "url": "https://www.kagoshima-yokanavi.jp/itinerary/course11",
+   "title": "【1泊2日】霧島～指宿まで縦断の旅（かごしま市観光ナビ）"
+  },
+  "gangneung": {
+   "min": 8,
+   "basis": "guide",
+   "note": "市區與海邊一日行程，不含獻花路以南",
+   "url": "https://travelmapjourney.com/gangneung-day-trip-course-2026/",
+   "title": "강릉 당일치기 코스 2026"
+  },
+  "andong": {
+   "min": 16,
+   "basis": "official",
+   "note": "安東市官方兩天一夜行程",
+   "url": "https://www.tourandong.com/public/sub1/sub2_2.cshtml",
+   "title": "안동관광 일정별 코스 1박2일"
+  },
+  "suncheon": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "濕地加庭園一天，加樂安邑城、仙巖寺兩天；麗水另計",
+   "url": "https://travelmapjourney.com/suncheonman-garden-spring-travel/",
+   "title": "순천만 국가정원 봄 여행 습지 스카이큐브 낙안읍성"
+  },
+  "kaohsiung": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "一到三天行程，三天可排佛陀紀念館與旗津",
+   "url": "https://taiwanderers.com/kaohsiung-itinerary-1-2-3-days/",
+   "title": "Kaohsiung Itinerary – 1 day, 2 day and 3 days – Taiwanderers"
+  },
+  "yilan": {
+   "min": 24,
+   "basis": "guide",
+   "note": "三天兩夜：頭城礁溪、清水地熱、傳藝中心",
+   "url": "https://bunnyann.tw/228-2/",
+   "title": "宜蘭三日遊這樣玩，教你自由行宜蘭三天兩夜路線"
+  },
+  "alishan": {
+   "min": 8,
+   "max": 16,
+   "basis": "official",
+   "note": "官方遊程有一日與二日；看日出宜住一晚",
+   "url": "https://recreation.forest.gov.tw/Forest/RA?typ=0&typ_id=0500001",
+   "title": "阿里山國家森林遊樂區 – 台灣山林悠遊網"
+  },
+  "taitung": {
+   "min": 24,
+   "basis": "guide",
+   "note": "72 小時：台東市區與知本溫泉",
+   "url": "https://taiwan-scene.com/2019/08/02/72-hours-in-taitung-county-culture-and-sightseeing-touring-in-the-taitung-city-zhiben-hot-spring-region/",
+   "title": "72 Hours in Taitung County – Taiwan Scene"
+  },
+  "canberra": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "觀光局的72小時藝文行程；兩天可看主要場館",
+   "url": "https://visitcanberra.com.au/articles/art-and-culture-lovers-guide-to-72-hours-in-canberra",
+   "title": "VisitCanberra: 72 hours in Canberra"
+  },
+  "bluemountains": {
+   "min": 24,
+   "basis": "official",
+   "note": "州觀光局三天行程，離雪梨約90分鐘車程",
+   "url": "https://www.visitnsw.com/articles/3-day-itinerary-in-the-blue-mountains",
+   "title": "Visit NSW: 3-day itinerary in the Blue Mountains"
+  },
+  "jervisbay": {
+   "min": 16,
+   "basis": "guide",
+   "note": "兩天：赫斯基森、海厄姆斯海灘與布德里",
+   "url": "https://theculturetrip.com/pacific/australia/articles/how-to-spend-two-days-in-jervis-bay",
+   "title": "Culture Trip: Two days in Jervis Bay"
+  },
+  "snowymountains": {
+   "min": 24,
+   "basis": "official",
+   "note": "州觀光局的冬季三天家庭行程",
+   "url": "https://www.visitnsw.com/articles/3-day-winter-itinerary-in-the-snowy-mountains-for-families",
+   "title": "Visit NSW: 3-day winter itinerary in the Snowy Mountains"
+  },
+  "kgari": {
+   "min": 16,
+   "basis": "official",
+   "note": "州觀光局的48小時自駕行程",
+   "url": "https://www.queensland.com/plan-your-holiday/itineraries/48-hours-fraser-island",
+   "title": "Queensland: 48 hours on K'gari"
+  },
+  "daintree": {
+   "min": 8,
+   "max": 32,
+   "basis": "official",
+   "note": "最短可當天來回；州觀光局排四天",
+   "url": "https://www.queensland.com/plan-your-holiday/itineraries/how-to-do-the-daintree-in-4-days.html",
+   "title": "Queensland: the Daintree in four days"
+  },
+  "darwin": {
+   "min": 16,
+   "basis": "official",
+   "note": "官方的利奇菲爾德瀑布兩日行程；市區另計",
+   "url": "https://northernterritory.com/itineraries/waterfall-hopping-around-litchfield-national-park-2-day-itinerary",
+   "title": "Northern Territory: Litchfield 2-day itinerary"
+  },
+  "kakadu": {
+   "min": 24,
+   "max": 56,
+   "basis": "official",
+   "note": "官方建議3到7天，3天看重點",
+   "url": "https://northernterritory.com/kakadu-and-surrounds/destinations/kakadu-national-park",
+   "title": "Northern Territory: Kakadu National Park"
+  },
+  "alicesprings": {
+   "min": 16,
+   "basis": "official",
+   "note": "紅土中部七日行程中，愛麗斯泉與西麥克山脈排2天",
+   "url": "https://www.australia.com/en/itineraries/alice-springs-and-surrounds/7-day-road-trip-through-the-outbacks-red-centre.html",
+   "title": "Tourism Australia: 7-day road trip through the Red Centre"
+  },
+  "kingscanyon": {
+   "min": 8,
+   "basis": "official",
+   "note": "紅土中部七日行程排一整天",
+   "url": "https://www.australia.com/en/itineraries/alice-springs-and-surrounds/7-day-road-trip-through-the-outbacks-red-centre.html",
+   "title": "Tourism Australia: 7-day road trip through the Red Centre"
+  },
+  "cooberpedy": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "旅遊雜誌建議兩到三天看礦坑與地下屋",
+   "url": "https://www.australiantraveller.com/sa/outback-sa/coober-pedy/",
+   "title": "Australian Traveller: Coober Pedy"
+  },
+  "flinders": {
+   "min": 16,
+   "basis": "official",
+   "note": "州觀光局建議Wilpena Pound至少住兩晚",
+   "url": "https://southaustralia.com/travel-blog/flinders-ranges-itinerary",
+   "title": "South Australia: Flinders Ranges itinerary"
+  },
+  "grampians": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "當地觀光局建議至少兩天兩夜",
+   "url": "https://www.visitgrampians.com.au/blog/1-3-days-roadtrip-itinerary-in-halls-gap-and-the-northern-grampians",
+   "title": "Visit Grampians: 1–3 day itinerary"
+  },
+  "esperance": {
+   "min": 24,
+   "basis": "official",
+   "note": "官方珀斯七日行程在這一帶排三天",
+   "url": "https://www.australiasgoldenoutback.com/itineraries/road-to-esperance",
+   "title": "Australia's Golden Outback: Perth to Esperance"
+  },
+  "albany_au": {
+   "min": 8,
+   "max": 40,
+   "basis": "official",
+   "note": "觀光局列出五條一日行程，依天數挑選",
+   "url": "https://amazingalbany.com.au/experience/see-do/itineraries.aspx",
+   "title": "Visit Albany: 5 Amazing Days"
+  },
+  "kalbarri": {
+   "min": 8,
+   "max": 32,
+   "basis": "official",
+   "note": "官方珊瑚海岸行程排一天；當地行程住四晚",
+   "url": "https://www.australiascoralcoast.com/itineraries/explore-the-wonders-of-kalbarri",
+   "title": "Australia's Coral Coast: the wonders of Kalbarri"
+  },
+  "sharkbay": {
+   "min": 16,
+   "basis": "official",
+   "note": "官方珊瑚海岸行程在這裡排兩天",
+   "url": "https://www.australia.com/en/trips-and-itineraries/perth-and-surrounds/10-days-along-the-coral-coast.html",
+   "title": "Tourism Australia: 10 days along the Coral Coast"
+  },
+  "karijini": {
+   "min": 16,
+   "max": 32,
+   "basis": "official",
+   "note": "公園建議住兩晚；當地觀光局行程四天",
+   "url": "https://exploreparks.dbca.wa.gov.au/park/karijini-national-park",
+   "title": "Explore Parks WA: Karijini National Park"
+  },
+  "broome": {
+   "min": 24,
+   "basis": "official",
+   "note": "當地觀光局三天行程",
+   "url": "https://www.australiasnorthwest.com/plan/itineraries/three-days-broome/",
+   "title": "Australia's North West: three days in Broome"
+  },
+  "freycinet": {
+   "min": 16,
+   "max": 32,
+   "basis": "official",
+   "note": "塔州觀光局行程排四天",
+   "url": "https://www.discovertasmania.com.au/things-to-do/itineraries/4-days-on-freycinet-peninsula",
+   "title": "Discover Tasmania: 4 days on Freycinet Peninsula"
+  },
+  "bayofislands": {
+   "min": 16,
+   "basis": "official",
+   "note": "兩晚行程：懷唐伊、出海一天、羅素或凱利凱利",
+   "url": "https://northlandnz.com/visit/travel-trade/suggested-itineraries/bay-of-islands/",
+   "title": "Two Night Bay of Islands Itinerary – Northland NZ"
+  },
+  "waitomo": {
+   "min": 2,
+   "max": 4,
+   "basis": "official",
+   "note": "螢火蟲洞 45 分鐘加 Ruakuri 洞約 2 小時",
+   "url": "https://www.waitomo.com/glowworms-and-caves/ruakuri-cave",
+   "title": "Ruakuri Cave – Discover Waitomo"
+  },
+  "taranaki": {
+   "min": 16,
+   "basis": "guide",
+   "note": "兩天：一天山上步道，一天新普利茅斯",
+   "url": "https://neatplaces.co.nz/guides/best-things-to-do-taranaki",
+   "title": "48 Hours in Taranaki – Neat Places"
+  },
+  "napier": {
+   "min": 16,
+   "basis": "official",
+   "note": "納皮爾與哈斯丁兩日路線",
+   "url": "https://hawkesbaynz.com/itineraries/twin-cities-urban-route/napier/",
+   "title": "Napier Hastings itinerary – Hawke's Bay Tourism"
+  },
+  "kaikoura": {
+   "min": 3,
+   "basis": "official",
+   "note": "走完整條半島步道；賞鯨另計三小時多",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/kaikoura-area/things-to-do/tracks/kaikoura-peninsula-walkway/",
+   "title": "Kaikōura Peninsula Walkway – DOC"
+  },
+  "punakaiki": {
+   "min": 1,
+   "max": 2,
+   "basis": "official",
+   "note": "薄餅岩環線 30 分鐘加杜魯門步道 30 分鐘",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/paparoa-national-park/things-to-do/tracks/pancake-rocks-and-blowholes-walk/",
+   "title": "Punakaiki Pancake Rocks and Blowholes Walk – DOC"
+  },
+  "franzjosef": {
+   "min": 16,
+   "basis": "guide",
+   "note": "冰河嚮導建議留兩三天，好等天氣",
+   "url": "https://www.franzjosefglacier.com/get-adventure-ready/franz-josef-township/",
+   "title": "Things to do in Franz Josef – Franz Josef Glacier Guides"
+  },
+  "teanau": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "三晚：螢火蟲洞、米佛、神奇峽灣各一天",
+   "url": "https://www.realnz.com/en/blog/3-days-in-fiordland/",
+   "title": "3 Days in Fiordland – RealNZ"
+  },
+  "dunedin": {
+   "min": 24,
+   "basis": "guide",
+   "note": "三天：市區、奧塔哥半島與海灘",
+   "url": "https://seethesouthisland.com/dunedin-itinerary-three-seven-days-new-zealand/",
+   "title": "Dunedin Itinerary: How to Spend Three - Seven Days – See the South Island NZ"
+  },
+  "catlins": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "三天行程：燈塔、洞穴、古里歐灣、斜坡角",
+   "url": "https://goingnz.com/travelling-in-new-zealand/the-catlins-a-three-day-itinerary/",
+   "title": "The Catlins: A Three-Day Itinerary – GoingNZ"
   }
  },
  "sights": {

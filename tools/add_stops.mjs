@@ -3,25 +3,57 @@ const RAD = Math.PI / 180;
 const apart = (a, b) => Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos((a.lat + b.lat) / 2 * RAD));
 const NEIGHBOURS = 5;
 
-// The original safety scores come without a method, so a new park cannot be scored the same way. It takes the
-// middle score of the five nearest original parks and is marked as an estimate wherever the score is explained.
+// The original safety scores come without a method, so a new stop cannot be scored the same way. It takes the middle
+// score of the five nearest original stops of its kind and is marked as an estimate wherever the score is explained.
+// Every preset that takes in a state grows with it, unless `overviews` names the ones that do: then the others keep
+// the stops they had, so that a classic loop stays a trip somebody can drive.
 export function addStops(data, more) {
-  const original = Object.values(data.POIS), parks = original.filter(p => p.type === 'park');
-  const inPreset = r => r.id === 'all_global' ? original.length : (r.ids || original.filter(p => r.states.includes(p.state))).length;
-  const before = new Map(data.REGION_PRESETS.map(r => [r, inPreset(r)]));
-  for (const [id, s] of Object.entries(more.stops)) {
-    if (data.POIS[id]) throw new Error(`${id} already exists in the original data`);
-    const near = [...parks].sort((a, b) => apart(a, s) - apart(b, s)).slice(0, NEIGHBOURS);
-    const safety = near.map(p => p.safety).sort((a, b) => a - b)[NEIGHBOURS >> 1];
-    data.POIS[id] = { id, type: 'park', ...s, safety, estimated: true };
+  const existing = Object.values(data.POIS), scored = existing.filter(p => !p.estimated);
+  const world = r => r.id === 'all_global';
+  const members = r => world(r) ? existing : r.ids ? r.ids : existing.filter(p => r.states.includes(p.state));
+  const before = new Map(data.REGION_PRESETS.map(r => [r, members(r).length]));
+  if (more.overviews) {
+    for (const r of data.REGION_PRESETS) {
+      if (more.overviews[r.id]) r.states = [...new Set([...r.states, ...more.overviews[r.id]])];
+      else if (!world(r) && !r.ids) r.ids = members(r).map(p => p.id);
+    }
   }
-  original.push(...Object.keys(more.stops).map(id => data.POIS[id]));
-  // some presets say how many stops they have
-  for (const [r, n] of before) r.label = r.label.replace(`(${n} 站)`, `(${inPreset(r)} 站)`);
+  for (const [id, s] of Object.entries(more.stops)) {
+    if (data.POIS[id]) throw new Error(`${id} already exists`);
+    const type = s.type || 'park';
+    const near = scored.filter(p => p.type === type).sort((a, b) => apart(a, s) - apart(b, s)).slice(0, NEIGHBOURS);
+    const safety = near.map(p => p.safety).sort((a, b) => a - b)[NEIGHBOURS >> 1];
+    data.POIS[id] = { id, type, ...s, safety, estimated: true };
+  }
+  existing.push(...Object.keys(more.stops).map(id => data.POIS[id]));
+  // some presets say how many stops they have, and one how many countries
+  for (const [r, n] of before) {
+    r.label = r.label.replace(new RegExp(`(?<=[( ])${n} 站\\)`), `${members(r).length} 站)`);
+    if (more.overviews?.[r.id]) r.label = r.label.replace(/\d+ 國/, `${r.states.length} 國`);
+  }
   return data;
 }
 
 // Universities are stops too, so that a trip can go there, but they are listed only for those who ask for them.
+// Splits the largest countries into regions, for the lists of places only: `state` stays as it was.
+export function addAreas(data, lines) {
+  const all = Object.values(data.POIS), names = {};
+  for (const [code, ...rest] of lines) {
+    names[code] = { names: rest.slice(0, 7) };
+    for (const id of rest[7].split(',')) {
+      const p = data.POIS[id];
+      if (!p || p.area || !code.startsWith(p.state + '-')) throw new Error(`areas.txt: ${code} ${id}`);
+      p.area = code;
+    }
+  }
+  const split = new Set(all.filter(p => p.area).map(p => p.state));
+  for (const p of all.filter(p => split.has(p.state) && !p.area)) {
+    if (p.type !== 'campus') throw new Error(`areas.txt: no region for ${p.id}`);
+    p.area = all.filter(q => q.state === p.state && q.type !== 'campus').sort((a, b) => apart(p, a) - apart(p, b))[0].area;
+  }
+  return names;
+}
+
 export function addCampuses(data, uni) {
   for (const [id, u] of Object.entries(uni.list)) {
     if (data.POIS[id]) throw new Error(`${id} already exists`);

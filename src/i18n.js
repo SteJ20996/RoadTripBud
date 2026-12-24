@@ -256,9 +256,10 @@ const STRINGS = {
   legApprox: ['方框是概略範圍，不是街區界線', 'Boxes are approximate, not street boundaries', '사각형은 대략적 범위이며 실제 경계가 아닙니다', '枠はおおよその範囲で、街区の境界ではありません', 'Cadres approximatifs, pas des limites de rues', 'Los recuadros son aproximados, no límites de calles'],
 
   safetyGuess: ['安全分（估計）', 'Safety (estimate)', '안전 점수(추정)', '安全スコア（推定）', 'Sécurité (estimation)', 'Seguridad (estimada)'],
-  safetyGuessNote: ['這一站的安全分是估計值：取最近 5 座公園的中間分數，不是當地治安統計。', 'This safety score is an estimate: the middle score of the five nearest parks, not local crime figures.', '이 안전 점수는 추정치입니다. 가장 가까운 공원 5곳의 중간값이며 현지 치안 통계가 아닙니다.', 'この安全スコアは推定値です。最も近い 5 つの公園の中央値で、現地の治安統計ではありません。', 'Ce score est une estimation : la valeur médiane des cinq parcs les plus proches, pas une statistique locale.', 'Esta puntuación es una estimación: el valor medio de los cinco parques más cercanos, no una estadística local.'],
+  safetyGuessNote: ['這一站的安全分是估計值：取最近 5 個同類站點（城市或公園）的中間分數，不是當地治安統計。', 'This safety score is an estimate: the middle score of the five nearest stops of the same kind (city or park), not local crime figures.', '이 안전 점수는 추정치입니다. 가장 가까운 같은 종류(도시 또는 공원) 5곳의 중간값이며 현지 치안 통계가 아닙니다.', 'この安全スコアは推定値です。最も近い同じ種類（都市または公園）の 5 か所の中央値で、現地の治安統計ではありません。', 'Ce score est une estimation : la valeur médiane des cinq étapes les plus proches du même type (ville ou parc), pas une statistique locale.', 'Esta puntuación es una estimación: el valor medio de las cinco paradas más cercanas del mismo tipo (ciudad o parque), no una estadística local.'],
   safetyScore: ['安全分', 'Safety', '안전 점수', '安全スコア', 'Sécurité', 'Seguridad'],
   hours: ['開放時間', 'Opening hours', '운영 시간', '営業時間', 'Horaires', 'Horarios'],
+  licence: ['外國駕照', 'Foreign licences', '해외 면허', '外国の運転免許', 'Permis étrangers', 'Licencias extranjeras'],
   cutoff: ['最後入場與截停', 'Last entry and cut-offs', '입장 마감', '最終入場・締切', 'Dernière entrée', 'Última entrada y cierres'],
   booking: ['預約', 'Booking', '예약', '予約', 'Réservation', 'Reservación'],
   officialSite: ['官方網站與預約', 'Official site and booking', '공식 사이트·예약', '公式サイト・予約', 'Site officiel et réservation', 'Sitio oficial y reservas'],
@@ -448,6 +449,38 @@ const STRINGS = {
 };
 
 // Preset names. The zh-TW label comes from the data. Columns: en, ko, ja, fr, es.
+// Whose licence is good for driving, in the countries of East Asia. Columns as above. Checked 2026-12-24.
+const LICENCE_NOTES = {
+  CN: { url: 'https://english.shanghai.gov.cn/en-Transportation/20241212/bd0bcbb71e234bf1807d808490a5fa4a.html', site: 'english.shanghai.gov.cn', text: [
+    '中國大陸不能直接用境外駕照開車。要先帶護照、駕照和中文譯本，親自向當地交警申請臨時駕駛許可，停留三個月以內適用。',
+    'A licence from elsewhere is not enough in mainland China. Apply in person to the local traffic police for a temporary driving permit first, with your passport, licence and its Chinese translation. It covers stays of up to three months.',
+    '중국 본토에서는 해외 면허만으로 운전할 수 없습니다. 여권, 면허증, 중국어 번역본을 가지고 현지 교통경찰에 직접 가서 임시 운전 허가를 먼저 받아야 하며, 3개월 이내 체류에 적용됩니다.',
+    '中国本土では国外の免許だけでは運転できません。パスポート、免許証、中国語訳を持って現地の交通警察へ行き、先に臨時運転許可を受けます。3か月以内の滞在が対象です。',
+    'En Chine continentale, un permis étranger ne suffit pas. Il faut d’abord demander en personne à la police de la route locale un permis temporaire, avec passeport, permis et traduction en chinois. Il vaut pour un séjour de trois mois au plus.',
+    'En China continental no basta una licencia extranjera. Primero hay que pedir en persona a la policía de tránsito local un permiso temporal, con pasaporte, licencia y su traducción al chino. Vale para estancias de hasta tres meses.'] },
+  JP: { url: 'https://english.jaf.or.jp/use-jaf-more/drive-in-japan', site: 'JAF', text: [
+    '日本只承認依1949年日內瓦公約核發的國際駕照。台灣、德國、法國、瑞士、比利時、摩納哥的駕照則要附日文譯本。兩者都是入境後最長一年。',
+    'Japan accepts only international permits issued under the 1949 Geneva Convention. Licences from Taiwan, Germany, France, Switzerland, Belgium and Monaco need a Japanese translation instead. Either is good for up to one year after entry.',
+    '일본은 1949년 제네바 협약에 따른 국제운전면허증만 인정합니다. 대만, 독일, 프랑스, 스위스, 벨기에, 모나코 면허는 일본어 번역문이 필요합니다. 모두 입국 후 최장 1년입니다.',
+    '日本で使える国際運転免許証は1949年ジュネーブ条約に基づくものだけです。台湾、ドイツ、フランス、スイス、ベルギー、モナコの免許には日本語訳が必要です。いずれも入国から最長1年です。',
+    'Le Japon n’accepte que les permis internationaux délivrés selon la convention de Genève de 1949. Les permis de Taïwan, d’Allemagne, de France, de Suisse, de Belgique et de Monaco doivent être accompagnés d’une traduction japonaise. Validité : un an au plus après l’entrée.',
+    'Japón solo acepta permisos internacionales emitidos según la Convención de Ginebra de 1949. Las licencias de Taiwán, Alemania, Francia, Suiza, Bélgica y Mónaco necesitan una traducción al japonés. En ambos casos, hasta un año desde la entrada.'] },
+  KR: { url: 'https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140664', site: 'VISITKOREA', text: [
+    '在韓國，持有效國際駕照或韓國互相承認的外國駕照，入境後最長可開一年。租車公司條件不一，常要求滿21歲、駕齡一年以上。',
+    'In Korea an international permit, or a foreign licence that Korea recognises, is good for up to one year after entry. Rental firms set their own terms, often a minimum age of 21 and a year of driving.',
+    '한국에서는 유효한 국제운전면허증이나 상호 인정 외국 면허로 입국 후 최장 1년간 운전할 수 있습니다. 렌터카 회사마다 조건이 다르며 만 21세 이상, 운전 경력 1년 이상을 요구하는 곳이 많습니다.',
+    '韓国では、有効な国際運転免許証か韓国が相互に認める外国免許で、入国から最長1年運転できます。レンタカー会社の条件はまちまちで、21歳以上、運転歴1年以上を求めることが多いです。',
+    'En Corée, un permis international, ou un permis étranger reconnu, permet de conduire un an au plus après l’entrée. Les loueurs fixent leurs conditions, souvent 21 ans et un an de permis au minimum.',
+    'En Corea, un permiso internacional o una licencia extranjera reconocida permite conducir hasta un año desde la entrada. Cada arrendadora pone sus condiciones, a menudo 21 años y un año de experiencia como mínimo.'] },
+  TW: { url: 'https://tpcmv.thb.gov.tw/cp.aspx?n=9452', site: 'thb.gov.tw', text: [
+    '在台灣，與台灣互惠的國家所核發的國際駕照可以直接開車30天，更久要先到監理機關辦簽證。',
+    'In Taiwan an international permit from a country with a reciprocal agreement is good for 30 days. For longer, have it registered at a motor vehicles office first.',
+    '대만에서는 상호 협정국이 발급한 국제운전면허증으로 30일간 바로 운전할 수 있습니다. 그보다 길면 먼저 감리소에서 등록해야 합니다.',
+    '台湾では、相互承認のある国が発行した国際運転免許証で30日間運転できます。それより長い場合は、先に監理機関で手続きが必要です。',
+    'À Taïwan, un permis international d’un pays lié par un accord de réciprocité vaut 30 jours. Au-delà, il faut d’abord le faire enregistrer dans un bureau des véhicules.',
+    'En Taiwán, un permiso internacional de un país con acuerdo de reciprocidad vale 30 días. Para más tiempo hay que registrarlo antes en una oficina de vehículos.'] }
+};
+
 const PRESET_NAMES = {
   socal: ['Southern California', '남부 캘리포니아', '南カリフォルニア', 'Californie du Sud', 'Sur de California'],
   westcoast3: ['West Coast (CA/OR/WA)', '서부 해안 3개 주', '西海岸 3 州', 'Côte Ouest (CA/OR/WA)', 'Costa Oeste (CA/OR/WA)'],
@@ -466,7 +499,7 @@ const PRESET_NAMES = {
   eu_alps: ['Alps by car', '알프스 드라이브', 'アルプスドライブ', 'Les Alpes en voiture', 'Los Alpes en auto'],
   eu_south: ['Mediterranean south', '남유럽 지중해', '南欧・地中海', 'Méditerranée', 'Mediterráneo'],
   eu_north: ['Nordics, Britain, Netherlands', '북유럽·영국·네덜란드', '北欧・英国・オランダ', 'Nord, Royaume-Uni, Pays-Bas', 'Nórdicos, Reino Unido y Países Bajos'],
-  eu_all: ['All 15 European countries', '유럽 15개국 전체', 'ヨーロッパ 15 か国', 'Les 15 pays d’Europe', 'Los 15 países de Europa'],
+  eu_all: ['Europe: 31 countries', '유럽 31개국', 'ヨーロッパ 31 か国', 'Europe : 31 pays', 'Europa: 31 países'],
   all50: ['All 50 US states and DC', '미국 50개 주와 DC', '全米 50 州と DC', 'Les 50 États et DC', 'Los 50 estados y DC'],
   ea_jp: ['Japan and Hokkaido', '일본·홋카이도', '日本と北海道', 'Japon et Hokkaido', 'Japón y Hokkaido'],
   ea_kr: ['South Korea', '한국 일주', '韓国', 'Corée du Sud', 'Corea del Sur'],

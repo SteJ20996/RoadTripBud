@@ -23,6 +23,7 @@ const WARNING = { features: [{ properties: { event: 'Winter Storm Warning', stat
 const FORECAST = { properties: { timeseries: Array.from({ length: 96 }, (_, i) => ({ time: new Date(Math.floor(Date.now() / 864e5) * 864e5 + i * 36e5).toISOString(),
   data: { instant: { details: { air_temperature: i % 24 - 5, wind_speed: 14 } }, next_1_hours: { summary: { symbol_code: 'lightsnow' }, details: { precipitation_amount: 0.2 } } } })) } };
 
+const ADDED = Object.keys(JSON.parse(readFileSync(new URL('../data/world_stops.json', import.meta.url), 'utf8')).stops).length;
 // Most tests begin with a trip. `state: null` is a first visit, which has none.
 const TRIP = { rangeSet: false, origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'], states: ['CA', 'NV', 'UT', 'AZ'] };
 async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CLOSED, weather = true, tilesUpTo = 99 } = {}) {
@@ -102,7 +103,8 @@ test('browser', opts, async s => {
         return out;
       });
       assert.equal(Object.keys(res).length, 33);
-      assert.equal(res.all_global, 317 + 39);
+      assert.equal(res.all_global, 317 + 39 + ADDED);
+      assert.equal(res.ea_jp, 13, 'a classic loop stays one that can be driven');
       assert.equal(res.all_na, 181 + 39);
       assert.equal(res.sa_patagonia, 5);
     }),
@@ -255,7 +257,7 @@ test('browser', opts, async s => {
     s.test('a park added later is found, scored as an estimate, and dates nobody published are marked', async t => {
       const p = await open(t, { state: { lang: 'en' } });
       await p.click('#tab-places');
-      assert.match(await p.getAttribute('#placeSearch', 'placeholder'), /356/);
+      assert.match(await p.getAttribute('#placeSearch', 'placeholder'), new RegExp(317 + 39 + ADDED));
       await p.fill('#placeSearch', 'Letchworth');
       await p.click('[data-open=letchworth]');
       const card = await p.locator('#card').textContent();
@@ -315,10 +317,33 @@ test('browser', opts, async s => {
       await p.click('#originBtn');
       assert.match(await text(p, '#originBody'), /最近用過\s*洛杉磯/);
       await p.fill('#originSearch', '德國');
-      assert.equal(await p.locator('#originBody [data-origin]').count(), 3);
+      assert.equal(await p.locator('#originBody [data-origin]').count(), 10);
       await p.click('#originDialog [data-close]');
       assert.ok(await p.locator('#originDialog').isHidden());
       assert.equal(await text(p, '#originName'), '首爾');
+    }),
+    s.test('China and Japan are listed by region, and a country saved earlier still shows its places', async t => {
+      const p = await open(t, { state: { origin: 'shanghai', selected: ['shanghai', 'hangzhou'], states: ['EA-JP'], group: 'EA' } });
+      await p.click('#originBtn');
+      assert.match(await text(p, '#originBody'), /南韓[\s\S]*中國\s*華北[\s\S]*華東[\s\S]*西北[\s\S]*日本\s*北海道[\s\S]*關西/);
+      assert.equal(await p.locator('#originBody [data-area][aria-current=true]').getAttribute('data-area'), 'EA-CN-E');
+      await p.click('#originBody [data-area=EA-CN-SW]');
+      assert.equal(await text(p, '#originTitle'), '西南');
+      assert.ok(await p.locator('#originBody [data-origin=kunming]').isVisible());
+      assert.equal(await p.locator('#originBody [data-origin=guangzhou]').count(), 0);
+      await p.click('#originDialog [data-close]');
+      await p.click('[data-tab=places]');
+      const on = await p.locator('#stateList [aria-pressed=true]').evaluateAll(l => l.map(b => b.dataset.state));
+      assert.ok(on.length === 7 && on.every(s => s.startsWith('EA-JP-')), on.join());
+      assert.match(await text(p, '#stateList [data-state=EA-JP-H]'), /日本 北海道/);
+      await p.click('#clearFilter');
+      const north = readFileSync(new URL('../data/areas.txt', import.meta.url), 'utf8').match(/^EA-CN-NE\|.*\|(.+)$/m)[1].split(',');
+      await p.click('#stateList [data-state=EA-CN-NE]');
+      assert.equal(await p.locator('#placeList [data-open]').count(), north.length);
+      assert.match(await text(p, '#placeList'), /哈爾濱\s*中國 東北三省/);
+      await p.click('#placeList [data-open=harbin]');
+      assert.match(await text(p, '#card .body'), /外國駕照\s*中國大陸不能直接用境外駕照開車/);
+      await p.click('#card [data-card=close]');
     }),
     s.test('the end is set from the header or a card, swapped, and turned back into a loop', async t => {
       const p = await open(t);
@@ -462,7 +487,6 @@ test('browser', opts, async s => {
       await p.click('#planApply');
       assert.equal(await text(p, '#figDays'), '8');
       assert.equal(await p.locator('#dayList .day').count(), 8);
-      assert.match(await text(p, '#dayList'), /玩一天，不開長途/);
       await p.click('[data-tool=plan]');
       assert.match(await text(p, '#planReplaces'), /和目前的行程一樣/);
       await p.click('#planApply');
@@ -477,6 +501,14 @@ test('browser', opts, async s => {
         await p.click('#planDialog [data-auto]');
         assert.notEqual(await text(p, '#planPreview'), narrow);
       }
+    }),
+
+    s.test('where there is little to add, a planned trip gives whole days to its stops', async t => {
+      const p = await open(t, { state: { origin: 'cairo', selected: ['cairo'], started: true, group: 'MEA', states: [] } });
+      await p.click('[data-tool=plan]');
+      await p.$eval('#planDaysSlider', el => { el.value = 5; el.dispatchEvent(new Event('input', { bubbles: true })); });
+      await p.click('#planApply');
+      assert.match(await text(p, '#dayList'), /玩一天，不開長途/);
     }),
 
     s.test('weather and time to allow: averages, forecast, warnings, and a fallback', async t => {

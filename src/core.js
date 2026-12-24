@@ -92,14 +92,25 @@ function createCore(DATA) {
     inState('EA-JP'), inState('EA-TW'), inState('EA-KR'), inState('OC-AU'),
     inState('MEA-MA'), inState('MEA-AE'), inState('MEA-TR'), inState('MEA-ZA'), inState('MEA-TZ'),
     // countries with universities but no stops: by air, as nobody has checked a way there by road
-    inState('EU-FI'), inState('EU-RU'), inState('SEA-IN'), inState('SEA-KZ'), inState('SEA-ID'), inState('MEA-SA'), inState('MEA-QA'),
+    inState('EU-RU'), inState('SEA-IN'), inState('SEA-KZ'), inState('SEA-ID'), inState('MEA-SA'), inState('MEA-QA'),
     oneOf('hobart', 'cradlemountain'),                          // Bass Strait
     oneOf('auckland', 'rotorua', 'tongariro', 'wellington'),    // Cook Strait
     oneOf('maui', 'haleakala'),                                 // the only two stops sharing a Hawaiian island
-    oneOf('okinawa'), oneOf('sapporo'), oneOf('jeju'), oneOf('santorini'), oneOf('glacierbay'),
+    oneOf('okinawa'), oneOf('yakushima'), oneOf('ishigaki'), oneOf('sapporo'), oneOf('jeju'), oneOf('penghu'), oneOf('kinmen'), oneOf('liuqiu'), oneOf('santorini'), oneOf('crete'), oneOf('sanya'), oneOf('glacierbay'),
     oneOf('bali'), oneOf('komodo'), oneOf('palawan'), oneOf('galapagos'),
     oneOf('honolulu'), oneOf('kauai'), oneOf('hawaiivolcanoes')
   ];
+  // Across the Baltic: Finland and the Baltic states are a long way round by land from Sweden, Norway and Denmark.
+  const isFinland = inState('EU-FI'), isBaltic = p => ['EU-EE', 'EU-LV', 'EU-LT'].includes(p.state);
+  const isScandinavia = p => ['EU-SE', 'EU-NO', 'EU-DK'].includes(p.state);
+  const inFarNorth = oneOf('lofoten', 'tromso', 'abisko', 'rovaniemi');
+  function balticLeg(a, b) {
+    if (isFinland(b) || isScandinavia(b) && !isFinland(a)) [a, b] = [b, a];
+    if (isFinland(a) && b.state === 'EU-EE') return 'ferry'; // Helsinki-Tallinn, two hours
+    if (isFinland(a) && isScandinavia(b)) return inFarNorth(a) && inFarNorth(b) ? null : a.lat < 63 && b.lat < 63 && b.state === 'EU-SE' ? 'ferry' : 'flight';
+    if (isFinland(a) && !isFinland(b)) return 'flight';
+    return isScandinavia(a) && isBaltic(b) ? 'flight' : null;
+  }
   const isYucatan = p => p.state === 'MX-QROO' || p.state === 'MX-YUC';
   const isBajaSur = inState('MX-BCS');
 
@@ -111,7 +122,9 @@ function createCore(DATA) {
     if (FLIGHT_LANDMASS.some(t => only(t, a, b))) return 'flight';
     if (FERRY_LANDMASS.some(t => only(t, a, b))) return 'ferry';
     if (only(inState('EU-GR'), a, b) && (a.lon < 15 || b.lon < 15)) return 'flight';
-    if (only(oneOf('lofoten'), a, b) && (a.lat < 63 || b.lat < 63)) return 'flight';
+    const baltic = balticLeg(a, b);
+    if (baltic) return baltic;
+    if (only(inFarNorth, a, b) && (a.lat < 63 || b.lat < 63) && !(isFinland(a) && isFinland(b))) return 'flight';
     if (only(inState('MEA-EG'), a, b)) return 'ferry'; // Nuweiba-Aqaba, Red Sea
     // Gulf of California: southern Baja <-> mainland Mexico
     if (only(isBajaSur, a, b) && [a, b].every(p => p.state.startsWith('MX-')) &&
@@ -697,7 +710,7 @@ function createCore(DATA) {
     const all = Object.values(POIS).filter(p => p.type !== 'campus');
     if (!states.length) return all;
     const set = new Set(states);
-    return all.filter(p => set.has(p.state));
+    return all.filter(p => set.has(p.state) || set.has(p.area));
   }
 
   function presetStops(preset) {
