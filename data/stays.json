@@ -3426,10 +3426,10 @@
    "checked": "2026-12-24"
   },
   "fourcorners": {
-   "min": 0.25,
+   "min": 0.17,
    "max": 2,
    "basis": "guide",
-   "note": "約10分鐘到2小時，看是否用餐逛攤位",
+   "note": "看是否用餐、逛攤位",
    "url": "https://en.wikivoyage.org/wiki/Four_Corners",
    "title": "Four Corners – Wikivoyage",
    "checked": "2026-12-24"
