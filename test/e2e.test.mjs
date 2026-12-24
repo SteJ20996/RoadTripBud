@@ -898,6 +898,42 @@ test('browser', opts, async s => {
       const s = await q.evaluate(() => JSON.parse(localStorage.sjrt01_state));
       assert.deepEqual([s.selected, s.tripDays, s.idealHours, s.startDate, s.lang], [['la', 'lv'], 0, 6.5, '', 'zh-TW']);
     }),
+    s.test('driving rules: every country of the trip, also one that is only passed', async t => {
+      const p = await open(t, { state: { origin: 'munich', selected: ['munich', 'venice'], states: [] } });
+      const rows = p.locator('#lands [data-land]');
+      assert.deepEqual(await rows.evaluateAll(l => l.map(x => x.dataset.land)), ['DE', 'AT', 'IT']);
+      assert.match(await rows.nth(1).locator('summary').innerText(), /奧地利[^]*只路過[^]*靠右行駛[^]*112[^]*要通行證/);
+      const tip = p.locator('.strip [data-rules=AT]');
+      assert.match(await tip.innerText(), /途中經過奧地利：.*先買通行證/);
+      assert.equal(await tip.count(), 1, 'told once, not again on the way back');
+      await tip.click();
+      assert.equal(await rows.nth(1).evaluate(x => x.open), true);
+      assert.match(await rows.nth(1).innerText(), /酒駕標準[^]*0\.05%[^]*一般速限[^]*130 km\/h/);
+      await p.click('#tripTools [data-tool=export]');
+      const full = await p.inputValue('#exportText');
+      assert.ok(full.indexOf('== 開車須知 ==') < full.indexOf('== 第 1 天'), 'before the days, where it is found fast');
+      assert.match(full, /奧地利 \(只路過\)\n {2}- 緊急電話：112/);
+      await p.click('#exportSize [data-size=short]');
+      const short = await p.inputValue('#exportText');
+      assert.ok(short.includes('緊急電話') && !short.includes('一般速限'));
+
+      // Belgium's vignette is announced for May 2027, so only a trip after that hears of it.
+      const belgium = async startDate => { const q = await open(t, { state: { origin: 'paris', selected: ['paris', 'brussels'], states: [], startDate } }); return (await q.locator('.strip [data-rules=BE]').allInnerTexts()).join(); };
+      assert.match(await belgium('2099-06-01'), /預定 2027年5月1日 起：高速公路要先買通行證/);
+      const far = await open(t, { state: { origin: 'vienna', selected: ['vienna', 'budapest', 'sofia', 'thessaloniki'], states: [] } });
+      assert.equal(await far.locator('#lands').evaluate(x => x.open), false, 'a long list starts closed');
+      await far.locator('.strip [data-rules=RS]').click();
+      assert.equal(await far.locator('#lands').evaluate(x => x.open), true);
+
+      const uk = await open(t, { state: { origin: 'london', selected: ['london', 'paris'], states: [], lang: 'en' } });
+      assert.match(await uk.locator('.strip [data-rules=FR]').first().innerText(), /drive on the right/);
+      assert.match(await uk.locator('.strip [data-rules=GB]').innerText(), /drive on the left/, 'the side is told at every change');
+      const la = await open(t, { state: { origin: 'la', selected: ['la', 'lv'], states: [] } });
+      assert.equal(await la.locator('#lands [data-land]').count(), 1);
+      assert.equal(await la.locator('.strip [data-rules]').count(), 0, 'no border, no note');
+      await la.locator('#dayList [data-open=lv]').first().click();
+      assert.match(await la.locator('#card').innerText(), /在美國開車[^]*911/);
+    }),
     s.test('a day opens in the map service that can drive there', async t => {
       const links = async (origin, selected) => { const p = await open(t, { state: { origin, selected, states: [] } }); return p.locator('#dayList .nav a').evaluateAll(l => l.map(a => a.href)); };
       const [us, kr, cn] = [await links('la', ['la', 'lv', 'zion']), await links('seoul', ['seoul', 'jeonju', 'busan']), await links('beijing', ['beijing', 'pingyao', 'xian'])];

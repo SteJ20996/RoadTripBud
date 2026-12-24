@@ -26,6 +26,8 @@ function createCore(DATA) {
     return code === 'UK' ? 'GB' : code;
   }
 
+  const countryAt = p => p.id === 'macau' ? 'MO' : countryOf(p); // Macau shares Hong Kong's region but not its rules
+
   // ---------------------------------------------------------------- WGS-84 -> GCJ-02
   // Coarse outline of mainland China as [lat, lon]. A bounding box is not enough: it also
   // swallows Korea, western Japan, northern Vietnam and northern Thailand.
@@ -168,15 +170,21 @@ function createCore(DATA) {
   // Lines traced along a public road map: one for most corridors, and a network for every other pair.
   const LINES = DATA.ROAD_LINES || { corridors: {}, roads: [] };
   const ABROAD = 5; // a road through a third country counts as this many times longer
-  const network = new Map(); // junction or stop -> [{ to, miles, minutes, land, name, row, back }]
-  for (const row of LINES.roads) {
+  const CLOSED = ['BY', 'RU', 'UA', 'KP']; // no way through for a holiday: war, or borders shut to visitors by car
+  const DETOUR = 20;
+  const network = new Map(); // junction or stop -> [{ to, miles, minutes, land, name, row, back, through }]
+  // Miles per country in driving order. A stretch with one code lies in that country all the way.
+  const THROUGH = DATA.ROAD_COUNTRIES || { roads: '', corridors: {} };
+  const milesIn = (text, miles) => text ? text.split(' ').map(x => { const [, code, d] = x.match(/^(\w\w)([\d.]*)$/); return [code, d ? +d : miles]; }) : [];
+  const roadLands = THROUGH.roads.split(',');
+  LINES.roads.forEach((row, i) => {
     const [a, b, miles, minutes, land, name] = row.split(' ', 6);
-    const edge = { miles: +miles, minutes: +minutes, land, name: name === '-' ? '' : name.replace('_', ' '), row };
+    const edge = { miles: +miles, minutes: +minutes, land, name: name === '-' ? '' : name.replace('_', ' '), row, through: milesIn(land === '-' ? roadLands[i] : land, +miles) };
     for (const [from, to, back] of [[a, b, false], [b, a, true]]) {
       if (!network.has(from)) network.set(from, []);
       network.get(from).push({ ...edge, to, back });
     }
-  }
+  });
   // Quickest way from one stop to every other, given the countries the trip may use. Kept for later calls.
   const waysFrom = new Map();
   function ways(from, lands) {
@@ -205,7 +213,8 @@ function createCore(DATA) {
       const [minutes, at] = pop();
       if (minutes > best.get(at).minutes) continue;
       for (const e of network.get(at) || []) {
-        const m = minutes + e.minutes * (e.land === '-' || lands.includes(e.land) ? 1 : ABROAD);
+        const shut = e.through.some(([code]) => CLOSED.includes(code) && !lands.includes(code));
+        const m = minutes + e.minutes * (shut ? DETOUR : e.land === '-' || lands.includes(e.land) ? 1 : ABROAD);
         if (best.has(e.to) && best.get(e.to).minutes <= m) continue;
         best.set(e.to, { minutes: m, from: at, edge: e });
         push([m, e.to]);
@@ -220,9 +229,9 @@ function createCore(DATA) {
   const joined = new Map(); // university -> where it joins, or null when no road is near
   function joinRoad(id) {
     if (POIS[id].type !== 'campus' || joined.has(id)) return;
-    roadLines ||= LINES.roads.map(row => {
+    roadLines ||= LINES.roads.map((row, i) => {
       const [a, b, miles, minutes, land, name] = row.split(' ', 6);
-      return { a, b, miles: +miles, minutes: +minutes, land, name: name === '-' ? '' : name.replace('_', ' '), pts: decodeAt(row.slice(row.lastIndexOf(' ') + 1), 1e4) };
+      return { a, b, miles: +miles, minutes: +minutes, land, through: milesIn(land === '-' ? roadLands[i] : land, +miles), name: name === '-' ? '' : name.replace('_', ' '), pts: decodeAt(row.slice(row.lastIndexOf(' ') + 1), 1e4) };
     });
     const { lat, lon } = POIS[id], k = Math.cos(lat * Math.PI / 180), gap = q => Math.hypot(q[0] - lat, (q[1] - lon) * k) * 69;
     let best = { spur: JOIN_MILES };
@@ -233,7 +242,7 @@ function createCore(DATA) {
     const len = road.pts.map((q, j) => j ? straightMiles({ lat: q[0], lon: q[1] }, { lat: road.pts[j - 1][0], lon: road.pts[j - 1][1] }) : 0);
     const upTo = n => len.slice(0, n + 1).reduce((x, y) => x + y, 0) / (len.reduce((x, y) => x + y, 0) || 1);
     const link = (to, part, extra, pts) => {
-      const edge = { miles: road.miles * part + extra, minutes: road.minutes * part + extra / SPUR_MPH * 60, land: road.land, name: road.name, line: pts };
+      const edge = { miles: road.miles * part + extra, minutes: road.minutes * part + extra / SPUR_MPH * 60, land: road.land, through: road.through, name: road.name, line: pts };
       for (const [from, end, back] of [[id, to, false], [to, id, true]]) {
         if (!network.has(from)) network.set(from, []);
         network.get(from).push({ ...edge, to: end, back });
@@ -253,7 +262,7 @@ function createCore(DATA) {
   function roadBetween(aId, bId) {
     if (aId > bId) {
       const r = roadBetween(bId, aId);
-      return r && { miles: r.miles, names: [...r.names].reverse(), pts: () => r.pts().reverse() };
+      return r && { miles: r.miles, names: [...r.names].reverse(), lands: [...r.lands].reverse(), pts: () => r.pts().reverse() };
     }
     const key = `${aId}|${bId}`;
     if (!roadsKnown.has(key)) roadsKnown.set(key, findRoad(aId, bId));
@@ -264,7 +273,8 @@ function createCore(DATA) {
     const known = LINES.corridors[`${aId}|${bId}`], turned = LINES.corridors[`${bId}|${aId}`];
     if (known || turned) {
       const [miles, line] = (known || turned).split(' ');
-      return { miles: +miles, names: [], pts: () => known ? decodeAt(line, 1e4) : decodeAt(line, 1e4).reverse() };
+      const lands = milesIn(THROUGH.corridors[`${aId}|${bId}`] || THROUGH.corridors[`${bId}|${aId}`], 0);
+      return { miles: +miles, names: [], lands: known ? lands : lands.reverse(), pts: () => known ? decodeAt(line, 1e4) : decodeAt(line, 1e4).reverse() };
     }
     if (corridor(aId, bId)) return null; // a corridor that could not be traced keeps its own line
     const a = POIS[aId], b = POIS[bId];
@@ -289,10 +299,21 @@ function createCore(DATA) {
       names = runs.filter(r => r.name && r.miles >= least).map(r => r.name).filter((n, i, all) => n !== all[i - 1]);
       least *= 1.3;
     } while (names.length > 4);
-    return { miles, names, pts: () => edges.flatMap((e, i) => {
+    const lands = new Map();
+    for (const e of edges) for (const [code, d] of e.back ? [...e.through].reverse() : e.through) lands.set(code, (lands.get(code) || 0) + d);
+    return { miles, names, lands: [...lands], pts: () => edges.flatMap((e, i) => {
       const pts = e.line ? [...e.line] : decodeAt(e.row.slice(e.row.lastIndexOf(' ') + 1), 1e4);
       return (e.back ? pts.reverse() : pts).slice(i ? 1 : 0);
     }) };
+  }
+
+  // Countries a drive runs through, in order, from the first stop's to the last one's. The outlines and the road
+  // map are coarse, so a few miles across a border do not count (Neum in Bosnia has had a bypass since 2022).
+  const PASSING = 6;
+  function landsBetween(aId, bId) {
+    const from = countryAt(POIS[aId]), to = countryAt(POIS[bId]);
+    const mid = (roadBetween(aId, bId)?.lands || []).filter(([code, d]) => d >= PASSING && code !== from && code !== to).map(([code]) => code);
+    return [...new Set([from, ...mid, to])];
   }
 
   // The real road if it is known, then the preset corridor, otherwise a gentle bend that is only an estimate.
@@ -955,7 +976,7 @@ function createCore(DATA) {
   }
 
   return {
-    REGION_PRESETS, continentOf, countryOf, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
+    REGION_PRESETS, continentOf, countryOf, countryAt, landsBetween, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
     legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, optimizeRoute, buildItinerary, planTrip, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
     presetStops, nearbyIds, autoSelect, scoreTier, currencyOf, findPrices
   };

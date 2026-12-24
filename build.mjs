@@ -48,6 +48,8 @@ for (const [id, c] of Object.entries(checks.stops)) {
 data.GUIDES = JSON.parse(read('data/parks.json')).parks;
 data.PARK_ROADS = JSON.parse(read('data/park_roads.json'));
 data.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
+data.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
+if (data.ROAD_COUNTRIES.roads.split(',').length !== data.ROAD_LINES.roads.length) throw new Error('road_countries.json is out of step with road_lines.json: run tools/road_countries.mjs');
 data.STAYS = JSON.parse(read('data/stays.json'));
 // Every sight needs a time: from a page that says so (it has an address), or our estimate.
 for (const line of read('data/sight_times.txt').split('\n')) {
@@ -64,6 +66,8 @@ for (const [id, city] of Object.entries(JSON.parse(read('data/rv_cities.json')).
   data.GUIDES[id] = city;
 }
 data.US_CAMPS = JSON.parse(read('data/campgrounds_us.json'));
+data.DRIVING = JSON.parse(read('data/driving.json'));
+for (const c of Object.values(data.DRIVING.countries)) { delete c.why; delete c.unsure; } // for whoever checks the data, not for the page
 data.TRANSIT = JSON.parse(read('data/transit.json'));
 for (const id of Object.keys(data.TRANSIT.cities)) if (data.POIS[id]?.type !== 'city') throw new Error(`transit.json: ${id} is not a city`);
 

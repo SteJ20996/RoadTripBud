@@ -7,6 +7,8 @@ const EAST = JSON.parse(read('data/east_parks.json'));
 const WORLD = JSON.parse(read('data/world_stops.json'));
 const D = addStops(addStops(JSON.parse(read('data/sjrt01_full_geo_data.json')), EAST), WORLD);
 D.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
+D.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
+const DRIVING = JSON.parse(read('data/driving.json'));
 const createCore = new Function(read('src/core.js') + ';return createCore')(), core = createCore(D);
 const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LICENCE_NOTES, LANG_COL }')();
 const P = Object.values(D.POIS);
@@ -671,4 +673,53 @@ test('prices in the texts are read with the right currency', () => {
     n += found.length;
   }
   assert.ok(n > 200, String(n));
+});
+
+test('a drive names the countries it only passes, and keeps out of closed ones', () => {
+  const through = (a, b) => core.landsBetween(a, b).join(' ');
+  assert.equal(through('munich', 'venice'), 'DE AT IT');
+  assert.equal(through('venice', 'munich'), 'IT AT DE');
+  assert.equal(through('salzburg', 'innsbruck'), 'AT DE', 'the short way between two Austrian cities is German');
+  assert.equal(through('budapest', 'sofia'), 'HU RS BG');
+  assert.equal(through('paris', 'amsterdam'), 'FR BE NL');
+  assert.equal(through('prague', 'vienna'), 'CZ AT');
+  assert.equal(through('vilnius', 'warsaw'), 'LT PL', 'not by way of Belarus');
+  assert.equal(through('split', 'dubrovnik'), 'HR', 'the bridge goes round the Bosnian coast');
+  assert.equal(through('jokulsarlon', 'myvatn'), 'IS');
+  assert.equal(through('hongkong', 'macau'), 'HK MO');
+  assert.equal(through('la', 'lv'), 'US');
+  assert.equal(D.ROAD_COUNTRIES.roads.split(',').length, D.ROAD_LINES.roads.length);
+  const near = P.filter(p => ['EU', 'EA'].includes(core.continentOf(p)));
+  for (const a of near) for (const b of near) {
+    if (a.id >= b.id || core.straightMiles(a, b) > 500 || core.seaLegType(a.id, b.id)) continue;
+    for (const c of core.landsBetween(a.id, b.id)) assert.ok(!['BY', 'UA', 'RU'].includes(c), `${a.id} ${b.id} ${c}`);
+  }
+  // Without the country data the road map still works.
+  const plain = createCore({ ...D, ROAD_COUNTRIES: undefined });
+  assert.equal(plain.roadBetween('munich', 'venice').miles, core.roadBetween('munich', 'venice').miles);
+});
+
+test('driving rules cover every country a trip can reach', () => {
+  const { countries } = DRIVING, needed = new Set(P.map(core.countryAt));
+  for (const p of Object.values(JSON.parse(read('data/universities.json')).list)) if (p.state) needed.add(core.countryOf(p));
+  const passed = new Set(D.ROAD_COUNTRIES.roads.split(/[, ]/).map(x => x.slice(0, 2)).filter(Boolean));
+  for (const c of [...needed, ...['LI', 'RS', 'MK', 'AL', 'XK'].filter(x => passed.has(x))]) assert.ok(countries[c], c);
+  const KINDS = ['vignette', 'booths', 'electronic', 'some', 'city', 'none'], LEFT = 'GB IE JP AU NZ HK MO SG MY TH ID IN ZA TZ'.split(' ');
+  for (const [code, c] of Object.entries(countries)) {
+    assert.equal(c.side, LEFT.includes(code) ? 'L' : 'R', code);
+    const e = c.emergency;
+    assert.ok(e.all || e.police && e.ambulance && e.fire, `${code} emergency`);
+    for (const n of Object.values(e)) assert.ok(n === null || /^\d{2,6}$/.test(n), `${code} ${n}`);
+    assert.ok(c.alcohol.limit === null || c.alcohol.limit >= 0 && c.alcohol.limit <= 0.08, `${code} alcohol`);
+    assert.ok(c.alcohol.novice === null || c.alcohol.novice <= c.alcohol.limit, `${code} novice`);
+    const top = c.speed.unit === 'mph' ? 85 : 160;
+    for (const k of ['town', 'road', 'motorway']) assert.ok(c.speed[k] === null || c.speed[k] >= 20 && c.speed[k] <= top, `${code} ${k}`);
+    assert.ok(c.toll.kinds.length && c.toll.kinds.every(k => KINDS.includes(k)) && (c.toll.kinds.length === 1 || !c.toll.kinds.includes('none')), `${code} toll`);
+    assert.ok(c.toll.kinds[0] === 'none' || c.toll.text, `${code} toll text`);
+    assert.ok(c.sources.length && [...c.sources, ...c.rules].every(x => /^https?:\/\//.test(x.url)), `${code} sources`);
+    assert.ok(c.rules.length <= 3 && c.rules.every(x => x.text.length <= 60), `${code} rules`);
+  }
+  for (const k of ['sideL', 'sideR', 'passesBy', 'enters', ...KINDS.map(k => `toll_${k}`)]) assert.equal(text.STRINGS[k].length, 6, k);
+  const keys = [...read('src/i18n.js').split('const LICENCE_NOTES')[0].matchAll(/^ {2}(\w+): \[/gm)].map(m => m[1]);
+  assert.deepEqual(keys.filter((k, i) => keys.indexOf(k) !== i), [], 'no label is defined twice');
 });
