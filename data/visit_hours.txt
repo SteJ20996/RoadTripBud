@@ -1,5 +1,6 @@
 # When a stop can be visited. Read from the hours and cutoff texts of the original catalogue (sjrt01_full_geo_data.json)
 # and of the stops added later (east_parks.json, world_stops.json).
+# Corrected with card_checks.json on 2026-12-24.
 # Only stops that shut as a whole, or whose main sight (kind starts with m) does. A stop that is not listed is open all
 # day or its text gives no usable time, and then nothing is checked. Months the text does not cover are left out,
 # except where the stricter time is used.
@@ -24,10 +25,10 @@ rrc|06:00|20:00|c|4-9
 rrc|06:00|19:00|c|10-10
 hoover|05:00|21:00|c|
 multnomah|05:00|22:00|c|
-shoshone|07:00|21:00|c|
+shoshone|sr|ss|c|
 gardengods|05:00|21:00|c|
 whitesands|07:00|ss|e|
-carlsbad|08:00|15:30|e|
+carlsbad|09:30|14:30|e|
 stlouis|09:00|18:00|c|
 teotihuacan|08:00|16:30|e|
 tulum|08:00|15:30|e|
@@ -37,25 +38,33 @@ montstmichel|09:00|18:00|me|5-8
 montstmichel|09:30|17:00|me|9-4
 neuschwanstein|09:00|18:00|mc|4-9
 neuschwanstein|10:00|16:00|mc|10-3
-granada|08:30|18:00|mc|
+granada|08:30|20:00|mc|4-9
+granada|08:30|18:00|mc|10-3
 plitvice|07:00|20:00|c|6-8
 plitvice|08:00|18:00|c|4-5
 plitvice|08:00|18:00|c|9-10
+plitvice|08:30|16:30|e|11-3
 nikko|09:00|17:00|mc|4-10
 nikko|09:00|16:00|mc|11-3
-kamakura|08:00|17:30|mc|
+kamakura|08:00|17:30|mc|4-9
+kamakura|08:00|17:00|mc|10-3
 taroko|sr|18:00|c|
 zhangjiajie|07:00|17:00|mc|
-dunhuang|08:00|18:00|mc|
-lhasa|09:00|15:40|mc|
+dunhuang|08:00|18:00|mc|4-10
+dunhuang|09:00|15:10|me|11-3
+lhasa|09:00|15:40|me|5-10
+lhasa|09:30|15:20|me|11-4
 jiufen|10:00|20:00|c|
-uluru|05:00|21:00|c|
+uluru|05:00|21:00|c|12-2
+uluru|06:30|19:30|c|3-11
 milfordsound|09:00|15:30|me|
-siemreap|05:00|18:00|mc|
-petra|06:00|18:00|c|
+siemreap|05:00|18:30|mc|
+petra|06:00|18:00|c|4-10
+petra|06:00|16:00|c|11-3
 serengeti|06:00|18:00|c|
-elcalafate|08:00|18:00|mc|
-iguazu|08:00|18:00|c|
+elcalafate|08:00|18:00|mc|9-4
+elcalafate|09:00|16:00|mc|5-8
+iguazu|08:00|16:00|e|
 letchworth|06:00|23:00|c|
 watkinsglen|sr|ss|c|
 baxter|06:00|22:00|c|5-10
