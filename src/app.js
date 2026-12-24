@@ -304,7 +304,7 @@ const FLAG = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"
 function stopRow(id, time = '', notes = []) {
   const p = POIS[id], w = state.startDate && weatherOn(id, parkDay(id));
   return `<li class="stop">${pinHtml(id)}<button type="button" data-open="${id}"><span class="nm">${esc(nameOf(p))}</span>${w ? `<i class="wx">${w.forecast ? esc(t(skyKey(w.sky))) + ' ' : ''}${degrees(w.hi, id)} / ${degrees(w.lo, id)}</i>` : ''}${time ? `<small>${esc(time)}</small>` : ''}${mark(p)}</button></li>` +
-    notes.map(n => `<li class="tip${n.info ? '' : ' bad'}">${esc(n.text)}</li>`).join('');
+    notes.map(n => `<li class="tip${n.info ? '' : ' bad'}">${n.id ? `<button type="button" class="link" data-open="${n.id}">${esc(n.text)}</button>` : esc(n.text)}</li>`).join('');
 }
 function issueText(x) {
   if (x.kind === 'jam') return t('issueJamI15');
@@ -393,6 +393,7 @@ function renderTrip() {
       const shutLeg = l => state.startDate && l.part === 1 ? shutOnLeg(l, rec.day).map(r => `<li class="tip bad">${esc(t('tipLeg', { road: guideName(r.name) }))}</li>`).join('') : '';
       rows = (d.legs[0].part > 1 ? nightRow() : stopRow(first, t('leaveAt', { t: timeText(rec.start) }), bad.filter(leaving))) +
         d.legs.map((l, k) => legRow(l) + shutLeg(l) + (l.part < l.parts ? nightRow() : stopRow(l.to, timeText(rec.stops[k]), [...bad.filter(x => x.id === l.to && !leaving(x)), ...shutAt(l.to),
+          ...(TRANSIT.cities[l.to] ? [{ info: true, id: l.to, text: t('lotTip', { name: content(TRANSIT.cities[l.to].park[0].name) }) }] : []),
           ...(l === last && tomorrow === l.to ? [{ info: true, text: t('nextMorning') }] : [])]))).join('');
     }
     const totals = d.stay ? '' : `<span>${dots(distText(d.miles), hoursText(d.driveHours + d.seaHours))}</span>`;
@@ -879,8 +880,14 @@ function lengthText(ft, m) {
 const awayText = w => state.lang.startsWith('zh') ? content(w.distance_text) : `${w.distance_m} m (${Math.round(w.distance_m / 0.9144)} yd)`;
 const dayText = d => new Intl.DateTimeFormat(state.lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(d));
 const outLink = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+// In mainland China the links open Amap, which expects the shifted positions used on Chinese maps.
+const inChina = o => core.isInMainlandChina(o.lat, o.lon);
+function amapLink(from, to, mode) {
+  const at = o => { const { lat, lng } = core.wgs84ToGcj02(o.lat, o.lon); return `${lng.toFixed(6)},${lat.toFixed(6)}`; };
+  return `https://uri.amap.com/navigation?${from ? `from=${at(from)}&` : ''}to=${at(to)}&mode=${mode}`;
+}
 // an unconfirmed pin must not become a navigation target, so those are searched by name
-const directions = o => outLink(`https://www.google.com/maps/dir/?api=1&destination=${o.approx ? encodeURIComponent(o.approx) : `${o.lat},${o.lon}`}`, t('directions'));
+const directions = o => outLink(inChina(o) && !o.approx ? amapLink(null, o, 'car') : `https://www.google.com/maps/dir/?api=1&destination=${o.approx ? encodeURIComponent(o.approx) : `${o.lat},${o.lon}`}`, t('directions'));
 const approxNote = o => o.approx ? `<span class="dim">${esc(t('approx'))}</span>` : '';
 const goTo = (o, name) => `<button type="button" class="link" data-go="${o.lat},${o.lon}">${esc(name)}</button>`;
 
@@ -1046,6 +1053,29 @@ function parkHtml(id) {
   return `${html}</div>${g ? sourceHtml(g) : ''}${g?.access && !POIS[id].estimated ? `<p class="hint">${esc(t('olderData'))}</p>` : ''}`;
 }
 
+// ---------------------------------------------------------------- leaving the car outside a city
+const { TRANSIT } = DATA;
+// Live timetables are left to the map services.
+function rideLink(from, to) {
+  const at = o => `${o.lat},${o.lon}`;
+  const url = inChina(to) ? amapLink(from, to, 'bus') : `https://www.google.com/maps/dir/?api=1${from ? `&origin=${at(from)}` : ''}&destination=${at(to)}&travelmode=transit`;
+  return outLink(url, t('rideGo', { site: t(inChina(to) ? 'amap' : 'gmap') }));
+}
+const lotFacts = (x, id) => `<span>${esc(content(x.ride))}</span>${x.cost ? `<span>${esc(content(x.cost))}</span>` : ''}
+  <b class="${x.overnight === true ? '' : 'dim'}">${esc(t(x.overnight === true ? 'lotNight' : x.overnight === false ? 'lotNoNight' : 'lotNightUnknown'))}</b>${x.tall ? `<b>${esc(content(x.tall))}</b>` : ''}${x.near ? `<span class="dim">${esc(t('lotNear'))}</span>` : ''}
+  <span class="acts">${directions(x)}${rideLink(x, POIS[id])}${outLink(x.url, t('details'))}</span>`;
+function transitHtml(id) {
+  const p = POIS[id], r = TRANSIT.cities[id];
+  if (p.type !== 'city') return '';
+  if (!r) return `<h3>${esc(t('rideOnly'))}</h3><p>${rideLink(null, p)}</p>`;
+  const line = (key, text, url) => text ? `<p class="gap"><b>${esc(t(key))}</b><br>${esc(content(text))}${url ? ` ${outLink(url, t('details'))}` : ''}</p>` : '';
+  return `<div class="row-between"><h3>${esc(t('ride'))}</h3><button type="button" class="link" data-card="lots">${esc(t('showPlace'))}</button></div>
+    <p>${esc(content(r.verdict))}</p><ul class="lots">${r.park.map(x => `<li>${goTo(x, content(x.name))}${lotFacts(x, id)}</li>`).join('')}</ul>
+    ${line('rideTicket', r.ticket, r.ticketUrl)}${line('rideLast', r.last, r.lastUrl)}
+    ${r.trips?.length ? `<p class="gap"><b>${esc(t('rideTrips'))}</b></p><ul class="lines">${r.trips.map(x => `<li>${outLink(x.url, sightName({ name: x.to }))} ${esc(content(x.by))}</li>`).join('')}</ul>` : ''}
+    ${sourceHtml({ checked: TRANSIT.checked, sources: r.sources })}`;
+}
+
 // ---------------------------------------------------------------- entrance fees and annual passes
 const { PASSES } = DATA;
 function passHtml(id) {
@@ -1175,7 +1205,7 @@ function poiCard(id) {
   const p = POIS[id], micro = CITY_MICRO[id];
   const notice = DATA.NOTICES?.[id];
   let body = notice ? `<div class="cut"><h3>${esc(t('notice'))}</h3><p>${esc(content(notice.text))}</p>${sourceHtml(notice)}</div>` : '';
-  body += `<p>${esc(content(p.summary))}</p>${stayHtml(DATA.STAYS.stops[id], id)}${sightsHtml(id)}${weatherHtml(id)}${passHtml(id)}${parkHtml(id)}`;
+  body += `<p>${esc(content(p.summary))}</p>${stayHtml(DATA.STAYS.stops[id], id)}${sightsHtml(id)}${transitHtml(id)}${weatherHtml(id)}${passHtml(id)}${parkHtml(id)}`;
   body += `<h3>${esc(t('truth'))}</h3><p><b>${esc(content(noEmoji(p.truth.badge)))}</b><br>${esc(content(p.truth.fact))}</p>${p.estimated ? `<p class="hint">${esc(t('safetyGuessNote'))}</p>` : ''}`;
   body += factsHtml(p) + licenceHtml(p);
   if (micro) {
@@ -1395,6 +1425,8 @@ function microItems(cities, unis) {
       items.push({ lat: s.lat, lon: s.lon, z: 200, title: name, popup: `<div class="zone-pop"><b>${esc(name)}</b></div>`, html: `<div class="item spot ${kind}"></div>${label('near', name, kind === 'food' ? 12 : 11)}` });
     };
     (CITY_MICRO[id]?.viral || []).forEach(s => spot(s, 'view'));
+    (TRANSIT.cities[id]?.park || []).forEach(x => items.push({ lat: x.lat, lon: x.lon, z: 270, title: content(x.name), popup: `<div class="zone-pop"><b>${esc(content(x.name))}</b>${lotFacts(x, id)}</div>`,
+      html: `<div class="item spot lot">P</div>${label('near', content(x.name), 7)}` }));
     (CITY_MICRO[id]?.foods || []).forEach(s => spot(s, 'food'));
     (CITY_ATTRACTIONS[id] || []).forEach(a => {
       const name = state.lang.startsWith('zh') ? content(a.name.match(NAME_SPLIT)?.[1] || a.name) : sightName(a);
@@ -1730,6 +1762,11 @@ function flyToPark(id) {
   const v = frame(group.map(p => [p.lat, p.lon]), 12);
   goToPoint(v.lat, v.lon, Math.max(v.zoom, MICRO_ZOOM));
 }
+// The car parks together with the city they serve.
+function flyToLots(id) {
+  const v = frame([POIS[id], ...TRANSIT.cities[id].park].map(p => [p.lat, p.lon]), 13);
+  goToPoint(v.lat, v.lon, Math.max(v.zoom, MICRO_ZOOM));
+}
 // The view that shows all these points beside the open card, or above the sheet on a phone.
 function frame(pts, maxZoom) {
   const box = $('stage').getBoundingClientRect(), phone = isPhone();
@@ -1763,8 +1800,8 @@ function goToPoint(lat, lon, zoom = 14) {
   if (isPhone()) { openSheet(false); closeCard(); }
 }
 function renderLegend({ zones, parks, cities, unis }) {
-  const spots = [cities.some(id => CITY_ATTRACTIONS[id]) && ['spot sight', 'attractions'], (isMicro() ? unis.length : showsCampuses()) && ['dot campus', 'typeCampus']].filter(Boolean)
-    .map(([k, s]) => `<li><i class="${k}"></i>${esc(t(s))}</li>`).join('');
+  const spots = [cities.some(id => CITY_ATTRACTIONS[id]) && ['spot sight', 'attractions'], isMicro() && cities.some(id => TRANSIT.cities[id]) && ['spot lot', 'ride', 'P'], (isMicro() ? unis.length : showsCampuses()) && ['dot campus', 'typeCampus']].filter(Boolean)
+    .map(([k, s, mark = '']) => `<li><i class="${k}">${mark}</i>${esc(t(s))}</li>`).join('');
   $('legend').innerHTML = !isMicro() ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li>${plan.days.some(d => d.legs.some(l => l.parts > 1)) ? `<li><i class="bed"></i>${esc(t('overnight'))}</li>` : ''}${spots}</ul><p>${esc(t('legZoomHint'))}</p>`
     : (zones || !parks.length && !spots ? `<ul>${[['safe', 'legSafe'], ['warn', 'legWarn'], ['danger', 'legDanger']].map(([k, s]) => `<li class="t-${k}"><i class="box"></i>${esc(t(s))}</li>`).join('')}</ul><p>${esc(t('legApprox'))}</p>` : '') + (spots && `<ul>${spots}</ul>`)
     + (parks.length ? `<ul>${[['gate', 'entrances'], ['scenic', 'viewpoints']].map(([k, s]) => `<li><i class="spot ${k}"></i>${esc(t(s))}</li>`).join('')}
@@ -1992,7 +2029,7 @@ on('card', 'click', e => {
   if (b.dataset.open) return openCard(b.dataset.open);
   if (b.dataset.sight) return openCard(id, b.dataset.sight);
   if (b.dataset.go) return goToPoint(...b.dataset.go.split(',').map(Number));
-  ({ close: closeCard, back: () => openCard(id), toggle: () => toggleStop(id), origin: () => chooseOrigin(id), end: () => chooseEnd(id), loop: () => setEnd(''), fly: () => flyToCity(id), park: () => flyToPark(id), drive: () => flyToDrive(id), date: showDate, sights: () => showSights(id),
+  ({ close: closeCard, back: () => openCard(id), toggle: () => toggleStop(id), origin: () => chooseOrigin(id), end: () => chooseEnd(id), loop: () => setEnd(''), fly: () => flyToCity(id), lots: () => flyToLots(id), park: () => flyToPark(id), drive: () => flyToDrive(id), date: showDate, sights: () => showSights(id),
     show: () => { const at = state.card.sight ? CITY_ATTRACTIONS[id].find(x => x.id === state.card.sight) : POIS[id]; goToPoint(at.lat, at.lon); } })[b.dataset.card]();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.card && !document.querySelector('dialog[open]')) closeCard(); });

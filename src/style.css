@@ -446,6 +446,17 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 .spot.gate.best::before { width: 20px; height: 20px; border-radius: 4px; content: "★"; display: grid; place-items: center; color: #fff; font: 700 12px/1 Overpass, sans-serif; outline: 2px solid var(--park); }
 .spot.scenic.step { width: 22px; height: 22px; border-radius: 50%; background: var(--park); border: 2px solid #fff; color: #fff; font: 750 12px/1 Overpass, sans-serif; box-shadow: 0 0 3px rgb(0 0 0 / .5); }
 .spot.scenic.step::before { content: none; }
+.spot.lot { width: 20px; height: 20px; border-radius: 4px; background: #fff; border: 2.5px solid #15181d; color: #15181d; font: 800 13px/1 Overpass, sans-serif; box-shadow: 0 0 3px rgb(0 0 0 / .5); }
+.spot.lot::before { content: none; }
+.lots { list-style: none; border-bottom: 1px solid var(--line); margin: 8px 0; }
+.gap + .gap { margin-top: 8px; }
+#legend i.lot { font-size: 11px; font-style: normal; border-width: 2px; }
+.lots li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.lots li > .link { text-align: left; font-weight: 650; }
+.lots li > :is(span, b) { display: block; }
+.lots li > b { font-weight: 650; }
+.lots b.dim { color: var(--muted); font-weight: 500; }
+.strip .tip .link { text-align: left; font-size: inherit; }
 .spot.noentry { width: 22px; height: 22px; border-radius: 50%; background: #15181d; border: 2px solid #fff; box-shadow: 0 0 3px rgb(0 0 0 / .5); }
 .spot.noentry::before { rotate: 0deg; width: 11px; height: 4px; border: 0; border-radius: 1px; background: #fff; box-shadow: none; }
 #legend .ln.drive { background: #4f46e5; }

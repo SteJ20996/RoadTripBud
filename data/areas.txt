@@ -1,19 +1,19 @@
 # Large countries split into the regions travellers know, for the lists of places. code|zh-TW|zh-CN|en|ko|ja|fr|es|stops
 # China: the seven customary regions. Japan: the eight regions, with Shikoku and Chugoku together. A university takes the region of the nearest stop in its country.
-EA-CN-N|華北|华北|North China|화베이|華北|Chine du Nord|Norte de China|beijing,tianjin,chengde,datong,pingyao
-EA-CN-NE|東北三省|东北三省|Northeast China|둥베이|東北三省|Chine du Nord-Est|Noreste de China|dalian,changbaishan,harbin
-EA-CN-E|華東|华东|East China|화둥|華東|Chine de l’Est|Este de China|shanghai,suzhou,nanjing,hangzhou,huangshan,taishan,qingdao,wuyuan,xiamen,wuyishan
-EA-CN-C|華中|华中|Central China|화중|華中|Chine centrale|Centro de China|luoyang,songshan,wuhan,changsha,fenghuang,zhangjiajie
-EA-CN-S|華南|华南|South China|화난|華南|Chine du Sud|Sur de China|guangzhou,guilin,sanya
-EA-CN-SW|西南|西南|Southwest China|시난|西南|Chine du Sud-Ouest|Suroeste de China|chengdu,jiuzhaigou,leshan,chongqing,huangguoshu,kunming,yunnan,shangrila,xishuangbanna,lhasa
-EA-CN-NW|西北|西北|Northwest China|시베이|西北|Chine du Nord-Ouest|Noroeste de China|xian,zhangye,dunhuang,qinghailake,urumqi,kanas
-EA-JP-H|北海道|北海道|Hokkaido|홋카이도|北海道|Hokkaidō|Hokkaido|sapporo,hakodate,furano,shiretoko
-EA-JP-T|日本東北|日本东北|Tohoku|도호쿠|東北地方|Tōhoku|Tohoku|towada,sendai
-EA-JP-K|關東|关东|Kanto|간토|関東|Kantō|Kanto|tokyo,kamakura,nikko
-EA-JP-C|中部與富士山|中部与富士山|Chubu & Mt. Fuji|주부·후지산|中部・富士山|Chūbu et mont Fuji|Chubu y monte Fuji|mtfuji,nagano,takayama,kanazawa,nagoya
-EA-JP-W|關西|关西|Kansai|간사이|関西|Kansai|Kansai|kyoto,osaka,nara,himeji,iseshima,koyasan
-EA-JP-S|山陰山陽與四國|山阴山阳与四国|Chugoku & Shikoku|산인·산요·시코쿠|山陰・山陽・四国|Chūgoku et Shikoku|Chugoku y Shikoku|hiroshima,izumo,takamatsu,matsuyama
-EA-JP-Q|九州與沖繩|九州与冲绳|Kyushu & Okinawa|규슈·오키나와|九州・沖縄|Kyūshū et Okinawa|Kyushu y Okinawa|fukuoka,nagasaki,aso,beppu,kagoshima,okinawa
+EA-CN-N|華北|华北|North China|화베이|華北|Chine du Nord|Norte de China|beijing,tianjin,chengde,shanhaiguan,datong,wutaishan,pingyao,hohhot,hulunbuir
+EA-CN-NE|東北三省|东北三省|Northeast China|둥베이|東北三省|Chine du Nord-Est|Noreste de China|shenyang,dalian,changbaishan,harbin
+EA-CN-E|華東|华东|East China|화둥|華東|Chine de l’Est|Este de China|shanghai,suzhou,wuxi,nanjing,yangzhou,hangzhou,shaoxing,ningbo,huangshan,jiuhuashan,jinan,taishan,qingdao,yantai,nanchang,lushan,sanqingshan,wuyuan,fuzhou,quanzhou,xiamen,wuyishan
+EA-CN-C|華中|华中|Central China|화중|華中|Chine centrale|Centro de China|zhengzhou,kaifeng,luoyang,songshan,yuntaishan,wuhan,yichang,enshi,shennongjia,wudangshan,changsha,fenghuang,zhangjiajie
+EA-CN-S|華南|华南|South China|화난|華南|Chine du Sud|Sur de China|guangzhou,shenzhen,kaiping,chaozhou,guilin,detian,beihai,haikou,sanya
+EA-CN-SW|西南|西南|Southwest China|시난|西南|Chine du Sud-Ouest|Suroeste de China|chengdu,jiuzhaigou,leshan,siguniang,daocheng,chongqing,huangguoshu,libo,xijiang,fanjingshan,kunming,yunnan,shangrila,luguhu,xishuangbanna,lhasa
+EA-CN-NW|西北|西北|Northwest China|시베이|西北|Chine du Nord-Ouest|Noroeste de China|xian,huashan,hukou,lanzhou,maijishan,zhangye,jiayuguan,dunhuang,qinghailake,yinchuan,urumqi,turpan,kanas,sayram,kashgar
+EA-JP-H|北海道|北海道|Hokkaido|홋카이도|北海道|Hokkaidō|Hokkaido|sapporo,otaru,toyako,hakodate,furano,akan,shiretoko
+EA-JP-T|日本東北|日本东北|Tohoku|도호쿠|東北地方|Tōhoku|Tohoku|hirosaki,towada,kakunodate,hiraizumi,sendai,ginzan,aizu
+EA-JP-K|關東|关东|Kanto|간토|関東|Kantō|Kanto|tokyo,yokohama,kamakura,nikko,kusatsu
+EA-JP-C|中部與富士山|中部与富士山|Chubu & Mt. Fuji|주부·후지산|中部・富士山|Chūbu et mont Fuji|Chubu y monte Fuji|mtfuji,izu,karuizawa,nagano,matsumoto,tateyama,takayama,kanazawa,nagoya
+EA-JP-W|關西|关西|Kansai|간사이|関西|Kansai|Kansai|kyoto,osaka,nara,himeji,amanohashidate,iseshima,koyasan,shirahama
+EA-JP-S|山陰山陽與四國|山阴山阳与四国|Chugoku & Shikoku|산인·산요·시코쿠|山陰・山陽・四国|Chūgoku et Shikoku|Chugoku y Shikoku|okayama,onomichi,hiroshima,yamaguchi,izumo,tottori,takamatsu,tokushima,kochi,matsuyama
+EA-JP-Q|九州與沖繩|九州与冲绳|Kyushu & Okinawa|규슈·오키나와|九州・沖縄|Kyūshū et Okinawa|Kyushu y Okinawa|fukuoka,nagasaki,kumamoto,aso,beppu,miyazaki,kagoshima,yakushima,okinawa,ishigaki
 OC-AU-NSW|新南威爾斯與坎培拉|新南威尔士与堪培拉|New South Wales & Canberra|뉴사우스웨일스·캔버라|ニューサウスウェールズ・キャンベラ|Nouvelle-Galles du Sud et Canberra|Nueva Gales del Sur y Canberra|sydney,bluemountains,jervisbay,canberra,snowymountains
 OC-AU-VIC|維多利亞州|维多利亚州|Victoria|빅토리아주|ビクトリア州|Victoria|Victoria|melbourne,greatoceanroad,grampians,wilsonsprom
 OC-AU-QLD|昆士蘭州|昆士兰州|Queensland|퀸즐랜드주|クイーンズランド州|Queensland|Queensland|goldcoast,brisbane,kgari,whitsundays,cairns,daintree

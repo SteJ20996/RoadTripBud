@@ -345,6 +345,32 @@ test('browser', opts, async s => {
       assert.match(await text(p, '#card .body'), /外國駕照\s*中國大陸不能直接用境外駕照開車/);
       await p.click('#card [data-card=close]');
     }),
+    s.test('park and ride: where to leave the car, on the card, on the map and in the day list', async t => {
+      const lots = JSON.parse(readFileSync(new URL('../data/transit.json', import.meta.url), 'utf8')).cities;
+      const p = await open(t, { state: { origin: 'lyon', end: 'paris', selected: ['lyon', 'paris'], states: [], group: 'EU' } });
+      const tip = p.locator('#dayList .tip [data-open=paris]');
+      assert.ok((await tip.textContent()).includes(lots.paris.park[0].name));
+      await tip.click();
+      assert.equal(await p.locator('#card .lots > li').count(), lots.paris.park.length);
+      assert.match(await text(p, '#card .body'), /停車換乘/);
+      const ride = p.locator('#card .lots a[href*="travelmode=transit"]').first();
+      assert.match(await ride.getAttribute('href'), new RegExp(`origin=${lots.paris.park[0].lat},${lots.paris.park[0].lon}&destination=48`));
+      await p.click('#card [data-card=lots]');
+      await p.waitForFunction(n => document.querySelectorAll('#leafletMap .spot.lot').length >= n, lots.paris.park.length);
+      assert.match(await text(p, '#legend'), /停車換乘/);
+    }),
+    s.test('public transport in mainland China opens Amap, elsewhere Google Maps, also for cities without a car park', async t => {
+      const p = await open(t, { state: { origin: 'shanghai', selected: ['shanghai'], states: [], group: 'EA' } });
+      const link = async id => {
+        await p.click('[data-tab=places]');
+        await p.fill('#placeSearch', D.POIS[id].name.split(' ').slice(1).join(' '));
+        await p.locator(`#placeList [data-open=${id}]`).first().click();
+        return p.locator('#card a', { hasText: '查搭車路線' }).first().getAttribute('href');
+      };
+      const [lon, lat] = (await link('shanghai')).match(/^https:\/\/uri\.amap\.com\/navigation\?.*to=([\d.]+),([\d.]+)&mode=bus$/).slice(1).map(Number);
+      assert.ok(Math.abs(lon - D.POIS.shanghai.lon - 0.0045) < 0.002 && Math.abs(lat - D.POIS.shanghai.lat + 0.0019) < 0.002, 'shifted for Chinese maps');
+      assert.equal(await link('phx'), `https://www.google.com/maps/dir/?api=1&destination=${D.POIS.phx.lat},${D.POIS.phx.lon}&travelmode=transit`);
+    }),
     s.test('the end is set from the header or a card, swapped, and turned back into a loop', async t => {
       const p = await open(t);
       const last = () => p.locator('#dayList .stop .nm').last().textContent(); // off-screen days have no innerText

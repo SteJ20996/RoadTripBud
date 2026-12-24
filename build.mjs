@@ -41,6 +41,8 @@ for (const [id, city] of Object.entries(JSON.parse(read('data/rv_cities.json')).
   data.GUIDES[id] = city;
 }
 data.US_CAMPS = JSON.parse(read('data/campgrounds_us.json'));
+data.TRANSIT = JSON.parse(read('data/transit.json'));
+for (const id of Object.keys(data.TRANSIT.cities)) if (data.POIS[id]?.type !== 'city') throw new Error(`transit.json: ${id} is not a city`);
 
 const names = {};
 for (const line of read('data/names_extra.txt').split('\n')) {

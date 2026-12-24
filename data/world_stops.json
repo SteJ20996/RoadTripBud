@@ -2854,7 +2854,7 @@
    "lon": 19.93722,
    "summary": "波蘭舊都：中央集市廣場、瓦維爾城堡、猶太區與辛德勒工廠；近郊有維利奇卡鹽礦，西邊約70公里是奧斯威辛。",
    "hours": "辛德勒工廠：週一10–15點、其他日9–20點，每月第一個週二休。鹽礦遊客路線9–17點。",
-   "cutoff": "市區約六成是清潔交通區：2005年前的汽油車、2014年前的柴油車要付費，2027年起每天15茲羅提。往卡托維治的A4公路收費到2027/3/15止。",
+   "cutoff": "市區約六成是清潔運輸區，外國車進去前要先登記；2005年前的汽油車、2014年前的柴油車另要付費，2027年起每天15茲羅提。A4公路收費到2027/3/15止。",
    "reserve": "奧斯威辛可提前90天訂；鹽礦、瓦維爾、辛德勒工廠也先買票",
    "resUrl": "https://visit.auschwitz.org/",
    "truth": {
@@ -2899,6 +2899,18 @@
     {
      "title": "Koniec bramek na A4 od 16 marca 2027, Interia",
      "url": "https://motoryzacja.interia.pl/wiadomosci/news-koniec-bramek-na-a4-coraz-blizej-wiadomo-co-zmieni-sie-od-16,nId,23512899"
+    },
+    {
+     "title": "SCT 新邊界公開諮詢（克拉科夫市府，2026-11）",
+     "url": "https://bip.krakow.pl/?news_id=267451"
+    },
+    {
+     "title": "Radio Kraków：清潔運輸區規定",
+     "url": "https://www.radiokrakow.pl/aktualnosci/krakow/strefa-czystego-transportu-krakow-wszystko-co-musisz-wiedziec"
+    },
+    {
+     "title": "Radio Kraków：2026 年 3 月新票價",
+     "url": "https://www.radiokrakow.pl/aktualnosci/krakow/od-poniedzialku-nowe-ceny-biletow-komunikacji-w-krakowie-sprawdz"
     }
    ]
   },
@@ -8283,6 +8295,4569 @@
     {
      "title": "OpenStreetMap – Owaka",
      "url": "https://www.openstreetmap.org/node/268714237"
+    }
+   ]
+  },
+  "shenzhen": {
+   "name": "深圳 Shenzhen",
+   "local": "深圳市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 22.54667,
+   "lon": 114.05444,
+   "summary": "中央區有116樓觀景台、蓮花山與博物館，西邊有主題樂園和海濱公園，東邊是梧桐山與大鵬半島的明代所城。",
+   "hours": "深圳博物館10:00–18:00，週一休（假日除外）；平安金融中心觀景台10:00–20:00，週五六到21:00。",
+   "cutoff": "外地車牌平日7:00–9:00、17:30–19:30不得行駛市區道路。國際駕照不能用，要先辦臨時駕駛許可。去大鵬半島，夏季假日須先預約車輛。",
+   "reserve": "自然博物館、前海博物館要用微信小程序實名預約",
+   "resUrl": "https://sznhmuseum.org.cn",
+   "truth": {
+    "badge": "外地車牌平日尖峰禁行",
+    "fact": "2026年9月17日至2027年9月16日實施；2027年1月29日至2月20日暫停。前兩次不罰，第三次起罰款；外地車每月可上網申請一天免限行。"
+   },
+   "i18n": {
+    "ko": "선전",
+    "ja": "深圳",
+    "fr": "Shenzhen",
+    "es": "Shenzhen"
+   },
+   "sources": [
+    {
+     "title": "深圳交警限外通告（2026年9月17日至2027年9月16日，網易轉載）",
+     "url": "https://c.m.163.com/news/a/L6O2SUA40511HMV0.html"
+    },
+    {
+     "title": "2026國慶大鵬需要預約嗎（深圳本地寶）",
+     "url": "https://sz.bendibao.com/jt/2026930/1014291.htm"
+    },
+    {
+     "title": "深圳博物館目錄與開放時間（深圳本地寶）",
+     "url": "https://sz.bendibao.com/tour/2022218/ly883017.html"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "kaiping": {
+   "name": "開平碉樓 Kaiping Diaolou",
+   "local": "开平碉楼",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 22.35333,
+   "lon": 112.56205,
+   "summary": "稻田與竹林間的中西合璧防禦樓，20世紀初由海外僑民出資興建，列入世界遺產；另有立園與赤坎騎樓老街。",
+   "hours": "碉樓景區9:00–17:45，17:30停止入園；赤坎華僑古鎮10:00–22:00，21:30停止入園。",
+   "cutoff": "景點分散在幾個村，沒車不方便。碉樓約17:00起陸續關門，晚到只能看外觀。國際駕照不能用，要先辦臨時駕駛許可。",
+   "reserve": "無需提前預約，現場可買；買前先問套票",
+   "resUrl": "https://whc.unesco.org/en/list/1112/",
+   "truth": {
+    "badge": "不是一個園區",
+    "fact": "套票含立園、自力村、馬降龍、錦江里四處，從立園到錦江里直線約11公里；赤坎華僑古鎮另外收票（2025年8月成人145元），不在套票內。"
+   },
+   "i18n": {
+    "ko": "카이핑 댜오러우",
+    "ja": "開平楼閣",
+    "fr": "Diaolou de Kaiping",
+    "es": "Diaolou de Kaiping"
+   },
+   "sources": [
+    {
+     "title": "開平碉樓文化旅遊區（攜程，2026年12月查）",
+     "url": "https://m.ctrip.com/webapp/you/sight/kaiping525/22788.html"
+    },
+    {
+     "title": "Kaiping, Wikivoyage",
+     "url": "https://en.wikivoyage.org/wiki/Kaiping"
+    },
+    {
+     "title": "立園門票與碉樓套票（去哪兒）",
+     "url": "https://touch.piao.qunar.com/touch/detail.htm?id=5313"
+    },
+    {
+     "title": "赤坎華僑古鎮（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/525/135821.html"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "chaozhou": {
+   "name": "潮州與汕頭 Chaozhou & Shantou",
+   "local": "潮州市・汕头市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 23.67,
+   "lon": 116.63,
+   "summary": "潮州有浮橋與石梁相接的廣濟橋、開元寺和韓江邊的古城；汕頭有騎樓老街小公園，跨海大橋通南澳島。",
+   "hours": "廣濟橋10:00–17:30，17:00停止登橋；汕頭市博物館9:00–17:00，週一休館。",
+   "cutoff": "潮州古城有車輛通行預約和電子警察執法，車停城外再走進去。南澳大橋小車收96元，10級以上大風封橋；連假要預約入島。",
+   "reserve": "連假開車上南澳島要在「南澳暢行」小程序預約",
+   "resUrl": "https://www.chaozhou.gov.cn/",
+   "truth": {
+    "badge": "傍晚就過不了橋",
+    "fact": "廣濟橋中段是浮船，17:00停止登橋，約17:30撤船後橋從中間斷開；晚上只能在江邊看燈光，不能上橋。"
+   },
+   "i18n": {
+    "ko": "차오저우·산터우",
+    "ja": "潮州・汕頭",
+    "fr": "Chaozhou et Shantou",
+    "es": "Chaozhou y Shantou"
+   },
+   "sources": [
+    {
+     "title": "潮州廣濟橋（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/fengshun2934/56634.html"
+    },
+    {
+     "title": "潮州市人民政府公報2024年第1期：古城區域車輛通行預約通告目錄",
+     "url": "https://www.chaozhou.gov.cn/attachment/0/542/542404/3889079.pdf"
+    },
+    {
+     "title": "國慶預約入南澳資訊（鳳凰網，2026年）",
+     "url": "https://i.ifeng.com/c/8woOSf4R4ud"
+    },
+    {
+     "title": "南澳島全天24小時皆可預約入島（光明網）",
+     "url": "https://m.gmw.cn/2026-10/03/content_1304571288.htm"
+    },
+    {
+     "title": "南澳大橋（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/215/131138.html"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "quanzhou": {
+   "name": "泉州 Quanzhou",
+   "local": "泉州市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 24.91389,
+   "lon": 118.58583,
+   "summary": "宋元海港，22處世界遺產：開元寺雙塔、清淨寺、天后宮、洛陽橋，另有西街老城、蟳埔與清源山老君岩。",
+   "hours": "開元寺6:30–17:00入寺，17:40關門；海外交通史博物館9:00開門，週一休館。",
+   "cutoff": "西街東段8:30–23:30禁止汽車進入，全段禁停；連假中山中路也封。把車停在古城外圍。國際駕照不能用，要先辦臨時駕駛許可。",
+   "reserve": "海交館等市內博物館免費，須先在微信預約",
+   "resUrl": "https://www.quanzhou.gov.cn/",
+   "truth": {
+    "badge": "車開不進西街",
+    "fact": "鐘樓到新華路的西街每天8:30–23:30禁行汽車，週末與假日連電動車、腳踏車也禁；通告寫到2026年11月26日，以往每半年續辦，去前看現場公告。"
+   },
+   "i18n": {
+    "ko": "취안저우",
+    "ja": "泉州",
+    "fr": "Quanzhou",
+    "es": "Quanzhou"
+   },
+   "sources": [
+    {
+     "title": "鯉城區政府：繼續實施泉州西街（東段）限制通行的通告（2026年）",
+     "url": "https://www.qzlc.gov.cn/xxgk/zfxxgk/lcqzfxxgkml/13cxjsgl/202605/P020260520325770526550.pdf"
+    },
+    {
+     "title": "泉州2026年春節景區、展館開放時間及預約方式（搜狐）",
+     "url": "https://www.sohu.com/a/985959707_667779"
+    },
+    {
+     "title": "泉州海外交通史博物館開放與預約說明（搜狐）",
+     "url": "https://www.sohu.com/a/896153525_667779"
+    },
+    {
+     "title": "假日泉州管制、易堵路段通行指引（鳳凰網，2026年）",
+     "url": "https://i.ifeng.com/c/8whfrwTBkEP"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "fuzhou": {
+   "name": "福州 Fuzhou",
+   "local": "福州市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 26.07694,
+   "lon": 119.29167,
+   "summary": "明清坊巷老城三坊七巷、964年的華林寺木構大殿、金牛山架空步道，閩江南岸有舊領事館區煙台山。",
+   "hours": "三坊七巷街區全天開放；林則徐紀念館8:30–18:00，17:30停止入館，假日延到20:00。",
+   "cutoff": "三坊七巷搭地鐵1號線到東街口站走進去最省事，老街旅館多半沒車位。夏秋颱風來時街區與景區會臨時關閉。國際駕照不能用。",
+   "reserve": "街區無需預約；古宅聯票現場或網上買",
+   "resUrl": "https://www.fzsfqx.com.cn/",
+   "truth": {
+    "badge": "古宅要另外買票",
+    "fact": "走街免費，能進去看的宅院多半收票：小黃樓、水榭戲台20元，嚴復故居15元，郭柏蔭故居、劉家大院各10元，聯票70元。"
+   },
+   "i18n": {
+    "ko": "푸저우",
+    "ja": "福州",
+    "fr": "Fuzhou",
+    "es": "Fuzhou"
+   },
+   "sources": [
+    {
+     "title": "福州三坊七巷官網：票價與優惠",
+     "url": "https://www.fzsfqx.com.cn/"
+    },
+    {
+     "title": "福州林則徐紀念館（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/2040556/8719.html"
+    },
+    {
+     "title": "浙江福建景區颱風後恢復開放（光明網，2026年7月）",
+     "url": "https://m.gmw.cn/2026-07/12/content_1304530600.htm"
+    },
+    {
+     "title": "三坊七巷攻略（什麼值得買）",
+     "url": "https://post.smzdm.com/p/agol9g07/"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "ningbo": {
+   "name": "寧波與普陀山 Ningbo & Putuoshan",
+   "local": "宁波市・普陀山",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 29.875,
+   "lon": 121.54917,
+   "summary": "寧波有1561年的藏書樓天一閣、王澍設計的博物館和月湖；往東過跨海大橋到舟山，搭船上觀音道場普陀山。",
+   "hours": "天一閣8:30–17:30，17:00停止入園，週一上午休；寧波博物館9:00–17:00，16:00停止入館，週一休。",
+   "cutoff": "私家車不能上普陀山，停在朱家尖蜈蚣峙碼頭再搭船。夏秋颱風時景區會關閉。國際駕照不能用，要先辦臨時駕駛許可。",
+   "reserve": "普陀山門票、船票用「普陀山一碼通」實名預約",
+   "resUrl": "https://www.nbmuseum.cn/",
+   "truth": {
+    "badge": "車開不上普陀山",
+    "fact": "車只能停在朱家尖碼頭，2026年各攻略寫每天10至50元不等，再搭15至30分鐘的船；島上只有景區巴士，門票和船票都要先約時段。"
+   },
+   "i18n": {
+    "ko": "닝보·푸퉈산",
+    "ja": "寧波・普陀山",
+    "fr": "Ningbo et le mont Putuo",
+    "es": "Ningbo y el monte Putuo"
+   },
+   "sources": [
+    {
+     "title": "寧波博物院官網：開放時間",
+     "url": "https://www.nbmuseum.cn/"
+    },
+    {
+     "title": "天一閣博物院（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/83/9964.html"
+    },
+    {
+     "title": "2026年普陀山預約與登島攻略（新浪）",
+     "url": "https://www.sina.cn/gc/article/nivnent6745247.html"
+    },
+    {
+     "title": "2026舟山旅遊攻略：停車與船班（新浪）",
+     "url": "https://www.sina.cn/news/article/nikkhkc0361055.html"
+    },
+    {
+     "title": "浙江福建景區颱風後恢復開放（光明網，2026年7月）",
+     "url": "https://m.gmw.cn/2026-07/12/content_1304530600.htm"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "shaoxing": {
+   "name": "紹興 Shaoxing",
+   "local": "绍兴市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 30.0,
+   "lon": 120.58333,
+   "summary": "水巷老城裡有魯迅故居與三味書屋、南宋沈園、八字橋；城外是採石成湖的東湖和王羲之寫序的蘭亭。",
+   "hours": "魯迅故里8:30–21:00，20:30停止入園；蘭亭8:00–17:20，16:50停止入園。",
+   "cutoff": "古城巷窄車位少，連假可停城北樞紐停車場轉地鐵1號線（2026年五一24小時20元封頂）。國際駕照不能用，要先辦臨時駕駛許可。",
+   "reserve": "魯迅故里免費但要微信預約，連假盡早搶",
+   "resUrl": "https://www.sx.gov.cn/",
+   "truth": {
+    "badge": "免費卻常約不到",
+    "fact": "魯迅故里不收票，但各館限人數；2026年國慶預約名額接連額滿，魯迅中路與中興南路一帶塞車。先在「紹興魯迅紀念館」公眾號預約。"
+   },
+   "i18n": {
+    "ko": "사오싱",
+    "ja": "紹興",
+    "fr": "Shaoxing",
+    "es": "Shaoxing"
+   },
+   "sources": [
+    {
+     "title": "紹興魯迅故里（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/18/2193.html"
+    },
+    {
+     "title": "紹興，衝上熱搜TOP3：國慶魯迅故里預約額滿（鳳凰網，2026年）",
+     "url": "https://i.ifeng.com/c/8x3HhueNQtU"
+    },
+    {
+     "title": "五一期間紹興古城外停車接駁攻略（騰訊新聞，2026年）",
+     "url": "https://news.qq.com/rain/a/20260501A070H100"
+    },
+    {
+     "title": "紹興蘭亭景區（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/18/2190.html"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "yangzhou": {
+   "name": "揚州 Yangzhou",
+   "local": "扬州市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 32.39117,
+   "lon": 119.43625,
+   "summary": "運河邊的鹽商城市：瘦西湖水岸園林、個園與何園兩座宅園、東關街老街，還有大運河博物館。",
+   "hours": "大運河博物館週二至日9:00–17:00，16:00停止入館，週一休；瘦西湖6:00–22:00。",
+   "cutoff": "連假瘦西湖、大明寺周邊車位要先用「宜行揚州」小程序預約，沒約到會被引到外圍停車場轉接駁車，部分路段臨時單行或禁行。",
+   "reserve": "大運河博物館與瘦西湖旺季（4–5、10–11月）先上網約",
+   "resUrl": "https://www.grandcanalmuseum.cn/English.html",
+   "truth": {
+    "badge": "連假沒約車位進不去",
+    "fact": "瘦西湖與大明寺一帶可預約的車位約600個。2026年國慶起路口掃車牌放行，未預約的車導到老飛機場等7處外圍停車場，改搭5條接駁線。"
+   },
+   "i18n": {
+    "ko": "양저우",
+    "ja": "揚州",
+    "fr": "Yangzhou",
+    "es": "Yangzhou"
+   },
+   "sources": [
+    {
+     "title": "China Grand Canal Museum: visit",
+     "url": "https://www.grandcanalmuseum.cn/English.html"
+    },
+    {
+     "title": "揚州瘦西湖（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/12/1891.html"
+    },
+    {
+     "title": "揚州瘦西湖周邊車位預約與接駁（揚子晚報，2026年10月）",
+     "url": "https://www.yzwb.net/news/jiangsu/202610/t20261001_398962.html"
+    },
+    {
+     "title": "瘦西湖旺季預約說明（網易，2026年）",
+     "url": "https://c.m.163.com/news/a/L74BHSP70556NFX3.html"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "wuxi": {
+   "name": "無錫與太湖 Wuxi",
+   "local": "无锡市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 31.56667,
+   "lon": 120.28333,
+   "summary": "太湖北岸的城市：黿頭渚看湖與櫻花，馬山有八十多公尺高的靈山大佛，城裡是惠山古鎮和運河邊的南長街。",
+   "hours": "黿頭渚8:30–17:00；靈山勝境7:00–17:30；寄暢園8:00–17:00，16:30停止入園。",
+   "cutoff": "櫻花季和連假時，黿頭渚前的十方堤、渚山堤會禁止私家車，要停在外圍停車場換接駁車。國際駕照不能用，要先辦臨時駕駛許可。",
+   "reserve": "未見須預約的規定；櫻花季和連假先上網買票",
+   "resUrl": "https://www.wuxi.gov.cn/",
+   "truth": {
+    "badge": "連假湖邊禁車",
+    "fact": "2026年五一連假7:00–20:00，十方堤與渚山堤禁行私家車，駕駛人改停蠡湖未來城長橋停車場（約2400位）搭接駁車。櫻花多在3月中到4月初。"
+   },
+   "i18n": {
+    "ko": "우시와 타이후호",
+    "ja": "無錫・太湖",
+    "fr": "Wuxi et le lac Tai",
+    "es": "Wuxi y el lago Tai"
+   },
+   "sources": [
+    {
+     "title": "無錫景區停車與接駁指引，2026年五一（澎湃）",
+     "url": "https://m.thepaper.cn/newsDetail_forward_33093828"
+    },
+    {
+     "title": "太湖黿頭渚：開放時間與船班（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/10/1775.html"
+    },
+    {
+     "title": "黿頭渚2026年櫻花季（揚子晚報）",
+     "url": "https://www.yzwb.net/news/yysp/202602/t20260226_325771.html"
+    },
+    {
+     "title": "無錫靈山勝境（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/10/1770.html"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "jiuhuashan": {
+   "name": "九華山 Jiuhuashan",
+   "local": "九华山",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 30.54941,
+   "lon": 117.78239,
+   "summary": "地藏菩薩道場，山腰的九華街聚著化城寺、肉身寶殿等寺院，再搭纜車或爬石階上1306公尺的天台峰。",
+   "hours": "山區全年開放；多數寺院約8:00到17:00；大願文化園8:00–17:00，16:30停止入園。",
+   "cutoff": "連假、旺季週末和廟會期間私家車不能上山，要停在山下柯村換景區巴士。颱風、降雪時會關閉。國際駕照不能用。",
+   "reserve": "門票在柯村遊客中心或官方平台買",
+   "resUrl": "https://www.jiuhuashan.cc/",
+   "truth": {
+    "badge": "假日車停柯村",
+    "fact": "平日七座以下的車可在柯村買票後開上九華街；黃金週、連假、旺季週末和廟會禁行，得換巴士。山上停車白天15元、過夜25元（2022年規定）。"
+   },
+   "i18n": {
+    "ko": "주화산",
+    "ja": "九華山",
+    "fr": "Mont Jiuhua",
+    "es": "Monte Jiuhua"
+   },
+   "weather": {
+    "lat": 30.48222,
+    "lon": 117.80444,
+    "name": "九華街"
+   },
+   "sources": [
+    {
+     "title": "九華山門票、自駕與停車規定，2022年（大河票務網）",
+     "url": "https://www.dahepiao.com/lvyounews1/20220411264968.html"
+    },
+    {
+     "title": "九華山淡季票價：2025年11月15日至2026年1月15日（人民日報客戶端）",
+     "url": "https://www.peopleapp.com/column/30050766649-500007204899"
+    },
+    {
+     "title": "百歲宮纜車改造延後至2028年（東方財富，2026年12月）",
+     "url": "https://wap.eastmoney.com/a/202612103952403785.html"
+    },
+    {
+     "title": "颱風期間九華山關閉（光明網，2026年7月）",
+     "url": "https://m.gmw.cn/2026-07/10/content_1304528500.htm"
+    },
+    {
+     "title": "OpenStreetMap: 九華山遊客中心（柯村）",
+     "url": "https://www.openstreetmap.org/way/1565792903"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "lushan": {
+   "name": "廬山 Lushan",
+   "local": "庐山",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 29.57024,
+   "lon": 115.97675,
+   "summary": "長江與鄱陽湖之間的避暑山，山頂牯嶺鎮有街道和近代別墅；瀑布、峽谷與看湖的山口要搭景區車接駁。",
+   "hours": "山區全年開放，冬季結冰時五老峰、三疊泉等景點會暫停；美廬8:30–16:30。",
+   "cutoff": "旺季（攻略寫5月1日至10月7日）和連假外地車不能上山，停南門或北門換乘中心再搭車；其他時候要先約車位。國際駕照不能用。",
+   "reserve": "必須先用「一機遊廬山」實名預約，護照可在遊客中心窗口辦",
+   "resUrl": "https://www.jiujiang.gov.cn/",
+   "truth": {
+    "badge": "自駕常被擋山下",
+    "fact": "2026年12月15日路面結冰，景區暫停外地車預約，車一律停換乘中心或索道停車場；旺季和連假也不放行。山上景點間靠90元的七日觀光車。"
+   },
+   "i18n": {
+    "ko": "루산",
+    "ja": "廬山",
+    "fr": "Mont Lu",
+    "es": "Monte Lu"
+   },
+   "sources": [
+    {
+     "title": "廬山2026年1月19日起全面實名預約（光明網）",
+     "url": "https://m.gmw.cn/2026-01/18/content_1304308151.htm"
+    },
+    {
+     "title": "廬山道路結冰，暫停自駕預約（光明網，2026年12月）",
+     "url": "https://m.gmw.cn/2026-12/15/content_1304595417.htm"
+    },
+    {
+     "title": "自駕上廬山與換乘中心（搜狐）",
+     "url": "https://m.sohu.com/a/985029133_122590972/"
+    },
+    {
+     "title": "廬山雪季限流每日2萬人（光明網，2026年12月）",
+     "url": "https://m.gmw.cn/2026-12/19/content_1304596489.htm"
+    },
+    {
+     "title": "Wikidata: 牯嶺鎮",
+     "url": "https://www.wikidata.org/wiki/Q14481940"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "nanchang": {
+   "name": "南昌 Nanchang",
+   "local": "南昌市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 28.68417,
+   "lon": 115.88722,
+   "summary": "贛江邊的省會：因《滕王閣序》出名的滕王閣、新館在江邊的省博物館，北郊有西漢海昏侯劉賀的墓園。",
+   "hours": "滕王閣8:00–22:00，21:00停止入閣；江西省博物館9:00–17:00，16:00停止入館。",
+   "cutoff": "省博物館和海昏侯遺址連假常約滿，先訂再排路線；到海昏侯要往北開約40公里。國際駕照不能用，要先辦臨時駕駛許可。",
+   "reserve": "省博物館提前7、3、1天，晚上8點與9點放票",
+   "resUrl": "https://www.nc.gov.cn/",
+   "truth": {
+    "badge": "背出全文可免票",
+    "fact": "在滕王閣背完《滕王閣序》可免票，每天9–12時、13–16時，早上8:30與12:30用支付寶取號（2026年2月）；不背就買50元的票。"
+   },
+   "i18n": {
+    "ko": "난창",
+    "ja": "南昌",
+    "fr": "Nanchang",
+    "es": "Nanchang"
+   },
+   "sources": [
+    {
+     "title": "滕王閣：開放時間與票價（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/Nanchang175/9075.html"
+    },
+    {
+     "title": "背《滕王閣序》免費入園的時段與取號（光明網，2026年2月）",
+     "url": "https://m.gmw.cn/2026-02/06/content_1304333788.htm"
+    },
+    {
+     "title": "江西省博物館（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/175/71124.html"
+    },
+    {
+     "title": "江西多家場館約滿與放票時間（光明網，2026年10月）",
+     "url": "https://m.gmw.cn/2026-10/03/content_1304571400.htm"
+    },
+    {
+     "title": "海昏侯國遺址公園票價與開放時間，2025年（大河票務網）",
+     "url": "https://www.dahepiao.com/lvyounews1/20250930532510.html"
+    },
+    {
+     "title": "南昌限行查詢，2026年8月（愛車網）",
+     "url": "https://www.icauto.com.cn/weizhang/x_360100.html"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "sanqingshan": {
+   "name": "三清山 Sanqingshan",
+   "local": "三清山",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 28.92616,
+   "lon": 118.0882,
+   "summary": "花崗岩峰林和道教名山，搭索道上山後走貼著崖壁的高空棧道，看巨蟒出山、女神峰，深處有三清宮。",
+   "hours": "8:00–17:30；冬季索道開放時間較短。",
+   "cutoff": "留意末班索道時間。東邊金沙、南邊外雙溪兩條索道不在同一處，票也不通用，車停哪邊就從哪邊下山。颱風天關閉。國際駕照不能用。",
+   "reserve": "門票要先實名預約，連假提早訂",
+   "resUrl": "https://whc.unesco.org/en/list/1292",
+   "truth": {
+    "badge": "索道票要另外買",
+    "fact": "門票120元不含索道，上山70元、下山55元，不同線路的索道票不能混用。走完整圈環線約要7至9小時，想當天來回就別走整圈。"
+   },
+   "i18n": {
+    "ko": "산칭산",
+    "ja": "三清山",
+    "fr": "Mont Sanqing",
+    "es": "Monte Sanqing"
+   },
+   "weather": {
+    "lat": 28.9103,
+    "lon": 118.04708,
+    "name": "三清山山上"
+   },
+   "sources": [
+    {
+     "title": "三清山：開放時間與票價（攜程）",
+     "url": "https://m.ctrip.com/webapp/you/sight/159/127445.html"
+    },
+    {
+     "title": "三清山颱風期間關閉（騰訊新聞，2026年8月）",
+     "url": "https://news.qq.com/rain/a/20260810A03W2000"
+    },
+    {
+     "title": "三清山陽光海岸棧道（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/159/44824.html"
+    },
+    {
+     "title": "OpenStreetMap: 金沙索道下站",
+     "url": "https://www.openstreetmap.org/way/331331759"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "jinan": {
+   "name": "濟南 Jinan",
+   "local": "济南市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 36.66667,
+   "lon": 116.98333,
+   "summary": "泉水城市：趵突泉、黑虎泉和大明湖連成一條水路，老城巷弄有泉眼和茶館，南郊有唐代名剎靈巖寺。",
+   "hours": "趵突泉7:00–19:00，夜場20:00–22:30；山東博物館週二至週日開放，週一休。",
+   "cutoff": "泉水和老城都在市中心，停好車用走的比較快；2026年12月起停車改分區計費，愈靠市中心愈貴。國際駕照不能用，要先辦臨時駕駛許可。",
+   "reserve": "山東博物館要先實名預約；其他景點未見須預約",
+   "resUrl": "https://www.jinan.gov.cn/",
+   "truth": {
+    "badge": "看泉不必都買票",
+    "fact": "只有趵突泉公園收40元；大明湖免費進，沿護城河往東走一小段就到黑虎泉，老城巷弄裡也有多處泉眼。"
+   },
+   "i18n": {
+    "ko": "지난",
+    "ja": "済南",
+    "fr": "Jinan",
+    "es": "Jinan"
+   },
+   "sources": [
+    {
+     "title": "趵突泉：開放時間與票價（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/128/4971.html"
+    },
+    {
+     "title": "濟南2026年12月起停車分區收費（新浪）",
+     "url": "https://cj.sina.com.cn/articles/view/5328858693/13d9fee4502002k17e"
+    },
+    {
+     "title": "山東博物館2026年暑期開放與預約（大眾新聞）",
+     "url": "https://m.dzplus.dzng.com/share/general/0/NEWS3641564QLNFTKTKGLEOI"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "yantai": {
+   "name": "煙台與蓬萊 Yantai & Penglai",
+   "local": "烟台市・蓬莱区",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 37.46444,
+   "lon": 121.44778,
+   "summary": "黃海邊的老港口，有煙台山燈塔與舊領事館、百年酒廠張裕；往西約75公里是崖上的蓬萊閣。",
+   "hours": "蓬萊閣旺季8:00–18:00、淡季8:00–17:00，閉園前1小時停止入園；煙台山8:00–21:00。",
+   "cutoff": "景點分散，蓬萊與劉公島各在市區兩頭，別排同一天。冬天海風大，渡船會停航，下雪後路面易結冰。國際駕照不能用，要先辦臨時駕駛許可。",
+   "reserve": "未見須預約的規定；渡輪班次出發前先確認",
+   "resUrl": "https://www.yantai.gov.cn/",
+   "truth": {
+    "badge": "蓬萊不在市區",
+    "fact": "從市區到蓬萊閣直線約73公里，到威海劉公島碼頭約65公里，方向相反。蓬萊閣100元，看的是臨海樓閣與水城，海市蜃樓很少出現。"
+   },
+   "i18n": {
+    "ko": "옌타이·펑라이",
+    "ja": "煙台・蓬萊",
+    "fr": "Yantai et Penglai",
+    "es": "Yantai y Penglai"
+   },
+   "sources": [
+    {
+     "title": "蓬萊閣：開放時間與票價（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/170/9838.html"
+    },
+    {
+     "title": "蓬萊閣淡旺季時間，2025年（大河票務網）",
+     "url": "https://www.dahepiao.com/lvyounews1/20250407508534.html"
+    },
+    {
+     "title": "煙台山（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/170/9871.html"
+    },
+    {
+     "title": "劉公島船班與票價，2025年8月29日起（大河票務網）",
+     "url": "https://www.dahepiao.com/lvyounews1/20250902528585.html"
+    },
+    {
+     "title": "山東半島暴雪與道路結冰，2023年12月（光明網）",
+     "url": "https://m.gmw.cn/2023-12/22/content_1303609726.htm"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "kaifeng": {
+   "name": "開封 Kaifeng",
+   "local": "开封市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 34.795,
+   "lon": 114.345,
+   "summary": "北宋都城，留有1049年的鐵塔和大相國寺；依《清明上河圖》蓋的宋代主題園與武俠城，晚上表演多。",
+   "hours": "清明上河園9:00–22:00，21:00停止入園；鐵塔公園8:30–21:00；開封博物館週一休。",
+   "cutoff": "老城路窄，連假景區周邊難停車，下高速後先停城北的免費換乘停車場，有公車直達景區。國際駕照不能用，要先辦臨時駕駛許可。",
+   "reserve": "水上實景秀至少3天前上網買；博物館先預約",
+   "resUrl": "https://www.qingmings.com/",
+   "truth": {
+    "badge": "門票可用三天",
+    "fact": "2026年5月的票：清明上河園120元、萬歲山武俠城100元起，都是三天內不限次進出，可以白天逛、晚上再進去看燈和表演。"
+   },
+   "i18n": {
+    "ko": "카이펑",
+    "ja": "開封",
+    "fr": "Kaifeng",
+    "es": "Kaifeng"
+   },
+   "sources": [
+    {
+     "title": "清明上河園：開放時間與票價（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/Julu2539/9504.html"
+    },
+    {
+     "title": "開封景點與票價，2026年5月（香港01）",
+     "url": "https://global.hk01.com/%E6%97%85%E6%B8%B8/60350673"
+    },
+    {
+     "title": "開封假日免費換乘停車場公告，2026年9月（鳳凰網）",
+     "url": "https://i.ifeng.com/c/8wi8chGbGwT"
+    },
+    {
+     "title": "萬歲山武俠城（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/Kaifeng165/77323.html"
+    },
+    {
+     "title": "開封鐵塔公園（攜程）",
+     "url": "https://gs.ctrip.com/html5/you/sight/Kaifeng165/5615358.html"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "zhengzhou": {
+   "name": "鄭州與少林寺 Zhengzhou",
+   "local": "郑州市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 34.74919,
+   "lon": 113.66051,
+   "summary": "河南省會，有金字塔造型的河南博物院和商代城牆遺址；往西南約80公里是嵩山腳下的少林寺。",
+   "hours": "河南博物院週二至週日9:00–20:30，19:30停止入館；少林寺8:00–17:00，16:30停止入園。",
+   "cutoff": "平日白天三環內按車牌尾號限行，外地車也算，租車先看尾號或選新能源車。國際駕照不能用，要先辦臨時駕駛許可。",
+   "reserve": "河南博物院實名預約；少林寺2025年7月底起須線上預約",
+   "resUrl": "https://www.chnmus.net/",
+   "truth": {
+    "badge": "尾號限行管外地車",
+    "fact": "2025年11月起，平日7:00–21:00三環內每天禁兩個尾號：週一1和6、週二2和7、週三3和8、週四4和9、週五5和0，外地牌與臨時牌都算。"
+   },
+   "i18n": {
+    "ko": "정저우와 소림사",
+    "ja": "鄭州・少林寺",
+    "fr": "Zhengzhou et Shaolin",
+    "es": "Zhengzhou y Shaolin"
+   },
+   "sources": [
+    {
+     "title": "河南博物院官網：開放時間與預約",
+     "url": "https://www.chnmus.net/"
+    },
+    {
+     "title": "鄭州2025年11月10日起恢復尾號限行（網易）",
+     "url": "https://www.163.com/dy/article/KDRQLR120527A3J9.html"
+    },
+    {
+     "title": "少林寺：開放時間與票價（攜程）",
+     "url": "https://m.ctrip.com/webapp/you/sight/157/7954.html"
+    },
+    {
+     "title": "Zhengzhou Travel Guide, China Xian Tour",
+     "url": "https://www.chinaxiantour.com/zhengzhou-travel-guide"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "yuntaishan": {
+   "name": "雲台山 Yuntaishan",
+   "local": "云台山",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 35.41465,
+   "lon": 113.37022,
+   "summary": "太行山南麓的峽谷群，紅色砂岩的紅石峽、落差314公尺的雲台天瀑，最高的茱萸峰有索道和玻璃棧道。",
+   "hours": "7:00–17:30，16:30停止入園；夏季約6:00開。",
+   "cutoff": "正門大停車場在百家岩，旅館多在岸上；各峽谷相距遠，靠景區車接駁。紅石峽通道窄，連假要排隊，一早先去。國際駕照不能用。",
+   "reserve": "未見須預約的規定；連假先上網買票",
+   "resUrl": "https://www.xiuwu.gov.cn/",
+   "truth": {
+    "badge": "枯水期瀑布補水",
+    "fact": "雲台天瀑是季節性瀑布，景區2024年6月承認枯水期用水管引水補流。想看自然水量，選夏天雨季；冬天水很小。"
+   },
+   "i18n": {
+    "ko": "윈타이산",
+    "ja": "雲台山",
+    "fr": "Mont Yuntai",
+    "es": "Monte Yuntai"
+   },
+   "sources": [
+    {
+     "title": "雲台山：開放時間與票價（攜程）",
+     "url": "https://m.ctrip.com/webapp/you/sight/2267/62276.html"
+    },
+    {
+     "title": "雲台山，維基導遊",
+     "url": "https://zh.wikivoyage.org/wiki/%E4%BA%91%E5%8F%B0%E5%B1%B1"
+    },
+    {
+     "title": "百家岩與雲台山正門（攜程）",
+     "url": "https://m.ctrip.com/webapp/you/sight/2267/62354.html"
+    },
+    {
+     "title": "Yuntai Mountain responds to claims waterfall is fed by pipes, SHINE, 2024",
+     "url": "https://www.shine.cn/news/nation/2406050674"
+    },
+    {
+     "title": "OpenStreetMap: 雲台山岸上停車場",
+     "url": "https://www.openstreetmap.org/way/1389867007"
+    },
+    {
+     "title": "Driving in China with a foreign licence, Chongqing Municipal Government FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "wudangshan": {
+   "name": "武當山 Wudang Mountains",
+   "local": "武当山",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 32.50558,
+   "lon": 111.08725,
+   "summary": "道教宮觀群：天柱峰頂的金殿、嵌在崖壁的南岩宮、紫霄宮與太子坡；山下換區間車，再搭索道或步行上金頂。",
+   "hours": "景區 7:30–17:00，16:00 止入場（2026 年 12 月）；武當博物館 9:00–17:00",
+   "cutoff": "私家車不能進核心景區，停山下換區間車；索道 2026/12/6–30 檢修，12 月也曾因冰雪全區閉園；外國駕照須先辦臨時駕駛許可",
+   "reserve": "三天以上連假，買索道票前須先約金頂或太和宮",
+   "resUrl": "https://www.chinabound.cn/s/202602/16/WS698550a6498e36855033a75f/2026-spring-festival-travel-guide-wudang-mountain.html",
+   "truth": {
+    "badge": "下索道還要爬石階",
+    "fact": "索道只到太和宮下方，下車後還要走 20–30 分鐘陡石階才到金頂；區間車票必買，索道票另計。"
+   },
+   "i18n": {
+    "ko": "우당산",
+    "ja": "武当山",
+    "fr": "Monts Wudang",
+    "es": "Montes Wudang"
+   },
+   "weather": {
+    "lat": 32.40074,
+    "lon": 111.0045,
+    "name": "武當山金頂"
+   },
+   "sources": [
+    {
+     "title": "China Bound（中國日報）：2026 Spring Festival travel guide: Wudang Mountain",
+     "url": "https://www.chinabound.cn/s/202602/16/WS698550a6498e36855033a75f/2026-spring-festival-travel-guide-wudang-mountain.html"
+    },
+    {
+     "title": "Wudang Mountain Tickets（East China Trip，2026 年 12 月）",
+     "url": "https://www.eastchinatrip.com/?p=259590"
+    },
+    {
+     "title": "Wudang Mountains Travel Guide（The China Journey）",
+     "url": "https://www.thechinajourney.com/wudang-mountains-travel-guide/"
+    },
+    {
+     "title": "攜程：武當山風景區（開放時間與公告）",
+     "url": "https://m.ctrip.com/webapp/you/sight/danjiangkou1018/136382.html?ext-shelfPage=ctrip_shelf_seo"
+    },
+    {
+     "title": "攜程：武當山索道",
+     "url": "https://gs.ctrip.com/html5/you/sight/danjiangkou1018/5719932.html"
+    },
+    {
+     "title": "攜程：武當博物館",
+     "url": "https://gs.ctrip.com/html5/you/sight/146/1675712.html"
+    },
+    {
+     "title": "OpenStreetMap：武當山停車場",
+     "url": "https://www.openstreetmap.org/way/128905202"
+    },
+    {
+     "title": "上海市政府：境外人員臨時駕駛許可申領說明",
+     "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html"
+    }
+   ]
+  },
+  "yichang": {
+   "name": "宜昌與三峽大壩 Yichang & Three Gorges Dam",
+   "local": "宜昌市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 30.70833,
+   "lon": 111.28028,
+   "summary": "長江出三峽的城市：三峽大壩的壇子嶺觀景台、西陵峽口的三遊洞、三峽人家的江邊村落，對岸秭歸有屈原故里。",
+   "hours": "三峽大壩冬季 8:30–16:30；三峽人家 15:00 止入園；宜昌博物館週一休",
+   "cutoff": "開進壩區每輛車都要通行證，網上申請或在夜明珠、馮家灣接待站免費辦；G348 沿江段貼著山崖走；外國駕照須先辦臨時駕駛許可",
+   "reserve": "三峽大壩須實名預約；持護照者到售票窗口現場辦",
+   "resUrl": "https://goasia.cc/en/article/three-gorges-dam",
+   "truth": {
+    "badge": "免門票但車票要買",
+    "fact": "大壩景區免門票，但要買接駁車票才到得了壇子嶺、185 平台與截流紀念園；進場要安檢，核對預約人證件。"
+   },
+   "i18n": {
+    "ko": "이창·싼샤댐",
+    "ja": "宜昌・三峡ダム",
+    "fr": "Yichang et barrage des Trois-Gorges",
+    "es": "Yichang y presa de las Tres Gargantas"
+   },
+   "sources": [
+    {
+     "title": "Three Gorges Dam guide（GoAsia，2026-10-26 更新）",
+     "url": "https://goasia.cc/en/article/three-gorges-dam"
+    },
+    {
+     "title": "攜程：三峽大壩旅遊區",
+     "url": "https://m.ctrip.com/webapp/you/sight/yichang313/140201.html"
+    },
+    {
+     "title": "攜程：三峽人家",
+     "url": "https://m.ctrip.com/webapp/you/sight/yichang313/107350.html"
+    },
+    {
+     "title": "澎湃：G348 沿江自駕（2026-07-23）",
+     "url": "https://www.thepaper.cn/newsDetail_forward_33627675"
+    },
+    {
+     "title": "Yichang 3-day itinerary（Trip.com）",
+     "url": "https://us.trip.com/blog/yichang-itinerary-threedays"
+    },
+    {
+     "title": "宜昌中秋國慶場館開放安排（鳳凰網，2026）",
+     "url": "https://i.ifeng.com/c/8whaPAYARgb"
+    },
+    {
+     "title": "宜昌博物館新館參觀須知（搜狐）",
+     "url": "https://www.sohu.com/a/334480036_760823"
+    },
+    {
+     "title": "上海市政府：境外人員臨時駕駛許可申領說明",
+     "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html"
+    }
+   ]
+  },
+  "enshi": {
+   "name": "恩施大峽谷 Enshi Grand Canyon",
+   "local": "恩施大峡谷",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 30.4071,
+   "lon": 109.191,
+   "summary": "鄂西山區的喀斯特峽谷，分兩區：崖頂的七星寨看石柱與絕壁棧道，谷底的雲龍地縫走進約 75 公尺深的裂縫。",
+   "hours": "3–11 月 8:00–16:00；12–2 月 8:30–15:00；雲龍地縫 15:00 止入園",
+   "cutoff": "離恩施市區約 50 公里，山路約 1.5 小時，起霧與入夜前要下山；雨後水位上漲，地縫可能臨時關閉；外國駕照須先辦臨時駕駛許可",
+   "reserve": "先選日期網上購票；暑假與連假提早數天",
+   "resUrl": "https://www.chinabound.cn/s/202604/30/WS69f30df6498e23165e06f205/grand-canyon-enshi.html",
+   "truth": {
+    "badge": "坐索道仍要走很久",
+    "fact": "七星寨與雲龍地縫是兩段分開的路線，坐索道也可能走上兩萬多步，多為石階，兩區都走要一整天。"
+   },
+   "i18n": {
+    "ko": "언스 대협곡",
+    "ja": "恩施大峡谷",
+    "fr": "Grand Canyon d'Enshi",
+    "es": "Gran Cañón de Enshi"
+   },
+   "sources": [
+    {
+     "title": "China Bound（中國日報）：Grand Canyon, Enshi",
+     "url": "https://www.chinabound.cn/s/202604/30/WS69f30df6498e23165e06f205/grand-canyon-enshi.html"
+    },
+    {
+     "title": "Enshi Grand Canyon Tickets（East China Trip，2026 年 12 月）",
+     "url": "https://www.eastchinatrip.com/?p=254164"
+    },
+    {
+     "title": "Enshi Grand Canyon: Opening Hours, Highlights（China Tripedia）",
+     "url": "https://chinatripedia.com/enshi-grand-canyon-ticket-opening-hours-location-and-highlights"
+    },
+    {
+     "title": "攜程：恩施大峽谷",
+     "url": "https://m.ctrip.com/webapp/you/sight/enshi487/51386.html"
+    },
+    {
+     "title": "攜程：雲龍地縫",
+     "url": "https://m.ctrip.com/webapp/you/sight/enshi487/4379383.html"
+    },
+    {
+     "title": "Trip.com：恩施大峽谷",
+     "url": "https://www.trip.com/t/qRulOuyN7S2"
+    },
+    {
+     "title": "上海市政府：境外人員臨時駕駛許可申領說明",
+     "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html"
+    }
+   ]
+  },
+  "shennongjia": {
+   "name": "神農架 Shennongjia",
+   "local": "神农架林区",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 31.47286,
+   "lon": 110.38889,
+   "summary": "鄂西北的原始林區，華中最高處 3,105 公尺：神農頂的峽谷與石林、大九湖高山濕地、官門山的金絲猴與大貓熊。",
+   "hours": "各景區約 8:00–17:00；12 月到 3 月常因冰雪臨時閉園",
+   "cutoff": "G347 神農頂段過境免費，停車遊玩要買票；大九湖不准私家車進湖區；2026/12/13–16 因冰雪全林區閉園；外國駕照須先辦臨時駕駛許可",
+   "reserve": "聯票可現場或網上買；冬天出發前先查公告",
+   "resUrl": "https://m.gmw.cn/2026-12/14/content_1304594897.htm",
+   "truth": {
+    "badge": "大九湖要換車",
+    "fact": "除大九湖外各景區都可開自己的車進去，停車免費；大九湖要停車換乘，每人約 70 元，不含在聯票裡。"
+   },
+   "i18n": {
+    "ko": "선눙자",
+    "ja": "神農架",
+    "fr": "Shennongjia",
+    "es": "Shennongjia"
+   },
+   "weather": {
+    "lat": 31.44534,
+    "lon": 110.2682,
+    "name": "神農谷"
+   },
+   "sources": [
+    {
+     "title": "光明網：神農架臨時閉園公告（2026-12-14）",
+     "url": "https://m.gmw.cn/2026-12/14/content_1304594897.htm"
+    },
+    {
+     "title": "澎湃：G347 神農頂段過境車輛自由通行（2026 年 6 月）",
+     "url": "https://m.thepaper.cn/newsDetail_forward_33307999"
+    },
+    {
+     "title": "新浪文旅指南：神農架六景區聯票（2026-06-22）",
+     "url": "https://travel.sina.cn/2026-06-22/detail-iniehwmp6964746.d.html?vt=4"
+    },
+    {
+     "title": "攜程：神農架風景區",
+     "url": "https://m.ctrip.com/webapp/you/sight/shennongjia147/136351.html"
+    },
+    {
+     "title": "OpenStreetMap：木魚鎮",
+     "url": "https://www.openstreetmap.org/node/1876193891"
+    },
+    {
+     "title": "上海市政府：境外人員臨時駕駛許可申領說明",
+     "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html"
+    }
+   ]
+  },
+  "detian": {
+   "name": "德天瀑布 Detian Falls",
+   "local": "德天瀑布",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 22.85639,
+   "lon": 106.72194,
+   "summary": "中越界河歸春河上的跨國瀑布，對岸就是越南板約瀑布；周邊有明仕田園的喀斯特田野與靖西的峽谷、泉水。",
+   "hours": "日場 7:30–18:30，17:00 止入園；夜場 17:30–22:20，20:10 止入園（2026 年 7 月）",
+   "cutoff": "連假沒預約的車會在路口被勸返，主要停車場滿了就單向繞行；德碩公路施工，可能臨時管制；外國駕照須先辦臨時駕駛許可",
+   "reserve": "用「中旅趣邊關」小程式選日期與時段；護照先問遊客中心",
+   "resUrl": "https://i.ifeng.com/c/8wqhGPCDayd",
+   "truth": {
+    "badge": "冬春水量小",
+    "fact": "4–11 月水量大，12–3 月是枯水期，瀑布會縮成幾股；要到越南那一側得另外報團，憑護照或通行證定時往返。"
+   },
+   "i18n": {
+    "ko": "더톈 폭포",
+    "ja": "徳天瀑布",
+    "fr": "Chutes de Detian",
+    "es": "Cataratas de Detian"
+   },
+   "sources": [
+    {
+     "title": "大新縣 2026 年國慶出遊提示（鳳凰網，2026-09-24）",
+     "url": "https://i.ifeng.com/c/8wqhGPCDayd"
+    },
+    {
+     "title": "新浪文旅指南：德天跨國瀑布開放時間（2026-07-01）",
+     "url": "https://travel.sina.cn/2026-07-01/detail-iniffyth6389173.d.html?vt=4"
+    },
+    {
+     "title": "攜程：德天跨國瀑布",
+     "url": "https://m.ctrip.com/webapp/you/sight/daxin963/8842.html"
+    },
+    {
+     "title": "Detian Waterfall Travel Guide（The China Journey）",
+     "url": "https://www.thechinajourney.com/detian-waterfall-travel-guide/"
+    },
+    {
+     "title": "上海市政府：境外人員臨時駕駛許可申領說明",
+     "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html"
+    }
+   ]
+  },
+  "beihai": {
+   "name": "北海與潿洲島 Beihai & Weizhou Island",
+   "local": "北海市・涠洲岛",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 21.46667,
+   "lon": 109.1,
+   "summary": "廣西南端的海港：老街騎樓、銀灘與紅樹林；船程約 80 分鐘外的潿洲島是火山島，有海蝕崖與天主堂。",
+   "hours": "潿洲島船班多在白天；金海灣紅樹林 7:30–19:00，18:00 停售票",
+   "cutoff": "遊客的車不能上潿洲島，停在北海國際客運港，島上租電動車；大風、大霧、颱風會停航，回程後別排當天飛機；外國駕照須先辦臨時駕駛許可",
+   "reserve": "船票實名、網上購買，暑假提早 15 天；帶護照正本",
+   "resUrl": "https://www.thechinajourney.com/beihai-weizhou-island-guide/",
+   "truth": {
+    "badge": "車開不上潿洲島",
+    "fact": "上島只能坐船，遊客燃油車禁止登島；船票之外另收上島門票 98 元，含鱷魚山景區。"
+   },
+   "i18n": {
+    "ko": "베이하이·웨이저우섬",
+    "ja": "北海・潿洲島",
+    "fr": "Beihai et île de Weizhou",
+    "es": "Beihai e isla de Weizhou"
+   },
+   "sources": [
+    {
+     "title": "Beihai and Weizhou Island: Ferry and Two-Day Route（The China Journey）",
+     "url": "https://www.thechinajourney.com/beihai-weizhou-island-guide/"
+    },
+    {
+     "title": "Weizhou Island（TravelChinaGuide）",
+     "url": "https://travelchinaguide.com/attraction/guangxi/beihai/weizhou-island.htm"
+    },
+    {
+     "title": "攜程：潿洲島",
+     "url": "https://m.ctrip.com/webapp/you/sight/beihai140/9311.html"
+    },
+    {
+     "title": "新浪文旅指南：潿洲島車輛規定（2026-06-14）",
+     "url": "https://travel.sina.cn/2026-06-14/detail-inickrit5645145.d.html"
+    },
+    {
+     "title": "新浪文旅指南：潿洲島出海全攻略（2026-07-27）",
+     "url": "https://travel.sina.cn/2026-07-27/detail-inikhcmc0667731.d.html"
+    },
+    {
+     "title": "攜程：金海灣紅樹林",
+     "url": "https://m.ctrip.com/webapp/you/sight/beihai140/131777.html"
+    },
+    {
+     "title": "上海市政府：境外人員臨時駕駛許可申領說明",
+     "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html"
+    }
+   ]
+  },
+  "haikou": {
+   "name": "海口 Haikou",
+   "local": "海口市",
+   "state": "EA-CN",
+   "type": "city",
+   "isle": "sanya",
+   "lat": 20.02,
+   "lon": 110.32,
+   "summary": "海南島北端的省會：騎樓老街、火山口公園、東寨港紅樹林與海濱公園；從廣東開車來要坐渡輪。",
+   "hours": "海南省博物館 9:00–17:00，16:30 止入館，週一休；海南科技館只開週四到週日",
+   "cutoff": "從徐聞開車過海，小車票只在網上賣，沒票不准進港，新海港開航前 40 分鐘停止檢票；春節前後常因大霧停航；外國駕照須先辦臨時駕駛許可",
+   "reserve": "渡輪小車票提前 15 天開售；科技館提前 3 天預約",
+   "resUrl": "https://m.gmw.cn/2026-02/15/content_1304345494.htm",
+   "truth": {
+    "badge": "小車船票碼頭不賣",
+    "fact": "小車與隨車乘客須先在「輪渡管家」等平台買票，每天 9:00 放票；早到超過兩小時也不准進港。"
+   },
+   "i18n": {
+    "ko": "하이커우",
+    "ja": "海口",
+    "fr": "Haikou",
+    "es": "Haikou"
+   },
+   "sources": [
+    {
+     "title": "光明網：瓊州海峽過海攻略更新（2026-02-15）",
+     "url": "https://m.gmw.cn/2026-02/15/content_1304345494.htm"
+    },
+    {
+     "title": "騰訊新聞：「五一」輪渡過海十問十答（2026-04-21）",
+     "url": "https://news.qq.com/rain/a/20260421A06FVY00"
+    },
+    {
+     "title": "新華網：瓊州海峽春運期間為何大霧頻發（2026-02-16）",
+     "url": "https://www.news.cn/20260216/af7779b79a1a4203a24a852f137ee8ef/c.html"
+    },
+    {
+     "title": "海南省博物館官網",
+     "url": "https://www.hainanmuseum.org/"
+    },
+    {
+     "title": "騰訊新聞：海南科技館、雲洞圖書館預約（2026-04-23）",
+     "url": "https://news.qq.com/rain/a/20260423A03JSX00"
+    },
+    {
+     "title": "Trip.com：Haikou Travel Guide 2026",
+     "url": "https://us.trip.com/travel-guide/destination/haikou-37"
+    },
+    {
+     "title": "上海市政府：境外人員臨時駕駛許可申領說明",
+     "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html"
+    }
+   ]
+  },
+  "libo": {
+   "name": "荔波小七孔 Libo Xiaoqikong",
+   "local": "荔波县・小七孔景区",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 25.28279,
+   "lon": 107.75648,
+   "summary": "黔南的喀斯特河谷，世界遺產「中國南方喀斯特」的一部分：碧綠水潭、連串跌水瀑布與 1835 年的七孔石橋。",
+   "hours": "小七孔 8:00–16:30，16:00 停售票；大七孔時間相同；瑤山古寨開到 20:30",
+   "cutoff": "景區內靠觀光車接駁，自己的車停門口停車場；榕麻高速有小七孔出口；連假人多，早上進園；外國駕照須先辦臨時駕駛許可",
+   "reserve": "可提前 15 天選時段購票，暑假早點訂",
+   "resUrl": "https://www.eguizhou.gov.cn/2026-08/10/c_1204477.htm",
+   "truth": {
+    "badge": "水上森林暫停開放",
+    "fact": "招牌景點水上森林從 2026 年 7 月起關閉做生態修復，12 月仍未公布重開日期；其他景點照常。"
+   },
+   "i18n": {
+    "ko": "리보 샤오치쿵",
+    "ja": "荔波小七孔",
+    "fr": "Xiaoqikong (Libo)",
+    "es": "Xiaoqikong (Libo)"
+   },
+   "sources": [
+    {
+     "title": "eGuizhou：Libo county（2026-08-10）",
+     "url": "https://www.eguizhou.gov.cn/2026-08/10/c_1204477.htm"
+    },
+    {
+     "title": "攜程：荔波小七孔景區",
+     "url": "https://m.ctrip.com/webapp/you/sight/libo2374/107386.html"
+    },
+    {
+     "title": "去哪兒：荔波小七孔景區",
+     "url": "https://touch.piao.qunar.com/touch/detail.htm?id=19414"
+    },
+    {
+     "title": "攜程：荔波大七孔景區",
+     "url": "https://m.ctrip.com/webapp/you/sight/libo2374/128771.html"
+    },
+    {
+     "title": "Libo Zhangjiang Scenic Area（TravelChinaGuide）",
+     "url": "https://www.travelchinaguide.com/cityguides/guizhou/qiannan/libo-zhangjiang.htm"
+    },
+    {
+     "title": "荔波景區動態與門票整理（新浪，2026 年 7 月）",
+     "url": "https://sina.cn/detail/nikciqm0949671"
+    },
+    {
+     "title": "OpenStreetMap：小七孔景區遊客中心",
+     "url": "https://www.openstreetmap.org/way/1208109465"
+    },
+    {
+     "title": "上海市政府：境外人員臨時駕駛許可申領說明",
+     "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html"
+    }
+   ]
+  },
+  "xijiang": {
+   "name": "西江千戶苗寨與鎮遠 Xijiang & Zhenyuan",
+   "local": "西江千户苗寨・镇远古城",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 26.49462,
+   "lon": 108.15436,
+   "summary": "黔東南兩個過夜點：山坡上層層木造吊腳樓的西江苗寨，和舞陽河邊有青龍洞、祝聖橋的鎮遠古城。",
+   "hours": "西江 7:00 到凌晨 1:00（2026 年 8 月公告）；鎮遠古城全天，青龍洞 8:00–17:30",
+   "cutoff": "凱雷高速下「西江／連城」後還要約 20 分鐘；車停西門或北門停車場，夏天很快停滿；鎮遠老城停車難；外國駕照須先辦臨時駕駛許可",
+   "reserve": "西江暑期分時實名預約，走官方公眾號；窗口也賣票",
+   "resUrl": "https://news.qq.com/rain/a/20260805A0DYMT00",
+   "truth": {
+    "badge": "兩地相距不近",
+    "fact": "西江到鎮遠直線約 68 公里，不適合擠在同一天；西江要門票，鎮遠古城免費進，城內青龍洞、石屏山另收費。"
+   },
+   "i18n": {
+    "ko": "시장 먀오족 마을·전위안",
+    "ja": "西江千戸苗寨・鎮遠",
+    "fr": "Xijiang et Zhenyuan",
+    "es": "Xijiang y Zhenyuan"
+   },
+   "sources": [
+    {
+     "title": "騰訊新聞：西江千戶苗寨暑期遊覽公告（2026-08-05）",
+     "url": "https://news.qq.com/rain/a/20260805A0DYMT00"
+    },
+    {
+     "title": "攜程：西江千戶苗寨",
+     "url": "https://m.ctrip.com/webapp/you/sight/leishan2345/44302.html"
+    },
+    {
+     "title": "Trip.com：Xijiang Miao Village Travel Guide",
+     "url": "https://uk.trip.com/travel-guide/destination/xijiang-miao-village-120531/"
+    },
+    {
+     "title": "Zhenyuan Ancient Town（China Tripedia）",
+     "url": "https://chinatripedia.com/?p=16741"
+    },
+    {
+     "title": "攜程：鎮遠古鎮",
+     "url": "https://m.ctrip.com/webapp/you/sight/shibing2352/1410722.html"
+    },
+    {
+     "title": "OpenStreetMap：西江千戶苗寨西門遊客中心",
+     "url": "https://www.openstreetmap.org/way/1030690302"
+    },
+    {
+     "title": "上海市政府：境外人員臨時駕駛許可申領說明",
+     "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html"
+    }
+   ]
+  },
+  "fanjingshan": {
+   "name": "梵淨山 Fanjingshan",
+   "local": "梵净山",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 27.84435,
+   "lon": 108.77072,
+   "summary": "貴州東北的山岳保護區：索道上到山脊，再攀鐵鍊登紅雲金頂；山下有侗寨與土家古村。",
+   "hours": "8:00–15:00 入園（2026 年 12 月）；2026 年暑期東線提早到 6:30",
+   "cutoff": "自己的車停東門，到索道站約 9 公里只能坐觀光車；下午三點後不能進；索道遇大風、檢修會停；外國駕照須先辦臨時駕駛許可",
+   "reserve": "只在網上實名售票，旺季提早一週；金頂另約時段",
+   "resUrl": "https://www.chinahighlights.com/tongren/attraction/fanjing-mountain.htm",
+   "truth": {
+    "badge": "金頂要另外預約",
+    "fact": "買到門票不等於能上紅雲金頂：下索道後在普渡廣場掃碼另約時段，額滿就登不了頂，先掃碼再逛別處。"
+   },
+   "i18n": {
+    "ko": "판징산",
+    "ja": "梵浄山",
+    "fr": "Mont Fanjing",
+    "es": "Monte Fanjing"
+   },
+   "weather": {
+    "lat": 27.91,
+    "lon": 108.6917,
+    "name": "梵淨山紅雲金頂"
+   },
+   "sources": [
+    {
+     "title": "Mount Fanjing（China Highlights）",
+     "url": "https://www.chinahighlights.com/tongren/attraction/fanjing-mountain.htm"
+    },
+    {
+     "title": "攜程：梵淨山",
+     "url": "https://m.ctrip.com/webapp/you/sight/jiangkou2334/21690.html"
+    },
+    {
+     "title": "新浪：梵淨山 7 月預約與票價（2026）",
+     "url": "https://www.sina.cn/news/article/nikkxfx1797202.html"
+    },
+    {
+     "title": "新浪：梵淨山暑假預約攻略（2026）",
+     "url": "https://www.sina.cn/news/article/nikivui0383727.html"
+    },
+    {
+     "title": "OpenStreetMap：梵淨山東門停車場",
+     "url": "https://www.openstreetmap.org/way/1161109123"
+    },
+    {
+     "title": "上海市政府：境外人員臨時駕駛許可申領說明",
+     "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html"
+    }
+   ]
+  },
+  "luguhu": {
+   "name": "瀘沽湖 Lugu Lake",
+   "local": "泸沽湖",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 27.68267,
+   "lon": 100.76868,
+   "summary": "雲南與四川交界的高山湖，湖面海拔約 2,690 公尺；開車環湖，看草海、湖灣與摩梭人的村子。",
+   "hours": "湖區全年全天開放；格姆女神山 8:30–17:30",
+   "cutoff": "從麗江過來約 4 小時彎路；環湖有上下坡，下午 3–5 點易塞；女神灣日落後下山沒路燈；外國駕照須先辦臨時駕駛許可",
+   "reserve": "至少提前 1 天，暑假 3–5 天、連假 7 天以上",
+   "resUrl": "https://travel.sina.cn/2026-06-18/detail-inicvfcr6528141.d.html?vt=4",
+   "truth": {
+    "badge": "沒有紙本門票",
+    "fact": "2026 年起雲南側只在「瀘沽湖景區」公眾號實名售票，到了門口才買會耽誤；四川側票價說法不一，先問清楚。"
+   },
+   "i18n": {
+    "ko": "루구호",
+    "ja": "瀘沽湖",
+    "fr": "Lac Lugu",
+    "es": "Lago Lugu"
+   },
+   "sources": [
+    {
+     "title": "新浪文旅指南：瀘沽湖門票與玩法（2026-06-18）",
+     "url": "https://travel.sina.cn/2026-06-18/detail-inicvfcr6528141.d.html?vt=4"
+    },
+    {
+     "title": "攜程：瀘沽湖",
+     "url": "https://m.ctrip.com/webapp/you/sight/ninglang2169/4200.html"
+    },
+    {
+     "title": "Lugu Lake Travel Guide（The China Journey）",
+     "url": "https://www.thechinajourney.com/lugu-lake-travel-guide/"
+    },
+    {
+     "title": "澎湃：川滇線瀘沽湖自駕路書",
+     "url": "https://m.thepaper.cn/baijiahao_9467099"
+    },
+    {
+     "title": "攜程遊記：瀘沽湖環湖",
+     "url": "https://gs.ctrip.com/html5/you/travels/32/4043455.html"
+    },
+    {
+     "title": "新浪：瀘沽湖禁止徒步露營公告（2026-01-20）",
+     "url": "https://cj.sina.com.cn/articles/view/2370746434/8d4eb842001018bc0"
+    },
+    {
+     "title": "OpenStreetMap：大落水村",
+     "url": "https://www.openstreetmap.org/node/8414016726"
+    },
+    {
+     "title": "上海市政府：境外人員臨時駕駛許可申領說明",
+     "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html"
+    }
+   ]
+  },
+  "daocheng": {
+   "name": "稻城亞丁 Daocheng Yading",
+   "local": "稻城亚丁",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 28.56184,
+   "lon": 100.34812,
+   "summary": "四川西南的高海拔保護區，三座雪山圍著草甸與湖泊；車停香格里拉鎮，換觀光車進山健行。",
+   "hours": "到 2027-04-15：售票 8:20–15:50，觀光車 8:30–16:00 上山、18:00 前下山",
+   "cutoff": "自己的車進不了核心區；洛絨牛場海拔約 4,180 公尺，先在低處住一晚；路面結冰時觀光車會停；外國駕照須先辦臨時駕駛許可",
+   "reserve": "線上實名購票，票兩天內有效",
+   "resUrl": "https://www.chinahighlights.com/daocheng/yading.htm",
+   "truth": {
+    "badge": "冬天看不到牛奶海",
+    "fact": "貢嘎措到牛奶海、五色海的路段 2026-11-26 至 2027-04-15 封閉，冬天最遠到洛絨牛場，短線、中線照開。"
+   },
+   "i18n": {
+    "ko": "다오청 야딩",
+    "ja": "稲城亜丁",
+    "fr": "Réserve naturelle de Yading",
+    "es": "Yading"
+   },
+   "weather": {
+    "lat": 28.39087,
+    "lon": 100.3812,
+    "name": "洛絨牛場"
+   },
+   "sources": [
+    {
+     "title": "光明網：亞丁景區部分遊線季節性關閉（2026-11-20）",
+     "url": "https://m.gmw.cn/2026-11/20/content_1304587847.htm"
+    },
+    {
+     "title": "Daocheng Yading Travel Guide（China Highlights）",
+     "url": "https://www.chinahighlights.com/daocheng/yading.htm"
+    },
+    {
+     "title": "Trip.com：Daocheng Yading",
+     "url": "https://www.trip.com/blog/daocheng-yading"
+    },
+    {
+     "title": "OpenStreetMap：香格里拉鎮",
+     "url": "https://www.openstreetmap.org/node/1808141658"
+    },
+    {
+     "title": "上海市政府：境外人員臨時駕駛許可申領說明",
+     "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html"
+    }
+   ]
+  },
+  "siguniang": {
+   "name": "四姑娘山 Mount Siguniang",
+   "local": "四姑娘山",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 31.00037,
+   "lon": 102.84344,
+   "summary": "成都西邊的雪山保護區，三條溝分開買票：雙橋溝坐車看、長坪溝坐一段車再步行、海子溝沒有車。",
+   "hours": "到 2027-03-31：雙橋溝 8:30–15:00、長坪溝與海子溝 8:30–14:30 入園；旺季 8:00 起",
+   "cutoff": "成都走都江堰、臥龍約 3.5–4 小時；過巴朗山只能走隧道，舊埡口公路已永久封閉；三條溝下午都停止入園；外國駕照須先辦臨時駕駛許可",
+   "reserve": "三條溝分開在官網線上購票",
+   "resUrl": "https://www.sgns.cn/",
+   "truth": {
+    "badge": "冬天禁登山露營",
+    "fact": "2026-12-01 起全保護區暫停登山、露營、攀岩與徒步穿越，預定 2027-03-01 恢復；三條溝的一般參觀照常。"
+   },
+   "i18n": {
+    "ko": "쓰구냥산",
+    "ja": "四姑娘山",
+    "fr": "Mont Siguniang",
+    "es": "Monte Siguniang"
+   },
+   "sources": [
+    {
+     "title": "四姑娘山官網：冬季入園時間公告（2026-11-20）",
+     "url": "https://www.sgns.cn/info/notice/6897-2026-11-20-06-02-16"
+    },
+    {
+     "title": "四姑娘山官網：暫停戶外活動公告（2026-11-16）",
+     "url": "https://www.sgns.cn/info/notice/6891-2026-11-16-03-40-33"
+    },
+    {
+     "title": "四姑娘山官網：雙橋溝",
+     "url": "https://www.sgns.cn/understand/sqg"
+    },
+    {
+     "title": "四姑娘山官網：長坪溝",
+     "url": "https://www.sgns.cn/understand/cpg"
+    },
+    {
+     "title": "四姑娘山官網：海子溝",
+     "url": "https://www.sgns.cn/understand/hzg"
+    },
+    {
+     "title": "鳳凰網：巴朗山埡口道路永久封閉（2023-05）",
+     "url": "https://news.ifeng.com/c/8PatKgFMcue"
+    },
+    {
+     "title": "OpenStreetMap：長坪溝遊客中心",
+     "url": "https://www.openstreetmap.org/way/640544192"
+    },
+    {
+     "title": "上海市政府：境外人員臨時駕駛許可申領說明",
+     "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html"
+    }
+   ]
+  },
+  "huashan": {
+   "name": "華山 Mount Hua",
+   "local": "华山",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 34.52631,
+   "lon": 110.07702,
+   "summary": "秦嶺東段的花崗岩山，東西南北中五峰由石階與山脊步道相連，南峰最高約 2,155 公尺；山腳有玉泉院與西嶽廟。",
+   "hours": "遊客中心 3–11 月 7:00–16:00、12–2 月 8:00–16:00；步行登山口全天開放",
+   "cutoff": "私家車只能停山下，須從遊客中心換接駁車到索道。索道上行 16:00 截止；夏天大雨會臨時關園；外國駕照與國際駕照須先換臨時許可",
+   "reserve": "以護照實名預約，微信搜尋華山景區",
+   "resUrl": "https://en.shaanxi.gov.cn/tourism/te/202110/t20211021_2195226.html",
+   "truth": {
+    "badge": "長空棧道整修中",
+    "fact": "長空棧道與鷂子翻身自 2026-09-15 起封閉全面整修，其他路線照常；到 2026 年 12 月沒有查到重開日期。"
+   },
+   "i18n": {
+    "ko": "화산",
+    "ja": "華山",
+    "fr": "Mont Hua",
+    "es": "Monte Hua"
+   },
+   "weather": {
+    "lat": 34.48163,
+    "lon": 110.07678,
+    "name": "華山西峰"
+   },
+   "sources": [
+    {
+     "title": "陝西省政府：華山",
+     "url": "https://en.shaanxi.gov.cn/tourism/te/202110/t20211021_2195226.html"
+    },
+    {
+     "title": "光明網：长空栈道、鹞子翻身封闭检修",
+     "url": "https://m.gmw.cn/2026-09/16/content_1304564402.htm"
+    },
+    {
+     "title": "光明網：华山冬季票价与开放时间",
+     "url": "https://m.gmw.cn/2025-12/01/content_1304245838.htm"
+    },
+    {
+     "title": "TravelChinaGuide：Huashan Mountain",
+     "url": "https://www.travelchinaguide.com/attraction/shaanxi/xian/mt_huashan.htm"
+    },
+    {
+     "title": "OpenStreetMap：玉泉院",
+     "url": "https://www.openstreetmap.org/node/787700789"
+    },
+    {
+     "title": "重慶市政府：外國人在中國開車的臨時駕駛許可 FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "hukou": {
+   "name": "壺口瀑布 Hukou Falls",
+   "local": "壶口瀑布",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 36.11883,
+   "lon": 110.45227,
+   "summary": "黃河在晉陝峽谷裡突然收窄、跌進石槽的瀑布，兩岸分屬陝西宜川與山西吉縣，都有觀景平台；上游有黃河大彎乾坤灣。",
+   "hours": "山西側冬季 8:00 開園、17:00 止入園（2025 年 10 月起）；夏季較長，兩岸不同",
+   "cutoff": "兩岸是兩個景區兩個入口，導航前先選岸；車停遊客中心，再換觀光車。冬天路面會結冰；7 月起是汛期，出發前先看景區公告；外國駕照須先換臨時許可",
+   "reserve": "微信搜尋黃河壺口瀑布旅遊區實名預約",
+   "resUrl": "https://en.shaanxi.gov.cn/tourism/te/201707/t20170703_1594709.html",
+   "truth": {
+    "badge": "水量隨季節差很多",
+    "fact": "2026 年 7 月汛期流量超過每秒 1,800 立方公尺，水黃浪大；5 月初水量小、水色較清；12 月下旬開始有流冰。"
+   },
+   "i18n": {
+    "ko": "후커우 폭포",
+    "ja": "壺口瀑布",
+    "fr": "Chutes de Hukou",
+    "es": "Cascadas de Hukou"
+   },
+   "sources": [
+    {
+     "title": "陝西省政府：Hukou Waterfalls",
+     "url": "https://en.shaanxi.gov.cn/tourism/te/201707/t20170703_1594709.html"
+    },
+    {
+     "title": "新華網：黄河壶口瀑布暑期旅游高峰（兩岸門票互通）",
+     "url": "https://www.news.cn/local/20260821/49ed5fb6076447c48b65753b3793c6e7/c.html"
+    },
+    {
+     "title": "光明網：山西側開放時間調整",
+     "url": "https://m.gmw.cn/2025-10/14/content_1304185426.htm"
+    },
+    {
+     "title": "光明網：壶口瀑布汛期流量",
+     "url": "https://m.gmw.cn/2026-07/08/content_1304524894.htm"
+    },
+    {
+     "title": "光明網：壶口瀑布出現流凌",
+     "url": "https://m.gmw.cn/2026-12/21/content_1304597189.htm"
+    },
+    {
+     "title": "OpenStreetMap：陝西側游客中心",
+     "url": "https://www.openstreetmap.org/way/461534612"
+    },
+    {
+     "title": "重慶市政府：外國人在中國開車的臨時駕駛許可 FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "wutaishan": {
+   "name": "五台山 Mount Wutai",
+   "local": "五台山",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 39.00769,
+   "lon": 113.58963,
+   "summary": "山西的佛教聖地與世界遺產，寺院集中在台懷鎮：顯通寺、白塔、菩薩頂；山外的佛光寺有唐代木構大殿。",
+   "hours": "景區全天可進，台懷鎮各寺多為白天開放；佛光寺、南禪寺冬季週二至週日 8:30–17:00",
+   "cutoff": "人與車都要預約，進山車位在微信「慧游圣地」前一天 0:00 開放；連假車滿時高速出口會關閉。冬天路面結冰，國際駕照不能用",
+   "reserve": "門票與車輛都要事先實名預約",
+   "resUrl": "http://www.wutaishan.cn",
+   "truth": {
+    "badge": "五座台頂半年不開放",
+    "fact": "東西南北中五座台頂 2026-11-01 至 2027-05-15 全部封閉，禁止登山與露營；冬天只能看台懷鎮的寺院。"
+   },
+   "i18n": {
+    "ko": "우타이산",
+    "ja": "五台山",
+    "fr": "Mont Wutai",
+    "es": "Monte Wutai"
+   },
+   "sources": [
+    {
+     "title": "新華網：五台山五台顶封闭及冬季開放公告（2026-11-01）",
+     "url": "https://www.news.cn/20261101/768be9738eac442d8138599c39cd7d16/c.html"
+    },
+    {
+     "title": "UNESCO：Mount Wutai",
+     "url": "https://whc.unesco.org/en/list/1279"
+    },
+    {
+     "title": "中新網：五台山實名預約與免費接駁（2026-09）",
+     "url": "https://www.chinanews.com.cn/gn/2026/09-04/10690528.shtml"
+    },
+    {
+     "title": "TravelChinaGuide：Mount Wutai",
+     "url": "https://www.travelchinaguide.com/attraction/shanxi/taiyuan/mt_wutai.htm"
+    },
+    {
+     "title": "China Highlights：Wutai Mountain",
+     "url": "https://www.chinahighlights.com/datong/attraction/wutai-mountain.htm"
+    },
+    {
+     "title": "OpenStreetMap：塔院寺",
+     "url": "https://www.openstreetmap.org/way/544501464"
+    },
+    {
+     "title": "重慶市政府：外國人在中國開車的臨時駕駛許可 FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "yinchuan": {
+   "name": "銀川與西夏陵 Yinchuan",
+   "local": "银川市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 38.485,
+   "lon": 106.225,
+   "summary": "賀蘭山與黃河之間的寧夏首府：西夏王陵的土塚、賀蘭山岩畫、鎮北堡的電影布景城，往南有黃河邊的 108 塔。",
+   "hours": "西夏陵 11–4 月 8:00–17:00、5–10 月到 18:30；寧夏博物館 9:00–17:00，週一休",
+   "cutoff": "景點多在城西 25–40 公里的賀蘭山腳，開車比搭車方便；夏天暴雨時山邊景區會臨時關園（2026 年 7 月有過）；外國駕照須先辦臨時許可",
+   "reserve": "寧夏博物館實名預約，可提前 3 天",
+   "resUrl": "https://www.nxbwg.com/",
+   "truth": {
+    "badge": "王陵地宮不能進",
+    "fact": "西夏陵看的是荒漠中的夯土塚與博物館，不能下到墓室；九座帝陵很分散，開放參觀的是博物館與 3 號陵。"
+   },
+   "i18n": {
+    "ko": "인촨",
+    "ja": "銀川",
+    "fr": "Yinchuan",
+    "es": "Yinchuan"
+   },
+   "sources": [
+    {
+     "title": "銀川市政府",
+     "url": "https://www.yinchuan.gov.cn/"
+    },
+    {
+     "title": "新華網：西夏陵申遺成功後的參觀情形",
+     "url": "https://www.news.cn/culture/20260112/e3d0fd7553034723a8cdc7aaf5737296/c.html"
+    },
+    {
+     "title": "TravelChinaGuide：Western Xia Imperial Tombs",
+     "url": "https://www.travelchinaguide.com/attraction/ningxia/yinchuan/western_xia.htm"
+    },
+    {
+     "title": "澎湃：贺兰山景区强降雨临时闭园（2026-07）",
+     "url": "https://www.thepaper.cn/newsDetail_forward_33661239"
+    },
+    {
+     "title": "重慶市政府：外國人在中國開車的臨時駕駛許可 FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "lanzhou": {
+   "name": "蘭州 Lanzhou",
+   "local": "兰州市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 36.06171,
+   "lon": 103.83177,
+   "summary": "黃河穿過市中心的甘肅省會：中山橋、白塔山、河邊水車與省博物館的銅奔馬；城外有水墨丹霞與炳靈寺石窟。",
+   "hours": "甘肅省博物館 9:00–17:00，16:30 止入館，週一休；炳靈寺 11–3 月 8:30–15:00",
+   "cutoff": "市區平日 7:30–20:00 依車牌尾號限行（週一 1、6，依此類推），外地油車也算，罰 200 元；此為 2025 年資料，出發前向交警確認",
+   "reserve": "省博物館提前 3 天、每天 9:00 在微信放票",
+   "resUrl": "https://www.gansumuseum.com/",
+   "truth": {
+    "badge": "炳靈寺來回要一天",
+    "fact": "炳靈寺要從劉家峽水庫搭船或走山路進去，開車單程約 2.5 小時；冬天是否開船各頁說法不一，須先問。"
+   },
+   "i18n": {
+    "ko": "란저우",
+    "ja": "蘭州",
+    "fr": "Lanzhou",
+    "es": "Lanzhou"
+   },
+   "sources": [
+    {
+     "title": "澎湃：甘肃省博物馆预约公告（2025-06）",
+     "url": "https://m.thepaper.cn/newsDetail_forward_30956523"
+    },
+    {
+     "title": "甘肅省博物館",
+     "url": "https://www.gansumuseum.com/"
+    },
+    {
+     "title": "車輛限行：兰州尾号限行（2025）",
+     "url": "https://www.icauto.com.cn/weizhang/65/657304.html"
+    },
+    {
+     "title": "TravelChinaGuide：Bingling Thousand Buddha Caves",
+     "url": "https://www.travelchinaguide.com/attraction/gansu/lanzhou/bingling.htm"
+    },
+    {
+     "title": "ZAKER 兰州：冬春旅游优惠（至 2027-03-31）",
+     "url": "https://app.myzaker.com/article/6b0650b41bc8e0d75c000002"
+    },
+    {
+     "title": "重慶市政府：外國人在中國開車的臨時駕駛許可 FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "maijishan": {
+   "name": "天水麥積山石窟 Maijishan Grottoes",
+   "local": "天水市麦积山石窟",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 34.42427,
+   "lon": 105.96302,
+   "summary": "直立山崖上近兩百個佛教洞窟，沿崖面棧道參觀；天水市區在西北約 35 公里外，有伏羲廟、南郭寺與明代民居。",
+   "hours": "4–10 月 8:30–17:30、11–3 月 9:00–17:00",
+   "cutoff": "開車到峽門遊客服務中心停車換車，不能直接開到崖下；崖面棧道單向，東邊上、西邊下。雨雪後先查公告；外國駕照須先換臨時許可",
+   "reserve": "微信「麦积山旅游」實名預約，帶原證件",
+   "resUrl": "https://www.dha.ac.cn/",
+   "truth": {
+    "badge": "好的洞窟要另外付費",
+    "fact": "一般票看的洞窟多隔著柵欄，15 個特窟各自收費並由講解員帶：44 窟 100 元、133 窟 180 元；135 窟自 2026-10-16 起暫停。"
+   },
+   "i18n": {
+    "ko": "맥적산 석굴",
+    "ja": "麦積山石窟",
+    "fr": "Grottes de Maijishan",
+    "es": "Cuevas de Maijishan"
+   },
+   "sources": [
+    {
+     "title": "敦煌研究院（麥積山石窟管理單位）",
+     "url": "https://www.dha.ac.cn/"
+    },
+    {
+     "title": "The China Journey：Maijishan Grottoes day trip",
+     "url": "https://www.thechinajourney.com/maijishan-grottoes-day-trip/"
+    },
+    {
+     "title": "澎湃：麦积山特窟收费",
+     "url": "https://m.thepaper.cn/newsDetail_forward_33803430"
+    },
+    {
+     "title": "OpenStreetMap：麦积山游客服务中心",
+     "url": "https://www.openstreetmap.org/node/11925085269"
+    },
+    {
+     "title": "重慶市政府：外國人在中國開車的臨時駕駛許可 FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "jiayuguan": {
+   "name": "嘉峪關 Jiayuguan",
+   "local": "嘉峪关",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 39.80146,
+   "lon": 98.21618,
+   "summary": "明長城西端的關城，內外兩道城牆圍出層層門洞；同一張票還含懸壁長城與討賴河邊的長城第一墩。",
+   "hours": "11–4 月 9:00–18:30，18:00 止入場；5–10 月關城 8:00–18:30、懸壁長城與第一墩到 20:00",
+   "cutoff": "懸壁長城在關城北約 8 公里、第一墩在南約 7.5 公里，方向相反，票要留著給各處驗；大雨後懸壁長城會關閉。外國駕照須先換臨時許可",
+   "reserve": "實名購票；網頁不收護照時到售票處辦",
+   "resUrl": "http://www.jyggc.cn/",
+   "truth": {
+    "badge": "一張票要當天走完",
+    "fact": "票只當日有效，包含關城、懸壁長城、第一墩三處；關城的城樓是後來重修的，晚間演出冬季停演。"
+   },
+   "i18n": {
+    "ko": "자위관(가욕관)",
+    "ja": "嘉峪関",
+    "fr": "Jiayuguan",
+    "es": "Paso Jiayu"
+   },
+   "sources": [
+    {
+     "title": "嘉峪關關城景區",
+     "url": "http://www.jyggc.cn/"
+    },
+    {
+     "title": "The China Journey：Jiayuguan Pass travel guide",
+     "url": "https://www.thechinajourney.com/jiayuguan-pass-travel-guide/"
+    },
+    {
+     "title": "搜狐：嘉峪关关城景区 2026 旺季开放时间",
+     "url": "https://m.sohu.com/a/1015532905_121123775/"
+    },
+    {
+     "title": "TravelChinaGuide：Jiayuguan Great Wall",
+     "url": "https://www.travelchinaguide.com/china_great_wall/scene/gansu/jiayuguan.htm"
+    },
+    {
+     "title": "重慶市政府：外國人在中國開車的臨時駕駛許可 FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "hohhot": {
+   "name": "呼和浩特 Hohhot",
+   "local": "呼和浩特市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 40.81507,
+   "lon": 111.66293,
+   "summary": "內蒙古首府：明代藏傳寺院大召、塞上老街、昭君墓與新館的內蒙古博物院；翻過大青山往北是希拉穆仁草原。",
+   "hours": "內蒙古博物院 9:00–17:00，16:00 止入館；昭君博物院 9:00–17:00，週二休（2026 年 10 月）",
+   "cutoff": "希拉穆仁草原離市區約 100 公里，開車 1.5–2 小時要翻大青山，草原上是砂石路；草只在 6 月中到 9 月中綠。外國駕照須先辦臨時許可",
+   "reserve": "內蒙古博物院要先實名預約",
+   "resUrl": "https://www.news.cn/photo/20250620/3f4180ecae714b83a73b773cd391abee/c.html",
+   "truth": {
+    "badge": "博物院已搬新館",
+    "fact": "內蒙古博物院 2025 年 6 月起在新華東街 76 號新館開放，不少地圖仍指向約 2 公里外的舊館。"
+   },
+   "i18n": {
+    "ko": "후허하오터",
+    "ja": "フフホト",
+    "fr": "Hohhot",
+    "es": "Hohhot"
+   },
+   "sources": [
+    {
+     "title": "鳳凰網：呼和浩特博物館與昭君博物院 2026 年 10 月開放時間",
+     "url": "https://i.ifeng.com/c/8wtjw4yGLhc"
+    },
+    {
+     "title": "新華網：内蒙古博物院新馆试运行",
+     "url": "https://www.news.cn/photo/20250620/3f4180ecae714b83a73b773cd391abee/c.html"
+    },
+    {
+     "title": "中國日報：敕勒川草原",
+     "url": "https://cn.chinadaily.com.cn/a/202609/14/WS6aa7a0fee4b09a165c789e23.html"
+    },
+    {
+     "title": "重慶市政府：外國人在中國開車的臨時駕駛許可 FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "hulunbuir": {
+   "name": "呼倫貝爾草原 Hulunbuir",
+   "local": "呼伦贝尔市海拉尔区",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 49.2104,
+   "lon": 119.72927,
+   "summary": "以海拉爾為起點的草原：北邊莫爾格勒河在草地上彎來彎去，城西有樟子松林與二戰日軍要塞，南邊是鄂溫克牧區。",
+   "hours": "海拉爾要塞紀念園 9:00–16:30；呼倫貝爾歷史與自然博物館 9:00–17:00，週一休",
+   "cutoff": "草原路段加油站少，離開海拉爾前加滿；只在標示的停車處停，不要開上草地。去額爾古納、滿洲里靠近邊境，先問護照能否通行。冬天會到零下 30 度以下",
+   "reserve": "2026 年 7/13–8/31 開車進莫爾格勒河須提前 2 天預約",
+   "resUrl": "http://www.hailar.gov.cn/",
+   "truth": {
+    "badge": "綠草只有兩個多月",
+    "fact": "草從 6 月下旬綠到 9 月中，之後轉黃；暑假莫爾格勒河一天只放約 1,000 輛自駕車，沒預約就停車換觀光巴士。"
+   },
+   "i18n": {
+    "ko": "후룬베이얼",
+    "ja": "フルンボイル",
+    "fr": "Hulunbuir",
+    "es": "Hulunbuir"
+   },
+   "sources": [
+    {
+     "title": "新浪旅遊：莫尔格勒河 2026 自驾预约",
+     "url": "https://travel.sina.cn/2026-07-10/detail-inihhvkf8417289.d.html"
+    },
+    {
+     "title": "The China Journey：Hulunbuir road trip route",
+     "url": "https://www.thechinajourney.com/hulunbuir-road-trip-route/"
+    },
+    {
+     "title": "Hulunbuir Museum（四館時間與地址，2025-02）",
+     "url": "https://www.chinaservicesinfo.com/s/202502/14/WS67aefba2498eec7e1f72f56a/hulunbuir-museum.html"
+    },
+    {
+     "title": "光明網：呼伦贝尔冬季冰雪活动",
+     "url": "https://m.gmw.cn/2026-12/03/content_1304591612.htm"
+    },
+    {
+     "title": "重慶市政府：外國人在中國開車的臨時駕駛許可 FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "turpan": {
+   "name": "吐魯番 Turpan",
+   "local": "吐鲁番市",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 42.95,
+   "lon": 89.18222,
+   "summary": "天山南邊的窪地綠洲：夯土與生土的交河、高昌兩座故城，火焰山下的佛窟，坎兒井與葡萄溝；離烏魯木齊約 200 公里。",
+   "hours": "交河故城旺季（4/21–10/20）約 8:00–21:00、淡季約 10:00–18:30，各頁不一，當天再查",
+   "cutoff": "夏天地表超過 70°C、氣溫可到 47°C 以上，中午不要走故城；柏孜克里克在城東 45 公里，回程車先安排。用北京時間，天亮天黑都晚；外國駕照須先換臨時許可",
+   "reserve": "沒有查到須預約，購票要帶護照",
+   "resUrl": "https://www.tlf.gov.cn/",
+   "truth": {
+    "badge": "古墓與博物館未開",
+    "fact": "阿斯塔那古墓 2026 年 10 月公告延長封閉修護；吐魯番博物館到 2026 年 12 月仍不能確定已重開，別當作室內備案。"
+   },
+   "i18n": {
+    "ko": "투루판",
+    "ja": "トルファン",
+    "fr": "Tourfan",
+    "es": "Turfán"
+   },
+   "sources": [
+    {
+     "title": "吐魯番市政府",
+     "url": "https://www.tlf.gov.cn/"
+    },
+    {
+     "title": "The China Journey：Turpan day trip guide",
+     "url": "https://www.thechinajourney.com/turpan-day-trip-travel-guide/"
+    },
+    {
+     "title": "TravelChinaGuide：Turpan",
+     "url": "https://www.travelchinaguide.com/attraction/xinjiang/turpan/index.htm"
+    },
+    {
+     "title": "China Highlights：Turpan Travel Guide",
+     "url": "https://www.chinahighlights.com/turpan/"
+    },
+    {
+     "title": "Visit Our China：交河故城開放時間",
+     "url": "https://www.visitourchina.com/turpan/attraction/ancient-city-of-jiaohe-yarkhoto.html"
+    },
+    {
+     "title": "重慶市政府：外國人在中國開車的臨時駕駛許可 FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "sayram": {
+   "name": "賽里木湖與伊犁 Sayram Lake",
+   "local": "赛里木湖・伊犁",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 44.61415,
+   "lon": 81.38304,
+   "summary": "天山裡的高山湖，可開車繞湖約 90 公里；南門出去經果子溝大橋下到伊犁河谷，有惠遠古城與伊寧的老街區。",
+   "hours": "東門遊客中心夏季售票到 21:00；冬季縮短，以當日公告為準",
+   "cutoff": "只能從東門、北門進，南門只出不進；景區內沒有加油站。11–3 月有黑冰，風雪會封路；到伊寧約 160 公里。國際駕照無效，須臨時許可",
+   "reserve": "自駕票提前 3 天在「赛里木湖旅游」小程序預約",
+   "resUrl": "https://www.news.cn/local/20260803/4c0b11cad281454cb65de812d8fae976/c.html",
+   "truth": {
+    "badge": "開車進湖另收車費",
+    "fact": "門票之外，自駕車按車收費：5 座以下 120 元、6–7 座 180 元；景區內露營 2026-08-20 起暫停，露營車要另找地方過夜。"
+   },
+   "i18n": {
+    "ko": "사이람호",
+    "ja": "サリム湖",
+    "fr": "Lac Sayram",
+    "es": "Lago Sayram"
+   },
+   "sources": [
+    {
+     "title": "新華網：賽里木湖自駕費改為按車收取（2026-08-20 起）",
+     "url": "https://www.news.cn/local/20260803/4c0b11cad281454cb65de812d8fae976/c.html"
+    },
+    {
+     "title": "The China Journey：Ili and Sayram Lake itinerary",
+     "url": "https://www.thechinajourney.com/ili-sayram-lake-itinerary/"
+    },
+    {
+     "title": "鳳凰網：賽里木湖國慶自駕票公告（2026）",
+     "url": "https://i.ifeng.com/c/8wvd7cyHIOc"
+    },
+    {
+     "title": "新浪旅遊：赛里木湖自驾指南（2026-06）",
+     "url": "https://travel.sina.cn/2026-06-18/detail-inicvmmr3305480.d.html"
+    },
+    {
+     "title": "OpenStreetMap：赛里木湖游客中心（东门）",
+     "url": "https://www.openstreetmap.org/node/12945851201"
+    },
+    {
+     "title": "重慶市政府：外國人在中國開車的臨時駕駛許可 FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "kashgar": {
+   "name": "喀什 Kashgar",
+   "local": "喀什市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 39.45,
+   "lon": 75.98333,
+   "summary": "南疆的綠洲城：土黃色巷弄的古城、艾提尕爾清真寺、香妃園，城西北有牛羊市集；往南的公路通帕米爾高原。",
+   "hours": "古城 8:00–22:00，主要街道免費；東門開城儀式冬季 10:30、18:00（2025 年 11 月起）",
+   "cutoff": "往南到白沙湖、塔什庫爾干是邊境管理區，沒許可會被檢查站攔回；到塔縣約 290 公里、5–6 小時。用北京時間，天亮很晚；外國駕照須先換臨時許可",
+   "reserve": "古城免預約；去帕米爾要先辦邊境許可",
+   "resUrl": "https://www.xjks.gov.cn/",
+   "truth": {
+    "badge": "外國人須另辦許可",
+    "fact": "邊境管理區的電子通行證 2026-04-15 起只供中國公民線上辦；外國人要有旅行證件，通常由喀什的旅行社代辦。"
+   },
+   "i18n": {
+    "ko": "카슈가르",
+    "ja": "カシュガル",
+    "fr": "Kachgar",
+    "es": "Kasgar"
+   },
+   "sources": [
+    {
+     "title": "喀什地區行政公署",
+     "url": "https://www.xjks.gov.cn/"
+    },
+    {
+     "title": "The China Journey：Kashgar Old City travel guide",
+     "url": "https://www.thechinajourney.com/kashgar-old-city-travel-guide/"
+    },
+    {
+     "title": "鳳凰網：喀什古城开城仪式冬季时间",
+     "url": "https://news.ifeng.com/c/8mb00HP8ql4"
+    },
+    {
+     "title": "China Xian Tour：Xinjiang travel permit",
+     "url": "https://www.chinaxiantour.com/xinjiang-travel-guide/xinjiang-travel-permit"
+    },
+    {
+     "title": "Tashkurgan–Kashgar guide（邊境許可與檢查站）",
+     "url": "https://mychina.guide/blog/tashkurgan-to-kashgar-bus-guide-2026"
+    },
+    {
+     "title": "重慶市政府：外國人在中國開車的臨時駕駛許可 FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "shenyang": {
+   "name": "瀋陽 Shenyang",
+   "local": "沈阳市",
+   "state": "EA-CN",
+   "type": "city",
+   "lat": 41.8025,
+   "lon": 123.42806,
+   "summary": "清朝入關前的都城：1625 年起建的瀋陽故宮、皇太極與努爾哈赤的陵園、張學良舊居與九一八歷史博物館。",
+   "hours": "故宮冬季（到 2027-04-09）9:00–16:30，15:45 停售，週一休；省博物館 9:00–17:00",
+   "cutoff": "故宮在老城中心，可搭地鐵 1 號線到中街站再走過去；雪後路面結冰，路邊停車要配合清雪移車。外國駕照須先換臨時許可",
+   "reserve": "故宮在官網或微信以護照實名分時預約",
+   "resUrl": "https://www.sypm.org.cn/",
+   "truth": {
+    "badge": "週一多數館都不開",
+    "fact": "故宮、省博物館、九一八歷史博物館、工業博物館都在週一休館（國定假日除外），週一可改去北陵公園。"
+   },
+   "i18n": {
+    "ko": "선양",
+    "ja": "瀋陽",
+    "fr": "Shenyang",
+    "es": "Shenyang"
+   },
+   "sources": [
+    {
+     "title": "瀋陽故宮博物院",
+     "url": "https://www.sypm.org.cn/"
+    },
+    {
+     "title": "光明網：沈阳故宫实名分时预约（2026-10）",
+     "url": "https://m.gmw.cn/2026-10/27/content_1304579934.htm"
+    },
+    {
+     "title": "The China Journey：Shenyang travel guide",
+     "url": "https://www.thechinajourney.com/shenyang-travel-guide/"
+    },
+    {
+     "title": "鳳凰網：瀋陽公園與景點 2026 年 10 月時間",
+     "url": "https://i.ifeng.com/c/8wsKvkuqSYa"
+    },
+    {
+     "title": "鳳凰網：辽宁多館参观信息（2026-10）",
+     "url": "https://i.ifeng.com/c/8wxJ5XwbqJn"
+    },
+    {
+     "title": "光明網：瀋陽降雪與清雪（2026-12）",
+     "url": "https://m.gmw.cn/2026-12/06/content_1304592452.htm"
+    },
+    {
+     "title": "重慶市政府：外國人在中國開車的臨時駕駛許可 FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "shanhaiguan": {
+   "name": "山海關與北戴河 Shanhaiguan",
+   "local": "山海关・北戴河",
+   "state": "EA-CN",
+   "type": "park",
+   "lat": 40.00916,
+   "lon": 119.75357,
+   "summary": "明長城入海的地方：天下第一關城樓、伸進渤海的老龍頭與角山長城；往西南約 30 公里是北戴河的海灘與候鳥濕地。",
+   "hours": "天下第一關 7:00–17:00，夜場到 21:30；老龍頭 6:10–17:30；角山 7:30–17:30，17:00 止入",
+   "cutoff": "秦皇島市區平日 7:00–19:00 曾按尾號限行（2018 年公告），現況未能確認，先問租車行；角山索道冬天可能停駛；北戴河夏天曾有車輛管制",
+   "reserve": "沒有查到須預約，可現場購票",
+   "resUrl": "https://www.travelchinaguide.com/china_great_wall/scene/hebei/shanhaiguan/index.htm",
+   "truth": {
+    "badge": "入海那段是重建的",
+    "fact": "老龍頭的原牆早已不存，現在伸進海裡的是近代重建；景區間的接駁車只給買聯票的人搭，買單票要自己開車。"
+   },
+   "i18n": {
+    "ko": "산해관",
+    "ja": "山海関",
+    "fr": "Shanhaiguan",
+    "es": "Paso Shanhai"
+   },
+   "sources": [
+    {
+     "title": "澎湃：山海关各景区门票与接驳（2026-04）",
+     "url": "https://m.thepaper.cn/newsDetail_forward_33015899"
+    },
+    {
+     "title": "TravelChinaGuide：Shanhaiguan Great Wall",
+     "url": "https://www.travelchinaguide.com/china_great_wall/scene/hebei/shanhaiguan/index.htm"
+    },
+    {
+     "title": "TravelChinaGuide：Laolongtou",
+     "url": "https://www.travelchinaguide.com/china_great_wall/scene/hebei/shanhaiguan/laolongtou.htm"
+    },
+    {
+     "title": "TravelChinaGuide：Jiaoshan",
+     "url": "https://www.travelchinaguide.com/china_great_wall/scene/hebei/jiaoshan.htm"
+    },
+    {
+     "title": "澎湃：秦皇岛市区限行公告（2018）",
+     "url": "https://www.thepaper.cn/newsDetail_forward_2099360"
+    },
+    {
+     "title": "INSIDE：北戴河夏季車輛管制",
+     "url": "https://www.inside.com.tw/article/28057-tesla-cars-barred-for-2-months-in-beidaihe-site-of-china-leadership-meet"
+    },
+    {
+     "title": "重慶市政府：外國人在中國開車的臨時駕駛許可 FAQ",
+     "url": "https://english.cq.gov.cn/services/liveinchongqing/FAQs/202606/t20260610_15741435.html"
+    }
+   ]
+  },
+  "yokohama": {
+   "name": "橫濱 Yokohama",
+   "local": "横浜市",
+   "state": "EA-JP",
+   "type": "city",
+   "lat": 35.45033,
+   "lon": 139.63422,
+   "summary": "港未來的摩天輪與紅磚倉庫、日本最大的中華街、三溪園的古建築庭園；2027年3到9月另有國際園藝博覽會。",
+   "hours": "三溪園9:00至17:00，16:30停止入園；合味道紀念館10:00至18:00，週二休；海洋塔10:00至22:00",
+   "cutoff": "大棧橋停車場週六日與假日已取消每日上限，每30分鐘250日圓。園藝博覽會停車要預約，平日5,000、假日7,000日圓。首都高不少入口限ETC。",
+   "reserve": "園藝博覽會門票日期與停車位、合味道紀念館的雞湯拉麵工廠要先預約",
+   "resUrl": "https://expo2027yokohama.or.jp/access/",
+   "truth": {
+    "badge": "地標塔展望台停業中",
+    "fact": "橫濱地標塔69樓的Sky Garden因大樓整修停業，官方預計2028年以後才重開；高處看港口可改上橫濱海洋塔。"
+   },
+   "i18n": {
+    "ko": "요코하마",
+    "ja": "横浜",
+    "fr": "Yokohama",
+    "es": "Yokohama"
+   },
+   "sources": [
+    {
+     "title": "橫濱地標塔 Sky Garden 暫停營業公告",
+     "url": "https://www.yokohama-landmark.jp/skygarden/"
+    },
+    {
+     "title": "GREEN×EXPO 2027 會場交通與停車場預約",
+     "url": "https://expo2027yokohama.or.jp/access/"
+    },
+    {
+     "title": "大棧橋停車場收費",
+     "url": "https://osanbashi.jp/access/parking"
+    },
+    {
+     "title": "三溪園 開園時間與票價",
+     "url": "https://www.sankeien.or.jp/price-service/"
+    },
+    {
+     "title": "合味道紀念館橫濱 開館時間與費用",
+     "url": "https://www.cupnoodles-museum.jp/en/yokohama/guide/admission/"
+    },
+    {
+     "title": "橫濱市觀光協會 一日行程",
+     "url": "https://www.welcome.city.yokohama.jp/cruise/sightseeing/1day/"
+    },
+    {
+     "title": "首都高速道路 2026年10月收費調整",
+     "url": "https://www.shutoko.jp/ss/2026ryoukin-kaitei/toll/"
+    }
+   ]
+  },
+  "otaru": {
+   "name": "小樽與積丹 Otaru",
+   "local": "小樽市・積丹町",
+   "state": "EA-JP",
+   "type": "city",
+   "isle": "sapporo",
+   "lat": 43.19072,
+   "lon": 140.99436,
+   "summary": "石造倉庫夾著的運河、玻璃與音樂盒店、天狗山夜景；往西是余市蒸餾所，再到積丹半島的神威岬與島武意海岸。",
+   "hours": "神威岬8:00起（12至3月10:00起），最後入園依月份14:00至17:30；小樽藝術村11至4月週三休",
+   "cutoff": "神威岬往岬角的步道2026/10/5至2027年4月上旬施工封閉。往定山溪的朝里峠2026/11/2至2027/4/20每晚19:00至7:00封路。",
+   "reserve": "余市蒸餾所導覽要先上網預約，其餘不用",
+   "resUrl": "https://www.nikka.com/distilleries/yoichi/",
+   "truth": {
+    "badge": "神威岬過時不放車進",
+    "fact": "神威岬連停車場都有閘門，12至3月14:00、11月15:30、4月和8至10月16:30後不能進；12/31至1/5全園關閉，強風也會關。"
+   },
+   "i18n": {
+    "ko": "오타루・샤코탄",
+    "ja": "小樽・積丹",
+    "fr": "Otaru et Shakotan",
+    "es": "Otaru y Shakotan"
+   },
+   "sources": [
+    {
+     "title": "積丹觀光協會 12月24日觀光資訊：神威岬閘門與步道工程",
+     "url": "https://www.kanko-shakotan.jp/%e6%9c%ac%e6%97%a5%e3%81%ae%e8%a6%b3%e5%85%89%e6%83%85%e5%a0%b1%e3%82%92%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b%e3%81%97%e3%81%be%e3%81%99/"
+    },
+    {
+     "title": "積丹觀光協會 神威岬各月開園時間",
+     "url": "https://www.kanko-shakotan.jp/spot/%E7%A5%9E%E5%A8%81%E5%B2%AC/"
+    },
+    {
+     "title": "札幌市南區 朝里峠冬季夜間封閉",
+     "url": "https://www.city.sapporo.jp/minami/doboku/tsukodome.html"
+    },
+    {
+     "title": "Nikka 余市蒸餾所",
+     "url": "https://www.nikka.com/distilleries/yoichi/"
+    },
+    {
+     "title": "北海道官方觀光網 余市、積丹、小樽兩天一夜自駕行程",
+     "url": "https://www.visit-hokkaido.jp/plan/detail_38.html"
+    }
+   ]
+  },
+  "toyako": {
+   "name": "洞爺湖與登別 Lake Toya",
+   "local": "洞爺湖・登別温泉",
+   "state": "EA-JP",
+   "type": "park",
+   "isle": "sapporo",
+   "lat": 42.56389,
+   "lon": 140.81503,
+   "summary": "近圓形的火口湖，南岸是溫泉街、有珠山纜車與昭和新山；往東到登別，溫泉街盡頭是冒煙的地獄谷。",
+   "hours": "有珠山纜車4月起8:15、冬季9:00開，末班下山16:00至17:45；洞爺湖訪客中心9:00至17:00",
+   "cutoff": "有珠山纜車2027/1/12至3/7停駛檢修，登別熊牧場2027/4/5至4/23休園。西山火口步道11月上旬至4月中旬封閉，登別往俱多樂湖的道道350號冬季也封。",
+   "reserve": "一般無需預約；登別地獄谷鬼花火當晚要有票才能進展望台",
+   "resUrl": "https://usuzan.hokkaido.jp/ja/",
+   "truth": {
+    "badge": "冬天纜車停近兩個月",
+    "fact": "有珠山纜車2027年1月12日至3月7日停駛檢修，期間上不了山頂的洞爺湖與火口展望台；湖上每晚的煙火也只在4月下旬到10月。"
+   },
+   "i18n": {
+    "ko": "도야호・노보리베쓰",
+    "ja": "洞爺湖・登別",
+    "fr": "Lac Tōya et Noboribetsu",
+    "es": "Lago Tōya y Noboribetsu"
+   },
+   "sources": [
+    {
+     "title": "有珠山纜車 運行時間與2027年停駛公告",
+     "url": "https://usuzan.hokkaido.jp/ja/"
+    },
+    {
+     "title": "登別熊牧場 2027年休園公告",
+     "url": "https://bearpark.jp/"
+    },
+    {
+     "title": "有珠山西山山麓火口散策路（北海道觀光機構）",
+     "url": "https://www.visit-hokkaido.jp/spot/detail_10430.html"
+    },
+    {
+     "title": "登別國際觀光會議協會",
+     "url": "https://noboribetsu-spa.jp/"
+    },
+    {
+     "title": "洞爺湖訪客中心、火山科學館（北海道觀光機構）",
+     "url": "https://www.visit-hokkaido.jp/spot/detail_10429.html"
+    },
+    {
+     "title": "洞爺湖訪客中心（OpenStreetMap 座標）",
+     "url": "https://www.openstreetmap.org/way/519449813"
+    }
+   ]
+  },
+  "akan": {
+   "name": "釧路濕原與阿寒摩周 Lake Akan",
+   "local": "阿寒湖・摩周湖・釧路湿原",
+   "state": "EA-JP",
+   "type": "park",
+   "isle": "sapporo",
+   "lat": 43.43333,
+   "lon": 144.09444,
+   "summary": "阿寒湖的綠球藻與愛努村、火口湖摩周湖、噴硫磺煙的硫磺山，南邊的釧路濕原有蛇行的河與丹頂鶴。",
+   "hours": "釧路市濕原展望台4至9月8:30至18:00、10至3月9:00至17:00；阿寒湖遊覽船5至10月8:00起",
+   "cutoff": "摩周第三展望台一帶的道路11月上旬至4月下旬封閉，往Onneto湖的路冬季也封。阿寒湖結冰初期不可上冰面。冬天注意大雪封路。",
+   "reserve": "無需預約",
+   "resUrl": "https://ja.kushiro-lakeakan.com/",
+   "truth": {
+    "badge": "綠球藻要搭船才看得到",
+    "fact": "天然綠球藻的展示中心在阿寒湖中的小島上，只能搭船去；遊覽船4月中到11月底開，冬天去阿寒湖看不到。"
+   },
+   "i18n": {
+    "ko": "아칸호・구시로 습원",
+    "ja": "阿寒湖・釧路湿原",
+    "fr": "Lac Akan et marais de Kushiro",
+    "es": "Lago Akan y humedal de Kushiro"
+   },
+   "sources": [
+    {
+     "title": "釧路、阿寒湖官方觀光網",
+     "url": "https://ja.kushiro-lakeakan.com/"
+    },
+    {
+     "title": "釧路市濕原展望台木棧道冬季部分封閉公告（2026/12/21）",
+     "url": "https://ja.kushiro-lakeakan.com/news/25158/"
+    },
+    {
+     "title": "阿寒觀光汽船 遊覽船時刻與票價",
+     "url": "https://www.akankisen.com/exBoat1.html"
+    },
+    {
+     "title": "摩周第一、第三展望台冬季道路說明（國土交通省）",
+     "url": "https://www.mlit.go.jp/tagengo-db/common/001551529.pdf"
+    },
+    {
+     "title": "五色湖 Onneto 交通（釧路、阿寒湖官方觀光網）",
+     "url": "https://ja.kushiro-lakeakan.com/sightseeing_around/2626/"
+    },
+    {
+     "title": "氣象廳 雌阿寒岳噴火警戒降為1級（2026/11/4）",
+     "url": "https://www.data.jma.go.jp/vois/data/report/volinfo/VJ20261104100000_105.html"
+    },
+    {
+     "title": "北海道官方觀光網 釧路濕原與丹頂鶴三天兩夜",
+     "url": "https://www.visit-hokkaido.jp/tw/spa/plan/detail_57.html"
+    }
+   ]
+  },
+  "hirosaki": {
+   "name": "弘前與白神山地 Hirosaki",
+   "local": "弘前市・白神山地",
+   "state": "EA-JP",
+   "type": "city",
+   "lat": 40.60311,
+   "lon": 140.46383,
+   "summary": "護城河、櫻花與天守所在的弘前公園，周圍是武家屋敷和明治洋樓；往西是岩木山與白神山地的山毛櫸林。",
+   "hours": "弘前磚倉庫美術館9:00（12至2月9:30）至17:00，週二休；睡魔村9:00至17:00，年中無休",
+   "cutoff": "岩木山天際線與往白神山地暗門的縣道28號都在11月封路，到春天才開。縣道28號津輕峠以西往深浦因災害中斷，不能穿越到日本海側。",
+   "reserve": "無需預約",
+   "resUrl": "https://www.hirosaki-kanko.or.jp/",
+   "truth": {
+    "badge": "天守到2032年度不開放",
+    "fact": "弘前城天守2025年11月24日起休館，預計到2032年度；2027年3月移回原來的石垣上，外觀到2028年秋天前都看得到。"
+   },
+   "i18n": {
+    "ko": "히로사키",
+    "ja": "弘前",
+    "fr": "Hirosaki",
+    "es": "Hirosaki"
+   },
+   "sources": [
+    {
+     "title": "弘前市 弘前城本丸石垣修理事業（天守移回與休館期間）",
+     "url": "https://www.city.hirosaki.aomori.jp/ishigaki/"
+    },
+    {
+     "title": "弘前櫻花祭 2027年會期與收費",
+     "url": "https://www.hirosaki-kanko.or.jp/edit.html?id=cat02_spring_sakura"
+    },
+    {
+     "title": "西目屋、白神地區道路與步道開通資訊",
+     "url": "https://www.kumagera.net/road/"
+    },
+    {
+     "title": "白神山地訪客中心 道路與步道公告",
+     "url": "https://www.shirakami-visitor.jp/"
+    },
+    {
+     "title": "山與溪谷 2026年冬季封閉道路一覽",
+     "url": "https://www.yamakei-online.com/journal/detail.php?id=8673"
+    },
+    {
+     "title": "弘前冬季兩天行程（Veltra）",
+     "url": "https://www.veltra.com/jp/guide/?p=81061"
+    }
+   ]
+  },
+  "hiraizumi": {
+   "name": "平泉與嚴美溪 Hiraizumi",
+   "local": "平泉町・厳美渓",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 38.98661,
+   "lon": 141.11383,
+   "summary": "奧州藤原氏留下的世界遺產：中尊寺金色堂與毛越寺淨土庭園；一關一帶有嚴美溪和坐船遊的猊鼻溪。",
+   "hours": "中尊寺8:30至17:00，11/4至2月底到16:30；毛越寺8:30至17:00，11/5至3/4到16:30",
+   "cutoff": "中尊寺要從山下町營停車場（普通車400日圓）沿月見坂走上去；行動不便可停民營的坂之上停車場，只有30格。毛越寺停車300日圓。",
+   "reserve": "無需預約；猊鼻溪要在船上吃火鍋才須先訂",
+   "resUrl": "https://www.chusonji.or.jp/",
+   "truth": {
+    "badge": "金色堂要隔著玻璃看",
+    "fact": "金色堂整座收在水泥覆堂裡，只能隔玻璃看，走近不了；費用含讚衡藏與經藏，寺方建議留1到2小時。"
+   },
+   "i18n": {
+    "ko": "히라이즈미",
+    "ja": "平泉",
+    "fr": "Hiraizumi",
+    "es": "Hiraizumi"
+   },
+   "sources": [
+    {
+     "title": "中尊寺 參拜時間與拜觀費",
+     "url": "https://www.chusonji.or.jp/"
+    },
+    {
+     "title": "中尊寺 常見問題",
+     "url": "https://www.chusonji.or.jp/faq/index.html"
+    },
+    {
+     "title": "毛越寺 拜觀時間與費用",
+     "url": "https://www.motsuji.or.jp/seeing/index.html"
+    },
+    {
+     "title": "平泉町停車場",
+     "url": "https://hiraizumi.or.jp/info/parking.html"
+    },
+    {
+     "title": "平泉、一關、花卷、遠野兩天一夜路線（るるぶ）",
+     "url": "https://rurubu.jp/andmore/article/19472"
+    }
+   ]
+  },
+  "kakunodate": {
+   "name": "角館與田澤湖 Kakunodate",
+   "local": "角館・田沢湖",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 39.59628,
+   "lon": 140.56203,
+   "summary": "黑板牆與垂枝櫻的武家屋敷街、日本最深的田澤湖和湖邊金色辰子像，山裡還有乳頭溫泉鄉的茅草屋湯宿。",
+   "hours": "青柳家4至11月9:00至17:00、12至3月到16:30；鶴之湯泡湯10:00起，15:00停止受理，週一休",
+   "cutoff": "武家屋敷街臨時停車場只開4至11月（500日圓，收現金）。八幡平盾形火山線2026/11/4至2027/4/15封閉；玉川溫泉休到2027/4/15。",
+   "reserve": "無需預約；乳頭溫泉要過夜得提早訂房",
+   "resUrl": "https://tazawako-kakunodate.com/",
+   "truth": {
+    "badge": "石黑家已停止公開",
+    "fact": "旅遊書常推薦、可進屋參觀的石黑家，2026年11月30日起停止對外開放；現在要看武家宅邸內部可改去青柳家。"
+   },
+   "i18n": {
+    "ko": "가쿠노다테・다자와호",
+    "ja": "角館・田沢湖",
+    "fr": "Kakunodate et lac Tazawa",
+    "es": "Kakunodate y lago Tazawa"
+   },
+   "sources": [
+    {
+     "title": "石黑家 2026年11月30日起停止公開",
+     "url": "https://tazawako-kakunodate.com/spots/5991/"
+    },
+    {
+     "title": "角館歷史村青柳家",
+     "url": "https://tazawako-kakunodate.com/spots/5990/"
+    },
+    {
+     "title": "角館武家屋敷街臨時停車場",
+     "url": "https://tazawako-kakunodate.com/spots/17478/"
+    },
+    {
+     "title": "仙北市 抱返溪谷冬季封閉公告（2026/11/18）",
+     "url": "https://www.city.semboku.akita.jp/news_topics/whatsnew.php?id=4793"
+    },
+    {
+     "title": "玉川溫泉冬季休業公告",
+     "url": "https://tazawako-kakunodate.com/news/20315/"
+    },
+    {
+     "title": "山與溪谷 2026年冬季封閉道路一覽",
+     "url": "https://www.yamakei-online.com/journal/detail.php?id=8673"
+    },
+    {
+     "title": "田澤湖、角館兩天一夜自駕行程",
+     "url": "https://tazawako-kakunodate.com/course/6/"
+    }
+   ]
+  },
+  "ginzan": {
+   "name": "銀山溫泉與藏王 Ginzan Onsen",
+   "local": "銀山温泉・蔵王",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 38.57592,
+   "lon": 140.51513,
+   "summary": "銀山川兩岸三、四層木造旅館與煤氣燈的溫泉街；往南是爬千級石階的山寺，和冬天看樹冰的藏王。",
+   "hours": "銀山溫泉接駁巴士9:00至18:00（回程末班19:30）；山寺8:00至16:00，12至3月8:30至15:00",
+   "cutoff": "2026/12/19至2027/3/7不住宿的車不能開進銀山溫泉，要停大正浪漫館換接駁，也不可走路進去。往藏王御釜的公路封到2027/4/23。",
+   "reserve": "冬季接駁巴士前一天17:00前上網訂，當天只賣剩位",
+   "resUrl": "https://www.ginzanonsen.jp/winter/2026/",
+   "truth": {
+    "badge": "接駁網站日期會差一天",
+    "fact": "官方說明：手機設在台灣時區時，訂位系統的「參加日」會早一天，要看「活動舉辦日」；事先買往返700至1,200日圓，當天貴300。"
+   },
+   "i18n": {
+    "ko": "긴잔 온천・자오",
+    "ja": "銀山温泉・蔵王",
+    "fr": "Ginzan Onsen et Zaō",
+    "es": "Ginzan Onsen y Zaō"
+   },
+   "sources": [
+    {
+     "title": "銀山溫泉 2026至2027年冬季交通管制官方說明",
+     "url": "https://www.ginzanonsen.jp/winter/2026/"
+    },
+    {
+     "title": "山寺立石寺 參拜時間與費用",
+     "url": "https://rissyakuji.jp/"
+    },
+    {
+     "title": "藏王纜車 票價與營業時間",
+     "url": "https://www.zaoropeway.co.jp/winter/guide.php"
+    },
+    {
+     "title": "山與溪谷 2026年冬季封閉道路一覽",
+     "url": "https://www.yamakei-online.com/journal/detail.php?id=8673"
+    },
+    {
+     "title": "藏王冬季三天兩夜行程（Veltra）",
+     "url": "https://www.veltra.com/jp/guide/?p=81192"
+    },
+    {
+     "title": "大正浪漫館（OpenStreetMap 座標）",
+     "url": "https://www.openstreetmap.org/node/5055340830"
+    }
+   ]
+  },
+  "aizu": {
+   "name": "會津若松與大內宿 Aizuwakamatsu",
+   "local": "会津若松市・大内宿",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 37.49483,
+   "lon": 139.92975,
+   "summary": "戊辰戰爭的城下町：紅瓦鶴城、螺旋木造的榮螺堂；往南是整條茅草屋頂的大內宿，往北有喜多方拉麵和五色沼。",
+   "hours": "鶴城天守8:30至17:00（16:30停止入場），全年無休；武家屋敷4至11月8:30、12至3月9:00開門",
+   "cutoff": "大內宿街上不能開車，停在入口停車場，一次500日圓，只收現金。磐梯山黃金線11/9至4月下旬封閉，冬天去裏磐梯要走別的路。",
+   "reserve": "無需預約；鶴城可先上網買票",
+   "resUrl": "https://www.tsurugajo.com/web-ticket/",
+   "truth": {
+    "badge": "天守是1965年重建的",
+    "fact": "鶴城天守1874年拆掉，現在這座是1965年重建，裡面是歷史博物館；想看江戶時代的原建築，要去飯盛山榮螺堂。"
+   },
+   "i18n": {
+    "ko": "아이즈와카마쓰",
+    "ja": "会津若松",
+    "fr": "Aizuwakamatsu",
+    "es": "Aizuwakamatsu"
+   },
+   "sources": [
+    {
+     "title": "鶴城 開館時間、門票與停車",
+     "url": "https://www.tsurugajo.com/tsurugajo/"
+    },
+    {
+     "title": "大內宿觀光協會",
+     "url": "https://ouchi-juku.com/"
+    },
+    {
+     "title": "大內宿停車場整理",
+     "url": "https://banzokubiology.com/ouchijuku-parking/"
+    },
+    {
+     "title": "會津若松兩天一夜行程（Veltra）",
+     "url": "https://www.veltra.com/jp/guide/domestic/spot-domestic/9720/"
+    },
+    {
+     "title": "福島縣 會津兩天一夜路線",
+     "url": "https://www.pref.fukushima.lg.jp/site/infra/course-a-4.html"
+    },
+    {
+     "title": "山與溪谷 2026年冬季封閉道路一覽",
+     "url": "https://www.yamakei-online.com/journal/detail.php?id=8673"
+    }
+   ]
+  },
+  "kusatsu": {
+   "name": "草津溫泉 Kusatsu Onsen",
+   "local": "草津温泉",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 36.62069,
+   "lon": 138.59608,
+   "summary": "以木槽降溫、冒著白煙的湯畑為中心的溫泉町，看得到用長木板攪湯的表演，西邊有整條溫泉溪和露天大浴池。",
+   "hours": "熱乃湯表演10:00、10:30、11:00、15:30、16:00、16:30；西之河原露天4至11月7:00、冬9:00至20:00",
+   "cutoff": "往長野澀峠的國道292號2026/11/11至2027/4/21封閉，冬天不能從這裡翻到志賀高原。12到4月路面結冰，要雪胎。湯畑旁停車位少。",
+   "reserve": "無需預約",
+   "resUrl": "https://www.kusatsu-onsen.ne.jp/",
+   "truth": {
+    "badge": "看不到湯釜火口湖",
+    "fact": "白根山湯釜2026年10月13日試開，塞車嚴重，一週後就停止；火口500公尺內繼續禁止進入，2027年是否再開還沒公布。"
+   },
+   "i18n": {
+    "ko": "구사쓰 온천",
+    "ja": "草津温泉",
+    "fr": "Kusatsu Onsen",
+    "es": "Kusatsu Onsen"
+   },
+   "sources": [
+    {
+     "title": "草津溫泉觀光協會 道路交通資訊",
+     "url": "https://www.kusatsu-onsen.ne.jp/access/koutuu.php"
+    },
+    {
+     "title": "草津溫泉觀光協會公告（湯釜試行開放中止）",
+     "url": "https://www.kusatsu-onsen.ne.jp/portal/news/index.php"
+    },
+    {
+     "title": "熱乃湯 場次與票價",
+     "url": "https://www.kusatsu-onsen.ne.jp/netsunoyu/"
+    },
+    {
+     "title": "西之河原露天風呂",
+     "url": "https://onsen-kusatsu.com/sainokawara/"
+    },
+    {
+     "title": "氣象廳 草津白根山火山活動",
+     "url": "https://www.data.jma.go.jp/vois/data/report/activity_info/350.html"
+    },
+    {
+     "title": "草津溫泉兩天一夜路線（JRE Media）",
+     "url": "https://media.jreast.co.jp/articles/5242"
+    },
+    {
+     "title": "草津溫泉冬季停車與露天浴費用整理",
+     "url": "https://kaibutsu-blog.com/kusatsu-onsen-winter-2026-27/"
+    }
+   ]
+  },
+  "karuizawa": {
+   "name": "輕井澤 Karuizawa",
+   "local": "軽井沢町",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 36.34842,
+   "lon": 138.59703,
+   "summary": "海拔約1,000公尺的避暑地：落葉松林裡的教堂與別墅、舊輕井澤商店街、白絲瀑布，站前有大型暢貨中心。",
+   "hours": "舊三笠飯店9:00至17:00，週三休（夏秋旺季無休）；千住博美術館9:30至17:00，週二休",
+   "cutoff": "舊輕井澤銀座夏天禁車或單行，停圓環附近的停車場。白絲瀑布在收費山路白絲Highland Way上，假日和暑假早上就會塞，趁早去。",
+   "reserve": "無需預約",
+   "resUrl": "https://www.town.karuizawa.lg.jp/life/5/",
+   "truth": {
+    "badge": "冬天不少地方休館",
+    "fact": "千住博美術館12月26日到2月底休館，舊三笠飯店年底年初也休；白絲瀑布寬約70公尺，但只有3公尺高。"
+   },
+   "i18n": {
+    "ko": "가루이자와",
+    "ja": "軽井沢",
+    "fr": "Karuizawa",
+    "es": "Karuizawa"
+   },
+   "sources": [
+    {
+     "title": "輕井澤兩天自駕路線（NEXCO東日本 Highway Mapple）",
+     "url": "https://www.driveplaza.com/special/highway-mapple/article/4379/"
+    },
+    {
+     "title": "輕井澤千住博美術館 開館時間",
+     "url": "https://www.senju-museum.jp/guide/"
+    },
+    {
+     "title": "舊三笠飯店重新開放（Travel Watch）",
+     "url": "https://travel.watch.impress.co.jp/docs/news/2052001.html"
+    },
+    {
+     "title": "氣象廳 淺間山火山活動",
+     "url": "https://www.data.jma.go.jp/vois/data/report/activity_info/306.html"
+    },
+    {
+     "title": "輕井澤、安中旅行路線（旅色）",
+     "url": "https://tabiiro.jp/plan/3364/"
+    },
+    {
+     "title": "輕井澤星野區",
+     "url": "https://www.hoshino-area.jp/"
+    }
+   ]
+  },
+  "matsumoto": {
+   "name": "松本 Matsumoto",
+   "local": "松本市",
+   "state": "EA-JP",
+   "type": "city",
+   "lat": 36.238,
+   "lon": 137.97197,
+   "summary": "黑色天守的國寶松本城下町，有明治洋風校舍與草間彌生的作品；車程內有安曇野山葵田和木曾路驛站街。",
+   "hours": "松本城8:30至17:00（16:30停止入場），12/29至12/31休；大王山葵農場8:00至17:00，冬季9:00至16:00",
+   "cutoff": "上高地全年不准自用車進入，要停澤渡或平湯換巴士，11/16至4月中旬整個關閉。妻籠宿街內10:00至16:00禁止車輛。",
+   "reserve": "松本城連假要排隊，先買指定時段的電子票",
+   "resUrl": "https://www.matsumoto-castle.jp/info",
+   "truth": {
+    "badge": "天守內全是陡樓梯",
+    "fact": "松本城要脫鞋爬約140階，最陡61度，沒有電梯，內部約45至60分鐘；2027年1月到2月底護城河清淤，倒影可能看不到。"
+   },
+   "i18n": {
+    "ko": "마쓰모토",
+    "ja": "松本",
+    "fr": "Matsumoto",
+    "es": "Matsumoto"
+   },
+   "sources": [
+    {
+     "title": "國寶松本城 觀覽資訊",
+     "url": "https://www.matsumoto-castle.jp/info"
+    },
+    {
+     "title": "國寶松本城 公告（護城河清淤）",
+     "url": "https://www.matsumoto-castle.jp/"
+    },
+    {
+     "title": "長野縣 上高地交通管制",
+     "url": "https://www.pref.nagano.lg.jp/shizenhogo/infra/doro/joho/kamikouti.html"
+    },
+    {
+     "title": "妻籠宿 交通與停車",
+     "url": "https://tsumago.jp/access/"
+    },
+    {
+     "title": "舊開智學校 開館時間與費用",
+     "url": "https://matsu-haku.com/kaichi/info"
+    },
+    {
+     "title": "大王山葵農場 冬季營業時間",
+     "url": "https://www.daiowasabi.co.jp/%e5%86%ac%e6%9c%9f%e5%96%b6%e6%a5%ad%e6%99%82%e9%96%93%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b-2/"
+    },
+    {
+     "title": "松本市官方觀光網 兩天一夜路線",
+     "url": "https://visitmatsumoto.com/course/detail_23.html"
+    }
+   ]
+  },
+  "tateyama": {
+   "name": "立山黑部 Tateyama Kurobe",
+   "local": "立山黒部アルペンルート",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 36.58322,
+   "lon": 137.44544,
+   "summary": "從富山側立山站換纜車、高原巴士、空中纜車穿過北阿爾卑斯山到長野側扇澤，途中有雪牆、火口湖和黑部水壩。",
+   "hours": "2027年4/15至11/30營運（預定）；雪之大谷步道4/15至6/25；11月往室堂末班約15:00發",
+   "cutoff": "立山站停車約900格免費，連假很早就滿；扇澤收費停車12小時1,000日圓，繳費機只收千圓鈔。12月到4月中旬整條停駛。",
+   "reserve": "網路票2027年3月上旬開賣，可訂起站班次",
+   "resUrl": "https://www.alpen-route.com/access_new/recommend-tickets_new/web.html",
+   "truth": {
+    "badge": "自用車只能停在兩端",
+    "fact": "立山站到扇澤之間不能開車，穿越要6至7小時；想在另一端取車，得付費請業者把車開過去，約需5小時，要先預約。"
+   },
+   "i18n": {
+    "ko": "다테야마 구로베 알펜루트",
+    "ja": "立山黒部アルペンルート",
+    "fr": "Route alpine Tateyama Kurobe",
+    "es": "Ruta Alpina Tateyama Kurobe"
+   },
+   "weather": {
+    "lat": 36.57745,
+    "lon": 137.59612,
+    "name": "室堂"
+   },
+   "sources": [
+    {
+     "title": "立山黑部官網 2027年營運日期與訂票",
+     "url": "https://www.alpen-route.com/_wp/information/154483"
+    },
+    {
+     "title": "立山黑部官網 票價",
+     "url": "https://www.alpen-route.com/access_new/fare/person/"
+    },
+    {
+     "title": "立山黑部官網 停車場",
+     "url": "https://www.alpen-route.com/access_new/access/parking.html"
+    },
+    {
+     "title": "立山黑部官網 常見問題（所需時間）",
+     "url": "https://www.alpen-route.com/information/faq.html"
+    },
+    {
+     "title": "立山黑部官網 自用車代駛",
+     "url": "https://www.alpen-route.com/information/forwarding.html"
+    },
+    {
+     "title": "立山黑部官網 WEB票",
+     "url": "https://www.alpen-route.com/access_new/recommend-tickets_new/web.html"
+    },
+    {
+     "title": "立山黑部官網 時刻表（2026年11月）",
+     "url": "https://www.alpen-route.com/timetable/"
+    },
+    {
+     "title": "立山站（Wikidata 座標）",
+     "url": "https://www.wikidata.org/wiki/Q7688024"
+    }
+   ]
+  },
+  "izu": {
+   "name": "伊豆半島 Izu Peninsula",
+   "local": "伊豆半島",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 34.9715,
+   "lon": 138.92756,
+   "summary": "離東京最近的溫泉半島：東岸是熔岩海崖與草山火山，中間有修善寺和瀑布溪谷，西岸坐船鑽海蝕洞看夕陽。",
+   "hours": "MOA美術館9:30至16:30，週四休；大室山吊椅冬季9:00至16:00；仙人掌動物公園冬季9:30至16:00",
+   "cutoff": "東岸國道135號替代道路少，假日與2月河津櫻季長時間塞車。伊豆天際線全程普通車1,300日圓。西岸山路彎多，別把東西岸排同一天。",
+   "reserve": "無需預約；櫻花季與連假的溫泉旅館要早訂",
+   "resUrl": "https://izugeopark.org/",
+   "truth": {
+    "badge": "河津櫻季要清早到",
+    "fact": "2027年河津櫻花祭是2/6至3/7，當地建議高峰日早上7點前開到；見頃時橋邊等停車位的車會堵住整條路。"
+   },
+   "i18n": {
+    "ko": "이즈반도",
+    "ja": "伊豆半島",
+    "fr": "Péninsule d'Izu",
+    "es": "Península de Izu"
+   },
+   "sources": [
+    {
+     "title": "河津櫻2027年日程",
+     "url": "https://kawazuzakura.net/"
+    },
+    {
+     "title": "河津櫻花祭 開車與停車",
+     "url": "https://kawazuzakura.net/access/"
+    },
+    {
+     "title": "MOA美術館 開館時間與費用",
+     "url": "https://www.moaart.or.jp/guide/"
+    },
+    {
+     "title": "大室山登山吊椅官網",
+     "url": "https://omuroyama.com/"
+    },
+    {
+     "title": "伊豆天際線收費調整",
+     "url": "https://trafficnews.jp/post/571230"
+    },
+    {
+     "title": "伊豆兩天一夜自駕路線（るるぶ）",
+     "url": "https://rurubu.jp/andmore/article/19045"
+    }
+   ]
+  },
+  "amanohashidate": {
+   "name": "天橋立與伊根 Amanohashidate",
+   "local": "天橋立・伊根",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 35.55858,
+   "lon": 135.18378,
+   "summary": "3.6公里長、長滿松樹的沙洲，從南北兩座山丘俯瞰；往北約30分鐘是伊根灣，一整排舟屋貼著海面。",
+   "hours": "天橋立View Land 9:00至17:00，夏季8:30至18:30；伊根灣遊船9:00至16:00",
+   "cutoff": "沙洲禁止汽車通行，要停在兩端的收費停車場（約700至800日圓）。伊根路窄，伊根浦停車場前30分鐘免費，假日上限5,000日圓。12月到3月中備雪胎。",
+   "reserve": "無需預約；伊根的舟屋內部導覽要先報名",
+   "resUrl": "https://www.ine-kankou.jp/enjoy",
+   "truth": {
+    "badge": "舟屋是民宅不能進",
+    "fact": "伊根的舟屋、主屋和周圍土地幾乎都是私有住家，不能擅自走進去；想看內部要參加觀光協會的導覽，或搭船從海上看。"
+   },
+   "i18n": {
+    "ko": "아마노하시다테・이네",
+    "ja": "天橋立・伊根",
+    "fr": "Amanohashidate et Ine",
+    "es": "Amanohashidate e Ine"
+   },
+   "sources": [
+    {
+     "title": "天橋立觀光協會 天橋立",
+     "url": "https://www.amanohashidate.jp/spot/amanohashidate/"
+    },
+    {
+     "title": "天橋立觀光協會 停車場",
+     "url": "https://www.amanohashidate.jp/parking/"
+    },
+    {
+     "title": "天橋立View Land 營業時間",
+     "url": "https://www.viewland.jp/eigyou/"
+    },
+    {
+     "title": "伊根灣遊船 班次與票價（丹後海陸交通）",
+     "url": "https://www.tankai.jp/trip/ineboat/"
+    },
+    {
+     "title": "伊根町觀光協會 停車場",
+     "url": "https://www.ine-kankou.jp/view/parking-lot"
+    },
+    {
+     "title": "伊根浦地圖（標示路幅狹小路段）",
+     "url": "https://www.ine-kankou.jp/wp/wp-content/uploads/2023/10/inemap_front_jap_231019.pdf"
+    },
+    {
+     "title": "伊根町觀光協會 遊覽須知",
+     "url": "https://www.ine-kankou.jp/enjoy"
+    },
+    {
+     "title": "京丹後市觀光公社 冬季道路資訊",
+     "url": "https://www.kyotango.gr.jp/info-snow/"
+    },
+    {
+     "title": "智恩寺（Wikidata 座標）",
+     "url": "https://www.wikidata.org/wiki/Q11514773"
+    }
+   ]
+  },
+  "shirahama": {
+   "name": "白濱溫泉 Shirahama",
+   "local": "白浜町",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 33.68292,
+   "lon": 135.34375,
+   "summary": "620公尺長的白沙灘、直接對著太平洋的岩岸露天溫泉、50公尺高的斷崖與海蝕洞，加上一座動物園兼水族館。",
+   "hours": "崎之湯4到6月與9月8:00至18:00、7到8月7:00至19:00、其餘到17:00；三段壁洞窟8:00至17:00",
+   "cutoff": "冒險大世界淡季每週休一到三天，多在週二到週四，先看營業日曆。海水浴期間市區道路與停車場壅塞。颱風大浪時往串本的國道42號會因越浪封閉。",
+   "reserve": "冒險大世界建議先在網路買票；溫泉無需預約",
+   "resUrl": "https://www.aws-s.com/guide/opening_hours/",
+   "truth": {
+    "badge": "已經沒有大貓熊",
+    "fact": "冒險大世界最後4隻大貓熊2025年6月28日送回中國，至今沒有新的貓熊；園內其他動物與海豚表演照常。"
+   },
+   "i18n": {
+    "ko": "시라하마",
+    "ja": "南紀白浜",
+    "fr": "Shirahama",
+    "es": "Shirahama"
+   },
+   "sources": [
+    {
+     "title": "冒險大世界 營業日曆",
+     "url": "https://www.aws-s.com/guide/opening_hours/"
+    },
+    {
+     "title": "白濱溫泉 崎之湯（白濱町公所）",
+     "url": "https://www.town.shirahama.wakayama.jp/soshiki/kanko/koen/shisetsu/pubric_spa/1450338115191.html"
+    },
+    {
+     "title": "三段壁洞窟官網",
+     "url": "https://sandanbeki.com/"
+    },
+    {
+     "title": "白良濱（南紀白濱觀光協會）",
+     "url": "https://www.nankishirahama.jp/spot/527/"
+    },
+    {
+     "title": "國道42號越浪封閉與解除（紀南河川國道事務所，2026年8月）",
+     "url": "https://www.kkr.mlit.go.jp/news/top/press/2026/krkrnt0000001iv7-att/260805_eppatuukoudomekaizyo.pdf"
+    },
+    {
+     "title": "白良濱（Wikidata 座標）",
+     "url": "https://www.wikidata.org/wiki/Q11580327"
+    }
+   ]
+  },
+  "tottori": {
+   "name": "鳥取砂丘與大山 Tottori",
+   "local": "鳥取砂丘・大山",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 35.53972,
+   "lon": 134.23806,
+   "summary": "東西16公里的海岸沙丘、砂雕美術館與浦富海岸的岩石海灣；往西是倉吉白牆倉庫、三德山與大山。",
+   "hours": "砂之美術館9:00至18:00，17:30停止入館；砂丘遊客中心9:00至17:00，全年無休",
+   "cutoff": "大山環狀道路2026/12/1起冬季封閉（部分區段預定到2027/3/31），鍵掛峠到不了；大山停車場雪季收費。夏天中午沙丘沒有遮蔭，常有人中暑。",
+   "reserve": "無需預約；三德山投入堂不收單獨一人登山",
+   "resUrl": "https://www.torican.jp/sakyu/",
+   "truth": {
+    "badge": "砂雕館年初整館休",
+    "fact": "砂之美術館每年換展：2027年1月4日至4月22日休館，第18期「絲路」4月23日開展，到2028年1月3日。"
+   },
+   "i18n": {
+    "ko": "돗토리 사구・다이센",
+    "ja": "鳥取砂丘・大山",
+    "fr": "Dunes de Tottori et mont Daisen",
+    "es": "Dunas de Tottori y monte Daisen"
+   },
+   "sources": [
+    {
+     "title": "砂之美術館 營業資訊與休館期",
+     "url": "https://www.sand-museum.jp/information/"
+    },
+    {
+     "title": "第18期展覽「砂で世界旅行・シルクロード」",
+     "url": "https://www.sand-museum.jp/news/18ki_silkr/"
+    },
+    {
+     "title": "整個鳥取砂丘（鳥取市觀光網）",
+     "url": "https://www.torican.jp/sakyu/"
+    },
+    {
+     "title": "鳥取縣砂丘事務所",
+     "url": "https://www.pref.tottori.lg.jp/sakyujimusho/"
+    },
+    {
+     "title": "大山周邊道路冬季封閉（鳥取大山觀光導覽）",
+     "url": "https://tourismdaisen.com/info/news/douro_joho/"
+    },
+    {
+     "title": "鳥取縣西部冬季封閉路段",
+     "url": "https://www.pref.tottori.lg.jp/193795.htm"
+    },
+    {
+     "title": "砂之美術館（Wikidata 座標）",
+     "url": "https://www.wikidata.org/wiki/Q7415842"
+    }
+   ]
+  },
+  "okayama": {
+   "name": "岡山與倉敷 Okayama",
+   "local": "岡山市・倉敷市",
+   "state": "EA-JP",
+   "type": "city",
+   "lat": 34.66766,
+   "lon": 133.93506,
+   "summary": "岡山市有大名庭園後樂園和黑色的岡山城；倉敷是運河旁的白牆倉庫街與西洋美術館，北邊山上有備中松山城。",
+   "hours": "後樂園8:00至17:00，3/20到9/30為7:30至18:00；大原美術館9:00至17:00，週一休",
+   "cutoff": "後樂園停車場40分鐘100日圓；連假去倉敷，觀光網建議停市公所停車場。備中松山城停車後還要爬20分鐘，有登城巴士的日子車子不能開上去。",
+   "reserve": "無需預約；大原美術館人多時發整理券",
+   "resUrl": "https://okayama-korakuen.jp/goriyo/441.html",
+   "truth": {
+    "badge": "週一去倉敷會撲空",
+    "fact": "大原美術館每週一與12/28至31休館（7月下旬到8月、10月無休），另有冬季休館；2029年1月起還要長期關館整修。"
+   },
+   "i18n": {
+    "ko": "오카야마・구라시키",
+    "ja": "岡山・倉敷",
+    "fr": "Okayama et Kurashiki",
+    "es": "Okayama y Kurashiki"
+   },
+   "sources": [
+    {
+     "title": "岡山後樂園 開放時間",
+     "url": "https://okayama-korakuen.jp/goriyo/index.html"
+    },
+    {
+     "title": "岡山後樂園 停車場與交通",
+     "url": "https://okayama-korakuen.jp/goriyo/130.html"
+    },
+    {
+     "title": "大原美術館 入館案內",
+     "url": "https://www.ohara.or.jp/visitor_info/"
+    },
+    {
+     "title": "大原美術館 長期休館公告（2026/12/1）",
+     "url": "https://www.ohara.or.jp/news/30952/"
+    },
+    {
+     "title": "倉敷觀光WEB（連假停車建議）",
+     "url": "https://www.kurashiki-tabi.jp/"
+    },
+    {
+     "title": "備中松山城 開車前往的方式",
+     "url": "https://www.bitchumatsuyamacastle.jp/access-castle/"
+    },
+    {
+     "title": "岡山後樂園（Wikidata 座標）",
+     "url": "https://www.wikidata.org/wiki/Q1377689"
+    }
+   ]
+  },
+  "onomichi": {
+   "name": "尾道與島波海道 Onomichi",
+   "local": "尾道市・しまなみ海道",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 34.40911,
+   "lon": 133.20544,
+   "summary": "山坡上滿是寺院、石階和貓的港鎮，接著一串大橋跨過六座島到四國今治；沿途有白色大理石庭園、古神社和瞭望台。",
+   "hours": "千光寺9:00至17:00；耕三寺博物館9:00至17:00，全年無休；大山祇神社寶物館9:00至16:30",
+   "cutoff": "大三島到伯方島間橋梁施工，週一三五可能單線輪流通行，備用日到2027/1/29。千光寺公園3月底4月初的週末10到17時管制車輛。強風時大橋會封閉。",
+   "reserve": "無需預約",
+   "resUrl": "https://www.jb-honshi.co.jp/customer_index/guide/jct-ic/jct_ic_e.html",
+   "truth": {
+    "badge": "島上有些交流道是單向",
+    "fact": "因島北、生口島北、大島北只能從本州來下、往本州去上；從本州來要去生口島的耕三寺，得在生口島北下，不能等生口島南。"
+   },
+   "i18n": {
+    "ko": "오노미치・시마나미 해도",
+    "ja": "尾道・しまなみ海道",
+    "fr": "Onomichi et Shimanami Kaido",
+    "es": "Onomichi y Shimanami Kaido"
+   },
+   "sources": [
+    {
+     "title": "西瀨戶自動車道 交流道一覽（JB本四高速）",
+     "url": "https://www.jb-honshi.co.jp/customer_index/guide/jct-ic/jct_ic_e.html"
+    },
+    {
+     "title": "生口島北交流道下錯提醒（JB本四高速）",
+     "url": "https://www.jb-honshi.co.jp/corp_index/press/pdf/2019/191025press-1-a.pdf"
+    },
+    {
+     "title": "千光寺官網 參拜時間、停車與交通管制",
+     "url": "http://www.senkouji.jp/"
+    },
+    {
+     "title": "耕三寺博物館 利用案內",
+     "url": "https://www.kousanji.or.jp/info.html"
+    },
+    {
+     "title": "大山祇神社 寶物館時間",
+     "url": "https://oomishimagu.jp/information/post-154/"
+    },
+    {
+     "title": "大三島到伯方島橋梁施工公告（JB本四高速）",
+     "url": "https://www.jb-honshi.co.jp/corp_index/news/pdf/2026/260924news-1.pdf"
+    }
+   ]
+  },
+  "yamaguchi": {
+   "name": "萩與角島大橋 Hagi",
+   "local": "萩市・角島",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 34.40993,
+   "lon": 131.3994,
+   "summary": "武家土牆與幕末志士故居保存完整的城下町；往西沿日本海有元乃隅神社的紅鳥居和通往角島的長橋，往南是秋芳洞。",
+   "hours": "萩明倫學舍9:00至17:00；秋芳洞9:00至16:30，7到9月到17:30；元乃隅神社9:30至16:30",
+   "cutoff": "去元乃隅神社的最後一段路窄又彎，116格停車場假日要排隊。角島大橋強風時會封閉。從角島到元乃隅實際開車約1小時，比導航的40分鐘久。",
+   "reserve": "無需預約",
+   "resUrl": "https://yamaguchi-tourism.jp/spot/detail_17060.html",
+   "truth": {
+    "badge": "紅鳥居整修不能穿過",
+    "fact": "元乃隅神社123座鳥居整修到2027年春天以後，不能穿過；2026年3到11月假日還停止參拜，2027年3月以後哪幾天停未公布。"
+   },
+   "i18n": {
+    "ko": "하기・쓰노시마 대교",
+    "ja": "萩・角島大橋",
+    "fr": "Hagi et pont de Tsunoshima",
+    "es": "Hagi y puente de Tsunoshima"
+   },
+   "sources": [
+    {
+     "title": "元乃隅神社 鳥居整修與參拜停止日（山口縣官方觀光網）",
+     "url": "https://yamaguchi-tourism.jp/spot/detail_17060.html"
+    },
+    {
+     "title": "角島大橋",
+     "url": "https://yamaguchi-tourism.jp/spot/detail_11030.html"
+    },
+    {
+     "title": "角島大橋到元乃隅神社實際開車紀錄（山口縣官方觀光網）",
+     "url": "https://yamaguchi-tourism.jp/blog/detail_470.html"
+    },
+    {
+     "title": "萩明倫學舍（含座標）",
+     "url": "https://yamaguchi-tourism.jp/spot/detail_17538.html"
+    },
+    {
+     "title": "秋芳洞 2026年度時間與票價",
+     "url": "https://karusuto.com/wp-content/uploads/2026/02/2d0d10839c900cecd662f2e4b319fd69.pdf"
+    },
+    {
+     "title": "萩市觀光協會",
+     "url": "https://www.hagishi.com/"
+    }
+   ]
+  },
+  "kochi": {
+   "name": "高知 Kochi",
+   "local": "高知市",
+   "state": "EA-JP",
+   "type": "city",
+   "lat": 33.55883,
+   "lon": 133.53122,
+   "summary": "保有江戶時代天守與本丸御殿的高知城、吃炙燒鰹魚的弘人市場、星期日的露天市集、桂濱海岸，往西是清澈的仁淀川。",
+   "hours": "高知城9:00至17:00，16:30停止入館，12/26至1/1休；牧野植物園9:00至17:00",
+   "cutoff": "高知城停車場首小時580日圓、之後每30分230日圓。にこ淵停車位很少，連假常塞車，不要停在沒標示的路邊。冬天龍河洞提早到16:30停止入洞。",
+   "reserve": "無需預約；龍河洞冒險路線要先打電話",
+   "resUrl": "https://kochipark.jp/kochijyo/usage-fee",
+   "truth": {
+    "badge": "にこ淵不能下水",
+    "fact": "拍仁淀藍最有名的にこ淵是當地的神聖場所，禁止下水、飲食、抽菸；想玩水要改去仁淀川沿岸能玩水的露營場。"
+   },
+   "i18n": {
+    "ko": "고치",
+    "ja": "高知",
+    "fr": "Kochi",
+    "es": "Kochi"
+   },
+   "sources": [
+    {
+     "title": "高知城 票價、開館時間與停車",
+     "url": "https://kochipark.jp/kochijyo/usage-fee"
+    },
+    {
+     "title": "弘人市場 2027年休館日",
+     "url": "https://hirome.co.jp/notice.php"
+    },
+    {
+     "title": "にこ淵（仁淀藍觀光協議會）",
+     "url": "https://niyodoblue.jp/spot/detail.php?id=142"
+    },
+    {
+     "title": "にこ淵停車與壅塞（高知縣資料）",
+     "url": "https://www.pref.kochi.lg.jp/doc/2024061100101/file_contents/file_20248272142756_1.pdf"
+    },
+    {
+     "title": "牧野植物園 利用案內",
+     "url": "https://www.makino.or.jp/guide/"
+    },
+    {
+     "title": "高知市觀光協會",
+     "url": "https://welcome-kochi.jp/"
+    }
+   ]
+  },
+  "tokushima": {
+   "name": "祖谷溪與鳴門漩渦 Iya Valley",
+   "local": "祖谷渓・鳴門",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 33.87528,
+   "lon": 133.83528,
+   "summary": "四國深山的V字峽谷，有藤蔓編成的吊橋、斜坡上的石牆聚落和稻草人村；往東到鳴門看海峽漩渦。",
+   "hours": "祖谷藤橋8:00至17:00，4到6月到18:00、7到8月7:30至18:30；大塚國際美術館9:30至17:00",
+   "cutoff": "國道439號許多路段窄到不能會車，全是急彎陡坡；祖谷高處冬天積雪可達50公分，要雪胎。奧祖谷二重藤橋12到3月關閉，劍山吊椅12月到4月中停駛。",
+   "reserve": "無需預約；鳴門AQUA EDDY觀潮船要預約",
+   "resUrl": "https://miyoshi-tourism.jp/news/26012/",
+   "truth": {
+    "badge": "藤橋年初不能走",
+    "fact": "祖谷藤橋每3年重編一次，2027年1月12日到2月底左右不能過橋，夜間點燈也停；下雪還可能延後完工。"
+   },
+   "i18n": {
+    "ko": "이야 계곡・나루토",
+    "ja": "祖谷・鳴門",
+    "fr": "Vallée d’Iya et Naruto",
+    "es": "Valle de Iya y Naruto"
+   },
+   "sources": [
+    {
+     "title": "祖谷藤橋重編與下雪延期說明（iwafu）",
+     "url": "https://www.iwafu.com/en/events/1165981"
+    },
+    {
+     "title": "祖谷藤橋重編工程公告（三好市官方觀光網）",
+     "url": "https://miyoshi-tourism.jp/news/26012/"
+    },
+    {
+     "title": "祖谷藤橋 時間與停車",
+     "url": "https://miyoshi-tourism.jp/spot/iyanokazurabashi/"
+    },
+    {
+     "title": "奧祖谷二重藤橋冬季關閉",
+     "url": "https://miyoshi-tourism.jp/news/26682/"
+    },
+    {
+     "title": "國道439號東祖谷路段改善（乘りものニュース）",
+     "url": "https://trafficnews.jp/post/114548"
+    },
+    {
+     "title": "冬天開車到祖谷（GAZOO）",
+     "url": "https://gazoo.com/drive/mura/18/12/21/"
+    },
+    {
+     "title": "劍山觀光登山吊椅",
+     "url": "https://turugirift.com/"
+    },
+    {
+     "title": "大塚國際美術館 開館日曆",
+     "url": "https://o-museum.or.jp/pages/30/"
+    }
+   ]
+  },
+  "kumamoto": {
+   "name": "熊本 Kumamoto",
+   "local": "熊本市",
+   "state": "EA-JP",
+   "type": "city",
+   "lat": 32.803,
+   "lon": 130.70786,
+   "summary": "加藤清正築的熊本城、有小富士山的水前寺成趣園；市區外有會放水的石拱橋通潤橋、山鹿的明治老劇場八千代座。",
+   "hours": "熊本城9:00至17:00，7、8月到19:00，提早1小時停止入場，12/29休；水前寺成趣園8:30至17:00",
+   "cutoff": "九州自動車道宮原到八代2026年8月起單線對向，出發前查路況。熊本城二之丸停車場不收5公尺以上的車。阿蘇中岳火口1公里內管制（2026年12月）。",
+   "reserve": "無需預約；熊本城門票可先上網買",
+   "resUrl": "https://castle.kumamoto-guide.jp/info/",
+   "truth": {
+    "badge": "2026年地震又受損",
+    "fact": "2026年7月28日的地震讓熊本城40處石牆、11棟建築受損，8月13日重開時小天守入口旁仍禁入，2016年的修復也還在做。"
+   },
+   "i18n": {
+    "ko": "구마모토",
+    "ja": "熊本",
+    "fr": "Kumamoto",
+    "es": "Kumamoto"
+   },
+   "sources": [
+    {
+     "title": "熊本城 開園時間與票價",
+     "url": "https://castle.kumamoto-guide.jp/info/"
+    },
+    {
+     "title": "熊本城 交通與停車場",
+     "url": "https://castle.kumamoto-guide.jp/access/"
+    },
+    {
+     "title": "熊本城災損（熊本市資料）",
+     "url": "https://www.city.kumamoto.jp/kiji00372239/3_72239_513300_up_mzck65rd.pdf"
+    },
+    {
+     "title": "熊本城8月13日重開（熊本日日新聞）",
+     "url": "https://kumanichi.com/articles/2024556"
+    },
+    {
+     "title": "熊本地震後的觀光資訊（觀光廳）",
+     "url": "https://www.mlit.go.jp/kankocho/page04_00060.html"
+    },
+    {
+     "title": "九州自動車道通車與單線對向（熊本日日新聞）",
+     "url": "https://kumanichi.com/articles/2025336"
+    },
+    {
+     "title": "阿蘇山火山解說資料 2026年12月18日（氣象廳）",
+     "url": "https://www.data.jma.go.jp/vois/data/report/volinfo/VK20261218160000_503.html"
+    },
+    {
+     "title": "水前寺成趣園",
+     "url": "https://www.suizenji.or.jp/"
+    }
+   ]
+  },
+  "miyazaki": {
+   "name": "宮崎與日南海岸 Miyazaki",
+   "local": "宮崎市・日南海岸",
+   "state": "EA-JP",
+   "type": "park",
+   "lat": 31.90772,
+   "lon": 131.42019,
+   "summary": "從宮崎市沿國道220號往南，經過青島的波狀岩、堀切峠、懸崖洞窟裡的鵜戶神宮、摩艾石像和飫肥城下町。",
+   "hours": "鵜戶神宮6:00至18:00；Sun Messe日南9:30至17:00，週三休（假日照開）；飫肥城9:30至17:00",
+   "cutoff": "國道220號沿海有大雨時先封路的路段，颱風季要留改道時間，可走東九州自動車道。青島不能開車上去，要停參道口的收費停車場；青島站前免費停車場只到17:00。",
+   "reserve": "無需預約",
+   "resUrl": "https://www.miyazaki-city.tourism.or.jp/access",
+   "truth": {
+    "badge": "鵜戶神宮要多走路",
+    "fact": "2026年大雨沖垮鵜戶神宮的參宮道路，第1、第2停車場開不到，要停觀光停車場走約20分鐘；9月公告時恢復日期未定。"
+   },
+   "i18n": {
+    "ko": "미야자키・니치난 해안",
+    "ja": "宮崎・日南海岸",
+    "fr": "Miyazaki et la côte de Nichinan",
+    "es": "Miyazaki y la costa de Nichinan"
+   },
+   "sources": [
+    {
+     "title": "海岸參道封閉公告（鵜戶神宮）",
+     "url": "https://www.udojingu.or.jp/news/%e6%b5%b7%e5%b2%b8%e5%8f%82%e9%81%93%e9%80%9a%e8%a1%8c%e6%ad%a2%e3%82%81%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b-2/"
+    },
+    {
+     "title": "沿海開車與機車一日行程（宮崎市官方觀光網）",
+     "url": "https://www.miyazaki-city.tourism.or.jp/course/course6"
+    },
+    {
+     "title": "青島 交通與停車（宮崎市官方觀光網）",
+     "url": "https://www.miyazaki-city.tourism.or.jp/spot/10001"
+    },
+    {
+     "title": "Sun Messe日南 時間與票價（宮崎市官方觀光網）",
+     "url": "https://www.miyazaki-city.tourism.or.jp/spot/10057"
+    },
+    {
+     "title": "國道220號事前通行管制與東九州道（宮崎河川國道事務所）",
+     "url": "https://www.qsr.mlit.go.jp/miyazaki/douro/higashikyushu/higashi/stock/stock04.html"
+    },
+    {
+     "title": "飫肥城下町保存會 票價",
+     "url": "https://obijyo.com/shop_map/pr/"
+    }
+   ]
+  },
+  "yakushima": {
+   "name": "屋久島 Yakushima",
+   "local": "屋久島",
+   "state": "EA-JP",
+   "type": "park",
+   "isle": "yakushima",
+   "lat": 30.43128,
+   "lon": 130.56892,
+   "summary": "世界自然遺產的離島：樹齡上千年的屋久杉、長滿青苔的白谷雲水峽、88公尺高的大川瀑布，環島公路約130公里。",
+   "hours": "屋久杉自然館9:00至17:00，每月第1個週二休（5、8月除外）；環境文化村中心週一休，2027/1/12至19休",
+   "cutoff": "3到11月租車不能開到荒川登山口，要換登山巴士。往白谷與屋久杉樂園的縣道2026年12月仍有單線交互通行。西部林道很窄、夜間封路，全島路燈少。",
+   "reserve": "登山巴士票先買；開車搭渡輪要先訂車位",
+   "resUrl": "https://yakukan.jp/topics/18141.html",
+   "truth": {
+    "badge": "看繩文杉要走一天",
+    "fact": "繩文杉不在路邊，從荒川登山口來回約22公里、9到10小時；只想看大杉樹，開車到屋久杉樂園走30分鐘的步道也行。"
+   },
+   "i18n": {
+    "ko": "야쿠시마",
+    "ja": "屋久島",
+    "fr": "Yakushima",
+    "es": "Yakushima"
+   },
+   "sources": [
+    {
+     "title": "屋久島交通資訊總整理（屋久島觀光協會）",
+     "url": "https://yakukan.jp/topics/18141.html"
+    },
+    {
+     "title": "車輛管制與登山巴士（屋久島山岳部保全利用協議會）",
+     "url": "http://yakushima-tozan.com/bus/"
+    },
+    {
+     "title": "颱風24號後道路與登山道現況 2026年12月7日",
+     "url": "http://yakushima-tozan.com/page-2157/"
+    },
+    {
+     "title": "島內交通（屋久島觀光協會）",
+     "url": "https://yakukan.jp/on-island.html"
+    },
+    {
+     "title": "繩文杉健行路線（屋久島觀光協會）",
+     "url": "https://yakukan.jp/feature/jomonsugi-course.html"
+    },
+    {
+     "title": "屋久島環境文化村中心 休館公告",
+     "url": "https://www.yakushima.or.jp/news/single.php?seq=565"
+    },
+    {
+     "title": "西部林道 夜間封路（Travelko）",
+     "url": "https://www.tour.ne.jp/j_spot/130622/"
+    },
+    {
+     "title": "搭渡輪去屋久島（VELTRA）",
+     "url": "https://www.veltra.com/jp/yokka/article/yakushima-ferry/"
+    },
+    {
+     "title": "屋久島環境文化村中心（Wikidata 座標）",
+     "url": "https://www.wikidata.org/wiki/Q129676420"
+    }
+   ]
+  },
+  "ishigaki": {
+   "name": "石垣島與西表島 Ishigaki",
+   "local": "石垣島・西表島",
+   "state": "EA-JP",
+   "type": "park",
+   "isle": "ishigaki",
+   "lat": 24.33714,
+   "lon": 124.15561,
+   "summary": "石垣島開車一圈約3小時，看川平灣和北端的平久保崎；從離島碼頭搭船到竹富島的紅瓦聚落、西表島的紅樹林。",
+   "hours": "石垣島鐘乳洞9:00至18:30，18:00停止入洞；由布島9:30至16:00，15:15停止入園",
+   "cutoff": "離島高速船不載車，西表島要在當地另外租車。海浪大時上原航線會整天停航。西表縣道限速40公里，晚上要小心山貓；加油站少，週日有的不開。",
+   "reserve": "西表島5處管制區6個月前起可申請，要有登錄嚮導",
+   "resUrl": "https://painusima.com/visitor-guidelines/",
+   "truth": {
+    "badge": "川平灣不能游泳",
+    "fact": "石垣島最有名的川平灣禁止游泳，只能在岸邊看或搭玻璃船；想浮潛要到米原海灘。2027年2月1日起住宿另收2%宿泊稅。"
+   },
+   "i18n": {
+    "ko": "이시가키섬・이리오모테섬",
+    "ja": "石垣島・西表島",
+    "fr": "Ishigaki et Iriomote",
+    "es": "Ishigaki e Iriomote"
+   },
+   "sources": [
+    {
+     "title": "西表島人數管制說明（竹富町觀光協會）",
+     "url": "https://painusima.com/visitor-guidelines/"
+    },
+    {
+     "title": "安榮觀光 船班與停航公告",
+     "url": "https://aneikankou.co.jp/"
+    },
+    {
+     "title": "八重山觀光渡輪 車輛只能搭貨船（skyticket）",
+     "url": "https://skyticket.jp/ferry/yaeyama_kanko_ferry/"
+    },
+    {
+     "title": "沖繩縣宿泊稅 2027年2月1日起",
+     "url": "https://www.pref.okinawa.jp/kurashikankyo/zeikin/1003660/1036559/1036550.html"
+    },
+    {
+     "title": "西表島夜間巡邏與限速40公里（琉球新報）",
+     "url": "https://ryukyushimpo.jp/news/prentry-240744.html"
+    },
+    {
+     "title": "西表山貓車禍（琉球新報）",
+     "url": "https://ryukyushimpo.jp/national/entry-5556472.html"
+    },
+    {
+     "title": "西表島加油站營業時間",
+     "url": "https://iriomote-tour.com/en/column/gas-station"
+    },
+    {
+     "title": "川平灣（GOOD LUCK TRIP）",
+     "url": "https://www.gltjp.com/ja/directory/item/13851/"
+    },
+    {
+     "title": "石垣島環島一周開車行程（Rurubu）",
+     "url": "https://rurubu.jp/andmore/article/2772"
+    },
+    {
+     "title": "石垣港離島碼頭（Wikidata 座標）",
+     "url": "https://www.wikidata.org/wiki/Q24872216"
+    }
+   ]
+  },
+  "incheon": {
+   "name": "仁川與江華島 Incheon",
+   "local": "인천광역시・강화도",
+   "state": "EA-KR",
+   "type": "city",
+   "lat": 37.47323,
+   "lon": 126.62056,
+   "summary": "舊港口的開港場街區、中華街與月尾島海邊；往北過橋上江華島，看史前支石墓、傳燈寺，隔江望北韓。",
+   "hours": "月尾海上列車 10–18 時、週一停；江華和平瞭望台 9–18 時（12–2 月到 17 時）全年開。",
+   "cutoff": "和平瞭望台在民間人統制線以北，路上有檢查哨，要帶證件，閉館前 1 小時停售票。Google 地圖 2026/11 仍無完整導航，先裝韓國導航 App。",
+   "reserve": "無需預約；月尾海上列車可在前一天前網路購票",
+   "resUrl": "https://www.wolmiseatrain.or.kr/",
+   "truth": {
+    "badge": "看北韓要帶護照",
+    "fact": "江華和平瞭望台位在民間人統制線以北，當地觀光網站註明必須出示個人證件；全年無休，但 12–2 月 16 時就停止入場。"
+   },
+   "i18n": {
+    "ko": "인천・강화도",
+    "ja": "仁川・江華島",
+    "fr": "Incheon",
+    "es": "Incheon"
+   },
+   "sources": [
+    {
+     "title": "仁川觀光 – 江華和平瞭望台等和平旅遊景點",
+     "url": "https://eng-itour.incheon.go.kr/cmn/board/BBSMSTR_000000000080/2448bbsDetail.do"
+    },
+    {
+     "title": "仁川交通公社 – 月尾海上列車營運時間與票價",
+     "url": "https://www.ictr.or.kr/main/wst/time.jsp"
+    },
+    {
+     "title": "江華郡文化觀光 – 一日路線",
+     "url": "https://www.ganghwa.go.kr/open_content/tour/trip/day1_1.jsp"
+    },
+    {
+     "title": "京鄉新聞英文版 – Google 地圖韓國圖資（2026/11/13）",
+     "url": "https://www.khan.co.kr/en/article/202611131506017"
+    }
+   ]
+  },
+  "suwon": {
+   "name": "水原華城 Suwon",
+   "local": "수원시・수원화성",
+   "state": "EA-KR",
+   "type": "city",
+   "lat": 37.28199,
+   "lon": 127.01372,
+   "summary": "18 世紀末築的華城把市中心圍起來，可沿城牆走一圈，看行宮、水門與烽火台；郊外有民俗村和愛寶樂園。",
+   "hours": "城牆全天開放；華城行宮 9–18 時，閉館前 1 小時停止入場；韓國民俗村約 10–19 時。",
+   "cutoff": "城牆一圈 5.7 公里，八達山段是陡坡，開車的人停行宮或練武台最方便。行宮夜間開放 2026 年只在 5–10 月的週五至日與假日。",
+   "reserve": "城牆與行宮無需預約；愛寶樂園先在網路買票",
+   "resUrl": "https://www.swcf.or.kr/?p=65",
+   "truth": {
+    "badge": "停車比門票貴",
+    "fact": "行宮門票 2,000 韓元、城牆免費，但行宮與練武台停車場前 30 分鐘 900、之後每 10 分鐘 400 韓元，停半天就要近萬韓元。"
+   },
+   "i18n": {
+    "ko": "수원 화성",
+    "ja": "水原華城",
+    "fr": "Suwon",
+    "es": "Suwon"
+   },
+   "sources": [
+    {
+     "title": "水原文化財團 – 水原華城參觀時間與票價",
+     "url": "https://www.swcf.or.kr/?p=65"
+    },
+    {
+     "title": "水原文化財團 – 停車場收費",
+     "url": "https://www.swcf.or.kr/?p=69"
+    },
+    {
+     "title": "水原市 – 水原華城設施收費（2025/2/1 起）",
+     "url": "https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1042&seq=20250114110750989"
+    },
+    {
+     "title": "水原市觀光 – 華城行宮",
+     "url": "https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-01/sw-visitsuwon-01-02/sw-visitsuwon-01-02-01.jsp"
+    }
+   ]
+  },
+  "paju": {
+   "name": "坡州與非軍事區 Paju & DMZ",
+   "local": "파주시・DMZ",
+   "state": "EA-KR",
+   "type": "park",
+   "lat": 37.88958,
+   "lon": 126.74011,
+   "summary": "把車停在臨津閣，換接駁車進民統線看第三地道與都羅瞭望台；旁邊有過江纜車，回程可逛黑里藝術村。",
+   "hours": "DMZ 接駁團週二至日 9:00–14:30 售票，售完為止；週一、平日國定假日、春節與中秋當天休。",
+   "cutoff": "自用車只能到臨津閣，第三地道與都羅瞭望台要搭接駁車。每人帶護照正本，影本或照片不收；軍情或天候可臨時取消。",
+   "reserve": "接駁團可線上預約，假日常提早賣完",
+   "resUrl": "https://tour.paju.go.kr/user/tour/place/BD_tourPlaceInfoView.do?q_gubunCode=1004&menuCode=1&cntntsSn=374",
+   "truth": {
+    "badge": "板門店進不去",
+    "fact": "板門店一般參觀在 2023 年 7 月美軍士兵越界後停辦，2025 年 5 月只恢復官員等人的特別參觀，到 2026 年 10 月仍是如此。"
+   },
+   "i18n": {
+    "ko": "파주 · DMZ",
+    "ja": "坡州・DMZ",
+    "fr": "Paju et la DMZ",
+    "es": "Paju y la DMZ"
+   },
+   "sources": [
+    {
+     "title": "坡州市文化觀光 – DMZ 和平觀光參觀須知",
+     "url": "https://tour.paju.go.kr/user/tour/place/BD_tourPlaceInfoView.do?q_gubunCode=1004&menuCode=1&cntntsSn=374"
+    },
+    {
+     "title": "坡州市 DMZ 和平觀光票價 2027/1/1 調整",
+     "url": "https://supple.kr/news/cmxmmxp5z4wsuvrxh6u0992kn"
+    },
+    {
+     "title": "京鄉新聞英文版 – 板門店只剩特別參觀（2026/10/22）",
+     "url": "https://www.khan.co.kr/en/article/202610220808007"
+    },
+    {
+     "title": "韓國觀光公社 – 第三地道、都羅瞭望台與統一村",
+     "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=19cef179-dd5b-45e5-8e1e-689a4f40f31a"
+    },
+    {
+     "title": "Wikidata – Imjingak",
+     "url": "https://www.wikidata.org/wiki/Q489493"
+    },
+    {
+     "title": "Korea Herald – 2026 年 DMZ 和平步道只限韓國國民",
+     "url": "https://www.koreaherald.com/article/10707372"
+    }
+   ]
+  },
+  "chuncheon": {
+   "name": "春川與南怡島 Chuncheon",
+   "local": "춘천시・남이섬",
+   "state": "EA-KR",
+   "type": "park",
+   "lat": 37.87472,
+   "lon": 127.73417,
+   "summary": "水庫圍起來的湖城：搭船去林道筆直的南怡島，坐纜車過衣岩湖上三岳山，騎鐵道自行車，吃辣炒雞排。",
+   "hours": "南怡島 8–21 時，全年開；三岳山纜車 9–18 時，17 時停止搭乘；樂高樂園冬季約 10–17 時。",
+   "cutoff": "車不能上南怡島，停加平碼頭換船，小車停車費 6,000 韓元。樂高樂園 2027/2/10–11 休園，冬天部分設施不開；纜車每月有休業日。",
+   "reserve": "鐵道自行車、樂高樂園先上網訂；其餘現場買",
+   "resUrl": "https://www.railpark.co.kr/",
+   "truth": {
+    "badge": "南怡島沒有橋",
+    "fact": "南怡島屬春川，但碼頭在加平那一側，離春川市區約 20 公里；車子停碼頭，人搭約 5 分鐘的船，票價 19,000 韓元含來回船資。"
+   },
+   "i18n": {
+    "ko": "춘천・남이섬",
+    "ja": "春川・南怡島",
+    "fr": "Chuncheon",
+    "es": "Chuncheon"
+   },
+   "sources": [
+    {
+     "title": "春川市文化觀光 – 浪漫春川兩天一夜",
+     "url": "https://www.chuncheon.go.kr/tour/destination/recommendation/tour-list-02/type02/"
+    },
+    {
+     "title": "K-Trip Tips（韓國觀光公社資料）– 南怡島（2026/12/18）",
+     "url": "https://www.ktriptips.com/kor/tourspot/128019"
+    },
+    {
+     "title": "春川三岳山湖水纜車 – 官網",
+     "url": "https://www.samaksancablecar.com/"
+    },
+    {
+     "title": "世界日報（韓）– 樂高樂園冬季營運（2026/12/16）",
+     "url": "https://www.segye.com/newsView/20261216507254"
+    },
+    {
+     "title": "江村鐵道公園 – 金裕貞站時刻與票價",
+     "url": "https://www.railpark.co.kr/course/gimyujeong/schedule"
+    }
+   ]
+  },
+  "danyang": {
+   "name": "丹陽八景 Danyang",
+   "local": "단양군",
+   "state": "EA-KR",
+   "type": "park",
+   "lat": 36.98541,
+   "lon": 128.37075,
+   "summary": "南漢江繞過的小縣城，看江心三座岩峰、石灰岩洞、崖邊棧道與天空步道，也是玩滑翔傘的地方。",
+   "hours": "古藪洞窟 9–18 時、17 時停止入場；萬千下天空步道 9–18 時（11–3 月到 17 時），都是全年開放。",
+   "cutoff": "景點沿江分散，救仁寺與溫達洞窟都在縣城東邊十公里以上。天空步道遇強風、檢修會停（2026/12 有過半天休業），冬天 16 時停止售票。",
+   "reserve": "無需預約；滑翔傘與遊船假日先訂",
+   "resUrl": "https://www.dytc.or.kr/mancheonha/89",
+   "truth": {
+    "badge": "救仁寺要換車上山",
+    "fact": "救仁寺在縣城東邊，直線就有 11 公里；車子停在山下收費停車場，再換接駁車上山，回程也要算進等車的時間。"
+   },
+   "i18n": {
+    "ko": "단양",
+    "ja": "丹陽",
+    "fr": "Danyang",
+    "es": "Danyang"
+   },
+   "sources": [
+    {
+     "title": "丹陽觀光公社 – 萬千下天空步道",
+     "url": "https://www.dytc.or.kr/mancheonha/89"
+    },
+    {
+     "title": "丹陽郡文化觀光 – 島潭三峰",
+     "url": "https://danyang.go.kr/tour/537?action=read&action-value=fcd14b97b497e93fc415fc9f2273ff6f&search_field=Ti&search_word=%EB%8F%84%EB%8B%B4%EC%82%BC%EB%B4%89"
+    },
+    {
+     "title": "K-Trip Tips（韓國觀光公社資料）– 萬千下天空步道（2026/12/18）",
+     "url": "https://www.ktriptips.com/kor/leisure/2519536"
+    },
+    {
+     "title": "K-Trip Tips（韓國觀光公社資料）– 古藪洞窟（2026/11/25）",
+     "url": "https://www.ktriptips.com/kor/tourspot/125861"
+    },
+    {
+     "title": "韓國觀光公社 – 丹陽夏日風景（兩天一夜行程）",
+     "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=be5b8d29-624b-4771-b8ef-a92a196a90be"
+    }
+   ]
+  },
+  "daegu": {
+   "name": "大邱與海印寺 Daegu",
+   "local": "대구광역시・합천 해인사",
+   "state": "EA-KR",
+   "type": "city",
+   "lat": 35.87167,
+   "lon": 128.60167,
+   "summary": "市區走藥令市、近代巷弄和西門市場，北邊是八公山的寺院與石佛，往西南開車到收藏八萬大藏經的海印寺。",
+   "hours": "西門市場 9–18 時，第 1、3 週日休；國立大邱博物館 9–18 時，週一休；海印寺冬季 8:30–17 時。",
+   "cutoff": "西門夜市只在 3–12 月的週五至週日開，冬天約停三個月。八公山纜車 12–3 月 9:30–17 時，遇強風檢修停駛。",
+   "reserve": "大藏經板內部要先上海印寺網站預約",
+   "resUrl": "http://www.haeinsa.or.kr/",
+   "truth": {
+    "badge": "大藏經不是隨到隨看",
+    "fact": "海印寺免費進入，但藏經板殿內部只開給事先預約的人，每週一中午開放申請、星期日參觀；沒先約好就進不了板殿。"
+   },
+   "i18n": {
+    "ko": "대구・해인사",
+    "ja": "大邱・海印寺",
+    "fr": "Daegu et temple Haeinsa",
+    "es": "Daegu y templo Haeinsa"
+   },
+   "sources": [
+    {
+     "title": "國立大邱博物館 – 開放時間",
+     "url": "https://daegu.museum.go.kr/"
+    },
+    {
+     "title": "韓國觀光公社 – 大邱行程與西門市場",
+     "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=33f76e2c-d70e-4ea0-8857-d8be7dc56147"
+    },
+    {
+     "title": "韓國經濟 – 西門、七星夜市開市（2026/3/26）",
+     "url": "https://www.hankyung.com/article/202603267407h"
+    },
+    {
+     "title": "telltrip – 陝川海印寺藏經板殿與星期日預約參觀",
+     "url": "https://www.telltrip.com/domestic-travel/haeinsa-tripitaka-winter-heritage-gayasan/"
+    },
+    {
+     "title": "K-Trip Tips（韓國觀光公社資料）– 八公山纜車（2026/12/18）",
+     "url": "https://www.ktriptips.com/kor/tourspot/1626349"
+    }
+   ]
+  },
+  "tongyeong": {
+   "name": "統營與巨濟島 Tongyeong & Geoje",
+   "local": "통영시・거제시",
+   "state": "EA-KR",
+   "type": "park",
+   "lat": 34.84583,
+   "lon": 128.42361,
+   "summary": "南海岸的港口城：山坡壁畫村、上彌勒山看群島的纜車；過橋到巨濟島，搭船去外島花園與海金剛岩柱。",
+   "hours": "統營纜車平日 10–18、週末 9–18 時，第 2、4 個週三停駛；外島船班白天開，冬季班次少、風浪大就停航。",
+   "cutoff": "釜山到巨濟走巨加大橋，單程通行費依車種 5,000–25,000 韓元。外島要跟船來回，不能過夜；遊船遇風浪當天才公布停航。",
+   "reserve": "外島遊船先網路訂位，夏天與假日常客滿",
+   "resUrl": "https://www.utour.go.kr/",
+   "truth": {
+    "badge": "外島要買兩張票",
+    "fact": "去外島要付船票再加花園門票 11,000 韓元，上島只有約 90 分鐘，時間到就要搭原船離開，連同海金剛繞行共約 3 小時。"
+   },
+   "i18n": {
+    "ko": "통영・거제",
+    "ja": "統営・巨済島",
+    "fr": "Tongyeong et Geoje",
+    "es": "Tongyeong y Geoje"
+   },
+   "sources": [
+    {
+     "title": "韓國觀光公社 – 巨濟與統營兩天一夜",
+     "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=11a7d910-221d-43ae-9b19-a612b21c3e86"
+    },
+    {
+     "title": "K-Trip Tips（韓國觀光公社資料）– 統營纜車",
+     "url": "https://www.ktriptips.com/kor/tourspot/533874"
+    },
+    {
+     "title": "yugacrew – 統營景點與公休日（2026/10）",
+     "url": "https://www.yugacrew.com/crewletter/tongyeong-places-to-visit"
+    },
+    {
+     "title": "telltrip – 巨濟外島 Botania 花園路線與參觀時間",
+     "url": "https://www.telltrip.com/domestic-travel/oedo-botania-geoje-island-garden-story/"
+    },
+    {
+     "title": "首爾新聞 – 巨加大橋通行費（2026/9/9）",
+     "url": "https://m.go.seoul.co.kr/news/2026/09/09/20260909500206"
+    }
+   ]
+  },
+  "gwangju": {
+   "name": "光州與潭陽 Gwangju & Damyang",
+   "local": "광주・담양군",
+   "state": "EA-KR",
+   "type": "city",
+   "lat": 35.147,
+   "lon": 126.92,
+   "summary": "市區看五一八民主化運動的現場與亞洲文化殿堂，爬無等山看柱狀節理；北邊的潭陽有竹林和傳統庭園。",
+   "hours": "亞洲文化殿堂 10–18 時（週三、六到 20 時），週一休；竹綠苑 9–19 時、11–2 月到 18 時，全年開。",
+   "cutoff": "無等山最高點是軍事用地，只在公告的日子開放，外國人限制進入，平時走到瑞石台、仁王峰。潭陽竹綠苑停不下時改停官防堤林。",
+   "reserve": "無需預約",
+   "resUrl": "https://www.acc.go.kr/",
+   "truth": {
+    "badge": "山頂平時不開放",
+    "fact": "無等山山頂 1966 年起駐軍，2025 年只在 10 月 9 日開放一天，要查證件，外國人限制進入；平時最高走到旁邊的仁王峰。"
+   },
+   "i18n": {
+    "ko": "광주・담양",
+    "ja": "光州・潭陽",
+    "fr": "Gwangju et Damyang",
+    "es": "Gwangju y Damyang"
+   },
+   "sources": [
+    {
+     "title": "韓國文化體育觀光部 – 亞洲文化殿堂常設展（到 2027/11/24）",
+     "url": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pSeq=62209"
+    },
+    {
+     "title": "潭陽郡文化觀光 – 觀光地票價與時間",
+     "url": "https://www.damyang.go.kr/menu/goToContentsPage?contentsSid=397&domainId=DOM_0000003&menuCd=DOM_000000305007000000"
+    },
+    {
+     "title": "K-Trip Tips（韓國觀光公社資料）– 竹綠苑",
+     "url": "https://www.ktriptips.com/kor/tourspot/128834"
+    },
+    {
+     "title": "Herald K – 舊全南道廳 2026/5/18 正式開館",
+     "url": "https://www.heraldk.com/article/2026042217395753035"
+    },
+    {
+     "title": "首爾新聞 – 無等山頂限定日開放（2025/10）",
+     "url": "https://m.go.seoul.co.kr/news/2025/10/10/20251010027006"
+    }
+   ]
+  },
+  "buyeo": {
+   "name": "扶餘與公州 Buyeo & Gongju",
+   "local": "부여군・공주시",
+   "state": "EA-KR",
+   "type": "park",
+   "lat": 36.28194,
+   "lon": 126.9125,
+   "summary": "百濟最後兩座都城，相距約 30 公里：扶蘇山城、落花岩、定林寺石塔，還有公州的公山城與武寧王陵。",
+   "hours": "扶蘇山城 9–18 時（11–2 月到 17 時）全年開；扶餘博物館 9–18 時，週一休；百濟文化園區週一休。",
+   "cutoff": "週一扶餘博物館、定林寺址博物館、百濟文化園區都休，那天改排公州王陵與兩座山城。博物館 17:30、園區閉館前 30 分鐘停止入場。",
+   "reserve": "都不用預約，現場買票",
+   "resUrl": "https://www.buyeo.go.kr/tour/index.do",
+   "truth": {
+    "badge": "宮殿是重建的",
+    "fact": "百濟文化園區裡的泗沘宮是 1994–2010 年新蓋的重現建築，不是遺跡；公山城裡也多是圍起來的草地和遺址，留下的房子很少。"
+   },
+   "i18n": {
+    "ko": "부여・공주",
+    "ja": "扶余・公州",
+    "fr": "Buyeo et Gongju",
+    "es": "Buyeo y Gongju"
+   },
+   "sources": [
+    {
+     "title": "K-Trip Tips（韓國觀光公社資料）– 國立扶餘博物館（2026/12/18）",
+     "url": "https://www.ktriptips.com/kor/culture/130062"
+    },
+    {
+     "title": "K-Trip Tips（韓國觀光公社資料）– 扶蘇山城（2026/12/18）",
+     "url": "https://www.ktriptips.com/kor/tourspot/125988"
+    },
+    {
+     "title": "K-Trip Tips（韓國觀光公社資料）– 百濟文化園區",
+     "url": "https://www.ktriptips.com/kor/tourspot/1103949"
+    },
+    {
+     "title": "韓國觀光公社 – 扶餘一日與兩天一夜路線",
+     "url": "https://access.visitkorea.or.kr/cos/detail.do?cotId=27f3c810-b34f-4237-a62f-22f040c6e874"
+    },
+    {
+     "title": "韓國觀光公社 – 公州與扶餘三天行程",
+     "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=4b729f9e-b5b2-41f3-be1e-847dce73ec5b"
+    },
+    {
+     "title": "travelmapjourney – 公州扶餘兩天一夜與票價（2026）",
+     "url": "https://travelmapjourney.com/gongju-buyeo-baekje-history-travel-guide-2026/"
+    }
+   ]
+  },
+  "jirisan": {
+   "name": "智異山與河東 Jirisan & Hadong",
+   "local": "지리산・하동군・구례군",
+   "state": "EA-KR",
+   "type": "park",
+   "lat": 35.18813,
+   "lon": 127.62416,
+   "summary": "韓國南部的大山，山腳沿蟾津江散著古寺、老宅和市集；開車可到海拔 1,090 公尺的成三峙，再走到老姑壇。",
+   "hours": "老姑壇 5–17 時、16 時停止入場；三聖宮 8:30–16:40、崔參判宅 9–18 時，全年開。",
+   "cutoff": "往成三峙的老姑壇環山公路 15.8 公里坡陡多彎，12–3 月常結冰，要帶雪地裝備。導航設花開市集或華嚴寺，不要設智異山山頂。",
+   "reserve": "老姑壇最後約 500 公尺全年要先預約",
+   "resUrl": "https://reservation.knps.or.kr/",
+   "truth": {
+    "badge": "山頂不是開車能到",
+    "fact": "最高的天王峰 1,915 公尺只能走上去；春天防火期（往年 2 月中到 4 月底）還會封掉主稜等 25 段步道，2027 年日期尚未公布。"
+   },
+   "i18n": {
+    "ko": "지리산・하동",
+    "ja": "智異山・河東",
+    "fr": "Jirisan et Hadong",
+    "es": "Jirisan y Hadong"
+   },
+   "weather": {
+    "lat": 35.3,
+    "lon": 127.533,
+    "name": "老姑壇"
+   },
+   "sources": [
+    {
+     "title": "lifeinformations – 智異山老姑壇預約與成三峙路線（2026/9）",
+     "url": "https://www.lifeinformations.com/2026/09/jiri-mountain-nogodan-reservation-seongsamjae-course.html"
+    },
+    {
+     "title": "K-Trip Tips（韓國觀光公社資料）– 智異山國立公園老姑壇、成三峙停車（2026/12/18）",
+     "url": "https://www.ktriptips.com/kor/tourspot/127590"
+    },
+    {
+     "title": "MTN – 老姑壇環山公路冬季除雪（2026/12/3）",
+     "url": "https://news.mtn.co.kr/article/2026120310160838584"
+    },
+    {
+     "title": "KPI News – 智異山春季防火步道封閉",
+     "url": "https://kpinews.kr/newsView/179555174857427"
+    },
+    {
+     "title": "K-Trip Tips（韓國觀光公社資料）– 崔參判宅（2026/12/18）",
+     "url": "https://www.ktriptips.com/kor/tourspot/127664"
+    },
+    {
+     "title": "K-Trip Tips（韓國觀光公社資料）– 花開市集、崔參判宅到三聖宮一日路線",
+     "url": "https://www.ktriptips.com/kor/course/1967407"
+    },
+    {
+     "title": "韓國觀光公社資料 – 雙溪寺、崔參判宅、求禮兩天一夜 64 公里",
+     "url": "https://info.koreacharts.com/tour/2358013/contents.html"
+    },
+    {
+     "title": "Wikidata – Hwagae Market",
+     "url": "https://www.wikidata.org/wiki/Q136947523"
+    }
+   ]
+  },
+  "pohang": {
+   "name": "浦項與虎尾岬 Pohang & Homigot",
+   "local": "포항시・호미곶",
+   "state": "EA-KR",
+   "type": "park",
+   "lat": 36.03222,
+   "lon": 129.365,
+   "summary": "東海岸的鋼鐵城，看可以走上去的鋼雕太空步道和海鮮市場，再沿海開到日式老街與看日出的虎尾岬。",
+   "hours": "太空步道 4–10 月平日 10–20 時，11–3 月 10–17 時（週末多 1 小時）；燈塔博物館 9–18 時，週一休。",
+   "cutoff": "市區景點與虎尾岬、九龍浦分在兩頭，最好排成兩天。2027/1/1 凌晨 1–9 時看日出的海岸觀景點有人流管制。",
+   "reserve": "都不用預約，風雨大時太空步道當天關",
+   "resUrl": "https://www.pohang.go.kr/phtour/",
+   "truth": {
+    "badge": "冬天走不到夜景",
+    "fact": "太空步道以夜間燈光出名，但 11–3 月平日 17 時、週末 18 時就關門，每月第一個週一和天候差時也不開，冬天天黑後走不上去。"
+   },
+   "i18n": {
+    "ko": "포항・호미곶",
+    "ja": "浦項・虎尾岬",
+    "fr": "Pohang",
+    "es": "Pohang"
+   },
+   "sources": [
+    {
+     "title": "K-Trip Tips（韓國觀光公社資料）– 浦項太空步道",
+     "url": "https://www.ktriptips.com/kor/tourspot/2784715"
+    },
+    {
+     "title": "K-Trip Tips（韓國觀光公社資料）– 國立燈塔博物館（2026/12/18）",
+     "url": "https://www.ktriptips.com/kor/culture/130500"
+    },
+    {
+     "title": "韓國觀光公社 – 浦項推薦路線",
+     "url": "https://access.visitkorea.or.kr/cos/detail.do?cotId=00067122-db46-4ece-aecf-10eb3aaa9069"
+    },
+    {
+     "title": "travelmapjourney – 浦項兩天一夜（2026/10）",
+     "url": "https://travelmapjourney.com/pohang-1night-2day-yeongildae-guryongpo-homigot/"
+    },
+    {
+     "title": "慶北每日 – 2027 元旦日出管制（2026/12/14）",
+     "url": "https://kbmaeil.com/article/20261214500564"
+    }
+   ]
+  },
+  "yangmingshan": {
+   "name": "陽明山與北投 Yangmingshan",
+   "local": "陽明山國家公園・北投・淡水",
+   "state": "EA-TW",
+   "type": "park",
+   "lat": 25.1775,
+   "lon": 121.5475,
+   "summary": "臺北北邊的火山國家公園，路邊就看得到冒煙的噴氣孔、草原與海芋田；下山接北投溫泉和淡水老街。",
+   "hours": "擎天崗全天開；小油坑服務站與冷水坑約 9–16:30；地熱谷 9–17 時（夏天到 18 時），週一休。",
+   "cutoff": "週末、連假 8–15 時，沒有通行證的小客車不能從仰德大道上山，花季管制更長；海芋季（2026 年為 3/13–6/21）竹子湖假日單行。",
+   "reserve": "一般景點免預約；生態保護區要先申請",
+   "resUrl": "https://www.ymsnp.gov.tw/",
+   "truth": {
+    "badge": "溫泉博物館關著",
+    "fact": "北投溫泉博物館 2026/11/9 起整修，館方預計 2027 年 10 月才重開；北投公園的露天浴池也從 2025 年 1 月起停業整建，重開日未公布。"
+   },
+   "i18n": {
+    "ko": "양밍산・베이터우",
+    "ja": "陽明山・北投",
+    "fr": "Yangmingshan et Beitou",
+    "es": "Yangmingshan y Beitou"
+   },
+   "sources": [
+    {
+     "title": "北投溫泉博物館 – 閉館公告（2026/11/9–2027/10）",
+     "url": "https://hotspringmuseum.taipei/content.aspx?id=605"
+    },
+    {
+     "title": "臺北市交通局 – 仰德大道假日交通管制計畫",
+     "url": "https://dot.gov.taipei/News_Content.aspx?n=8AF5CCCCF7B8610A&sms=87415A8B9CE81B16&s=C810B2296441B1F7"
+    },
+    {
+     "title": "聯合新聞網 – 2026 竹子湖海芋季例假日交管",
+     "url": "https://udn.com/news/story/7266/9375676"
+    },
+    {
+     "title": "TVBS – 2027 元旦登七星山與小油坑步道施工",
+     "url": "https://health.tvbs.com.tw/life/367854"
+    },
+    {
+     "title": "臺北旅遊網 – 陽明山、北投二日遊",
+     "url": "https://www.travel.taipei/zh-tw/fun/tour/details/1165"
+    },
+    {
+     "title": "淡水古蹟博物館 – 開放時間",
+     "url": "https://www.tshs.ntpc.gov.tw/xmdoc/cont?xsmsid=0G245643771715011728"
+    },
+    {
+     "title": "淡水古蹟博物館 – 票價",
+     "url": "https://www.tshs.ntpc.gov.tw/xmdoc/cont?xsmsid=0G245643868344101231"
+    }
+   ]
+  },
+  "hsinchu": {
+   "name": "新竹與內灣 Hsinchu & Neiwan",
+   "local": "新竹市・內灣",
+   "state": "EA-TW",
+   "type": "city",
+   "lat": 24.80472,
+   "lon": 120.97139,
+   "summary": "舊城有城隍廟小吃、東門城和玻璃博物館，往西是南寮漁港，往東進山是內灣小火車老街與北埔客家老街。",
+   "hours": "玻璃工藝博物館週二至日 9–17 時；動物園 9–17 時，16:20 停止售票；兩處都週一休。",
+   "cutoff": "進內灣的縣道 120 線假日車多，拓寬工程原訂 2026 年 3 月完工，查不到完工公告；假日請早到，或改搭內灣線小火車。",
+   "reserve": "市區不用預約；北埔姜阿新洋樓要先預約",
+   "resUrl": "https://chiangashing.wixsite.com/2018",
+   "truth": {
+    "badge": "週一多半白跑",
+    "fact": "動物園和玻璃博物館週一都休；北埔的姜阿新洋樓只在週六、日 10–16 時分場次開放，還要先預約。"
+   },
+   "i18n": {
+    "ko": "신주・네이완",
+    "ja": "新竹・内湾",
+    "fr": "Hsinchu et Neiwan",
+    "es": "Hsinchu y Neiwan"
+   },
+   "sources": [
+    {
+     "title": "交通部觀光署遊程 – 新竹美食二日遊",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=235"
+    },
+    {
+     "title": "交通部觀光署 – 新竹都城隍廟",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=447"
+    },
+    {
+     "title": "交通部觀光署 – 內灣小鎮",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=10387"
+    },
+    {
+     "title": "交通部觀光署 – 北埔老街",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=A12-00275"
+    },
+    {
+     "title": "新竹市文化局 – 玻璃工藝博物館參觀資訊",
+     "url": "https://culture.hccg.gov.tw/ch/home.jsp?id=164&parentpath=0,145,146"
+    },
+    {
+     "title": "gofunit – 2026 新竹動物園開放時間與票價",
+     "url": "https://gofunit.com/%E6%96%B0%E7%AB%B9%E5%8B%95%E7%89%A9%E5%9C%92-%E7%BE%8A%E9%A7%9D%E9%80%B2%E9%A7%90%E5%8B%95%E7%89%A9%E5%9C%92%EF%BD%9C%E6%9C%80%E7%BE%8E%E5%8B%95%E7%89%A9%E5%9C%92%E6%98%9F%E5%B7%B4%E5%85%8B/"
+    },
+    {
+     "title": "風傳媒 – 縣道 120 線內灣路段拓寬動工（2024/3/21）",
+     "url": "https://www.storm.mg/article/5061694"
+    },
+    {
+     "title": "bunnyann – 姜阿新洋樓參觀指南",
+     "url": "https://bunnyann.tw/jiang-ah-xin/"
+    }
+   ]
+  },
+  "miaoli": {
+   "name": "苗栗三義 Sanyi, Miaoli",
+   "local": "苗栗縣三義鄉",
+   "state": "EA-TW",
+   "type": "park",
+   "lat": 24.40601,
+   "lon": 120.76118,
+   "summary": "山城裡停駛的舊山線鐵道、勝興木造車站和地震震斷的龍騰斷橋，加上三義木雕、客家聚落與溫泉。",
+   "hours": "木雕博物館 9–17 時，週一休；鐵道自行車每日 8:30–17:30；勝興車站、龍騰斷橋隨時可看。",
+   "cutoff": "勝興車站前的苗 49 線很窄、會車難，路邊停車格 2026 年 1 月已塗銷，別停路邊。2027/2/20–3/7 台灣燈會在後龍高鐵站旁。",
+   "reserve": "鐵道自行車可在 90 天內先上網訂",
+   "resUrl": "https://www.oml-railbike.com/",
+   "truth": {
+    "badge": "舊山線沒有火車",
+    "fact": "勝興站 1998 年 9 月 23 日開出末班車，現在鐵軌上只有要買票的自行車；勝興到龍騰的 B 路線 2027 年 1 月 1 日起取消。"
+   },
+   "i18n": {
+    "ko": "먀오리 싼이",
+    "ja": "苗栗・三義",
+    "fr": "Sanyi (Miaoli)",
+    "es": "Sanyi (Miaoli)"
+   },
+   "sources": [
+    {
+     "title": "舊山線鐵道自行車 – 公告（2027 年票價與路線）",
+     "url": "https://www.oml-railbike.com/"
+    },
+    {
+     "title": "舊山線鐵道自行車 – 乘車資訊",
+     "url": "https://www.oml-railbike.com/_pages/info/index.php"
+    },
+    {
+     "title": "交通部觀光署 – 勝興車站",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=C100_341"
+    },
+    {
+     "title": "交通部觀光署 – 三義木雕博物館",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=2196"
+    },
+    {
+     "title": "聯合新聞網 – 勝興車站苗 49 線停車格塗銷（2026/1）",
+     "url": "https://udn.com/news/story/7324/9247773"
+    },
+    {
+     "title": "交通部觀光署 – 2027 台灣燈會主燈動土",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0044672"
+    },
+    {
+     "title": "交通部觀光署遊程 – 三義二日遊",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=72"
+    },
+    {
+     "title": "苗栗文化觀光旅遊網 – 三義木雕博物館",
+     "url": "https://miaolitravel.net/Article.aspx?sNo=04004509"
+    }
+   ]
+  },
+  "lukang": {
+   "name": "鹿港與彰化 Lukang & Changhua",
+   "local": "鹿港鎮・彰化市",
+   "state": "EA-TW",
+   "type": "city",
+   "lat": 24.05388,
+   "lon": 120.43648,
+   "summary": "昔日通商港口留下的紅磚老街、媽祖廟和富商洋樓，都走得到；往東 12 公里是彰化市的大佛與扇形車庫。",
+   "hours": "民俗文物館週二至日 9–17 時；扇形車庫平日只開 13–16 時、週末 10–16 時；兩處週一休。",
+   "cutoff": "老街巷子窄，假日先停外圍公有停車場再走進去。春節連假周邊道路塞滿人車；鹿港兩座新停車場 2026 年才動土。",
+   "reserve": "都不用預約",
+   "resUrl": "https://tourism.chcg.gov.tw/",
+   "truth": {
+    "badge": "全台人最多的老街",
+    "fact": "2025 年鹿港老街一帶湧進 1,730 多萬人次，居各觀光遊憩區第一；春節連假時走在街上像被人群推著走。"
+   },
+   "i18n": {
+    "ko": "루강・장화",
+    "ja": "鹿港・彰化",
+    "fr": "Lukang et Changhua",
+    "es": "Lukang y Changhua"
+   },
+   "sources": [
+    {
+     "title": "彰化旅遊資訊網 – 鹿港民俗文物館",
+     "url": "https://tourism.chcg.gov.tw/AttractionsContent.aspx?id=150&chk=d189a6d4-64e5-4e0b-8c48-6732e6202319"
+    },
+    {
+     "title": "交通部觀光署 – 鹿港民俗文物館",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=2157"
+    },
+    {
+     "title": "交通部觀光署 – 鹿港老街",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=C100_441"
+    },
+    {
+     "title": "交通部觀光署 – 鹿港天后宮",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=2155"
+    },
+    {
+     "title": "交通部觀光署 – 扇形車庫",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=A12-00401"
+    },
+    {
+     "title": "食尚玩家 – 臺鐵彰化扇形車庫",
+     "url": "https://supertaste.tvbs.com.tw/pack/354707"
+    },
+    {
+     "title": "聯合新聞網 – 春節連假擠爆鹿港老街（2026/2）",
+     "url": "https://udn.com/news/story/7325/9334626"
+    },
+    {
+     "title": "經濟日報 – 鹿港兩座停車場動土（2026）",
+     "url": "https://money.udn.com/money/story/7307/9912974"
+    },
+    {
+     "title": "交通部觀光署遊程 – 鹿港文化古蹟一日遊",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=75"
+    },
+    {
+     "title": "交通部觀光署遊程 – 鹿港美食二日遊",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=234"
+    }
+   ]
+  },
+  "chiayi": {
+   "name": "嘉義 Chiayi",
+   "local": "嘉義市",
+   "state": "EA-TW",
+   "type": "city",
+   "lat": 23.48,
+   "lon": 120.44972,
+   "summary": "阿里山林業鐵路的起點城市，有檜木日式宿舍、老火車車庫、舊監獄和雞肉飯夜市；故宮南院在西邊的太保。",
+   "hours": "故宮南院平日 9–17、週末假日 9–18 時；故宮南院、嘉義舊監獄、市立美術館都週一休。",
+   "cutoff": "文化路夜市（中正路至民族路）平日 19–23 時、假日 18–23 時不准汽機車進入，車停西市場停車場再走過去。",
+   "reserve": "都不用預約，故宮南院可先上網買票",
+   "resUrl": "https://tickets.npm.gov.tw/",
+   "truth": {
+    "badge": "翠玉白菜只到 3/7",
+    "fact": "翠玉白菜 2026/12/8 起在故宮南院展出，只到 2027/3/7；南院不在市區，要往西開約 16 公里。"
+   },
+   "i18n": {
+    "ko": "자이",
+    "ja": "嘉義",
+    "fr": "Chiayi",
+    "es": "Chiayi"
+   },
+   "sources": [
+    {
+     "title": "交通部觀光署 – 國立故宮博物院南部院區",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=A12-00234"
+    },
+    {
+     "title": "yam 輕旅行 – 故宮門票與翠玉白菜南下日期（2026/12/1 查證）",
+     "url": "https://travel.yam.com/post/2479"
+    },
+    {
+     "title": "嘉義市政府新聞 – 文化路夜市車停西市場",
+     "url": "https://www.cna.com.tw/postwrite/chi/414449"
+    },
+    {
+     "title": "國定古蹟嘉義舊監獄 – 服務介紹（2026/5/27 更新）",
+     "url": "https://cyop.mjac.moj.gov.tw/1281200/1291884/1291897/post"
+    },
+    {
+     "title": "林業署林鐵及文資處 – Chiayi Loco Shed Park",
+     "url": "https://afrch.forest.gov.tw/EN/0000149"
+    },
+    {
+     "title": "聯合新聞網 – 煙波集團接手檜意森活村（2026/5）",
+     "url": "https://udn.com/news/story/7326/9480542"
+    },
+    {
+     "title": "交通部觀光署遊程 – 嘉義市二日遊",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=793"
+    }
+   ]
+  },
+  "penghu": {
+   "name": "澎湖 Penghu",
+   "local": "澎湖縣馬公市",
+   "state": "EA-TW",
+   "type": "park",
+   "isle": "penghu",
+   "lat": 23.5675,
+   "lon": 119.5775,
+   "summary": "台灣海峽上的玄武岩群島，馬公、白沙、西嶼有橋相連可以開車走完；看柱狀岩壁、砲臺、老聚落和沙灘。",
+   "hours": "二崁聚落、西嶼西臺每日 8:30–16:30；奎壁山分海步道只在低潮前後約 2 小時能走。",
+   "cutoff": "自己的車要搭高雄的澎湖輪，日班約 4.5、夜班 6–6.5 小時，開船前 1 小時報到；布袋快輪冬天停航，2026 年 3/27 才復航。",
+   "reserve": "汽車艙位與暑假船票、機票要先訂",
+   "resUrl": "https://tnc-kao.com.tw/",
+   "truth": {
+    "badge": "分海步道要看潮汐",
+    "fact": "奎壁山到赤嶼的 300 公尺礫石步道只在低潮前後露出，水淹到腳時回漲很快；沒先查潮汐表就去，多半只看到海。"
+   },
+   "i18n": {
+    "ko": "펑후",
+    "ja": "澎湖",
+    "fr": "Îles Pescadores (Penghu)",
+    "es": "Islas Pescadores (Penghu)"
+   },
+   "sources": [
+    {
+     "title": "交通部觀光署遊程 – 澎湖本島與北海東海三日遊",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=109"
+    },
+    {
+     "title": "交通部觀光署 – 北寮奎壁山摩西分海",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=A12-00413"
+    },
+    {
+     "title": "食尚玩家 – 高雄到澎湖的澎湖輪",
+     "url": "https://supertaste.tvbs.com.tw/travel/354426"
+    },
+    {
+     "title": "台灣航業 – 澎湖輪汽機車託運須知（PDF）",
+     "url": "https://tnc-kao.com.tw/download/%E6%BE%8E%E6%B9%96%E8%BC%AA_%E6%B1%BD%E6%A9%9F%E8%BB%8A%E8%A8%97%E9%81%8B%E9%A0%88%E7%9F%A5.pdf"
+    },
+    {
+     "title": "聯合新聞網 – 布袋往馬公航線現況（2026/6）",
+     "url": "https://udn.com/news/story/7266/9573707"
+    }
+   ]
+  },
+  "kinmen": {
+   "name": "金門 Kinmen",
+   "local": "金門縣金城鎮",
+   "state": "EA-TW",
+   "type": "park",
+   "isle": "kinmen",
+   "lat": 24.42497,
+   "lon": 118.319,
+   "summary": "緊靠大陸沿海的前線島嶼，看花崗岩坑道、砲戰遺跡、閩南古厝村和僑商洋樓；2022 年起有橋通往烈嶼。",
+   "hours": "翟山坑道 8:30–17:00、山后民俗文化村 8–17 時、陳景蘭洋樓 8:30–17:30，每日開。",
+   "cutoff": "從台灣要搭飛機約 1 小時，到機場再租車。春天常起濃霧，2026 年 4 月連停兩天、逾 1,200 人滯留，回程多留一天。",
+   "reserve": "連假機票與租車要先訂",
+   "resUrl": "https://kinmen.travel/",
+   "truth": {
+    "badge": "車開不過來",
+    "fact": "本島沒有路或橋可以開來，一般旅客是搭機後在島上租車；翟山坑道免費，跟導覽走一趟約 30 分鐘。"
+   },
+   "i18n": {
+    "ko": "진먼",
+    "ja": "金門",
+    "fr": "Kinmen",
+    "es": "Kinmen"
+   },
+   "sources": [
+    {
+     "title": "交通部觀光署遊程 – 金門三日遊",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=104"
+    },
+    {
+     "title": "交通部觀光署 – 莒光樓",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=C100_224"
+    },
+    {
+     "title": "交通部觀光署 – 翟山坑道",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=C100_230"
+    },
+    {
+     "title": "Funliday – 2026 金門景點與翟山坑道開放時間",
+     "url": "https://www.funliday.com/posts/taiwan-kinmen-attractions/"
+    },
+    {
+     "title": "聯合新聞網 – 金門濃霧逾 1,200 人滯留（2026/4）",
+     "url": "https://udn.com/news/story/7266/9426103"
+    },
+    {
+     "title": "vocus – 金門交通總結",
+     "url": "https://vocus.cc/article/654fc711fd8978000118fb12"
+    }
+   ]
+  },
+  "liuqiu": {
+   "name": "東港與小琉球 Donggang & Xiaoliuqiu",
+   "local": "東港鎮・琉球鄉",
+   "state": "EA-TW",
+   "type": "park",
+   "lat": 22.46809,
+   "lon": 120.44332,
+   "summary": "把車停在東港漁港，搭船約 30 分鐘到珊瑚礁島小琉球看海龜和礁岩；回來逛渡輪碼頭旁的海鮮市場與王爺廟。",
+   "hours": "東港開船 7:00–16:30，小琉球末班回程 17:15；華僑市場 11–20 時，每月第一個週二休。",
+   "cutoff": "客船只列機車託運，汽車要停東港，島上騎車或搭環島公車。連假碼頭周邊大塞車；迎王祭典 2027 年舉行，日期還沒查到。",
+   "reserve": "平日現場買船票即可；連假與住宿先訂",
+   "resUrl": "https://www.dbnsa.gov.tw/",
+   "truth": {
+    "badge": "摸海龜會被送辦",
+    "fact": "騷擾海龜最高可罰 30 萬元，曾有外國旅客摸了海龜被帶回本島送辦；5–10 月產卵季 20 時到 5 時不能進沙灘。"
+   },
+   "i18n": {
+    "ko": "둥강・샤오류추",
+    "ja": "東港・小琉球",
+    "fr": "Donggang et Xiaoliuqiu",
+    "es": "Donggang y Xiaoliuqiu"
+   },
+   "sources": [
+    {
+     "title": "交通部觀光署 – 小琉球",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=2344"
+    },
+    {
+     "title": "交通部觀光署 – 東港漁港直銷中心（華僑市場）",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=A12-00342"
+    },
+    {
+     "title": "yam 輕旅行 – 小琉球船票與班次（2026/12/4 查證）",
+     "url": "https://travel.yam.com/post/2498"
+    },
+    {
+     "title": "gofunit – 2026 小琉球景點與票價",
+     "url": "https://gofunit.com/%E5%B0%8F%E7%90%89%E7%90%83%E6%99%AF%E9%BB%9E/"
+    },
+    {
+     "title": "公視新聞 – 觸碰小琉球海龜送辦",
+     "url": "https://news.pts.org.tw/article/831802"
+    },
+    {
+     "title": "公視新聞 – 騷擾海龜最高罰 30 萬",
+     "url": "https://news.pts.org.tw/article/491127"
+    },
+    {
+     "title": "聯合新聞網 – 小琉球年湧 120 萬人、東港碼頭壅塞（2026）",
+     "url": "https://udn.com/news/story/7327/9500846"
+    },
+    {
+     "title": "中央社 – 東港東隆宮丁未正科王船點睛（2026/7/8）",
+     "url": "https://www.cna.com.tw/news/aloc/202607080145.aspx"
+    },
+    {
+     "title": "交通部觀光署遊程 – 小琉球樂齡一日遊",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=1050"
+    },
+    {
+     "title": "交通部觀光署遊程 – 大鵬灣小琉球慢活二日遊",
+     "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=778"
     }
    ]
   }

@@ -2750,6 +2750,627 @@
    "note": "三天行程：燈塔、洞穴、古里歐灣、斜坡角",
    "url": "https://goingnz.com/travelling-in-new-zealand/the-catlins-a-three-day-itinerary/",
    "title": "The Catlins: A Three-Day Itinerary – GoingNZ"
+  },
+  "shenzhen": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "1至3天；要去大鵬半島或主題樂園再加天數",
+   "url": "https://www.chinaxiantour.com/shenzhen-travel-guide/tour-plan",
+   "title": "Shenzhen tour plan, China Xian Tour"
+  },
+  "kaiping": {
+   "min": 8,
+   "basis": "guide",
+   "note": "看完主要碉樓村落要一整天",
+   "url": "https://en.wikivoyage.org/wiki/Kaiping",
+   "title": "Kaiping, Wikivoyage"
+  },
+  "chaozhou": {
+   "min": 24,
+   "max": 40,
+   "basis": "guide",
+   "note": "潮州、汕頭各約1.5天；南澳島再加1至2天",
+   "url": "https://www.chinahighlights.com/chaozhou-shantou/",
+   "title": "How to Plan a Trip to Chaozhou and Shantou, China Highlights"
+  },
+  "ningbo": {
+   "min": 24,
+   "basis": "guide",
+   "note": "約3天：普陀山2天、寧波1天",
+   "url": "https://www.chinaxiantour.com/zhejiang-travel-guide/plan-trip-to-putuoshan",
+   "title": "Plan a trip to Putuoshan, China Xian Tour"
+  },
+  "yangzhou": {
+   "min": 16,
+   "basis": "guide",
+   "note": "2天：瘦西湖、大明寺、兩座園林、東關街與博物館",
+   "url": "https://gs.ctrip.com/html5/you/juhe/12/d2.html",
+   "title": "揚州兩日行程（攜程）"
+  },
+  "jiuhuashan": {
+   "min": 16,
+   "basis": "guide",
+   "note": "2天1夜：一天九華街諸寺，一天天台與百歲宮",
+   "url": "https://chinadiscovery.com/anhui-tours/2-days-mount-jiuhua-buddhism-tour.html",
+   "title": "2 Days Mount Jiuhua Buddhism Tour, China Discovery"
+  },
+  "lushan": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "2至3天，住牯嶺鎮，分西線、東線走",
+   "url": "https://www.sina.cn/news/article/nikmcpt0140915.html",
+   "title": "廬山玩幾天（新浪，2026年）"
+  },
+  "sanqingshan": {
+   "min": 16,
+   "basis": "guide",
+   "note": "2天1夜，山上住一晚；趕路的人一天走主線",
+   "url": "https://www.chinaxiantour.com/jiangxi-tours/2-days-sanqing-mountain-hiking-tour",
+   "title": "2 Days Sanqing Mountain Hiking Tour, China Xian Tour"
+  },
+  "jinan": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "1至2天：一天泉水老城，一天博物館與南郊",
+   "url": "https://us.trip.com/blog/jinan-itinerary-two-days/",
+   "title": "Jinan itinerary: two days, Trip.com"
+  },
+  "kaifeng": {
+   "min": 16,
+   "basis": "guide",
+   "note": "2天：一天清明上河園與龍亭，一天寺塔與武俠城",
+   "url": "https://nz.trip.com/moments/poi-daoxiangju-10561036",
+   "title": "Two-day tour itinerary in Kaifeng, Trip.com"
+  },
+  "zhengzhou": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "2至3天，其中一天留給少林寺",
+   "url": "https://www.chinaxiantour.com/zhengzhou-travel-guide",
+   "title": "Zhengzhou Travel Guide, China Xian Tour"
+  },
+  "yuntaishan": {
+   "min": 16,
+   "basis": "guide",
+   "note": "2天，門票有效兩天；一天走峽谷，一天上茱萸峰",
+   "url": "https://zh.wikivoyage.org/wiki/%E4%BA%91%E5%8F%B0%E5%B1%B1",
+   "title": "雲台山，維基導遊"
+  },
+  "wudangshan": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "金頂線與南岩、紫霄線各排一天",
+   "url": "https://www.chinabound.cn/s/202602/16/WS698550a6498e36855033a75f/2026-spring-festival-travel-guide-wudang-mountain.html",
+   "title": "China Bound（中國日報）：2026 Spring Festival travel guide: Wudang Mountain"
+  },
+  "yichang": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "三天兩夜：大壩、西陵峽與市區",
+   "url": "https://us.trip.com/blog/yichang-itinerary-threedays",
+   "title": "Yichang 3-day itinerary（Trip.com）"
+  },
+  "enshi": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "七星寨與雲龍地縫；分兩天較輕鬆",
+   "url": "https://www.trip.com/t/qRulOuyN7S2",
+   "title": "Trip.com：恩施大峽谷"
+  },
+  "shennongjia": {
+   "min": 24,
+   "max": 40,
+   "basis": "guide",
+   "note": "三天看重點，五天繞一圈",
+   "url": "https://travel.sina.cn/2026-06-22/detail-iniehwmp6964746.d.html?vt=4",
+   "title": "新浪文旅指南：神農架六景區聯票（2026-06-22）"
+  },
+  "detian": {
+   "min": 3,
+   "max": 4,
+   "basis": "guide",
+   "note": "白天看瀑布；夜場另加約 2.5 小時",
+   "url": "https://travel.sina.cn/2026-07-01/detail-iniffyth6389173.d.html?vt=4",
+   "title": "新浪文旅指南：德天跨國瀑布開放時間（2026-07-01）"
+  },
+  "beihai": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "只算潿洲島一到兩天；市區另排一天",
+   "url": "https://travelchinaguide.com/attraction/guangxi/beihai/weizhou-island.htm",
+   "title": "Weizhou Island（TravelChinaGuide）"
+  },
+  "haikou": {
+   "min": 16,
+   "max": 32,
+   "basis": "guide",
+   "note": "市區、火山口與紅樹林",
+   "url": "https://us.trip.com/travel-guide/destination/haikou-37",
+   "title": "Trip.com：Haikou Travel Guide 2026"
+  },
+  "libo": {
+   "min": 4,
+   "max": 6,
+   "basis": "guide",
+   "note": "小七孔主線；大七孔另加半天",
+   "url": "https://m.ctrip.com/webapp/you/sight/libo2374/107386.html",
+   "title": "攜程：荔波小七孔景區"
+  },
+  "xijiang": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "只算西江一到兩天；鎮遠另排一天",
+   "url": "https://uk.trip.com/travel-guide/destination/xijiang-miao-village-120531/",
+   "title": "Trip.com：Xijiang Miao Village Travel Guide"
+  },
+  "fanjingshan": {
+   "min": 6,
+   "max": 8,
+   "basis": "guide",
+   "note": "山頂 5–6 小時，加上觀光車與索道約一整天",
+   "url": "https://www.chinahighlights.com/tongren/attraction/fanjing-mountain.htm",
+   "title": "Mount Fanjing（China Highlights）"
+  },
+  "luguhu": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "環湖加一趟豬槽船；住兩晚才有完整一天",
+   "url": "https://www.thechinajourney.com/lugu-lake-travel-guide/",
+   "title": "Lugu Lake Travel Guide（The China Journey）"
+  },
+  "daocheng": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "短線 2–4 小時，長線 6–9 小時，分兩天走",
+   "url": "https://www.chinahighlights.com/daocheng/yading.htm",
+   "title": "Daocheng Yading Travel Guide（China Highlights）"
+  },
+  "siguniang": {
+   "min": 8,
+   "max": 24,
+   "basis": "official",
+   "note": "長坪溝走一整天、海子溝至少半天",
+   "url": "https://www.sgns.cn/understand/cpg",
+   "title": "四姑娘山官網：長坪溝"
+  },
+  "huashan": {
+   "min": 3,
+   "max": 6,
+   "basis": "guide",
+   "note": "西峰索道來回 3–4 小時；西上北下 5–6 小時",
+   "url": "https://www.travelchinaguide.com/attraction/shaanxi/xian/mt_huashan.htm",
+   "title": "TravelChinaGuide：Huashan Mountain"
+  },
+  "hukou": {
+   "min": 3,
+   "max": 4,
+   "basis": "guide",
+   "note": "看瀑布一岸；兩岸都走要再加時間",
+   "url": "https://www.163.com/dy/article/JSMO23SV0556C2DK.html",
+   "title": "網易：壶口瀑布游玩攻略"
+  },
+  "wutaishan": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "一天看台懷鎮主要寺院；兩天加東台與外圍寺院",
+   "url": "https://www.chinahighlights.com/datong/attraction/wutai-mountain.htm",
+   "title": "China Highlights：Wutai Mountain"
+  },
+  "yinchuan": {
+   "min": 8,
+   "basis": "guide",
+   "note": "一天走西夏陵、鎮北堡影城與賀蘭山岩畫",
+   "url": "https://gs.ctrip.com/html5/you/juhe/239/d1.html",
+   "title": "攜程：銀川一日遊行程"
+  },
+  "lanzhou": {
+   "min": 16,
+   "max": 32,
+   "basis": "guide",
+   "note": "建議 2–4 天，含水墨丹霞與炳靈寺",
+   "url": "https://www.trip.com/travel-guide/destination/lanzhou-231",
+   "title": "Trip.com：Lanzhou Travel Guide"
+  },
+  "maijishan": {
+   "min": 6,
+   "basis": "guide",
+   "note": "交通、接駁與棧道合計，排上午場留大半天",
+   "url": "https://www.thechinajourney.com/maijishan-grottoes-day-trip/",
+   "title": "The China Journey：Maijishan Grottoes day trip"
+  },
+  "jiayuguan": {
+   "min": 2,
+   "max": 8,
+   "basis": "guide",
+   "note": "關城 2–3 小時；三處都走要一整天",
+   "url": "https://chinasurvivalkit.com/blog/jiayuguan-pass-great-wall-guide",
+   "title": "Jiayuguan Pass Great Wall Guide"
+  },
+  "hohhot": {
+   "min": 16,
+   "basis": "guide",
+   "note": "兩天看市區寺院、博物館與近郊",
+   "url": "https://chinadiscovery.com/hohhot-tours/how-to-plan.html",
+   "title": "China Discovery：How to Plan a Hohhot Tour"
+  },
+  "hulunbuir": {
+   "min": 16,
+   "max": 32,
+   "basis": "guide",
+   "note": "兩天到額爾古納來回；加滿洲里約四晚",
+   "url": "https://www.thechinajourney.com/hulunbuir-road-trip-route/",
+   "title": "The China Journey：Hulunbuir road trip route"
+  },
+  "turpan": {
+   "min": 8,
+   "basis": "guide",
+   "note": "主要景點一天可走完",
+   "url": "https://www.chinahighlights.com/turpan/",
+   "title": "China Highlights：Turpan Travel Guide"
+  },
+  "sayram": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "環湖一天，伊寧與惠遠一到兩天",
+   "url": "https://www.thechinajourney.com/ili-sayram-lake-itinerary/",
+   "title": "The China Journey：Ili and Sayram Lake itinerary"
+  },
+  "kashgar": {
+   "min": 4,
+   "basis": "guide",
+   "note": "古城半天；夜市與牛羊市集要另外排",
+   "url": "https://www.thechinajourney.com/kashgar-old-city-travel-guide/",
+   "title": "The China Journey：Kashgar Old City travel guide"
+  },
+  "shenyang": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "一天看故宮與張學良舊居；兩三天加陵園與博物館",
+   "url": "https://www.thechinajourney.com/shenyang-travel-guide/",
+   "title": "The China Journey：Shenyang travel guide"
+  },
+  "shanhaiguan": {
+   "min": 4,
+   "basis": "guide",
+   "note": "關城約 4 小時；老龍頭與北戴河另計",
+   "url": "https://www.travelchinaguide.com/china_great_wall/scene/hebei/shanhaiguan/index.htm",
+   "title": "TravelChinaGuide：Shanhaiguan Great Wall"
+  },
+  "yokohama": {
+   "min": 8,
+   "basis": "official",
+   "note": "一天走三溪園、中華街，晚上再到野毛",
+   "url": "https://www.welcome.city.yokohama.jp/cruise/sightseeing/1day/",
+   "title": "橫濱市觀光協會 一日行程"
+  },
+  "otaru": {
+   "min": 16,
+   "basis": "official",
+   "note": "兩天一夜自駕：余市、神威岬、小樽",
+   "url": "https://www.visit-hokkaido.jp/plan/detail_38.html",
+   "title": "北海道官方觀光網 余市、積丹、小樽兩天一夜自駕行程"
+  },
+  "toyako": {
+   "min": 24,
+   "basis": "official",
+   "note": "三天兩夜開車繞地質公園，含登別與室蘭",
+   "url": "https://www.visit-hokkaido.jp/tw/plan/detail_26.html",
+   "title": "北海道官方觀光網 洞爺湖有珠山地質公園周遊三天兩夜"
+  },
+  "akan": {
+   "min": 24,
+   "basis": "official",
+   "note": "冬季三天兩夜：釧路濕原、丹頂鶴與溫泉",
+   "url": "https://www.visit-hokkaido.jp/tw/spa/plan/detail_57.html",
+   "title": "北海道官方觀光網 釧路濕原與丹頂鶴三天兩夜"
+  },
+  "hirosaki": {
+   "min": 16,
+   "basis": "guide",
+   "note": "冬季兩天：公園、睡魔村與市內洋樓",
+   "url": "https://www.veltra.com/jp/guide/?p=81061",
+   "title": "弘前冬季兩天行程（Veltra）"
+  },
+  "hiraizumi": {
+   "min": 2,
+   "max": 16,
+   "basis": "guide",
+   "note": "中尊寺2至3小時；連花卷、遠野約兩天一夜",
+   "url": "https://rurubu.jp/andmore/article/19472",
+   "title": "平泉、一關、花卷、遠野兩天一夜路線（るるぶ）"
+  },
+  "kakunodate": {
+   "min": 16,
+   "basis": "official",
+   "note": "兩天一夜自駕：角館、田澤湖與溫泉",
+   "url": "https://tazawako-kakunodate.com/course/6/",
+   "title": "田澤湖、角館兩天一夜自駕行程"
+  },
+  "ginzan": {
+   "min": 24,
+   "basis": "guide",
+   "note": "冬季三天兩夜：藏王溫泉、滑雪與樹冰",
+   "url": "https://www.veltra.com/jp/guide/?p=81192",
+   "title": "藏王冬季三天兩夜行程（Veltra）"
+  },
+  "aizu": {
+   "min": 16,
+   "basis": "official",
+   "note": "縣府路線：喜多方、東山溫泉過夜再遊會津",
+   "url": "https://www.pref.fukushima.lg.jp/site/infra/course-a-4.html",
+   "title": "福島縣 會津兩天一夜路線"
+  },
+  "kusatsu": {
+   "min": 16,
+   "basis": "guide",
+   "note": "兩天一夜：湯畑、熱乃湯與西之河原",
+   "url": "https://media.jreast.co.jp/articles/5242",
+   "title": "草津溫泉兩天一夜路線（JRE Media）"
+  },
+  "karuizawa": {
+   "min": 16,
+   "basis": "guide",
+   "note": "兩天一夜：美術館、星野區、瀑布與舊街",
+   "url": "https://www.driveplaza.com/special/highway-mapple/article/4379/",
+   "title": "輕井澤兩天自駕路線（NEXCO東日本 Highway Mapple）"
+  },
+  "matsumoto": {
+   "min": 16,
+   "basis": "official",
+   "note": "兩天一夜，住淺間或美原溫泉",
+   "url": "https://visitmatsumoto.com/course/detail_23.html",
+   "title": "松本市官方觀光網 兩天一夜路線"
+  },
+  "tateyama": {
+   "min": 5,
+   "max": 9,
+   "basis": "official",
+   "note": "立山站往返室堂5至6小時，往返黑部水壩8至9小時",
+   "url": "https://www.alpen-route.com/information/faq.html",
+   "title": "立山黑部官網 常見問題（所需時間）"
+  },
+  "izu": {
+   "min": 16,
+   "basis": "guide",
+   "note": "東岸兩天一夜自駕，不含堂島等西岸",
+   "url": "https://rurubu.jp/andmore/article/19045",
+   "title": "伊豆兩天一夜自駕路線（るるぶ）"
+  },
+  "amanohashidate": {
+   "min": 8,
+   "basis": "official",
+   "note": "官方一日行程：沙洲、傘松公園與伊根灣遊船",
+   "url": "https://www.tankai.jp/modelcourse1day/",
+   "title": "天橋立・伊根 1日觀光行程（丹後海陸交通）"
+  },
+  "shirahama": {
+   "min": 16,
+   "basis": "official",
+   "note": "和歌山縣官方兩天一夜開車行程，含動物園",
+   "url": "https://www.wakayama-kanko.or.jp/courses/detail_65.html",
+   "title": "冒險大世界與白濱1泊2日行程（和歌山縣官方觀光網）"
+  },
+  "tottori": {
+   "min": 3,
+   "basis": "official",
+   "note": "官方3小時行程，只算沙丘一帶",
+   "url": "https://www.torican.jp/sakyu/",
+   "title": "整個鳥取砂丘：90分鐘與3小時行程（鳥取市觀光網）"
+  },
+  "okayama": {
+   "min": 16,
+   "basis": "official",
+   "note": "官方兩天一夜行程，岡山與倉敷各一天",
+   "url": "https://www.okayama-kanko.jp/course/detail_13129.html",
+   "title": "定番！岡山・倉敷1泊2日行程（岡山觀光WEB）"
+  },
+  "onomichi": {
+   "min": 8,
+   "basis": "guide",
+   "note": "一日開車行程，從西瀨戶尾道交流道到大島",
+   "url": "https://www.mapple.net/article/109953/",
+   "title": "島波海道開車1日觀光行程（MAPPLE）"
+  },
+  "yamaguchi": {
+   "min": 16,
+   "basis": "official",
+   "note": "山口縣官方兩天一夜絕景開車行程",
+   "url": "https://yamaguchi-tourism.jp/course/detail_54.html",
+   "title": "山口縣絕景開車1泊2日行程（山口縣官方觀光網）"
+  },
+  "kochi": {
+   "min": 8,
+   "basis": "official",
+   "note": "官方一日行程，只算仁淀川沿線，市區另計",
+   "url": "https://kochi-tabi.jp/model_course_secondry_item.html?id=45",
+   "title": "仁淀川一日行程（高知縣觀光網）"
+  },
+  "tokushima": {
+   "min": 16,
+   "basis": "official",
+   "note": "三好市官方兩天一夜開車行程，不含鳴門",
+   "url": "https://miyoshi-tourism.jp/course/enjoy/",
+   "title": "大步危祖谷・奧祖谷滿喫行程（三好市官方觀光網）"
+  },
+  "kumamoto": {
+   "min": 8,
+   "basis": "official",
+   "note": "官方一日行程：熊本城、水前寺成趣園與商店街，不含市外",
+   "url": "https://kumamoto-guide.jp/modelcourse/",
+   "title": "熊本市觀光導覽 推薦行程"
+  },
+  "miyazaki": {
+   "min": 6,
+   "basis": "official",
+   "note": "官方海岸一日開車行程：青島到飫肥、鵜戶神宮",
+   "url": "https://www.miyazaki-city.tourism.or.jp/course/course6",
+   "title": "沿海開車與機車一日行程（宮崎市官方觀光網）"
+  },
+  "yakushima": {
+   "min": 16,
+   "basis": "guide",
+   "note": "兩晚三天行程：環島與白谷雲水峽，不含繩文杉",
+   "url": "https://www.mapple.net/original/214004/",
+   "title": "屋久島2泊3日推薦行程（MAPPLE）"
+  },
+  "ishigaki": {
+   "min": 8,
+   "basis": "guide",
+   "note": "只算石垣島開車環島一天，離島另計",
+   "url": "https://rurubu.jp/andmore/article/2772",
+   "title": "石垣島環島一周開車行程（Rurubu）"
+  },
+  "incheon": {
+   "min": 8,
+   "basis": "official",
+   "note": "江華郡一日線：瞭望台、支石墓、傳燈寺、草芝鎮",
+   "url": "https://www.ganghwa.go.kr/open_content/tour/trip/day1_1.jsp",
+   "title": "江華郡文化觀光 – 一日路線"
+  },
+  "suwon": {
+   "min": 2,
+   "max": 3,
+   "basis": "official",
+   "note": "沿城牆走完一圈，約 5.7 公里",
+   "url": "https://www.suwon.go.kr/sw-www/sw-suwonpark/sw-suwonpark-05/sw-suwonpark-05-05.jsp",
+   "title": "水原市 – 適合散步的公園"
+  },
+  "paju": {
+   "min": 3,
+   "basis": "official",
+   "note": "臨津閣出發的第三地道、都羅瞭望台接駁行程",
+   "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=19cef179-dd5b-45e5-8e1e-689a4f40f31a",
+   "title": "韓國觀光公社 – 第三地道、都羅瞭望台與統一村"
+  },
+  "chuncheon": {
+   "min": 16,
+   "basis": "official",
+   "note": "兩天一夜：南怡島、纜車、天空步道、鐵道自行車",
+   "url": "https://www.chuncheon.go.kr/tour/destination/recommendation/tour-list-02/type02/",
+   "title": "春川市文化觀光 – 浪漫春川兩天一夜"
+  },
+  "danyang": {
+   "min": 16,
+   "basis": "official",
+   "note": "兩天一夜：島潭三峰、天空步道、棧道、溫達",
+   "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=be5b8d29-624b-4771-b8ef-a92a196a90be",
+   "title": "韓國觀光公社 – 丹陽夏日風景（兩天一夜行程）"
+  },
+  "daegu": {
+   "min": 16,
+   "basis": "official",
+   "note": "兩天：西門市場、近代巷弄、桐華寺、八公山纜車",
+   "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=33f76e2c-d70e-4ea0-8857-d8be7dc56147",
+   "title": "韓國觀光公社 – 大邱行程與西門市場"
+  },
+  "tongyeong": {
+   "min": 16,
+   "basis": "official",
+   "note": "兩天一夜：巨濟島、外島遊船與統營市區",
+   "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=11a7d910-221d-43ae-9b19-a612b21c3e86",
+   "title": "韓國觀光公社 – 巨濟與統營兩天一夜"
+  },
+  "gwangju": {
+   "min": 16,
+   "basis": "official",
+   "note": "潭陽兩天一夜：竹綠苑、官防堤林、瀟灑園",
+   "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=1bb74e81-8822-432d-a8c5-54ca7a548763",
+   "title": "韓國觀光公社 – 潭陽旅遊行程"
+  },
+  "buyeo": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "扶餘兩天一夜；加公州與麻谷寺三天",
+   "url": "https://access.visitkorea.or.kr/cos/detail.do?cotId=27f3c810-b34f-4237-a62f-22f040c6e874",
+   "title": "韓國觀光公社 – 扶餘一日與兩天一夜路線"
+  },
+  "jirisan": {
+   "min": 16,
+   "basis": "official",
+   "note": "兩天一夜：雙溪寺、崔參判宅、求禮雲鳥樓",
+   "url": "https://info.koreacharts.com/tour/2358013/contents.html",
+   "title": "韓國觀光公社資料 – 雙溪寺、崔參判宅、求禮兩天一夜 64 公里"
+  },
+  "pohang": {
+   "min": 16,
+   "basis": "official",
+   "note": "兩天一夜：市區與市場、虎尾岬、九龍浦",
+   "url": "https://access.visitkorea.or.kr/cos/detail.do?cotId=00067122-db46-4ece-aecf-10eb3aaa9069",
+   "title": "韓國觀光公社 – 浦項推薦路線"
+  },
+  "yangmingshan": {
+   "min": 8,
+   "max": 16,
+   "basis": "official",
+   "note": "陽明山加北投兩天；只看山上一天",
+   "url": "https://www.travel.taipei/zh-tw/fun/tour/details/1165",
+   "title": "臺北旅遊網 – 陽明山、北投二日遊"
+  },
+  "hsinchu": {
+   "min": 16,
+   "basis": "official",
+   "note": "新竹市區美食兩天一夜",
+   "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=235",
+   "title": "交通部觀光署遊程 – 新竹美食二日遊"
+  },
+  "miaoli": {
+   "min": 16,
+   "basis": "official",
+   "note": "三義兩天：勝興車站、木雕館、龍騰斷橋",
+   "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=72",
+   "title": "交通部觀光署遊程 – 三義二日遊"
+  },
+  "lukang": {
+   "min": 8,
+   "max": 16,
+   "basis": "official",
+   "note": "古蹟一日遊；美食與周邊可排兩天",
+   "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=75",
+   "title": "交通部觀光署遊程 – 鹿港文化古蹟一日遊"
+  },
+  "chiayi": {
+   "min": 16,
+   "basis": "official",
+   "note": "嘉義市區兩天一夜，不含阿里山",
+   "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=793",
+   "title": "交通部觀光署遊程 – 嘉義市二日遊"
+  },
+  "penghu": {
+   "min": 24,
+   "basis": "official",
+   "note": "三天：本島加北海、東海跳島",
+   "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=109",
+   "title": "交通部觀光署遊程 – 澎湖本島與北海東海三日遊"
+  },
+  "kinmen": {
+   "min": 24,
+   "basis": "official",
+   "note": "金門本島與烈嶼三天",
+   "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=104",
+   "title": "交通部觀光署遊程 – 金門三日遊"
+  },
+  "liuqiu": {
+   "min": 8,
+   "max": 16,
+   "basis": "official",
+   "note": "小琉球一日；加大鵬灣兩天",
+   "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=1050",
+   "title": "交通部觀光署遊程 – 小琉球樂齡一日遊"
   }
  },
  "sights": {

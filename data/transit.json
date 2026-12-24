@@ -1,0 +1,4426 @@
+{
+ "checked": "2026-12-24",
+ "cities": {
+  "paris": {
+   "verdict": "別開進市區：官方 P+R 主要給月票族，改停外圍地鐵站旁的收費停車場。",
+   "park": [
+    {
+     "name": "Parking Valmy-Liberté",
+     "lat": 48.82605,
+     "lon": 2.40627,
+     "ride": "走 1 分鐘到 Liberté 站，地鐵 8 號線約 20 分鐘到市中心",
+     "cost": "24 小時 12、3 天 30 歐元（2026）；週一至六 8–20 點入場",
+     "overnight": true,
+     "tall": "限高 1.9 公尺",
+     "url": "https://parclick.com/parking/getting-around-paris-via-public-transport",
+     "title": "Parclick：Getting around Paris via public transport"
+    },
+    {
+     "name": "Q-Park La Défense – Les Terrasses",
+     "lat": 48.89556,
+     "lon": 2.22306,
+     "near": true,
+     "ride": "Nanterre-Préfecture 站搭 RER A 直達 Étoile、Châtelet",
+     "cost": "一天約 12.3 歐元起，依日期變動（2026 年）",
+     "overnight": null,
+     "tall": "限高 1.9 公尺",
+     "url": "https://ulys.com/telepeage-parking/92000-les-terrasses/",
+     "title": "Ulys：Parking QPARK Les Terrasses"
+    },
+    {
+     "name": "Parking Pinocchio（Disneyland Paris）",
+     "lat": 48.86972,
+     "lon": 2.78278,
+     "near": true,
+     "ride": "Marne-la-Vallée–Chessy 站搭 RER A，約 40 分鐘到 Châtelet",
+     "cost": "露營車一天約 40–45 歐元（2026 年）",
+     "overnight": true,
+     "tall": "收超過 2 公尺的車與露營車",
+     "url": "https://www.tarifs.org/parking-disneyland",
+     "title": "Tarifs.org：Parking Disneyland Paris"
+    }
+   ],
+   "ticket": "2027 年單程 2.60 歐元；直接刷銀行卡買單程票是 3.40 歐元。一日票 Navigo Jour 2026 年 12.30 歐元",
+   "ticketUrl": "https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun",
+   "last": "平日約 1:15，週五、六與假日前夕約 2:15，之後是夜間公車",
+   "lastUrl": "https://www.ratp.fr/en/what-are-operating-hours-ratps-various-transport-modes",
+   "trips": [
+    {
+     "to": "凡爾賽宮 Château de Versailles",
+     "by": "RER C 到 Versailles Château–Rive Gauche 站，走 10 分鐘",
+     "url": "https://en.chateauversailles.fr/plan-your-visit/practical-information"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Île-de-France Mobilités：Parking Relais",
+     "url": "https://www.iledefrance-mobilites.fr/services-mobilite-alternative/parkings-relais"
+    },
+    {
+     "title": "Île-de-France Mobilités：Les tarifs 2027",
+     "url": "https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun"
+    },
+    {
+     "title": "Bonjour RATP：Forfait Navigo Jour",
+     "url": "https://www.bonjour-ratp.fr/titres-tarifs/forfait-navigo-jour/"
+    },
+    {
+     "title": "RATP：Operating hours",
+     "url": "https://www.ratp.fr/en/what-are-operating-hours-ratps-various-transport-modes"
+    },
+    {
+     "title": "Zenpark：Charenton-le-Pont Valmy Liberté",
+     "url": "https://zenpark.com/parkings/parking-42244-charenton-le-pont-valmy-liberte-ab-parcs.md"
+    },
+    {
+     "title": "Parclick：Parking Valmy-Liberté",
+     "url": "https://parclick.fr/parking-paris/valmy_liberte"
+    },
+    {
+     "title": "Beer and Croissants：Where to park a motorhome in Paris",
+     "url": "https://www.beerandcroissants.com/where-to-park-a-motorhome-in-paris/"
+    },
+    {
+     "title": "Parclick：Getting around Paris via public transport",
+     "url": "https://parclick.com/parking/getting-around-paris-via-public-transport"
+    },
+    {
+     "title": "Ulys：Parking QPARK Les Terrasses",
+     "url": "https://ulys.com/telepeage-parking/92000-les-terrasses/"
+    },
+    {
+     "title": "Tarifs.org：Parking Disneyland Paris",
+     "url": "https://www.tarifs.org/parking-disneyland"
+    },
+    {
+     "title": "Practical information, Palace of Versailles",
+     "url": "https://en.chateauversailles.fr/plan-your-visit/practical-information"
+    }
+   ]
+  },
+  "lyon": {
+   "verdict": "白天來停 P+R 搭地鐵 D 線；P+R 半夜關門不准過夜，要住就停收費停車場。",
+   "park": [
+    {
+     "name": "P+R Gorge de Loup",
+     "lat": 45.7665,
+     "lon": 4.80542,
+     "near": true,
+     "ride": "地鐵 D 線 1 站到舊城 Vieux Lyon，2 站到 Bellecour",
+     "cost": "持有效 TCL 車票免費；4:30 到隔天 1:00，週日不開",
+     "overnight": false,
+     "url": "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/transport-et-transfert/parc-relais-gorge-de-loup",
+     "title": "Visiter Lyon：Parc Relais Gorge de Loup"
+    },
+    {
+     "name": "P+R Parilly",
+     "lat": 45.7195,
+     "lon": 4.88759,
+     "near": true,
+     "ride": "環城道路東南側，地鐵 D 線直達 Bellecour、Vieux Lyon",
+     "cost": "持有效 TCL 車票免費；週五、六開到 3:00",
+     "overnight": false,
+     "url": "https://www.tcl.fr/en/about-tcl/tcl-services/park-and-ride",
+     "title": "TCL：P+R car parks"
+    },
+    {
+     "name": "Parc Béraudier P1（Part-Dieu 車站）",
+     "lat": 45.76024,
+     "lon": 4.86196,
+     "near": true,
+     "ride": "Part-Dieu 站搭地鐵 B 線，Saxe-Gambetta 轉 D 線進舊城",
+     "cost": "24 小時 29 歐元",
+     "overnight": true,
+     "url": "https://www.lyon.fr/node/873814",
+     "title": "Ville de Lyon：Parc Béraudier P1 - LPA"
+    }
+   ],
+   "ticket": "銀行卡直接刷驗票機，一天最多扣 7.10 歐元（2026/9 起）。P+R 出場要有 TCL 車票，先在車站買實體票卡",
+   "ticketUrl": "https://www.tcl.fr/sites/default/files/2026-05/TCL_Campagne_Unification_Guide_Tarifaire_Mai2026_W.pdf",
+   "last": "週五、六地鐵開到 2:00；P+R 平日 1:00 關門",
+   "lastUrl": "https://www.tcl.fr/sites/default/files/2026-05/CP_TCL_Nuits-de-Fourvie%CC%80re_2026.pdf",
+   "trips": [
+    {
+     "to": "維埃納 Vienne",
+     "by": "Part-Dieu 站搭 TER 約 20 分鐘，羅馬遺跡在市區",
+     "url": "https://en.vienne-condrieu.com/?p=32541"
+    }
+   ],
+   "sources": [
+    {
+     "title": "TCL：P+R car parks",
+     "url": "https://www.tcl.fr/en/about-tcl/tcl-services/park-and-ride"
+    },
+    {
+     "title": "TCL：Guide tarifaire 2026",
+     "url": "https://www.tcl.fr/sites/default/files/2026-05/TCL_Campagne_Unification_Guide_Tarifaire_Mai2026_W.pdf"
+    },
+    {
+     "title": "TCL：Nuits de Fourvière 2026",
+     "url": "https://www.tcl.fr/sites/default/files/2026-05/CP_TCL_Nuits-de-Fourvie%CC%80re_2026.pdf"
+    },
+    {
+     "title": "Visiter Lyon：Les parkings à Lyon",
+     "url": "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/les-parkings-a-lyon"
+    },
+    {
+     "title": "Vienne Condrieu Tourisme",
+     "url": "https://en.vienne-condrieu.com/?p=32541"
+    },
+    {
+     "title": "Visiter Lyon：Parc Relais Gorge de Loup",
+     "url": "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/transport-et-transfert/parc-relais-gorge-de-loup"
+    },
+    {
+     "title": "Ville de Lyon：Parc Béraudier P1 - LPA",
+     "url": "https://www.lyon.fr/node/873814"
+    }
+   ]
+  },
+  "marseille": {
+   "verdict": "老港一帶別開車：停地鐵站的 P+R，停車 2.20 歐元，可停到隔天早上 8 點。",
+   "park": [
+    {
+     "name": "P+R Sainte-Marguerite Dromel",
+     "lat": 43.27194,
+     "lon": 5.40159,
+     "ride": "地鐵 2 號線到 Castellane，轉 1 號線到老港 Vieux-Port",
+     "cost": "2.20 歐元＋來回車票；沒搭車一天 15 歐元",
+     "overnight": true,
+     "tall": "露天，不限高",
+     "url": "https://www.marseille-tourisme.com/offres/sainte-marguerite-dromel-parking-relais-rtm-marseille-9eme-fr-3383790/",
+     "title": "Marseille Tourisme：Sainte-Marguerite Dromel"
+    },
+    {
+     "name": "P+R La Rose",
+     "lat": 43.33438,
+     "lon": 5.42879,
+     "ride": "地鐵 1 號線不用轉車到 Vieux-Port",
+     "cost": "2.20 歐元＋來回車票；沒搭車一天 15 歐元",
+     "overnight": true,
+     "tall": "限高 1.9 公尺",
+     "url": "https://www.marseille-tourisme.com/offres/la-rose-parking-relais-rtm-marseille-13eme-fr-3383772/",
+     "title": "Marseille Tourisme：La Rose"
+    },
+    {
+     "name": "P+R Bougainville",
+     "lat": 43.32635,
+     "lon": 5.37464,
+     "ride": "從北邊進城順路；地鐵 2 號線到 Joliette、Noailles",
+     "cost": "2.20 歐元＋來回車票；只有 163 格",
+     "overnight": true,
+     "tall": "不限高",
+     "url": "https://www.marseille-tourisme.com/offres/bougainville-parking-relais-rtm-marseille-15eme-fr-3383650/",
+     "title": "Marseille Tourisme：Bougainville"
+    }
+   ],
+   "ticket": "感應銀行卡一趟 2 歐元，24 小時票 6.70 歐元（2026/11 起）。進出 P+R 和刷地鐵要用同一張卡，紙票進不了 P+R",
+   "ticketUrl": "https://www.marseille-tourisme.com/fr/organiser-son-sejour/infos-pratiques/se-deplacer/transports-en-commun-a-marseille/",
+   "last": "週四至週日地鐵到 0:30；週一至三 21:30 收班改公車",
+   "lastUrl": "https://www.marseille-tourisme.com/fr/organiser-son-sejour/infos-pratiques/se-deplacer/transports-en-commun-a-marseille/",
+   "trips": [
+    {
+     "to": "蘇吉通峽灣 Calanque de Sugiton",
+     "by": "Castellane 搭 B1 公車到 Luminy，再步行",
+     "url": "https://calanques-parcnational.fr/fr/venir-aux-calanques-de-marseille"
+    },
+    {
+     "to": "古德漁村 Les Goudes",
+     "by": "Castellane 搭 19 路，轉 20 路公車",
+     "url": "https://calanques-parcnational.fr/fr/actualites/acces-aux-goudes-et-aux-calanques-laissez-la-voiture-au-garage-et-decouvrez-les"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Métropole Aix-Marseille-Provence：Annexe tarifaire（2026/11/1）",
+     "url": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2026/10/15/ANNEXE/175845_183415_182579_20261102_ANNEXE%20TARIFAIRE%20V6%20version%20definitive_.pdf"
+    },
+    {
+     "title": "Marseille Tourisme：Transports en commun",
+     "url": "https://www.marseille-tourisme.com/fr/organiser-son-sejour/infos-pratiques/se-deplacer/transports-en-commun-a-marseille/"
+    },
+    {
+     "title": "Parc national des Calanques：Venir aux Calanques",
+     "url": "https://calanques-parcnational.fr/fr/venir-aux-calanques-de-marseille"
+    },
+    {
+     "title": "Parc national des Calanques：Accès aux Goudes",
+     "url": "https://calanques-parcnational.fr/fr/actualites/acces-aux-goudes-et-aux-calanques-laissez-la-voiture-au-garage-et-decouvrez-les"
+    },
+    {
+     "title": "Marseille Tourisme：Sainte-Marguerite Dromel",
+     "url": "https://www.marseille-tourisme.com/offres/sainte-marguerite-dromel-parking-relais-rtm-marseille-9eme-fr-3383790/"
+    },
+    {
+     "title": "Marseille Tourisme：La Rose",
+     "url": "https://www.marseille-tourisme.com/offres/la-rose-parking-relais-rtm-marseille-13eme-fr-3383772/"
+    },
+    {
+     "title": "Marseille Tourisme：Bougainville",
+     "url": "https://www.marseille-tourisme.com/offres/bougainville-parking-relais-rtm-marseille-15eme-fr-3383650/"
+    }
+   ]
+  },
+  "nice": {
+   "verdict": "停電車站旁的 Parcazur，買來回票就能停；只驗單程 Solo 票車子出不來。",
+   "park": [
+    {
+     "name": "Parcazur Henri Sappia",
+     "lat": 43.7291,
+     "lon": 7.25585,
+     "ride": "電車 1 號線到 Jean Médecin、Masséna",
+     "cost": "來回票 3.40 歐元含停車（2026）；4:00 到隔天 2:30",
+     "overnight": null,
+     "url": "https://www.explorenicecotedazur.com/service/parc-relais-parcazur-henri-sappia/",
+     "title": "Explore Nice Côte d'Azur：Parcazur Henri Sappia"
+    },
+    {
+     "name": "Parcazur Charles Ehrmann",
+     "lat": 43.67678,
+     "lon": 7.1992,
+     "near": true,
+     "ride": "緊鄰 A8；CADAM 站搭電車 2 號線到 Jean Médecin",
+     "cost": "來回票 3.40 歐元含停車（2026）；4:00 到隔天 2:30",
+     "overnight": null,
+     "url": "https://www.explorenicecotedazur.com/?p=6618",
+     "title": "Explore Nice Côte d'Azur：Parcazur Charles Ehrmann"
+    },
+    {
+     "name": "Parcazur Vauban",
+     "lat": 43.7078,
+     "lon": 7.28703,
+     "ride": "電車 1 號線到老城；往埃茲的公車也從 Vauban 發車",
+     "cost": "來回票 3.40 歐元含停車（2026）；5:00 到隔天 1:50",
+     "overnight": null,
+     "url": "https://www.explorenicecotedazur.com/service/parc-relais-parcazur-vauban/",
+     "title": "Explore Nice Côte d'Azur：Parcazur Vauban"
+    }
+   ],
+   "ticket": "單程 1.70、日票 7 歐元，票卡另收 2 歐元（2026 年）。站上售票機收銀行卡、Apple Pay 與硬幣，不收紙鈔",
+   "ticketUrl": "https://www.bestofniceblog.com/transport-in-nice/tramway/",
+   "last": "終點站末班：1 號線 0:45、週五六 1:35；2 號線平日 23:10",
+   "lastUrl": "https://mapa-metro.com/fr/france/nice/nice-tramway-plan.htm",
+   "trips": [
+    {
+     "to": "摩納哥 Monaco",
+     "by": "Nice-Ville 站搭 TER 約 23 分鐘",
+     "url": "https://www.thetrainline.com/train-times/nice-to-monaco-monte-carlo"
+    },
+    {
+     "to": "埃茲 Èze",
+     "by": "Vauban 搭 82 或 602 路公車約 30 分鐘",
+     "url": "https://www.bestofniceblog.com/transport-in-nice/buses-in-nice/bus-from-nice-to-eze/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Explore Nice Côte d'Azur：Bus et tram",
+     "url": "https://www.explorenicecotedazur.com/pratique/se-deplacer/bus-et-tram/"
+    },
+    {
+     "title": "Mapa Metro：Tramway de Nice 2026",
+     "url": "https://mapa-metro.com/fr/france/nice/nice-tramway-plan.htm"
+    },
+    {
+     "title": "Best of Nice Blog：Tramway 2026",
+     "url": "https://www.bestofniceblog.com/transport-in-nice/tramway/"
+    },
+    {
+     "title": "Best of Nice Blog：Bus from Nice to Eze",
+     "url": "https://www.bestofniceblog.com/transport-in-nice/buses-in-nice/bus-from-nice-to-eze/"
+    },
+    {
+     "title": "Explore Nice Côte d'Azur：Parcazur Henri Sappia",
+     "url": "https://www.explorenicecotedazur.com/service/parc-relais-parcazur-henri-sappia/"
+    },
+    {
+     "title": "Explore Nice Côte d'Azur：Parcazur Charles Ehrmann",
+     "url": "https://www.explorenicecotedazur.com/?p=6618"
+    },
+    {
+     "title": "Explore Nice Côte d'Azur：Parcazur Vauban",
+     "url": "https://www.explorenicecotedazur.com/service/parc-relais-parcazur-vauban/"
+    }
+   ]
+  },
+  "strasbourg": {
+   "verdict": "停 P+R 搭電車：一張 4.20 歐元的停車票，全車最多 7 人當天都能搭車。",
+   "park": [
+    {
+     "name": "P+R Elsau",
+     "lat": 48.5684,
+     "lon": 7.73031,
+     "ride": "A35 旁；電車 B 線 11 分鐘到市中心",
+     "cost": "小客車日票 4.20、24 小時 7.20 歐元，含車票（2026）",
+     "overnight": true,
+     "tall": "超過 1.9 公尺只能停這裡；露營車不可過夜",
+     "url": "https://www.cts-strasbourg.eu/en/know-us/our-network/parkings/Park-and-ride/index.html",
+     "title": "CTS：Park and ride"
+    },
+    {
+     "name": "P+R Baggersee",
+     "lat": 48.54497,
+     "lon": 7.73792,
+     "near": true,
+     "ride": "A35 南邊來順路；電車 A、E 線 15 分鐘到市中心",
+     "cost": "日票 4.20、24 小時 7.20 歐元，含車票（2026）",
+     "overnight": true,
+     "tall": "限高 1.9 公尺",
+     "url": "https://noel.strasbourg.eu/de/lieu/-/entity/sig/1376_DEP_2/parking-baggersee",
+     "title": "Strasbourg：Parking Baggersee"
+    },
+    {
+     "name": "P+R Hoenheim Gare",
+     "lat": 48.62811,
+     "lon": 7.75861,
+     "near": true,
+     "ride": "從北邊來；電車 B 線 20 分鐘到市中心",
+     "cost": "日票 4.20、24 小時 7.20 歐元，含車票（2026）",
+     "overnight": true,
+     "tall": "限高 1.9 公尺",
+     "url": "https://www.strasbourg.eu/lieu/-/entity/id/687098",
+     "title": "Strasbourg：Parking Hoenheim gare"
+    }
+   ],
+   "ticket": "P+R 票機收銀行卡與現金，日票效期 4:30 到隔天 2:00。露營車只能停 Elsau，3 公尺以下首日 9.80、以上 22 歐元",
+   "ticketUrl": "https://www.cts-strasbourg.eu/en/know-us/our-network/parkings/Park-and-ride/index.html",
+   "trips": [
+    {
+     "to": "科爾馬 Colmar",
+     "by": "TER 直達 32 分鐘，白天每半小時一班",
+     "url": "https://www.ter.sncf.com/grand-est/trajet-strasbourg-colmar"
+    }
+   ],
+   "sources": [
+    {
+     "title": "CTS：Park and ride",
+     "url": "https://www.cts-strasbourg.eu/en/know-us/our-network/parkings/Park-and-ride/index.html"
+    },
+    {
+     "title": "CTS：P+R motorhome ticket",
+     "url": "https://www.cts-strasbourg.eu/en/buy/our-tickets/occasional-tickets/pr-motorhome/index.html"
+    },
+    {
+     "title": "Strasbourg：Stationnement visiteur",
+     "url": "https://www.strasbourg.eu/fr/stationnement-visiteur"
+    },
+    {
+     "title": "TER Grand Est：Strasbourg–Colmar",
+     "url": "https://www.ter.sncf.com/grand-est/trajet-strasbourg-colmar"
+    },
+    {
+     "title": "Strasbourg：Parking Baggersee",
+     "url": "https://noel.strasbourg.eu/de/lieu/-/entity/sig/1376_DEP_2/parking-baggersee"
+    },
+    {
+     "title": "Strasbourg：Parking Hoenheim gare",
+     "url": "https://www.strasbourg.eu/lieu/-/entity/id/687098"
+    }
+   ]
+  },
+  "brussels": {
+   "verdict": "全區是低排放區：停外圍 P+R，搭地鐵來回就免停車費，不合規的舊車也能停。",
+   "park": [
+    {
+     "name": "P+R Ceria/Coovi",
+     "lat": 50.8159,
+     "lon": 4.2885,
+     "ride": "環城公路西南側；地鐵 5 號線約 20 分鐘到市中心",
+     "cost": "搭地鐵來回且 24 小時內免費，否則一天 15 歐元（2026）",
+     "overnight": true,
+     "tall": "限高 2.1 公尺",
+     "url": "https://parking.brussels/en/parkride-ceriacoovi",
+     "title": "parking.brussels：Park&Ride Ceria/Coovi"
+    },
+    {
+     "name": "P+R Crainhem/Kraainem",
+     "lat": 50.84889,
+     "lon": 4.45833,
+     "near": true,
+     "ride": "東側；地鐵 1 號線直達中央車站",
+     "cost": "搭地鐵來回且 24 小時內免費，否則一天 15 歐元（2026）",
+     "overnight": true,
+     "url": "https://parking.brussels/en/park-your-car/parkride",
+     "title": "parking.brussels：Park&Ride"
+    }
+   ],
+   "ticket": "P+R 要免費只認紙票或 MOBIB 卡，去回都要刷，刷銀行卡不算。平常刷銀行卡一趟 2.40、一日最多 8.50 歐元（2026 年）",
+   "ticketUrl": "https://www.stib-mivb.be/buy/your-bank-card-is-your-ticket",
+   "last": "約午夜收班；週五、六有 Noctis 夜間公車到 3:00",
+   "lastUrl": "https://www.stib-mivb.be/travel/other-mobility-solutions/noctis",
+   "trips": [
+    {
+     "to": "布魯日 Brugge",
+     "by": "火車直達約 1 小時，最快 53 分鐘",
+     "url": "https://www.thetrainline.com/train-times/brussels-to-bruges-brugge"
+    }
+   ],
+   "sources": [
+    {
+     "title": "parking.brussels：Park&Ride",
+     "url": "https://parking.brussels/en/park-your-car/parkride"
+    },
+    {
+     "title": "STIB-MIVB：Parking P+R",
+     "url": "https://www.stib-mivb.be/travel/other-mobility-solutions/parking-p-r"
+    },
+    {
+     "title": "STIB-MIVB：Your bank card is your ticket",
+     "url": "https://www.stib-mivb.be/buy/your-bank-card-is-your-ticket"
+    },
+    {
+     "title": "STIB-MIVB：Noctis",
+     "url": "https://www.stib-mivb.be/travel/other-mobility-solutions/noctis"
+    },
+    {
+     "title": "BX1：P+R Ceria（2026/9）",
+     "url": "https://bx1.be/?p=831404"
+    },
+    {
+     "title": "parking.brussels：Park&Ride Ceria/Coovi",
+     "url": "https://parking.brussels/en/parkride-ceriacoovi"
+    }
+   ]
+  },
+  "bruges": {
+   "verdict": "布魯日停火車站停車場、根特停 P+R，都不用開進管制的市中心。",
+   "park": [
+    {
+     "name": "Parking Centrum-Station（Brugge）",
+     "lat": 51.19762,
+     "lon": 3.21792,
+     "near": true,
+     "ride": "A1 站台搭 1、2 路公車到 't Zand 與鐘樓一帶",
+     "cost": "24 小時 7.10 歐元（2026），送最多 4 張來回公車票",
+     "overnight": true,
+     "tall": "限高 2.15 公尺",
+     "url": "https://interparking.be/en/parkings/bruges/station",
+     "title": "Interparking：Station Brugge"
+    },
+    {
+     "name": "Kampeerautoterrein Kanaaleiland（Brugge）",
+     "lat": 51.19569,
+     "lon": 3.22712,
+     "ride": "露營車專用；離市中心約 1 公里，步行可到",
+     "cost": "一晚 25 歐元，4–9 月 30 歐元（2026 年）",
+     "overnight": true,
+     "tall": "車長 10 公尺以內",
+     "url": "https://www.campercontact.com/en/belgium/flanders/bruges/239/kampeerautoterrein-kanaaleiland",
+     "title": "Campercontact：Kampeerautoterrein Kanaaleiland"
+    },
+    {
+     "name": "P+R Gentbrugge Arsenaal（Gent）",
+     "lat": 51.03201,
+     "lon": 3.75814,
+     "ride": "根特用；Schooldreef 站搭電車 T2 進市中心",
+     "cost": "免費，277 格，在低排放區外",
+     "overnight": null,
+     "tall": "限高 2.5 公尺",
+     "url": "https://stad.gent/nl/mobiliteit-openbare-werken/parkeren/park-and-ride-pr/pr-gentbrugge-arsenaal",
+     "title": "Stad Gent：P+R Gentbrugge Arsenaal"
+    }
+   ],
+   "ticket": "感應銀行卡一趟 3 歐元，60 分鐘內可轉乘；日票 9 歐元。布魯日 P+R Waggelwater、Coiseau 免費停，來回公車 1 歐元",
+   "ticketUrl": "https://www.delijn.be/en/content/contactloos-betalen/",
+   "trips": [
+    {
+     "to": "布魯日與根特之間 Brugge–Gent",
+     "by": "火車直達約 25 分鐘，班次密",
+     "url": "https://www.thetrainline.com/train-times/bruges-brugge-to-ghent"
+    }
+   ],
+   "sources": [
+    {
+     "title": "De Lijn：Free from P+R Centrum Station",
+     "url": "https://www.delijn.be/en/nieuws/brugge-p-r-gratis-tickets/"
+    },
+    {
+     "title": "De Lijn：Contactless payment",
+     "url": "https://www.delijn.be/en/content/contactloos-betalen/"
+    },
+    {
+     "title": "De Lijn：Fares",
+     "url": "https://www.delijn.be/en/content/vervoerbewijzen/tarieven/"
+    },
+    {
+     "title": "VRT NWS：Brugge nieuw parkeerplan（2026/10）",
+     "url": "https://www.vrt.be/vrtnws/nl/2026/10/20/brugge-nieuw-parkeerplan/"
+    },
+    {
+     "title": "Visit Gent：P+R car parks",
+     "url": "https://visit.gent.be/en/good-know/practical-information/how-reach-ghent/ghent-car/pr-car-parks"
+    },
+    {
+     "title": "Interparking：Station Brugge",
+     "url": "https://interparking.be/en/parkings/bruges/station"
+    },
+    {
+     "title": "Campercontact：Kampeerautoterrein Kanaaleiland",
+     "url": "https://www.campercontact.com/en/belgium/flanders/bruges/239/kampeerautoterrein-kanaaleiland"
+    },
+    {
+     "title": "Stad Gent：P+R Gentbrugge Arsenaal",
+     "url": "https://stad.gent/nl/mobiliteit-openbare-werken/parkeren/park-and-ride-pr/pr-gentbrugge-arsenaal"
+    }
+   ]
+  },
+  "amsterdam": {
+   "verdict": "停外圍 P+R；要搭 GVB 進市中心、回程在那裡刷卡，才有一天 6 歐元的優惠價。",
+   "park": [
+    {
+     "name": "P+R Zeeburg I／II",
+     "lat": 52.372,
+     "lon": 4.9617,
+     "near": true,
+     "ride": "A10 出口 S114；電車 26 線到中央車站",
+     "cost": "平日 10 點後與週末一天 6，10 點前 13 歐元（2026）",
+     "overnight": true,
+     "tall": "露營車限 II 區、2.25 公尺，不可睡車上",
+     "url": "https://www.centrumparkeren.nl/amsterdam/pr/zeeburg",
+     "title": "Centrumparkeren：P+R Zeeburg"
+    },
+    {
+     "name": "P+R Johan Cruijff ArenA",
+     "lat": 52.31417,
+     "lon": 4.94194,
+     "near": true,
+     "ride": "較常有空位；地鐵 54 線約 15 分鐘到中央車站",
+     "cost": "平日 10 點後與週末一天 6，10 點前 13 歐元（2026）",
+     "overnight": true,
+     "tall": "限高 2.25 公尺；大型活動日不適用",
+     "url": "https://www.amsterdam.nl/pr-p1-arena",
+     "title": "Gemeente Amsterdam：P+R P1 ArenA"
+    },
+    {
+     "name": "P+R Noord",
+     "lat": 52.40167,
+     "lon": 4.93222,
+     "near": true,
+     "ride": "A10 出口 S116；地鐵 52 線到中央車站，收班後進不去",
+     "cost": "平日 10 點後與週末一天 6，10 點前 13 歐元（2026）",
+     "overnight": true,
+     "url": "https://www.iamsterdam.com/en/travel-stay/getting-around/park-and-ride",
+     "title": "I amsterdam：Park and Ride"
+    }
+   ],
+   "ticket": "停車後 1 小時內買 P+R 來回票，1–2 人 6、4 人 8.50 歐元（2026 年）。平常刷銀行卡一日最多扣約 10.50 歐元",
+   "ticketUrl": "https://www.iamsterdam.com/en/travel-stay/getting-around/park-and-ride",
+   "last": "約 0:30 收班，之後是夜間公車，P+R 票不能搭",
+   "lastUrl": "https://www.amsterdamtips.com/gvb-tickets-amsterdam",
+   "trips": [
+    {
+     "to": "風車村 Zaanse Schans",
+     "by": "火車約 15 分鐘到 Zaandijk，再走 15 分鐘",
+     "url": "https://www.dezaanseschans.nl/en/?p=1714"
+    }
+   ],
+   "sources": [
+    {
+     "title": "I amsterdam：Park and Ride",
+     "url": "https://www.iamsterdam.com/en/travel-stay/getting-around/park-and-ride"
+    },
+    {
+     "title": "Gemeente Amsterdam：P+R met een motor of camper",
+     "url": "https://www.amsterdam.nl/parkeren/parkeren-reizen/parkeren-motor-camper/"
+    },
+    {
+     "title": "Gemeente Amsterdam：P+R P1 ArenA",
+     "url": "https://www.amsterdam.nl/pr-p1-arena"
+    },
+    {
+     "title": "Amsterdam Tips：GVB tickets",
+     "url": "https://www.amsterdamtips.com/gvb-tickets-amsterdam"
+    },
+    {
+     "title": "De Zaanse Schans：How to get there",
+     "url": "https://www.dezaanseschans.nl/en/?p=1714"
+    },
+    {
+     "title": "Centrumparkeren：P+R Zeeburg",
+     "url": "https://www.centrumparkeren.nl/amsterdam/pr/zeeburg"
+    }
+   ]
+  },
+  "london": {
+   "verdict": "停郊區地鐵站再進城，不用付壅塞費；大倫敦境內仍算 ULEZ，Epping 在界外。",
+   "park": [
+    {
+     "name": "Stanmore Station Car Park",
+     "lat": 51.61913,
+     "lon": -0.30145,
+     "ride": "M1 南端附近；Jubilee 線直達 Baker Street、Westminster",
+     "cost": "平日 12、週末 11 英鎊（2026 年）；最多停 7 天",
+     "overnight": true,
+     "tall": "不限高",
+     "url": "https://www.sabaparking.co.uk/en/car-park/stanmore-station-car-park-tfl",
+     "title": "Saba：Stanmore Station Car Park (TfL)"
+    },
+    {
+     "name": "Hillingdon Station Car Park",
+     "lat": 51.55358,
+     "lon": -0.44915,
+     "ride": "M40／A40 進城旁；Metropolitan、Piccadilly 線",
+     "cost": "平日 10、週末 7.40 英鎊（2026 年）；最多停 7 天",
+     "overnight": true,
+     "tall": "不限高",
+     "url": "https://www.sabaparking.co.uk/en/car-park/hillingdon-station-car-park-tfl",
+     "title": "Saba：Hillingdon Station Car Park (TfL)"
+    },
+    {
+     "name": "Epping Station Car Park",
+     "lat": 51.69403,
+     "lon": 0.114,
+     "ride": "M25／M11 旁，在 ULEZ 外；Central 線直達市中心",
+     "cost": "平日 13、週末 10 英鎊（2026 年）；最多停 7 天",
+     "overnight": true,
+     "tall": "限高 2 公尺",
+     "url": "https://www.sabaparking.co.uk/en/car-park/epping-station-car-park-tfl",
+     "title": "Saba：Epping Station Car Park (TfL)"
+    }
+   ],
+   "ticket": "每人刷一張感應銀行卡。一日上限 1–5 區 15.30、1–6 區 16.30 英鎊（2026 年）。停車費不收現金",
+   "ticketUrl": "https://metro-londres.es/en/london-fare-zones/",
+   "last": "週五、六 Jubilee、Central 等 5 線部分路段通宵行駛",
+   "lastUrl": "https://visitlondon.com/traveller-information/getting-around-london/night-tube",
+   "trips": [
+    {
+     "to": "漢普頓宮 Hampton Court",
+     "by": "Waterloo 站搭火車直達約 35 分鐘",
+     "url": "https://www.raileurope.com/en-gb/destinations/london-hampton-court-train"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Saba：TfL car parks",
+     "url": "https://www.sabaparking.co.uk/tfl"
+    },
+    {
+     "title": "Visit London：Night Tube",
+     "url": "https://visitlondon.com/traveller-information/getting-around-london/night-tube"
+    },
+    {
+     "title": "London fare zones 2026",
+     "url": "https://metro-londres.es/en/london-fare-zones/"
+    },
+    {
+     "title": "Rail Europe：London–Hampton Court",
+     "url": "https://www.raileurope.com/en-gb/destinations/london-hampton-court-train"
+    },
+    {
+     "title": "Saba：Stanmore Station Car Park (TfL)",
+     "url": "https://www.sabaparking.co.uk/en/car-park/stanmore-station-car-park-tfl"
+    },
+    {
+     "title": "Saba：Hillingdon Station Car Park (TfL)",
+     "url": "https://www.sabaparking.co.uk/en/car-park/hillingdon-station-car-park-tfl"
+    },
+    {
+     "title": "Saba：Epping Station Car Park (TfL)",
+     "url": "https://www.sabaparking.co.uk/en/car-park/epping-station-car-park-tfl"
+    }
+   ]
+  },
+  "edinburgh": {
+   "verdict": "停外環免費 P+R 換電車或公車；過夜停 Hermiston，露營車都停不了。",
+   "park": [
+    {
+     "name": "Ingliston Park & Ride",
+     "lat": 55.93908,
+     "lon": -3.3561,
+     "ride": "機場旁 A8；電車約 30 分鐘到 Princes Street",
+     "cost": "免費；4:00 到隔天 2:00，過夜會被拖吊",
+     "overnight": false,
+     "tall": "不收露營車",
+     "url": "https://www.edinburgh.gov.uk/directory-record/1114132/ingliston-park-and-ride",
+     "title": "City of Edinburgh Council：Ingliston"
+    },
+    {
+     "name": "Hermiston Park & Ride",
+     "lat": 55.91698,
+     "lon": -3.31438,
+     "ride": "A71 進城；25、34、35 路公車約 30 分鐘到市中心",
+     "cost": "免費，最多可停 3 晚",
+     "overnight": true,
+     "tall": "限高 1.9 公尺，不收露營車",
+     "url": "https://www.edinburgh.gov.uk/directory-record/1114131/hermiston-park-and-ride",
+     "title": "City of Edinburgh Council：Hermiston"
+    },
+    {
+     "name": "Sheriffhall Park & Ride",
+     "lat": 55.90533,
+     "lon": -3.09913,
+     "ride": "A720 南側；33、X33、48 路公車到市中心",
+     "cost": "免費，可停過夜",
+     "overnight": true,
+     "tall": "限高 1.9 公尺",
+     "url": "https://www.edinburgh.gov.uk/directory-record/1114134/sheriffhall-park-and-ride",
+     "title": "City of Edinburgh Council：Sheriffhall"
+    }
+   ],
+   "ticket": "電車市區單程 2.40、日票 6 英鎊；感應銀行卡一日上限 5.70 英鎊（2026 年）。Ingliston 站算市區，機場站另計",
+   "ticketUrl": "https://edinburghtrams.com/news/changes-tram-fares-2026",
+   "last": "往 Ingliston 末班電車 0:19 自 Princes Street 開",
+   "lastUrl": "https://edinburghtrams.com/plan-journey/timetables",
+   "trips": [
+    {
+     "to": "格拉斯哥 Glasgow",
+     "by": "Waverley 站火車直達，一天最多 103 班",
+     "url": "https://www.scotrail.co.uk/train-times/edinburgh-waverley-to-glasgow-queen-street"
+    }
+   ],
+   "sources": [
+    {
+     "title": "City of Edinburgh Council：Park and ride",
+     "url": "https://www.edinburgh.gov.uk/parkandride"
+    },
+    {
+     "title": "Edinburgh Trams：Fares 2026",
+     "url": "https://edinburghtrams.com/news/changes-tram-fares-2026"
+    },
+    {
+     "title": "Edinburgh Trams：Timetables",
+     "url": "https://edinburghtrams.com/plan-journey/timetables"
+    },
+    {
+     "title": "Lothian Buses：Park and Ride",
+     "url": "https://www.lothianbuses.com/park-and-ride"
+    },
+    {
+     "title": "ScotRail：Edinburgh–Glasgow",
+     "url": "https://www.scotrail.co.uk/train-times/edinburgh-waverley-to-glasgow-queen-street"
+    },
+    {
+     "title": "City of Edinburgh Council：Ingliston",
+     "url": "https://www.edinburgh.gov.uk/directory-record/1114132/ingliston-park-and-ride"
+    },
+    {
+     "title": "City of Edinburgh Council：Hermiston",
+     "url": "https://www.edinburgh.gov.uk/directory-record/1114131/hermiston-park-and-ride"
+    },
+    {
+     "title": "City of Edinburgh Council：Sheriffhall",
+     "url": "https://www.edinburgh.gov.uk/directory-record/1114134/sheriffhall-park-and-ride"
+    }
+   ]
+  },
+  "york": {
+   "verdict": "停外環 Park & Ride 搭公車進城；六處都不准過夜，露營車過夜要另訂營地。",
+   "park": [
+    {
+     "name": "Askham Bar Park & Ride",
+     "lat": 53.93803,
+     "lon": -1.10717,
+     "ride": "A64 從利茲來順路；3 路公車進市中心",
+     "cost": "停車免費，只付公車來回 4 英鎊（2026 年）",
+     "overnight": false,
+     "tall": "超過 2.1 公尺按鈴開門；大車 10 格",
+     "url": "https://www.itravelyork.info/park-ride/askham-bar-1",
+     "title": "iTravelYork：Askham Bar"
+    },
+    {
+     "name": "Grimston Bar Park & Ride",
+     "lat": 53.95169,
+     "lon": -1.04224,
+     "ride": "A64 東側；8 路公車進市中心",
+     "cost": "停車免費，只付公車來回 4 英鎊（2026 年）",
+     "overnight": false,
+     "tall": "超過 2.1 公尺按鈴開門；大車 20 格",
+     "url": "https://www.itravelyork.info/park-ride/grimston-bar-1",
+     "title": "iTravelYork：Grimston Bar"
+    },
+    {
+     "name": "Rawcliffe Bar Park & Ride",
+     "lat": 53.98547,
+     "lon": -1.11391,
+     "ride": "A19 從北邊來；2、2A 路公車進市中心",
+     "cost": "停車免費，只付公車來回 4 英鎊（2026 年）",
+     "overnight": false,
+     "tall": "超過 2.1 公尺按鈴開門；大車 11 格",
+     "url": "https://www.itravelyork.info/park-ride/rawcliffe-bar-1",
+     "title": "iTravelYork：Rawcliffe Bar"
+    }
+   ],
+   "ticket": "來回票 4 英鎊，跟司機或用 First Bus app 買，可帶 3 名 16 歲以下免費。5 人團體日票 13 英鎊，平日 9 點後可用",
+   "ticketUrl": "https://www.itravelyork.info/park-ride/fares-passes-3",
+   "last": "末班約 22:30 自市中心開，關門後沒開走會罰款",
+   "lastUrl": "https://www.itravelyork.info/park-ride",
+   "trips": [
+    {
+     "to": "德倫 Durham",
+     "by": "火車直達約 45–55 分鐘",
+     "url": "https://www.thetrainline.com/train-times/york-to-durham"
+    }
+   ],
+   "sources": [
+    {
+     "title": "iTravelYork：Park & Ride",
+     "url": "https://www.itravelyork.info/park-ride"
+    },
+    {
+     "title": "iTravelYork：Fares and passes",
+     "url": "https://www.itravelyork.info/park-ride/fares-passes-3"
+    },
+    {
+     "title": "City of York Council：Motorhome parking",
+     "url": "https://www.york.gov.uk/MotorhomeParking"
+    },
+    {
+     "title": "iTravelYork：Askham Bar",
+     "url": "https://www.itravelyork.info/park-ride/askham-bar-1"
+    },
+    {
+     "title": "iTravelYork：Grimston Bar",
+     "url": "https://www.itravelyork.info/park-ride/grimston-bar-1"
+    },
+    {
+     "title": "iTravelYork：Rawcliffe Bar",
+     "url": "https://www.itravelyork.info/park-ride/rawcliffe-bar-1"
+    }
+   ]
+  },
+  "bath": {
+   "verdict": "停山上的 Park & Ride 搭公車進城；三處都能停過夜，露營車停 Lansdown。",
+   "park": [
+    {
+     "name": "Lansdown Park & Ride",
+     "lat": 51.41113,
+     "lon": -2.38723,
+     "ride": "M4 來順路；31 路公車每 15 分鐘到 Milsom Street",
+     "cost": "當天搭公車來回免費，否則 24 小時 4 英鎊（2026 年）",
+     "overnight": true,
+     "tall": "不限高",
+     "url": "https://travelwest.info/park-ride/bath/lansdown",
+     "title": "Travelwest：Lansdown Park & Ride"
+    },
+    {
+     "name": "Odd Down Park & Ride",
+     "lat": 51.35146,
+     "lon": -2.38483,
+     "ride": "南側 A367；41 路公車約 10 分鐘到 SouthGate",
+     "cost": "當天搭公車來回免費，否則 24 小時 4 英鎊（2026 年）",
+     "overnight": true,
+     "tall": "限高 2.2 公尺",
+     "url": "https://travelwest.info/park-ride/bath/odd-down",
+     "title": "Travelwest：Odd Down Park & Ride"
+    },
+    {
+     "name": "Newbridge Park & Ride",
+     "lat": 51.39044,
+     "lon": -2.4045,
+     "ride": "西側 A4 從布里斯托來；21 路到 Westgate Buildings",
+     "cost": "當天搭公車來回免費，否則 24 小時 4 英鎊（2026 年）",
+     "overnight": true,
+     "tall": "限高 2 公尺",
+     "url": "https://travelwest.info/park-ride/bath/newbridge",
+     "title": "Travelwest：Newbridge Park & Ride"
+    }
+   ],
+   "ticket": "來回票 4 英鎊（2026 年）；平日 9:30 後兩人同行 6 英鎊，5 人團體日票 13 英鎊。上車付現或刷感應銀行卡",
+   "ticketUrl": "https://travelwest.info/park-ride/bath/lansdown",
+   "last": "市中心末班週一至六 23:30，週日只到 18:00",
+   "lastUrl": "https://travelwest.info/park-ride/bath/lansdown",
+   "trips": [
+    {
+     "to": "布里斯托 Bristol",
+     "by": "Bath Spa 站火車約 11–18 分鐘，班次密",
+     "url": "https://www.gwr.com/stations-and-destinations/popular-routes/bristol-to-bath"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Travelwest：Lansdown Park & Ride",
+     "url": "https://travelwest.info/park-ride/bath/lansdown"
+    },
+    {
+     "title": "Travelwest：Park & Ride fares",
+     "url": "https://travelwest.info/tickets-travelcards/park-ride-fares/"
+    },
+    {
+     "title": "GWR：Bristol to Bath",
+     "url": "https://www.gwr.com/stations-and-destinations/popular-routes/bristol-to-bath"
+    },
+    {
+     "title": "Travelwest：Odd Down Park & Ride",
+     "url": "https://travelwest.info/park-ride/bath/odd-down"
+    },
+    {
+     "title": "Travelwest：Newbridge Park & Ride",
+     "url": "https://travelwest.info/park-ride/bath/newbridge"
+    }
+   ]
+  },
+  "berlin": {
+   "verdict": "市中心是環保區，沒貼綠標不能進；把車停外圍 S-Bahn 站的免費 P+R。",
+   "park": [
+    {
+     "name": "P+R Pankow-Heinersdorf",
+     "lat": 52.58026,
+     "lon": 13.43022,
+     "ride": "S2、S8 轉 U2，到 Alexanderplatz 約 18 分",
+     "cost": "免費（2024 年調查），407 格",
+     "overnight": null,
+     "url": "https://www.berlin.de/sen/uvk/_assets/verkehr/verkehrsplanung/strassen-und-kfz-verkehr/parkraumbewirtschaftung/park-ride/pundr-berlin_uebersichtstabelle_standortsteckbriefe.pdf",
+     "title": "Park+Ride in Berlin：Übersichtstabelle（柏林市府，2024 年調查）"
+    },
+    {
+     "name": "P+R Altglienicke",
+     "lat": 52.40506,
+     "lon": 13.55634,
+     "ride": "S9 直達 Alexanderplatz，約 30 分",
+     "cost": "免費（2024 年調查），271 格",
+     "overnight": null,
+     "url": "https://www.berlin.de/sen/uvk/_assets/verkehr/verkehrsplanung/strassen-und-kfz-verkehr/parkraumbewirtschaftung/park-ride/pundr-berlin_uebersichtstabelle_standortsteckbriefe.pdf",
+     "title": "Park+Ride in Berlin：Übersichtstabelle（柏林市府，2024 年調查）"
+    },
+    {
+     "name": "P+R Springpfuhl",
+     "lat": 52.52735,
+     "lon": 13.53774,
+     "ride": "S7 直達 Alexanderplatz，約 18 分",
+     "cost": "免費（2024 年調查），410 格，調查時約 85% 滿",
+     "overnight": null,
+     "url": "https://www.berlin.de/sen/uvk/_assets/verkehr/verkehrsplanung/strassen-und-kfz-verkehr/parkraumbewirtschaftung/park-ride/pundr-berlin_uebersichtstabelle_standortsteckbriefe.pdf",
+     "title": "Park+Ride in Berlin：Übersichtstabelle（柏林市府，2024 年調查）"
+    }
+   ],
+   "ticket": "24 小時票 AB 區 11.50 歐元、五人內團體票 36 歐元（2027 年）；較新的售票機可刷卡，公車不收現金",
+   "ticketUrl": "https://www.vbb.de/news/neue-fahrpreise-im-vbb-zum-1-januar-2027/",
+   "last": "平日約 1:00–1:30 收班，之後有夜間公車；週五、週六整夜行駛",
+   "lastUrl": "https://www.berlin.de/en/public-transportation/1859225-2913840-night-buses-public-transport-at-night.en.html",
+   "sources": [
+    {
+     "title": "Park and Ride（柏林市府）",
+     "url": "https://www.berlin.de/sen/uvk/mobilitaet-und-verkehr/verkehrsplanung/strassen-und-kfz-verkehr/parkraumbewirtschaftung/park-ride/"
+    },
+    {
+     "title": "Park+Ride in Berlin：Übersichtstabelle（柏林市府，2024 年調查）",
+     "url": "https://www.berlin.de/sen/uvk/_assets/verkehr/verkehrsplanung/strassen-und-kfz-verkehr/parkraumbewirtschaftung/park-ride/pundr-berlin_uebersichtstabelle_standortsteckbriefe.pdf"
+    },
+    {
+     "title": "Neue Fahrpreise im VBB zum 1. Januar 2027",
+     "url": "https://www.vbb.de/news/neue-fahrpreise-im-vbb-zum-1-januar-2027/"
+    },
+    {
+     "title": "BVG Preise 2027（PDF）",
+     "url": "https://www.bvg.de/dam/jcr:222a1091-b48d-4efe-abdc-f86b21bcff43/preise-2027.pdf"
+    },
+    {
+     "title": "Public transport at night（berlin.de）",
+     "url": "https://www.berlin.de/en/public-transportation/1859225-2913840-night-buses-public-transport-at-night.en.html"
+    },
+    {
+     "title": "Contactless payments at BVG（berlin.de）",
+     "url": "https://www.berlin.de/en/news/10700648-5559700-contactless-payments-bvg-plans-to-introd.en.html"
+    },
+    {
+     "title": "VBB 行程查詢 API（車程）",
+     "url": "https://v6.vbb.transport.rest/"
+    }
+   ]
+  },
+  "munich": {
+   "verdict": "市區限綠標、管制舊柴油車；停外圍 P+R 一天 1.50 歐元，搭 U-Bahn 進城。",
+   "park": [
+    {
+     "name": "P+R Fröttmaning",
+     "lat": 48.21194,
+     "lon": 11.61667,
+     "near": true,
+     "ride": "U6 直達市中心，約 18 分",
+     "cost": "有搭車首 24 小時 1.50、沒搭車 10 歐元；之後每天 4 歐元，停 3 樓以上",
+     "overnight": true,
+     "tall": "限高 2.0 公尺，不可在車上過夜",
+     "url": "https://www.parkundride.de/froettmaning",
+     "title": "P+R Parkhaus Fröttmaning（P+R Park & Ride GmbH）"
+    },
+    {
+     "name": "P+R Messestadt Ost",
+     "lat": 48.13333,
+     "lon": 11.70389,
+     "near": true,
+     "ride": "U2 直達市中心，約 20 分",
+     "cost": "有搭車首 24 小時 1.50、沒搭車 21 歐元；之後每天 4 歐元。大型展覽期間常滿",
+     "overnight": true,
+     "tall": "限高 2.0 公尺，不可在車上過夜",
+     "url": "https://www.parkundride.de/messestadt-ost",
+     "title": "P+R Parkhaus Messestadt Ost（P+R Park & Ride GmbH）"
+    }
+   ],
+   "ticket": "M 區單人日票 10.80 歐元（2027 年）；MVVswipe App 上下車滑動計費，一天以日票價封頂",
+   "ticketUrl": "https://www.mvv-muenchen.de/mvv-im-ueberblick/die-gesellschaft/presse/pressemeldung/neue-fahrpreise-im-mvv-zum-01012027/",
+   "last": "平日約開到 1:00；週五、週六與假日前夕整夜每 30 分一班",
+   "lastUrl": "https://www.muenchen.de/verkehr/fahrplaene-fahrkarten/nachtlinien-muenchen-u-bahn-wochenende",
+   "sources": [
+    {
+     "title": "P+R Parkhaus Fröttmaning",
+     "url": "https://www.parkundride.de/froettmaning"
+    },
+    {
+     "title": "P+R Parkhaus Messestadt Ost",
+     "url": "https://www.parkundride.de/messestadt-ost"
+    },
+    {
+     "title": "Langzeitparken（可停超過 24 小時的 P+R）",
+     "url": "https://www.parkundride.de/weitere-angebote/langzeitparken"
+    },
+    {
+     "title": "Neue Fahrpreise im MVV zum 01.01.2027",
+     "url": "https://www.mvv-muenchen.de/mvv-im-ueberblick/die-gesellschaft/presse/pressemeldung/neue-fahrpreise-im-mvv-zum-01012027/"
+    },
+    {
+     "title": "MVVswipe",
+     "url": "https://www.mvv-muenchen.de/tickets-abos-preise/mvvswipe/"
+    },
+    {
+     "title": "Nachtlinien München（muenchen.de）",
+     "url": "https://www.muenchen.de/verkehr/fahrplaene-fahrkarten/nachtlinien-muenchen-u-bahn-wochenende"
+    }
+   ]
+  },
+  "hamburg": {
+   "verdict": "停 P+R 24 小時 2.50 歐元，再搭地鐵或 S-Bahn 進城；露營車、拖車不能停。",
+   "park": [
+    {
+     "name": "P+R Veddel",
+     "lat": 53.52028,
+     "lon": 10.01296,
+     "ride": "S3、S5 到漢堡中央車站（Hbf）7 分",
+     "cost": "24 小時 2.50 歐元，多日票每天 5 歐元（2027 年），須轉乘 hvv",
+     "overnight": true,
+     "tall": "禁露營車；停車樓多限高 1.9–2.0 公尺",
+     "url": "https://www.pr.hamburg/anlagen/veddel-1/",
+     "title": "P+R Veddel（P+R-Betriebsgesellschaft Hamburg）"
+    },
+    {
+     "name": "P+R Harburg",
+     "lat": 53.45623,
+     "lon": 9.99343,
+     "ride": "S3、S5 到漢堡中央車站（Hbf）15 分",
+     "cost": "24 小時 2.50 歐元，多日票每天 5 歐元（2027 年），須轉乘 hvv",
+     "overnight": true,
+     "tall": "禁露營車；停車樓多限高 1.9–2.0 公尺",
+     "url": "https://www.pr.hamburg/anlagen/harburg-1/",
+     "title": "P+R Harburg（P+R-Betriebsgesellschaft Hamburg）"
+    },
+    {
+     "name": "P+R Horner Rennbahn",
+     "lat": 53.55424,
+     "lon": 10.08783,
+     "ride": "U2、U4 到漢堡中央車站（Hbf）9 分",
+     "cost": "24 小時 2.50 歐元，多日票每天 5 歐元（2027 年），須轉乘 hvv",
+     "overnight": true,
+     "tall": "禁露營車與拖車",
+     "url": "https://www.pr.hamburg/anlagen/horner-rennbahn/",
+     "title": "P+R Horner Rennbahn（P+R-Betriebsgesellschaft Hamburg）"
+    }
+   ],
+   "ticket": "AB 區日票 8.20 歐元，線上買 7.63 歐元（2026 年）；公車不收現金，用 hvv App 或預付卡",
+   "ticketUrl": "https://www.hvv.de/en/tickets/single-day-tickets",
+   "last": "週末與假日前夕整夜行駛；平日 S-Bahn 約到 0:30",
+   "lastUrl": "https://www.hvv.de/en/about-us/our-service-offer",
+   "sources": [
+    {
+     "title": "P+R Hamburg：Preise（2027 年起）",
+     "url": "https://www.pr.hamburg/preise/"
+    },
+    {
+     "title": "P+R Hamburg：Mehr-Tage-Karten",
+     "url": "https://www.pr.hamburg/preise/mehr-tage-karten/"
+    },
+    {
+     "title": "P+R Hamburg：FAQ",
+     "url": "https://www.pr.hamburg/faq/"
+    },
+    {
+     "title": "hvv：Single and day tickets",
+     "url": "https://www.hvv.de/en/tickets/single-day-tickets"
+    },
+    {
+     "title": "hvv：Our service offer",
+     "url": "https://www.hvv.de/en/about-us/our-service-offer"
+    },
+    {
+     "title": "ADAC Maps：Mobil in Hamburg",
+     "url": "https://maps.adac.de/ort/hamburg-hamburg/mobil-in-hamburg-oepnv-tickets-nahverkehr-anreise"
+    }
+   ]
+  },
+  "cologne": {
+   "verdict": "市區是環保區；停城西的 P+R，持車票免費，搭 1 號或 7 號電車進城。",
+   "park": [
+    {
+     "name": "P+R Weiden West",
+     "lat": 50.94064,
+     "lon": 6.81571,
+     "near": true,
+     "ride": "1 號電車到 Neumarkt 26 分",
+     "cost": "持有效車票免費，最多停 24 小時",
+     "overnight": true,
+     "tall": "限高 5 公尺；限 3.5 噸、不可帶拖車",
+     "url": "https://www.kvb.koeln/fahrtinfo/park_and_ride/index.html",
+     "title": "Park and Ride（KVB 科隆交通局）"
+    },
+    {
+     "name": "P+R Haus Vorst",
+     "lat": 50.91588,
+     "lon": 6.84766,
+     "near": true,
+     "ride": "7 號電車到 Neumarkt 23 分",
+     "cost": "持有效車票免費，最多停 24 小時",
+     "overnight": true,
+     "tall": "限高 1.9 公尺",
+     "url": "https://www.kvb.koeln/fahrtinfo/park_and_ride/index.html",
+     "title": "Park and Ride（KVB 科隆交通局）"
+    },
+    {
+     "name": "P+R Brück Mauspfad",
+     "lat": 50.94919,
+     "lon": 7.07915,
+     "near": true,
+     "ride": "1 號電車到 Neumarkt 20 分",
+     "cost": "持有效車票免費，最多停 24 小時",
+     "overnight": true,
+     "tall": "限高 2.0 公尺",
+     "url": "https://www.kvb.koeln/fahrtinfo/park_and_ride/index.html",
+     "title": "Park and Ride（KVB 科隆交通局）"
+    }
+   ],
+   "ticket": "24 小時票（1b 區）單人 9.60 歐元、五人內 19.20 歐元；手機開 kvb.koeln/ticket 購買，免下載 App",
+   "ticketUrl": "https://www.kvb.koeln/abos-und-tickets/preise.html",
+   "sources": [
+    {
+     "title": "KVB：Park and Ride",
+     "url": "https://www.kvb.koeln/fahrtinfo/park_and_ride/index.html"
+    },
+    {
+     "title": "KVB：FAQ Park and Ride",
+     "url": "https://www.kvb.koeln/fahrtinfo/park_and_ride/faqpr.html"
+    },
+    {
+     "title": "KVB：Preise",
+     "url": "https://www.kvb.koeln/abos-und-tickets/preise.html"
+    },
+    {
+     "title": "KVB Open Data：Haltestellen（車站位置）",
+     "url": "https://data.webservice-kvb.koeln/service/opendata/haltestellen/json"
+    }
+   ]
+  },
+  "vienna": {
+   "verdict": "市區路邊平日限停 2 小時；停 U-Bahn 站旁的 P+R，一天約 4.70 歐元。",
+   "park": [
+    {
+     "name": "Park + Ride Hütteldorf",
+     "lat": 48.19639,
+     "lon": 16.26389,
+     "near": true,
+     "ride": "U4 直達 Karlsplatz，17 分",
+     "cost": "一天 4.70 歐元，一週 23.50 歐元（2026 年）",
+     "overnight": true,
+     "tall": "限高 2.1 公尺",
+     "url": "https://www.bestinparking.com/en/at/garage/park-ride-hutteldorf",
+     "title": "Park + Ride Hütteldorf（Best in Parking）"
+    },
+    {
+     "name": "P+R Siebenhirten",
+     "lat": 48.12941,
+     "lon": 16.31048,
+     "ride": "U6 進城，Längenfeldgasse 轉 U4 到 Karlsplatz",
+     "cost": "一天 4.70 歐元，一週 23.50 歐元（2026 年）",
+     "overnight": true,
+     "tall": "限高 2.1 公尺",
+     "url": "https://www.wipark.at/standorte/23-bezirk/p-r-siebenhirten",
+     "title": "P+R Siebenhirten（WIPARK）"
+    }
+   ],
+   "ticket": "24 小時票紙本 10.20、數位 9.70 歐元（2026 年），2027 年起約漲 0.4 歐元；部分車站可刷卡買單程",
+   "ticketUrl": "https://wien.orf.at/stories/3376621/",
+   "last": "U-Bahn 約開到 24:00；週五、週六與假日前夕整夜，平日有夜間公車",
+   "lastUrl": "https://www.wien.info/de/reiseinfos/verkehr/betriebszeiten-341222",
+   "trips": [
+    {
+     "to": "布拉提斯拉瓦 Bratislava",
+     "by": "火車約 56 分，單程 12.30 歐元（2026 年）",
+     "url": "https://seat61.com/trains-and-routes/vienna-to-bratislava-by-train.htm"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Park & Ride（wien.info）",
+     "url": "https://wien.info/en/travel-info/to-and-around/park-ride-354906"
+    },
+    {
+     "title": "Park + Ride Hütteldorf（Best in Parking）",
+     "url": "https://www.bestinparking.com/en/at/garage/park-ride-hutteldorf"
+    },
+    {
+     "title": "P+R Siebenhirten（WIPARK）",
+     "url": "https://www.wipark.at/standorte/23-bezirk/p-r-siebenhirten"
+    },
+    {
+     "title": "Betriebszeiten（wien.info）",
+     "url": "https://www.wien.info/de/reiseinfos/verkehr/betriebszeiten-341222"
+    },
+    {
+     "title": "ORF Wien：2027 年票價調整",
+     "url": "https://wien.orf.at/stories/3376621/"
+    }
+   ]
+  },
+  "salzburg": {
+   "verdict": "別開進老城：夏季禁一日遊車輛，Neutor 隧道又封到 2027 年春，改停 P+R。",
+   "park": [
+    {
+     "name": "P+R Salzburg Süd（Alpensiedlung）",
+     "lat": 47.76975,
+     "lon": 13.07166,
+     "ride": "無軌電車 3、8 路到老城",
+     "cost": "套票 15 歐元（7、8 月 7.50）；只停車一天最多 6 歐元（2026）",
+     "overnight": true,
+     "tall": "限高 5.0 公尺",
+     "url": "https://www.salzburg.info/de/reiseinfos/anreise-verkehr/auto/park-ride/salzburg-sued",
+     "title": "P+R Salzburg Süd（salzburg.info）"
+    },
+    {
+     "name": "P+R Messe Salzburg",
+     "lat": 47.82362,
+     "lon": 13.02846,
+     "ride": "無軌電車與公車 1、8、11、17 路到市區",
+     "cost": "一日最多 21 歐元（2026 年）；禁止露營與過夜，露營車白天停 P1",
+     "overnight": false,
+     "tall": "停車樓限高 2.0、露天 4.0 公尺",
+     "url": "https://www.salzburg.info/de/reiseinfos/anreise-verkehr/auto/park-ride/messe-salzburg",
+     "title": "P+R Messe（salzburg.info）"
+    }
+   ],
+   "ticket": "P+R Süd 套票 15 歐元、7 與 8 月 7.50 歐元（2026 年），含停車與最多 5 人市區車票，到當天 24:00",
+   "ticketUrl": "https://www.salzburg.info/de/reiseinfos/anreise-verkehr/auto/park-ride/salzburg-sued",
+   "last": "回 P+R Süd 末班從市中心發：3 路 23:10、8 路 23:26",
+   "lastUrl": "https://www.salzburg.info/de/reiseinfos/anreise-verkehr/auto/park-ride/salzburg-sued",
+   "sources": [
+    {
+     "title": "Park & Ride Salzburg（salzburg.info）",
+     "url": "https://www.salzburg.info/de/reiseinfos/anreise-verkehr/auto/park-ride"
+    },
+    {
+     "title": "P+R Salzburg Süd",
+     "url": "https://www.salzburg.info/de/reiseinfos/anreise-verkehr/auto/park-ride/salzburg-sued"
+    },
+    {
+     "title": "P+R Messe",
+     "url": "https://www.salzburg.info/de/reiseinfos/anreise-verkehr/auto/park-ride/messe-salzburg"
+    },
+    {
+     "title": "Salzburg24：市區夏季禁車令未來幾年續辦",
+     "url": "https://www.salzburg24.at/news/salzburg/stadt/aller-kritik-zum-trotz-salzburger-innenstadt-sperre-auch-in-den-kommenden-jahren-art-332508"
+    }
+   ]
+  },
+  "zurich": {
+   "verdict": "不必開進市中心：停 A1 旁的 P+R Hardturm，17 路電車 16 分到總站。",
+   "park": [
+    {
+     "name": "P+R Hardturm",
+     "lat": 47.39346,
+     "lon": 8.50369,
+     "ride": "17 路電車到中央車站（HB）約 16 分",
+     "cost": "每小時 1.50 法郎，一日 28 法郎；24 小時開放",
+     "overnight": true,
+     "tall": "限高 2.2 公尺",
+     "url": "https://parking.ch/en/parkings/zuerich/p-und-r-hardturm-zuerich",
+     "title": "P und R Hardturm（parking.ch）"
+    },
+    {
+     "name": "P+Rail Dietikon",
+     "lat": 47.40579,
+     "lon": 8.40499,
+     "near": true,
+     "ride": "S11、S12、S19 到中央車站（HB）11–15 分",
+     "cost": "一日 8 法郎，91 格；售票機或 SBB App 付費",
+     "overnight": true,
+     "url": "https://www.sbb.ch/de/bahnhof-services/bahnhoefe/bahnhof-finden/bahnhof.3508.html",
+     "title": "Bahnhof Dietikon（SBB）"
+    }
+   ],
+   "ticket": "市區 1–2 區 24 小時票 9.60 法郎；用 App 簽到搭車，當日最多收 8.60 法郎（2027 年票價）",
+   "ticketUrl": "https://www.zvv.ch/content/dam/zvv/publikationen/info/tickets/tickets-und-preise-de.pdf",
+   "last": "平日約 0:15 收班；週末與假日有夜間網，不另加價",
+   "lastUrl": "https://www.zvv.ch/de/fahrplan-und-informationen/nachtnetz.html",
+   "trips": [
+    {
+     "to": "玉特利山 Uetliberg",
+     "by": "山上禁車，S10 從中央車站約 20 分",
+     "url": "https://www.utokulm.ch/anreise"
+    }
+   ],
+   "sources": [
+    {
+     "title": "P und R Hardturm（parking.ch）",
+     "url": "https://parking.ch/en/parkings/zuerich/p-und-r-hardturm-zuerich"
+    },
+    {
+     "title": "Bahnhof Dietikon（SBB）",
+     "url": "https://www.sbb.ch/de/bahnhof-services/bahnhoefe/bahnhof-finden/bahnhof.3508.html"
+    },
+    {
+     "title": "P+Rail 日票（SBB）",
+     "url": "https://www.sbb.ch/en/offers/park-and-rail-day-ticket"
+    },
+    {
+     "title": "Tickets und Preise（ZVV，2026-12-13 起）",
+     "url": "https://www.zvv.ch/content/dam/zvv/publikationen/info/tickets/tickets-und-preise-de.pdf"
+    },
+    {
+     "title": "ZVV-Verbundtarif 2027（蘇黎世州政府決議）",
+     "url": "https://www.zh.ch/bin/zhweb/publish/regierungsratsbeschluss-unterlagen./2026/979/RRB-2026-0979_ZVV-Verbundtarif_2027.pdf"
+    },
+    {
+     "title": "Nachtnetz（ZVV）",
+     "url": "https://www.zvv.ch/de/fahrplan-und-informationen/nachtnetz.html"
+    },
+    {
+     "title": "瑞士班次查詢 API（車程與末班）",
+     "url": "https://transport.opendata.ch/"
+    }
+   ]
+  },
+  "prague": {
+   "verdict": "市區路邊多是居民藍區；停地鐵站旁的 P+R，24 小時 50 克朗，再搭地鐵。",
+   "park": [
+    {
+     "name": "P+R Garáže Opatov",
+     "lat": 50.02613,
+     "lon": 14.50915,
+     "ride": "地鐵 C 線直達 Muzeum、Hlavní nádraží",
+     "cost": "首 24 小時 50 克朗，之後每小時 10 克朗（D1 側）",
+     "overnight": true,
+     "tall": "限高 2.0 公尺",
+     "url": "https://parking.praha.eu/en/parking-options-in-prague/pr-park-ride/garaze-opatov/",
+     "title": "P+R Garáže Opatov（parking.praha.eu）"
+    },
+    {
+     "name": "P+R Garáže Černý Most",
+     "lat": 50.1102,
+     "lon": 14.57941,
+     "ride": "地鐵 B 線直達 Náměstí Republiky、Můstek",
+     "cost": "首 24 小時 50 克朗，之後每小時 10 克朗（D10、D11 側）",
+     "overnight": true,
+     "tall": "限高 2.0 公尺",
+     "url": "https://parking.praha.eu/en/parking-options-in-prague/pr-park-ride/cerny-most/",
+     "title": "P+R Garáže Černý Most（parking.praha.eu）"
+    },
+    {
+     "name": "P+R Zličín 1",
+     "lat": 50.05456,
+     "lon": 14.28972,
+     "ride": "地鐵 B 線直達 Můstek、Náměstí Republiky",
+     "cost": "首 24 小時 50 克朗，之後每小時 10 克朗；只有 88 格（D5 側）",
+     "overnight": true,
+     "url": "https://parking.praha.eu/en/parking-options-in-prague/pr-park-ride/zlicin-1/",
+     "title": "P+R Zličín 1（parking.praha.eu）"
+    }
+   ],
+   "ticket": "24 小時票 140 克朗（PID Lítačka App）、紙本 150 克朗（2026 年）；路面電車上可感應刷卡買票",
+   "ticketUrl": "https://pid.cz/en/new-pid-tariff-from-1-january-2026-dont-pay-more-than-you-have-to/",
+   "last": "地鐵約 24:00 收班，0:30 起改夜間電車，每 20–30 分一班",
+   "lastUrl": "https://www.prague.eu/en/practical/transport/public-transport",
+   "sources": [
+    {
+     "title": "P+R (Park & Ride)（布拉格市停車網）",
+     "url": "https://parking.praha.eu/en/parking-options-in-prague/pr-park-ride/"
+    },
+    {
+     "title": "Tři nová parkoviště P+R：Opatov, Modřany a Uhříněves（PID）",
+     "url": "https://pid.cz/tri-nova-parkoviste-pr-opatov-modrany-a-uhrineves/"
+    },
+    {
+     "title": "New PID tariff from 1 January 2026",
+     "url": "https://pid.cz/en/new-pid-tariff-from-1-january-2026-dont-pay-more-than-you-have-to/"
+    },
+    {
+     "title": "Public transport（prague.eu）",
+     "url": "https://www.prague.eu/en/practical/transport/public-transport"
+    }
+   ]
+  },
+  "budapest": {
+   "verdict": "M1、M7 進城處就有 P+R，車停 Kelenföld 車站旁，搭地鐵 M4 進市中心。",
+   "park": [
+    {
+     "name": "Őrmező P1 P+R（Kelenföld）",
+     "lat": 47.465,
+     "lon": 19.02167,
+     "near": true,
+     "ride": "地鐵 M4 直達 Kálvin tér",
+     "cost": "6–22 點每次 500 福林，夜間每小時 300 福林",
+     "overnight": true,
+     "url": "https://www.budapestkozut.hu/parkolas/parkoloink/ormezo-p1/",
+     "title": "Őrmező P1（Budapest Közút）"
+    },
+    {
+     "name": "Örs vezér tere P+R",
+     "lat": 47.50278,
+     "lon": 19.13556,
+     "near": true,
+     "ride": "地鐵 M2 直達 Deák Ferenc tér",
+     "cost": "6–22 點每次 500 福林，夜間每小時 300 福林",
+     "overnight": true,
+     "url": "https://www.budapestkozut.hu/parkolas/parkoloink/ors-vezer-tere-pr/",
+     "title": "Örs vezér tere P+R（Budapest Közút）"
+    }
+   ],
+   "ticket": "24 小時票 2,750 福林；單程票可在地鐵驗票機直接刷信用卡（Pay&GO）",
+   "ticketUrl": "https://bkk.hu/en/tickets-and-passes/prices/?type=adult",
+   "last": "M2、M3、M4 市中心末班：平日約 0:00，週五、週六約 1:00",
+   "lastUrl": "https://bkk.hu/utazasi-informaciok/kozossegi-kozlekedes/ejszakai-metro/",
+   "sources": [
+    {
+     "title": "Őrmező P1（Budapest Közút）",
+     "url": "https://www.budapestkozut.hu/parkolas/parkoloink/ormezo-p1/"
+    },
+    {
+     "title": "Örs vezér tere P+R（Budapest Közút）",
+     "url": "https://www.budapestkozut.hu/parkolas/parkoloink/ors-vezer-tere-pr/"
+    },
+    {
+     "title": "P+R（BKK）",
+     "url": "https://bkk.hu/utazasi-informaciok/kozuti-kozlekedes/parkolas/p-r/"
+    },
+    {
+     "title": "Prices（BKK）",
+     "url": "https://bkk.hu/en/tickets-and-passes/prices/?type=adult"
+    },
+    {
+     "title": "Budapest Pay&GO（BKK）",
+     "url": "https://bkk.hu/en/tickets-and-passes/budapest-paygo/"
+    },
+    {
+     "title": "Éjszakai metró（BKK）",
+     "url": "https://bkk.hu/utazasi-informaciok/kozossegi-kozlekedes/ejszakai-metro/"
+    }
+   ]
+  },
+  "krakow": {
+   "verdict": "別開進老城；外國車進清潔運輸區前要先登記，車停電車終點站的 P+R，當天取車。",
+   "park": [
+    {
+     "name": "P+R Kurdwanów",
+     "lat": 50.01329,
+     "lon": 19.95013,
+     "ride": "旁邊就是電車終點站 Kurdwanów P+R",
+     "cost": "單人 10、五人內 25 茲羅提，含車票；過夜每天加 250",
+     "overnight": false,
+     "tall": "限 3.5 噸以下",
+     "url": "https://ztp.krakow.pl/en/park-and-ride/pr-car-parks/pr-kurdwanow",
+     "title": "P+R Kurdwanów（ZTP Kraków）"
+    },
+    {
+     "name": "P+R Czerwone Maki",
+     "lat": 50.01811,
+     "lon": 19.88971,
+     "ride": "旁邊就是電車終點站 Czerwone Maki P+R",
+     "cost": "每人 10 茲羅提，含車票；過夜每天加 250",
+     "overnight": false,
+     "tall": "限 3.5 噸以下",
+     "url": "https://ztp.krakow.pl/en/park-and-ride/pr-car-parks/pr-czerwone-maki",
+     "title": "P+R Czerwone Maki（ZTP Kraków）"
+    },
+    {
+     "name": "P+R Mały Płaszów",
+     "lat": 50.0395,
+     "lon": 20.00061,
+     "ride": "旁邊就是電車終點站 Mały Płaszów P+R",
+     "cost": "單人 10、五人內 25 茲羅提，含車票；過夜每天加 250",
+     "overnight": false,
+     "tall": "限 3.5 噸以下",
+     "url": "https://ztp.krakow.pl/en/park-and-ride/pr-car-parks/pr-maly-plaszow",
+     "title": "P+R Mały Płaszów（ZTP Kraków）"
+    }
+   ],
+   "ticket": "P+R 票已含 I 區當日大眾運輸；不停 P+R 可買 I 區 24 小時票 20 茲羅提（2026 年）",
+   "ticketUrl": "https://www.radiokrakow.pl/aktualnosci/krakow/od-poniedzialku-nowe-ceny-biletow-komunikacji-w-krakowie-sprawdz",
+   "trips": [
+    {
+     "to": "維利奇卡鹽礦 Wieliczka",
+     "by": "SKA1 火車從中央車站約 25 分，步行 5 分",
+     "url": "https://freewalkingtour.com/blog/how-to-get-to-wieliczka-salt-mine-from-krakow/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "P+R car park fees（ZTP Kraków）",
+     "url": "https://ztp.krakow.pl/en/park-and-ride/pr-car-parks-fees"
+    },
+    {
+     "title": "P+R Kurdwanów（ZTP Kraków）",
+     "url": "https://ztp.krakow.pl/en/park-and-ride/pr-car-parks/pr-kurdwanow"
+    },
+    {
+     "title": "SCT 新邊界公開諮詢（克拉科夫市府，2026-11）",
+     "url": "https://bip.krakow.pl/?news_id=267451"
+    },
+    {
+     "title": "Radio Kraków：清潔運輸區規定",
+     "url": "https://www.radiokrakow.pl/aktualnosci/krakow/strefa-czystego-transportu-krakow-wszystko-co-musisz-wiedziec"
+    },
+    {
+     "title": "Radio Kraków：2026 年 3 月新票價",
+     "url": "https://www.radiokrakow.pl/aktualnosci/krakow/od-poniedzialku-nowe-ceny-biletow-komunikacji-w-krakowie-sprawdz"
+    }
+   ]
+  },
+  "copenhagen": {
+   "verdict": "紅區路邊每小時 47 克朗；停 Høje Taastrup 車站免費不限時，搭火車進城。",
+   "park": [
+    {
+     "name": "Høje Taastrup Station",
+     "lat": 55.64861,
+     "lon": 12.26917,
+     "near": true,
+     "ride": "S-tog B 線到中央車站（København H）20 分",
+     "cost": "免費、不限時；Halland Boulevard 西側 12 格可停露營車",
+     "overnight": true,
+     "url": "https://www.htk.dk/borger/bolig-byggeri-og-veje/veje-og-trafik/parkering-for-biler-og-cykler",
+     "title": "Parkering for biler og cykler（Høje-Taastrup Kommune）"
+    },
+    {
+     "name": "Køge Nord Station",
+     "lat": 55.49963,
+     "lon": 12.1726,
+     "near": true,
+     "ride": "區域火車到中央車站（København H）約 20 分",
+     "cost": "免費，約 650 格（2023 年資料），常接近停滿",
+     "overnight": null,
+     "url": "https://gate21.dk/wp-content/uploads/2023/10/Onepager-FIMO_Koge_05_10.pdf",
+     "title": "FIMO Køge（Gate 21，2023）"
+    }
+   ],
+   "ticket": "City Pass 24 小時：Small（1–4 區，含機場）100 克朗、Large（1–99 區）200 克朗（2026 年）",
+   "ticketUrl": "https://www.visitcopenhagen.com/copenhagen/planning/copenhagen-card-vs-city-pass-which-one-fits-your-trip",
+   "last": "地鐵 24 小時行駛；S-tog 平日約 0:20 末班，週五、週六整夜",
+   "lastUrl": "https://www.dsb.dk/globalassets/pdf/koereplaner/s-tog/s27/s-tog-s27.pdf",
+   "trips": [
+    {
+     "to": "馬爾摩 Malmö",
+     "by": "Øresundståg 火車約 40 分，不必付過橋費",
+     "url": "https://www.thetrainline.com/en-us/train-times/copenhagen-to-malmo-central"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Parkering for biler og cykler（Høje-Taastrup Kommune）",
+     "url": "https://www.htk.dk/borger/bolig-byggeri-og-veje/veje-og-trafik/parkering-for-biler-og-cykler"
+    },
+    {
+     "title": "S-tog 時刻表 2027（DSB）",
+     "url": "https://www.dsb.dk/globalassets/pdf/koereplaner/s-tog/s27/s-tog-s27.pdf"
+    },
+    {
+     "title": "Køge Nord Station（DSB）",
+     "url": "https://www.dsb.dk/en/stations/koge-nord"
+    },
+    {
+     "title": "FIMO Køge（Gate 21，2023）",
+     "url": "https://gate21.dk/wp-content/uploads/2023/10/Onepager-FIMO_Koge_05_10.pdf"
+    },
+    {
+     "title": "Copenhagen Card vs City Pass（VisitCopenhagen）",
+     "url": "https://www.visitcopenhagen.com/copenhagen/planning/copenhagen-card-vs-city-pass-which-one-fits-your-trip"
+    },
+    {
+     "title": "Public transport（VisitCopenhagen）",
+     "url": "https://www.visitcopenhagen.com/copenhagen/planning/public-transport"
+    }
+   ]
+  },
+  "stockholm": {
+   "verdict": "平日進出市區要付壅塞稅；停外圍車站的 Infarts P，搭地鐵或通勤電車進城。",
+   "park": [
+    {
+     "name": "Älvsjö Infarts P",
+     "lat": 59.27691,
+     "lon": 18.00612,
+     "ride": "通勤電車到 T-Centralen／Stockholm City 9 分",
+     "cost": "24 小時 80 克朗；5–9 點開始停只要 30 克朗，到 24:00",
+     "overnight": true,
+     "url": "https://www.stockholmparkering.se/hitta-oss-pa-kartan/201610/Alvsjo-Infarts-P",
+     "title": "Älvsjö Infarts P（Stockholm Parkering）"
+    },
+    {
+     "name": "Farsta Infarts P",
+     "lat": 59.24289,
+     "lon": 18.09391,
+     "ride": "地鐵 18 號線到 T-Centralen 22 分",
+     "cost": "每小時 10 克朗；5–9 點開始停 30 克朗，到 24:00",
+     "overnight": true,
+     "url": "https://www.stockholmparkering.se/hitta-oss-pa-kartan/203676/Farsta-Infarts-P",
+     "title": "Farsta Infarts P（Stockholm Parkering）"
+    },
+    {
+     "name": "Åkeshov InfartsP",
+     "lat": 59.34244,
+     "lon": 17.92624,
+     "ride": "地鐵 17、19 號線到 T-Centralen 19 分",
+     "cost": "5–24 點每小時 15 克朗；5–9 點開始停 30 克朗，到 24:00",
+     "overnight": null,
+     "url": "https://www.stockholmparkering.se/hitta-oss-pa-kartan/204543/Akeshov-InfartsP",
+     "title": "Åkeshov InfartsP（Stockholm Parkering）"
+    }
+   ],
+   "ticket": "SL 24 小時票 180 克朗、單程 43 克朗（75 分）；閘門與公車可直接刷信用卡買單程",
+   "ticketUrl": "https://www.visitstockholm.com/good-to-know/public-transportation/",
+   "last": "地鐵平日約 1:00 收班，之後有夜間公車；週末整夜行駛",
+   "lastUrl": "https://www.timeout.com/stockholm/things-to-do/public-transportation-in-stockholm",
+   "sources": [
+    {
+     "title": "Infartsparkeringar（Stockholm Parkering）",
+     "url": "https://www.stockholmparkering.se/parkeringar/besoksparkera/infartsparkeringar/"
+    },
+    {
+     "title": "Älvsjö Infarts P",
+     "url": "https://www.stockholmparkering.se/hitta-oss-pa-kartan/201610/Alvsjo-Infarts-P"
+    },
+    {
+     "title": "Farsta Infarts P",
+     "url": "https://www.stockholmparkering.se/hitta-oss-pa-kartan/203676/Farsta-Infarts-P"
+    },
+    {
+     "title": "Åkeshov InfartsP",
+     "url": "https://www.stockholmparkering.se/hitta-oss-pa-kartan/204543/Akeshov-InfartsP"
+    },
+    {
+     "title": "Public transportation（Visit Stockholm）",
+     "url": "https://www.visitstockholm.com/good-to-know/public-transportation/"
+    },
+    {
+     "title": "Public transportation in Stockholm（Time Out）",
+     "url": "https://www.timeout.com/stockholm/things-to-do/public-transportation-in-stockholm"
+    },
+    {
+     "title": "SL 行程查詢（車程）",
+     "url": "https://sl.se/en/"
+    }
+   ]
+  },
+  "oslo": {
+   "verdict": "進市區要過多道收費環；車停郊區火車站再搭車，但開放遊客的日停車格很少，早點到。",
+   "park": [
+    {
+     "name": "Drammen stasjon",
+     "lat": 59.73994,
+     "lon": 10.20495,
+     "near": true,
+     "ride": "R12、R13 等火車到 Oslo S 約 34 分",
+     "cost": "每日 98 克朗，26 格，最多停 72 小時",
+     "overnight": true,
+     "url": "https://www.banenor.no/en/traffic-and-travel/railway-stations/-d-/drammen/",
+     "title": "Drammen station（Bane NOR）"
+    },
+    {
+     "name": "Ås stasjon",
+     "lat": 59.6634,
+     "lon": 10.79422,
+     "near": true,
+     "ride": "R21 火車到 Oslo S 19 分",
+     "cost": "每日 40 克朗，33 格；其餘格位限定期票旅客",
+     "overnight": null,
+     "url": "https://www.banenor.no/en/traffic-and-travel/railway-stations/-a-2/as/",
+     "title": "Ås station（Bane NOR）"
+    },
+    {
+     "name": "Sandvika P-hus",
+     "lat": 59.89278,
+     "lon": 10.52556,
+     "near": true,
+     "ride": "火車到 Oslo S 約 16 分，班次密",
+     "cost": "301 格，車牌辨識，App 或網站付費；網頁未列價格",
+     "overnight": null,
+     "url": "https://www.apcoa.no/en/find-parking/sandvika/sandvika-p-hus",
+     "title": "Sandvika P-hus（APCOA）"
+    }
+   ],
+   "ticket": "Ruter 24 小時票 1 區 137、2 區 226 克朗（2026 年 8 月起）；用 Ruter App 刷卡買，電車與地鐵上不售票",
+   "ticketUrl": "https://ruter.no/en/about-our-tickets/tourist-ticket",
+   "last": "地鐵夜間停駛；週五、週六約 1:00 起有夜間公車",
+   "lastUrl": "https://ruter.no/en/plan-journey/nattransport/night-bus",
+   "sources": [
+    {
+     "title": "Drammen station（Bane NOR）",
+     "url": "https://www.banenor.no/en/traffic-and-travel/railway-stations/-d-/drammen/"
+    },
+    {
+     "title": "Ås station（Bane NOR）",
+     "url": "https://www.banenor.no/en/traffic-and-travel/railway-stations/-a-2/as/"
+    },
+    {
+     "title": "Day parking and fee parking（Bane NOR）",
+     "url": "https://www.banenor.no/en/traffic-and-travel/station-car-parks/day-parking-and-fee-parking/"
+    },
+    {
+     "title": "Sandvika P-hus（APCOA）",
+     "url": "https://www.apcoa.no/en/find-parking/sandvika/sandvika-p-hus"
+    },
+    {
+     "title": "Tickets for visitors（Ruter）",
+     "url": "https://ruter.no/en/about-our-tickets/tourist-ticket"
+    },
+    {
+     "title": "Night bus in Oslo and Akershus（Ruter）",
+     "url": "https://ruter.no/en/plan-journey/nattransport/night-bus"
+    },
+    {
+     "title": "Entur 行程查詢（車程）",
+     "url": "https://entur.no/"
+    }
+   ]
+  },
+  "rome": {
+   "verdict": "別開進老城：停 GRA 環線旁的地鐵站，A 線進城；車場夜間關門，過夜要先看規定。",
+   "park": [
+    {
+     "name": "Parcheggio Anagnina B",
+     "lat": 41.84278,
+     "lon": 12.58611,
+     "near": true,
+     "ride": "地鐵 A 線起站，直達 Termini 與西班牙廣場",
+     "cost": "12 小時 1.5、16 小時 2.5 歐元（2026）",
+     "overnight": null,
+     "url": "https://atac.roma.it/en/utility/atac-parking/park-ride-car-parks",
+     "title": "ATAC Park & Ride car parks"
+    },
+    {
+     "name": "Parcheggio Laurentina",
+     "lat": 41.82694,
+     "lon": 12.48111,
+     "near": true,
+     "ride": "地鐵 B 線起站，直達競技場與 Termini",
+     "cost": "12 小時 1.5、16 小時 2.5 歐元（2026）",
+     "overnight": null,
+     "url": "https://atac.roma.it/en/utility/atac-parking/park-ride-car-parks",
+     "title": "ATAC Park & Ride car parks"
+    },
+    {
+     "name": "Parcheggio Conca d'Oro",
+     "lat": 41.9391,
+     "lon": 12.5274,
+     "near": true,
+     "ride": "地鐵 B1 線直達 Termini",
+     "cost": "12 小時 1.5、16 小時 2.5 歐元，夜間每小時加 0.8",
+     "overnight": true,
+     "url": "https://atac.roma.it/en/utility/atac-parking/park-ride-car-parks",
+     "title": "ATAC Park & Ride car parks"
+    }
+   ],
+   "ticket": "信用卡直接碰閘門：單程 1.5 歐元、100 分鐘有效，24 小時最多扣 8.5 歐元。一人一張卡。",
+   "ticketUrl": "https://atac.roma.it/en/tickets-and-passes/tap-go",
+   "last": "週日 23:30、週五六 1:30，後有夜間公車；Anagnina B 0:15 關",
+   "lastUrl": "https://romamobilita.it/wp-content/uploads/2026/04/ilovepdf_merged-45_compressed.pdf",
+   "sources": [
+    {
+     "title": "ATAC Park & Ride car parks",
+     "url": "https://atac.roma.it/en/utility/atac-parking/park-ride-car-parks"
+    },
+    {
+     "title": "ATAC Tap & Go",
+     "url": "https://atac.roma.it/en/tickets-and-passes/tap-go"
+    },
+    {
+     "title": "Roma Mobilità (2026/4)",
+     "url": "https://romamobilita.it/wp-content/uploads/2026/04/ilovepdf_merged-45_compressed.pdf"
+    },
+    {
+     "title": "Roma Mobilità (2026/1)",
+     "url": "https://romamobilita.it/wp-content/uploads/2026/01/ilovepdf_merged-21_compressed.pdf"
+    },
+    {
+     "title": "ATAC: More Night Buses (2026/7)",
+     "url": "https://www.atac.roma.it/en/media/news/2026/07/17/more-night-buses-and-travel-assistants-as-rome-expands-night-time-transport-services"
+    }
+   ]
+  },
+  "florence": {
+   "verdict": "別開進老城：停 Villa Costanza 搭電車。附近 2024 年有砸車窗案，車內清空。",
+   "park": [
+    {
+     "name": "Parcheggio Villa Costanza",
+     "lat": 43.75509,
+     "lon": 11.17125,
+     "ride": "電車 T1 到 Santa Maria Novella 車站，約 20 至 25 分鐘",
+     "cost": "4 至 10 小時 5、24 小時 7 歐元，車票另計",
+     "overnight": true,
+     "url": "https://www.telepass.com/en/consumer/services/parkings/firenze",
+     "title": "Telepass: Parkings Firenze"
+    }
+   ],
+   "ticket": "單程 90 分鐘 2 歐元（2026/8/1 起），公車與電車通用。",
+   "ticketUrl": "https://www.lanazione.it/cronaca/bus-tramvia-biglietti-u8csx13v",
+   "last": "T1 週日至四開到 0:30，週五六到 2:00",
+   "lastUrl": "https://www.telepass.com/en/consumer/services/parkings/firenze",
+   "trips": [
+    {
+     "to": "比薩 Pisa",
+     "by": "火車約 50 至 80 分鐘，依車種",
+     "url": "https://everyrail.com/it/treni/firenze-pisa/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Telepass: Parkings Firenze",
+     "url": "https://www.telepass.com/en/consumer/services/parkings/firenze"
+    },
+    {
+     "title": "La Nazione: Costo parcheggi Firenze (2026/5)",
+     "url": "https://www.lanazione.it/firenze/cronaca/costo-parcheggi-firenze-t2q1llax"
+    },
+    {
+     "title": "La Nazione: Bus e tramvia, biglietti (2026/7)",
+     "url": "https://www.lanazione.it/cronaca/bus-tramvia-biglietti-u8csx13v"
+    },
+    {
+     "title": "La Nazione: Vandali al parcheggio Villa Costanza (2024/10)",
+     "url": "https://www.lanazione.it/firenze/cronaca/vandali-parcheggio-villa-costanza-yfe2dbm8"
+    },
+    {
+     "title": "Campercontact: Parcheggio Villa Costanza",
+     "url": "https://www.campercontact.com/en/italy/tuscany/scandicci/63018/parcheggio-villa-costanza"
+    },
+    {
+     "title": "Visit Florence: Villa Costanza",
+     "url": "https://www.visitflorence.com/getting-to-florence/villa-costanza-new-parking-lot-visit-florence.html"
+    },
+    {
+     "title": "Everyrail: Firenze-Pisa",
+     "url": "https://everyrail.com/it/treni/firenze-pisa/"
+    }
+   ]
+  },
+  "venice": {
+   "verdict": "車只能開到島的入口，24 小時 29 歐元起；停 Mestre 車站 18 歐元，再搭車過橋。",
+   "park": [
+    {
+     "name": "Tronchetto（Interparking）",
+     "lat": 45.44359,
+     "lon": 12.30649,
+     "near": true,
+     "ride": "People Mover 到 Piazzale Roma，或搭水上巴士",
+     "cost": "4 小時 25、24 小時 29 歐元",
+     "overnight": true,
+     "tall": "限高 2.1 公尺，露營車停島上另一處",
+     "url": "https://www.interparking.it/en/find-parking/Venezia-Tronchetto/",
+     "title": "Interparking: Venezia Tronchetto"
+    },
+    {
+     "name": "Autorimessa Comunale, Piazzale Roma",
+     "lat": 45.43778,
+     "lon": 12.31861,
+     "near": true,
+     "ride": "就在島的入口，下車步行或搭水上巴士",
+     "cost": "每 24 小時 35 歐元，停幾小時也收全額",
+     "overnight": true,
+     "tall": "限高 2.2 公尺",
+     "url": "https://www.telepass.com/en/consumer/services/parkings/venezia",
+     "title": "Telepass: Parkings Venezia"
+    },
+    {
+     "name": "Venezia Mestre FS Park",
+     "lat": 45.48245,
+     "lon": 12.23204,
+     "near": true,
+     "ride": "火車到 Venezia Santa Lucia，或電車 T1",
+     "cost": "每小時 2.5、一天 18 歐元",
+     "overnight": null,
+     "url": "https://www.telepass.com/en/consumer/services/parkings/venezia",
+     "title": "Telepass: Parkings Venezia"
+    }
+   ],
+   "ticket": "Mestre 電車、公車、People Mover 單程 1.5 歐元，電車可刷感應卡；水上巴士單程 9.5、24 小時 25 歐元。",
+   "ticketUrl": "https://europeforvisitors.com/venice/mestre/mestre-venice-tram.htm",
+   "last": "People Mover 平日 23:00 收班，週日假日冬季 21:00、夏季 22:00",
+   "lastUrl": "https://europeforvisitors.com/venice/articles/venice-people-mover-tickets-and-fares.htm",
+   "sources": [
+    {
+     "title": "Interparking: Venezia Tronchetto",
+     "url": "https://www.interparking.it/en/find-parking/Venezia-Tronchetto/"
+    },
+    {
+     "title": "Telepass: Parkings Venezia",
+     "url": "https://www.telepass.com/en/consumer/services/parkings/venezia"
+    },
+    {
+     "title": "Europe for Visitors: Mestre-Venice tram (2026/4)",
+     "url": "https://europeforvisitors.com/venice/mestre/mestre-venice-tram.htm"
+    },
+    {
+     "title": "Europe for Visitors: Venice People Mover",
+     "url": "https://europeforvisitors.com/venice/articles/venice-people-mover-tickets-and-fares.htm"
+    },
+    {
+     "title": "Campercontact: Parcheggio del Tronchetto",
+     "url": "https://www.campercontact.com/en/md/5954"
+    },
+    {
+     "title": "Telepass: Biglietti Actv",
+     "url": "https://www.telepass.com/it/privati/servizi/venezia-unica/biglietti-actv"
+    },
+    {
+     "title": "In Venice Today: Autorimessa Comunale",
+     "url": "https://www.invenicetoday.com/servizi/parcheggi/parcheggio-Autorimessa-Comunale-Piazzale-Roma-Venezia.htm"
+    }
+   ]
+  },
+  "milan": {
+   "verdict": "別開進市區：停 Area B 界外的 ATM 停車場搭地鐵，24 小時 7.5 歐元，無人看管。",
+   "park": [
+    {
+     "name": "Parcheggio Cascina Gobba",
+     "lat": 45.51111,
+     "lon": 9.26056,
+     "near": true,
+     "ride": "地鐵 M2 到 Centrale 中央車站",
+     "cost": "5 小時 1.5、10 小時 2、24 小時 7.5 歐元",
+     "overnight": true,
+     "url": "https://www.atm.it/en/AltriServizi/Auto/pages/CascinaGobba.aspx",
+     "title": "ATM: Cascina Gobba"
+    },
+    {
+     "name": "Parcheggio San Donato（從 Paullese 入口進）",
+     "lat": 45.42917,
+     "lon": 9.25639,
+     "near": true,
+     "ride": "地鐵 M3 起站，直達 Duomo 大教堂",
+     "cost": "5 小時 1.5、10 小時 2、24 小時 7.5 歐元",
+     "overnight": true,
+     "url": "https://www.atm.it/en/AltriServizi/Auto/pages/SanDonatoEmilia.aspx",
+     "title": "ATM: San Donato"
+    },
+    {
+     "name": "Parcheggio Molino Dorino",
+     "lat": 45.5052,
+     "lon": 9.0933,
+     "near": true,
+     "ride": "地鐵 M1，直達 Duomo 大教堂",
+     "cost": "5 小時 1.5、10 小時 2、24 小時 7.5 歐元",
+     "overnight": true,
+     "url": "https://www.atm.it/en/AltriServizi/Auto/pages/MolinoDorino.aspx",
+     "title": "ATM: Molino Dorino"
+    }
+   ],
+   "ticket": "Mi1 至 Mi3 區單程 2.2、24 小時 7.6 歐元（2026）。感應信用卡直接碰閘門；紙票 2026 年起停用。",
+   "ticketUrl": "https://www.milanofree.it/milano/trasporti/metropolitana-di-milano-linee-orari-e-biglietti-2026.html",
+   "last": "地鐵約 0:30 收班，夜間公車每晚開；停車場 1:00 至 5:30 不能取車",
+   "lastUrl": "https://atm.it/en/AltriServizi/Trasporto/Pages/rete_notturna.aspx",
+   "trips": [
+    {
+     "to": "科莫湖瓦倫納 Varenna",
+     "by": "Centrale 搭火車 64 分鐘，每小時一班",
+     "url": "https://www.trenord.it/linee-e-orari/tratte/milano-centrale-varenna-esino/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "ATM: Cascina Gobba",
+     "url": "https://www.atm.it/en/AltriServizi/Auto/pages/CascinaGobba.aspx"
+    },
+    {
+     "title": "ATM: San Donato",
+     "url": "https://www.atm.it/en/AltriServizi/Auto/pages/SanDonatoEmilia.aspx"
+    },
+    {
+     "title": "ATM: Molino Dorino",
+     "url": "https://www.atm.it/en/AltriServizi/Auto/pages/MolinoDorino.aspx"
+    },
+    {
+     "title": "ATM: Interchange parking lots",
+     "url": "https://www.atm.it/en/AltriServizi/Auto/Pages/ParcheggiSosta.aspx"
+    },
+    {
+     "title": "ATM: Night network",
+     "url": "https://atm.it/en/AltriServizi/Trasporto/Pages/rete_notturna.aspx"
+    },
+    {
+     "title": "MilanoFree: Metropolitana di Milano 2026",
+     "url": "https://www.milanofree.it/milano/trasporti/metropolitana-di-milano-linee-orari-e-biglietti-2026.html"
+    },
+    {
+     "title": "Il Giorno: parcheggi fuori Area B (2022)",
+     "url": "https://www.ilgiorno.it/milano/cronaca/area-b-parcheggi-c77a7f80"
+    },
+    {
+     "title": "Trenord: Milano Centrale - Varenna Esino",
+     "url": "https://www.trenord.it/linee-e-orari/tratte/milano-centrale-varenna-esino/"
+    }
+   ]
+  },
+  "naples": {
+   "verdict": "別開進老城：停山上的 Colli Aminei，24 小時開放，地鐵 1 號線下山；龐貝搭火車去。",
+   "park": [
+    {
+     "name": "Parcheggio Colli Aminei",
+     "lat": 40.8696,
+     "lon": 14.2283,
+     "near": true,
+     "ride": "地鐵 1 號線往 Toledo 與 Garibaldi",
+     "cost": "前 4 小時 2 歐元，之後每小時 0.5（網頁未標年份）",
+     "overnight": true,
+     "url": "https://www.anm.it/index.php?option=com_content&task=view&id=1345&Itemid=322",
+     "title": "ANM: Parcheggi"
+    }
+   ],
+   "ticket": "ANM 單程 1.3 至 1.5、一日票 4.5 歐元，用到當天 24:00。1 號線閘門可直接碰感應信用卡。",
+   "ticketUrl": "https://www.telepass.com/en/privati/servizi/mezzi-pubblici/biglietti-mezzi-napoli",
+   "last": "1 號線週日至四約 23:00，週五六約 1:30，8 月不延長",
+   "lastUrl": "https://www.telepass.com/en/privati/servizi/mezzi-pubblici/biglietti-mezzi-napoli",
+   "trips": [
+    {
+     "to": "龐貝 Pompei Scavi",
+     "by": "Garibaldi 搭環維蘇威線 33 至 37 分、3.3 歐元",
+     "url": "https://bluekeys.it/it/blog/naples-pompei-transfer-circumvesuviana-train"
+    }
+   ],
+   "sources": [
+    {
+     "title": "ANM: Parcheggi",
+     "url": "https://www.anm.it/index.php?option=com_content&task=view&id=1345&Itemid=322"
+    },
+    {
+     "title": "Telepass: Biglietti mezzi Napoli",
+     "url": "https://www.telepass.com/en/privati/servizi/mezzi-pubblici/biglietti-mezzi-napoli"
+    },
+    {
+     "title": "Napolike: Parcheggi di Napoli",
+     "url": "https://www.napolike.it/turismo/parcheggi-di-napoli"
+    },
+    {
+     "title": "Blue Keys: Napoli-Pompei Circumvesuviana 2026",
+     "url": "https://bluekeys.it/it/blog/naples-pompei-transfer-circumvesuviana-train"
+    },
+    {
+     "title": "Fanpage: Metro 1 ad agosto",
+     "url": "https://www.fanpage.it/napoli/metro-1-di-napoli-ad-agosto-sospende-le-corse-fino-alle-2-di-notte-la-linea-6-chiude-alle-14/"
+    }
+   ]
+  },
+  "bologna": {
+   "verdict": "別開進 ZTL：停火車站附近的 Tanari，目前免費、24 小時開放，但無人看管。",
+   "park": [
+    {
+     "name": "Parcheggio Tanari",
+     "lat": 44.50583,
+     "lon": 11.34167,
+     "near": true,
+     "ride": "公車 29B、C 進市中心",
+     "cost": "目前免費（2026/3），日後可能恢復收費",
+     "overnight": true,
+     "url": "https://www.bolognawelcome.com/en/places/parking/parcheggio-tanari",
+     "title": "Bologna Welcome: Parcheggio Tanari"
+    }
+   ],
+   "ticket": "單程 2.3、一日票 9 歐元（2025/3 起）。車上可碰感應信用卡，一天最多扣到一日票價。",
+   "ticketUrl": "https://trasporti-italia.com/?p=405766",
+   "last": "週末與假日有 N 夜間公車，約 0:30 到 5:00",
+   "lastUrl": "https://www.dire.it/11-09-2022/787254-la-rivoluzione-vien-di-notte-ecco-le-linee-n-i-bus-della-movida/",
+   "trips": [
+    {
+     "to": "佛羅倫斯 Firenze",
+     "by": "高速火車 37 分鐘，9.9 歐元起",
+     "url": "https://www.italotreno.com/it/destinazioni-orari/treni-firenze-bologna"
+    },
+    {
+     "to": "摩德納 Modena",
+     "by": "區間火車約 27 分鐘，4 歐元起",
+     "url": "https://www.omio.it/treni/bologna/modena"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Bologna Welcome: Parcheggio Tanari",
+     "url": "https://www.bolognawelcome.com/en/places/parking/parcheggio-tanari"
+    },
+    {
+     "title": "Bologna Welcome: Guida ai parcheggi (2026/3)",
+     "url": "https://www.bolognawelcome.com/it/blog/guida-ai-parcheggi-di-bologna"
+    },
+    {
+     "title": "Tper: Parcheggi",
+     "url": "https://www.tper.it/sosta-e-contrassegni/parcheggi"
+    },
+    {
+     "title": "Trasporti-Italia: Bologna, aumento dei biglietti (2025/3)",
+     "url": "https://trasporti-italia.com/?p=405766"
+    },
+    {
+     "title": "Dire: le linee N di Bologna (2022)",
+     "url": "https://www.dire.it/11-09-2022/787254-la-rivoluzione-vien-di-notte-ecco-le-linee-n-i-bus-della-movida/"
+    },
+    {
+     "title": "Italo: Firenze-Bologna",
+     "url": "https://www.italotreno.com/it/destinazioni-orari/treni-firenze-bologna"
+    },
+    {
+     "title": "Omio: Bologna-Modena",
+     "url": "https://www.omio.it/treni/bologna/modena"
+    }
+   ]
+  },
+  "verona": {
+   "verdict": "老城外地車不能進：停城牆外的 Porta Palio 或體育場，免費，再搭公車或走進去。",
+   "park": [
+    {
+     "name": "Porta Palio",
+     "lat": 45.43542,
+     "lon": 10.98029,
+     "near": true,
+     "ride": "市區公車往老城，也能步行進城",
+     "cost": "免費",
+     "overnight": null,
+     "url": "https://visitverona.it/en/plan/how-will-you-get-around",
+     "title": "Visit Verona: How will you get around"
+    },
+    {
+     "name": "Piazzale Olimpia（Stadio Bentegodi）",
+     "lat": 45.43536,
+     "lon": 10.96865,
+     "near": true,
+     "ride": "市區公車往老城",
+     "cost": "免費，有三塊轉乘停車場",
+     "overnight": null,
+     "url": "https://visitverona.it/en/plan/how-will-you-get-around",
+     "title": "Visit Verona: How will you get around"
+    },
+    {
+     "name": "Verona Porta Nuova FS Park",
+     "lat": 45.42917,
+     "lon": 10.98222,
+     "near": true,
+     "ride": "火車站旁，公車往 Piazza Bra",
+     "cost": "每小時 2.2、一天 18 歐元，24 小時開放",
+     "overnight": true,
+     "url": "https://www.telepass.com/en/consumer/services/parkings/verona",
+     "title": "Telepass: Parkings Verona"
+    }
+   ],
+   "ticket": "公車上碰感應信用卡：90 分鐘 2 歐元，24 小時最多扣 5 歐元。紙本一日票也是 5 歐元。",
+   "ticketUrl": "https://www.atv.verona.it/tickets/bipevai",
+   "last": "市區公車約 5:00 開到半夜 0:00",
+   "lastUrl": "https://visitverona.it/en/plan/how-will-you-get-around",
+   "trips": [
+    {
+     "to": "西爾苗內 Sirmione",
+     "by": "火車約 30 分到 Desenzano，轉 LN026 公車",
+     "url": "https://arriva.it/app/uploads/sites/6/2026/06/Brochure-Garda-2026_web.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Visit Verona: How will you get around",
+     "url": "https://visitverona.it/en/plan/how-will-you-get-around"
+    },
+    {
+     "title": "Telepass: Parkings Verona",
+     "url": "https://www.telepass.com/en/consumer/services/parkings/verona"
+    },
+    {
+     "title": "ATV Verona: Bip&Vai",
+     "url": "https://www.atv.verona.it/tickets/bipevai"
+    },
+    {
+     "title": "ATV Verona: Tickets and passes",
+     "url": "https://www.atv.verona.it/tickets/verona"
+    },
+    {
+     "title": "Arriva: Brochure Garda 2026",
+     "url": "https://arriva.it/app/uploads/sites/6/2026/06/Brochure-Garda-2026_web.pdf"
+    },
+    {
+     "title": "Omio: Verona-Desenzano",
+     "url": "https://www.omio.it/treni/verona/desenzano-del-garda"
+    }
+   ]
+  },
+  "barcelona": {
+   "verdict": "停 B:SM 的 Park & Ride，一日卡 21 歐元起；車場在低排放區內，外國車牌先登記。",
+   "park": [
+    {
+     "name": "B:SM Sant Genís - Vall d'Hebron",
+     "lat": 41.42472,
+     "lon": 2.14167,
+     "near": true,
+     "ride": "地鐵 L3 到 Plaça Catalunya",
+     "cost": "網購一日卡 21 歐元起，現場每小時 4（2026）",
+     "overnight": true,
+     "tall": "限高 2.4 公尺",
+     "url": "https://auto-jardim.com/parking/spain-barcelona-park-ride/",
+     "title": "Auto Jardim: Barcelona Park & Ride (2026/12)"
+    },
+    {
+     "name": "B:SM Plaça del Fòrum",
+     "lat": 41.4122,
+     "lon": 2.21681,
+     "near": true,
+     "ride": "地鐵 L4 到 Passeig de Gràcia",
+     "cost": "網購一日卡 21 歐元起，現場每小時 4（2026）",
+     "overnight": true,
+     "tall": "限高 2.15 公尺",
+     "url": "https://auto-jardim.com/parking/spain-barcelona-park-ride/",
+     "title": "Auto Jardim: Barcelona Park & Ride (2026/12)"
+    },
+    {
+     "name": "AMB P+R Viladecans",
+     "lat": 41.30942,
+     "lon": 2.02742,
+     "near": true,
+     "ride": "近郊火車進市區",
+     "cost": "免費，限平日 5:00 至 23:00，須用 T-casual 並登記",
+     "overnight": null,
+     "url": "https://auto-jardim.com/parking/spain-barcelona-park-ride/",
+     "title": "Auto Jardim: Barcelona Park & Ride (2026/12)"
+    }
+   ],
+   "ticket": "T-dia 24 小時 12 歐元；T-casual 十趟 13 歐元；單程 2.9 歐元。",
+   "ticketUrl": "https://static-web.tmb.cat/en/barcelona-fares-metro-bus",
+   "last": "週一至四到 0:00，週五到 2:00，週六整夜行駛",
+   "lastUrl": "https://ajuntament.barcelona.cat/usosdeltemps/en/actuacio/extended-metro-opening-hours",
+   "trips": [
+    {
+     "to": "蒙特塞拉特山 Montserrat",
+     "by": "R5 轉齒軌火車約 90 分鐘，每小時一班",
+     "url": "https://cremallerademontserrat.cat/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "TMB: Tickets and fares",
+     "url": "https://static-web.tmb.cat/en/barcelona-fares-metro-bus"
+    },
+    {
+     "title": "Ajuntament de Barcelona: Extended Metro hours",
+     "url": "https://ajuntament.barcelona.cat/usosdeltemps/en/actuacio/extended-metro-opening-hours"
+    },
+    {
+     "title": "B:SM: Park&Ride",
+     "url": "https://aparcamentsbsm.cat/en/sipa-113"
+    },
+    {
+     "title": "Auto Jardim: Barcelona Park & Ride (2026/12)",
+     "url": "https://auto-jardim.com/parking/spain-barcelona-park-ride/"
+    },
+    {
+     "title": "Cremallera de Montserrat",
+     "url": "https://cremallerademontserrat.cat/"
+    }
+   ]
+  },
+  "madrid": {
+   "verdict": "別開進市中心：停西北郊火車站的 Aparca+T，停 5 至 16 小時又有搭車就免費。",
+   "park": [
+    {
+     "name": "Aparca+T Majadahonda",
+     "lat": 40.47433,
+     "lon": -3.84625,
+     "near": true,
+     "ride": "近郊火車到 Príncipe Pío 約 17 分鐘",
+     "cost": "停 5 至 16 小時並搭過車免費，否則照一般費率",
+     "overnight": null,
+     "url": "https://crtm.es/tu-transporte-publico/intermodalidad/aparcaplust/",
+     "title": "CRTM: Aparca+T"
+    },
+    {
+     "name": "Aparca+T Pinar de las Rozas",
+     "lat": 40.52231,
+     "lon": -3.88222,
+     "near": true,
+     "ride": "近郊火車到 Príncipe Pío",
+     "cost": "停 5 至 16 小時並搭過車免費，否則照一般費率",
+     "overnight": null,
+     "url": "https://crtm.es/tu-transporte-publico/intermodalidad/aparcaplust/",
+     "title": "CRTM: Aparca+T"
+    },
+    {
+     "name": "Aparca+T Ciudad Universitaria",
+     "lat": 40.4436,
+     "lon": -3.72672,
+     "near": true,
+     "ride": "地鐵 6 號線，轉車到 Sol",
+     "cost": "停 5 至 16 小時並搭過車免費，否則照一般費率",
+     "overnight": null,
+     "url": "https://crtm.es/tu-transporte-publico/intermodalidad/aparcaplust/",
+     "title": "CRTM: Aparca+T"
+    }
+   ],
+   "ticket": "一日旅遊票 A 區 10.3、T 區 15.4 歐元，載入 Multi 卡。地鐵可刷信用卡，單程 1.5 歐元，但免費停車只認交通卡。",
+   "ticketUrl": "https://crtm.es/billetes-y-tarifas/buscador/billete-turistico/",
+   "last": "地鐵每天約 6:00 到 1:30",
+   "lastUrl": "https://enriquealex.com/espana/madrid/metro-madrid-guia-turistas-billetes/",
+   "trips": [
+    {
+     "to": "托雷多 Toledo",
+     "by": "Atocha 搭 Avant 約 35 分鐘",
+     "url": "https://www.edreams.es/trenes/4R4/renfe-avant/"
+    },
+    {
+     "to": "塞哥維亞 Segovia",
+     "by": "Chamartín 搭 Avant 最快 27 分鐘",
+     "url": "https://omio.com/trains/madrid/segovia"
+    }
+   ],
+   "sources": [
+    {
+     "title": "CRTM: Aparca+T",
+     "url": "https://crtm.es/tu-transporte-publico/intermodalidad/aparcaplust/"
+    },
+    {
+     "title": "Comunidad de Madrid: Aparca+T (2026/3)",
+     "url": "https://www.comunidad.madrid/node/110876"
+    },
+    {
+     "title": "CRTM: Billete turístico",
+     "url": "https://crtm.es/billetes-y-tarifas/buscador/billete-turistico/"
+    },
+    {
+     "title": "CRTM: tarifa única 1,5 euros (2026/9)",
+     "url": "https://www.crtm.es/comunicacion/sala-de-prensa/noticias/noticias/10092026-diaz-ayuso-anuncia-tarifa-unica-de-1-5-euros-para-el-billete-sencillo-de-la-zona-a-de-metro-desde-octubre/?lang=en"
+    },
+    {
+     "title": "Enrique Alex: Metro de Madrid 2026",
+     "url": "https://enriquealex.com/espana/madrid/metro-madrid-guia-turistas-billetes/"
+    },
+    {
+     "title": "Trip.com: Majadahonda-Príncipe Pío",
+     "url": "https://uk.trip.com/trains/spain/route/majadahonda-to-madrid-principe-pio"
+    },
+    {
+     "title": "eDreams: Renfe Avant",
+     "url": "https://www.edreams.es/trenes/4R4/renfe-avant/"
+    },
+    {
+     "title": "Omio: Madrid-Segovia Avant",
+     "url": "https://omio.com/trains/madrid/segovia"
+    }
+   ]
+  },
+  "seville": {
+   "verdict": "別開進老城：停地鐵 Blas Infante 站旁的免費空地，1 號線進城；無人看管，車內清空。",
+   "park": [
+    {
+     "name": "Parking público Blas Infante",
+     "lat": 37.37322,
+     "lon": -6.01043,
+     "near": true,
+     "ride": "地鐵 1 號線到 Puerta de Jerez",
+     "cost": "免費，無人看管；場地就是四月春會會場",
+     "overnight": true,
+     "url": "https://tic.visitasevilla.es/vsev/Web_php/imatges/guias/31365b786efbb7c9264427155.pdf",
+     "title": "Visita Sevilla: Parkings en Sevilla"
+    },
+    {
+     "name": "Parking San Juan Bajo",
+     "lat": 37.36694,
+     "lon": -6.02528,
+     "near": true,
+     "ride": "地鐵 1 號線到 Puerta de Jerez",
+     "cost": "免費，無人看管；只在地鐵營運時間開放",
+     "overnight": null,
+     "url": "https://tic.visitasevilla.es/vsev/Web_php/imatges/guias/31365b786efbb7c9264427155.pdf",
+     "title": "Visita Sevilla: Parkings en Sevilla"
+    }
+   ],
+   "ticket": "單程 1.35 至 1.8、一日票 4.5 歐元（2025/7）。地鐵閘門可直接碰感應信用卡。",
+   "ticketUrl": "https://www.metro-sevilla.es/static/pdf/horarios-y-tarifas/horarios-y-tarifas.pdf",
+   "last": "起站末班：週日至四 23:00，週五六 2:00",
+   "lastUrl": "https://www.metro-sevilla.es/static/pdf/horarios-y-tarifas/horarios-y-tarifas.pdf",
+   "trips": [
+    {
+     "to": "哥多華 Córdoba",
+     "by": "Santa Justa 搭高速火車約 44 分鐘",
+     "url": "https://omio.com/trains/sevilla-santa-justa/cordoba-central-icmop"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Visita Sevilla: Parkings en Sevilla",
+     "url": "https://tic.visitasevilla.es/vsev/Web_php/imatges/guias/31365b786efbb7c9264427155.pdf"
+    },
+    {
+     "title": "Metro de Sevilla: Horarios y tarifas (2025/7)",
+     "url": "https://www.metro-sevilla.es/static/pdf/horarios-y-tarifas/horarios-y-tarifas.pdf"
+    },
+    {
+     "title": "Metro de Sevilla: Balance 2025",
+     "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/02/MetroDeSevilla_Balance%202025_def.pdf"
+    },
+    {
+     "title": "Omio: Sevilla-Córdoba",
+     "url": "https://omio.com/trains/sevilla-santa-justa/cordoba-central-icmop"
+    }
+   ]
+  },
+  "valencia": {
+   "verdict": "別開進老城：停 València Sud 地鐵站的免費停車場，506 格，搭地鐵進市中心。",
+   "park": [
+    {
+     "name": "València Sud",
+     "lat": 39.44082,
+     "lon": -0.4106,
+     "near": true,
+     "ride": "地鐵 1、2、7 號線進市中心",
+     "cost": "免費，506 格（2026/1 新站啟用）",
+     "overnight": null,
+     "url": "https://officialpress.es/estacion-de-valencia-sud/",
+     "title": "Official Press: Estación de València Sud (2026/1)"
+    }
+   ],
+   "ticket": "地鐵單程一區 1.5、兩區 2.8 歐元，首次加紙卡 1.1，售票機收信用卡。24 小時 Tourist Card 15.3 歐元起。",
+   "ticketUrl": "https://www.visitvalencia.com/planifica-tu-viaje-a-valencia/como-moverse/metro",
+   "last": "平日約 23:30；週五六與假日前夕開到約 3:00",
+   "lastUrl": "https://valencianews.es/comarcas/servicio-nocturno-metrovalencia-recuperacion/",
+   "sources": [
+    {
+     "title": "Official Press: Estación de València Sud (2026/1)",
+     "url": "https://officialpress.es/estacion-de-valencia-sud/"
+    },
+    {
+     "title": "Visit Valencia: Metro",
+     "url": "https://www.visitvalencia.com/planifica-tu-viaje-a-valencia/como-moverse/metro"
+    },
+    {
+     "title": "Visit Valencia: Tourist Card",
+     "url": "https://www.visitvalencia.com/en/shop/valencia-tourist-card/valencia-tourist-card"
+    },
+    {
+     "title": "Valencia News: servicio nocturno Metrovalencia",
+     "url": "https://valencianews.es/comarcas/servicio-nocturno-metrovalencia-recuperacion/"
+    },
+    {
+     "title": "Valencia Plaza: plazas gratuitas Metrovalencia (2024/3)",
+     "url": "https://valenciaplaza.com/metrovalencia-habilita-mas-1500-plazas-gratuitas-aparcamiento-durante-las-fallas"
+    }
+   ]
+  },
+  "lisbon": {
+   "verdict": "停市區邊的 EMEL 停車場，全天最多 2 至 2.6 歐元，搭地鐵進城；辛特拉也改搭火車。",
+   "park": [
+    {
+     "name": "Parque Ameixoeira",
+     "lat": 38.77959,
+     "lon": -9.15806,
+     "ride": "地鐵黃線到 Marquês de Pombal",
+     "cost": "每小時 0.5，全天最多 2 歐元",
+     "overnight": true,
+     "url": "https://www.emel.pt/pt/parques/ameixoeira/",
+     "title": "EMEL: Ameixoeira"
+    },
+    {
+     "name": "Parque Colégio Militar",
+     "lat": 38.75217,
+     "lon": -9.18833,
+     "ride": "地鐵藍線到 Baixa-Chiado",
+     "cost": "全天最多 2.6 歐元；8:00 至隔天 2:00 開放",
+     "overnight": null,
+     "url": "https://www.emel.pt/pt/parques/colegio-militar/",
+     "title": "EMEL: Colégio Militar"
+    }
+   ],
+   "ticket": "24 小時票 7.25 歐元，含地鐵與 Carris 公車、電車；也可直接刷感應信用卡，單程 1.92 歐元（2026）。",
+   "ticketUrl": "https://www.metrolisboa.pt/wp-content/uploads/2025/12/Tarifas_site_2026_PT.pdf",
+   "last": "地鐵 6:30 開始，起站末班 1:00",
+   "lastUrl": "https://www.metrolisboa.pt/en/faq/",
+   "trips": [
+    {
+     "to": "辛特拉 Sintra",
+     "by": "Rossio 搭火車 40 分鐘，約 20 分一班",
+     "url": "https://www.sintra-portugal.com/guides/Lisbon-to-Sintra.html"
+    }
+   ],
+   "sources": [
+    {
+     "title": "EMEL: Ameixoeira",
+     "url": "https://www.emel.pt/pt/parques/ameixoeira/"
+    },
+    {
+     "title": "EMEL: Colégio Militar",
+     "url": "https://www.emel.pt/pt/parques/colegio-militar/"
+    },
+    {
+     "title": "Metropolitano de Lisboa: Tarifas 2026",
+     "url": "https://www.metrolisboa.pt/wp-content/uploads/2025/12/Tarifas_site_2026_PT.pdf"
+    },
+    {
+     "title": "Metropolitano de Lisboa: FAQ",
+     "url": "https://www.metrolisboa.pt/en/faq/"
+    },
+    {
+     "title": "Sintra-Portugal: Lisbon to Sintra",
+     "url": "https://www.sintra-portugal.com/guides/Lisbon-to-Sintra.html"
+    }
+   ]
+  },
+  "athens": {
+   "verdict": "別開進市中心：停地鐵站的 STASY 停車場，一天約 4 歐元，3 號線直達 Syntagma。",
+   "park": [
+    {
+     "name": "Νομισματοκοπείο（Nomismatokopio）",
+     "lat": 38.0091,
+     "lon": 23.80577,
+     "near": true,
+     "ride": "地鐵 3 號線到 Syntagma",
+     "cost": "一天 4 歐元，24 小時開放",
+     "overnight": true,
+     "url": "https://metroeasy.com/athens-metro.html",
+     "title": "Metroeasy: Athens Metro"
+    },
+    {
+     "name": "Συγγρού-Φιξ（Syngrou-Fix）",
+     "lat": 37.9646,
+     "lon": 23.7268,
+     "near": true,
+     "ride": "地鐵 2 號線到 Akropoli 與 Syntagma",
+     "cost": "24 小時平日 8、週末 4 歐元（2026/7）",
+     "overnight": true,
+     "url": "https://www.gocar.gr/news/feed/54214,To_megalo_parkingk_A8hnas_me_642_8eseis_.html",
+     "title": "GoCar: ΣΤΑΣΥ Συγγρού-Φιξ (2026/7)"
+    },
+    {
+     "name": "Δουκίσσης Πλακεντίας（Doukissis Plakentias）",
+     "lat": 38.02396,
+     "lon": 23.83254,
+     "near": true,
+     "ride": "地鐵 3 號線到 Syntagma",
+     "overnight": null,
+     "url": "https://www.powergame.gr/akinita/1196402/stathmoi-tou-metro-choris-parkingk-to-elliniko-paradoxo/",
+     "title": "Powergame: πάρκινγκ σταθμών Μετρό (2025/11)"
+    }
+   ],
+   "ticket": "Visa、Mastercard 直接碰閘門：90 分鐘 1.2 歐元，一天最多扣 4.1 歐元。機場線另計，單程 9 歐元。",
+   "ticketUrl": "https://www.thisisathens.org/getting-around/public-transportation-metro-bus-tram",
+   "last": "平日到 0:00；2、3 號線週五到 2:00，週六整夜行駛",
+   "lastUrl": "https://www.thisisathens.org/getting-around/public-transportation-metro-bus-tram",
+   "trips": [
+    {
+     "to": "比雷埃夫斯港 Piraeus",
+     "by": "地鐵 3 號線從 Syntagma 約 20 分鐘",
+     "url": "https://greekreporter.com/2022/10/10/greece-metro-station-linking-piraeus-port-athens-airport/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "This is Athens: Public transportation",
+     "url": "https://www.thisisathens.org/getting-around/public-transportation-metro-bus-tram"
+    },
+    {
+     "title": "GoCar: ΣΤΑΣΥ Συγγρού-Φιξ (2026/7)",
+     "url": "https://www.gocar.gr/news/feed/54214,To_megalo_parkingk_A8hnas_me_642_8eseis_.html"
+    },
+    {
+     "title": "Powergame: πάρκινγκ σταθμών Μετρό (2025/11)",
+     "url": "https://www.powergame.gr/akinita/1196402/stathmoi-tou-metro-choris-parkingk-to-elliniko-paradoxo/"
+    },
+    {
+     "title": "Metroeasy: Athens Metro",
+     "url": "https://metroeasy.com/athens-metro.html"
+    },
+    {
+     "title": "Greek Reporter: Piraeus metro (2022)",
+     "url": "https://greekreporter.com/2022/10/10/greece-metro-station-linking-piraeus-port-athens-airport/"
+    }
+   ]
+  },
+  "beijing": {
+   "verdict": "外地車要先辦進京證，平日尖峰不能進五環、二環內全天禁行；停五環外搭地鐵。",
+   "park": [
+    {
+     "name": "新国展P7停车场（花梨坎站）",
+     "lat": 40.08335,
+     "lon": 116.55174,
+     "near": true,
+     "ride": "15 號線花梨坎站在旁邊，往望京方向進城再轉線",
+     "cost": "搭過地鐵或公車，當日最高 10 元；過夜無優惠（2026）",
+     "overnight": true,
+     "url": "https://www.bjnews.com.cn/detail/1797827966019278.html",
+     "title": "新京报：新国展P7停车场换乘优惠"
+    },
+    {
+     "name": "天通苑北站 P+R 停车场",
+     "lat": 40.08209,
+     "lon": 116.40677,
+     "near": true,
+     "ride": "5 號線直達東單、崇文門",
+     "cost": "用一卡通轉乘每次 2 元；過夜不適用優惠（2025）",
+     "overnight": null,
+     "url": "https://english.beijing.gov.cn/latest/news/202508/t20250827_4185134.html",
+     "title": "北京市政府：P+R 停车每次 2 元"
+    }
+   ],
+   "ticket": "閘機直接感應 Visa、Mastercard、JCB、美國運通、銀聯卡，不必買票；P+R 優惠只認一卡通。",
+   "ticketUrl": "https://english.beijing.gov.cn/travellinginbeijing/essentials/inboundtourismfacilitationmeasures/202603/t20260326_4566767.html",
+   "last": "5 號線往天通苑北，東單末班約 23:24。",
+   "lastUrl": "https://www.travelchinaguide.com/cityguides/beijing/transportation/subway-line5.htm",
+   "trips": [
+    {
+     "to": "八達嶺長城 Badaling",
+     "by": "北京北站搭高鐵約 35 分，二等座 31 元",
+     "url": "https://trains.ctrip.com/trainbooking/beijing-badaling/gaotie"
+    }
+   ],
+   "sources": [
+    {
+     "title": "北京市政府：P+R 停车每次 2 元",
+     "url": "https://english.beijing.gov.cn/latest/news/202508/t20250827_4185134.html"
+    },
+    {
+     "title": "新京报：新国展P7停车场换乘优惠",
+     "url": "https://www.bjnews.com.cn/detail/1797827966019278.html"
+    },
+    {
+     "title": "中国新闻网：进京通行证通告全文",
+     "url": "https://www.chinanews.com/gn/2021/07-27/9529827.shtml"
+    },
+    {
+     "title": "北京交警：2026 国庆交通管理措施",
+     "url": "https://m.gmw.cn/2026-10/03/content_1304571145.htm"
+    },
+    {
+     "title": "北京市政府：地铁支持五大卡组织刷卡",
+     "url": "https://english.beijing.gov.cn/travellinginbeijing/essentials/inboundtourismfacilitationmeasures/202603/t20260326_4566767.html"
+    },
+    {
+     "title": "Travel China Guide：Beijing Subway Line 5",
+     "url": "https://www.travelchinaguide.com/cityguides/beijing/transportation/subway-line5.htm"
+    },
+    {
+     "title": "携程：北京北—八达岭长城高铁",
+     "url": "https://trains.ctrip.com/trainbooking/beijing-badaling/gaotie"
+    }
+   ]
+  },
+  "shanghai": {
+   "verdict": "外地車牌平日 7:00–20:00 不能上高架，內環內尖峰也禁行；停外環外搭地鐵。",
+   "park": [
+    {
+     "name": "松江大学城站 P+R 停车场",
+     "lat": 31.05639,
+     "lon": 121.22861,
+     "near": true,
+     "ride": "9 號線直達徐家匯",
+     "cost": "18:00–7:00 共享停車一晚 10 元（2023）",
+     "overnight": true,
+     "url": "https://www.thepaper.cn/newsDetail_forward_23264736",
+     "title": "澎湃新闻：P+R停车场调查"
+    },
+    {
+     "name": "富锦路站 P+R 停车场",
+     "lat": 31.3941,
+     "lon": 121.41993,
+     "near": true,
+     "ride": "1 號線直達人民廣場；離 1 號口走路約 5 分",
+     "cost": "每小時 3 元，同卡轉乘一天 5 元（2023）",
+     "overnight": null,
+     "url": "https://www.thepaper.cn/newsDetail_forward_23264736",
+     "title": "澎湃新闻：P+R停车场调查"
+    },
+    {
+     "name": "漕盈路站 P+R 停车场",
+     "lat": 31.16233,
+     "lon": 121.09181,
+     "near": true,
+     "ride": "17 號線到虹橋火車站，再轉 2 號線",
+     "cost": "交通卡轉乘 5 元，掃碼曾收 20 元（2023）",
+     "overnight": null,
+     "url": "https://www.thepaper.cn/newsDetail_forward_23264736",
+     "title": "澎湃新闻：P+R停车场调查"
+    }
+   ],
+   "ticket": "閘機直接感應 Visa、Mastercard、JCB、美國運通卡；一日票 24 元、三日票 60 元（2026 年 12 月起）。",
+   "ticketUrl": "https://m.gmw.cn/2026-11/23/content_1304588616.htm",
+   "last": "9 號線徐家匯往松江末班約 23:26；週五、週六部分線延後。",
+   "lastUrl": "https://www.icauto.com.cn/chuxing/dt_153.html",
+   "sources": [
+    {
+     "title": "澎湃新闻：P+R停车场调查（2023）",
+     "url": "https://www.thepaper.cn/newsDetail_forward_23264736"
+    },
+    {
+     "title": "光明网：上海地铁新票价与日票（2026-12-01 起）",
+     "url": "https://m.gmw.cn/2026-11/23/content_1304588616.htm"
+    },
+    {
+     "title": "上海本地宝：外牌限行时间与路段",
+     "url": "https://sh.bendibao.com/traffic/201987/208561.shtm"
+    },
+    {
+     "title": "中国日报：上海地铁全网试点银行卡过闸",
+     "url": "https://cn.chinadaily.com.cn/a/202506/28/WS685fc6e9a3106af2b3c71733.html"
+    },
+    {
+     "title": "9号线首末班车时间（曹路—上海松江站）",
+     "url": "https://www.icauto.com.cn/chuxing/dt_153.html"
+    },
+    {
+     "title": "澎湃新闻：周五、周六延时运营线路",
+     "url": "https://www.thepaper.cn/newsDetail_forward_22834078"
+    }
+   ]
+  },
+  "hangzhou": {
+   "verdict": "旺季週末與假日 8:00–17:00 西湖景區單雙號限行；停外圍 1 號線車站再搭地鐵。",
+   "park": [
+    {
+     "name": "地铁九堡站临时公共停车场",
+     "lat": 30.31024,
+     "lon": 120.2618,
+     "near": true,
+     "ride": "1 號線九堡站 C 口，直達湖邊的龍翔橋站",
+     "cost": "每小時 4 元、24 小時最高 24 元，轉乘有折扣（2020）",
+     "overnight": null,
+     "url": "https://hznews.hangzhou.com.cn/chengshi/content/2020-11/29/content_7863079.htm",
+     "title": "杭州网：九堡站 P+R 停车场"
+    },
+    {
+     "name": "湘湖站 P+R 停车场",
+     "lat": 30.17002,
+     "lon": 120.23015,
+     "near": true,
+     "ride": "1 號線湘湖站，直達湖邊的龍翔橋站",
+     "cost": "刷同一張杭州通卡轉乘半價（2020）",
+     "overnight": null,
+     "url": "https://hznews.hangzhou.com.cn/chengshi/content/2020-07/24/content_7780264_2.htm",
+     "title": "杭州网：17 个 P+R 停车场名单与规则"
+    }
+   ],
+   "ticket": "單程 2–10 元；外國 Visa、Mastercard 綁支付寶或微信後掃乘車碼進站；直接刷外國卡多半不行。",
+   "ticketUrl": "https://chinafortravelers.com/guides/hangzhou-subway-guide/",
+   "last": "地鐵約 6:00–23:00。",
+   "lastUrl": "https://chinafortravelers.com/guides/hangzhou-subway-guide/",
+   "sources": [
+    {
+     "title": "杭州网：2026 秋季西湖限行与换乘停车场",
+     "url": "https://hznews.hangzhou.com.cn/chengshi/content/2026-09/08/content_9301341.htm"
+    },
+    {
+     "title": "杭州网：17 个 P+R 停车场名单与规则",
+     "url": "https://hznews.hangzhou.com.cn/chengshi/content/2020-07/24/content_7780264_2.htm"
+    },
+    {
+     "title": "杭州网：九堡站 P+R 停车场",
+     "url": "https://hznews.hangzhou.com.cn/chengshi/content/2020-11/29/content_7863079.htm"
+    },
+    {
+     "title": "China for Travelers：Hangzhou Metro guide 2026",
+     "url": "https://chinafortravelers.com/guides/hangzhou-subway-guide/"
+    }
+   ]
+  },
+  "nanjing": {
+   "verdict": "別開進市中心：外地車平日尖峰過江受限；停馬群或南京南站，搭地鐵進城。",
+   "park": [
+    {
+     "name": "马群综合换乘中心 P+R 停车场",
+     "lat": 32.05192,
+     "lon": 118.88971,
+     "near": true,
+     "ride": "2 號線直達新街口，途中經過下馬坊、苜蓿園",
+     "cost": "刷南京市民卡轉乘一次 5 元，否則照一般費率（2026）",
+     "overnight": null,
+     "url": "https://fgw.nanjing.gov.cn/njsfzhggwyh/202601/P020260107586054627681.pdf",
+     "title": "南京市发改委：2026 民生价格手册"
+    },
+    {
+     "name": "南京南站停车场 P5–P7",
+     "lat": 31.97056,
+     "lon": 118.7925,
+     "near": true,
+     "ride": "1、3 號線直達市區",
+     "cost": "白天每 15 分鐘 2 元，夜間每小時 1 元（2026）",
+     "overnight": true,
+     "url": "https://m.thepaper.cn/baijiahao_22157685",
+     "title": "江宁区融媒体中心：南京南站停车指南"
+    }
+   ],
+   "ticket": "外國 Visa、Mastercard 綁支付寶或微信掃乘車碼；一日票 20 元，首次進站起 24 小時。",
+   "ticketUrl": "https://www.wanderinchina.com/zh/destinations/nanjing/transport/metro/",
+   "last": "列車約 6:00–23:00，週末部分線到 23:30。",
+   "lastUrl": "https://www.wanderinchina.com/zh/destinations/nanjing/transport/metro/",
+   "sources": [
+    {
+     "title": "南京市发改委：2026 民生价格手册（停车收费）",
+     "url": "https://fgw.nanjing.gov.cn/njsfzhggwyh/202601/P020260107586054627681.pdf"
+    },
+    {
+     "title": "江宁区融媒体中心：南京南站停车指南",
+     "url": "https://m.thepaper.cn/baijiahao_22157685"
+    },
+    {
+     "title": "扬子晚报：南京南站停车场进口调整（2026-06）",
+     "url": "https://www.yzwb.net/news/sz/202606/t20260624_365630.html"
+    },
+    {
+     "title": "Wander in China：南京地鐵指南 2026",
+     "url": "https://www.wanderinchina.com/zh/destinations/nanjing/transport/metro/"
+    }
+   ]
+  },
+  "guangzhou": {
+   "verdict": "外地車牌平日 7:30–9:00、17:00–19:00 限行；從東邊來可停新塘站轉地鐵。",
+   "park": [
+    {
+     "name": "广州新塘站社会停车场",
+     "lat": 23.13456,
+     "lon": 113.59904,
+     "near": true,
+     "ride": "13 號線往天河公園方向，再轉線進市中心",
+     "cost": "前 30 分免費、首小時 3 元，24 小時最高 21 元（2026）",
+     "overnight": true,
+     "url": "https://news.ycwb.com/ikimvkltki/content_54207702.htm",
+     "title": "羊城晚报：新塘站社会停车场正式启用"
+    }
+   ],
+   "ticket": "閘機直接感應外國發行的 Visa、Mastercard、JCB、美國運通卡，不必買票或下載 App。",
+   "ticketUrl": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_10478194.html",
+   "sources": [
+    {
+     "title": "羊城晚报：新塘站社会停车场正式启用（2026-07）",
+     "url": "https://news.ycwb.com/ikimvkltki/content_54207702.htm"
+    },
+    {
+     "title": "光明网：广州新塘站社会停车场全面启用",
+     "url": "https://m.gmw.cn/2026-07/04/content_1304519630.htm"
+    },
+    {
+     "title": "广州市政府：地铁支持境外银行卡拍卡过闸",
+     "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_10478194.html"
+    },
+    {
+     "title": "Travel China Guide：Guangzhou Metro Line 13",
+     "url": "https://www.travelchinaguide.com/cityguides/guangdong/guangzhou/metro-line13.htm"
+    }
+   ]
+  },
+  "shenzhen": {
+   "verdict": "外地車牌平日 7:00–9:00、17:30–19:30 禁行；避開尖峰進城，停深圳北站轉地鐵。",
+   "park": [
+    {
+     "name": "深圳北站西广场地下停车场",
+     "lat": 22.61194,
+     "lon": 114.02389,
+     "near": true,
+     "ride": "4 號線直達會展中心、福田口岸",
+     "cost": "首小時 10 元，單日最高 60 元（到 2027-04-15）",
+     "overnight": true,
+     "tall": "限高 2.2 公尺",
+     "url": "https://sz.bendibao.com/jt/20261125/1016125.htm",
+     "title": "深圳本地宝：深圳北站西广场停车优惠续期"
+    }
+   ],
+   "ticket": "全線閘機直接感應 Visa、Mastercard、JCB、美國運通、銀聯卡（2026 年 9 月起），不必買票。",
+   "ticketUrl": "https://www.sz.gov.cn/cn/xxgk/bmtx/content/post_12980912.html",
+   "sources": [
+    {
+     "title": "深圳市政府：深圳北站停车惠民服务",
+     "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/mpost_12728626.html"
+    },
+    {
+     "title": "深圳市政府：地铁全线网支持国际银行卡",
+     "url": "https://www.sz.gov.cn/cn/xxgk/bmtx/content/post_12980912.html"
+    },
+    {
+     "title": "深圳本地宝：深圳北站西广场停车优惠续期",
+     "url": "https://sz.bendibao.com/jt/20261125/1016125.htm"
+    }
+   ]
+  },
+  "chongqing": {
+   "verdict": "立交多層、單行道多，市區難開：停外圍軌道站的 P+R，搭 1 或 3 號線進城。",
+   "park": [
+    {
+     "name": "双碑站 P+R 停车场",
+     "lat": 29.60838,
+     "lon": 106.44038,
+     "near": true,
+     "ride": "1 號線直達沙坪壩、小什字（近洪崖洞）",
+     "overnight": null,
+     "url": "https://epaper.cqwb.com.cn/attachment/202404/15/fcc556e8-6307-4a0e-a930-2553d2eb5470.pdf",
+     "title": "重庆晚报：已建成 P+R 停车场的轨道站"
+    },
+    {
+     "name": "举人坝站 P+R 停车场",
+     "lat": 29.79416,
+     "lon": 106.66354,
+     "near": true,
+     "ride": "搭 3 號線空港線到碧津站，再轉 3 號線主線進城",
+     "overnight": null,
+     "url": "https://epaper.cqwb.com.cn/attachment/202404/15/fcc556e8-6307-4a0e-a930-2553d2eb5470.pdf",
+     "title": "重庆晚报：已建成 P+R 停车场的轨道站"
+    }
+   ],
+   "ticket": "各站人工窗口可刷 Visa、Mastercard、JCB、美國運通卡，買單程票、一日票或三日票。",
+   "ticketUrl": "https://m.gmw.cn/2024-08/19/content_1303825161.htm",
+   "trips": [
+    {
+     "to": "武隆 Wulong",
+     "by": "重慶東站搭高鐵到武隆南站，約 50 分",
+     "url": "https://trains.ctrip.com/trainbooking/wulong-chongqing/gaotie"
+    }
+   ],
+   "sources": [
+    {
+     "title": "重庆晚报：已建成 P+R 停车场的轨道站（2024-04）",
+     "url": "https://epaper.cqwb.com.cn/attachment/202404/15/fcc556e8-6307-4a0e-a930-2553d2eb5470.pdf"
+    },
+    {
+     "title": "光明网：重庆轨道站点窗口可刷外卡（2024-08）",
+     "url": "https://m.gmw.cn/2024-08/19/content_1303825161.htm"
+    },
+    {
+     "title": "携程：武隆—重庆高铁班次",
+     "url": "https://trains.ctrip.com/trainbooking/wulong-chongqing/gaotie"
+    },
+    {
+     "title": "华龙网：3 号线北延伸段（碧津—举人坝）",
+     "url": "https://news.ifeng.com/c/7fc0TcLcLCM"
+    }
+   ]
+  },
+  "hongkong": {
+   "verdict": "不必開車進市區，港鐵就夠；內地車多半不能直接駛入，要先申請或預約。",
+   "park": [
+    {
+     "name": "錦上路站停車場",
+     "lat": 22.43435,
+     "lon": 114.06288,
+     "ride": "屯馬綫直達尖東、紅磡",
+     "cost": "每半小時 8 港元，同一張八達通轉乘 6 港元",
+     "overnight": true,
+     "url": "https://www.mtr.com.hk/en/customer/services/stations_carpark.html",
+     "title": "港鐵：車站停車場收費"
+    },
+    {
+     "name": "寶石湖邨停車場（上水泊車轉乘）",
+     "lat": 22.50333,
+     "lon": 114.1247,
+     "ride": "上水站搭東鐵綫直達金鐘",
+     "cost": "凌晨 2:15 後離場無轉乘優惠，每小時 17 港元（2025）",
+     "overnight": true,
+     "url": "https://td.gov.hk/filemanager/en/content_4841/Condition%20for%20PnR%202025.pdf",
+     "title": "運輸署：上水泊車轉乘條件"
+    },
+    {
+     "name": "香港口岸自動化停車場（易泊遊）",
+     "lat": 22.31652,
+     "lon": 113.95245,
+     "near": true,
+     "ride": "廣東、澳門私家車停這裡，過關後轉巴士",
+     "cost": "要先上網預約並付費",
+     "overnight": null,
+     "url": "https://www.stheadline.com/society/3597455/粵車南下機管局推出全新易泊遊-易泊飛累計5000架次車輛使用",
+     "title": "星島頭條：機管局推出易泊遊"
+    }
+   ],
+   "ticket": "遊客全日通 75 港元，24 小時不限次，不含機場快綫；閘機也能感應 Visa、Mastercard。",
+   "ticketUrl": "https://www.mtr.com.hk/en/customer/tickets/day_pass_tourist.html",
+   "trips": [
+    {
+     "to": "大澳 Tai O",
+     "by": "東涌站轉巴士；南大嶼山道路要許可證",
+     "url": "https://www.gov.hk/tc/residents/transport/roadandtraffic/oslancrp.htm"
+    }
+   ],
+   "sources": [
+    {
+     "title": "港鐵：車站停車場收費",
+     "url": "https://www.mtr.com.hk/en/customer/services/stations_carpark.html"
+    },
+    {
+     "title": "運輸署：上水泊車轉乘條件（2025）",
+     "url": "https://td.gov.hk/filemanager/en/content_4841/Condition%20for%20PnR%202025.pdf"
+    },
+    {
+     "title": "港鐵：遊客全日通",
+     "url": "https://www.mtr.com.hk/en/customer/tickets/day_pass_tourist.html"
+    },
+    {
+     "title": "港鐵：2026 票價單張（感應式卡）",
+     "url": "https://www.mtr.com.hk/archive/ch/pdf/joyyou/adult-child-elder-octopus-fare-leaflet2026.pdf"
+    },
+    {
+     "title": "政府資料一線通：停車場位置",
+     "url": "https://resource.data.one.gov.hk/td/carpark/basic_info_all.json"
+    },
+    {
+     "title": "星島頭條：機管局推出易泊遊（2026-07）",
+     "url": "https://www.stheadline.com/society/3597455/粵車南下機管局推出全新易泊遊-易泊飛累計5000架次車輛使用"
+    },
+    {
+     "title": "香港政府一站通：大嶼山自駕遊許可證",
+     "url": "https://www.gov.hk/tc/residents/transport/roadandtraffic/oslancrp.htm"
+    }
+   ]
+  },
+  "macau": {
+   "verdict": "市區不必開車：香港車經大橋停口岸東停車場，再轉巴士；粵車南下的車不適用。",
+   "park": [
+    {
+     "name": "港珠澳大橋邊檢大樓東公共停車場",
+     "lat": 22.204,
+     "lon": 113.5765,
+     "near": true,
+     "ride": "過關後在西區地面層搭公共巴士進市區",
+     "cost": "每小時 10 澳門元，24 小時最高 120",
+     "overnight": true,
+     "tall": "限高 2 公尺",
+     "url": "https://www.dsat.gov.mo/hzmb/carpark_east.aspx?lang=tc",
+     "title": "澳門交通事務局：東公共停車場"
+    }
+   ],
+   "ticket": "巴士單程 6 澳門元，可掃支付寶、銀聯乘車碼；投現不找零，外國信用卡不一定能感應。",
+   "ticketUrl": "https://macaubusiness.com/public-buses-to-accept-alipay-and-unionpay-transit-codes/",
+   "last": "輕軌週一至四到 23:15，週五至日與假日到 23:59。",
+   "lastUrl": "https://www.al.gov.mo/uploads/attachment/2026-08/ba7f48645212a05e9a2346e16ee0a0c1.pdf",
+   "sources": [
+    {
+     "title": "澳門交通事務局：東公共停車場",
+     "url": "https://www.dsat.gov.mo/hzmb/carpark_east.aspx?lang=tc"
+    },
+    {
+     "title": "香港政府一站通：澳門口岸泊車轉乘計劃",
+     "url": "https://www.gov.hk/tc/theme/guidebook/transport/driver/crossboundary/hzmbpnr.htm"
+    },
+    {
+     "title": "澳門交通事務局：口岸管理區交通設施",
+     "url": "https://www.dsat.gov.mo/hzmb/mac_area_info.aspx?lang=tc"
+    },
+    {
+     "title": "Macau Business：巴士接受支付寶與雲閃付乘車碼",
+     "url": "https://macaubusiness.com/public-buses-to-accept-alipay-and-unionpay-transit-codes/"
+    },
+    {
+     "title": "澳門立法會書面質詢：輕軌服務時間（2026-08）",
+     "url": "https://www.al.gov.mo/uploads/attachment/2026-08/ba7f48645212a05e9a2346e16ee0a0c1.pdf"
+    },
+    {
+     "title": "澳門政府回覆：東停車場與粵車南下（2026-03）",
+     "url": "https://al.gov.mo/uploads/attachment/2026-03/59e3cb7b078f06b93854823152cb1a8a.pdf"
+    }
+   ]
+  },
+  "tokyo": {
+   "verdict": "別開進市中心，計時停車費很高；停郊外車站或羽田機場，搭電車進城。",
+   "park": [
+    {
+     "name": "つくば駅前駐車場（南1–4・北1–3）",
+     "lat": 36.08277,
+     "lon": 140.11141,
+     "near": true,
+     "ride": "つくばエクスプレス直達秋葉原，最快 45 分",
+     "cost": "10 小時以上到 24 小時 2,200 日圓（2026）",
+     "overnight": true,
+     "url": "https://www.pref.ibaraki.jp/kikaku/kotsuseisaku/tetsudo/documents/parkandride2026tx.pdf",
+     "title": "茨城県：駅周辺の公設駐車場等 2026"
+    },
+    {
+     "name": "みらい平駅前駐車場",
+     "lat": 35.99462,
+     "lon": 140.03835,
+     "near": true,
+     "ride": "つくばエクスプレス直達秋葉原",
+     "cost": "24 小時最高 500 日圓；計時車位只有 15 格",
+     "overnight": true,
+     "url": "https://www.pref.ibaraki.jp/kikaku/kotsuseisaku/tetsudo/documents/parkandride2026tx.pdf",
+     "title": "茨城県：駅周辺の公設駐車場等 2026"
+    },
+    {
+     "name": "羽田空港 P4 駐車場",
+     "lat": 35.54945,
+     "lon": 139.78819,
+     "ride": "京急線到品川，或單軌電車到濱松町",
+     "cost": "24 小時 2,800 日圓，旺季 3,400；假日常滿",
+     "overnight": true,
+     "tall": "2.3 公尺；高頂車另有 16 格",
+     "url": "https://tokyo-haneda.com/access/parking/index.html",
+     "title": "羽田空港：駐車場"
+    }
+   ],
+   "ticket": "地鐵券 24／48／72 小時 1,000／1,500／2,000 日圓；地鐵閘機可感應信用卡，JR 還不行。",
+   "ticketUrl": "https://www.metro.tokyo.lg.jp/information/press/2026/01/2026013016",
+   "trips": [
+    {
+     "to": "鎌倉 Kamakura",
+     "by": "東京站搭 JR 橫須賀線直達，約 1 小時",
+     "url": "https://www.gltjp.com/en/article/item/21143/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "茨城県：駅周辺の公設駐車場等 2026",
+     "url": "https://www.pref.ibaraki.jp/kikaku/kotsuseisaku/tetsudo/documents/parkandride2026tx.pdf"
+    },
+    {
+     "title": "羽田空港：駐車場",
+     "url": "https://tokyo-haneda.com/access/parking/index.html"
+    },
+    {
+     "title": "東京都：Tokyo Subway Ticket 改價（2026-03-14 起）",
+     "url": "https://www.metro.tokyo.lg.jp/information/press/2026/01/2026013016"
+    },
+    {
+     "title": "KEK：つくばエクスプレス",
+     "url": "https://www2.kek.jp/rso/Access/TX.html"
+    },
+    {
+     "title": "くるまのニュース：東京のコインパーキング料金（2022）",
+     "url": "https://kuruma-news.jp/post/472211"
+    },
+    {
+     "title": "トラベル Watch：羽田空港駐車場の値上げ",
+     "url": "https://travel.watch.impress.co.jp/docs/news/2037210.html"
+    },
+    {
+     "title": "japan-guide：Credit card tap payment on trains",
+     "url": "https://www.japan-guide.com/e/e2359_credit_card_tap.html"
+    },
+    {
+     "title": "GOOD LUCK TRIP：Tokyo to Kamakura",
+     "url": "https://www.gltjp.com/en/article/item/21143/"
+    }
+   ]
+  },
+  "kyoto": {
+   "verdict": "旺季別開進市區：市政府要旅客停大津、山科或長岡京，再搭電車進城。",
+   "park": [
+    {
+     "name": "明日都浜大津公共駐車場（大津）",
+     "lat": 35.01136,
+     "lon": 135.86384,
+     "near": true,
+     "ride": "京阪京津線直通地下鐵東西線，到三條京阪",
+     "cost": "當日最高 750 日圓；買京阪指定票 500 日圓",
+     "overnight": true,
+     "url": "https://www.city.otsu.lg.jp/soshiki/036/1811/g/chusha/1390367855274.html",
+     "title": "大津市：明日都浜大津公共駐車場"
+    },
+    {
+     "name": "京都市山科駅前駐車場",
+     "lat": 34.99222,
+     "lon": 135.81722,
+     "near": true,
+     "ride": "地下鐵東西線或 JR 進市區",
+     "cost": "30 分 170 日圓，平日最高 1,360；夜間 1,250",
+     "overnight": true,
+     "tall": "車高 2.3、車長 5 公尺",
+     "url": "http://www.yamashina-parking.jp/price.html",
+     "title": "山科駅前駐車場：利用料金"
+    },
+    {
+     "name": "長岡京駅西駐車場",
+     "lat": 34.92352,
+     "lon": 135.7007,
+     "near": true,
+     "ride": "JR 京都線直達京都站",
+     "cost": "一天最高 1,500 日圓，出示參拜券 800；過夜加 300",
+     "overnight": true,
+     "url": "https://www.nud.jp/park/price/",
+     "title": "長岡京駅西駐車場：料金表"
+    }
+   ],
+   "ticket": "地下鐵・巴士 1 日券 1,100 日圓，地下鐵站窗口買；地下鐵和市巴士都不能感應信用卡。",
+   "ticketUrl": "https://ja.kyoto.travel/feature/traffic/ticket.php",
+   "trips": [
+    {
+     "to": "奈良 Nara",
+     "by": "京都站搭近鐵特急約 37 分，1,280 日圓",
+     "url": "https://www.gltjp.com/ja/article/item/20942/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "京都市：2026 秋季パークアンドライド",
+     "url": "https://www.city.kyoto.lg.jp/tokei/cmsfiles/contents/0000359/359618/HPup.pdf"
+    },
+    {
+     "title": "大津市：明日都浜大津公共駐車場",
+     "url": "https://www.city.otsu.lg.jp/soshiki/036/1811/g/chusha/1390367855274.html"
+    },
+    {
+     "title": "山科駅前駐車場：利用料金",
+     "url": "http://www.yamashina-parking.jp/price.html"
+    },
+    {
+     "title": "山科駅前駐車場：車輛限制",
+     "url": "http://www.yamashina-parking.jp/"
+    },
+    {
+     "title": "長岡京駅西駐車場：料金表",
+     "url": "https://www.nud.jp/park/price/"
+    },
+    {
+     "title": "長岡京駅西駐車場：パーク＆ライド",
+     "url": "https://www.nud.jp/park/park-ride/"
+    },
+    {
+     "title": "京都觀光官網：乘車券",
+     "url": "https://ja.kyoto.travel/feature/traffic/ticket.php"
+    },
+    {
+     "title": "japan-guide：Credit card tap payment on trains",
+     "url": "https://www.japan-guide.com/e/e2359_credit_card_tap.html"
+    },
+    {
+     "title": "GOOD LUCK TRIP：京都から奈良へのアクセス",
+     "url": "https://www.gltjp.com/ja/article/item/20942/"
+    }
+   ]
+  },
+  "osaka": {
+   "verdict": "市中心不必開車：停北邊桃山台或東邊門真市站，搭電車直達梅田、淀屋橋。",
+   "park": [
+    {
+     "name": "タイムズアザール桃山台駐車場（屋上）",
+     "lat": 34.79263,
+     "lon": 135.49739,
+     "near": true,
+     "ride": "北大阪急行直通御堂筋線，到梅田、難波",
+     "cost": "24 小時最高 700 日圓，刷 IC 卡轉乘 600（2026）",
+     "overnight": true,
+     "url": "https://newscast.jp/smart/news/8894255",
+     "title": "タイムズ24：桃山台駅パーク&ライド"
+    },
+    {
+     "name": "タイムズ門真駅前第7",
+     "lat": 34.73816,
+     "lon": 135.58328,
+     "near": true,
+     "ride": "京阪本線到京橋、淀屋橋",
+     "cost": "24 小時最高平日 700、假日 500 日圓；轉乘減 220",
+     "overnight": true,
+     "url": "https://btimes.jp/osaka/times/BUK0027146/",
+     "title": "タイムズ門真駅前第7 料金"
+    }
+   ],
+   "ticket": "Osaka Metro 一日券平日 820、假日 620 日圓；閘機可感應信用卡，自動套用單日上限。",
+   "ticketUrl": "https://subway.osakametro.co.jp/guide/page/enjoy-eco.php",
+   "sources": [
+    {
+     "title": "北大阪急行・タイムズ24：桃山台駅パーク&ライド（2026-06）",
+     "url": "https://newscast.jp/smart/news/8894255"
+    },
+    {
+     "title": "京阪電車：京阪線パーク&ライド",
+     "url": "https://www.keihan.co.jp/traffic/useful/parkandride/keihan.html"
+    },
+    {
+     "title": "タイムズ門真駅前第7 料金",
+     "url": "https://btimes.jp/osaka/times/BUK0027146/"
+    },
+    {
+     "title": "Osaka Metro：エンジョイエコカード",
+     "url": "https://subway.osakametro.co.jp/guide/page/enjoy-eco.php"
+    },
+    {
+     "title": "japan-guide：Credit card tap payment on trains",
+     "url": "https://www.japan-guide.com/e/e2359_credit_card_tap.html"
+    }
+   ]
+  },
+  "seoul": {
+   "verdict": "別開進市中心：公營停車場一小時最高 7,200 韓元；停外圍轉乘停車場只要 1,200。",
+   "park": [
+    {
+     "name": "개화역 환승주차장（開花站）",
+     "lat": 37.57861,
+     "lon": 126.79833,
+     "near": true,
+     "ride": "9 號線直達汝矣島、高速巴士客運站",
+     "cost": "5 分鐘 100 韓元，刷交通卡轉乘半價",
+     "overnight": null,
+     "url": "https://sisul.or.kr/open_content/parking/guidance/fee.jsp",
+     "title": "서울시설공단：공영주차장 요금"
+    },
+    {
+     "name": "복정역 환승주차장（福井站）",
+     "lat": 37.47083,
+     "lon": 127.12694,
+     "near": true,
+     "ride": "8 號線到蠶室；水仁盆唐線到江南一帶",
+     "cost": "5 分鐘 100 韓元，刷交通卡轉乘半價",
+     "overnight": null,
+     "url": "https://sisul.or.kr/open_content/parking/guidance/fee.jsp",
+     "title": "서울시설공단：공영주차장 요금"
+    },
+    {
+     "name": "도봉산역 환승주차장（道峰山站）",
+     "lat": 37.68944,
+     "lon": 127.04583,
+     "near": true,
+     "ride": "1 號線直達鐘路、市廳；7 號線往江南",
+     "cost": "5 分鐘 100 韓元，刷交通卡轉乘半價",
+     "overnight": null,
+     "url": "https://sisul.or.kr/open_content/parking/guidance/fee.jsp",
+     "title": "서울시설공단：공영주차장 요금"
+    }
+   ],
+   "ticket": "氣候同行卡短期券 2 日 8,000、3 日 10,000 韓元；1–8 號線新售票機收外國 Visa、Mastercard。",
+   "ticketUrl": "https://news.seoul.go.kr/traffic/archives/510651?listPage=1",
+   "last": "地鐵收班後有貓頭鷹公車，23:00–6:00，2,500 韓元。",
+   "lastUrl": "https://news.seoul.go.kr/traffic/archives/27974",
+   "sources": [
+    {
+     "title": "서울시설공단：공영주차장 요금",
+     "url": "https://sisul.or.kr/open_content/parking/guidance/fee.jsp"
+    },
+    {
+     "title": "서울시：개화역 광역환승센터",
+     "url": "https://news.seoul.go.kr/traffic/archives/2745"
+    },
+    {
+     "title": "서울시：기후동행카드 단기권 유지 안내",
+     "url": "https://news.seoul.go.kr/traffic/public/climatecard-faq/faq-stop"
+    },
+    {
+     "title": "서울시：지하철 발매기 해외카드 결제",
+     "url": "https://news.seoul.go.kr/traffic/archives/516544"
+    },
+    {
+     "title": "서울시：올빼미버스",
+     "url": "https://news.seoul.go.kr/traffic/archives/27974"
+    },
+    {
+     "title": "서울시：기후동행카드 요금",
+     "url": "https://news.seoul.go.kr/traffic/archives/510651?listPage=1"
+    }
+   ]
+  },
+  "taipei": {
+   "verdict": "市區機車多、車位難找：停動物園或南港展覽館的轉乘停車場，搭捷運進城。",
+   "park": [
+    {
+     "name": "捷運動物園站堤外停車場",
+     "lat": 24.99865,
+     "lon": 121.57888,
+     "ride": "文湖線直達大安、忠孝復興",
+     "cost": "平日一次 50 元；假日白天每小時 60 元",
+     "overnight": true,
+     "url": "https://www.metro.taipei/cp.aspx?n=D480E43D9D7F679D",
+     "title": "臺北捷運：動物園站堤外停車場收費"
+    },
+    {
+     "name": "捷運南港展覽館站轉乘停車場",
+     "lat": 25.05548,
+     "lon": 121.61896,
+     "ride": "板南線直達忠孝復興、台北車站",
+     "cost": "悠遊卡轉乘每小時減 5 元",
+     "overnight": null,
+     "tall": "限高 2.0 公尺",
+     "url": "https://www.metro.taipei/cp.aspx?n=0575F79D94AB3A9D",
+     "title": "臺北捷運：收費轉乘停車場"
+    },
+    {
+     "name": "捷運淡水站轉乘停車場",
+     "lat": 25.16768,
+     "lon": 121.44544,
+     "ride": "淡水信義線直達台北車站",
+     "cost": "平日每小時 30、假日 60 元，深夜 20 元（2026）",
+     "overnight": true,
+     "tall": "B1 限高 2.0、B2 1.8 公尺",
+     "url": "https://udn.com/news/story/7323/9271453",
+     "title": "聯合報：北捷淡水停車場費率"
+    }
+   ],
+   "ticket": "閘機可感應 Visa、Mastercard、JCB 等國內外信用卡（2026 年 7 月起），進出站用同一張卡。",
+   "ticketUrl": "https://www.gvm.com.tw/article/131263",
+   "last": "各線末班車 24:00 從端點站發車。",
+   "lastUrl": "https://supertaste.tvbs.com.tw/asia/358916",
+   "trips": [
+    {
+     "to": "九份 Jiufen",
+     "by": "西門站搭 965 路公車直達；假日山路常管制",
+     "url": "https://gofunit.com/九份交通/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "臺北捷運：收費轉乘停車場位置與限高",
+     "url": "https://www.metro.taipei/cp.aspx?n=0575F79D94AB3A9D"
+    },
+    {
+     "title": "臺北捷運：動物園站堤外停車場收費",
+     "url": "https://www.metro.taipei/cp.aspx?n=D480E43D9D7F679D"
+    },
+    {
+     "title": "聯合報：北捷淡水停車場費率（2026-01）",
+     "url": "https://udn.com/news/story/7323/9271453"
+    },
+    {
+     "title": "遠見：北捷信用卡感應進站",
+     "url": "https://www.gvm.com.tw/article/131263"
+    },
+    {
+     "title": "九份交通整理",
+     "url": "https://gofunit.com/九份交通/"
+    },
+    {
+     "title": "食尚玩家：北捷營運時間",
+     "url": "https://supertaste.tvbs.com.tw/asia/358916"
+    }
+   ]
+  },
+  "nyc": {
+   "verdict": "別開進曼哈頓 60 街以南：尖峰進區收 9 美元。車停紐澤西車站，搭火車進城。",
+   "park": [
+    {
+     "name": "Metropark Station",
+     "lat": 40.5681,
+     "lon": -74.3298,
+     "near": true,
+     "ride": "NJ Transit 東北走廊線直達 Penn Station，約 45 分鐘",
+     "cost": "16 小時 10 美元、24 小時 15 美元，非居民同價",
+     "overnight": true,
+     "url": "https://www.njtransit.com/station/metropark-station",
+     "title": "Metropark Station（NJ Transit）"
+    },
+    {
+     "name": "Liberty State Park Light Rail Station",
+     "lat": 40.7092,
+     "lon": -74.0579,
+     "near": true,
+     "ride": "Hudson-Bergen 輕軌到 Exchange Place，轉 PATH 進曼哈頓",
+     "cost": "白天 9 美元；過夜 24 小時 30 美元，售票機買票",
+     "overnight": true,
+     "url": "https://www.njtransit.com/station/liberty-state-park-light-rail-station",
+     "title": "Liberty State Park Light Rail Station（NJ Transit）"
+    },
+    {
+     "name": "Secaucus Junction（Edison ParkFast）",
+     "lat": 40.7616,
+     "lon": -74.075,
+     "near": true,
+     "ride": "NJ Transit 直達 Penn Station，約 10 分鐘",
+     "cost": "民營，價格看現場公告；超大車另加價",
+     "overnight": true,
+     "url": "https://www.njtransit.com/station/secaucus-junction-station",
+     "title": "Secaucus Junction Station（NJ Transit）"
+    }
+   ],
+   "ticket": "地鐵、公車 3 美元，感應式信用卡或手機直接刷；同一張卡 7 天最多扣 35 美元。NJ Transit 要另外買票。",
+   "ticketUrl": "https://www.mta.info/fares-tolls/subway-bus/tap-and-ride",
+   "last": "地鐵全年 24 小時營運；NJ Transit 不是，回程末班先查時刻表。",
+   "lastUrl": "https://www.mta.info/guides/riding-the-subway",
+   "trips": [
+    {
+     "to": "總督島 Governors Island",
+     "by": "曼哈頓南端 South St 10 號搭渡輪約 10 分鐘，島上禁車",
+     "url": "https://www.nps.gov/gois/planyourvisit/directions.htm"
+    }
+   ],
+   "sources": [
+    {
+     "title": "About the Congestion Relief Zone toll（MTA）",
+     "url": "https://www.mta.info/fares-tolls/tolls/congestion-relief-zone/about"
+    },
+    {
+     "title": "Tap and ride（MTA）",
+     "url": "https://www.mta.info/fares-tolls/subway-bus/tap-and-ride"
+    },
+    {
+     "title": "How to ride the NYC subway（MTA）",
+     "url": "https://www.mta.info/guides/riding-the-subway"
+    },
+    {
+     "title": "Metropark Station（NJ Transit）",
+     "url": "https://www.njtransit.com/station/metropark-station"
+    },
+    {
+     "title": "Liberty State Park Light Rail Station（NJ Transit）",
+     "url": "https://www.njtransit.com/station/liberty-state-park-light-rail-station"
+    },
+    {
+     "title": "Overnight parking at two HBLR stations（NJ Transit，2026 年 3 月）",
+     "url": "https://www.njtransit.com/press-releases/nj-transit-offer-limited-overnight-parking-two-hblr-stations"
+    },
+    {
+     "title": "Secaucus Junction Station（NJ Transit）",
+     "url": "https://www.njtransit.com/station/secaucus-junction-station"
+    },
+    {
+     "title": "Metropark 到 Manhattan 車程（Rome2Rio）",
+     "url": "https://www.rome2rio.com/s/Metropark-Station/Port-Authority-Bus-Terminal"
+    },
+    {
+     "title": "Governors Island Directions（NPS）",
+     "url": "https://www.nps.gov/gois/planyourvisit/directions.htm"
+    }
+   ]
+  },
+  "boston": {
+   "verdict": "別開進老城：單行道多，隧道禁帶丙烷。車停綠線或紅線外圍站，平日 6 到 9 美元。",
+   "park": [
+    {
+     "name": "Riverside Station",
+     "lat": 42.3373,
+     "lon": -71.2524,
+     "near": true,
+     "ride": "綠線 D 線直達 Park Street 一帶",
+     "cost": "平日 6 美元、週末 3 美元；雪災緊急狀態時禁過夜",
+     "overnight": true,
+     "url": "https://www.mbta.com/stops/place-river",
+     "title": "Riverside（MBTA）"
+    },
+    {
+     "name": "Alewife Garage",
+     "lat": 42.3961,
+     "lon": -71.1413,
+     "near": true,
+     "ride": "紅線到 Harvard、Park Street，約 20 分鐘",
+     "cost": "平日 9 美元、週末 3 美元，用 PayByPhone 付",
+     "overnight": true,
+     "url": "https://www.mbta.com/stops/place-alfcl",
+     "title": "Alewife（MBTA）"
+    },
+    {
+     "name": "Quincy Adams Garage",
+     "lat": 42.2332,
+     "lon": -71.0071,
+     "near": true,
+     "ride": "紅線直達 South Station、Park Street",
+     "cost": "平日 9 美元、週末 3 美元；2026 年 11 月起只開 A 側",
+     "overnight": true,
+     "url": "https://www.mbta.com/stops/place-qamnl",
+     "title": "Quincy Adams（MBTA）"
+    }
+   ],
+   "ticket": "地鐵單程 2.40 美元，感應式信用卡或手機直接刷；24 小時票 11 美元，要在車站售票機買。",
+   "ticketUrl": "https://www.mbta.com/fares",
+   "last": "週日至四約凌晨 1 點、週五六約 2 點收班；要轉車就提早半小時到市中心站。",
+   "lastUrl": "https://www.mbta.com/guides/subway-guide",
+   "trips": [
+    {
+     "to": "塞勒姆 Salem",
+     "by": "通勤火車從 North Station 約 30 分鐘；10 月停車難",
+     "url": "https://www.hauntedhappenings.org/listing/mbta-train-bus-service/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Stations and Rates（MBTA）",
+     "url": "https://www.mbta.com/parking/stations-and-rates"
+    },
+    {
+     "title": "Overnight Parking（MBTA）",
+     "url": "https://www.mbta.com/parking/overnight-parking"
+    },
+    {
+     "title": "Riverside（MBTA）",
+     "url": "https://www.mbta.com/stops/place-river"
+    },
+    {
+     "title": "Alewife（MBTA）",
+     "url": "https://www.mbta.com/stops/place-alfcl"
+    },
+    {
+     "title": "Quincy Adams（MBTA）",
+     "url": "https://www.mbta.com/stops/place-qamnl"
+    },
+    {
+     "title": "Fares Overview（MBTA）",
+     "url": "https://www.mbta.com/fares"
+    },
+    {
+     "title": "Beginner's Guide to the Subway（MBTA）",
+     "url": "https://www.mbta.com/guides/subway-guide"
+    },
+    {
+     "title": "MBTA Train & Bus Service（Haunted Happenings）",
+     "url": "https://www.hauntedhappenings.org/listing/mbta-train-bus-service/"
+    }
+   ]
+  },
+  "dc": {
+   "verdict": "車停外圍地鐵站再進城：四個站有多日車位，最多連停 10 天，週末停車免費。",
+   "park": [
+    {
+     "name": "Franconia-Springfield Station",
+     "lat": 38.766,
+     "lon": -77.1686,
+     "near": true,
+     "ride": "藍線直達 Smithsonian、Metro Center",
+     "cost": "平日搭車 4.95、沒搭 8.95 美元；多日車位 97 個",
+     "overnight": true,
+     "url": "https://www.wmata.com/ridertools/station/franconia-springfield/info",
+     "title": "Franconia-Springfield Station Info（WMATA）"
+    },
+    {
+     "name": "Greenbelt Station",
+     "lat": 39.01139,
+     "lon": -76.91167,
+     "near": true,
+     "ride": "綠線直達 Gallery Place、L'Enfant Plaza",
+     "cost": "平日搭車 4.95、沒搭 8.95 美元；多日車位 30 個",
+     "overnight": true,
+     "url": "https://www.wmata.com/ridertools/station/greenbelt/info",
+     "title": "Greenbelt Station Info（WMATA）"
+    },
+    {
+     "name": "Huntington Station",
+     "lat": 38.7941,
+     "lon": -77.0753,
+     "near": true,
+     "ride": "黃線直達 L'Enfant Plaza、Gallery Place",
+     "cost": "平日搭車 4.95、沒搭 8.95 美元；多日車位 30 個",
+     "overnight": true,
+     "url": "https://www.wmata.com/ridertools/station/huntington/info",
+     "title": "Huntington Station Info（WMATA）"
+    }
+   ],
+   "ticket": "單程 2.25 至 6.75 美元，夜間和週末最多 2.50；感應式信用卡進出都刷。1 日票 13.50 美元，要有 SmarTrip 卡。",
+   "ticketUrl": "https://www.wmata.com/ride/guides/new-riders.html",
+   "last": "約午夜收班，週五六約凌晨 2 點；各站末班不同。",
+   "lastUrl": "https://www.wmata.com/ride/guides/new-riders.html",
+   "sources": [
+    {
+     "title": "Parking（WMATA）",
+     "url": "https://www.wmata.com/service/parking/"
+    },
+    {
+     "title": "Franconia-Springfield Station Info（WMATA）",
+     "url": "https://www.wmata.com/ridertools/station/franconia-springfield/info"
+    },
+    {
+     "title": "Greenbelt Station Info（WMATA）",
+     "url": "https://www.wmata.com/ridertools/station/greenbelt/info"
+    },
+    {
+     "title": "Huntington Station Info（WMATA）",
+     "url": "https://www.wmata.com/ridertools/station/huntington/info"
+    },
+    {
+     "title": "New Rider Guide（WMATA）",
+     "url": "https://www.wmata.com/ride/guides/new-riders.html"
+    }
+   ]
+  },
+  "chicago": {
+   "verdict": "車停 Rosemont 藍線站再進城：可過夜，24 小時 16 美元，藍線整夜有車。",
+   "park": [
+    {
+     "name": "Rosemont Park & Ride",
+     "lat": 41.9835,
+     "lon": -87.8594,
+     "near": true,
+     "ride": "藍線到市中心 Loop，約 40 分鐘",
+     "cost": "14 小時 10、24 小時 16 美元；預訂兩天以上每日 12",
+     "overnight": true,
+     "tall": "大型車位限高 18、限長 30 呎",
+     "url": "https://www.transitchicago.com/parking/",
+     "title": "Parking at L stations（CTA）"
+    },
+    {
+     "name": "Cumberland Park & Ride",
+     "lat": 41.98425,
+     "lon": -87.83803,
+     "near": true,
+     "ride": "藍線到市中心 Loop，在 Rosemont 的下一站",
+     "cost": "12 小時 7、24 小時 14 美元；預訂兩天以上每日 12",
+     "overnight": true,
+     "tall": "限高 6 呎 10 吋（約 2.08 公尺）",
+     "url": "https://www.transitchicago.com/parking/",
+     "title": "Parking at L stations（CTA）"
+    },
+    {
+     "name": "Midway Park & Ride",
+     "lat": 41.78661,
+     "lon": -87.73788,
+     "near": true,
+     "ride": "橘線到市中心 Loop，約 20 至 25 分鐘",
+     "cost": "12 小時 10 美元",
+     "overnight": null,
+     "url": "https://www.transitchicago.com/parking/",
+     "title": "Parking at L stations（CTA）"
+    }
+   ],
+   "ticket": "單程 2.50 美元，感應式信用卡或手機直接刷；1 日票（Ventra 票）5 美元。O’Hare 站進站 5 美元。",
+   "ticketUrl": "https://www.transitchicago.com/fares/",
+   "last": "藍線全線 24 小時營運，半夜也能回停車場。",
+   "lastUrl": "https://www.transitchicago.com/blueline/",
+   "sources": [
+    {
+     "title": "Parking at L stations（CTA）",
+     "url": "https://www.transitchicago.com/parking/"
+    },
+    {
+     "title": "Fares（CTA）",
+     "url": "https://www.transitchicago.com/fares/"
+    },
+    {
+     "title": "Blue Line（CTA）",
+     "url": "https://www.transitchicago.com/blueline/"
+    },
+    {
+     "title": "Airports: travel times（CTA）",
+     "url": "https://www.transitchicago.com/airports/"
+    },
+    {
+     "title": "CTA Rosemont Blue Line（Parking.com）",
+     "url": "https://parking.com/chicago/commuter-station/cta-rosemont-blue-line"
+    },
+    {
+     "title": "CTA Blue Line Cumberland Garage（ParkMobile）",
+     "url": "https://parkmobile.io/parking/locations/il/chicago-parking/parking-lot/cta-blue-line-cumberland-garage"
+    }
+   ]
+  },
+  "sf": {
+   "verdict": "市區砸車多，車裡什麼都別留。車停灣區外圍 BART 站，搭車進城。",
+   "park": [
+    {
+     "name": "Dublin/Pleasanton BART",
+     "lat": 37.7017,
+     "lon": -121.899,
+     "near": true,
+     "ride": "BART 藍線到 Embarcadero，約 45 分鐘",
+     "cost": "每日 3.40 美元；過夜先訂多日車位，每日 5 美元",
+     "overnight": true,
+     "tall": "限長 19 呎、寬 6.5 呎、重 3 噸",
+     "url": "https://www.bart.gov/stations/dubl",
+     "title": "Dublin/Pleasanton Station（BART）"
+    },
+    {
+     "name": "Colma BART",
+     "lat": 37.68472,
+     "lon": -122.46611,
+     "near": true,
+     "ride": "BART 直達 Powell、Embarcadero",
+     "cost": "每日 3.40 美元；過夜先訂多日車位，每日 5 美元",
+     "overnight": true,
+     "tall": "限長 19 呎、寬 6.5 呎、重 3 噸",
+     "url": "https://www.bart.gov/stations/colm",
+     "title": "Colma Station（BART）"
+    },
+    {
+     "name": "El Cerrito del Norte BART",
+     "lat": 37.9252,
+     "lon": -122.317,
+     "near": true,
+     "ride": "BART 過灣到 Embarcadero、Powell",
+     "cost": "每日 3.40 美元；過夜先訂多日車位，每日 5 美元",
+     "overnight": true,
+     "tall": "限長 19 呎、寬 6.5 呎、重 3 噸",
+     "url": "https://www.bart.gov/stations/deln",
+     "title": "El Cerrito del Norte Station（BART）"
+    }
+   ],
+   "ticket": "BART 按距離計費，感應式信用卡進出刷同一張。市區 Muni 1 日票 5.70 美元，含纜車的 15 美元（2026 年）。",
+   "ticketUrl": "https://www.sfmta.com/getting-around/muni/fares",
+   "last": "BART 每天約午夜開出末班，各站時間不同，先查行程。",
+   "lastUrl": "https://www.bart.gov/guide/faq",
+   "trips": [
+    {
+     "to": "繆爾森林 Muir Woods",
+     "by": "4 至 10 月五六日和假日，Larkspur 碼頭接駁車",
+     "url": "https://www.goldengate.org/muir-woods-shuttle-starts-for-the-2026-season/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Parking Overview（BART）",
+     "url": "https://www.bart.gov/guide/parking"
+    },
+    {
+     "title": "Parking Rules, Terms and Conditions（BART，2025 年 10 月）",
+     "url": "https://www.bart.gov/sites/default/files/2025-10/ParkingRules.pdf"
+    },
+    {
+     "title": "Dublin/Pleasanton Station（BART）",
+     "url": "https://www.bart.gov/stations/dubl"
+    },
+    {
+     "title": "Colma Station（BART）",
+     "url": "https://www.bart.gov/stations/colm"
+    },
+    {
+     "title": "El Cerrito del Norte Station（BART）",
+     "url": "https://www.bart.gov/stations/deln"
+    },
+    {
+     "title": "Paying Your Fare（BART）",
+     "url": "https://www.bart.gov/tickets"
+    },
+    {
+     "title": "FAQ（BART）",
+     "url": "https://www.bart.gov/guide/faq"
+    },
+    {
+     "title": "Fares（SFMTA）",
+     "url": "https://www.sfmta.com/getting-around/muni/fares"
+    },
+    {
+     "title": "Park Smart 防砸車宣導（SFMTA，2018 年）",
+     "url": "https://www.sfmta.com/blog/park-smart-if-you-love-it-dont-leave-it"
+    },
+    {
+     "title": "Pleasanton 到 Embarcadero 車程（Rome2Rio）",
+     "url": "https://www.rome2rio.com/s/Pleasanton/Embarcadero-Station"
+    },
+    {
+     "title": "Muir Woods Shuttle 2026（Golden Gate Transit）",
+     "url": "https://www.goldengate.org/muir-woods-shuttle-starts-for-the-2026-season/"
+    }
+   ]
+  },
+  "seattle": {
+   "verdict": "車停輕軌外圍站進城，車內清空。只能停 24 小時，逾時可拖吊。",
+   "park": [
+    {
+     "name": "Angle Lake Station",
+     "lat": 47.4228,
+     "lon": -122.298,
+     "near": true,
+     "ride": "1 號線到 Westlake，約 41 分鐘",
+     "cost": "免費，最多停 24 小時；2027 年起部分車站要收費",
+     "overnight": true,
+     "tall": "禁拖車；逾 10,000 磅會拖吊",
+     "url": "https://www.soundtransit.org/ride-with-us/parking",
+     "title": "Parking（Sound Transit）"
+    },
+    {
+     "name": "Lynnwood City Center Station",
+     "lat": 47.8161,
+     "lon": -122.296,
+     "near": true,
+     "ride": "1 號線到 Westlake，約 31 分鐘",
+     "cost": "免費，最多停 24 小時；2027 年起部分車站要收費",
+     "overnight": true,
+     "tall": "禁拖車；逾 10,000 磅會拖吊",
+     "url": "https://www.soundtransit.org/ride-with-us/parking",
+     "title": "Parking（Sound Transit）"
+    },
+    {
+     "name": "South Bellevue Station",
+     "lat": 47.58639,
+     "lon": -122.19028,
+     "near": true,
+     "ride": "2 號線過湖直達 Westlake",
+     "cost": "免費，最多停 24 小時；2027 年起部分車站要收費",
+     "overnight": true,
+     "tall": "禁拖車；逾 10,000 磅會拖吊",
+     "url": "https://www.soundtransit.org/ride-with-us/parking",
+     "title": "Parking（Sound Transit）"
+    }
+   ],
+   "ticket": "輕軌單程 3 美元，1 日票 6 美元；感應式信用卡或手機上車前刷一次，下車不用刷，一人一卡。",
+   "ticketUrl": "https://www.soundtransit.org/ride-with-us/how-to-pay/fares",
+   "last": "輕軌約清晨 5 點到午夜，週日和假日 6 點起。",
+   "lastUrl": "https://www.soundtransit.org/ride-with-us/know-before-you-go/how-to-ride",
+   "trips": [
+    {
+     "to": "班布里奇島 Bainbridge Island",
+     "by": "Colman Dock 步行上渡輪，約 35 分鐘，不用排車",
+     "url": "https://wsdot.com/ferries/schedule/scheduledetailbyroute.aspx?route=sea-bi"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Parking（Sound Transit）",
+     "url": "https://www.soundtransit.org/ride-with-us/parking"
+    },
+    {
+     "title": "Parking garages and lots（Sound Transit）",
+     "url": "https://www.soundtransit.org/ride-with-us/parking/parking-locations"
+    },
+    {
+     "title": "Fares（Sound Transit）",
+     "url": "https://www.soundtransit.org/ride-with-us/how-to-pay/fares"
+    },
+    {
+     "title": "How to ride（Sound Transit）",
+     "url": "https://www.soundtransit.org/ride-with-us/know-before-you-go/how-to-ride"
+    },
+    {
+     "title": "1 Line schedule（Sound Transit）",
+     "url": "https://www.soundtransit.org/ride-with-us/routes-schedules/1-line"
+    },
+    {
+     "title": "2 Line schedule（Sound Transit）",
+     "url": "https://www.soundtransit.org/ride-with-us/routes-schedules/2-line"
+    },
+    {
+     "title": "Light rail to Angle Lake（Sound Transit）",
+     "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/light-rail-to-angle-lake-begins-tomorrow"
+    },
+    {
+     "title": "Car Prowl Prevention（西雅圖警局）",
+     "url": "https://www.seattle.gov/police/crime-prevention/carprowl-prevention"
+    },
+    {
+     "title": "Seattle / Bainbridge Island（WSDOT）",
+     "url": "https://wsdot.com/ferries/schedule/scheduledetailbyroute.aspx?route=sea-bi"
+    }
+   ]
+  },
+  "toronto": {
+   "verdict": "車停外圍 GO 車站搭火車進城，免費連停 48 小時。TTC 停車場禁過夜。",
+   "park": [
+    {
+     "name": "Oakville GO",
+     "lat": 43.45606,
+     "lon": -79.68127,
+     "ride": "Lakeshore West 線到 Union Station，約 35 至 45 分鐘",
+     "cost": "免費，非預約車位最多連停 48 小時",
+     "overnight": true,
+     "url": "https://www.gotransit.com/en/free-parking-at-go-stations",
+     "title": "Free Parking at GO Stations（GO Transit）"
+    },
+    {
+     "name": "Aldershot GO",
+     "lat": 43.31421,
+     "lon": -79.85311,
+     "ride": "Lakeshore West 線直達 Union Station",
+     "cost": "免費，非預約車位最多連停 48 小時",
+     "overnight": true,
+     "url": "https://www.gotransit.com/en/free-parking-at-go-stations",
+     "title": "Free Parking at GO Stations（GO Transit）"
+    },
+    {
+     "name": "Pickering GO",
+     "lat": 43.832266,
+     "lon": -79.082736,
+     "ride": "Lakeshore East 線直達 Union Station",
+     "cost": "免費，非預約車位最多連停 48 小時",
+     "overnight": true,
+     "url": "https://www.gotransit.com/en/free-parking-at-go-stations",
+     "title": "Free Parking at GO Stations（GO Transit）"
+    }
+   ],
+   "ticket": "TTC 單程 3.30 加元，感應式信用卡或手機直接刷；全程用同一張卡，GO 與 TTC 轉乘免付 TTC 車資。",
+   "ticketUrl": "https://www.ttc.ca/riding-the-ttc/Updates/One-Fare-Program",
+   "last": "地鐵約凌晨 2 點收班，之後有 Blue Night 夜間公車；GO 末班另查。",
+   "lastUrl": "https://www.ttc.ca/routes-and-schedules/Service-details-and-holidays",
+   "trips": [
+    {
+     "to": "多倫多群島 Toronto Islands",
+     "by": "Jack Layton 碼頭搭渡輪；島上禁外車，碼頭沒停車場",
+     "url": "https://www.toronto.ca/explore-enjoy/toronto-island-ferries/ferry-ticket-passenger-information/"
+    },
+    {
+     "to": "尼加拉瀑布 Niagara Falls",
+     "by": "GO 火車週末全年直達",
+     "url": "https://www.gotransit.com/en/partners-and-promotions/go-train-to-niagara-on-weekends"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Free Parking at GO Stations（GO Transit）",
+     "url": "https://www.gotransit.com/en/free-parking-at-go-stations"
+    },
+    {
+     "title": "Oakville GO（GO Transit）",
+     "url": "https://www.gotransit.com/en/find-a-station-or-stop/oa/station-details"
+    },
+    {
+     "title": "Aldershot GO（GO Transit）",
+     "url": "https://www.gotransit.com/en/find-a-station-or-stop/00180"
+    },
+    {
+     "title": "Pickering GO（GO Transit）",
+     "url": "https://www.gotransit.com/en/find-a-station-or-stop/pin/station-details"
+    },
+    {
+     "title": "Parking（TTC）",
+     "url": "https://www.ttc.ca/riding-the-ttc/parking"
+    },
+    {
+     "title": "One Fare Program（TTC）",
+     "url": "https://www.ttc.ca/riding-the-ttc/Updates/One-Fare-Program"
+    },
+    {
+     "title": "Service details（TTC）",
+     "url": "https://www.ttc.ca/routes-and-schedules/Service-details-and-holidays"
+    },
+    {
+     "title": "Oakville 到 Toronto 車程（Rome2Rio）",
+     "url": "https://www.rome2rio.com/s/Oakville/Toronto"
+    },
+    {
+     "title": "GO Train to Niagara on weekends（GO Transit）",
+     "url": "https://www.gotransit.com/en/partners-and-promotions/go-train-to-niagara-on-weekends"
+    }
+   ]
+  },
+  "montreal": {
+   "verdict": "別在市區找車位，路邊標示全是法文。車停南岸 REM 站或拉瓦爾地鐵站進城。",
+   "park": [
+    {
+     "name": "Brossard（REM）",
+     "lat": 45.438,
+     "lon": -73.43,
+     "near": true,
+     "ride": "REM 直達市中心 Gare Centrale",
+     "cost": "免費車位 2,511 個，最多停 24 小時",
+     "overnight": true,
+     "url": "https://rem.info/en/travelling/stations/brossard/by-car",
+     "title": "Brossard Station: By car（REM）"
+    },
+    {
+     "name": "Stationnement incitatif Cartier",
+     "lat": 45.56028,
+     "lon": -73.68194,
+     "near": true,
+     "ride": "地鐵橘線直達 Berri-UQAM",
+     "cost": "每日 7.25 加元，只有 75 個車位，先到先停",
+     "overnight": true,
+     "url": "https://artm.quebec/en/park-and-ride",
+     "title": "Park-and-ride（ARTM）"
+    }
+   ],
+   "ticket": "兩處停車場都要買 AB 區票：單程 5 加元、24 小時 13.75 加元。只在島上移動，24 小時票 11.25 加元。車站可買。",
+   "ticketUrl": "https://www.artm.quebec/wp-content/uploads/2026/06/22189-ARTM_Grille_tarifaire_TC_EN_VF.pdf",
+   "last": "地鐵約 1 點（週六 1:30）、REM 約 0:30 收班；之後有夜間公車。",
+   "lastUrl": "https://www.stm.info/en/info/networks/metro/berri-uqam",
+   "sources": [
+    {
+     "title": "Brossard Station: By car（REM）",
+     "url": "https://rem.info/en/travelling/stations/brossard/by-car"
+    },
+    {
+     "title": "Parking and driving: 24 小時上限（REM）",
+     "url": "https://rem.info/en/travelling/rules-and-safety/parking-and-driving"
+    },
+    {
+     "title": "Hours of service（REM）",
+     "url": "https://rem.info/en/travelling/hours-of-service"
+    },
+    {
+     "title": "Park-and-ride（ARTM）",
+     "url": "https://artm.quebec/en/park-and-ride"
+    },
+    {
+     "title": "Fare schedule, July 2026（ARTM）",
+     "url": "https://www.artm.quebec/wp-content/uploads/2026/06/22189-ARTM_Grille_tarifaire_TC_EN_VF.pdf"
+    },
+    {
+     "title": "Berri-UQAM（STM）",
+     "url": "https://www.stm.info/en/info/networks/metro/berri-uqam"
+    },
+    {
+     "title": "Night bus network（STM）",
+     "url": "https://www.stm.info/en/network-guide/bus/guide-to-the-night-bus-network"
+    }
+   ]
+  },
+  "vancouver": {
+   "verdict": "TransLink 轉乘停車場一律禁過夜；要過夜就停機場旁的長期停車場，搭捷運進城。",
+   "park": [
+    {
+     "name": "YVR Value Long Term Lot（Templeton 站）",
+     "lat": 49.1967,
+     "lon": -123.146,
+     "near": true,
+     "ride": "Canada Line 從 Templeton 站直達市中心",
+     "cost": "每日約 30 加元，網路預訂較便宜",
+     "overnight": true,
+     "tall": "限高 3.6 公尺；超大車要先核准",
+     "url": "https://www.yvr.ca/en/passengers/parking-yvr",
+     "title": "Parking at YVR（溫哥華機場）"
+    },
+    {
+     "name": "Scott Road Park & Ride",
+     "lat": 49.2044,
+     "lon": -122.874,
+     "near": true,
+     "ride": "Expo Line 直達 Waterfront",
+     "cost": "每日 3 加元，開放 4:00 至隔日 2:00",
+     "overnight": false,
+     "url": "https://www.translink.ca/rider-guide/driving/park-and-ride",
+     "title": "Park and Ride（TransLink）"
+    },
+    {
+     "name": "Bridgeport Station",
+     "lat": 49.1956,
+     "lon": -123.126,
+     "near": true,
+     "ride": "Canada Line 直達市中心 Waterfront",
+     "cost": "每日 3 加元",
+     "overnight": false,
+     "url": "https://www.translink.ca/rider-guide/driving/park-and-ride",
+     "title": "Park and Ride（TransLink）"
+    }
+   ],
+   "ticket": "DayPass 1 日票 12.55 加元，售票機可刷卡；感應卡單程 3.50 至 6.70。Templeton 上車加 6.50。",
+   "ticketUrl": "https://www.translink.ca/transit-fares/pricing-and-fare-zones",
+   "last": "Waterfront 末班往東 1:16（週日 0:16），往機場 1:08。",
+   "lastUrl": "https://www.translink.ca/schedules-and-maps/skytrain",
+   "sources": [
+    {
+     "title": "Park and Ride（TransLink）",
+     "url": "https://www.translink.ca/rider-guide/driving/park-and-ride"
+    },
+    {
+     "title": "Parking at YVR（溫哥華機場）",
+     "url": "https://www.yvr.ca/en/passengers/parking-yvr"
+    },
+    {
+     "title": "Parking FAQ（溫哥華機場）",
+     "url": "https://www.yvr.ca/en/passengers/parking-yvr/faq"
+    },
+    {
+     "title": "Pricing and Fare Zones（TransLink）",
+     "url": "https://www.translink.ca/transit-fares/pricing-and-fare-zones"
+    },
+    {
+     "title": "SkyTrain schedules（TransLink）",
+     "url": "https://www.translink.ca/schedules-and-maps/skytrain"
+    }
+   ]
+  },
+  "cdmx": {
+   "verdict": "外國車牌沒有 Pase Turístico，平日早上和週六禁行；車停外圍搭火車進城。",
+   "park": [
+    {
+     "name": "Estacionamiento AIFA（Felipe Ángeles 機場）",
+     "lat": 19.74464,
+     "lon": -99.01472,
+     "near": true,
+     "ride": "Tren Felipe Ángeles 到 Buenavista，1 小時內，110 披索",
+     "cost": "每日 221 披索，第 7 天起每日 68 披索",
+     "overnight": true,
+     "url": "https://aifa.aero/estacionamiento",
+     "title": "Estacionamiento（AIFA）"
+    },
+    {
+     "name": "Estación Metepec（El Insurgente）",
+     "lat": 19.27756,
+     "lon": -99.57348,
+     "near": true,
+     "ride": "El Insurgente 火車到 Observatorio，80 披索，轉地鐵",
+     "cost": "每次 25 披索，不限時數（2025 年）",
+     "overnight": null,
+     "url": "https://politica.expansion.mx/cdmx/2025/08/20/tren-el-insurgente-comienza-a-cobrar-estacionamiento-en-estas-tres-estaciones",
+     "title": "El Insurgente comienza a cobrar estacionamiento（Expansión）"
+    }
+   ],
+   "ticket": "地鐵 5 披索，外國 Visa 感應卡可直接刷；往 AIFA 的火車只收 Tarjeta de Movilidad Integrada。",
+   "ticketUrl": "https://www.xataka.com.mx/banca-digital/turistas-que-vienen-al-mundial-pueden-pagar-metro-metrobus-cdmx-tarjetas-extranjeras",
+   "last": "地鐵、AIFA 火車到 24:00；El Insurgente 末班 22:30。",
+   "lastUrl": "https://www.cronica.com.mx/metropoli/2026/12/14/tren-interurbano-mexico-toluca-reporte-sobre-mantenimiento-en-la-via/",
+   "trips": [
+    {
+     "to": "特奧蒂瓦坎 Teotihuacán",
+     "by": "Terminal del Norte 8 號門搭巴士，約 1 小時",
+     "url": "https://mexicocity.cdmx.gob.mx/venues/teotihuacan/?lang=en"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Estacionamiento（AIFA）",
+     "url": "https://aifa.aero/estacionamiento"
+    },
+    {
+     "title": "Hoy No Circula（SEDEMA）",
+     "url": "https://www.sedema.cdmx.gob.mx/servicios/servicio/tramites-hoy-no-circula"
+    },
+    {
+     "title": "Guía Paisano 2025：外國車牌限行（gob.mx）",
+     "url": "https://www.gob.mx/cms/uploads/attachment/file/987391/GUIA-HP-2025.pdf"
+    },
+    {
+     "title": "Viajar al AIFA costará 110 pesos（Publimetro，2026 年 10 月）",
+     "url": "https://www.publimetro.com.mx/noticias/2026/10/07/se-acaba-la-tarifa-promocional-viajar-al-aifa-en-suburbano-costara-110-pesos/"
+    },
+    {
+     "title": "Cobro de estacionamiento El Insurgente（Expansión）",
+     "url": "https://politica.expansion.mx/cdmx/2025/08/20/tren-el-insurgente-comienza-a-cobrar-estacionamiento-en-estas-tres-estaciones"
+    },
+    {
+     "title": "Tren México-Toluca: horario reducido（La Crónica，2026 年 12 月）",
+     "url": "https://www.cronica.com.mx/metropoli/2026/12/14/tren-interurbano-mexico-toluca-reporte-sobre-mantenimiento-en-la-via/"
+    },
+    {
+     "title": "Pagar el Metro con tarjetas extranjeras（Xataka México）",
+     "url": "https://www.xataka.com.mx/banca-digital/turistas-que-vienen-al-mundial-pueden-pagar-metro-metrobus-cdmx-tarjetas-extranjeras"
+    },
+    {
+     "title": "Tren Felipe Ángeles: cómo usarlo（México Desconocido）",
+     "url": "https://www.mexicodesconocido.com.mx/tren-felipe-angeles-como-usarlo.html"
+    },
+    {
+     "title": "Teotihuacan（墨西哥城旅遊局）",
+     "url": "https://mexicocity.cdmx.gob.mx/venues/teotihuacan/?lang=en"
+    }
+   ]
+  },
+  "sydney": {
+   "verdict": "車停外圍 Park&Ride 進城：刷 Opal 搭車免費停 18 小時，超時要付費。",
+   "park": [
+    {
+     "name": "Kellyville (south) Park&Ride",
+     "lat": -33.71493,
+     "lon": 150.93586,
+     "ride": "Metro 到 Martin Place，約 44 分鐘",
+     "cost": "刷 Opal 搭車免費 18 小時；否則平日 30、週末 10 澳元",
+     "overnight": true,
+     "tall": "限高 2.3 公尺",
+     "url": "https://www.wilsonparking.com.au/parking-locations/new-south-wales/greater-west/kellyville-north-parkride2/",
+     "title": "Kellyville (south) Park&Ride（Wilson Parking）"
+    },
+    {
+     "name": "Rooty Hill Park&Ride",
+     "lat": -33.7708,
+     "lon": 150.84514,
+     "ride": "T1 線火車到 Central",
+     "cost": "刷 Opal 搭車免費 18 小時；否則平日 30、週末 10 澳元",
+     "overnight": true,
+     "tall": "限高 2.2 公尺",
+     "url": "https://www.wilsonparking.com.au/parking-locations/new-south-wales/greater-west/rooty-hill-parkride/",
+     "title": "Rooty Hill Park&Ride（Wilson Parking）"
+    },
+    {
+     "name": "Gosford Park&Ride",
+     "lat": -33.42476,
+     "lon": 151.340886,
+     "ride": "Central Coast & Newcastle 線火車到 Central",
+     "cost": "刷 Opal 搭車免費 18 小時；否則平日 20 澳元、週末免費",
+     "overnight": true,
+     "url": "https://www.wilsonparking.com.au/parking-locations/new-south-wales/central-coast/gosford-parkride/",
+     "title": "Gosford Park&Ride（Wilson Parking）"
+    }
+   ],
+   "ticket": "週一至四每日最多扣 19.30 澳元，週五至日和假日 9.65。感應式信用卡可直接搭車，但免費停車要用 Opal 卡。",
+   "ticketUrl": "https://transportnsw.info/tickets-fares/fares",
+   "last": "Metro 末班約 0:24，週五六 1:24，週日 22:54（2024 年）。",
+   "lastUrl": "https://www.nsw.gov.au/media-releases/extra-metro-services-just-ticket-for-lunch-adventures-and-later-evenings",
+   "trips": [
+    {
+     "to": "藍山 Katoomba",
+     "by": "Central 直達火車，約 1.5 至 2 小時",
+     "url": "https://visitnsw.com/destinations/blue-mountains/getting-to-the-blue-mountains"
+    },
+    {
+     "to": "曼利海灘 Manly",
+     "by": "Circular Quay 搭快速渡輪，約 20 分鐘",
+     "url": "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/transport/manly-fast-ferry"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Transport Park&Ride car parks（Transport for NSW）",
+     "url": "https://transportnsw.info/travel-info/ways-to-get-around/drive/parking/transport-parkride-car-parks"
+    },
+    {
+     "title": "Kellyville (south) Park&Ride（Wilson Parking）",
+     "url": "https://www.wilsonparking.com.au/parking-locations/new-south-wales/greater-west/kellyville-north-parkride2/"
+    },
+    {
+     "title": "Rooty Hill Park&Ride（Wilson Parking）",
+     "url": "https://www.wilsonparking.com.au/parking-locations/new-south-wales/greater-west/rooty-hill-parkride/"
+    },
+    {
+     "title": "Gosford Park&Ride（Wilson Parking）",
+     "url": "https://www.wilsonparking.com.au/parking-locations/new-south-wales/central-coast/gosford-parkride/"
+    },
+    {
+     "title": "Park&Ride Locations（NSW 開放資料）",
+     "url": "https://data.nsw.gov.au/data/dataset/08a74fb6-f940-4981-af31-2debdf494047"
+    },
+    {
+     "title": "Fares（Transport for NSW）",
+     "url": "https://transportnsw.info/tickets-fares/fares"
+    },
+    {
+     "title": "Sydney Metro 車程圖（NSW）",
+     "url": "https://www.mysydney.nsw.gov.au/sites/default/files/2024-05/Sydney%20Metro%20Indicative%20Time%20Map.pdf"
+    },
+    {
+     "title": "Extra Metro services（NSW，2024 年 9 月）",
+     "url": "https://www.nsw.gov.au/media-releases/extra-metro-services-just-ticket-for-lunch-adventures-and-later-evenings"
+    }
+   ]
+  },
+  "melbourne": {
+   "verdict": "白天車停外圍火車站進城，過夜規定看現場標示；要過夜，市區有網路預付的停車場。",
+   "park": [
+    {
+     "name": "Williams Landing Station",
+     "lat": -37.87028,
+     "lon": 144.74694,
+     "near": true,
+     "ride": "Werribee 線火車到 Flinders Street",
+     "cost": "限搭大眾運輸的人停；平日清晨就可能停滿",
+     "overnight": null,
+     "url": "https://www.metrotrains.com.au/stations/williams-landing",
+     "title": "Williams Landing Station（Metro Trains）"
+    },
+    {
+     "name": "Craigieburn Station",
+     "lat": -37.60284,
+     "lon": 144.94293,
+     "near": true,
+     "ride": "Craigieburn 線火車到 Flinders Street，約 44 分鐘",
+     "cost": "限搭大眾運輸的人停；平日清晨就可能停滿",
+     "overnight": null,
+     "url": "https://www.metrotrains.com.au/stations/craigieburn",
+     "title": "Craigieburn Station（Metro Trains）"
+    },
+    {
+     "name": "11 Exhibition St Car Park（Wilson）",
+     "lat": -37.81546,
+     "lon": 144.97185,
+     "ride": "已在市中心東側，步行或搭免費電車區的電車",
+     "cost": "網路預付 1 至 3 晚，每 24 小時 41 澳元起",
+     "overnight": true,
+     "tall": "限高 2.05 公尺",
+     "url": "https://www.wilsonparking.com.au/parking-locations/victoria/melbourne-cbd/11-exhibition-st-car-park/",
+     "title": "11 Exhibition St Car Park（Wilson Parking）"
+    }
+   ],
+   "ticket": "2027 年 1 月 2 日起平日每日最多扣 11.60 澳元（2026 年底前半價）；火車、電車可刷感應式信用卡，美國運通除外。",
+   "ticketUrl": "https://transport.vic.gov.au/news-and-resources/news/annual-fare-change",
+   "last": "平日約凌晨 1 點收班；週五六整夜有車，火車每 60 分鐘一班。",
+   "lastUrl": "https://metrotrains.com.au/faq-category/network-faqs",
+   "trips": [
+    {
+     "to": "普芬比利蒸汽火車 Puffing Billy",
+     "by": "Belgrave 線火車到終點，走 2 分鐘；該站沒停車場",
+     "url": "https://puffingbillyrailway.org.au/visit-us/getting-here/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Network FAQs: Parking（Metro Trains）",
+     "url": "https://metrotrains.com.au/faq-category/network-faqs"
+    },
+    {
+     "title": "Williams Landing Station（Metro Trains）",
+     "url": "https://www.metrotrains.com.au/stations/williams-landing"
+    },
+    {
+     "title": "Craigieburn Station（Metro Trains）",
+     "url": "https://www.metrotrains.com.au/stations/craigieburn"
+    },
+    {
+     "title": "Annual fare change 2027（Transport Victoria）",
+     "url": "https://transport.vic.gov.au/news-and-resources/news/annual-fare-change"
+    },
+    {
+     "title": "Night Network（PTV）",
+     "url": "https://ptv.vic.gov.au/nightnetwork"
+    },
+    {
+     "title": "11 Exhibition St Car Park（Wilson Parking）",
+     "url": "https://www.wilsonparking.com.au/parking-locations/victoria/melbourne-cbd/11-exhibition-st-car-park/"
+    },
+    {
+     "title": "Overnight Parking in Melbourne（Wilson Parking）",
+     "url": "https://wilsonparking.com.au/whats-on/overnight-parking-in-melbourne"
+    },
+    {
+     "title": "Tap and go in Melbourne（Daniel Bowen，2026 年 6 月）",
+     "url": "https://danielbowen.com/2026/06/06/tap-and-go-melbourne/"
+    },
+    {
+     "title": "Station parking problem（Daniel Bowen，2018 年）",
+     "url": "https://danielbowen.com/2018/11/02/station-parking-problem/"
+    },
+    {
+     "title": "Getting here（Puffing Billy Railway）",
+     "url": "https://puffingbillyrailway.org.au/visit-us/getting-here/"
+    }
+   ]
+  }
+ }
+}

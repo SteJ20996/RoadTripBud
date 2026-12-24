@@ -45,7 +45,7 @@ test('stops added in Europe, East Asia and Oceania are complete, sourced and apa
   const added = P.filter(p => WORLD.stops[p.id]), stays = JSON.parse(read('data/stays.json')).stops;
   assert.equal(P.filter(p => p.estimated).length, added.length + Object.keys(EAST.stops).length);
   const by = Object.fromEntries(['EU', 'EA', 'OC'].map(g => [g, P.filter(p => core.continentOf(p) === g).length]));
-  assert.ok(by.EU >= 120 && by.EA >= 90 && by.OC >= 50, JSON.stringify(by));
+  assert.ok(by.EU >= 120 && by.EA >= 180 && by.OC >= 50, JSON.stringify(by));
   for (const type of ['city', 'park']) {
     const known = P.filter(p => !p.estimated && p.type === type).map(p => p.safety);
     for (const p of added.filter(p => p.type === type)) assert.ok(known.includes(p.safety), p.id);
@@ -83,6 +83,22 @@ test('the largest countries are split into regions, each with a name in every la
   assert.ok(split.poisInStates(['EA-JP-H']).every(p => p.state === 'EA-JP' && p.lat > 41));
 });
 
+test('park and ride: a place to leave the car near each city, with its sources', () => {
+  const { cities, checked } = JSON.parse(read('data/transit.json'));
+  assert.match(checked, /^20\d\d-\d\d-\d\d$/);
+  assert.ok(Object.keys(cities).length >= 60, `only ${Object.keys(cities).length} cities`);
+  for (const [id, c] of Object.entries(cities)) {
+    const p = P.find(x => x.id === id);
+    assert.equal(p?.type, 'city', id);
+    assert.ok(c.verdict && c.park.length >= 1 && c.park.length <= 3 && c.sources.length >= 2, id);
+    for (const x of c.park) {
+      assert.ok(core.straightMiles(p, x) < 45, `${id}: ${x.name} is far from the city`);
+      assert.ok(x.name && x.ride && x.title && [true, false, null].includes(x.overnight), `${id}: ${x.name}`);
+    }
+    for (const u of [...c.park.map(x => x.url), ...c.sources.map(x => x.url), ...(c.trips || []).map(x => x.url), ...(c.ticket ? [c.ticketUrl] : []), ...(c.last ? [c.lastUrl] : [])]) assert.match(u, /^https?:\/\//, id);
+  }
+});
+
 test('the note on foreign licences covers East Asia in every language', () => {
   assert.deepEqual(Object.keys(text.LICENCE_NOTES).sort(), ['CN', 'JP', 'KR', 'TW']);
   for (const [iso, n] of Object.entries(text.LICENCE_NOTES)) {
@@ -94,9 +110,9 @@ test('the note on foreign licences covers East Asia in every language', () => {
 
 test('new countries and islands: where there is a road, and where there is not', () => {
   for (const [kind, pairs] of Object.entries({
-    null: 'rovaniemi|abisko rovaniemi|tromso tromso|lofoten helsinki|rovaniemi tallinn|vilnius stockholm|copenhagen copenhagen|hamburg dublin|giantscauseway skye|edinburgh palermo|naples hakodate|furano takamatsu|osaka kagoshima|fukuoka hobart|freycinet auckland|waitomo vik|reykjavik kaohsiung|taipei kotor|dubrovnik',
+    null: 'rovaniemi|abisko rovaniemi|tromso tromso|lofoten helsinki|rovaniemi tallinn|vilnius stockholm|copenhagen copenhagen|hamburg dublin|giantscauseway skye|edinburgh palermo|naples hakodate|furano takamatsu|osaka kagoshima|fukuoka hobart|freycinet auckland|waitomo vik|reykjavik haikou|sanya kaohsiung|taipei incheon|seoul kotor|dubrovnik',
     ferry: 'helsinki|tallinn helsinki|stockholm',
-    flight: 'abisko|stockholm helsinki|copenhagen riga|stockholm giantscauseway|edinburgh dublin|london crete|athens crete|santorini sanya|guangzhou hakodate|sendai freycinet|melbourne waitomo|christchurch vik|london jeju|suncheon'
+    flight: 'abisko|stockholm helsinki|copenhagen riga|stockholm giantscauseway|edinburgh dublin|london crete|athens crete|santorini sanya|guangzhou hakodate|sendai yakushima|kagoshima ishigaki|okinawa freycinet|melbourne waitomo|christchurch vik|london penghu|tainan kinmen|taipei kinmen|xiamen jeju|suncheon'
   })) for (const pair of pairs.split(' ')) {
     const [a, b] = pair.split('|');
     assert.equal(String(core.seaLegType(a, b)), kind, pair);
