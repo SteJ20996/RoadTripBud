@@ -405,7 +405,7 @@ function dayFacts(d, i) {
     rec, from, onWay: d.legs[0].part > 1,
     notes: [...(rec.morning ? [{ info: true, text: t('seeFirst', { h: visitText(core.planStay(rec.morning)) }) }] : []), ...bad.filter(leaving)],
     legs: d.legs.map((l, k) => ({
-      l, shut: state.startDate && l.part === 1 ? shutOnLeg(l, rec.day).map(r => t('tipLeg', { road: guideName(r.name) })) : [],
+      l, borders: tripLands().borders.get(l) || [], shut: state.startDate && l.part === 1 ? shutOnLeg(l, rec.day).map(r => t('tipLeg', { road: guideName(r.name) })) : [],
       at: rec.stops[k], stay: rec.stays[k] ? t('stayHere', { h: visitText(rec.stays[k]) }) : '',
       notes: l.part < l.parts ? [] : [...bad.filter(x => x.id === l.to && !leaving(x)), ...shutAt(l.to),
         ...(TRANSIT.cities[l.to] ? [{ info: true, lot: true, id: l.to, text: t('lotTip', { name: content(TRANSIT.cities[l.to].park[0].name) }) }] : []),
@@ -419,7 +419,7 @@ function renderTrip() {
     $('dayList').innerHTML = `<p class="empty">${esc(t(state.origin ? 'emptyTrip' : 'emptyStart'))}</p>`;
     return;
   }
-  $('dayList').innerHTML = plan.days.map((d, i) => {
+  $('dayList').innerHTML = landsHtml() + plan.days.map((d, i) => {
     let rows;
     if (d.stay) {
       rows = stopRow(d.stay) + `<li class="leg none">${esc(t('originPlayDay', { name: nameOf(POIS[d.stay]) }))}</li>`;
@@ -428,7 +428,7 @@ function renderTrip() {
     } else {
       const f = dayFacts(d, i);
       rows = (f.onWay ? nightRow() : stopRow(f.from, t('leaveAt', { t: timeText(f.rec.start) }), f.notes)) +
-        f.legs.map(({ l, shut, at, stay, notes }) => legRow(l) + shut.map(x => `<li class="tip bad">${esc(x)}</li>`).join('') +
+        f.legs.map(({ l, borders, shut, at, stay, notes }) => legRow(l) + borders.map(x => `<li class="tip"><button type="button" class="link" data-rules="${x.code}">${esc(x.text)}</button></li>`).join('') + shut.map(x => `<li class="tip bad">${esc(x)}</li>`).join('') +
           (l.part < l.parts ? nightRow() : stopRow(l.to, timeText(at) + (stay && ` · ${stay}`), notes))).join('');
     }
     const totals = d.stay ? '' : `<span>${dots(distText(d.miles), hoursText(d.driveHours + d.seaHours))}</span>`;
@@ -437,6 +437,7 @@ function renderTrip() {
       <ol class="strip" style="--c:${d.color}">${rows}</ol>${i < plan.days.length - 1 ? nightHtml(d) : ''}${navHtml(d)}
     </section>`;
   }).join('') + campusesNear() + passDeal();
+  for (const el of $('dayList').querySelectorAll('[data-land]')) addPrices(el, landMoney(el.dataset.land));
   const deal = $('dayList').querySelector('.deal');
   if (deal && addPrices(deal, 'USD') && state.currency) deal.insertAdjacentHTML('beforeend', `<p class="hint">${rateNote()}</p>`);
 }
@@ -901,6 +902,11 @@ function licenceHtml(p) {
   const s = n.text[LANG_COL[state.lang]];
   return `<h3>${esc(t('licence'))}</h3><p>${esc(content(s))}</p><p>${outLink(n.url, n.site)}</p>`;
 }
+// The driving rules of the country, folded away under one line.
+function landHtml(p) {
+  const code = core.countryAt(p), c = RULES[code];
+  return c ? `<div class="guide"><details><summary>${esc(t('drvIn', { name: landName(code) }))}<small>${dots(t(c.side === 'L' ? 'sideL' : 'sideR'), c.emergency.all || c.emergency.police)}</small></summary>${rulesHtml(code)}</details></div>` : '';
+}
 const OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
 // Added places were located with OpenStreetMap, whose licence asks for a credit.
 const noteHtml = added => `<p class="hint">${esc(`${t('contentNote')} ${t('refNote')}`.trim())}${added ? `<br>${esc(t('placeData'))} ${OSM}` : ''}</p>`;
@@ -1239,6 +1245,90 @@ function pricesChanged() {
   if (choosing) $('card').querySelector('[data-currency]')?.focus({ preventScroll: true });
 }
 
+// ===================================================================== driving rules by country
+const RULES = DATA.DRIVING.countries;
+const landName = code => code === 'HK' ? nameOf(POIS.hongkong) : code === 'MO' ? nameOf(POIS.macau) : countryName(code);
+const landMoney = code => core.currencyOf(code === 'MO' ? POIS.macau : { id: '', state: code === 'US' ? 'US' : `X-${code}` });
+const bloodText = n => n ? `${n}% (${+(n * 10).toFixed(2)} g/L)` : t('alcNone');
+function sosText(e) {
+  if (e.all) return t('sosAll', { n: e.all });
+  const by = [['police', 'sosPolice'], ['ambulance', 'sosAmbulance'], ['fire', 'sosFire']].filter(([k]) => e[k]);
+  return by.map(([k, label]) => `${t(label)} ${e[k]}`).join(' / ');
+}
+const tollKind = (c, k) => t(k === 'electronic' && c.toll.kinds.includes('booths') ? 'toll_partly' : `toll_${k}`);
+// A charge that is decided or announced but not in force yet. Left out for a trip that ends before it starts.
+function tollPlanned(c) {
+  const { kind, from } = c.toll.planned || {};
+  if (!kind || state.startDate && plan.clock.days.length && plan.clock.days.at(-1).day < Date.parse(from)) return '';
+  return t('tollPlanned', { d: dayText(from), what: t(`toll_${kind}`) });
+}
+const sosShort = c => c.emergency.all || sosText(c.emergency);
+// The facts of one country: [label, text, link]. Numbers and kinds read in every language; the longer notes are in Chinese.
+function ruleRows(code) {
+  const c = RULES[code], a = c.alcohol, v = c.speed, plus = (x, note) => [x, note && content(note)].filter(Boolean).join(state.lang.startsWith('zh') || state.lang === 'ja' ? '。' : '. ');
+  const speeds = [['town', 'spdTown'], ['road', 'spdRoad'], ['motorway', 'spdMotorway']].filter(([k]) => v[k]).map(([k, label]) => `${t(label)} ${v[k]}`).join(' / ');
+  return [
+    ['warn', c.warn && `${t(`warn_${c.warn.level}`)} (${dayText(c.warn.updated)})`, c.warn && [c.warn.url, 'GOV.UK']],
+    ['sos', sosText(c.emergency)],
+    ['side', t(c.side === 'L' ? 'sideL' : 'sideR')],
+    ['alc', plus(a.limit === null ? t('alcUnknown') : bloodText(a.limit) + (a.novice === null || a.novice === a.limit ? '' : ` / ${t('alcNovice')} ${bloodText(a.novice)}`), a.note)],
+    ['spd', plus(speeds && `${speeds} ${v.unit}`, v.note)],
+    ['toll', plus([...c.toll.kinds.map(k => tollKind(c, k)), tollPlanned(c)].filter(Boolean).join(' / '), c.toll.text), c.toll.url && [c.toll.url, c.toll.site]],
+    ...c.rules.map(x => ['drvFine', content(x.text), [x.url, t('details')]])
+  ].filter(([, text]) => text);
+}
+function rulesHtml(code) {
+  const rows = ruleRows(code), one = ([, text, link]) => `${esc(text)}${link ? ` ${outLink(link[0], link[1])}` : ''}`, fines = rows.filter(([k]) => k === 'drvFine'), n = LICENCE_NOTES[code];
+  return rows.filter(([k]) => k !== 'drvFine').map(x => `<p><b>${esc(t(x[0]))}</b><br>${one(x)}</p>`).join('') +
+    (fines.length ? `<p><b>${esc(t('drvFine'))}</b></p><ul class="lines">${fines.map(x => `<li>${one(x)}</li>`).join('')}</ul>` : '') +
+    (n ? `<p><b>${esc(t('licence'))}</b><br>${esc(content(n.text[LANG_COL[state.lang]]))} ${outLink(n.url, n.site)}</p>` : '') +
+    sourceHtml({ checked: DATA.DRIVING.checked, sources: RULES[code].sources });
+}
+// The countries of this trip in driving order, and what changes at every border. A country without a stop is only passed.
+const MANY_LANDS = 5;
+let landsFor = null, landsKnown = null;
+function tripLands() {
+  if (landsFor === plan) return landsKnown;
+  const order = [], borders = new Map(), stops = new Set(plan.route.map(id => core.countryAt(POIS[id])));
+  let at = plan.route.length ? core.countryAt(POIS[plan.route[0]]) : '';
+  if (at) order.push(at);
+  for (const d of plan.days) for (const l of d.legs) {
+    if (l.part > 1) continue;
+    for (const code of core.landsBetween(l.from, l.to)) {
+      if (code === at) continue;
+      const a = RULES[at], b = RULES[code], first = !order.includes(code);
+      if (first) order.push(code);
+      const news = b ? [a?.side !== b.side && t(b.side === 'L' ? 'sideL' : 'sideR'), ...(first ? [
+        ...['vignette', 'electronic'].filter(k => b.toll.kinds.includes(k)).map(k => tollKind(b, k)),
+        tollPlanned(b), b.warn?.level !== 'parts' && b.warn && t(`warn_${b.warn.level}`),
+        b.alcohol.limit !== null && (a?.alcohol.limit ?? 1) > b.alcohol.limit && `${t('alc')} ${bloodText(b.alcohol.limit)}`,
+        (!a || sosShort(a) !== sosShort(b)) && `${t('sos')} ${sosShort(b)}`
+      ] : [])].filter(Boolean) : [];
+      if (news.length) borders.set(l, [...(borders.get(l) || []), { code, text: t(stops.has(code) ? 'enters' : 'passesBy', { name: landName(code), list: news.join(state.lang.startsWith('zh') || state.lang === 'ja' ? '、' : ', ') }) }]);
+      at = code;
+    }
+  }
+  landsFor = plan;
+  return landsKnown = { order: order.filter(code => RULES[code]), borders, stops };
+}
+function landsHtml() {
+  const { order, stops } = tripLands();
+  if (!order.length) return '';
+  const abroad = order.some(code => !stops.has(code));
+  // A long tour would push its first day off the screen, so its list starts closed.
+  return `<details id="lands"${order.length > MANY_LANDS ? '' : ' open'}><summary>${esc(t('drv'))}<small>${esc(new Intl.NumberFormat(state.lang).format(order.length))}</small></summary><div class="guide">${order.map(code => {
+    const c = RULES[code];
+    return `<details data-land="${code}"><summary>${esc(landName(code))}<small>${dots(!stops.has(code) && t('onlyPassed'), t(c.side === 'L' ? 'sideL' : 'sideR'), c.emergency.all || c.emergency.police, c.toll.kinds.includes('vignette') && t('tollShort'), c.warn && t('warn'))}</small></summary>${rulesHtml(code)}</details>`;
+  }).join('')}</div><p class="hint">${esc([t('drvNote'), t('drvTap'), abroad && t('drvPassNote'), isRv() && t('drvRv')].filter(Boolean).join(' '))}</p></details>`;
+}
+function openLand(code) {
+  const el = document.querySelector(`#lands [data-land="${code}"]`);
+  if (!el) return;
+  $('lands').open = el.open = true;
+  el.scrollIntoView({ block: 'start' });
+  el.querySelector('summary').focus({ preventScroll: true });
+}
+
 // ===================================================================== the trip as text
 // One text for three uses: to read without a signal, to send to a companion, and to paste into any AI assistant.
 const SITE = 'https://roadtripbutler.com/';
@@ -1313,11 +1403,11 @@ function tripText(full = true) {
   const pair = (k, v) => v ? `${k}${zh ? '：' : ': '}${v}` : '', and = (...x) => x.filter(Boolean).join(zh ? '，' : ', ');
   const place = o => `${(+o.lat).toFixed(4)}, ${(+o.lon).toFixed(4)}`;
   // Prices also in the traveller's own money, as on the cards.
-  const say = (text, id) => {
-    let s = content(text || '').trim();
-    if (state.currency && rates) for (const p of core.findPrices(s, core.currencyOf(POIS[id])).reverse()) { const own = inOwnMoney(p); if (own) s = `${s.slice(0, p.end)} ${own}${s.slice(p.end)}`; }
+  const inMoney = (s, code) => {
+    if (state.currency && rates) for (const p of core.findPrices(s, code).filter(x => x.code !== state.currency).reverse()) { const own = inOwnMoney(p); if (own) s = `${s.slice(0, p.end)} ${own}${s.slice(p.end)}`; }
     return s;
   };
+  const say = (text, id) => inMoney(content(text || '').trim(), core.currencyOf(POIS[id]));
   const title = id => { const p = POIS[id], local = p.localName || p.latinName; return local && local !== nameOf(p) ? `${nameOf(p)} (${local})` : nameOf(p); };
   // What to know about a stop. In short: where it is, when it is open, and what must be booked.
   const facts = id => {
@@ -1355,6 +1445,16 @@ function tripText(full = true) {
   if (state.currency && rates) put(t('fxRate', { d: new Intl.DateTimeFormat(state.lang, { dateStyle: 'medium' }).format(rates.at) }) + ' Rates By Exchange Rate API https://www.exchangerate-api.com');
   put('', `== ${t('xpOverview')} ==`);
   plan.days.forEach((d, i) => put(`${dayName(i)}${zh ? '：' : ': '}${d.stay ? t('originPlayDay', { name: nameOf(POIS[d.stay]) }) : [d.legs[0].part > 1 ? t('overnight') : nameOf(POIS[d.legs[0].from]), ...d.legs.map(l => l.part < l.parts ? t('overnight') : nameOf(POIS[l.to]))].join(' → ')}`));
+  const { order, stops: stopsIn } = tripLands();
+  if (order.length) put('', `== ${t('drv')} ==`);
+  for (const code of order) {
+    put(landName(code) + (stopsIn.has(code) ? '' : ` (${t('onlyPassed')})`));
+    const rows = ruleRows(code), fines = rows.filter(([k]) => k === 'drvFine').map(([, text]) => inMoney(text.replace(/。$/, ''), landMoney(code)));
+    for (const [k, text, link] of rows) if (k !== 'drvFine' && (full || k !== 'spd')) put(`  - ${pair(t(k), inMoney(text, landMoney(code)))}${link && ['toll', 'warn'].includes(k) ? ` ${link[0]}` : ''}`);
+    if (full && fines.length) put(`  - ${pair(t('drvFine'), fines.join(zh ? '；' : '; '))}`);
+    if (full && LICENCE_NOTES[code]) put(`  - ${pair(t('licence'), content(LICENCE_NOTES[code].text[LANG_COL[state.lang]]))}`);
+  }
+  if (order.length) put(t('drvNote'), order.some(code => !stopsIn.has(code)) && t('drvPassNote'), isRv() && t('drvRv'));
   plan.days.forEach((d, i) => {
     put('', `== ${dayName(i)} ==`);
     if (d.stay) put(t('originPlayDay', { name: title(d.stay) }), ...facts(d.stay));
@@ -1362,8 +1462,8 @@ function tripText(full = true) {
       const f = dayFacts(d, i), last = i === plan.days.length - 1;
       put(and(distText(d.miles), hoursText(d.driveHours + d.seaHours)));
       if (!f.onWay) put(`${title(f.from)} ${t('leaveAt', { t: timeText(f.rec.start) })}`, ...f.notes.map(n => `  ! ${n.text}`), ...(i ? [] : facts(f.from)));
-      f.legs.forEach(({ l, shut, at, stay, notes }, k) => {
-        put(`  ↓ ${and(legRoad(l), distText(l.miles), hoursText(l.hours), legPart(l))}`, ...shut.map(x => `  ! ${x}`));
+      f.legs.forEach(({ l, borders, shut, at, stay, notes }, k) => {
+        put(`  ↓ ${and(legRoad(l), distText(l.miles), hoursText(l.hours), legPart(l))}`, ...borders.map(x => `  ! ${x.text}`), ...shut.map(x => `  ! ${x}`));
         if (l.part < l.parts) return put(t('overnight'));
         const home = last && k === f.legs.length - 1 && !state.end;
         put(`${timeText(at)} ${title(l.to)}${stay ? ` | ${stay}` : ''}`, ...notes.filter(n => !n.lot).map(n => `  ! ${n.text}`), ...(home ? [] : facts(l.to)));
@@ -1518,7 +1618,7 @@ function poiCard(id) {
   body += `<p>${esc(content(p.summary))}</p>${stayHtml(DATA.STAYS.stops[id], id)}${sightsHtml(id)}${transitHtml(id)}${weatherHtml(id)}${passHtml(id)}${parkHtml(id)}`;
   body += `<h3>${esc(t('truth'))}</h3><p><b>${esc(content(noEmoji(p.truth.badge)))}</b><br>${esc(content(p.truth.fact))}</p>${p.estimated ? `<p class="hint">${esc(t('safetyGuessNote'))}</p>` : ''}`;
   const check = DATA.CHECKS.stops[id];
-  body += factsHtml(p) + (check ? sourceHtml({ checked: DATA.CHECKS.checked, sources: check.sources }) + (check.open ? `<p class="hint">${esc(t('cardOpen'))}</p>` : '') : '') + licenceHtml(p);
+  body += factsHtml(p) + (check ? sourceHtml({ checked: DATA.CHECKS.checked, sources: check.sources }) + (check.open ? `<p class="hint">${esc(t('cardOpen'))}</p>` : '') : '') + licenceHtml(p) + landHtml(p);
   if (micro) {
     body += `<div class="row-between"><h3>${esc(t('zonesTitle'))}</h3><button type="button" class="link" data-card="fly">${esc(t('viewZones'))}</button></div>
       <ul class="zones">${micro.zones.map(z => `<li class="t-${z.tier}"><div><span>${esc(content(z.name))}</span><span>${z.score} ${esc(z.grade)}</span></div>${esc(content(z.note))}<small>${zoneTip(z)}</small>${sourceHtml(z)}</li>`).join('')}</ul>
@@ -2280,6 +2380,7 @@ on('sheetHandle', 'click', () => openSheet(!$('panel').classList.contains('open'
 
 pickFrom('pane-trip', 'open', id => openCard(id));
 pickFrom('pane-trip', 'day', i => fitDay(+i));
+pickFrom('pane-trip', 'rules', openLand);
 pickFrom('pane-trip', 'go', v => { const [lat, lon] = v.split(',').map(Number); openSheet(false); goToPoint(lat, lon); });
 pickFrom('placeList', 'open', id => openCard(id));
 pickFrom('placeList', 'pick', toggleStop);

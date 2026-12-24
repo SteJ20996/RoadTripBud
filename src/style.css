@@ -436,6 +436,11 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 .lines li { border: 0; padding: 2px 0 2px 14px; position: relative; }
 .lines li::before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 2px; background: var(--muted); }
 .guide .lines + p { padding-top: 4px; }
+#lands { margin: 4px 0 16px; }
+#lands > summary { font-size: 15px; font-weight: 700; }
+#lands > summary small { color: var(--muted); font-weight: 500; margin-left: 6px; }
+#lands .guide { font-size: 14px; }
+#lands .hint { margin-top: 6px; }
 
 /* fees and annual passes */
 .atb::before { content: "–"; display: inline-block; width: 19px; height: 19px; margin-right: 7px; border-radius: 50%; background: var(--sunk); color: var(--ink); font: 800 12px/19px Overpass, sans-serif; text-align: center; }
