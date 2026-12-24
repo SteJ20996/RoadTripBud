@@ -928,7 +928,7 @@ function amapLink(from, to, mode) {
   return `https://uri.amap.com/navigation?${from ? `from=${at(from)}&` : ''}to=${at(to)}&mode=${mode}`;
 }
 // an unconfirmed pin must not become a navigation target, so those are searched by name
-// Google gives no driving directions in South Korea yet (opening announced for early 2027), so those links open KakaoMap.
+// Google gives no driving directions in South Korea yet (the press expects it in early 2027), so those links open KakaoMap.
 const nearestTo = o => STOPS.reduce((a, p) => { const d = core.straightMiles(o, p); return d < a.d ? { p, d } : a; }, { d: Infinity }).p;
 const inKorea = o => o.lat > 33 && o.lat < 38.7 && o.lon > 124.5 && o.lon < 132 && core.countryOf(nearestTo(o)) === 'KR';
 const kakaoAt = (o, i = 0) => `${encodeURIComponent((o.name || String(i + 1)).replace(/[,/]/g, ' '))},${o.lat},${o.lon}`;
