@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { addStops, addAreas, addCampuses, addSights } from '../tools/add_stops.mjs';
+import { readTickets } from '../tools/costs.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const EAST = JSON.parse(read('data/east_parks.json'));
 const WORLD = JSON.parse(read('data/world_stops.json'));
@@ -9,6 +10,9 @@ const D = addStops(addStops(JSON.parse(read('data/sjrt01_full_geo_data.json')), 
 D.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 D.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
 const DRIVING = JSON.parse(read('data/driving.json'));
+D.PASSES = JSON.parse(read('data/passes.json'));
+D.COSTS = JSON.parse(read('data/costs.json'));
+D.COSTS.tickets = readTickets(read('data/tickets.txt'));
 const createCore = new Function(read('src/core.js') + ';return createCore')(), core = createCore(D);
 const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LICENCE_NOTES, LANG_COL }')();
 const P = Object.values(D.POIS);
@@ -722,4 +726,114 @@ test('driving rules cover every country a trip can reach', () => {
   for (const k of ['sideL', 'sideR', 'passesBy', 'enters', ...KINDS.map(k => `toll_${k}`)]) assert.equal(text.STRINGS[k].length, 6, k);
   const keys = [...read('src/i18n.js').split('const LICENCE_NOTES')[0].matchAll(/^ {2}(\w+): \[/gm)].map(m => m[1]);
   assert.deepEqual(keys.filter((k, i) => keys.indexOf(k) !== i), [], 'no label is defined twice');
+});
+
+// The cost of a trip through the given stops, for two people from abroad in a car unless told otherwise.
+function costOf(ids, { date = '', ...opts } = {}) {
+  const plan = core.buildItinerary({ selectedIds: ids, origin: ids[0], idealHours: 6.5, limitHours: 9 });
+  const clock = core.clock(plan, { origin: ids[0], startDate: date, today: '2026-12-24', departHour: 9 });
+  return { plan, ...core.tripCosts(plan, { people: 2, usHome: false, litres: 8, diesel: false, own: {}, tollRoads: true, rv: false, dated: !!date, clock, ...opts }) };
+}
+const near = (a, b) => assert.ok(Math.abs(a - b) <= Math.max(0.01, Math.abs(b) * 1e-6), `${a} is not ${b}`);
+
+test('fuel is reckoned by country, for every mile of the trip', () => {
+  const c = costOf(['munich', 'venice', 'florence']);
+  assert.deepEqual(c.fuel.map(f => f.code).sort(), ['AT', 'DE', 'IT']);
+  near(c.fuel.reduce((s, f) => s + f.miles, 0), c.plan.days.reduce((s, d) => s + d.miles, 0));
+  for (const f of c.fuel) near(f.cost, f.miles * 1.609344 * 0.08 * D.COSTS.fuel[f.code].petrol);
+  const own = costOf(['munich', 'venice', 'florence'], { own: { IT: 1 }, litres: 16 }).fuel.find(f => f.code === 'IT');
+  near(own.cost, c.fuel.find(f => f.code === 'IT').miles * 1.609344 * 0.16);
+  // a drive split over several days still adds up, and a day only counts the countries it touches
+  const far = costOf(['lisbon', 'warsaw']);
+  near(far.fuel.reduce((s, f) => s + f.miles, 0), far.plan.days.reduce((s, d) => s + d.miles, 0));
+  // pump prices differ within the United States and Canada: each drive uses those at its two ends
+  const west = costOf(['calgary', 'vancouver']).fuel.find(f => f.code === 'CA'), r = D.COSTS.fuel.CA.regions;
+  near(west.cost / west.litres, (r.AB.petrol + r.BC.petrol) / 2);
+  // no price is said, not hidden
+  const kept = D.COSTS.fuel.DE;
+  delete D.COSTS.fuel.DE;
+  assert.deepEqual(costOf(['munich', 'venice', 'florence']).left.fuel, ['DE']);
+  assert.deepEqual(costOf(['munich', 'venice', 'florence'], { own: { DE: 2 } }).left.fuel, []);
+  D.COSTS.fuel.DE = kept;
+});
+
+test('a car from mainland China stays inside China between two places there', () => {
+  for (const [a, b] of [['sayram', 'kashgar'], ['jiayuguan', 'hulunbuir'], ['lhasa', 'kashgar']]) assert.deepEqual(core.roadBetween(a, b).lands.map(([code]) => code), ['CN'], `${a}-${b}`);
+});
+
+test('vignettes, bridges and tolls by distance', () => {
+  const at = [{ days: 1, price: 9.8 }, { days: 10, price: 13 }];
+  assert.deepEqual(core.cheapestPasses([3], at), { cost: 9.8, used: [1] });
+  assert.deepEqual(core.cheapestPasses([0, 4], at), { cost: 13, used: [10] });
+  assert.equal(core.cheapestPasses([0, 14], at).cost, 19.6);
+  assert.deepEqual(core.cheapestPasses([0, 1, 2, 20], at).used, [10, 1]);
+  const c = costOf(['munich', 'innsbruck', 'venice']), cost = code => c.tolls.filter(x => x.code === code).reduce((s, x) => s + x.cost, 0);
+  assert.ok(cost('AT') > 0 && cost('IT') > 0 && !c.tolls.some(x => x.code === 'DE'));
+  assert.ok(c.tolls.some(x => x.crossing?.names[1] === 'Brenner motorway'));
+  assert.deepEqual(costOf(['munich', 'innsbruck', 'venice'], { tollRoads: false }).tolls, []);
+  const both = (a, b, name) => costOf([a, b]).tolls.find(x => x.crossing?.names[1].startsWith(name))?.times;
+  assert.equal(both('copenhagen', 'stockholm', 'Øresund'), 2);
+  assert.equal(both('copenhagen', 'hamburg', 'Great Belt'), 2);
+  assert.equal(both('halifax', 'charlottetown', 'Confederation'), 2);
+  // announced for May 2027, price unknown: named only for a trip after that
+  assert.ok(!costOf(['paris', 'brussels'], { date: '2027-02-01' }).left.toll.includes('BE'));
+  assert.ok(costOf(['paris', 'brussels'], { date: '2027-06-01' }).left.toll.includes('BE'));
+  assert.ok(costOf(['la', 'lv']).left.toll.includes('US'));
+  assert.ok(costOf(['madrid', 'barcelona']).left.toll.includes('ES'), 'mostly free, so named instead of averaged');
+  const kiwi = o => costOf(['auckland', 'rotorua'], { diesel: true, ...o }).tolls;
+  near(kiwi({ tollRoads: false }).find(x => x.diesel).cost, kiwi().find(x => x.diesel).km * 0.076);
+  assert.ok(!kiwi({ diesel: false }).length);
+  // only the part on an expressway is charged: hardly any of the mountain road to Verdon, most of the way from Paris to Nice
+  const share = (a, b, code) => { const c = costOf([a, b]); return c.tolls.find(x => x.code === code).km / (c.fuel.find(x => x.code === code).miles * 1.609344); };
+  assert.ok(share('nice', 'verdon', 'FR') < 0.25 && share('paris', 'nice', 'FR') > 0.6);
+});
+
+test('tickets: seasons, passes, and one ticket for places that share it', () => {
+  const on = iso => Date.parse(iso);
+  assert.equal(core.priceOn(12, on('2027-01-01')), 12);
+  assert.equal(core.priceOn([[4, 9, 16], [10, 3, 13]], on('2027-12-05')), 13);
+  assert.equal(core.priceOn([[4, 9, 16], [10, 3, 13]], null), 16);
+  assert.equal(core.priceOn([[6, 9, 40], [11, 3, 10]], on('2027-05-05')), null);
+  assert.equal(core.priceOn([[0], ['2027-04-12', 23]], on('2027-04-11')), 0);
+  assert.equal(core.priceOn([[0], ['2027-04-12', 23]], on('2027-04-12')), 23);
+
+  const parks = ['lv', 'zion', 'bryce', 'gc'], { resident, nonresident } = D.PASSES.atb, away = costOf(parks), home = costOf(parks, { usHome: true });
+  assert.deepEqual([away.tickets.find(x => x.pass).cost, away.tickets.find(x => x.pass).instead], [nonresident, 3 * (35 + 2 * 100)]);
+  assert.deepEqual([home.tickets.find(x => x.pass).cost, home.tickets.find(x => x.pass).instead], [resident, 105]);
+  assert.ok(!costOf(['lv', 'zion'], { usHome: true }).tickets.some(x => x.pass), 'one park alone is cheaper without a pass');
+  // Sequoia and Kings Canyon share one fee; a Canadian day ticket is good for every park of that day
+  near(costOf(['la', 'seq', 'kings'], { usHome: true }).sums.USD - costOf(['la', 'seq', 'kings'], { usHome: true }).fuel[0].cost, 35);
+  const rockies = costOf(['calgary', 'banff', 'yoho']), days = new Set(rockies.plan.days.flatMap((d, i) => d.legs.some(l => ['banff', 'yoho'].includes(l.to)) || d.stay ? [i] : []));
+  assert.equal(rockies.tickets.reduce((s, x) => s + (x.cost || 0), 0), days.size * 24.5);
+  // the start is home, and cities without a ticket of their own are named
+  const c = costOf(['paris', 'loire', 'rome']);
+  assert.deepEqual(c.left.tickets, ['rome']);
+  assert.equal(c.tickets.find(x => x.id === 'loire').cost, 62);
+  near(c.sums.EUR, [...c.fuel, ...c.tolls, ...c.tickets].reduce((s, x) => s + (x.cost && x.cur === 'EUR' ? x.cost : 0), 0));
+});
+
+test('the figures behind the cost estimate are complete, plausible and sourced', () => {
+  const { fuel, tolls, tickets, areas, checked } = D.COSTS, places = Object.keys(DRIVING.countries);
+  assert.match(checked, /^\d{4}-\d\d-\d\d$/);
+  for (const code of places) {
+    const f = fuel[code];
+    assert.ok(f, `fuel ${code}`);
+    assert.match(f.cur, /^[A-Z]{3}$/, code);
+    if (f.petrol === undefined || f.petrol === null) { assert.ok(f.unsure, `${code}: why is there no price?`); continue; }
+    assert.match(f.asOf, /^2026-(09|1[0-2])/, code);
+    assert.match(f.url, /^https?:/, code);
+    for (const x of [f, ...Object.values(f.regions || {})]) for (const k of ['petrol', 'diesel']) if (x[k]) assert.ok(x[k] / f.petrol > 0.5 && x[k] / f.petrol < 2.2, `${code} ${k} ${x[k]}`);
+    // a road is either known to be free, or has a price, or is named as unknown
+    if (DRIVING.countries[code].toll.kinds.some(k => ['booths', 'vignette', 'electronic'].includes(k))) assert.ok(tolls[code], `toll ${code}`);
+  }
+  for (const [code, c] of Object.entries(tolls)) {
+    assert.ok(c.unknown || c.planned || c.passes?.length || c.perKm > 0 && c.share >= 0 && c.share <= 1, code);
+    if (c.perKm) assert.ok(c.url && c.basis && /^[A-Z]{3}$/.test(c.cur) && (!c.rv || c.rv >= 1 && c.rv <= 4), code);
+  }
+  for (const p of P.filter(p => ['US', 'CA'].includes(core.countryOf(p)))) assert.ok(fuel[core.countryOf(p)].regions[areas[p.state]]?.petrol, `${p.id} ${p.state}`);
+  for (const [id, x] of Object.entries(tickets)) {
+    assert.ok(D.POIS[id] && D.PASSES.stops[id] && (!x.with || tickets[x.with]), id);
+    assert.ok(core.priceOn(x.p ?? 0, null) + core.priceOn(x.c ?? 0, null) > 0 || x.p === 0, id);
+    if (x.url) assert.match(x.url, /^https:/);
+  }
 });

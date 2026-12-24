@@ -436,11 +436,25 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 .lines li { border: 0; padding: 2px 0 2px 14px; position: relative; }
 .lines li::before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 2px; background: var(--muted); }
 .guide .lines + p { padding-top: 4px; }
-#lands { margin: 4px 0 16px; }
-#lands > summary { font-size: 15px; font-weight: 700; }
-#lands > summary small { color: var(--muted); font-weight: 500; margin-left: 6px; }
+#lands, #costs { margin: 4px 0 16px; }
+#lands > summary, #costs > summary { font-size: 15px; font-weight: 700; }
+#lands > summary small, #costs > summary small { color: var(--muted); font-weight: 500; margin-left: 6px; }
 #lands .guide { font-size: 14px; }
 #lands .hint { margin-top: 6px; }
+#costs { font-size: 14px; }
+#costs .hint { margin-top: 6px; }
+#costs h3 { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 14px; font-weight: 700; }
+#costs input[type=number] { width: 76px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; text-align: right; }
+.cost-form { margin-top: 8px; }
+.cost-form small, .costs small, .total small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+.cost-form .segmented { margin: 6px 0; }
+.cost-form select { padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+.unit-name { margin: 12px 0 6px; }
+.unit, .pump { display: flex; align-items: center; gap: 6px; flex: none; color: var(--muted); font-size: 13px; }
+.costs li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.costs li > b { font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+.costs .pump { grid-row: 2; grid-column: 1; }
+.total { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 10px; border-top: 2px solid var(--ink); font-size: 16px; font-weight: 700; }
 
 /* fees and annual passes */
 .atb::before { content: "–"; display: inline-block; width: 19px; height: 19px; margin-right: 7px; border-radius: 50%; background: var(--sunk); color: var(--ink); font: 800 12px/19px Overpass, sans-serif; text-align: center; }

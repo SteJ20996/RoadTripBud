@@ -898,6 +898,64 @@ test('browser', opts, async s => {
       const s = await q.evaluate(() => JSON.parse(localStorage.sjrt01_state));
       assert.deepEqual([s.selected, s.tripDays, s.idealHours, s.startDate, s.lang], [['la', 'lv'], 0, 6.5, '', 'zh-TW']);
     }),
+    s.test('trip cost: fuel, tolls and tickets follow the traveller\'s own figures', async t => {
+      const p = await open(t, { state: { origin: 'lv', selected: ['lv', 'zion', 'bryce', 'gc', 'mv'], states: [] } });
+      const sum = async () => Number((await p.locator('#costSum').innerText()).replace(/[^\d.]/g, ''));
+      const first = await sum();
+      assert.ok(first > 250, 'the total shows before the panel is opened');
+      await p.click('#costs > summary');
+      assert.match(await p.locator('#costOut').innerText(), /America the Beautiful[^]*3 處用年票比分開買便宜，分開買共 US\$705[^]*US\$250/);
+      await p.check('[data-cost=costUsHome]');
+      await p.waitForFunction(() => /US\$105/.test(document.getElementById('costOut').textContent));
+      const home = await sum();
+      assert.ok(Math.abs(first - home - 170) <= 2);
+      // a price from the pump, typed per gallon; Tab goes on to the next field although the list is drawn anew
+      await p.fill('[data-pump=US]', '10');
+      await p.keyboard.press('Tab');
+      await p.waitForFunction(() => document.querySelector('#costOut .costs b').textContent.includes('US$34'));
+      assert.ok(await sum() > home);
+      await p.fill('[data-cost=use]', '14.7');
+      await p.keyboard.press('Tab');
+      await p.waitForFunction(() => document.querySelector('#costOut .costs b').textContent.includes('US$68'));
+      await p.click('[data-kind=diesel]');
+      assert.equal(await p.locator('[data-kind=diesel]').getAttribute('aria-pressed'), 'true');
+      await p.click('#tripTools [data-tool=export]');
+      assert.match(await p.inputValue('#exportText'), /== 旅費估算 ==\n合計：US\$[^]*柴油[^]*沒有算進去：\n {2}- 住宿/);
+      await p.keyboard.press('Escape');
+      // kept for the next visit, and never part of a shared link
+      await p.reload();
+      await p.waitForSelector('.day', { state: 'attached' });
+      assert.equal(await p.locator('[data-cost=use]').inputValue(), '14.7');
+      assert.equal(await p.locator('[data-pump=US]').inputValue(), '10');
+
+      // several currencies stay apart until one is chosen
+      const q = await open(t, { state: { origin: 'munich', selected: ['munich', 'zurich', 'innsbruck'], states: [] } });
+      assert.match(await q.locator('#costSum').innerText(), /€[\d,.]+ \+ CHF|CHF [\d,.]+ \+ €/);
+      await q.click('#costs > summary');
+      const tolls = q.locator('#costOut .costs').nth(1);
+      assert.match(await tolls.innerText(), /瑞士\s*年票\s*CHF\s40/);
+      await q.uncheck('[data-cost=costTollRoads]');
+      await q.waitForFunction(() => !/CHF\s40/.test(document.getElementById('costOut').textContent));
+      // units: usual ones first, then whatever the traveller picks, in the panel or under Preferences
+      const use = q.locator('[data-cost=use]');
+      assert.equal(await q.locator('[data-unit=useUnit]').inputValue(), 'kml');
+      assert.equal(await use.inputValue(), '12.5');
+      const before = await q.locator('#costSum').innerText();
+      await q.selectOption('[data-unit=useUnit]', 'l100');
+      assert.equal(await use.inputValue(), '8');
+      await q.selectOption('[data-unit=useUnit]', 'mpg');
+      assert.equal(await use.inputValue(), '29.4');
+      assert.equal(await q.locator('#costSum').innerText(), before, 'another unit is not another price');
+      await q.selectOption('[data-unit=distUnit]', 'mi');
+      assert.match(await q.locator('#dayList .day-head').first().innerText(), /英里|mi/);
+      await q.click('#tab-prefs');
+      assert.deepEqual(await q.locator('#pane-prefs [aria-pressed=true][data-dist], #pane-prefs [aria-pressed=true][data-use]').evaluateAll(l => l.map(b => b.dataset.dist || b.dataset.use)), ['mi', 'mpg']);
+      await q.click('[data-dist=km]');
+      assert.match(await q.locator('#dayList .day-head').first().textContent(), /公里/);
+      const rv = await open(t, { state: { origin: 'munich', selected: ['munich', 'zurich'], states: [], travel: 'rv', lang: 'en' } });
+      assert.equal(await rv.locator('[data-kind=diesel]').getAttribute('aria-pressed'), 'true', 'European motorhomes run on diesel');
+      assert.match(await rv.locator('#costOut').textContent(), /3\.5 tonnes/);
+    }),
     s.test('driving rules: every country of the trip, also one that is only passed', async t => {
       const p = await open(t, { state: { origin: 'munich', selected: ['munich', 'venice'], states: [] } });
       const rows = p.locator('#lands [data-land]');

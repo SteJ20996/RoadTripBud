@@ -109,6 +109,20 @@
           <div class="axis"><span data-t="flexLow"></span><span data-t="flexHigh"></span></div>
         </fieldset>
         <fieldset>
+          <legend data-t="unitTitle"></legend>
+          <p class="unit-name" id="distName" data-t="unitDist"></p>
+          <div id="distUnit" class="segmented" role="group" aria-labelledby="distName">
+            <button type="button" data-dist="km" data-t="km"></button>
+            <button type="button" data-dist="mi" data-t="mi"></button>
+          </div>
+          <p class="unit-name" id="useName" data-t="unitUse"></p>
+          <div id="useUnit" class="segmented" role="group" aria-labelledby="useName">
+            <button type="button" data-use="kml">km/L</button>
+            <button type="button" data-use="l100">L/100 km</button>
+            <button type="button" data-use="mpg">mpg (US)</button>
+          </div>
+        </fieldset>
+        <fieldset>
           <legend data-t="fxTitle"></legend>
           <label class="currency"><span data-t="fxLabel"></span><select id="currency"></select></label>
           <p class="hint" data-t="fxHint"></p>

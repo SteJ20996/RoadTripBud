@@ -1,0 +1,279 @@
+# What the trip cost estimate counts at each stop, taken from the checked fee notes in passes.json.
+# stop | p=per person | c=per car | what is counted, when the note names more than one thing
+# An amount can depend on the month (4-10:130,11-3:90) or start on a date (2027-04-12:23). A month that is not
+# listed has no known price. "day" charges once for every day at the stop. "cur=" is a currency other than the country's own,
+# "with=" names the stop that sells the same ticket. 0 is a stop that is known to be free.
+# "g=" is the price for everyone in one car when that is cheaper than one ticket each; "scan" marks the parks that the
+# Parks Canada Discovery Pass covers. Lines ending in a link have a price the notes do not mention; it was read there on 2026-12-24.
+# National parks that take the America the Beautiful pass keep their fees in passes.json and need no line here.
+greatbasin | 0
+northcascades | 0
+windcave | c=10 | 拉什莫爾山停車
+stlouis | 0
+cleveland | 0
+hotsprings | 0
+smokies | c=5 day | 停車證
+mammothcave | 0
+newrivergorge | 0
+congaree | 0
+glacierbay | 0
+asheville | 0
+kenaifjords | 0
+redwood | 0
+hb | c=10 | 停車
+ac | p=15 | 門票，不含必須參加的導覽團
+mv | p=10 c=15
+fourcorners | p=10
+vof | c=15
+hoover | c=10 | 停車
+bonn | 0
+bigsur | c=10
+tahoe | c=10
+multnomah | c=2 | 旺季的停車時段許可
+cannonbeach | c=12 | Ecola 州立公園停車
+shoshone | c=5
+gardengods | 0
+buffalo | c=10 | 停車
+montpelier | p=5
+concord | c=5 | 登山口停車
+kauai | p=5 c=10 | Hāʻena 入園與停車
+maui | p=5 c=10 | 入園與停車
+adirondacks | 0
+apostleislands | 0
+baxter | c=20
+bigsouthfork | 0
+biscayne | 0
+blackwater | 0
+cumberlandgap | 0
+cumberlandisland | p=44 | 渡輪來回
+delawaregap | c=10 | 河灘停車
+doorcounty | c=16
+franconia | p=18 | Flume 峽谷
+gettysburg | 0
+hockinghills | 0
+letchworth | c=5-10:10,11-4:0
+mackinac | p=39 | 渡輪來回
+redriver | 0
+starvedrock | 0
+tallulah | c=10 | 停車
+voyageurs | 0
+watkinsglen | c=5-10:10,11-4:0
+algonquin | c=21 day
+whistler | 0
+drumheller | p=25 | Royal Tyrrell 博物館
+killarney | c=18 day
+thousandislands | c=9.5 | 停車
+cradlemountain | p=30.70
+uluru | p=38
+ningaloo | c=18
+margaretriver | 0
+greatoceanroad | p=0,2027-04-12:23 | 十二門徒岩
+bluemountains | 0
+jervisbay | c=20 day
+snowymountains | c=6-10:29,11-5:17 day
+kgari | c=61.80 | 車輛通行證
+daintree | c=57 | 渡輪來回
+darwin | p=10 day
+kakadu | p=11-4:25,5-10:40
+alicesprings | p=10 day
+kingscanyon | p=10 day
+cooberpedy | c=13.50
+flinders | c=14.40
+esperance | c=18 day
+albany_au | c=18 day
+kalbarri | c=18 day
+sharkbay | p=15 day
+karijini | c=18 day
+freycinet | c=49.15 day
+tongariro | 0
+mtcook | c=25 | 停車一日
+milfordsound | c=35 | 停車一日
+abeltasman | 0
+punakaiki | c=5 | 停車 1 小時
+franzjosef | c=20 | 停車一日
+bayofislands | p=78 | 懷唐伊園區
+waitomo | p=85 | 螢火蟲洞
+capetown | p=592 | 好望角
+petra | p=70 | Jordan Pass（含佩特拉 1 天）
+galapagos | p=220 | 入島費與旅客通行卡
+siemreap | p=37 cur=USD | 吳哥一日票
+teotihuacan | p=210
+tulum | p=265
+chichenitza | p=697
+elcalafate | p=50000 day
+iguazu | p=60000 day
+plitvice | p=6-9:40,11-3:10
+montstmichel | p=4-9:16,10-3:13 | 修道院
+chamonix | p=95.60 | 一日纜車票，含南針峰
+dolomites | p=67 | 一日纜車票
+cinqueterre | p=10 | 步道卡一日
+zermatt | p=190 | Peak Pass 起價
+grossglockner | c=48
+york | p=20 | 大教堂
+bath | p=29 | 羅馬浴場
+lakedistrict | 0
+snowdonia | p=14.90 | 卡那封城堡
+cornwall | p=14 | 泰特聖艾夫斯
+glencoe | c=4 | 停車
+inverness | p=16 | 厄克特城堡
+giantscauseway | p=15
+cliffsofmoher | p=15
+kerry | 0
+loire | p=31 | 香波堡
+bordeaux | c=7 | 比拉沙丘停車
+strasbourg | p=12 | 上柯尼斯堡
+carcassonne | p=4-9:19,10-3:13 | 伯爵城堡與城牆
+dordogne | p=23 | 拉斯科四號
+brussels | p=17 | 原子球塔
+bruges | p=16 | 鐘樓
+luxembourg | p=11 | 博克砲台
+rotterdam | p=21 c=9.75 | 小孩堤防
+hamburg | p=22 | 微縮景觀世界
+cologne | p=12 | 大教堂
+rhinevalley | p=12 | 馬克斯堡
+blackforest | p=9 | 特里貝格瀑布
+dresden | p=14 | 歷史綠穹館
+berchtesgaden | p=23.40 | 國王湖遊船
+salzburg | p=14.50 | 要塞與纜車
+innsbruck | p=18 | 安布拉斯城堡
+lucerne | p=84 | 瑞吉山一日券
+geneva | p=18 | 西庸城堡
+naples | p=26 | 龐貝
+palermo | p=19 | 王宮與禮拜堂
+etna | p=54 | 纜車來回
+bilbao | p=15 | 古根漢
+ronda | p=12 | 市立聯票
+cordoba_es | p=15 | 清真寺主教座堂
+ceskykrumlov | p=300 | 城堡導覽
+gdansk | p=80 | 馬爾堡城堡
+transylvania | p=100 | 布朗城堡
+bucharest | p=85 | 國會宮
+meteora | p=5 | 一座修道院
+nafplio | p=20 | 邁錫尼
+preikestolen | c=275 | 停車
+rovaniemi | 0
+vilnius | p=17 | 特拉凱城堡
+reykjavik | c=1000 | 辛格維勒停車
+jokulsarlon | c=1110
+chengde | p=4-10:130,11-3:90 | 避暑山莊
+datong | p=4-10:120,11-3:100 | 雲岡石窟
+pingyao | p=125 | 古城聯票
+taishan | p=4-11:115,12-3:100
+qingdao | p=90 | 嶗山
+luoyang | p=90 | 龍門石窟
+songshan | p=80 | 少林寺景區
+wuhan | p=70 | 黃鶴樓
+fenghuang | p=128 | 景點聯票
+wuyuan | p=165 | 篁嶺與索道
+xiamen | p=35 | 鼓浪嶼船票
+wuyishan | p=70 | 觀光車一日
+kunming | p=155 | 石林與電瓶車
+shangrila | p=138 | 普達措
+jiuzhaigou | p=4-11:280,12-3:160 | 門票與觀光車
+chengdu | p=4-11:280,12-3:160 with=jiuzhaigou | 九寨溝門票與觀光車
+leshan | p=80 | 大佛
+huangguoshu | p=3-11:210,12-2:200 | 門票與觀光車
+qinghailake | p=48
+zhangye | p=35,2027-03-01:70
+urumqi | p=4-10:155,11-3:105 | 天池與區間車
+kanas | p=11-4:100
+harbin | p=12-2:328,3-11:0 | 冰雪大世界
+changbaishan | p=225 | 北坡門票與車
+huangshan | p=190
+kaiping | p=180 | 四處套票
+quanzhou | p=70 | 清源山
+fuzhou | p=70 | 三坊七巷聯票
+ningbo | p=2-11:160 | 普陀山
+shaoxing | p=145 | 任選四處聯票
+yangzhou | p=100 | 瘦西湖
+jiuhuashan | p=2-11:160,12-1:140
+lushan | p=250 | 門票與觀光車
+sanqingshan | p=245 | 門票與索道來回
+yuntaishan | p=180
+wudangshan | p=245
+enshi | p=345 | 七星寨與雲龍地縫
+shennongjia | p=4-12:299,1-3:159
+detian | p=115 | 門票與觀光車
+beihai | p=338 | 潿洲島門票與船票來回
+libo | p=140 | 門票與觀光車
+xijiang | p=90
+fanjingshan | p=288 | 門票、觀光車與索道
+luguhu | p=70
+daocheng | p=5-11:266,12-4:240 | 門票與觀光車
+siguniang | p=150 | 雙橋溝與車票
+huashan | p=3-11:160,12-2:100
+hukou | p=100
+wutaishan | p=4-10:135,11-3:118
+yinchuan | p=95 | 西夏陵與園區車
+maijishan | p=95 | 門票與接駁車
+jiayuguan | p=5-10:110,11-4:90
+sayram | p=4-10:70,11-3:35
+shenyang | p=50 | 瀋陽故宮
+shanhaiguan | p=50 | 天下第一關
+mtfuji | 0
+hakodate | p=1800 | 函館山纜車來回
+shiretoko | 0
+towada | 0
+sendai | p=1000 | 瑞巖寺
+nagano | p=1000 | 野猿公苑
+nagoya | p=1000 | 名古屋城
+koyasan | p=2000 | 金剛峯寺、根本大塔與金堂
+himeji | p=2500 | 姬路城
+takamatsu | p=500 | 栗林公園
+matsuyama | p=520 | 松山城
+izumo | p=1200 | 松江城
+aso | 0
+nagasaki | p=1300 | 哥拉巴園
+kagoshima | p=1600 | 仙巖園
+toyako | p=2000 | 有珠山纜車來回
+akan | p=2700 | 遊覽船
+hirosaki | p=320 | 弘前公園
+hiraizumi | p=1000 | 中尊寺
+aizu | p=410 | 鶴城
+matsumoto | p=1200 | 松本城
+tateyama | p=16480 | 立山站往返黑部湖
+tottori | 0
+okayama | p=500 | 後樂園
+kochi | p=500 | 高知城
+kumamoto | p=800 | 熊本城
+yakushima | p=1000 | 登山協力金
+sokcho | 0
+jeju | 0
+gangneung | p=3000 | 烏竹軒
+andong | p=5000 | 河回村
+suncheon | p=10000
+suwon | p=2000 | 行宮
+paju | p=12000 | 第三地道與都羅瞭望台
+danyang | p=11000 c=3000 | 古藪洞窟與停車
+daegu | c=4000 | 海印寺停車
+buyeo | p=6000 | 百濟文化園區
+jirisan | 0
+pohang | 0
+taroko | 0
+sunmoonlake | p=300 c=100 with=alishan | 阿里山
+alishan | p=300 c=100
+kenting | p=60 c=40 | 鵝鑾鼻公園與停車
+yilan | p=200 | 太平山
+yangmingshan | 0
+hsinchu | p=50 | 玻璃工藝博物館
+miaoli | p=300 | 鐵道自行車
+lukang | p=130 | 民俗文物館
+chiayi | p=350 | 故宮南院
+kinmen | 0
+liuqiu | p=570 | 來回船票與景點套票
+okefenokee | c=5
+banff | p=12.25 g=24.50 day scan
+jasper | p=12.25 g=24.50 day scan
+yoho | p=12.25 g=24.50 day scan
+waterton | p=12.25 g=24.50 day scan
+grosmorne | p=12.25 g=24.50 day scan
+tofino | p=12.25 g=24.50 day scan
+fundy | p=10 g=19.50 day scan
+mauricie | p=10 g=19.50 day scan
+kouchibouguac | p=10 g=19.50 day scan
+forillon | p=10 g=19.50 day scan
+kejimkujik | p=7.25 g=15 day scan
+bruce | p=10 g=19.50 c=17.50 day scan | 入園與停車
+neuschwanstein | p=21 | 城堡導覽 | https://www.muenchen.de/en/sights/neuschwanstein-castle-guided-tours-tickets-and-excursion-tips
+granada | p=22.27 | 阿爾罕布拉宮 | https://loudavymkrokem.cz/es/?p=206009
+nikko | p=1600 | 東照宮 | https://matcha-jp.com/jp/27310

@@ -29,6 +29,8 @@ const DEFAULTS = {
   uniQs: false, uniUs: false, // whether the universities of each ranking are shown
   currency: '', // the money prices are also shown in; empty for the original price only
   planned: false, via: '', // whether the planner picked the stops, and the place it had to include
+  distUnit: '', useUnit: '', // 'km' or 'mi', and 'kml', 'l100' or 'mpg'; empty for what is usual at the start and in the language
+  costs: {}, // what the cost estimate reckons with, see cleanCosts
   trips: [], // earlier routes, newest first
   started: false // true once the first questions have been answered or put aside
 };
@@ -72,6 +74,9 @@ try {
 } catch { /* unreadable state: start fresh */ }
 if (!POIS[state.origin]) state.origin = '';
 if (state.currency && !CURRENCIES.includes(state.currency)) state.currency = '';
+state.costs = cleanCosts(state.costs);
+if (!['km', 'mi'].includes(state.distUnit)) state.distUnit = '';
+if (!['kml', 'l100', 'mpg'].includes(state.useUnit)) state.useUnit = '';
 if (!LANG_COL.hasOwnProperty(state.lang)) state.lang = DEFAULTS.lang;
 state.selected = state.selected.filter(id => POIS[id]);
 if (!POIS[state.end] || state.end === state.origin) state.end = '';
@@ -149,7 +154,7 @@ const hoursText = h => unitFmt(h, 'hour', 1), minutesText = m => unitFmt(m, 'min
 // Time kept for a stop: under two hours in minutes, otherwise to the half hour.
 const visitText = h => h < 2 ? minutesText(Math.round(h * 4) * 15) : hoursText(Math.round(h * 2) / 2);
 // Distances follow the road signs where the trip starts.
-const usesMiles = (id = state.origin) => id ? ['US', 'GB'].includes(core.countryOf(POIS[id])) : /^en-(US|GB)$/i.test(navigator.language);
+const usesMiles = (id = state.origin) => state.distUnit ? state.distUnit === 'mi' : id ? ['US', 'GB'].includes(core.countryOf(POIS[id])) : /^en-(US|GB)$/i.test(navigator.language);
 // Arrival times are estimates, so they are shown to the nearest five minutes.
 const timeText = h => new Intl.DateTimeFormat(state.lang, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).format(Math.round(h * 12) * 3e5);
 const dateText = ms => new Intl.DateTimeFormat(state.lang, { month: 'short', day: 'numeric', weekday: 'short', timeZone: 'UTC' }).format(ms);
@@ -419,7 +424,7 @@ function renderTrip() {
     $('dayList').innerHTML = `<p class="empty">${esc(t(state.origin ? 'emptyTrip' : 'emptyStart'))}</p>`;
     return;
   }
-  $('dayList').innerHTML = landsHtml() + plan.days.map((d, i) => {
+  $('dayList').innerHTML = landsHtml() + costsHtml() + plan.days.map((d, i) => {
     let rows;
     if (d.stay) {
       rows = stopRow(d.stay) + `<li class="leg none">${esc(t('originPlayDay', { name: nameOf(POIS[d.stay]) }))}</li>`;
@@ -438,6 +443,7 @@ function renderTrip() {
     </section>`;
   }).join('') + campusesNear() + passDeal();
   for (const el of $('dayList').querySelectorAll('[data-land]')) addPrices(el, landMoney(el.dataset.land));
+  for (const s of $('dayList').querySelectorAll('[data-currency]')) s.value = state.currency;
   const deal = $('dayList').querySelector('.deal');
   if (deal && addPrices(deal, 'USD') && state.currency) deal.insertAdjacentHTML('beforeend', `<p class="hint">${rateNote()}</p>`);
 }
@@ -839,6 +845,8 @@ function renderPrefs() {
   $('uniQs').checked = state.uniQs;
   $('uniUs').checked = state.uniUs;
   $('currency').value = state.currency;
+  press('#distUnit button', 'dist', usesMiles() ? 'mi' : 'km');
+  press('#useUnit button', 'use', useUnit());
 }
 function press(selector, field, value) {
   document.querySelectorAll(selector).forEach(b => b.setAttribute('aria-pressed', b.dataset[field] === value));
@@ -1146,12 +1154,12 @@ function passDeal() {
     return seen.add(p.park || id);
   }).map(([, p]) => p);
   if (parks.length < 2) return '';
-  const sum = parks.reduce((s, p) => s + (p.car || p.person), 0), extra = parks.filter(p => p.nonresident).length;
+  const people = state.costs.people, sum = parks.reduce((s, p) => s + (p.car || p.person * people), 0), extra = parks.filter(p => p.nonresident).length;
   const { resident, nonresident, year, url } = PASSES.atb;
   const verdict = d => t(d >= 0 ? 'passSaves' : 'passCosts', { n: Math.abs(d) });
-  return `<section class="deal"><h2>${esc(t('passDeal'))}</h2><p>${esc(t('passSum', { n: parks.length, s: sum }))}</p>
-    <ul class="lines"><li>${esc(t('passHome', { p: resident, v: verdict(sum - resident) }))}</li><li>${esc(t('passAway', { p: nonresident, v: verdict(sum + extra * 100 - nonresident) }))}</li></ul>
-    ${extra ? `<p>${esc(t('passForeign', { n: extra }))}</p>` : ''}<p class="hint">${esc(t('passYear', { y: year }))} ${outLink(url, t('officialSite'))}</p></section>`;
+  return `<section class="deal"><h2>${esc(t('passDeal'))}</h2><p>${esc(t('passSum', { n: parks.length, s: sum, w: people }))}</p>
+    <ul class="lines"><li>${esc(t('passHome', { p: resident, v: verdict(sum - resident) }))}</li><li>${esc(t('passAway', { p: nonresident, v: verdict(sum + extra * 100 * people - nonresident) }))}</li></ul>
+    ${extra ? `<p>${esc(t('passForeign', { n: extra, w: people }))}</p>` : ''}<p class="hint">${esc(t('passYear', { y: year }))} ${outLink(url, t('officialSite'))}</p></section>`;
 }
 
 // ===================================================================== prices in the traveller's own money
@@ -1173,8 +1181,7 @@ async function loadRates() {
 }
 // Three figures are as exact as a daily rate deserves. Signs name the country, so that $ is never in doubt.
 const moneyFormat = new Map();
-function moneyText(n) {
-  const c = state.currency;
+function moneyText(n, c = state.currency) {
   if (!moneyFormat.has(c)) moneyFormat.set(c, new Intl.NumberFormat('en', { style: 'currency', currency: c, maximumSignificantDigits: 3 }));
   return moneyFormat.get(c).formatToParts(n).map(p => p.type === 'currency' && p.value === '$' ? 'US$' : p.value).join('');
 }
@@ -1239,10 +1246,10 @@ function chooseCurrency(code) {
 function pricesChanged() {
   $('currency').value = state.currency;
   $('currencyNote').innerHTML = rateNote();
+  const choosing = document.activeElement?.closest('#card, #costs')?.id;
   renderTrip();
-  const choosing = document.activeElement?.matches('#card [data-currency]');
   renderCard();
-  if (choosing) $('card').querySelector('[data-currency]')?.focus({ preventScroll: true });
+  if (choosing) $(choosing).querySelector('[data-currency]')?.focus({ preventScroll: true });
 }
 
 // ===================================================================== driving rules by country
@@ -1327,6 +1334,119 @@ function openLand(code) {
   $('lands').open = el.open = true;
   el.scrollIntoView({ block: 'start' });
   el.querySelector('summary').focus({ preventScroll: true });
+}
+
+// ===================================================================== what the trip costs
+function cleanCosts(c) {
+  const amounts = (o, max) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, v]) => /^\w{2,8}$/.test(k) && v > 0 && v <= max));
+  return { people: Math.min(9, Math.max(1, Math.round(c?.people) || 2)), usHome: c?.usHome === true, noTolls: c?.noTolls === true, litres: amounts(c?.litres, 99), own: amounts(c?.own, 1e6),
+    diesel: Object.fromEntries(['car', 'motor', 'trailer'].filter(k => typeof c?.diesel?.[k] === 'boolean').map(k => [k, c.diesel[k]])) };
+}
+const GALLON = 3.785411784, MPG = 235.214583; // litres in a US gallon; miles per gallon = this / litres per 100 km
+const vehicle = () => isRv() ? state.rvType : 'car';
+const bigRvs = () => ['US', 'CA', 'MX'].includes(core.countryOf(POIS[state.origin])); // North American motorhomes are larger and run on petrol
+const USUAL = { car: [8, 8], motor: [24, 12], trailer: [20, 13] }; // litres per 100 km: in North America, elsewhere
+const litresUsed = () => state.costs.litres[vehicle()] || USUAL[vehicle()][bigRvs() ? 0 : 1];
+const onDiesel = () => state.costs.diesel[vehicle()] ?? (isRv() && !bigRvs());
+const inGallons = code => code === 'US'; // what the pumps there show
+// Each unit of fuel use, and how it turns into litres per 100 km. The same sum leads back.
+const USE_UNITS = { kml: ['km/L', n => 100 / n], l100: ['L/100 km', n => n], mpg: ['mpg (US)', n => MPG / n] };
+const useUnit = () => state.useUnit || (usesMiles() ? 'mpg' : /^(zh-TW|ja|ko|es)/.test(state.lang) ? 'kml' : 'l100');
+const costsNow = () => core.tripCosts(plan, { people: state.costs.people, usHome: state.costs.usHome, litres: litresUsed(), diesel: onDiesel(), own: state.costs.own, tollRoads: !state.costs.noTolls,
+  rv: isRv(), dated: !!state.startDate, clock: plan.clock });
+const inOwn = (n, cur) => state.currency && cur !== state.currency && rates?.rates[cur] > 0 && rates.rates[state.currency] > 0 ? n / rates.rates[cur] * rates.rates[state.currency] : null;
+function costText(n, cur) {
+  const own = inOwn(n, cur);
+  return moneyText(n, cur) + (own === null ? '' : ` ≈ ${moneyText(own)}`);
+}
+// One amount when everything can be brought to one currency, otherwise one per currency.
+function totalOf(sums, share = 1) {
+  const list = Object.entries(sums).map(([cur, n]) => [cur, n / share]);
+  if (!list.length) return '';
+  const own = list.map(([cur, n]) => cur === state.currency ? n : inOwn(n, cur));
+  return own.every(x => x !== null) ? moneyText(own.reduce((a, b) => a + b, 0)) : list.map(([cur, n]) => moneyText(n, cur)).join(' + ');
+}
+const sumOf = list => list.reduce((s, x) => (x.cost && !x.unknown && (s[x.cur] = (s[x.cur] || 0) + x.cost), s), {});
+const crossingName = x => content(x.names[LANG_COL[state.lang]]);
+// The estimate as sections of rows: { key, title, sum, rows: [{ name, text, code (a country whose pump price can be set) }] }.
+function costParts(c) {
+  const area = code => landName(code), stop = id => nameOf(POIS[id]), num = (n, d = 2) => new Intl.NumberFormat(state.lang, { maximumFractionDigits: d }).format(n);
+  const times = n => n > 1 ? ` × ${n}` : '';
+  const fuel = c.fuel.map(f => ({ code: f.code, name: area(f.code), text: f.unknown ? t('costNoPrice') : costText(f.cost, f.cur), cur: f.cur, note: [distText(f.miles), !state.costs.own[f.code] && DATA.COSTS.fuel[f.code]?.asOf && t('costPriceOf', { d: monthText(DATA.COSTS.fuel[f.code].asOf) })].filter(Boolean).join(' · '), url: state.costs.own[f.code] ? '' : DATA.COSTS.fuel[f.code]?.url, price: f.unknown ? null : f.cost / f.litres }));
+  const tolls = c.tolls.map(x => {
+    const used = x.passes && [...new Set(x.passes)].sort((a, b) => a - b).map(d => (d >= 365 ? t('costYearPass') : t('costDayPass', { n: d })) + times(x.passes.filter(y => y === d).length));
+    return { name: x.crossing ? crossingName(x.crossing) + times(x.times) : area(x.code), text: costText(x.cost, x.cur), note: used ? listText(used) : x.km ? t(x.diesel ? 'costDieselKm' : 'costTollKm', { d: distText(x.km / 1.609344) }) : '', url: x.km ? DATA.COSTS.tolls[x.code].url : '' };
+  });
+  const paid = c.tickets.filter(x => x.cost), free = c.tickets.filter(x => !x.cost && !x.same && !c.tickets.some(y => y.pass && y.stops.includes(x.id)));
+  const tickets = paid.map(x => x.pass
+    ? { name: x.pass === 'atb' ? 'America the Beautiful' : 'Parks Canada Discovery Pass', text: costText(x.cost, x.cur), note: t('costPassInstead', { n: num(x.stops.length), s: moneyText(x.instead, x.cur) }) }
+    : { name: stop(x.id), text: costText(x.cost, x.cur), note: [x.label && content(x.label), x.days > 1 && t('costDays', { n: x.days })].filter(Boolean).join(' · '), url: x.url });
+  const left = [t('costLeftAlways'), c.left.sea && t('costLeftSea', { n: c.left.sea }), c.left.toll.length && !state.costs.noTolls && t('costLeftToll', { list: listText(c.left.toll.map(area)) }),
+    c.left.fuel.length && t('costLeftFuel', { list: listText(c.left.fuel.map(area)) }), c.left.tickets.length && t('costLeftTickets', { list: listText(c.left.tickets.map(stop)) })].filter(Boolean);
+  return { left, free: free.length ? t('costFree', { list: listText(free.map(x => stop(x.id))) }) : '',
+    parts: [{ key: 'costFuel', sum: totalOf(sumOf(c.fuel)), rows: fuel }, { key: 'costTolls', sum: totalOf(sumOf(c.tolls)), rows: tolls }, { key: 'costTickets', sum: totalOf(sumOf(c.tickets)), rows: tickets }].filter(p => p.rows.length) };
+}
+const monthText = iso => new Intl.DateTimeFormat(state.lang, { year: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso.slice(0, 7)));
+const priceUnit = (cur, code) => `${cur}/${inGallons(code) ? 'gal' : 'L'}`;
+const fuelDate = () => DATA.COSTS.checked;
+const costNotes = c => [t('costNote', { d: dayText(fuelDate()) }), !state.startDate && c.tickets.length && t('costNoDate'), isRv() && t('drvRv')].filter(Boolean).join(' ');
+function costOut(c) {
+  const { parts, left, free } = costParts(c), total = totalOf(c.sums), mixed = total.includes(' + ');
+  return `${parts.map(p => `<h3>${esc(t(p.key))}<b>${esc(p.sum)}</b></h3><ul class="costs">${p.rows.map(r => `<li><span>${esc(r.name)}${r.note ? `<small>${esc(r.note)}</small>` : ''}${r.url ? `<small>${outLink(r.url, t('sources'))}</small>` : ''}</span>${
+      r.code ? `<label class="pump"><input type="number" inputmode="decimal" min="0" step="any" data-pump="${r.code}" value="${state.costs.own[r.code] ? +(state.costs.own[r.code] * (inGallons(r.code) ? GALLON : 1)).toPrecision(4) : ''}" placeholder="${r.price ? +(r.price * (inGallons(r.code) ? GALLON : 1)).toPrecision(3) : ''}" aria-label="${esc(`${t('costPump')} ${r.name}`)}">${esc(priceUnit(r.cur, r.code))}</label>` : ''
+    }<b>${esc(r.text)}</b></li>`).join('')}</ul>${p.key === 'costTickets' && free ? `<p class="hint">${esc(free)}</p>` : ''}${p.key === 'costFuel' ? `<p class="hint">${esc(t('costPumpNote'))}</p>` : ''}`).join('')}
+    ${total ? `<p class="total"><span>${esc(t('costTotal'))}<small>${state.costs.people > 1 ? esc(t('costEach', { n: totalOf(c.sums, state.costs.people) })) : ''}</small></span><b>${esc(total)}</b></p>` : ''}
+    ${mixed || state.currency ? `<div class="fx-row"><label><span>${esc(t(mixed ? 'costMixed' : 'fxLabel'))}</span><select data-currency>${currencyList}</select></label>${state.currency ? `<p>${rateNote()}</p>` : ''}</div>` : ''}
+    <h3>${esc(t('costLeft'))}</h3><ul class="lines">${left.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="hint">${esc(costNotes(c))}</p>`;
+}
+let costsOpen = false;
+function chooseUnit(key, value) {
+  const inside = document.activeElement?.closest('#costs');
+  state[key] = value;
+  save();
+  renderSummary();
+  renderTrip();
+  renderPlaces();
+  renderPrefs();
+  renderCard();
+  if (inside) $('costs')?.querySelector(`[data-unit="${key}"]`).focus({ preventScroll: true });
+}
+const useShown = () => +USE_UNITS[useUnit()][1](litresUsed()).toFixed(1);
+function costsHtml() {
+  if (!plan.days.some(d => d.legs.length)) return '';
+  const c = costsNow(), us = [...order.keys()].some(id => PASSES.stops[id]?.atb === 'yes' && (PASSES.stops[id].car || PASSES.stops[id].person));
+  const check = (key, on) => `<label class="choice"><input type="checkbox" data-cost="${key}"${on ? ' checked' : ''}><span>${esc(t(key))}</span></label>`;
+  return `<details id="costs"${costsOpen ? ' open' : ''}><summary>${esc(t('cost'))}<small id="costSum">${esc(costHead(c))}</small></summary>
+    <div class="cost-form">
+      <label class="field-row"><span>${esc(t('costPeople'))}</span><input type="number" inputmode="numeric" min="1" max="9" step="1" data-cost="people" value="${state.costs.people}"></label>
+      <label class="field-row"><span>${esc(t('costUse'))}<small>${esc(t('costUseNote'))}</small></span><span class="unit"><input type="number" inputmode="decimal" min="1" max="99" step="any" data-cost="use" value="${useShown()}"><select data-unit="useUnit" aria-label="${esc(t('unitUse'))}">${Object.entries(USE_UNITS).map(([k, [name]]) => `<option value="${k}"${k === useUnit() ? ' selected' : ''}>${name}</option>`).join('')}</select></span></label>
+      <label class="field-row"><span>${esc(t('unitDist'))}</span><select data-unit="distUnit">${['km', 'mi'].map(k => `<option value="${k}"${(k === 'mi') === usesMiles() ? ' selected' : ''}>${esc(t(k))}</option>`).join('')}</select></label>
+      <div class="segmented" role="group" aria-label="${esc(t('costKind'))}">${['petrol', 'diesel'].map(k => `<button type="button" data-kind="${k}" aria-pressed="${onDiesel() === (k === 'diesel')}">${esc(t(k))}</button>`).join('')}</div>
+      ${check('costTollRoads', !state.costs.noTolls)}${us ? check('costUsHome', state.costs.usHome) : ''}
+    </div><div id="costOut">${costOut(c)}</div></details>`;
+}
+const costHead = c => { const x = totalOf(c.sums); return x ? t('costAbout', { n: x }) : ''; };
+// The numbers change under the traveller's hands, so the fields themselves are left alone.
+function costsChanged() {
+  save();
+  if (!$('costs')) return;
+  const c = costsNow(), at = document.activeElement?.dataset?.pump, currency = document.activeElement?.matches('#costs [data-currency]');
+  $('costSum').textContent = costHead(c);
+  $('costOut').innerHTML = costOut(c);
+  for (const s of $('costs').querySelectorAll('[data-currency]')) s.value = state.currency;
+  for (const b of $('costs').querySelectorAll('[data-kind]')) b.setAttribute('aria-pressed', onDiesel() === (b.dataset.kind === 'diesel'));
+  if (at || currency) $('costs').querySelector(at ? `[data-pump="${at}"]` : '[data-currency]')?.focus({ preventScroll: true });
+}
+function costInput(el) {
+  const n = +el.value, { pump, cost } = el.dataset, c = state.costs;
+  if (pump) { if (n > 0) c.own[pump] = n / (inGallons(pump) ? GALLON : 1); else delete c.own[pump]; }
+  else if (cost === 'people') { if (!(n >= 1 && n <= 9)) return; c.people = Math.round(n); }
+  else if (cost === 'use') { if (n > 0) c.litres[vehicle()] = Math.min(99, USE_UNITS[useUnit()][1](n)); else delete c.litres[vehicle()]; }
+  else if (cost === 'costTollRoads') c.noTolls = !el.checked;
+  else if (cost === 'costUsHome') c.usHome = el.checked;
+  else return;
+  // Tab moves on after the change is told, so the numbers are drawn once the next field has the cursor.
+  setTimeout(costsChanged);
 }
 
 // ===================================================================== the trip as text
@@ -1475,6 +1595,13 @@ function tripText(full = true) {
     if (n?.camps) put(pair(t('nightCamp'), n.camps.map(x => `${x.c.name} (${place(x.c)}; ${campLine(x).filter(Boolean).join('; ')})`).join('; ') || t(n.any ? 'noCampFit' : 'noCampData', { d: distText(NIGHT_MILES) })));
     dayLinks(d).forEach(x => put(`${pair(t('directions'), x.name)} ${x.url}`));
   });
+  if (plan.days.some(d => d.legs.length)) {
+    const c = costsNow(), { parts, left, free } = costParts(c), total = totalOf(c.sums);
+    put('', `== ${t('cost')} ==`, pair(t('costTotal'), and(total, state.costs.people > 1 && t('costEach', { n: totalOf(c.sums, state.costs.people) }))),
+      and(`${t('costPeople')} ${state.costs.people}`, `${t('costUse')} ${useShown()} ${USE_UNITS[useUnit()][0]}`, t(onDiesel() ? 'diesel' : 'petrol')));
+    for (const p of parts) put(pair(t(p.key), p.sum), ...p.rows.map(r => `  - ${pair(r.name, r.text)}${r.note || r.price ? ` (${[r.note, r.price && `${+(r.price * (inGallons(r.code) ? GALLON : 1)).toPrecision(3)} ${priceUnit(r.cur, r.code)}`].filter(Boolean).join('; ')})` : ''}`));
+    put(free, `${t('costLeft')}${zh ? '：' : ':'}`, ...left.map(x => `  - ${x}`), costNotes(c));
+  }
   put('', `== ${t('xpAiTitle')} ==`, t('xpAi', { site: SITE }));
   return out.join('\n').replace(/\n{3,}/g, '\n\n') + '\n';
 }
@@ -2427,6 +2554,14 @@ for (const [id, key] of [['safetySlider', 'safetyWeight'], ['mixSlider', 'mixPct
 pickFrom('colorMode', 'color', v => { state.colorMode = v; tripChanged(); });
 on('currency', 'change', e => chooseCurrency(e.target.value));
 on('card', 'change', e => { if (e.target.matches('[data-currency]')) chooseCurrency(e.target.value); });
+on('dayList', 'change', e => { if (e.target.matches('[data-currency]')) chooseCurrency(e.target.value); else if (e.target.dataset.unit) chooseUnit(e.target.dataset.unit, e.target.value); else if (e.target.closest('#costs')) costInput(e.target); });
+pickFrom('distUnit', 'dist', v => chooseUnit('distUnit', v));
+pickFrom('useUnit', 'use', v => chooseUnit('useUnit', v));
+on('dayList', 'click', e => {
+  const kind = e.target.closest('[data-kind]')?.dataset.kind;
+  if (kind) { state.costs.diesel[vehicle()] = kind === 'diesel'; costsChanged(); }
+});
+$('dayList').addEventListener('toggle', e => { if (e.target.id === 'costs') costsOpen = e.target.open; }, true);
 
 for (const id of ['uniQs', 'uniUs']) on(id, 'change', e => {
   state[id] = e.target.checked;
