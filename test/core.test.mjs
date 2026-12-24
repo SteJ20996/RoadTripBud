@@ -610,3 +610,26 @@ test('corrections to the original cards name their pages and the reason', () => 
   }
   assert.ok(!/\$8\/人/.test(C.stops.fourcorners.fix.summary) && /\$10/.test(C.stops.fourcorners.fix.summary));
 });
+
+test('prices in the texts are read with the right currency', () => {
+  const read1 = (text, id) => core.findPrices(text, core.currencyOf(D.POIS[id])).map(x => [x.code, x.low, x.high]);
+  assert.deepEqual(read1('門票 600 日圓，大學生 1,000 日圓', 'kyoto'), [['JPY', 600, 600], ['JPY', 1000, 1000]]);
+  assert.deepEqual(read1('包車約 US$40–$55/天', 'bali'), [['USD', 40, 55]]);
+  assert.deepEqual(read1('15:00 前 NZ$10/hr、之後 $5/hr', 'milfordsound'), [['NZD', 10, 10], ['NZD', 5, 5]]);
+  assert.deepEqual(read1('罰 80 至 500 歐元', 'florence'), [['EUR', 80, 500]]);
+  assert.deepEqual(read1('最高可罰 30 萬元', 'taipei'), [['TWD', 3e5, 3e5]]);
+  // The same word is another currency across a border, and no guess is made where it has no meaning.
+  assert.deepEqual([read1('票價 60 元', 'beijing'), read1('票價 60 元', 'macau'), read1('票價 60 元', 'paris')], [[['CNY', 60, 60]], [['MOP', 60, 60]], []]);
+  assert.deepEqual(read1('一天 200 克朗', 'copenhagen')[0][0], 'DKK');
+  assert.deepEqual(read1('07:00 HST 開搶，2027 年元旦休息，直徑 30 公尺圓頂，407 ETR', 'honolulu'), []);
+  // Every currency in the card texts can be told, and simplified text gives the same answer as traditional.
+  const T = JSON.parse(read('data/t2s_chars.json')), map = new Map([...T.from].map((c, i) => [c, [...T.to][i]])), simple = s => [...s].map(c => map.get(c) || c).join('');
+  let n = 0;
+  for (const p of P) for (const s of [p.summary, p.reserve, p.cutoff, p.truth.fact]) {
+    const local = core.currencyOf(p), found = core.findPrices(s, local);
+    assert.deepEqual(core.findPrices(simple(s), local), found, p.id);
+    for (const x of found) assert.ok(/^[A-Z]{3}$/.test(x.code) && x.low >= 0 && x.high >= x.low, p.id);
+    n += found.length;
+  }
+  assert.ok(n > 200, String(n));
+});

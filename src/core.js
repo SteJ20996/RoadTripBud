@@ -839,6 +839,49 @@ function createCore(DATA) {
     return false;
   }
 
+  // ---------------------------------------------------------------- prices written in the card texts
+  const MONEY = {
+    US: 'USD', CA: 'CAD', MX: 'MXN', JP: 'JPY', KR: 'KRW', CN: 'CNY', TW: 'TWD', HK: 'HKD', SG: 'SGD', MY: 'MYR', TH: 'THB', VN: 'VND',
+    PH: 'PHP', ID: 'IDR', KH: 'KHR', AU: 'AUD', NZ: 'NZD', GB: 'GBP', CH: 'CHF', NO: 'NOK', SE: 'SEK', DK: 'DKK', IS: 'ISK', CZ: 'CZK',
+    PL: 'PLN', HU: 'HUF', RO: 'RON', BA: 'BAM', TR: 'TRY', AE: 'AED', MA: 'MAD', JO: 'JOD', EG: 'EGP', TZ: 'TZS', ZA: 'ZAR',
+    AR: 'ARS', CL: 'CLP', PE: 'PEN', BR: 'BRL', BO: 'BOB', EC: 'USD'
+  };
+  const currencyOf = p => p.id === 'macau' ? 'MOP' : MONEY[countryOf(p)] || 'EUR'; // the other countries in the data all use the euro
+  const CODES = [...new Set(Object.values(MONEY)), 'EUR', 'MOP'].join('|');
+  const SIGNS = { 'US$': 'USD', '$US': 'USD', 'CA$': 'CAD', 'C$': 'CAD', 'A$': 'AUD', 'AU$': 'AUD', 'NZ$': 'NZD', 'HK$': 'HKD', 'NT$': 'TWD', 'S$': 'SGD', 'R$': 'BRL', 'MOP$': 'MOP', 'S/': 'PEN', RM: 'MYR', '€': 'EUR', '£': 'GBP', '₩': 'KRW', '₱': 'PHP', '฿': 'THB', '₺': 'TRY', '₫': 'VND', 'zł': 'PLN', 'Kč': 'CZK', Ft: 'HUF' };
+  const WORDS = [[/^美[元金]/, 'USD'], [/^[歐欧]元/, 'EUR'], [/^日[圓圆元]/, 'JPY'], [/^[韓韩][元圜]/, 'KRW'], [/^英[鎊镑]/, 'GBP'], [/^澳[元幣币]/, 'AUD'], [/^[紐纽][元幣币]/, 'NZD'], [/^加[元幣币]/, 'CAD'],
+    [/^港[元幣币]/, 'HKD'], [/^澳[門门][元幣币]/, 'MOP'], [/^新?[台臺][幣币]/, 'TWD'], [/^人民[幣币]/, 'CNY'], [/^(瑞士)?法郎|^瑞郎/, 'CHF'], [/^[茲兹][羅罗]提/, 'PLN'], [/^列伊/, 'RON'], [/^福林/, 'HUF'], [/^泰[銖铢]/, 'THB'], [/^里拉/, 'TRY'],
+    [/^瑞典克朗/, 'SEK'], [/^挪威克朗/, 'NOK'], [/^丹[麥麦]克朗/, 'DKK'], [/^捷克克朗/, 'CZK'], [/^冰[島岛]克朗/, 'ISK']];
+  // Names shared by several countries mean the money of the country the card is about.
+  const LOCAL = [[/^克朗|^kr/, /SEK|NOK|DKK|CZK|ISK/], [/^[披比]索/, /MXN|PHP|ARS|CLP/], [/^迪拉姆/, /AED|MAD/], [/^元/, /CNY|TWD|HKD|MOP/], [/^[圓圆]/, /JPY/], [/^¥/, /JPY|CNY/], [/^R$/, /ZAR/]];
+  const DOLLARS = /USD|CAD|AUD|NZD|HKD|SGD|TWD/;
+  const PRICE = (() => {
+    const n = String.raw`(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s?([萬万億亿])?`, to = String.raw`\s?(?:[–~～-]|至|到)\s?`;
+    const before = String.raw`(?:${CODES})\s?\$?|(?:US|CA|C|AU|A|NZ|HK|NT|S|R|MOP)\$|S\/|RM|R(?=\s?\d)|[$€£¥₩₱฿₺₫]`;
+    const after = String.raw`美[元金]|[歐欧日韓韩澳紐纽加港]元|[日][圓圆]|[韓韩]圜|英[鎊镑]|[澳紐纽加港][幣币]|澳[門门][元幣币]|新?[台臺][幣币]|人民[幣币]|(?:瑞士)?法郎|瑞郎|(?:瑞典|挪威|丹[麥麦]|捷克|冰[島岛])?克朗|[茲兹][羅罗]提|列伊|福林|[披比]索|泰[銖铢]|里拉|迪拉姆|元(?![旦宵月素件])|[圓圆](?![形頂顶環环柱弧窗拱丘山])|(?:${CODES})(?![A-Za-z])|US\$|\$US|[€£]|\$(?!\d)|zł|Kč|Ft(?![A-Za-z])|kr(?![A-Za-z])`;
+    return new RegExp(String.raw`(?<![A-Za-z$])(${before})\s?${n}(?:${to}(?:${before})?\s?${n}(?![\d:：月年日時时點点]|\/\d))?\+?|(?<![\d.,/:$€£¥A-Za-z])${n}(?:${to}${n})?\s?(${after})`, 'g');
+  })();
+  const amount = (n, unit) => +n.replace(/,/g, '') * (!unit ? 1 : /[萬万]/.test(unit) ? 1e4 : 1e8);
+  // [{ end, code, low, high }]: where each price ends, its currency and amount. What cannot be told apart is left out.
+  function findPrices(text, local) {
+    const found = [];
+    for (const m of text.matchAll(PRICE)) {
+      const [, pre, a, au, b, bu, c, cu, d, du, suf] = m, sign = (pre || suf).replace(/\s/g, '');
+      let code = SIGNS[sign] || (sign.match(new RegExp(`^(${CODES})\\$?$`)) || [])[1] || WORDS.find(([w]) => w.test(sign))?.[1];
+      if (!code && sign === '$') {
+        // A bare dollar follows a named one in the same text, or else the country's own.
+        const named = text.match(/(US|CA|AU|A|NZ|HK|NT)\$|(CAD|AUD|NZD|USD) ?\$/);
+        code = named ? SIGNS[`${named[1]}$`] || named[2] : DOLLARS.test(local) ? local : /MXN|ARS|CLP/.test(local) ? null : 'USD'; // the peso is written $ as well
+      }
+      code ||= LOCAL.some(([w, ok]) => w.test(sign) && ok.test(local)) ? local : null;
+      if (!code) continue;
+      const lowText = a || c, highText = b || d, highUnit = bu || du;
+      const low = amount(lowText, au || cu || (highText && highUnit)), high = highText ? amount(highText, highUnit) : low;
+      if (low || high) found.push({ end: m.index + m[0].length, code, low: Math.min(low, high), high: Math.max(low, high) });
+    }
+    return found;
+  }
+
   // Colour of a station's own score. The standard leaves 40-44 and 70-79 undefined;
   // both are read the cautious way. Zones always use the tier stored in the data.
   function scoreTier(score) {
@@ -848,6 +891,6 @@ function createCore(DATA) {
   return {
     REGION_PRESETS, continentOf, countryOf, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
     legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, optimizeRoute, buildItinerary, planTrip, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
-    presetStops, nearbyIds, autoSelect, scoreTier
+    presetStops, nearbyIds, autoSelect, scoreTier, currencyOf, findPrices
   };
 }

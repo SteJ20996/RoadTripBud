@@ -223,6 +223,12 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 .social small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tags { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 8px; font-size: 13.5px; }
 #card .hint { margin-top: 14px; }
+.fx { color: var(--muted); white-space: nowrap; }
+.currency, .fx-row label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.currency select, .fx-row select { min-width: 0; max-width: 62%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); text-overflow: ellipsis; cursor: pointer; }
+.fx-row { margin-top: 14px; color: var(--muted); font-size: 13px; }
+.fx-row p { margin-top: 4px; }
+.fx-row a { color: inherit; }
 .src { display: block; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
 .src a { color: inherit; }
 
