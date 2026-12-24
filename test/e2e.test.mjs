@@ -20,18 +20,19 @@ const CLOSED = { features: [{ properties: { road_names: "['Tioga Road']", descri
 
 // Three days of forecast from today on, and one warning.
 const WARNING = { features: [{ properties: { event: 'Winter Storm Warning', status: 'Actual', messageType: 'Alert', ends: new Date(Date.now() + 864e5).toISOString() } }] };
+const RATES = { result: 'success', time_last_update_unix: Math.floor(Date.now() / 1e3) - 3600, time_next_update_unix: Math.floor(Date.now() / 1e3) + 8e4, rates: { USD: 1, TWD: 32, JPY: 160, EUR: 0.8, CNY: 7 } };
 const FORECAST = { properties: { timeseries: Array.from({ length: 96 }, (_, i) => ({ time: new Date(Math.floor(Date.now() / 864e5) * 864e5 + i * 36e5).toISOString(),
   data: { instant: { details: { air_temperature: i % 24 - 5, wind_speed: 14 } }, next_1_hours: { summary: { symbol_code: 'lightsnow' }, details: { precipitation_amount: 0.2 } } } })) } };
 
 const ADDED = Object.keys(JSON.parse(readFileSync(new URL('../data/world_stops.json', import.meta.url), 'utf8')).stops).length;
 // Most tests begin with a trip. `state: null` is a first visit, which has none.
 const TRIP = { rangeSet: false, origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'], states: ['CA', 'NV', 'UT', 'AZ'] };
-async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CLOSED, weather = true, tilesUpTo = 99 } = {}) {
+async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CLOSED, weather = true, rates = true, tilesUpTo = 99 } = {}) {
   const ctx = await browser.newContext({ locale, ...(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } }) });
   ctx.setDefaultTimeout(8000);
   const page = await ctx.newPage(), errors = [], urls = [];
   page.on('pageerror', e => errors.push(e.message));
-  page.on('console', m => { if (m.type() === 'error' && !(tilesUpTo < 99 && /404/.test(m.text()))) errors.push(m.text()); });
+  page.on('console', m => { if (m.type() === 'error' && !(tilesUpTo < 99 && /404/.test(m.text())) && !(!rates && /ERR_FAILED/.test(m.text()))) errors.push(m.text()); });
   await ctx.route(/^https?:/, r => {
     const u = r.request().url();
     if (u === PAGE) return r.fulfill({ contentType: 'text/html; charset=utf-8', body: HTML });
@@ -41,6 +42,7 @@ async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CL
     if (google && u.includes('maps.googleapis.com')) return r.fulfill({ contentType: 'text/javascript', body: FAKE });
     if (u.includes('services1.arcgis.com')) return r.fulfill({ json: u.includes('/query') ? roads || {} : { editingInfo: { lastEditDate: Date.now() } }, headers: { 'access-control-allow-origin': '*' } });
     if (weather && u.includes('api.met.no')) return r.fulfill({ json: FORECAST, headers: { 'access-control-allow-origin': '*' } });
+    if (rates && u.includes('open.er-api.com')) return r.fulfill({ json: RATES, headers: { 'access-control-allow-origin': '*' } });
     if (weather && u.includes('api.weather.gov')) return r.fulfill({ json: WARNING, headers: { 'access-control-allow-origin': '*' } });
     return r.abort();
   });
@@ -807,6 +809,55 @@ test('browser', opts, async s => {
       await p.locator('#card [data-section=sights] summary').click();
       await p.locator('#card [data-section=sights] [data-sight]').first().click();
       assert.match(await text(p, '#card'), /City sight in Monterey/);
+    }),
+    s.test('prices in the traveller’s own money: asked for only when chosen, original kept, remembered', async t => {
+      const trip = { origin: 'osaka', selected: ['osaka', 'kyoto'], states: [] }, card = p => p.locator('#dayList [data-open=kyoto]').first().click(), asked = p => p.urls.filter(u => u.includes('er-api')).length;
+      const p = await open(t, { state: trip });
+      await card(p);
+      const before = await p.locator('#card .body').innerText();
+      assert.equal(asked(p), 0, 'no rates before a currency is chosen');
+      assert.equal(await p.locator('#card .fx').count(), 0);
+      const original = before.match(/([\d,]+) 日圓/);
+      await p.focus('#card [data-currency]');
+      await p.selectOption('#card [data-currency]', 'TWD');
+      await p.waitForSelector('#card .fx', { state: 'attached' });
+      const after = await p.locator('#card .body').innerText(), own = new Intl.NumberFormat('en', { maximumSignificantDigits: 3 }).format(original[1].replace(',', '') / 160 * 32);
+      assert.ok(after.includes(`${original[0]} ≈ NT$${own}`), 'the price as published, then the amount');
+      assert.ok(await p.evaluate(() => document.activeElement.matches('#card [data-currency]')), 'the list keeps the focus');
+      assert.equal(await p.locator('#card .fx-row a[href="https://www.exchangerate-api.com"]').count(), 1);
+      await p.reload();
+      await p.waitForSelector('#dayList > *', { state: 'attached' });
+      await card(p);
+      assert.ok(await p.locator('#card .fx').count() > 0);
+      assert.equal(asked(p), 1, 'today’s rates are kept');
+      await p.selectOption('#card [data-currency]', 'JPY');
+      assert.equal(await p.locator('#card .fx').count(), 0, 'yen need no conversion into yen');
+      await p.click('#tab-prefs');
+      assert.equal(await p.inputValue('#currency'), 'JPY');
+      await p.selectOption('#currency', '');
+      assert.equal(await p.locator('.fx').count(), 0);
+
+      const us = await open(t, { state: { currency: 'EUR', origin: 'la', selected: ['la', 'zion', 'bryce'], states: [] } });
+      assert.match(await text(us, '.deal'), /US\$70 ≈ €56/);
+    }),
+    s.test('prices in the small windows on the map follow the chosen currency, on both engines', async t => {
+      const p = await open(t, { google: true, state: { currency: 'TWD', origin: 'osaka', selected: ['osaka', 'kyoto'], states: [] } });
+      await p.waitForFunction(() => localStorage.sjrt01_rates);
+      await fly(p, 'kyoto');
+      await p.waitForSelector('#leafletMap .item.spot.lot', { state: 'attached' });
+      await p.locator('#leafletMap .item.spot.lot').first().dispatchEvent('click');
+      assert.match(await text(p, '.leaflet-popup'), /日圓 ≈ NT\$\d/);
+      await useGoogle(p);
+      await p.waitForSelector('#googleMap .item.spot.lot', { state: 'attached' });
+      await p.locator('#googleMap .item.spot.lot').first().dispatchEvent('click');
+      assert.match(await p.evaluate(() => window.__g.info), /日圓<span class="fx"> ≈ NT\$\d/);
+    }),
+    s.test('prices: without a connection the original stays and the reader is told', async t => {
+      const p = await open(t, { rates: false, state: { lang: 'en', currency: 'TWD', origin: 'osaka', selected: ['osaka', 'kyoto'], states: [] } });
+      await p.locator('#dayList [data-open=kyoto]').first().click();
+      await p.waitForFunction(() => /can’t be reached/.test(document.querySelector('#card .fx-row').textContent));
+      assert.equal(await p.locator('#card .fx').count(), 0);
+      assert.match(await p.locator('#card .body').innerText(), /日圓/);
     }),
     s.test('Google: switching keeps the view, and a refused key falls back to Esri', async t => {
       const p = await open(t, { google: true });

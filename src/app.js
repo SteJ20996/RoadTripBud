@@ -27,6 +27,7 @@ const DEFAULTS = {
   tripDays: 0, radius: 300, detour: 150, rangeSet: false, // rangeSet: the traveller chose the range, so it is not widened
   reverse: false, timed: false, startDate: '', departHour: 9,
   uniQs: false, uniUs: false, // whether the universities of each ranking are shown
+  currency: '', // the money prices are also shown in; empty for the original price only
   planned: false, via: '', // whether the planner picked the stops, and the place it had to include
   trips: [], // earlier routes, newest first
   started: false // true once the first questions have been answered or put aside
@@ -54,6 +55,9 @@ function browserLang() {
   }
   return 'en';
 }
+// What prices can be converted to. The first ones are the likeliest here; the rest follow by code.
+const CURRENCIES = ['TWD', 'CNY', 'HKD', 'MOP', 'USD', 'JPY', 'KRW', 'EUR', 'GBP', 'CAD', 'AUD', 'NZD', 'SGD', 'MYR',
+  'AED', 'ARS', 'BRL', 'CHF', 'CLP', 'COP', 'CZK', 'DKK', 'EGP', 'HUF', 'IDR', 'ILS', 'INR', 'ISK', 'JOD', 'KZT', 'MAD', 'MXN', 'NOK', 'PEN', 'PHP', 'PLN', 'QAR', 'RON', 'RUB', 'SAR', 'SEK', 'THB', 'TRY', 'UAH', 'VND', 'ZAR'];
 const state = { ...DEFAULTS, engine: 'leaflet', tab: 'trip', type: 'all', preset: '', query: '', card: null, zoom: 5 };
 try {
   const saved = JSON.parse(store.get(STORE) || '{}');
@@ -67,6 +71,7 @@ try {
   }
 } catch { /* unreadable state: start fresh */ }
 if (!POIS[state.origin]) state.origin = '';
+if (state.currency && !CURRENCIES.includes(state.currency)) state.currency = '';
 if (!LANG_COL.hasOwnProperty(state.lang)) state.lang = DEFAULTS.lang;
 state.selected = state.selected.filter(id => POIS[id]);
 if (!POIS[state.end] || state.end === state.origin) state.end = '';
@@ -160,6 +165,10 @@ function applyLanguage() {
   const n = STOPS.length;
   document.querySelectorAll('[data-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.aria, { n })));
   document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t(el.dataset.ph, { n }); });
+
+  $('currency').innerHTML = currencyList = currencyOptions();
+  $('currency').value = state.currency;
+  $('currencyNote').innerHTML = rateNote();
 
   const groupOf = {};
   STOPS.forEach(p => (groupOf[core.continentOf(p)] ||= []).push(p));
@@ -402,6 +411,8 @@ function renderTrip() {
       <ol class="strip" style="--c:${d.color}">${rows}</ol>${i < plan.days.length - 1 ? nightHtml(d) : ''}
     </section>`;
   }).join('') + campusesNear() + passDeal();
+  const deal = $('dayList').querySelector('.deal');
+  if (deal && addPrices(deal, 'USD') && state.currency) deal.insertAdjacentHTML('beforeend', `<p class="hint">${rateNote()}</p>`);
 }
 
 // Universities close to any stop of this trip, best ranked first.
@@ -797,6 +808,7 @@ function renderPrefs() {
   press('#colorMode button', 'color', state.colorMode);
   $('uniQs').checked = state.uniQs;
   $('uniUs').checked = state.uniUs;
+  $('currency').value = state.currency;
 }
 function press(selector, field, value) {
   document.querySelectorAll(selector).forEach(b => b.setAttribute('aria-pressed', b.dataset[field] === value));
@@ -1103,6 +1115,98 @@ function passDeal() {
     ${extra ? `<p>${esc(t('passForeign', { n: extra }))}</p>` : ''}<p class="hint">${esc(t('passYear', { y: year }))} ${outLink(url, t('officialSite'))}</p></section>`;
 }
 
+// ===================================================================== prices in the traveller's own money
+// Card texts keep the price as it was published; the approximate amount is added behind it when a card is drawn.
+// Rates come once a day from ExchangeRate-API, asked for only after a currency has been chosen, and are kept for the next visit.
+const RATES = 'sjrt01_rates';
+let rates = null, ratesAsked = 0, ratesFailed = false;
+const readRates = x => x?.rates?.USD === 1 && x.time_last_update_unix > 0 ? { at: x.time_last_update_unix * 1e3, next: x.time_next_update_unix * 1e3 || 0, rates: x.rates } : null;
+try { rates = JSON.parse(store.get(RATES)); if (!(rates?.rates?.USD === 1 && rates.at > 0)) rates = null; } catch { /* unreadable rates: ask again */ }
+async function loadRates() {
+  if (!state.currency || rates && Date.now() < rates.next || Date.now() - ratesAsked < 6e4) return;
+  ratesAsked = Date.now();
+  try {
+    const r = await fetch('https://open.er-api.com/v6/latest/USD', { signal: AbortSignal.timeout(15000) }), fresh = r.ok && readRates(await r.json());
+    if (fresh) store.set(RATES, JSON.stringify(rates = fresh));
+  } catch { /* offline or refused: the last known rates stay, with their date */ }
+  ratesFailed = !rates;
+  pricesChanged();
+}
+// Three figures are as exact as a daily rate deserves. Signs name the country, so that $ is never in doubt.
+const moneyFormat = new Map();
+function moneyText(n) {
+  const c = state.currency;
+  if (!moneyFormat.has(c)) moneyFormat.set(c, new Intl.NumberFormat('en', { style: 'currency', currency: c, maximumSignificantDigits: 3 }));
+  return moneyFormat.get(c).formatToParts(n).map(p => p.type === 'currency' && p.value === '$' ? 'US$' : p.value).join('');
+}
+function inOwnMoney({ code, low, high }) {
+  const from = rates?.rates[code], to = rates?.rates[state.currency];
+  if (!(from > 0 && to > 0) || code === state.currency) return '';
+  const a = moneyText(low / from * to), b = moneyText(high / from * to);
+  return `≈ ${a === b ? a : `${a}–${b.replace(/^[^\d]+/, '')}`}`;
+}
+// Adds the amounts to every text inside an element; returns how many prices in other currencies it holds.
+function addPrices(root, local) {
+  const texts = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.src, a, button, select') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }), found = [];
+  while (texts.nextNode()) {
+    const prices = /\d/.test(texts.currentNode.data) ? core.findPrices(texts.currentNode.data, local).filter(x => x.code !== state.currency) : [];
+    if (prices.length) found.push([texts.currentNode, prices]);
+  }
+  for (const [node, prices] of found) {
+    for (const p of prices.reverse()) {
+      const own = state.currency && inOwnMoney(p);
+      if (!own) continue;
+      const el = document.createElement('span');
+      el.className = 'fx';
+      el.textContent = ` ${own}`;
+      node.splitText(p.end).before(el);
+    }
+  }
+  return found.length;
+}
+// The same for the small windows on the map, which are given as text. Their money is that of the nearest stop.
+function pricedPopup(html, lat, lon) {
+  if (!state.currency || !rates) return html;
+  const box = document.createElement('template');
+  box.innerHTML = `<div>${html}</div>`;
+  const near = STOPS.reduce((a, p) => { const d = core.straightMiles({ lat, lon }, p); return d < a.d ? { p, d } : a; }, { d: Infinity }).p;
+  addPrices(box.content.firstChild, core.currencyOf(near));
+  return box.content.firstChild.innerHTML;
+}
+let currencyList = '';
+function currencyOptions() {
+  let names;
+  try { names = new Intl.DisplayNames([state.lang], { type: 'currency' }); } catch { /* codes alone will do */ }
+  return `<option value="">${esc(t('fxOff'))}</option>` + CURRENCIES.map(c => `<option value="${c}">${c} ${esc(names?.of(c) || '')}</option>`).join('');
+}
+const rateNote = () => !state.currency ? '' : rates
+  ? `${esc(t('fxRate', { d: new Intl.DateTimeFormat(state.lang, { dateStyle: 'medium' }).format(rates.at) }))} <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>`
+  : esc(t(ratesFailed ? 'fxFail' : 'fxWait'));
+// A card with foreign prices offers the choice where the prices are.
+function cardPrices(body, id) {
+  if (!addPrices(body, core.currencyOf(POIS[id]))) return;
+  const row = document.createElement('div');
+  row.className = 'fx-row';
+  row.innerHTML = `<label><span>${esc(t('fxLabel'))}</span><select data-currency>${currencyList}</select></label>${state.currency ? `<p>${rateNote()}</p>` : ''}`;
+  row.querySelector('select').value = state.currency;
+  const first = body.querySelector(':scope > h3');
+  first ? first.before(row) : body.prepend(row);
+}
+function chooseCurrency(code) {
+  state.currency = code;
+  save();
+  loadRates();
+  pricesChanged();
+}
+function pricesChanged() {
+  $('currency').value = state.currency;
+  $('currencyNote').innerHTML = rateNote();
+  renderTrip();
+  const choosing = document.activeElement?.matches('#card [data-currency]');
+  renderCard();
+  if (choosing) $('card').querySelector('[data-currency]')?.focus({ preventScroll: true });
+}
+
 // ===================================================================== how long to stay
 // Sources speak of half days (4 h), full days (8 h) and several days.
 function stayText({ min, max }) {
@@ -1290,6 +1394,7 @@ function renderCard() {
   const top = el.querySelector('.body')?.scrollTop || 0;
   el.innerHTML = c.sight ? sightCard(c.id, c.sight) : isCampus(POIS[c.id]) ? campusCard(c.id) : poiCard(c.id);
   el.dataset.key = `${c.id}/${c.sight || ''}`;
+  cardPrices(el.querySelector('.body'), c.id);
   el.querySelector('.body').scrollTop = top;
 }
 let cardOpener = null;
@@ -1298,6 +1403,7 @@ function openCard(id, sight = null) {
   state.card = { id, sight };
   loadLive(id);
   loadWeather(id);
+  loadRates();
   renderCard();
   $('card').querySelector('.body').scrollTop = 0;
   $('card').focus({ preventScroll: true });
@@ -1558,7 +1664,7 @@ const leafletEngine = {
     const m = L.marker([it.lat, lon], { icon: L.divIcon({ className: '', html: it.html, iconSize: [0, 0] }), keyboard: false, interactive: !!(it.open || it.popup), zIndexOffset: it.z });
     if (it.title && !it.html.includes('"lbl poi')) m.bindTooltip(esc(it.title), { className: 'tip', direction: 'top', offset: [0, -8] });
     if (it.open) m.on('click', it.open);
-    if (it.popup) m.bindPopup(it.popup, { maxWidth: 290 });
+    if (it.popup) m.bindPopup(() => pricedPopup(it.popup, it.lat, it.lon), { maxWidth: 290 });
     return m;
   },
   draw() {
@@ -1587,7 +1693,7 @@ const leafletEngine = {
     this.micro.clearLayers();
     microZones(cities).forEach(z => L.polygon(moved(z.coords), { pane: 'zones', color: TIER_COLOR[z.tier], weight: 2, fillOpacity: 0.28 }).bindPopup(zonePopup(z), { maxWidth: 290 }).addTo(this.micro));
     parkLines(parks).forEach(l => PARK_LINE[l.kind].forEach(({ dash, ...s }, i) =>
-      L.polyline(moved(l.pts), { ...s, dashArray: dash?.join(' '), lineCap: dash ? 'butt' : 'round', interactive: !i }).bindPopup(l.popup, { maxWidth: 290 }).addTo(this.micro)));
+      L.polyline(moved(l.pts), { ...s, dashArray: dash?.join(' '), lineCap: dash ? 'butt' : 'round', interactive: !i }).bindPopup(() => pricedPopup(l.popup, ...l.pts[0]), { maxWidth: 290 }).addTo(this.micro)));
     [...microItems(cities, unis), ...parkItems(parks)].forEach(it => this.marker(it).addTo(this.micro));
     renderLegend(around);
   },
@@ -1656,7 +1762,9 @@ const googleEngine = {
     map.addListener('zoom_changed', () => zoomChanged(map.getZoom()));
     map.addListener('idle', () => { this.drawMicro(); this.tidy(); });
   },
-  popup(html, at) { this.info.setContent(html); this.info.setPosition(at); this.info.open(this.map); },
+  popup(html, at) { // a plain place or one of Google's own
+    const n = v => typeof v === 'function' ? v.call(at) : v;
+    this.info.setContent(pricedPopup(html, n(at.lat), n(at.lng))); this.info.setPosition(at); this.info.open(this.map); },
   show(on) { $('googleMap').hidden = !on; if (on) this.init(); },
   setBase() {
     const plain = state.labelMode === 'none';
@@ -2010,6 +2118,8 @@ for (const [id, key] of [['safetySlider', 'safetyWeight'], ['mixSlider', 'mixPct
   on(id, 'change', fitRoute);
 }
 pickFrom('colorMode', 'color', v => { state.colorMode = v; tripChanged(); });
+on('currency', 'change', e => chooseCurrency(e.target.value));
+on('card', 'change', e => { if (e.target.matches('[data-currency]')) chooseCurrency(e.target.value); });
 
 for (const id of ['uniQs', 'uniUs']) on(id, 'change', e => {
   state[id] = e.target.checked;
@@ -2089,4 +2199,5 @@ leafletEngine.show(true);
 leafletEngine.setBase();
 tripChanged({ fit: true });
 if (!state.started) openPlan({ first: true });
+loadRates();
 document.fonts?.ready.then(() => engine().tidy());
