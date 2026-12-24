@@ -3371,6 +3371,1534 @@
    "note": "小琉球一日；加大鵬灣兩天",
    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000108&jid=1050",
    "title": "交通部觀光署遊程 – 小琉球樂齡一日遊"
+  },
+  "anchorage": {
+   "min": 24,
+   "basis": "official",
+   "note": "旅遊局：多數旅客至少排三天",
+   "url": "https://www.anchorage.net/plan-your-trip/itineraries",
+   "title": "Itineraries | Visit Anchorage",
+   "checked": "2026-12-24"
+  },
+  "montgomery": {
+   "min": 24,
+   "max": 32,
+   "basis": "official",
+   "note": "官方週末行程三天，可延長到第四天",
+   "url": "https://experiencemontgomeryal.org/plan-your-visit/trip-ideas-itineraries/fresh-and-local-flavor-in-montgomery-young-professionals-edition/",
+   "title": "Young Professionals Weekend Guide to Montgomery, Alabama",
+   "checked": "2026-12-24"
+  },
+  "phx": {
+   "min": 32,
+   "max": 32,
+   "basis": "official",
+   "note": "官方行程排四天；孤獨星球說兩天可入門",
+   "url": "https://visitphoenix.com/things-to-do/trip-ideas/iconic-southwest",
+   "title": "Old West Trip Idea in Phoenix | Iconic Southwest Itinerary",
+   "checked": "2026-12-24"
+  },
+  "sedona": {
+   "min": 32,
+   "max": 32,
+   "basis": "official",
+   "note": "官方四天行程，含周邊景點",
+   "url": "https://visitsedona.com/things-to-do/itineraries/four-days-in-sedona/",
+   "title": "4 Days in Sedona | Visit Sedona",
+   "checked": "2026-12-24"
+  },
+  "flag": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三天行程，含日落火山口與烏帕特基",
+   "url": "https://www.flagstaffarizona.org/things-to-do/untraveled-flagstaff/3-days-experiencing-history-and-culture-in-flagstaff/",
+   "title": "3 Days Experiencing History and Culture in Flagstaff",
+   "checked": "2026-12-24"
+  },
+  "tucson": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三天行程，含仙人掌國家公園西區",
+   "url": "https://visittucson.org/travel-professionals/tour-ideas/sight-and-sounds/",
+   "title": "Sights & Sounds of Tucson Tour | Arizona Trip Itinerary",
+   "checked": "2026-12-24"
+  },
+  "fourcorners": {
+   "min": 0.25,
+   "max": 2,
+   "basis": "guide",
+   "note": "約10分鐘到2小時，看是否用餐逛攤位",
+   "url": "https://en.wikivoyage.org/wiki/Four_Corners",
+   "title": "Four Corners – Wikivoyage",
+   "checked": "2026-12-24"
+  },
+  "la": {
+   "min": 40,
+   "max": 40,
+   "basis": "official",
+   "note": "官方首訪五天行程",
+   "url": "https://www.discoverlosangeles.com/travel-trade/first-time-traveler-to-la",
+   "title": "First Time Traveler to LA",
+   "checked": "2026-12-24"
+  },
+  "sf": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方首訪三天行程，稱三天足夠看主要地標",
+   "url": "https://www.sftravel.com/article/three-day-trip-to-san-francisco-your-essential-itinerary",
+   "title": "Three-Day Trip to San Francisco: Your Essential Itinerary",
+   "checked": "2026-12-24"
+  },
+  "sd": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三天行程：市區、海岸、多利松與卡布里歐",
+   "url": "https://www.sandiego.org/plan-your-trip/article/a-three-day-san-diego-solo-itinerary-for-30-and-40-somethings",
+   "title": "A Three-Day San Diego Solo Itinerary For 30- and 40-somethings",
+   "checked": "2026-12-24"
+  },
+  "sb": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三天行程，含蒙特西托與戈利塔",
+   "url": "https://santabarbaraca.com/itinerary/3-day-guide-to-santa-barbara/",
+   "title": "3-Day Guide to Santa Barbara | Must see attractions & activities",
+   "checked": "2026-12-24"
+  },
+  "napa": {
+   "min": 32,
+   "max": 32,
+   "basis": "official",
+   "note": "官方首訪四天行程；加州旅遊局另有兩天版",
+   "url": "https://www.visitnapavalley.com/things-to-do/trip-ideas/first-timers-guide-to-napa-valley/",
+   "title": "First Time in Napa Valley? | Itinerary & Travel Guide",
+   "checked": "2026-12-24"
+  },
+  "palmsprings": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "官方建議兩到三天",
+   "url": "https://visitpalmsprings.com/palm-springs-itineraries/",
+   "title": "Palm Springs Itineraries – Plan Your Perfect Trip",
+   "checked": "2026-12-24"
+  },
+  "calgary": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "加拿大旅遊局：兩到三天看完重點",
+   "url": "https://travel.destinationcanada.com/en-us/things-to-do/ultimate-spring-weekend-guide-calgary",
+   "title": "How to spend a spring weekend in Calgary | Destination Canada",
+   "checked": "2026-12-24"
+  },
+  "vancouver": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "加拿大旅遊局三天行程；另一篇說最好一週",
+   "url": "https://travel.destinationcanada.com/en-us/things-to-do/vancouver-3-day-guide",
+   "title": "Find Yourself in Vancouver: A 3-Day Guide | Destination Canada",
+   "checked": "2026-12-24"
+  },
+  "victoria_bc": {
+   "min": 16,
+   "max": 32,
+   "basis": "official",
+   "note": "官方：兩天看重點，想多逛排三到四天",
+   "url": "https://www.tourismvictoria.com/plan-your-trip/your-first-time-in-victoria",
+   "title": "Your first time in Victoria | Tourism Victoria",
+   "checked": "2026-12-24"
+  },
+  "kelowna": {
+   "min": 24,
+   "max": 40,
+   "basis": "official",
+   "note": "官方建議三到五天，含湖區與酒莊",
+   "url": "https://www.tourismkelowna.com/plan/faq/",
+   "title": "Kelowna Travel FAQs | Plan Your Visit",
+   "checked": "2026-12-24"
+  },
+  "winnipeg": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三天行程，用景點通票",
+   "url": "https://www.tourismwinnipeg.com/things-to-do/winnipeg-guides/display,guide/10/guide-to-planning-a-three-day-adventure-with-the-winnipeg-attractions-pass",
+   "title": "Guide to planning a three-day adventure with the Winnipeg Attractions Pass",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "stjohns": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "官方兩天與三天行程，含斯必爾角",
+   "url": "https://destinationstjohns.com/48-72-hour-st-johns-itineraries/",
+   "title": "48 & 72 Hours in St. John's: Itineraries & Excursion Ideas",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "halifax": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "省旅遊局三天行程，含達特茅斯",
+   "url": "https://novascotia.com/plan-your-visit/itineraries/explore-halifax/",
+   "title": "Explore Halifax - Tourism Nova Scotia",
+   "checked": "2026-12-24"
+  },
+  "toronto": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "市旅遊局三天行程；安大略省版列四天",
+   "url": "https://www.destinationtoronto.com/itineraries/couples",
+   "title": "Toronto for Two: A Three-Day Itinerary for Couples",
+   "checked": "2026-12-24"
+  },
+  "ottawa": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "加拿大旅遊局：三天看主要街區，兩天也行",
+   "url": "https://travel.destinationcanada.com/en-au/things-to-do/relaxing-vacation-ottawa",
+   "title": "What does having a relaxing vacation in Ottawa actually look like? | Destination Canada",
+   "checked": "2026-12-24"
+  },
+  "charlottetown": {
+   "min": 24,
+   "basis": "official",
+   "note": "全島至少三到四天，其中夏洛特敦一到兩天",
+   "url": "https://www.tourismpei.com/askanislander/questions/how-many-days-would-you-stay-in-each-location-charlottetown-and-cavendish",
+   "title": "How many days would you stay in each location? Charlottetown and Cavendish? Is there anywhere else you would recommend we go visit?",
+   "checked": "2026-12-24"
+  },
+  "montreal": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方長週末三天行程",
+   "url": "https://www.mtl.org/en/experience/musts-long-weekend",
+   "title": "Montréal “musts” for a perfect long weekend | Tourisme Montréal",
+   "checked": "2026-12-24"
+  },
+  "quebec_city": {
+   "min": 24,
+   "basis": "official",
+   "note": "官方建議至少三天",
+   "url": "https://www.quebec-cite.com/en/plan-your-trip-quebec-city/useful-information",
+   "title": "Useful Tourism Information for Québec City - FAQ | Visit Québec City",
+   "checked": "2026-12-24"
+  },
+  "saskatoon": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "官方48小時週末行程",
+   "url": "https://www.discoversaskatoon.com/blog/weekend-itinerary-discover-saskatoon-in-48-hours",
+   "title": "Weekend Itinerary: Discover Saskatoon in 48 Hours",
+   "checked": "2026-12-24"
+  },
+  "regina": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "省旅遊局週末兩天行程；市旅遊局另有一天版",
+   "url": "https://www.tourismsaskatchewan.com/blog/weekend-getaway-in-regina",
+   "title": "Weekend Getaway in Regina | Tourism Saskatchewan",
+   "checked": "2026-12-24"
+  },
+  "denver": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三天行程，第三天到落基山或鄰近城鎮",
+   "url": "https://visitdenver.com/denver_org/things-to-do/itineraries/3-day/",
+   "title": "3-Day Denver Travel Itinerary",
+   "checked": "2026-12-24"
+  },
+  "hartford": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "州旅遊局三天行程：耶魯、哈特福、神秘港",
+   "url": "https://ctvisit.com/getaways/southern-new-england-tour",
+   "title": "Southern New England Tour | CTvisit",
+   "checked": "2026-12-24"
+  },
+  "dc": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方首訪三天行程",
+   "url": "https://washington.org/dc-itinerary/washington-dc-favorites-itinerary",
+   "title": "3 Days in Washington, DC for First-Timers",
+   "checked": "2026-12-24"
+  },
+  "dover": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "州旅遊局三天行程：威明頓、多佛、海濱",
+   "url": "https://www.visitdelaware.com/plan/de-250/",
+   "title": "Celebrate America's 250th in Delaware.",
+   "checked": "2026-12-24"
+  },
+  "beijing": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方首訪三天行程；孤獨星球建議三到四天",
+   "url": "https://english.visitbeijing.com.cn/article/4KDH0EG7Z5I",
+   "title": "N-Day Tour in Beijing｜Three-Day Tour in Beijing",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "shanghai": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方給外國旅客的三天路線",
+   "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20240909/e8b74b656478475c906bff2f44b3d7a3.html",
+   "title": "Shanghai rolls out selected travel routes for inbound tourists",
+   "checked": "2026-12-24"
+  },
+  "xian": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "省政府三天行程：兵馬俑、城牆、博物館",
+   "url": "https://en.shaanxi.gov.cn/tourism/tt/tr/201712/t20171227_1595118.html",
+   "title": "Three-Day City Highlights",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "hangzhou": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三天行程：西湖、運河、良渚，不含烏鎮",
+   "url": "https://www.ehangzhou.gov.cn/2020-07/10/c_270616.htm",
+   "title": "Tour routes of Hangzhou's world heritage sites recommended",
+   "checked": "2026-12-24"
+  },
+  "chongqing": {
+   "min": 32,
+   "max": 32,
+   "basis": "official",
+   "note": "市文旅委四天行程：武隆、金佛山、大足、市區",
+   "url": "https://www.ichongqing.info/2019/12/05/four-itineraries-in-chongqing-for-foreigners-enjoying-144-hour-visa-free-transit-policy/",
+   "title": "Four Itineraries in Chongqing for Foreigners Enjoying 144-Hour Visa-Free Transit Policy",
+   "checked": "2026-12-24"
+  },
+  "quanzhou": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "官方古城兩天行程；清源山與蟳埔另有兩天線",
+   "url": "https://www.quanzhou.gov.cn/lyb/lyxw/202206/t20220602_2733638.htm",
+   "title": "精彩文旅活动、微度假旅游线路“五一”游在泉州",
+   "checked": "2026-12-24"
+  },
+  "fuzhou": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "官方兩天行程：煙台山、三坊七巷與長樂",
+   "url": "https://www.gl.gov.cn/xjwz/ttxw/202102/t20210208_4021995.htm",
+   "title": "福州推出100条精品旅游线路",
+   "checked": "2026-12-24"
+  },
+  "shaoxing": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "市文旅局兩天一夜行程",
+   "url": "https://sxwg.sx.gov.cn/art/2021/11/18/art_1647996_58942098.html",
+   "title": "用2天1晚，体验绍兴最有江南味的特色之旅",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "yantai": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "官方兩天行程：市區、酒莊、蓬萊閣",
+   "url": "https://www.yantai.gov.cn/art/2024/9/26/art_43277_3217920.html",
+   "title": "十月好去处丨耍事上新！来烟台这样玩",
+   "checked": "2026-12-24"
+  },
+  "hongkong": {
+   "min": 24,
+   "max": 24,
+   "basis": "guide",
+   "note": "孤獨星球三日行程，首日走港島；Frommer's 也排三天",
+   "url": "https://www.lonelyplanet.com/articles/china-hong-kong-itinerary",
+   "title": "3 Days in Hong Kong: the Ultimate Itinerary - Lonely Planet",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "macau": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "官方 48 小時路線：歷史城區、氹仔、旅遊塔；另有三日版",
+   "url": "https://content.macaotourism.gov.mo/uploads/mgto_brochures/396adc310d24add1b6f14f8c39638ff275527901.pdf",
+   "title": "Macao guide (48 hours: Eat, shop and play tour) - Macao Government Tourism Office",
+   "checked": "2026-12-24"
+  },
+  "tokyo": {
+   "min": 40,
+   "basis": "official",
+   "note": "官方建議至少五天；只有三天可走其中三日路線",
+   "url": "https://www.gotokyo.org/en/story/walks-and-tours/tokyo-itinerary/index.html",
+   "title": "Tokyo Itinerary Plan For The Best Vacation in 5 Days - GO TOKYO",
+   "checked": "2026-12-24"
+  },
+  "kyoto": {
+   "min": 16,
+   "basis": "guide",
+   "note": "至少兩個整天才能略知京都，要玩一週也不難",
+   "url": "https://www.japan-guide.com/e/e3950.html",
+   "title": "Suggested Kyoto walks, itineraries and side trips - japan-guide.com",
+   "checked": "2026-12-24"
+  },
+  "osaka": {
+   "min": 24,
+   "max": 32,
+   "basis": "guide",
+   "note": "三到四天，含市區與周邊一日遊",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-osaka-japan",
+   "title": "A first-time guide to Osaka, Japan - Lonely Planet",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "seoul": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方初訪三日行程，另有四日與五日版",
+   "url": "https://english.visitseoul.net/mvp/2nights3dayscoursefornovices_/43807",
+   "title": "2 nights 3 days course for novices - Visit Seoul",
+   "checked": "2026-12-24"
+  },
+  "busan": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日行程，走遍東、中、西釜山；另有二日版",
+   "url": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302011001000&uc_seq=392&lang_cd=en",
+   "title": "Mastering Busan in Three Days - Visit Busan",
+   "checked": "2026-12-24"
+  },
+  "taipei": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "觀光署台北市三日遊行程",
+   "url": "https://eng.taiwan.net.tw/m1.aspx?jid=804&sno=0000208",
+   "title": "Three-day Tour of Taipei City - Tourism Administration, Taiwan",
+   "checked": "2026-12-24"
+  },
+  "tainan": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "觀光署三日遊：安平、七股鹽山、柳營與奇美博物館",
+   "url": "https://www.taiwan.net.tw/m1.aspx?jid=1115&sno=0000108",
+   "title": "長青同學會-台南3日遊 - 交通部觀光署",
+   "checked": "2026-12-24"
+  },
+  "vienna": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "初訪看老城主要景點與美泉宮，兩到三天足夠",
+   "url": "https://austria.info/en/things-to-do/cities-and-culture/vienna-in-3-days",
+   "title": "Vienna: Visit Austria's capital in summer - austria.info",
+   "checked": "2026-12-24"
+  },
+  "zurich": {
+   "min": 8,
+   "max": 24,
+   "basis": "official",
+   "note": "官方一至三日玩法，三天最能看到城市多種面貌",
+   "url": "https://www.zuerich.com/en/inform-plan/24h-48h-or-72h-in-zurich",
+   "title": "1, 2 or 3 Days in Zurich - Zürich Tourism",
+   "checked": "2026-12-24"
+  },
+  "prague": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "官方兩日行程，並說兩天其實不夠；孤獨星球排三天",
+   "url": "https://www.visitczechia.com/en-us/things-to-do/places/landmarks/urban-architecture/a-prague-in-two-days",
+   "title": "Prague in Two Days - VisitCzechia",
+   "checked": "2026-12-24"
+  },
+  "munich": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "看完官方 25 個景點要三天；只看老城一天就夠",
+   "url": "https://www.muenchen.de/en/sights/sightseeing-25-top-sights-and-attractions-munich",
+   "title": "Sightseeing: 25 top sights and attractions in Munich - muenchen.de",
+   "checked": "2026-12-24"
+  },
+  "berlin": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日行程：米特區、城西與施普雷河沿岸街區",
+   "url": "https://www.visitberlin.de/en/3-days-berlin",
+   "title": "3 days in Berlin - Tips for your city trip - visitBerlin",
+   "checked": "2026-12-24"
+  },
+  "barcelona": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方 72 小時行程：高第建築、哥德區、蒙特惠奇山",
+   "url": "https://thisisbarcelona.com/itineraries/barcelona-en-72-h",
+   "title": "Barcelona in 72 h",
+   "checked": "2026-12-24"
+  },
+  "madrid": {
+   "min": 24,
+   "max": 40,
+   "basis": "official",
+   "note": "官方五日行程：市區三天，另兩天塞哥維亞與托雷多",
+   "url": "https://www.spain.info/gcc/en/travel_ideas/Madrid-in-three-days/",
+   "title": "5 days in Madrid and nearby destinations - spain.info",
+   "checked": "2026-12-24"
+  },
+  "seville": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "市旅遊局三日行程；國家旅遊局建議兩天",
+   "url": "https://visitasevilla.es/en/wp-content/uploads/sites/2/2023/09/SEVILLA_EN_3_DIAS_2023_ENG.pdf",
+   "title": "Seville in 3 days - Visita Sevilla",
+   "checked": "2026-12-24"
+  },
+  "paris": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日行程（情侶版，另有朋友版）",
+   "url": "https://parisjetaime.com/eng/article/three-days-in-paris-for-couples-day-1-a488",
+   "title": "Visit Paris in three days - With your partner - Day 1",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "nice": {
+   "min": 40,
+   "max": 40,
+   "basis": "official",
+   "note": "蔚藍海岸官方五日行程；只玩尼斯市區一到三天",
+   "url": "https://www.explorenicecotedazur.com/en/coastal-highlights-5-days/",
+   "title": "Coastal Highlights - 5 days - Nice Côte d'Azur Tourist Office",
+   "checked": "2026-12-24"
+  },
+  "athens": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "官方 48 小時行程，兩天可看完主要景點",
+   "url": "https://www.thisisathens.org/itineraries/48-hour-itinerary",
+   "title": "48 Hours in Athens: What to See, Do and Eat in two Days - Official Athens Guide",
+   "checked": "2026-12-24"
+  },
+  "dubrovnik": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日行程：老城文化古蹟加埃拉菲提群島跳島",
+   "url": "https://experiencedubrovnik.com/en/dubrovnik/3",
+   "title": "Dubrovnik in Three Days - Dubrovnik Tourist Board",
+   "checked": "2026-12-24"
+  },
+  "budapest": {
+   "min": 24,
+   "basis": "official",
+   "note": "官方三日行程；另有指南說至少兩天，放慢可三到四天",
+   "url": "https://budapestinfo.hu/it/3-giorni-a-budapest-chiese-colline-e-citta-contemporanea-un-itinerario-di-esplorazione-con-la-carta-72h-plus-budapest",
+   "title": "3 giorni a Budapest (72H PLUS Budapest Card) - Budapest Info",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "rome": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日行程：古羅馬、梵蒂岡、波格賽別墅",
+   "url": "https://www.turismoroma.it/en/itineraries/rome-72-hours",
+   "title": "Rome in 72 hours - Turismo Roma",
+   "checked": "2026-12-24"
+  },
+  "florence": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "佛羅倫斯市區三天；官方另有托斯卡納三日自駕行程",
+   "url": "https://www.visittuscany.com/en/itineraries/3-days-in-florence-trip-plan/",
+   "title": "3 Days in Florence Trip Plan - Visit Tuscany",
+   "checked": "2026-12-24"
+  },
+  "venice": {
+   "min": 24,
+   "max": 40,
+   "basis": "guide",
+   "note": "三天看主要景點與離島，五天較從容",
+   "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-venice",
+   "title": "27 Things to Know Before Traveling to Venice - Lonely Planet",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "milan": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "只算米蘭市區，未含科莫湖；市旅遊局另有三日版",
+   "url": "https://www.italia.it/en/lombardy/milan/things-to-do/milan-weekend-breaks",
+   "title": "2 days in Milan: the itinerary - Italia.it",
+   "checked": "2026-12-24"
+  },
+  "amsterdam": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日行程，第三天出城到桑斯安斯風車村",
+   "url": "https://www.iamsterdam.com/en/i-amsterdam-city-card/explore-city-card-activities/amsterdam-in-three-days",
+   "title": "What to do in Amsterdam in three days with the City Card - I amsterdam",
+   "checked": "2026-12-24"
+  },
+  "oslo": {
+   "min": 8,
+   "max": 8,
+   "basis": "official",
+   "note": "官方一日精華路線；孤獨星球說兩天較從容",
+   "url": "https://www.visitoslo.com/articles/day-plans/highlights-in-one-day",
+   "title": "One day in Oslo: Highlights - VisitOSLO",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "lisbon": {
+   "min": 24,
+   "max": 24,
+   "basis": "guide",
+   "note": "里斯本加辛特拉共三天",
+   "url": "https://www.ricksteves.com/europe/portugal/itinerary",
+   "title": "Portugal Itinerary - Rick Steves",
+   "checked": "2026-12-24"
+  },
+  "london": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日行程；官網另建議初訪留三到五天",
+   "url": "https://www.visitlondon.com/things-to-do/sightseeing/london-itinerary/three-days-in-london-itinerary",
+   "title": "Three days in London itinerary - Visit London",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "edinburgh": {
+   "min": 24,
+   "max": 40,
+   "basis": "official",
+   "note": "愛丁堡市區三到五天，蘇格蘭高地要另加天數",
+   "url": "https://www.visitscotland.com/places-to-go/edinburgh",
+   "title": "Edinburgh - Holidays, City & Weekend Breaks - VisitScotland",
+   "checked": "2026-12-24"
+  },
+  "miami": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方 72 小時行程：溫伍德、南灘、小哈瓦那",
+   "url": "https://www.miamiandbeaches.com/plan-your-trip/miami-itineraries/how-to-spend-the-perfect-weekend-in-miami",
+   "title": "How To Spend The Perfect Weekend In Miami - Greater Miami & Miami Beach",
+   "checked": "2026-12-24"
+  },
+  "orlando": {
+   "min": 24,
+   "max": 24,
+   "basis": "guide",
+   "note": "三日行程：魔法王國、環球、海洋世界；另有一週版",
+   "url": "https://www.frommers.com/destinations/orlando/suggested-itineraries/in-three-days/",
+   "title": "In Three Days in Orlando - Frommer's",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "keywest": {
+   "min": 24,
+   "basis": "guide",
+   "note": "基韋斯特至少三天，沿路慢慢開下去再加兩天",
+   "url": "https://www.frommers.com/destinations/the-keys/planning-a-trip/",
+   "title": "Planning a trip to The Keys - Frommer's",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "atlanta": {
+   "min": 24,
+   "basis": "official",
+   "note": "官方三日行程；孤獨星球也建議至少三天",
+   "url": "https://discoveratlanta.com/blog/3-days-in-atlanta--a-perfect-long-weekend-getaway-that-packs-a-big-punch/",
+   "title": "3 Days in Atlanta: A Perfect Long Weekend Getaway that Packs a Big Punch - Discover Atlanta",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "savannah": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日行程：市區導覽、豪宅博物館、空軍博物館",
+   "url": "https://visitsavannah.com/sites/default/files/2024-04/Classic_Revised_2.pdf",
+   "title": "3-Day Itinerary: Classic Savannah - Visit Savannah",
+   "checked": "2026-12-24"
+  },
+  "okefenokee": {
+   "min": 2,
+   "max": 3,
+   "basis": "official",
+   "note": "北側沼澤公園：基本票約兩小時，全套遊船約三小時",
+   "url": "https://okeswamp.org/general-admission/",
+   "title": "Admissions - Okefenokee Swamp Park",
+   "checked": "2026-12-24"
+  },
+  "honolulu": {
+   "min": 32,
+   "max": 56,
+   "basis": "guide",
+   "note": "歐胡島至少四天，最好一週；官方行程為七天",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-oahu-hawaii",
+   "title": "A first-time guide to Oʻahu, Hawaii - Lonely Planet",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "desmoines": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日行程（週五晚到週日）",
+   "url": "https://www.catchdesmoines.com/things-to-do/itineraries/quintessential-des-moines/",
+   "title": "Des Moines Weekend Getaway | Quintessential 3-Day Itinerary",
+   "checked": "2026-12-24"
+  },
+  "boise": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "官方首訪48小時週末行程",
+   "url": "https://visitboise.com/a-weekend-in-boise/",
+   "title": "A Weekend in Boise",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "chicago": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "官方範例行程有一日、兩日、三日版",
+   "url": "https://www.choosechicago.com/articles/bucket-list/first-time-visitors-guide-to-chicago",
+   "title": "First-Time Visitor's Guide to Chicago: Travel Tips",
+   "checked": "2026-12-24"
+  },
+  "indianapolis": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日週末行程（LGBTQ+專題），含市中心",
+   "url": "https://www.visitindy.com/things-to-do/tlgbqia-indy-city-guide/lgbtq-three-day-weekend/",
+   "title": "LGBTQ+ Three Day Weekend | Visit Indy",
+   "checked": "2026-12-24"
+  },
+  "wichita": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "官方多為48小時行程，另有2至3日版",
+   "url": "https://www.visitwichita.com/visitor-info/itineraries",
+   "title": "Wichita Itineraries | Trip Planning Tools for a Wichita Getaway",
+   "checked": "2026-12-24"
+  },
+  "louisville": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "州觀光局48小時行程，想玩透再加幾天",
+   "url": "https://www.kentuckytourism.com/trip-planning/travel-inspiration/articles/2023/07/25/48-hours-in-louisville-explore-eat-relax",
+   "title": "48 Hours in Louisville: Explore, Eat, Relax",
+   "checked": "2026-12-24"
+  },
+  "neworleans": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日精華行程",
+   "url": "https://www.neworleans.com/plan/itineraries/essential-new-orleans-three-day-itinerary",
+   "title": "3-Day New Orleans Itinerary | NewOrleans.com",
+   "checked": "2026-12-24"
+  },
+  "boston": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方冬季三日行程；Fodor's首訪排四日",
+   "url": "https://www.meetboston.com/blog/post/cold-weather-itinerary/",
+   "title": "The Perfect Winter 3-Day Itinerary in Boston",
+   "checked": "2026-12-24"
+  },
+  "baltimore": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方72小時行程，只含巴爾的摩市區",
+   "url": "https://baltimore.org/plan/only-in-baltimore/how-to-spend-72-hours-in-baltimore/",
+   "title": "Baltimore in 72 Hours | 3-Day Travel Itinerary | Visit Baltimore",
+   "checked": "2026-12-24"
+  },
+  "assateague": {
+   "min": 8,
+   "max": 8,
+   "basis": "official",
+   "note": "州觀光局東岸五日行程中排一整天",
+   "url": "https://www.visitmaryland.org/itineraries/water-wonders-itinerary",
+   "title": "Eastern Shore Water Wonders | VisitMaryland.org",
+   "checked": "2026-12-24"
+  },
+  "dubai": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日過境停留行程",
+   "url": "https://www.visitdubai.com/articles/dubai-stopover-guide-three-days",
+   "title": "Dubai stopover: Your guide to three days in the city",
+   "checked": "2026-12-24"
+  },
+  "abudhabi": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日城市行程",
+   "url": "https://visitabudhabi.ae/en/things-to-do/itineraries/abu-dhabi-360",
+   "title": "360 Abu Dhabi City Tour - 3 Days | Experience Abu Dhabi",
+   "checked": "2026-12-24"
+  },
+  "marrakech": {
+   "min": 16,
+   "max": 32,
+   "basis": "guide",
+   "note": "只含馬拉喀什市區，撒哈拉沙漠需另加天數",
+   "url": "https://roughguides.com/articles/how-many-days-do-you-need-in-marrakesh-morocco",
+   "title": "How many days do you need in Marrakesh? | Rough Guides",
+   "checked": "2026-12-24"
+  },
+  "chefchaouen": {
+   "min": 16,
+   "max": 16,
+   "basis": "guide",
+   "note": "週末行程，以兩天計",
+   "url": "https://www.lonelyplanet.com/articles/weekend-itinerary-chefchaouen",
+   "title": "weekend itinerary chefchaouen (Lonely Planet)",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "istanbul": {
+   "min": 16,
+   "max": 32,
+   "basis": "guide",
+   "note": "至少兩個整天，四天才玩得夠",
+   "url": "https://www.ricksteves.com/europe/turkey/istanbul-itinerary",
+   "title": "Istanbul Itinerary: Planning Your Time",
+   "checked": "2026-12-24"
+  },
+  "detroit": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方首訪72小時行程",
+   "url": "https://visitdetroit.com/first-timers-72-hour-guide-to-detroit/",
+   "title": "First Timers 72 Hour Guide to Detroit | Visit Detroit",
+   "checked": "2026-12-24"
+  },
+  "minneapolis": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "官方首訪行程為三日，另有兩日版",
+   "url": "https://www.minneapolis.org/media/media-kit/sample-itineraries/",
+   "title": "Media Trip Sample Itineraries | Meet Minneapolis",
+   "checked": "2026-12-24"
+  },
+  "kansascity": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "州觀光局週末行程，以兩天計",
+   "url": "https://www.visitmo.com/itineraries/a-weekend-getaway-to-kansas-city",
+   "title": "A Weekend Getaway to Kansas City",
+   "checked": "2026-12-24"
+  },
+  "jackson_ms": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "官方有48小時與72小時行程",
+   "url": "https://www.visitjackson.com/blog/72hours/",
+   "title": "72 Hours in Jackson, MS | Visit Jackson",
+   "checked": "2026-12-24"
+  },
+  "bozeman": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日夏季行程，稱三天剛好認識這裡",
+   "url": "https://visit-bozeman.com/itineraries/3-days-bozeman-itinerary-summer",
+   "title": "3 Days in Bozeman, Montana: A Summer Itinerary",
+   "checked": "2026-12-24"
+  },
+  "helena": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "區域觀光局建議三天，市觀光局建議住兩晚",
+   "url": "https://southwestmt.com/itineraries/helena/",
+   "title": "3 Days In Helena | Southwest Montana",
+   "checked": "2026-12-24"
+  },
+  "ensenada": {
+   "min": 16,
+   "basis": "guide",
+   "note": "瓜達盧佩酒谷：至少一個週末，只夠逛幾家酒莊",
+   "url": "https://en.wikivoyage.org/wiki/Valle_de_Guadalupe",
+   "title": "Valle de Guadalupe – Wikivoyage",
+   "checked": "2026-12-24"
+  },
+  "loscabos": {
+   "min": 32,
+   "max": 32,
+   "basis": "guide",
+   "note": "卡波聖盧卡斯四日行程",
+   "url": "https://www.lonelyplanet.com/articles/four-days-in-cabo",
+   "title": "4 idyllic days in Cabo San Lucas, Mexico | Lonely Planet",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "cdmx": {
+   "min": 24,
+   "max": 56,
+   "basis": "official",
+   "note": "官方有三日與七日版；Rough Guides建議4至5天",
+   "url": "https://mexicocity.cdmx.gob.mx/e/itineraries-better-planning/3-day-mexico-city-travel-itineraries",
+   "title": "3-Day Mexico City Travel Itineraries",
+   "checked": "2026-12-24"
+  },
+  "guanajuato": {
+   "min": 8,
+   "max": 8,
+   "basis": "official",
+   "note": "墨西哥觀光部的古城一日行程",
+   "url": "https://visitmexico.com/en/itinerario/13/un-dia-entre-historia-arte-y-leyenda-en-guanajuato-capital",
+   "title": "Un día entre historia, arte y leyenda en Guanajuato capital",
+   "checked": "2026-12-24"
+  },
+  "sanmiguel": {
+   "min": 24,
+   "max": 24,
+   "basis": "guide",
+   "note": "三日行程",
+   "url": "https://fodors.fodors.com/world/mexico-and-central-america/mexico/san-miguel-de-allende-and-the-heartland/experiences/news/how-to-spend-3-days-in-san-miguel-de-allende-mexico-12083",
+   "title": "How to Spend 3 Days in San Miguel de Allende, Mexico (Fodor's)",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "guadalajara": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日市區行程，不含龍舌蘭鎮",
+   "url": "https://visitmexico.com/en/itinerario/41/tres-dias-en-guadalajara",
+   "title": "Tres días en Guadalajara",
+   "checked": "2026-12-24"
+  },
+  "puertovallarta": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日行程",
+   "url": "https://visitpuertovallarta.com/blog/guide-to-enjoy-puerto-vallarta-in-a-3-day-trip",
+   "title": "Guide to Enjoy Puerto Vallarta in a 3 Day Trip",
+   "checked": "2026-12-24"
+  },
+  "monterrey": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "官方四天三夜行程，扣掉抵離日實玩兩天",
+   "url": "https://visitmexico.com/en/itinerario/97/rutas-por-mexico-pasion-deportiva-y-gastronomia",
+   "title": "Rutas por México: Pasión deportiva y gastronomía",
+   "checked": "2026-12-24"
+  },
+  "oaxaca": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方稱三天足夠，含阿爾班山遺址",
+   "url": "https://visitmexico.com/en/itinerario/11/3-dias-desde-la-ciudad-de-oaxaca",
+   "title": "3 días desde la ciudad de Oaxaca",
+   "checked": "2026-12-24"
+  },
+  "cancun": {
+   "min": 16,
+   "max": 32,
+   "basis": "guide",
+   "note": "純海灘度假兩天，加馬雅遺址要四天",
+   "url": "https://www.roughguides.com/mexico/how-many-days-do-you-need-in-cancun/",
+   "title": "How Many Days Do You Need in Cancun: A Complete Guide | Rough Guides",
+   "checked": "2026-12-24"
+  },
+  "charlotte": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "官方48小時行程，只含市區，不含藍嶺公路",
+   "url": "https://www.charlottesgotalot.com/articles/things-to-do/how-to-spend-48-hours-in-charlotte",
+   "title": "How to Spend 48 Hours in Charlotte",
+   "checked": "2026-12-24"
+  },
+  "omaha": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "州觀光局介紹的48小時週末行程",
+   "url": "https://visitnebraska.com/news/perfect-weekend-getaway-omaha-minneapolis",
+   "title": "The Perfect Weekend Getaway: Omaha From Minneapolis",
+   "checked": "2026-12-24"
+  },
+  "jerseycity": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "郡觀光局三日河濱週末行程，不含普林斯頓",
+   "url": "https://www.visithudson.org/itineraries/a-waterfront-weekend/",
+   "title": "A Waterfront Weekend - Hudson County",
+   "checked": "2026-12-24"
+  },
+  "santafe": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "官方行程從24小時到三日都有",
+   "url": "https://www.visitsantafe.com/visiting-santa-fe/itinerary-ideas/",
+   "title": "Plan Your Trip to Santa Fe With These Itineraries",
+   "checked": "2026-12-24"
+  },
+  "abq": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日行程",
+   "url": "https://www.visitalbuquerque.org/a-thousand-years-in-three-days/",
+   "title": "Travel a Thousand Years in Three Days",
+   "checked": "2026-12-24"
+  },
+  "lv": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方三日週末行程（週五晚到週日）",
+   "url": "https://www.visitlasvegas.com/experience/post/how-to-vegas-the-three-day-weekend-itinerary/",
+   "title": "3 Day Weekend in Las Vegas | Trip Ideas & Itineraries",
+   "checked": "2026-12-24"
+  },
+  "reno": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方72小時行程，含太浩湖與維吉尼亞城",
+   "url": "https://www.visitrenotahoe.com/itineraries/72-hours-in-reno-tahoe",
+   "title": "72 Hours in Reno Tahoe",
+   "checked": "2026-12-24"
+  },
+  "nyc": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方3天行程；官方另稱7天最剛好",
+   "url": "https://www.nyctourism.com/articles/three-day-itinerary-guide-to-nyc/",
+   "title": "Your 3-Day Guide to NYC",
+   "checked": "2026-12-24"
+  },
+  "letchworth": {
+   "min": 8,
+   "basis": "official",
+   "note": "當地郡觀光局建議至少一天",
+   "url": "https://www.visitlivco.com/blog/post/happy-camping/",
+   "title": "Happy Camping: Plan Your Next Camping or Glamping Trip in LivCo",
+   "checked": "2026-12-24"
+  },
+  "sydney": {
+   "min": 32,
+   "max": 32,
+   "basis": "official",
+   "note": "官方4天行程只含雪梨市區與海灘，藍山另計",
+   "url": "https://www.australia.com/en/trips-and-itineraries/sydney-and-surrounds/4-days-in-sydney.html",
+   "title": "4 days in Sydney",
+   "checked": "2026-12-24"
+  },
+  "melbourne": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方3天行程只含市區，菲利普島另計",
+   "url": "https://www.australia.com/en-gb/trips-and-itineraries/melbourne-and-surrounds/3-days-in-melbourne.html",
+   "title": "3 days in Melbourne",
+   "checked": "2026-12-24"
+  },
+  "goldcoast": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方3天行程，不含拜倫灣；昆士蘭另有6天版",
+   "url": "https://experiencegoldcoast.com/blog/gold-coast-long-weekend-itinerary",
+   "title": "Planning a Gold Coast Long Weekend? Here's the Perfect 3 Day Itinerary",
+   "checked": "2026-12-24"
+  },
+  "brisbane": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方3天行程含摩頓島，陽光海岸另計",
+   "url": "https://www.australia.com/en-us/trips-and-itineraries/brisbane-and-surrounds/3-days-in-brisbane.html",
+   "title": "Brisbane 3-Day Itinerary",
+   "checked": "2026-12-24"
+  },
+  "adelaide": {
+   "min": 40,
+   "max": 40,
+   "basis": "official",
+   "note": "官方5天行程，含市區與袋鼠島",
+   "url": "https://www.australia.com/en/trips-and-itineraries/adelaide-and-surrounds/5-luxurious-days-of-kangaroo-island-and-adelaide.html",
+   "title": "5 days of Kangaroo Island and Adelaide",
+   "checked": "2026-12-24"
+  },
+  "perth": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方3天行程含羅特尼斯島，尖峰石陣另計",
+   "url": "https://www.australia.com/en/trips-and-itineraries/perth-and-surrounds/3-days-in-perth.html",
+   "title": "3 days in Perth",
+   "checked": "2026-12-24"
+  },
+  "hobart": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方3天行程含布魯尼島，酒杯灣另計",
+   "url": "https://australia.com/en-us/places/hobart-and-surrounds/a-weekend-getaway.html",
+   "title": "3 days in Hobart",
+   "checked": "2026-12-24"
+  },
+  "auckland": {
+   "min": 24,
+   "max": 56,
+   "basis": "official",
+   "note": "至少3天；含懷赫科島與西海岸5至7天",
+   "url": "https://www.aucklandnz.com/plan",
+   "title": "Plan Your Trip to Auckland",
+   "checked": "2026-12-24"
+  },
+  "wellington": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方72小時行程，含近郊一日遊",
+   "url": "https://www.wellingtonnz.com/visit/plan-your-trip/72-hours-in-wellington",
+   "title": "A long weekend in Wellington: 72 hours in the city",
+   "checked": "2026-12-24"
+  },
+  "christchurch": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方3天行程，市區2天加阿卡羅阿1天",
+   "url": "https://www.christchurchnz.com/visit/things-to-do/get-inspired/3-days-in-christchurch",
+   "title": "3 day itinerary in Ōtautahi Christchurch",
+   "checked": "2026-12-24"
+  },
+  "queenstown": {
+   "min": 40,
+   "max": 56,
+   "basis": "official",
+   "note": "官方建議皇后鎮5至7天，瓦納卡未計入",
+   "url": "https://www.queenstownnz.co.nz/plan/",
+   "title": "Plan Your Trip to Queenstown, NZ",
+   "checked": "2026-12-24"
+  },
+  "columbus": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方首次造訪3天行程",
+   "url": "https://www.experiencecolumbus.com/blog/post/general-itinerary/",
+   "title": "Your First-Time Guide to Columbus, Ohio",
+   "checked": "2026-12-24"
+  },
+  "okc": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "官方48小時行程，含紀念館與冒險區",
+   "url": "https://www.visitokc.com/blog/all-posts/post/48-hours-in-okc/",
+   "title": "48 Hours in OKC",
+   "checked": "2026-12-24"
+  },
+  "portland": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "2至3天看市區；加胡德山、海岸至少5天",
+   "url": "https://www.travelportland.com/plan/",
+   "title": "Plan",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "philadelphia": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方3天行程，含歷史區與美術館",
+   "url": "https://www.discoverphl.com/blog-post/the-by-the-book-philadelphia-itinerary/",
+   "title": "The By-The-Book Philadelphia Itinerary",
+   "checked": "2026-12-24"
+  },
+  "pittsburgh": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "官方2天家庭行程，落水山莊另計",
+   "url": "https://www.visitpittsburgh.com/plan-your-trip/group-tour/itineraries/pittsburgh-family-adventure-2-day-itinerary/",
+   "title": "Pittsburgh Family Adventure: 2-Day Itinerary",
+   "checked": "2026-12-24"
+  },
+  "providence": {
+   "min": 16,
+   "max": 16,
+   "basis": "guide",
+   "note": "48小時行程，涵蓋紐波特與普羅維登斯",
+   "url": "https://www.timeout.com/usa/news/how-to-spend-48-hours-in-rhode-island-121124",
+   "title": "48 Hours in Rhode Island: The Best Things to Do, See and Eat",
+   "checked": "2026-12-24"
+  },
+  "buenosaires": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "官方48小時行程；另有24小時與一週版",
+   "url": "https://turismo.buenosaires.gob.ar/en/agrupador-noticias/24-hours-48-hours-or-week",
+   "title": "24 hours, 48 hours or a week?",
+   "checked": "2026-12-24"
+  },
+  "rio": {
+   "min": 24,
+   "max": 24,
+   "basis": "guide",
+   "note": "3天行程；里約旅遊局另列10天玩法",
+   "url": "https://www.frommers.com/destinations/rio-de-janeiro/suggested-itineraries/",
+   "title": "Suggested Itineraries in Rio de Janeiro",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "santiago": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方市區3天行程；加瓦爾帕萊索為4天",
+   "url": "https://chile.travel/en/blog/what-to-do-in-santiago-in-3-days/",
+   "title": "Guide of what to do in Santiago in 3 days",
+   "checked": "2026-12-24"
+  },
+  "lima": {
+   "min": 24,
+   "max": 24,
+   "basis": "guide",
+   "note": "3天行程，一天玩一區",
+   "url": "https://www.lonelyplanet.com/articles/weekend-itinerary-lima-peru",
+   "title": "The ultimate 3-day weekend in Lima, Peru",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "charleston": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方3天行程",
+   "url": "https://www.charlestoncvb.com/itineraries/72-hours-in-charleston/",
+   "title": "Charleston Itineraries - Charleston in Three Days",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "kualalumpur": {
+   "min": 32,
+   "max": 32,
+   "basis": "guide",
+   "note": "4天行程只含吉隆坡，檳城另計",
+   "url": "https://www.lonelyplanet.com/articles/kuala-lumpur-four-day-itinerary",
+   "title": "4 days in Kuala Lumpur: the perfect foodie itinerary",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "singapore": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方3天行程",
+   "url": "https://www.visitsingapore.com/en_au/singapore-itineraries/3-days-in-singapore/",
+   "title": "3 days in Singapore",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "bangkok": {
+   "min": 24,
+   "max": 24,
+   "basis": "guide",
+   "note": "3天足以看完重點景點",
+   "url": "https://www.fodors.com/world/asia/thailand/bangkok/experiences/news/the-best-3-day-itinerary-for-a-trip-to-bangkok-thailand",
+   "title": "The Best 3 Day Itinerary for a Trip to Bangkok, Thailand",
+   "unread": true,
+   "checked": "2026-12-24"
+  },
+  "chiangmai": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "泰國觀光局3天行程，含清邁與清萊",
+   "url": "https://www.tatnews.org/2017/03/northern-delights-three-days-in-chiang-mai-and-chiang-rai/",
+   "title": "Northern Delights – three days in Chiang Mai and Chiang Rai",
+   "checked": "2026-12-24"
+  },
+  "danang": {
+   "min": 32,
+   "max": 32,
+   "basis": "official",
+   "note": "官方4天3夜行程，含巴拿山與會安",
+   "url": "https://danangfantasticity.com/en/discovery/tips-for-the-itinerary-of-4-days-3-nights-in-da-nang-for-travel-lovers",
+   "title": "Tips for the itinerary of 4 days 3 nights in Da Nang for travel lovers",
+   "checked": "2026-12-24"
+  },
+  "hcmc": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "官方週末2天市區行程，古芝地道另計",
+   "url": "https://vietnam.travel/things-to-do/ho-chi-minh-city-itinerary/",
+   "title": "The perfect weekend in HCMC",
+   "checked": "2026-12-24"
+  },
+  "nashville": {
+   "min": 16,
+   "max": 24,
+   "basis": "official",
+   "note": "官方建議至少2至3天",
+   "url": "https://www.visitmusiccity.com/nashville-trip-ideas/first-timer",
+   "title": "Nashville for First-Timers: What to See & Do",
+   "checked": "2026-12-24"
+  },
+  "austin": {
+   "min": 24,
+   "basis": "official",
+   "note": "官方建議首次造訪至少完整3天",
+   "url": "https://www.austintexas.org/explore/",
+   "title": "Explore Austin, TX: Guide to Culture, Neighborhoods & Best Time to Visit",
+   "checked": "2026-12-24"
+  },
+  "houston": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方3天家庭行程，含太空中心",
+   "url": "https://www.visithoustontexas.com/travel-planning/trip-ideas/family-fun/3-day-family-vacation/",
+   "title": "3-Day Family Vacation to Houston",
+   "checked": "2026-12-24"
+  },
+  "dallas": {
+   "min": 16,
+   "max": 16,
+   "basis": "official",
+   "note": "德州官方2天行程，含達拉斯與沃斯堡",
+   "url": "https://www.traveltexas.com/articles/post/the-perfect-dallasfort-worth-outdoor-itinerary/",
+   "title": "2-Day Itinerary of the Dallas-Fort Worth Area",
+   "checked": "2026-12-24"
+  },
+  "slc": {
+   "min": 24,
+   "max": 32,
+   "basis": "official",
+   "note": "3天足夠，想多看戶外或博物館再加1天",
+   "url": "https://www.visitsaltlake.com/plan-your-visit/trip-ideas-itineraries/salt-lake-bucket-list/",
+   "title": "3-Day Salt Lake City Bucket List Itinerary",
+   "checked": "2026-12-24"
+  },
+  "parkcity": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方3天行程，以冬季滑雪為主",
+   "url": "https://www.visitparkcity.com/blog/stories/post/3-days-in-park-city-the-perfect-long-weekend-getaway/",
+   "title": "3 Days in Park City, Utah: The Perfect Long Weekend Getaway",
+   "checked": "2026-12-24"
+  },
+  "seattle": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方團體3天行程；另有1天與5天版",
+   "url": "https://visitseattle.org/meeting-professionals/international/group-itineraries/",
+   "title": "Group Itineraries in Seattle for 1, 3, or 5 days",
+   "checked": "2026-12-24"
+  },
+  "milwaukee": {
+   "min": 24,
+   "max": 24,
+   "basis": "official",
+   "note": "官方3天多元文化主題行程",
+   "url": "https://www.visitmilwaukee.org/blog/posts/post/the-cultures-of-mke/",
+   "title": "The Cultures of MKE",
+   "checked": "2026-12-24"
+  },
+  "jacksonhole": {
+   "min": 32,
+   "basis": "official",
+   "note": "官方建議至少4天，含大提頓與黃石各1天",
+   "url": "https://visitjacksonhole.com/about/faqs",
+   "title": "FAQs - Visit Jackson Hole",
+   "checked": "2026-12-24"
+  },
+  "bonn": {
+   "min": 1,
+   "max": 3,
+   "basis": "estimate"
+  },
+  "cannonbeach": {
+   "min": 3,
+   "max": 6,
+   "basis": "estimate"
+  },
+  "shoshone": {
+   "min": 2,
+   "max": 4,
+   "basis": "estimate"
+  },
+  "fredericton": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "tijuana": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "merida": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 10 個景點估算"
+  },
+  "fukuoka": {
+   "min": 16,
+   "max": 28,
+   "basis": "estimate",
+   "note": "依列出的 19 個景點估算"
+  },
+  "monterey": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 9 個景點估算"
+  },
+  "porto": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 11 個景點估算"
+  },
+  "jeonju": {
+   "min": 12,
+   "max": 24,
+   "basis": "estimate",
+   "note": "依列出的 17 個景點估算"
+  },
+  "taichung": {
+   "min": 16,
+   "max": 32,
+   "basis": "estimate",
+   "note": "依列出的 19 個景點估算"
+  },
+  "cairo": {
+   "min": 8,
+   "max": 20,
+   "basis": "estimate",
+   "note": "依列出的 12 個景點估算"
+  },
+  "capetown": {
+   "min": 8,
+   "max": 20,
+   "basis": "estimate",
+   "note": "依列出的 10 個景點估算"
+  },
+  "cumberlandgap": {
+   "min": 3,
+   "max": 6,
+   "basis": "estimate"
+  },
+  "redriver": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate"
+  },
+  "bigsouthfork": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate"
+  },
+  "canaveral": {
+   "min": 3,
+   "max": 6,
+   "basis": "estimate"
+  },
+  "gulfislands": {
+   "min": 3,
+   "max": 6,
+   "basis": "estimate"
+  },
+  "wilsonsprom": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "wuxi": {
+   "min": 8,
+   "max": 20,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "nanchang": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
   }
  },
  "sights": {

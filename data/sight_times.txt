@@ -1,0 +1,3762 @@
+# Hours to allow for each sight: stop|sight|least|most|page that says so|its title|what the time covers. No page: our own estimate, 2026-12-24.
+abisko|阿比斯庫遊客中心與峽谷 Naturum Abisko|1|2
+abisko|極光天空站 Aurora Sky Station|4.5||https://www.swedishtouristassociation.com/activities/abisko-stf-aurora-sky-station-night-visit/|STF – Aurora Sky Station Night Visit|夜訪行程全程
+abisko|拉普蘭之門 Lapporten|0.25|0.5
+abisko|托訥港鐵路工人墓園 Tornehamns cemetery|0.25|0.5
+abisko|基律納鐵礦參觀 LKAB Kiruna mine|3||https://kirunalapland.se/en/activities/lkabs-visitor-centre/|Kiruna Lapland – LKAB's Visitor Centre|團體導覽全程
+abisko|基律納教堂 Kiruna kyrka|0.25|0.5
+abq|岩畫國家紀念區 Petroglyph National Monument|0.75|2
+abq|安德森－阿布魯佐國際熱氣球博物館 Anderson-Abruzzo International Balloon Museum|1|2
+abq|國家核子科學與歷史博物館 National Museum of Nuclear Science & History|1.5|2.5
+abq|新墨西哥自然史與科學博物館 New Mexico Museum of Natural History & Science|1.5|2.5
+abq|生物公園植物園 ABQ BioPark Botanic Garden|1.5|3
+abq|印第安普韋布洛文化中心 Indian Pueblo Cultural Center|1|2
+abq|格蘭河自然中心州立公園 Rio Grande Nature Center State Park|0.75|1.5
+abudhabi|謝赫扎耶德大清真寺 Sheikh Zayed Grand Mosque|0.75|1|https://szgmc.gov.ae/en/FAQs|Book Your Visit|導覽時間
+abudhabi|阿布達比羅浮宮 Louvre Abu Dhabi|2|3.5
+abudhabi|祖國宮 Qasr Al Watan|1.5|2.5
+abudhabi|扎耶德國家博物館 Zayed National Museum|2|3|https://visitabudhabi.ae/en/things-to-do/culture/museums-and-art/zayed-national-museum|Zayed National Museum
+abudhabi|霍森堡 Qasr Al Hosn|1|2
+abudhabi|阿布達比國家水族館 The National Aquarium Abu Dhabi|1.5|2.5
+abudhabi|濱海大道 Corniche Road|1|2
+abudhabi|亞斯島 Yas Island|5|8
+adelaide|阿德雷德中央市場 Adelaide Central Market|1|1.5
+adelaide|阿德雷德動物園 Adelaide Zoo|2.5|4
+adelaide|克萊蘭國家公園 Cleland National Park|2|4
+adelaide|南澳博物館 South Australian Museum|1|2
+adelaide|阿德雷德植物園 Adelaide Botanic Garden|1|2
+adelaide|莫里亞爾塔保護公園 Morialta Conservation Park|1|3
+adelaide|海灘遊樂屋 The Beachouse|1.5|3
+adelaide|阿德雷德海豚保護區 Adelaide Dolphin Sanctuary|1|2
+aizu|會津若松城（鶴城） Tsuruga Castle|1|1.5|https://www.veltra.com/jp/guide/domestic/spot-domestic/9720/|會津若松兩天一夜行程（Veltra）
+aizu|大內宿 Ouchi-juku|1.5|2.5
+aizu|榮螺堂 Sazaedo|0.25|0.75
+aizu|會津武家屋敷 Aizu Bukeyashiki|1|1.5
+aizu|御藥園 Oyakuen Garden|0.5|1
+aizu|五色沼 Goshikinuma Ponds|1.5||https://rurubu.jp/andmore/spot/80005701|五色沼自然探勝路（るるぶ）|步道單程約 4 公里
+aizu|喜多方拉麵與倉庫街 Kitakata|1.5|3
+aizu|諸橋近代美術館 Morohashi Museum of Modern Art|1|1.5
+akan|釧路市濕原展望台 Kushiro Marsh Observatory|1|2
+akan|細岡展望台 Hosooka Observatory|0.25|0.75
+akan|摩周湖第一展望台 Lake Mashu|0.25|0.75
+akan|阿寒湖遊覽船 Lake Akan Cruise|1.5|2
+akan|阿寒湖愛努村 Akanko Ainu Kotan|1|2
+akan|硫磺山 Mount Io (Atosanupuri)|0.5|0.75
+akan|鶴居伊藤丹頂鶴保護區 Tsurui-Ito Crane Sanctuary|0.5|1.5
+albany_au|裂口與天然橋 The Gap & Natural Bridge|0.5|1
+albany_au|國家澳新軍團中心 National Anzac Centre|1|2
+albany_au|歷史捕鯨站 Albany's Historic Whaling Station|2|3
+albany_au|小海灘 Little Beach|1|3
+albany_au|花崗岩天空步道 Granite Skywalk|2|3
+albany_au|奧爾巴尼風力發電場 Albany Wind Farm|0.5|1
+albany_au|噴水洞 Blowholes|0.75|1.5
+alberobello|蒙蒂區 Rione Monti|1|2
+alberobello|索夫拉諾特魯洛屋 Trullo Sovrano|0.25|0.5
+alberobello|卡斯泰拉納岩洞 Grotte di Castellana|1|2
+alberobello|洛科羅通多 Locorotondo|1|2
+alberobello|莫納奇萊灣 Lama Monachile|0.5|1.5
+alberobello|奧斯圖尼主教座堂 Cattedrale di Ostuni|0.25|0.5
+alberobello|法薩諾野生動物園 Zoosafari|3|5
+algarve|皮耶達德角 Ponta da Piedade|0.75|2
+algarve|卡米洛海灘 Praia do Camilo|1|2.5
+algarve|貝納吉海蝕洞 Gruta de Benagil|0.5|1.5
+algarve|瑪麗尼亞海灘 Praia da Marinha|1|3
+algarve|薩格里什要塞 Fortaleza de Sagres|1|1.5
+algarve|聖文森角 Cabo de São Vicente|0.5|0.75
+algarve|海洋公園 Zoomarine|5|8
+alicesprings|愛麗斯泉沙漠公園 Alice Springs Desert Park|3|5
+alicesprings|斯坦德利峽谷 Standley Chasm (Angkerle)|0.75|1.5
+alicesprings|辛普森峽 Simpsons Gap|0.5|1
+alicesprings|愛麗斯泉電報站 Alice Springs Telegraph Station|1|2
+alicesprings|澳新軍團山丘 Anzac Hill|0.25|0.5
+alicesprings|愛麗斯泉爬蟲館 Alice Springs Reptile Centre|0.75|1.5
+alicesprings|阿拉倫藝術中心 Araluen Arts Centre|0.75|1.5
+alicesprings|皇家飛行醫生服務站 Royal Flying Doctor Service|1|1.5
+alishan|祝山觀日平台 Jhushan|2||https://recreation.forest.gov.tw/Forest/RA?typ=0&typ_id=0500001|台灣山林悠遊網 – 阿里山|搭火車看日出
+alishan|巨木群棧道 Giant Trees Trail|2.5||https://recreation.forest.gov.tw/Forest/RA?typ=0&typ_id=0500001|台灣山林悠遊網 – 阿里山|含周邊步道
+alishan|姊妹潭 Two Sister Ponds|2.5||https://recreation.forest.gov.tw/Forest/RA?typ=0&typ_id=0500001|台灣山林悠遊網 – 阿里山|含周邊步道
+alishan|阿里山林業鐵路 Alishan Forest Railway|0.5|1
+alishan|奮起湖老街 Fenqihu|1|2
+alishan|二延平步道 Eryanping Trail|1.5|2.5
+alishan|檜意森活村 Hinoki Village|1|2
+amanohashidate|天橋立沙洲 Amanohashidate Sandbar|1|2
+amanohashidate|天橋立傘松公園 Kasamatsu Park|0.75|1.5
+amanohashidate|天橋立View Land Amanohashidate Viewland|1|2
+amanohashidate|伊根舟屋 Funaya of Ine|1|2
+amanohashidate|智恩寺 Chion-ji|0.5|0.75
+amanohashidate|成相寺 Nariai-ji|0.5|1
+amanohashidate|經岬燈塔 Kyogamisaki Lighthouse|0.75|1.5
+amsterdam|荷蘭國家博物館 Rijksmuseum|2|4
+amsterdam|安妮之家 Anne Frank House|1|1.5
+amsterdam|贊斯堡風車村 Zaanse Schans|1.5|3
+amsterdam|馮德爾公園 Vondelpark|0.5|1.5
+amsterdam|尼莫科學博物館 NEMO Science Museum|2|4
+amsterdam|阿爾伯特・凱普市集 Albert Cuypmarkt|0.75|1.5
+amsterdam|林布蘭故居 Rembrandthuis|1|1.5
+amsterdam|阿提斯皇家動物園 ARTIS|2.5|4
+amsterdam|泰勒斯博物館 Teylers Museum|1|2
+anchorage|阿拉斯加原住民文化中心 Alaska Native Heritage Center|1|1.5|https://alaskanative.net/visit|Visit – Alaska Native Heritage Center|戶外導覽
+anchorage|阿拉斯加野生動物保育中心 Alaska Wildlife Conservation Center|1|2
+anchorage|阿列斯卡度假村與空中纜車 Alyeska Resort|1.5|4
+anchorage|阿拉斯加航空博物館 Alaska Aviation Museum|1|2
+anchorage|阿拉斯加動物園 Alaska Zoo|1.5|2.5
+andong|河回村 Hahoe Folk Village|1.5|3
+andong|河回世界面具博物館 Hahoe World Mask Museum|0.5|1
+andong|屏山書院 Byeongsanseowon|0.5|1
+andong|陶山書院 Dosanseowon|0.75|1.5
+andong|鳳停寺 Bongjeongsa|0.75|1.5
+andong|月映橋 Wolyeonggyo|0.5|1
+andong|安東燒酒與傳統飲食博物館 Andong Soju Museum|0.5|0.75
+aso|草千里之濱 Kusasenri|0.5|1
+aso|阿蘇火山博物館 Aso Volcano Museum|0.75||https://asomuse.jp/guide/|阿蘇火山博物館
+aso|大觀峰 Daikanbo|0.5|0.75
+aso|阿蘇神社 Aso Shrine|0.5|0.75
+aso|高千穗峽 Takachiho Gorge|1|2
+aso|熊本城 Kumamoto Castle|1|2
+aso|黑川溫泉 Kurokawa Onsen|2|4
+athens|衛城博物館 Acropolis Museum|1.5||https://www.davestravelpages.com/acropolis-museum/|Acropolis Museum 2026: Hours & Tips Updated
+athens|古市集與赫菲斯托斯神廟 Ancient Agora of Athens|1|2
+athens|利卡維多斯山 Lycabettus Hill|1|1.5
+athens|瓦爾瓦基奧斯中央市場 Varvakios Agora|0.5|1
+athens|泛雅典體育場 Panathenaic Stadium|0.5|1
+athens|雅典國家花園 National Garden|0.5|1
+athens|尼亞霍斯文化中心 Stavros Niarchos Foundation Cultural Center|1|2
+atlanta|喬治亞水族館 Georgia Aquarium|3|4|https://www.georgiaaquarium.org/visitor-information/|Georgia Aquarium Visitor Information
+atlanta|金恩博士國家歷史公園 Martin Luther King Jr. National Historical Park|1|2.5
+atlanta|亞特蘭大歷史中心 Atlanta History Center|2|4
+atlanta|龐塞市市場 Ponce City Market|1|2
+atlanta|石頭山 Stone Mountain|2|4
+atlanta|可口可樂世界 The World of Coca-Cola|2||https://www.worldofcoca-cola.com/plan-your-visit/faq|World of Coca-Cola FAQ
+atlanta|國家民權與人權中心 National Center for Civil and Human Rights|1.5|2.5
+atlanta|皮埃蒙特公園 Piedmont Park|1|2
+atlanta|費恩班克自然史博物館 Fernbank Museum|2|3
+atlanta|百年奧林匹克公園 Centennial Olympic Park|0.5|0.75
+auckland|奧克蘭戰爭紀念博物館 Auckland War Memorial Museum|2|3
+auckland|朗伊托托島 Rangitoto Island|3|5
+auckland|一樹山 Maungakiekie / One Tree Hill|0.75|1.5
+auckland|奧克蘭動物園 Auckland Zoo|2|3|https://www.aucklandzoo.co.nz/visit/tourism-operator-information|Tourism operator information
+auckland|凱利達頓海洋世界 SEA LIFE Kelly Tarlton's|1.5|2
+auckland|北角 Maungauika / North Head|0.75|1.5
+auckland|奧克蘭美術館 Auckland Art Gallery|1|2
+auckland|阿拉塔基遊客中心 Arataki Visitor Centre|0.5|1.5
+auckland|交通科技博物館 MOTAT|2|3
+austin|德州州議會大廈 Texas State Capitol|0.75||https://tspb.texas.gov/plan/tours/tours.html|Capitol Tours|館方免費導覽
+austin|巴頓泉天然泳池 Barton Springs Pool|1.5|3
+austin|國會大道橋蝙蝠群 Congress Avenue Bridge Bats|0.75|1.5
+austin|南國會大道商圈 South Congress Avenue|1|2
+austin|詹森總統圖書館 LBJ Presidential Library|3||https://en.wikivoyage.org/wiki/Austin/UT_and_the_Drag|Austin/UT and the Drag – Wikivoyage
+austin|詹森夫人野花中心 Lady Bird Johnson Wildflower Center|1.5|2.5
+austin|邦內爾山 Mount Bonnell|0.5|0.75
+austin|齊爾克公園 Zilker Park|1|2.5
+austin|布洛克德州歷史博物館 Bullock Texas State History Museum|1.5|3
+austin|小鳥夫人湖步道 Lady Bird Lake Hike-and-Bike Trail|1|2.5
+austin|麥金尼瀑布州立公園 McKinney Falls State Park|1.5|3
+bali|海神廟 Tanah Lot|1|2
+bali|烏布聖猴森林 Sacred Monkey Forest Ubud|1|2|https://pickyourtrail.com/blog/ubud-monkey-forest-guide|Ubud Monkey Forest guide
+bali|聖泉寺 Tirta Empul|1|2
+bali|卡威山石窟陵廟 Gunung Kawi|1|1.5
+bali|神鷹廣場文化公園 Garuda Wisnu Kencana Cultural Park|2|3
+bali|彭利普蘭傳統村 Penglipuran Village|1|1.5|https://kura2bus.com/blog/penglipuran-village-bali/|Penglipuran Village Bali
+bali|烏布皇宮 Puri Saren Agung|0.25|0.75
+bali|提布馬納瀑布 Tibumana Waterfall|0.75|1.5
+bali|美拉斯蒂海灘 Melasti Beach|1|3
+baltimore|國家水族館 National Aquarium|2|3
+baltimore|麥克亨利堡 Fort McHenry|1|2
+baltimore|費爾斯角 Fells Point|1|2
+baltimore|沃特斯美術館 The Walters Art Museum|1.5|2.5
+baltimore|美國幻想藝術博物館 American Visionary Art Museum|1|2
+baltimore|世界之巔觀景台 Top of the World|0.5|0.75
+baltimore|巴爾的摩歷史船艦 Historic Ships in Baltimore|1|2.5
+baltimore|馬里蘭州議會大廈 Maryland State House|0.5|1
+baltimore|馬里蘭動物園 The Maryland Zoo|2|4
+bangkok|大皇宮 Grand Palace|1.5|3
+bangkok|臥佛寺 Wat Pho|0.75|1.5
+bangkok|曼谷國家博物館 Bangkok National Museum|2|3|https://www.thaiholidayguide.com/attraction/national-museum/|National Museum|主要展廳
+bangkok|蘇泰寺與大鞦韆 Wat Suthat and the Giant Swing|0.5|1
+bangkok|皇家御船博物館 Royal Barge National Museum|0.5|1
+bangkok|倫披尼公園 Lumphini Park|0.75|1.5
+bangkok|兒童探索博物館 Children's Discovery Museum|2|3|https://www.thaiholidayguide.com/attraction/children-museum-thailand/|Children Museum Thailand
+bangkok|班嘉奇蒂公園 Benjakiti Park|0.75|1.5
+bangkok|曼谷藝術文化中心 Bangkok Art and Culture Centre|1|2
+bangkok|聖十字教堂 Santa Cruz Church|0.25|0.5
+barcelona|奎爾公園 Park Güell|1|2
+barcelona|米拉之家 La Pedrera (Casa Milà)|1|1.5|https://www.lapedrera.com/en/practical-information/|Practical Information for Visiting La Pedrera
+barcelona|加泰隆尼亞音樂宮 Palau de la Música Catalana|1|2
+barcelona|巴塞隆納主教座堂 Catedral de Barcelona|0.75|1.5
+barcelona|波格利亞市場 Mercat de la Boqueria|0.75|1.5|https://barcelona.com/barcelona-markets/boqueria-market|Boqueria Market - barcelona.com
+barcelona|巴塞隆內塔海灘區 La Barceloneta|1|3
+barcelona|加泰隆尼亞國家藝術博物館 MNAC|2|3
+barcelona|畢卡索博物館 Museu Picasso|1|2
+barcelona|提比達波山遊樂園 Tibidabo|2.5|6
+barcelona|海洋聖母聖殿 Santa Maria del Mar|0.5|1
+bath|羅馬浴場 Roman Baths|1.5|2
+bath|皇家新月樓 Royal Crescent|0.5|1
+bath|普爾特尼橋 Pulteney Bridge|0.25|0.5
+bath|巴斯修道院 Bath Abbey|0.5|1
+bath|巴斯溫泉水療館 Thermae Bath Spa|2||https://visitbath.co.uk/things-to-do/thermae-bath-spa-p26231|Visit Bath: Thermae Bath Spa|水療場次
+bath|庫姆堡 Castle Combe|0.5|1.5
+bath|拜伯里阿靈頓排屋 Arlington Row, Bibury|0.25|0.5
+bath|水上伯頓 Bourton-on-the-Water|1|2
+bayofislands|懷唐伊條約園區 Waitangi Treaty Grounds|2|3.5
+bayofislands|羅素鎮 Russell|1.5|3
+bayofislands|岩中洞遊船（皮爾西島） Hole in the Rock, Piercy Island|4.5|5
+bayofislands|凱利凱利石倉 Stone Store, Kerikeri|0.5|1
+bayofislands|彩虹瀑布 Rainbow Falls|0.5|1
+bayofislands|派希亞觀景台 Paihia Lookout|0.75|1.5
+bayofislands|哈魯魯瀑布 Haruru Falls|0.25|0.75
+bayofislands|百水公廁 Hundertwasser Toilets|0.25|0.5
+beihai|潿洲島鱷魚山 Crocodile Hill Volcanic Park|3|4|https://travelchinaguide.com/attraction/guangxi/beihai/weizhou-island.htm|Weizhou Island（TravelChinaGuide）
+beihai|五彩灘 Wucai Beach|1|2
+beihai|潿洲島天主堂 Weizhou Catholic Church|0.5|0.75
+beihai|北海老街 Beihai Old Street|1|2
+beihai|北海銀灘 Beihai Silver Beach|1.5|3
+beihai|金海灣紅樹林 Jinhaiwan Mangrove Forest|1.5|2.5
+beihai|僑港風情街 Qiaogang Food Street|1|2
+beihai|合浦漢代文化博物館 Hepu Han Culture Museum|1|1.5
+beijing|頤和園 Summer Palace|2.5|5
+beijing|中國國家博物館 National Museum of China|2.5|4
+beijing|雍和宮 Yonghe Temple|1.5|2|https://www.wanderinchina.com/zh/destinations/beijing/lama-temple/|北京雍和宮2026全攻略
+beijing|北海公園 Beihai Park|1.5|3
+beijing|明十三陵 Ming Tombs|3|5|https://www.wingontravel.com/discovery/scenic-the-ming-tombs-75600|明十三陵（永安旅遊）
+beijing|798藝術區 798 Art Zone|1.5|3
+beijing|國家體育場（鳥巢） National Stadium|0.75|1.5
+beijing|八達嶺長城 Badaling Great Wall|2|3|https://en.wikivoyage.org/wiki/Beijing/Yanqing|Beijing/Yanqing – Wikivoyage|爬城牆
+beijing|圓明園遺址公園 Old Summer Palace|2|4
+beijing|鐘鼓樓 Drum and Bell Towers|1|1.5
+beijing|恭王府 Prince Gong’s Mansion|1.5|2.5
+beijing|北京環球度假區 Universal Beijing Resort|6|9
+beijing|國家植物園北園 China National Botanical Garden|2|4
+beijing|首都博物館 Capital Museum|2|3
+beijing|盧溝橋 Lugou Bridge|0.5|1
+beijing|周口店北京人遺址 Peking Man Site at Zhoukoudian|1.5|2.5
+beijing|孔廟和國子監 Confucius Temple & Imperial Academy|1|2
+beijing|北京古觀象臺 Ancient Observatory|0.75|1
+beijing|法海寺明代壁畫 Fahai Temple|1|1.5
+beppu|海地獄 Umi Jigoku|0.5|1
+beppu|血之池地獄 Chinoike Jigoku|0.5|0.75
+beppu|竹瓦溫泉 Takegawara Onsen|0.5|1
+beppu|別府纜車鶴見岳 Beppu Ropeway|1|2
+beppu|由布院金鱗湖 Lake Kinrin|0.5|1
+beppu|高崎山自然動物園 Takasakiyama|1|1.5
+beppu|九州自然動物公園 African Safari|1.5|3
+berchtesgaden|聖巴爾多祿茂教堂 St. Bartholomä|2||https://www.berchtesgaden.de/en/pois/der-koenigssee|Berchtesgaden: Königssee|含來回船程
+berchtesgaden|上湖 Obersee|3||https://www.berchtesgaden.de/en/pois/der-koenigssee|Berchtesgaden: Königssee|到 Salet 含來回船程
+berchtesgaden|上薩爾斯堡文獻中心 Dokumentation Obersalzberg|1.5|2|https://obersalzberg.de/en/?p=789|Dokumentation Obersalzberg: opening hours|含地下碉堡
+berchtesgaden|詹納山纜車 Jennerbahn|1.5|3
+berchtesgaden|貝希特斯加登鹽礦 Salzbergwerk|1||https://www.berchtesgaden.de/salzbergwerk|Berchtesgaden: Salzbergwerk|地下導覽時間
+berchtesgaden|羅斯費爾德全景公路 Rossfeldpanoramastraße|0.5|1.5
+berchtesgaden|溫巴赫峽谷 Wimbachklamm|0.5|1
+berlin|佩加蒙博物館 Pergamonmuseum|2|3
+berlin|柏林圍牆紀念館 Gedenkstätte Berliner Mauer|1|2
+berlin|歐洲被害猶太人紀念碑 Denkmal für die ermordeten Juden Europas|0.5|1.5
+berlin|柏林電視塔 Berliner Fernsehturm|1|1.5
+berlin|滕珀爾霍夫公園 Tempelhofer Feld|1|2
+berlin|圍牆公園跳蚤市場 Flohmarkt im Mauerpark|1|2.5
+berlin|柏林動物園 Zoo Berlin|3|4
+bilbao|古根漢美術館 Museo Guggenheim|2|3
+bilbao|比斯開懸索渡橋 Puente Colgante|0.5|1
+bilbao|里貝拉市場 Mercado de la Ribera|0.5|1
+bilbao|畢爾包美術館 Museo de Bellas Artes|1.5|2.5
+bilbao|加斯特盧加切 San Juan de Gaztelugatxe|1.5|2|https://fullsuitcase.com/bilbao-san-sebastian-itinerary-2-days/|Full Suitcase: Bilbao – San Sebastian Itinerary
+bilbao|貝殼海灘 Playa de La Concha|1|3
+bilbao|蘇馬亞複理層海岸 Zumaia|1|2
+bilbao|阿爾藏達纜車 Funicular de Artxanda|0.75|1.5
+blackforest|特里貝格瀑布 Triberger Wasserfälle|1|1.5
+blackforest|黑森林露天博物館 Vogtsbauernhof|2|3.5
+blackforest|蒂蒂湖 Titisee|1|2.5
+blackforest|弗萊堡大教堂 Freiburger Münster|0.5|1.5
+blackforest|穆默爾湖 Mummelsee|0.5|1
+blackforest|紹因斯蘭山 Schauinsland|1.5|3
+blackforest|卡拉卡拉溫泉 Caracalla Therme|2|3
+bled|布萊德島 Blejski otok|1.5|2
+bled|布萊德城堡 Blejski grad|1|2
+bled|文特加峽谷 Soteska Vintgar|1.5|2.5
+bled|波因湖 Bohinjsko jezero|1.5|4
+bled|沃格爾纜車 Vogel|1.5|3
+bled|薩維察瀑布 Slap Savica|0.75|1.5
+bled|弗爾希奇山口 Vršič|0.25|0.75
+bluemountains|戈維特跳崖觀景台 Govetts Leap Lookout|0.25|0.75
+bluemountains|大峽谷步道 Grand Canyon Track|3|4|https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grand-canyon-track|NSW National Parks: Grand Canyon track
+bluemountains|景觀世界 Scenic World|2|3|https://www.scenicworld.com.au/plan-your-visit|Scenic World: Plan your visit
+bluemountains|溫特沃斯瀑布 Wentworth Falls|0.75|1|https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/wentworth-falls-track|NSW National Parks: Wentworth Falls track|步道來回
+bluemountains|埃文斯觀景台 Evans Lookout|0.25|0.5
+bluemountains|崇高角觀景台 Sublime Point Lookout|0.5|0.75
+bluemountains|藍山植物園 Blue Mountains Botanic Garden Mount Tomah|1|2.5
+boise|舊愛達荷州立監獄 Old Idaho Penitentiary|1.5|2.5
+boise|世界猛禽中心 World Center for Birds of Prey|1|2
+boise|桌岩山 Table Rock|0.5|1.5
+boise|愛達荷州議會大廈 Idaho State Capitol|0.5|1
+boise|巴斯克博物館 Basque Museum & Cultural Center|0.75|1.5
+boise|愛達荷植物園 Idaho Botanical Garden|1|2
+boise|博伊西動物園 Zoo Boise|1.5|2.5
+boise|巴伯公園與博伊西河漂流 Barber Park|2|3.5
+boise|愛達荷安妮法蘭克人權紀念園 Idaho Anne Frank Human Rights Memorial|0.25|0.75
+bologna|阿奇吉納西歐宮 Archiginnasio|0.5|1
+bologna|聖白托略大殿 Basilica di San Petronio|0.5|1
+bologna|聖路加聖殿 Santuario di San Luca|1|2.5
+bologna|海神噴泉 Fontana di Nettuno|0.25|0.5
+bologna|皮耶拉街小窗 Finestrella di Via Piella|0.25|0.5
+bologna|薩拉博爾薩圖書館遺址 Salaborsa|0.5|0.75
+bologna|瑪格麗特花園 Giardini Margherita|0.5|1.5
+bologna|法拉利博物館 Museo Ferrari|1.5|2.5
+bordeaux|交易所廣場與水鏡 Place de la Bourse, Miroir d'eau|0.25|0.75
+bordeaux|比拉沙丘 Dune du Pilat|1.5|3
+bordeaux|葡萄酒城 Cité du Vin|2|3
+bordeaux|聖安德烈主教座堂 Cathédrale Saint-André|0.5|1.5
+bordeaux|卡布桑市場 Marché des Capucins|0.75|1.5
+bordeaux|聖愛美濃 Saint-Émilion|2|4
+bordeaux|阿基坦博物館 Musée d'Aquitaine|1|2
+bordeaux|勒泰什鳥類保護區 Réserve ornithologique du Teich|3||https://www.reserve-ornithologique-du-teich.com/en/|勒泰什鳥類保護區 Réserve ornithologique du Teich|全程步道 6 公里
+boston|波士頓美術館 Museum of Fine Arts|2.5|4
+boston|芬威球場 Fenway Park|1||https://www.mlb.com/redsox/ballpark/tours|Tours of Fenway Park|球場導覽
+boston|嘉納藝術博物館 Isabella Stewart Gardner Museum|1.5|2.5
+boston|波士頓公共花園 Boston Public Garden|0.5|1
+boston|憲法號 USS Constitution|0.75|1.5
+boston|老北教堂 Old North Church|0.5|1
+boston|波士頓公共圖書館 Boston Public Library|0.5|1
+boston|科學博物館 Museum of Science|2.5|5
+boston|阿諾德植物園 Arnold Arboretum|1|2.5
+boston|邦克山紀念碑 Bunker Hill Monument|0.75|1.5
+bozeman|洛磯山脈博物館 Museum of the Rockies|2|3
+bozeman|美國電腦與機器人博物館 American Computer & Robotics Museum|1|2
+bozeman|博茲曼溫泉 Bozeman Hot Springs|1.5|3
+bozeman|加拉廷歷史博物館 Gallatin History Museum|0.75|1.5
+bozeman|布里傑滑雪場 Bridger Bowl|4|8
+bozeman|艾默生藝術文化中心 Emerson Center for the Arts & Culture|0.5|1
+brisbane|南岸公園與文化區 South Bank Parklands|1.5|3
+brisbane|龍柏無尾熊保護區 Lone Pine Koala Sanctuary|2.5|4
+brisbane|庫薩山觀景台 Mount Coot-tha|0.5|1
+brisbane|布里斯本市政廳與鐘樓 Brisbane City Hall|1|1.5
+brisbane|昆士蘭現代美術館 Gallery of Modern Art (GOMA)|1.5|2.5
+brisbane|澳洲動物園 Australia Zoo|4|6
+brisbane|玻璃屋山脈 Glass House Mountains|1|3
+brisbane|康達利拉國家公園 Kondalilla National Park|1.5|3
+brisbane|羅馬街公園 Roma Street Parkland|0.75|1.5
+broome|凱布爾海灘 Cable Beach|1.5|3
+broome|甘索姆角 Gantheaume Point|0.5|1
+broome|月亮階梯觀景區 Town Beach (Guwarri)|0.5|1.5
+broome|馬爾科姆道格拉斯鱷魚園 Malcolm Douglas Crocodile Park|1.5|2.5
+broome|太陽戲院 Sun Pictures|2|2.5
+broome|法院市集 Broome Courthouse Markets|0.75|1.5
+broome|布魯姆歷史博物館 Broome Historical Museum|0.75|1.5
+broome|威利溪珍珠場 Willie Creek Pearl Farm|3||https://www.williecreekpearls.com.au/pages/discover-broome|Willie Creek Pearls: getting there|自駕參加的導覽
+bruges|布魯日鐘樓 Belfort|0.75|1.5
+bruges|根特聖巴夫主教座堂 Sint-Baafskathedraal|0.75|1.5
+bruges|根特伯爵城堡 Gravensteen|1.5|2
+bruges|布魯日聖母教堂 Onze-Lieve-Vrouwekerk|0.5|0.75
+bruges|布魯日貝居安會院 Begijnhof|0.25|0.75
+bruges|根特香草河岸 Graslei|0.5|1
+bruges|聖約翰醫院美術館 Sint-Janshospitaal|1|1.5
+bruges|巧克力故事館 Choco-Story|1|1.5
+brussels|布魯塞爾大廣場 Grand-Place|0.5|1
+brussels|原子球塔 Atomium|1|2
+brussels|比利時皇家美術館 Royal Museums of Fine Arts|2|3
+brussels|迷你歐洲 Mini-Europe|1|2
+brussels|五十週年紀念公園 Parc du Cinquantenaire|0.5|1.5
+brussels|奧塔博物館 Musée Horta|0.75|1
+brussels|樂器博物館 MIM|3|4|https://en.wikivoyage.org/wiki/Brussels/Pentagon|Brussels/Pentagon – Wikivoyage|想看完全館
+brussels|滑鐵盧獅子丘 Butte du Lion|0.5|1
+bucharest|國會宮 Palatul Parlamentului|1|2
+bucharest|鄉村博物館 Muzeul Satului|1.5|3
+bucharest|雅典娜音樂廳 Ateneul Român|0.75|2
+bucharest|斯塔夫羅波萊奧斯教堂 Biserica Stavropoleos|0.25|0.5
+bucharest|利普斯卡尼老城 Lipscani|1|2.5
+bucharest|春天宮 Palatul Primăverii|0.75||https://en.wikivoyage.org/wiki/Bucharest|Bucharest – Wikivoyage|導覽時間
+bucharest|奇什米久花園 Grădina Cișmigiu|0.5|1
+bucharest|安蒂帕自然史博物館 Muzeul Grigore Antipa|1.5|2.5
+budapest|塞切尼溫泉浴場 Széchenyi gyógyfürdő|2|4
+budapest|聖伊什特萬聖殿 Szent István-bazilika|0.75|1.5
+budapest|蓋勒特山城堡要塞 Gellért-hegy és Citadella|1|2|https://hungaryunlocked.com/citadella-budapest/|Citadella Budapest: Tickets, Hours, Bus 27, Views|公園 1 小時，加展覽 2 小時
+budapest|中央市場大廳 Nagyvásárcsarnok|0.75|1.5
+budapest|沃伊達奇城堡 Vajdahunyad vára|0.5|1
+budapest|布達佩斯動物園 Fővárosi Állat- és Növénykert|2.5|4
+budapest|多瑙河岸的鞋子 Cipők a Duna-parton|0.25|0.5
+budapest|魯達斯浴場 Rudas gyógyfürdő|2|3
+buenosaires|哥倫布劇院 Teatro Colón|0.75||https://teatrocolon.org.ar/?p=4141|Guided Tours|導覽 50 分鐘
+buenosaires|雷科萊塔公墓 Recoleta Cemetery|0.75|1.5
+buenosaires|聖特爾莫市場 Mercado San Telmo|1|2
+buenosaires|五月廣場 Plaza de Mayo|0.5|0.75
+buenosaires|玫瑰宮 Casa Rosada|0.25|0.75
+buenosaires|國立美術館 Museo Nacional de Bellas Artes|1.5|2.5
+buenosaires|巴羅洛宮 Palacio Barolo|1.25|1.5|https://cityvoyagerhub.com/es/cultura-local/palacio-barolo-buenos-aires-visita/|Palacio Barolo Buenos Aires: visita|導覽，依行程而異
+buenosaires|日本庭園 Jardín Japonés|1|1.5
+buenosaires|糖果盒球場 La Bombonera|1|1.5
+buenosaires|植物園 Jardín Botánico Carlos Thays|0.75|1.5
+buenosaires|方尖碑 Obelisco|0.25|0.5
+busan|廣安里海灘 Gwangalli Beach|1|2.5
+busan|太宗台 Taejongdae Park|2|3
+busan|札嘎其市場 Jagalchi Fish Market|1|2
+busan|國立海洋博物館 National Maritime Museum of Korea|1.5|2.5
+busan|海雲臺海灘 Haeundae Beach|1|3
+busan|松島海上纜車 Songdo Marine Cable Car|1|1.5|https://glasswallet.com/blog/busan-songdo-cable-car-fare-guide|2026 송도해상케이블카 요금 안내|含纜車站主題設施
+busan|白淺灘文化村 Huinnyeoul Culture Village|1|2
+busan|國際市場與富平罐頭夜市 Gukje Market & Bupyeong Night Market|1.5|3
+busan|龍頭山公園與釜山塔 Yongdusan Park & Busan Tower|0.75|1.5
+busan|荒嶺山 Hwangnyeongsan|0.5|1
+busan|冬柏島 Dongbaekseom|0.5|1
+busan|釜山水族館 SEA LIFE Busan Aquarium|2||https://en.wikivoyage.org/wiki/Busan/Haeundae|Busan/Haeundae – Wikivoyage|帶小孩
+busan|電影殿堂 Busan Cinema Center|0.25|0.75
+busan|金井山城北門 Geumjeong Fortress North Gate|2|3
+busan|松亭海灘 Songjeong Beach|1|3
+busan|梵魚寺 Beomeosa Temple|1|1.5
+buyeo|國立扶餘博物館 Buyeo National Museum|1||https://www.ktriptips.com/kor/culture/130062|K-Trip Tips（韓國觀光公社資料）– 國立扶餘博物館（2026/12/18）
+buyeo|扶蘇山城 Busosanseong|1.5|2
+buyeo|落花岩 Nakhwaam|0.5|1
+buyeo|定林寺址 Jeongnimsa Site|0.5|1
+buyeo|百濟文化園區 Baekje Cultural Land|1.5|3
+buyeo|公山城 Gongsanseong|1|2
+buyeo|武寧王陵與王陵園 Tomb of King Muryeong|0.75|1.5
+cairo|吉薩大金字塔 Great Pyramid of Giza|2|4
+cairo|大埃及博物館 Grand Egyptian Museum|4|6
+cairo|獅身人面像 Great Sphinx of Giza|0.25|0.5
+cairo|埃及文明博物館 National Museum of Egyptian Civilization|1.5|3
+cairo|汗哈利利市集 Khan el-Khalili|1|2.5
+cairo|穆罕默德阿里清真寺 Mosque of Muhammad Ali|0.5|1
+cairo|埃及博物館 Egyptian Museum|2|3
+cairo|蘇丹哈桑清真寺 Mosque-Madrasa of Sultan Hassan|0.5|1
+cairo|伊本圖倫清真寺 Mosque of Ibn Tulun|0.5|1
+cairo|代赫舒爾金字塔群 Dahshur Pyramids|1.5|2.5
+cairo|懸空教堂 Hanging Church|0.5|0.75
+cairo|愛資哈爾公園 Al-Azhar Park|1|2
+calgary|傳統公園歷史村 Heritage Park|3|5
+calgary|卡加利動物園 Calgary Zoo|2||https://www.calgaryzoo.com/?p=4978|Wildly Aglow for 30 Years – Calgary Zoo|日間參觀
+calgary|王子島公園 Prince's Island Park|0.5|1.5
+calgary|史蒂芬大道 Stephen Avenue|0.5|1.5
+calgary|卡加利中央圖書館 Calgary Central Library|0.5|1
+calgary|英格伍德 Inglewood|1|2
+calgary|國家音樂中心 Studio Bell|1.5|2
+calgary|星火科學中心 TELUS Spark|2.5|4
+calgary|魚溪省立公園 Fish Creek Provincial Park|1|3
+canberra|澳洲戰爭紀念館 Australian War Memorial|4|7|https://en.wikivoyage.org/wiki/Canberra/North_Canberra|Canberra/North Canberra – Wikivoyage
+canberra|澳洲國會大廈 Parliament House|1|2
+canberra|國立科學技術中心 Questacon|2|4
+canberra|澳洲國立美術館 National Gallery of Australia|1.5|3
+canberra|安斯利山觀景台 Mount Ainslie Lookout|0.25|0.75
+canberra|澳洲國家植物園 Australian National Botanic Gardens|1|2.5
+canberra|舊巴士站市集 Old Bus Depot Markets|1|2
+canberra|坎培拉深太空通訊中心 Canberra Deep Space Communication Complex|0.75|1.5
+cancun|北灘 Playa Norte|2|4
+cancun|坎昆馬雅博物館與聖米格利托遺址 Museo Maya de Cancún|1.5|2.5
+cancun|水下藝術博物館 MUSA|2|4
+cancun|雷伊遺址 Zona Arqueológica El Rey|0.75|1.5
+cancun|南角 Punta Sur|0.75|1|https://www.cestee.com/destination/mexico/isla-mujeres/punta-sur|Punta Sur – Cestee
+cancun|梅科遺址 Zona Arqueológica El Meco|0.5|1
+cancun|二十八號市場 Mercado 28|0.75|1.5
+cancun|卡巴都市公園 Parque Urbano Kabah|0.5|1.5
+capetown|開普角 Cape Point|1.5|3
+capetown|羅本島 Robben Island|3.5||https://en.wikipedia.org/wiki/Robben_Island|Robben Island|含來回渡輪
+capetown|克斯騰伯斯植物園 Kirstenbosch National Botanical Garden|1.5|3
+capetown|波卡普區 Bo-Kaap|1||https://en.wikivoyage.org/wiki/Cape_Town|Cape Town – Wikivoyage|不含博物館
+capetown|維多利亞與阿爾弗雷德碼頭 V&A Waterfront|1.5|3
+capetown|蔡茨非洲當代藝術博物館 Zeitz MOCAA|1.5|2.5
+capetown|兩洋水族館 Two Oceans Aquarium|1|1.5
+capetown|第六區博物館 District Six Museum|1|1.5
+capetown|大康斯坦夏酒莊 Groot Constantia|1.5|2.5
+capetown|好望堡 Castle of Good Hope|1|2
+carcassonne|伯爵城堡與城牆 Château Comtal et remparts|1.5|2
+carcassonne|聖納澤爾教堂 Basilique Saint-Nazaire|0.25|0.5
+carcassonne|卡瓦耶爾湖 Lac de la Cavayère|1.5|3
+carcassonne|拉斯圖爾城堡群 Châteaux de Lastours|1.5|2.5
+carcassonne|豐弗魯瓦德修道院 Abbaye de Fontfroide|1|2
+carcassonne|拉格拉斯 Lagrasse|1|2
+carcassonne|佩雷佩爾蒂斯城堡 Château de Peyrepertuse|1.5|2
+catlins|納吉特角燈塔 Nugget Point / Tokata|0.5|0.75
+catlins|大教堂洞穴 Cathedral Caves|1|1.5
+catlins|古里歐灣化石森林 Curio Bay|0.5|1.5
+catlins|普拉考努伊瀑布 Purakaunui Falls|0.5|0.75
+catlins|麥克林瀑布 McLean Falls|0.75|1
+catlins|佛羅倫斯丘觀景點 Florence Hill Lookout|0.25|0.5
+catlins|蘇拉特灣海獅 Surat Bay|0.25|0.5|https://en.wikivoyage.org/wiki/The_Catlins|The Catlins – Wikivoyage|海灘步道來回
+cdmx|大神廟 Templo Mayor|1.5|2
+cdmx|查普爾特佩克城堡 Castillo de Chapultepec|2|3|https://cityvoyagerhub.com/es/cultura-local/castillo-chapultepec-visita-museo/|Castillo de Chapultepec – CityVoyagerHub
+cdmx|芙烈達・卡蘿博物館 Museo Frida Kahlo|1||https://boletos.museofridakahlo.org.mx/en/tickets/museo-frida-kahlo-cdmx|Boletos – Museo Frida Kahlo
+cdmx|霍奇米爾科運河 Xochimilco|1.5|3
+cdmx|憲法廣場 Zócalo|0.25|0.75
+cdmx|墨西哥城主教座堂 Catedral Metropolitana|0.5|1
+cdmx|科約阿坎老街 Coyoacán|1.5|3
+cdmx|拉丁美洲塔 Torre Latinoamericana|0.75|1.5
+cdmx|瓜達盧佩聖母聖殿 Basílica de Guadalupe|1|2
+cdmx|索馬亞博物館 Museo Soumaya|1|2
+cdmx|查普爾特佩克動物園 Zoológico de Chapultepec|1.5|3
+cdmx|巴斯孔塞洛斯圖書館 Biblioteca Vasconcelos|0.5|1
+ceskykrumlov|捷克克魯姆洛夫城堡 Zámek Český Krumlov|1||https://zamek-ceskykrumlov.cz/en/visitors-information/tours/1064-tour-route-i-of-cesky-krumlov-castle|Tour Route I of Český Krumlov Castle|第一導覽路線 55 分鐘
+ceskykrumlov|席勒藝術中心 Egon Schiele Art Centrum|0.75|1.5
+ceskykrumlov|修道院建築群 Kláštery Český Krumlov|1|2
+ceskykrumlov|地區博物館 Regionální muzeum|0.75|1.5
+ceskykrumlov|十字架山小教堂 Kaple na Křížové hoře|0.75|1.5
+ceskykrumlov|旋轉觀眾席劇場 Otáčivé hlediště|2|3
+ceskykrumlov|金冠修道院 Klášter Zlatá Koruna|0.75|1.5
+changbaishan|北坡主峰看天池 Heaven Lake North Slope|1|2
+changbaishan|長白瀑布 Changbai Waterfall|1|1.5
+changbaishan|綠淵潭 Green Deep Pool|0.5|1
+changbaishan|地下森林 Underground Forest|0.5|1
+changbaishan|西坡看天池 Heaven Lake West Slope|1.5|2.5
+changbaishan|錦江大峽谷 Jinjiang Grand Canyon|0.75|1.5
+changsha|湖南博物院 Hunan Museum|2|3
+changsha|橘子洲 Orange Isle|1.5|3
+changsha|嶽麓山 Yuelu Mountain|2|4
+changsha|嶽麓書院 Yuelu Academy|1|1.5
+changsha|太平街與賈誼故居 Taiping Street|1|2
+changsha|天心閣 Tianxin Pavilion|0.5|1
+changsha|長沙簡牘博物館 Bamboo Slips Museum|0.75|1
+changsha|長沙生態動物園 Changsha Ecological Zoo|2.5|4
+chaozhou|廣濟橋 Guangji Bridge|0.5|1
+chaozhou|潮州開元寺 Kaiyuan Temple|0.5|1
+chaozhou|陳慈黌故居 Chen Cihong Mansion|1|1.5
+chaozhou|汕頭小公園開埠區 Xiaogongyuan|1|2
+chaozhou|南澳島 Nan’ao Island|4|8
+chaozhou|青澳灣 Qing’ao Bay|1|2.5
+chaozhou|龍眼南路美食街 Longyan South Road|1|2
+chaozhou|潮州西湖 West Lake Park|0.75|1.5
+charleston|薩姆特堡 Fort Sumter|2|2.5
+charleston|天使橡樹 Angel Oak|0.5|0.75
+charleston|查爾斯頓城市市場 Charleston City Market|0.75|1.5
+charleston|愛國者角約克鎮號 USS Yorktown at Patriots Point|2|4
+charleston|國際非裔美國人博物館 International African American Museum|1.5|2.5
+charleston|木蘭莊園與花園 Magnolia Plantation and Gardens|2|4
+charleston|舊奴隸市場博物館 Old Slave Mart Museum|0.75|1
+charleston|南卡羅來納水族館 South Carolina Aquarium|1.5|2.5
+charleston|濱水公園 Waterfront Park|0.5|1
+charlotte|納斯卡賽車名人堂 NASCAR Hall of Fame|2|3
+charlotte|美國國家激流中心 U.S. National Whitewater Center|2|5
+charlotte|貝克特勒現代美術館 Bechtler Museum of Modern Art|1|1.5
+charlotte|明特博物館上城館 Mint Museum Uptown|1|2
+charlotte|發現地科學館 Discovery Place Science|2|3.5
+charlotte|自由公園 Freedom Park|0.5|1.5
+charlotte|綠園 The Green|0.25|0.5
+charlotte|葛理翰圖書館 Billy Graham Library|1.5|2.5
+charlotte|夏洛特歷史博物館 The Charlotte Museum of History|1|2
+charlottetown|綠山牆之家 Green Gables Heritage Place|1|2
+charlottetown|卡文迪許海灘 Cavendish Beach|1|3
+charlottetown|格林威治沙丘 Greenwich, PEI National Park|1.5|3
+charlottetown|聯邦藝術中心 Confederation Centre of the Arts|1|2.5
+charlottetown|聖鄧斯坦聖殿 St. Dunstan's Basilica|0.25|0.5
+charlottetown|維多利亞公園 Victoria Park|0.5|1.5
+charlottetown|皮克碼頭 Peake's Quay|0.75|1.5
+charlottetown|比肯斯菲爾德故居 Beaconsfield Historic House|0.75|1
+chefchaouen|烏塔哈曼廣場 Outa el Hammam Square|0.5|1
+chefchaouen|卡斯巴城堡 Kasbah of Chefchaouen|0.5|1
+chefchaouen|拉斯艾瑪泉 Ras El Ma|0.25|0.75
+chefchaouen|布札法清真寺觀景點 Bouzafer Mosque|0.75|1.5
+chefchaouen|阿克舒爾大瀑布 Grande Cascade d'Akchour|4|6
+chefchaouen|蘇伊卡區 Souika Quarter|0.5|1.5
+chefchaouen|塔拉塞姆坦生態博物館 Ecomuseum of Talassemtane National Park|0.5|0.75
+chengde|避暑山莊 Mountain Resort|3|6
+chengde|普寧寺 Puning Temple|1|1.5
+chengde|普陀宗乘之廟 Putuo Zongcheng Temple|1|2
+chengde|金山嶺長城 Jinshanling Great Wall|3|5
+chengde|磬錘峰 Qingchui Peak|1.5|3
+chengde|普樂寺 Pule Temple|0.5|1
+chengde|承德博物館 Chengde Museum|1|2
+chengdu|成都大熊貓繁育研究基地 Chengdu Research Base of Giant Panda Breeding|2.5|4
+chengdu|三星堆博物館 Sanxingdui Museum|2.5|4
+chengdu|都江堰 Dujiangyan Irrigation System|2.5|4
+chengdu|青城山 Mount Qingcheng|3|6
+chengdu|金沙遺址博物館 Jinsha Site Museum|2||https://en.wikivoyage.org/wiki/Chengdu|Chengdu – Wikivoyage|發掘館與陳列館都看
+chengdu|杜甫草堂 Du Fu Thatched Cottage|2||https://en.wikivoyage.org/wiki/Chengdu|Chengdu – Wikivoyage
+chengdu|武侯祠 Wuhou Shrine|1.5||https://en.wikivoyage.org/wiki/Chengdu|Chengdu – Wikivoyage
+chengdu|錦里古街 Jinli Ancient Street|1|2
+chengdu|人民公園 People’s Park|1|2
+chengdu|寬窄巷子 Kuanzhai Alleys|1|2
+chengdu|建川博物館聚落 Jianchuan Museum Cluster|3|5
+chengdu|文殊院 Wenshu Monastery|0.75|1.5
+chiangmai|素帖山雙龍寺 Wat Phra That Doi Suthep|1|2
+chiangmai|契迪龍寺 Wat Chedi Luang|0.5|1
+chiangmai|帕辛寺 Wat Phra Singh|0.5|1
+chiangmai|悟孟寺 Wat Umong|0.75|1.5
+chiangmai|帕拉寺 Wat Pha Lat|0.5|1
+chiangmai|素攀寺銀廟 Wat Sri Suphan|0.5|1
+chiangmai|蒲屏皇宮 Bhubing Palace|1|2
+chiangmai|清邁歷史中心 Chiang Mai City Heritage Centre|1|1.5
+chiayi|故宮南院 National Palace Museum Southern Branch|2|4
+chiayi|檜意森活村 Hinoki Village|1|2
+chiayi|阿里山林鐵車庫園區 Chiayi Loco Shed Park|0.5|1
+chiayi|嘉義舊監獄 Chiayi Old Prison|0.75|1.5
+chiayi|文化路夜市 Wenhua Road Night Market|1|2
+chiayi|嘉義市立美術館 Chiayi Art Museum|0.75|1.5
+chiayi|射日塔 Sun-Shooting Tower|0.5|1
+chiayi|高跟鞋教堂 High-Heel Church|0.25|0.5
+chicago|芝加哥藝術博物館 Art Institute of Chicago|2.5|5
+chicago|威利斯大廈觀景台 Skydeck Chicago|0.75|1.5
+chicago|菲爾德自然史博物館 Field Museum|2.5|4
+chicago|格里芬科學與工業博物館 Griffin Museum of Science and Industry|3|5
+chicago|謝德水族館 Shedd Aquarium|2|3.5
+chicago|林肯公園動物園 Lincoln Park Zoo|1.5|3
+chicago|海軍碼頭 Navy Pier|1|2.5
+chicago|羅比之家 Frederick C. Robie House|1|1.75|https://cal.flwright.org/tour/robie-house|robie house|室內 1 小時，戶外再 45 分
+chicago|格蘭特公園與白金漢噴泉 Grant Park and Buckingham Fountain|0.5|1
+chicago|芝加哥三六〇觀景台 360 Chicago|0.75|1.5
+chicago|瑞格利球場 Wrigley Field|0.5|1.5
+chongqing|長江索道 Yangtze River Cableway|0.5|0.75
+chongqing|磁器口古鎮 Ciqikou|2||https://en.wikivoyage.org/wiki/Chongqing/Shapingba|Chongqing/Shapingba – Wikivoyage
+chongqing|重慶自然博物館 Chongqing Natural History Museum|2|3.5
+chongqing|湖廣會館 Huguang Guild Hall|1|1.5
+chongqing|解放碑步行街 Jiefangbei|1|2
+chongqing|南山一棵樹觀景臺 One Tree Viewing Deck|0.5|1
+chongqing|十八梯 Shibati|0.75|1.5
+chongqing|下浩里老街 Xiahaoli Old Street|1|1.5
+chongqing|重慶建川博物館 Chongqing Jianchuan Museum|2|3
+chongqing|鵝嶺二廠文創公園 Testbed 2|0.75|1.5
+chongqing|重慶抗戰遺址博物館 Huangshan Wartime Headquarters|1|2
+chongqing|羅漢寺 Luohan Temple|0.5|0.75
+chongqing|重慶人民大禮堂 Great Hall of the People|0.5|1
+chongqing|金佛山 Mount Jinfo|5|8
+chongqing|重慶歡樂谷 Happy Valley Chongqing|5|8
+chongqing|鵝嶺公園 Eling Park|0.75|1.5
+chongqing|大足石刻（寶頂山） Dazu Rock Carvings|2|4
+chongqing|白鶴梁水下博物館 Baiheliang Underwater Museum|1|2
+chongqing|重慶中國三峽博物館 China Three Gorges Museum|2|3
+christchurch|基督城植物園 Christchurch Botanic Gardens|1|2.5
+christchurch|國際南極中心 International Antarctic Centre|1.5|3|https://www.iceberg.co.nz/|國際南極中心 International Antarctic Centre
+christchurch|基督城纜車 Christchurch Gondola|1|2|https://www.christchurchattractions.nz/christchurch-gondola/|基督城纜車 Christchurch Gondola
+christchurch|基督城電車 Christchurch Tram|0.75||https://en.wikivoyage.org/wiki/Christchurch|Christchurch – Wikivoyage|繞一圈約 50 分鐘
+christchurch|基督城美術館 Christchurch Art Gallery|1|2
+christchurch|紙教堂 Cardboard Cathedral|0.25|0.5
+christchurch|基督城藝術中心 The Arts Centre|1|2
+christchurch|奧拉納野生動物園 Orana Wildlife Park|2||https://www.bookme.co.nz/things-to-do/new-zealand/activity/orana-wildlife-park/451|Orana Wildlife Park
+christchurch|峰頂路 Summit Road|0.75|1.5
+christchurch|巨人之家 The Giant's House|0.75|1.5
+chuncheon|南怡島 Nami Island|3||https://www.chuncheon.go.kr/tour/destination/recommendation/tour-list-02/type04/|春川市文化觀光 – 自然療癒兩天一夜
+chuncheon|韓國樂高樂園 Legoland Korea|5|8
+chuncheon|昭陽江天空步道 Soyanggang Skywalk|0.5|0.75
+chuncheon|江村鐵道自行車 Gangchon Rail Park|1.5|2
+chuncheon|三岳山湖水纜車 Samaksan Lake Cable Car|1|2
+chuncheon|昭陽江水庫 Soyang Dam|0.5|1
+chuncheon|清平寺 Cheongpyeongsa|1.5||https://www.chuncheon.go.kr/tour/destination/recommendation/tour-list-02/type04/|春川市文化觀光 – 自然療癒兩天一夜
+chuncheon|動畫博物館 Animation Museum|1|2
+cliffsofmoher|莫赫懸崖遊客中心 Cliffs of Moher Experience|1.5|2
+cliffsofmoher|杜林洞穴 Doolin Cave|1|1.5
+cliffsofmoher|普納布隆石墓 Poulnabrone Dolmen|0.25|0.5
+cliffsofmoher|巴倫國家公園 Burren National Park|1.5|4
+cliffsofmoher|拉欣奇 Lahinch|1|2.5
+cliffsofmoher|高威市立博物館 Galway City Museum|0.75|1.5
+cliffsofmoher|高威水族館 Galway Atlantaquaria|0.75||https://nationalaquarium.ie/plan-your-visit/|Galway Atlantaquaria: Plan your visit
+cologne|科隆大教堂 Kölner Dom|1|2
+cologne|霍亨索倫橋 Hohenzollernbrücke|0.5|0.75
+cologne|路德維希博物館 Museum Ludwig|1.5|2.5
+cologne|巧克力博物館 Schokoladenmuseum|1|2|https://www.schokoladenmuseum.de/en/plan-a-visit/|Schokoladenmuseum: plan a visit
+cologne|大聖馬丁教堂 Groß St. Martin|0.25|0.75
+cologne|柯倫巴美術館 Kolumba|1|1.5
+cologne|納粹文獻中心 NS-Dokumentationszentrum|1|2
+cologne|布呂爾奧古斯都堡 Schloss Augustusburg|1|2
+columbus|哥倫布動物園暨水族館 Columbus Zoo and Aquarium|3|5
+columbus|德國村 German Village|1.5|3
+columbus|北市場 North Market Downtown|0.75|1.5
+columbus|富蘭克林公園溫室植物園 Franklin Park Conservatory|1.5|2.5
+columbus|科學與工業中心 COSI|2.5|4
+columbus|比利愛爾蘭漫畫博物館 Billy Ireland Cartoon Library and Museum|0.75|1.5
+columbus|俄亥俄州議會大廈 Ohio Statehouse|0.5|1
+columbus|綠雕公園 Topiary Park|0.25|0.5
+columbus|哥倫布美術館 Columbus Museum of Art|1|2
+columbus|國家退伍軍人紀念館 National Veterans Memorial and Museum|1|2
+cooberpedy|烏姆納蛋白石礦坑博物館 Umoona Opal Mine & Museum|0.75||https://umoonaopalmine.com.au/book-tour|Umoona: book a tour|礦坑與地下住宅導覽
+cooberpedy|坎庫分離台地 Kanku-Breakaways|1|2
+cooberpedy|老礦工礦坑 Old Timers Mine|0.75|1.5
+cooberpedy|大絞盤觀景台 Big Winch|0.25|0.5
+cooberpedy|菲伊的地下屋 Faye's Underground Home|0.5|0.75
+cooberpedy|鱷魚哈利的地下窩 Crocodile Harry's Underground Nest|0.5|0.75
+copenhagen|蒂沃利花園 Tivoli|3|6
+copenhagen|玫瑰堡 Rosenborg|1|2
+copenhagen|新港 Nyhavn|0.5|1
+copenhagen|圓塔 Rundetårn|0.5|0.75
+copenhagen|托爾夫哈勒市場 Torvehallerne|0.5|1
+copenhagen|藍色星球水族館 Den Blå Planet|2|3
+copenhagen|路易斯安那現代美術館 Louisiana|2|3.5
+copenhagen|阿邁厄海濱公園 Amager Strandpark|1|3
+cordoba_es|清真寺主教座堂 Mezquita-Catedral|1|2
+cordoba_es|基督教君主城堡 Alcázar|0.5|1
+cordoba_es|羅馬橋 Puente Romano|0.25|0.5
+cordoba_es|阿薩哈拉王城遺址 Medina Azahara|2|3
+cordoba_es|維亞納宮 Palacio de Viana|1|1.5
+cordoba_es|百花巷 Calleja de las Flores|0.25|0.5
+cordoba_es|猶太會堂 Sinagoga|0.25|0.5
+cordoba_es|阿爾莫多瓦城堡 Castillo de Almodóvar|1|2
+cornwall|聖邁克爾山 St Michael's Mount|2|3.5
+cornwall|米納克露天劇場 Minack Theatre|1|2.5
+cornwall|泰特聖艾夫斯美術館 Tate St Ives|1|1.5
+cornwall|波斯米爾海灘 Porthmeor Beach|1|3
+cornwall|蘭茲角 Land's End|1|2
+cornwall|博塔拉克礦場 Botallack Mine|0.75|1.5
+cornwall|藍礁水族館 Blue Reef Aquarium|1|1.5
+crete|薩馬利亞峽谷 Farangi Samarias|6||https://www.visitgreece.gr/en/experiences/nature/gorges/samaria-gorge|Samaria Gorge, Visit Greece|全程徒步
+crete|埃拉福尼西海灘 Elafonisi|2|4
+crete|巴洛斯潟湖 Balos|2|4
+crete|法拉薩爾納海灘 Falasarna|1.5|3
+crete|哈尼亞考古博物館 Archaeological Museum of Chania|1|1.5
+crete|雷西姆諾城堡 Fortezza|0.75|1.5
+crete|阿卡迪修道院 Moni Arkadiou|0.75|1.5
+daegu|海印寺 Haeinsa|1.5|2.5
+daegu|西門市場 Seomun Market|1|2
+daegu|八公山 Palgongsan|1.5|3
+daegu|冠巖石佛 Gatbawi|1.5|2.5
+daegu|桐華寺 Donghwasa|1|1.5
+daegu|藥令市與近代巷弄 Yangnyeongsi|1.5|2
+daegu|國立大邱博物館 Daegu National Museum|1|2
+daegu|伊世界與83塔 E-World|3|6
+daintree|戴恩樹探索中心 Daintree Discovery Centre|1.5|3
+daintree|苦難角海灘 Cape Tribulation Beach|0.75|2
+daintree|莫斯曼峽谷 Mossman Gorge|1.5|2.5
+daintree|亞歷山德拉山觀景台 Mount Alexandra Lookout|0.25|0.5
+daintree|杜布吉棧道 Dubuji Boardwalk|0.5|0.75
+dalian|星海廣場 Xinghai Square|0.5|1.5
+dalian|旅順日俄監獄舊址 Lüshun Russo-Japanese Prison|1|2
+dalian|旅順博物館 Lüshun Museum|1|1.5
+dalian|中山廣場 Zhongshan Square|0.25|0.5
+dalian|大連森林動物園 Dalian Forest Zoo|2.5|4
+dalian|老虎灘海洋公園 Tiger Beach Ocean Park|3|5
+dalian|俄羅斯風情街 Russian Street|0.5|1
+dalian|龍王塘櫻花園 Longwangtang Cherry Blossom Park|0.75|1.5
+dallas|六樓博物館 Sixth Floor Museum at Dealey Plaza|1.5|2
+dallas|沃斯堡牲畜圍欄區 Fort Worth Stockyards|1.5|3
+dallas|達拉斯植物園 Dallas Arboretum and Botanical Garden|2|3
+dallas|重逢塔觀景台 Reunion Tower|0.75|1
+dallas|裴洛自然科學博物館 Perot Museum of Nature and Science|2|3|https://www.perotmuseum.org/visit/hours/|www.perotmuseum.org
+dallas|達拉斯美術館 Dallas Museum of Art|1.5|2.5
+dallas|克萊德華倫公園 Klyde Warren Park|0.5|1
+dallas|納希爾雕塑中心 Nasher Sculpture Center|1|1.5
+dallas|金貝爾美術館 Kimbell Art Museum|1|2
+dallas|達拉斯世界水族館 Dallas World Aquarium|1.5|2.5
+danang|巴拿山金橋 Golden Bridge (Ba Na Hills)|3|6
+danang|會安日本橋 Japanese Covered Bridge|0.25|0.5
+danang|五行山 Marble Mountains|1.5|2.5
+danang|美山聖地 My Son Sanctuary|2|3
+danang|龍橋 Dragon Bridge|0.25|0.75
+danang|占婆雕刻博物館 Museum of Cham Sculpture|1||https://en.wikivoyage.org/wiki/Da_Nang|Da Nang – Wikivoyage
+danang|美溪海灘 My Khe Beach|1|3
+danang|靈應寺 Linh Ung Pagoda|0.75|1
+danang|海雲嶺 Hai Van Pass|0.5|1.5
+danang|會安記憶秀 Hoi An Memories Show|1.5|2.5
+danyang|島潭三峰 Dodamsambong|0.5|1
+danyang|萬千下天空步道 Mancheonha Skywalk|1|2
+danyang|古藪洞窟 Gosu Cave|0.75|1
+danyang|救仁寺 Guinsa|1.5|2
+danyang|溫達觀光地 Ondal Tourist Site|1|2
+danyang|多樂里水族館 Danuri Aquarium|1|1.5
+danyang|丹陽滑翔傘 Danyang Paragliding|1|1.5
+daocheng|沖古寺 Chonggu Monastery|0.5|0.75
+daocheng|珍珠海 Pearl Lake|1.5|2.5
+daocheng|洛絨牛場 Luorong Pasture|1|2
+daocheng|牛奶海與五色海 Milk Lake|5|7
+daocheng|稻城白塔 Daocheng White Pagoda|0.5|0.75
+daocheng|桑堆紅草地 Red Grassland|0.25|0.75
+daocheng|貢嘎郎吉嶺寺 Gongga Langjiling Monastery|0.5|1
+darwin|佛羅倫斯瀑布 Florence Falls|1|2.5
+darwin|旺吉瀑布 Wangi Falls|1|2.5
+darwin|敏迪爾海灘夕陽市集 Mindil Beach Sunset Market|1.5|2.5
+darwin|北領地博物館與美術館 Museum and Art Gallery of the Northern Territory|1.5|2
+darwin|磁性白蟻丘 Magnetic Termite Mounds|0.25|0.5
+darwin|鱷魚灣 Crocosaurus Cove|1|2
+darwin|二戰儲油隧道 WWII Oil Storage Tunnels|0.5|0.75
+darwin|北領地野生動物園 Territory Wildlife Park|3|4
+datong|雲岡石窟 Yungang Grottoes|2.5|4
+datong|懸空寺 Hanging Monastery|1|2
+datong|應縣木塔 Yingxian Wooden Pagoda|0.5|1
+datong|華嚴寺 Huayan Monastery|1|2
+datong|大同城牆 Datong City Walls|1|2
+datong|九龍壁 Nine Dragon Screen|0.25|0.5
+datong|恆山 Mount Heng|3|6
+dc|美國國會大廈 U.S. Capitol|1.5|3
+dc|國會圖書館 Library of Congress|1|2
+dc|國家藝廊 National Gallery of Art|2|4
+dc|國立自然史博物館 National Museum of Natural History|2|3.5
+dc|國立非裔美國人歷史文化博物館 National Museum of African American History and Culture|2|4
+dc|華盛頓紀念碑 Washington Monument|0.75|1.5
+dc|國家動物園 National Zoo|2|4
+dc|東方市場 Eastern Market|0.75|1.5
+dc|傑佛遜紀念堂 Jefferson Memorial|0.5|0.75
+dc|華盛頓國家座堂 Washington National Cathedral|1|2
+dc|敦巴頓橡樹園 Dumbarton Oaks|1|2
+dc|史密森尼國家航空航天博物館|2|4
+denver|丹佛美術館 Denver Art Museum|2|3
+denver|丹佛植物園 Denver Botanic Gardens|1.5|3
+denver|丹佛自然科學博物館 Denver Museum of Nature & Science|2|3.5
+denver|科羅拉多州議會大廈 Colorado State Capitol|1||https://content.leg.colorado.gov/capitol-tours|Capitol Tours – Colorado General Assembly|免費導覽
+denver|莫莉布朗故居博物館 Molly Brown House Museum|0.75||https://mollybrown.org/faq/|Frequently Asked Questions – Molly Brown House Museum
+denver|丹佛動物園 Denver Zoo|3|4
+denver|紅岩露天劇場 Red Rocks Amphitheatre|0.5|1.5
+denver|丹佛聯合車站 Union Station|0.5|1
+desmoines|愛荷華州議會大廈 Iowa State Capitol|1|2
+desmoines|帕帕約翰雕塑公園 Pappajohn Sculpture Park|0.5|1
+desmoines|市中心農夫市集 Downtown Farmers Market|1|2
+desmoines|狄蒙藝術中心 Des Moines Art Center|1|2
+desmoines|活歷史農場 Living History Farms|2.5|4
+desmoines|灰湖公園 Grays Lake Park|1|2
+desmoines|狄蒙植物園 Greater Des Moines Botanical Garden|1|2
+desmoines|愛荷華科學中心 Science Center of Iowa|2|3
+desmoines|布蘭克公園動物園 Blank Park Zoo|2|3
+desmoines|索爾茲伯里莊園 Salisbury House|1|1.5
+desmoines|冒險樂園 Adventureland|5|8
+detian|德天跨國瀑布 Detian Transnational Waterfall|3|4|https://travel.sina.cn/2026-07-01/detail-iniffyth6389173.d.html?vt=4|新浪文旅指南：德天跨國瀑布開放時間（2026-07-01）|日場；夜場約 2.5 小時
+detian|明仕田園 Mingshi Pastoral|1.5|3
+detian|通靈大峽谷 Tongling Gorge|2|3
+detian|鵝泉 Goose Spring|0.75|1.5
+detian|沙屯疊瀑 Shatun Waterfall|0.5|1
+detian|龍宮仙境 Longgong Cave|1|2
+detian|白頭葉猴生態園 Chongzuo Langur Park|2|3
+detroit|底特律美術館 Detroit Institute of Arts|2|4
+detroit|亨利福特博物館與綠野村 The Henry Ford and Greenfield Village|16||https://en.wikivoyage.org/wiki/Dearborn|Dearborn – Wikivoyage|博物館與綠野村各排一整天
+detroit|摩城唱片博物館 Motown Museum|1|1.5
+detroit|貝爾島公園 Belle Isle Park|2|4
+detroit|東部市場 Eastern Market|1|2
+detroit|守護者大樓 Guardian Building|0.25|0.5
+detroit|底特律河濱步道 Detroit International Riverfront|1|2
+detroit|密西根中央車站 Michigan Central Station|0.5|1
+detroit|費雪大樓 Fisher Building|0.25|0.75
+detroit|福斯劇院 Fox Theatre|2|3
+dordogne|拉斯科四號 Lascaux IV|2||https://www.dordogne-perigord-tourisme.fr/offres/lascaux-iv-centre-international-de-lart-parietal-montignac-lascaux-fr-2939246/|Dordogne-Périgord Tourisme: Lascaux IV
+dordogne|薩爾拉老城與市集 Sarlat, Marché couvert Sainte-Marie|1.5|3
+dordogne|卡斯泰爾諾城堡 Château de Castelnaud|1.5|2.5
+dordogne|馬凱薩克花園 Jardins de Marqueyssac|1.5|3
+dordogne|拉羅克加雅克 La Roque-Gageac|1|2
+dordogne|羅卡馬杜爾 Rocamadour|2|4
+dordogne|帕迪拉克溶洞 Gouffre de Padirac|1.5|2
+dover|空軍機動司令部博物館 Air Mobility Command Museum|1.5|2.5
+dover|亨洛本角州立公園 Cape Henlopen State Park|2|4
+dover|里霍博斯海灘 Rehoboth Beach|2|4
+dover|舊州議會廳 Old State House Museum|0.5|1
+dover|約翰狄金森莊園 John Dickinson Plantation|1|2
+dover|內穆爾莊園 Nemours Estate|2|3
+dover|哈格利博物館 Hagley Museum and Library|2|3|https://www.hagley.org/plan-your-visit|Plan Your Visit - Hagley Museum and Library
+dover|紐卡斯爾法院博物館 New Castle Court House Museum|0.5|1
+dover|威明頓西部鐵路 Wilmington and Western Railroad|1.5|2.5
+dresden|茲溫格宮 Zwinger|2|3
+dresden|巴斯泰岩橋 Bastei|1|2
+dresden|綠穹珍寶館 Grünes Gewölbe|1|2
+dresden|聖母教堂 Frauenkirche|0.5|1
+dresden|柯尼希施泰因要塞 Festung Königstein|2|4
+dresden|布呂爾平台 Brühlsche Terrasse|0.5|0.75
+dresden|皮爾尼茨宮 Schloss Pillnitz|1.5|2.5
+dresden|德國衛生博物館 Deutsches Hygiene-Museum|2|3|https://en.wikivoyage.org/wiki/Dresden|Dresden – Wikivoyage
+dubai|阿法迪歷史街區 Al Fahidi Historical Neighbourhood|1|2
+dubai|黃金市集 Dubai Gold Souk|0.75|1.5
+dubai|杜拜之框 Dubai Frame|1|1.5
+dubai|杜拜奇蹟花園 Dubai Miracle Garden|1.5|3
+dubai|環球村 Global Village|3|5
+dubai|朱美拉清真寺 Jumeirah Mosque|1|1.5
+dubai|棕櫚島觀景台 The View at The Palm|0.75|1.5
+dubai|杜拜碼頭 Dubai Marina|1|2
+dubai|杜拜室內滑雪場 Ski Dubai|2|3
+dubai|杜拜野生動物園 Dubai Safari Park|3|5
+dubai|聯邦博物館 Etihad Museum|1|2
+dublin|凱爾斯書與三一學院舊圖書館 Book of Kells, Old Library|1.5||https://www.visittrinity.ie/book-of-kells-experience/|Visit Trinity: Book of Kells Experience
+dublin|基爾曼罕監獄 Kilmainham Gaol|1.5|1.75|https://www.kilmainhamgaolmuseum.ie/faq/|Kilmainham Gaol Museum: FAQ|1 小時導覽加自由看展
+dublin|吉尼斯倉庫 Guinness Storehouse|1.5|2.5
+dublin|愛爾蘭國立考古博物館 National Museum of Ireland – Archaeology|1.5|2.5
+dublin|愛爾蘭國家美術館 National Gallery of Ireland|1.5|2.5
+dublin|都柏林動物園 Dublin Zoo|3|4
+dublin|霍斯 Howth|2||https://en.wikipedia.org/wiki/Howth|Wikipedia: Howth|海崖步道環線
+dublin|格倫達洛 Glendalough|2|3|https://en.wikipedia.org/wiki/Glendalough|Wikipedia: Glendalough|上湖出發的環線步道
+dubrovnik|瑟德山纜車 Dubrovnik Cable Car|1|2
+dubrovnik|班耶海灘 Banje Beach|1|3
+dubrovnik|總督宮 Knežev dvor|1|1.5
+dubrovnik|方濟各會修道院與古藥房 Franjevački samostan Male braće|0.5|1
+dubrovnik|戰爭攝影館 War Photo Limited|0.75|1.5
+dubrovnik|紅色歷史博物館 Red History Museum|1|1.5
+dunedin|皇家信天翁中心 Royal Albatross Centre|1|1.5|https://albatross.org.nz/tours/|Royal Albatross Centre – Tours|導覽，依路線不同
+dunedin|拉納克城堡 Larnach Castle|1.5|3
+dunedin|隧道海灘 Tunnel Beach|1|2
+dunedin|但尼丁火車站 Dunedin Railway Station|0.5|0.75
+dunedin|奧塔哥博物館 Tūhura Otago Museum|1.5|3
+dunedin|托伊圖奧塔哥移民博物館 Toitū Otago Settlers Museum|1|2
+dunedin|鮑德溫街 Baldwin Street|0.25|0.5
+dunedin|但尼丁植物園 Dunedin Botanic Garden|1|3
+dunhuang|莫高窟 Mogao Caves|2||https://en.wikivoyage.org/wiki/Dunhuang|Dunhuang – Wikivoyage|講解員帶的洞窟導覽
+dunhuang|鳴沙山月牙泉 Singing Sand Dunes & Crescent Lake|2|4
+dunhuang|敦煌夜市 Dunhuang (Shazhou) Night Market|1|2
+dunhuang|玉門關 Yumen Pass|2|3
+dunhuang|陽關 Yang Pass|1|2
+dunhuang|西千佛洞 Western Thousand Buddha Caves|1|1.5
+dunhuang|又見敦煌 Encore Dunhuang|1.5|2
+dunhuang|敦煌古城 Dunhuang Film City|1|1.5
+dunhuang|敦煌胡楊林 Huyang Poplar Forest|0.5|1
+dunhuang|白馬塔 White Horse Pagoda|0.25|0.5
+dunhuang|反彈琵琶像 Pipa Player Statue|0.25|0.5
+edinburgh|亞瑟王座 Arthur's Seat|1.5|2.5
+edinburgh|皇家遊艇不列顛尼亞號 Royal Yacht Britannia|2||https://www.royalyachtbritannia.co.uk/visit/faq/|FAQ's – The Royal Yacht Britannia
+edinburgh|蘇格蘭國立博物館 National Museum of Scotland|2|3
+edinburgh|史特靈城堡 Stirling Castle|2|3
+edinburgh|卡爾頓山 Calton Hill|0.5|1
+edinburgh|荷里路德宮 Palace of Holyroodhouse|1|2
+edinburgh|愛丁堡動物園 Edinburgh Zoo|3|4
+engadin|伯連納山口與白湖 Lago Bianco|0.5|1
+engadin|迪亞沃勒扎觀景台 Diavolezza|1|2
+engadin|莫特拉奇冰川步道 Morteratsch|2|3
+engadin|木托木拉山 Muottas Muragl|1|2
+engadin|塞甘蒂尼美術館 Segantini Museum|0.5|1
+engadin|雪倫烏斯利步道 Schellen-Ursli-Weg|0.75|1.5
+engadin|席爾瓦普拉納湖 Silvaplanersee|0.5|1.5
+ensenada|布法多拉噴水洞 La Bufadora|1|2
+ensenada|塞托酒莊 L.A. Cetto|1|2|https://en.wikivoyage.org/wiki/Valle_de_Guadalupe|Valle de Guadalupe – Wikivoyage|導覽與試飲各約 1 小時
+ensenada|夏尼克酒莊 Monte Xanic|1|1.5
+ensenada|葡萄與葡萄酒博物館 Museo de la Vid y el Vino|1|1.5
+ensenada|維納卡瓦酒莊 Vena Cava|1|1.5
+ensenada|蝸牛科學博物館 Caracol Museo de Ciencias|1.5|2.5
+ensenada|黑市海鮮市場 Mercado Negro|0.5|1
+ensenada|卡羅迪亞酒莊 Finca La Carrodilla|1|1.5
+ensenada|俄羅斯移民社區博物館 Museo Comunitario Ruso|0.5|1
+enshi|七星寨 Qixingzhai|3|5
+enshi|雲龍地縫 Yunlong Ground Fissure|1.5|2.5
+enshi|騰龍洞 Tenglong Cave|2|3
+enshi|恩施土司城 Enshi Tusi City|1.5|2.5
+enshi|梭布埡石林 Suobuya Stone Forest|2|3
+enshi|女兒城 Daughter Town|1|2
+enshi|獅子關 Shiziguan|2|3
+esperance|幸運灣 Lucky Bay|1|3
+esperance|法國人峰 Frenchman Peak (Mandooboornup)|1.5|3
+esperance|地獄火灣 Hellfire Bay|1|2
+esperance|西斯爾灣 Thistle Cove|0.5|1
+esperance|觀測角觀景台 Observatory Point|0.25|0.5
+esperance|暮光灘 Twilight Beach|1|2
+esperance|歷史村 Historic Museum Village|0.5|1
+etna|埃特納纜車 Funivia dell'Etna|2|4
+etna|西爾維斯特里火山口 Crateri Silvestri|0.5||https://www.earthtrekkers.com/mount-etna/|Earth Trekkers: How to Visit Mount Etna in 2027|繞下方火山口一圈
+etna|陶爾米納古劇場 Teatro Antico|1|1.5
+etna|美麗島 Isola Bella|1|2.5
+etna|阿爾坎塔拉峽谷 Gole dell'Alcantara|1|2
+etna|卡塔尼亞魚市場 La Pescheria|0.5|1
+etna|敘拉古尼亞波利斯考古公園 Neapolis|1.5|2.5
+fanjingshan|紅雲金頂 Red Clouds Golden Summit|1.5|2.5
+fanjingshan|老金頂與蘑菇石 Mushroom Rock|1|2
+fanjingshan|寨沙侗寨 Zhaisha Dong Village|0.75|1.5
+fanjingshan|雲舍村 Yunshe Village|1|2
+fanjingshan|寨英古鎮 Zhaiying Ancient Town|1.5|2.5
+fanjingshan|苗王城 Miaowang City|1.5|2.5
+fenghuang|沱江與虹橋 Hong Bridge|1|2
+fenghuang|沈從文故居 Former Home of Shen Congwen|0.5|1
+fenghuang|東門城樓 East Gate Tower|0.25|0.75
+fenghuang|南方長城 Southern Great Wall|1|2
+fenghuang|黃絲橋古城 Huangsiqiao|0.5|1
+fenghuang|矮寨大橋 Aizhai Bridge|1|2
+fenghuang|乾州古城 Qianzhou|1|2
+flag|羅威爾天文台 Lowell Observatory|2||https://lowell.edu/visit/plan-your-visit/visit-faqs/|Visit FAQs – Lowell Observatory
+flag|胡桃峽谷國家紀念區 Walnut Canyon National Monument|1|2
+flag|日落火山口國家紀念區 Sunset Crater Volcano National Monument|1|1.5
+flag|烏帕特基國家紀念區 Wupatki National Monument|1|2
+flag|北亞利桑那博物館 Museum of Northern Arizona|1|2
+flag|亞利桑那雪碗滑雪場 Arizona Snowbowl|2|5
+flag|里奧丹宅邸州立歷史公園 Riordan Mansion State Historic Park|1||https://azstateparks.com/riordan-mansion/things-to-do/tour|Riordan Mansion Tours – Arizona State Parks|宅邸導覽
+flag|弗拉格斯塔夫植物園 The Arboretum at Flagstaff|1|2
+flag|弗拉格斯塔夫極限樹冠冒險 Flagstaff Extreme Adventure Course|2|3
+flinders|萬加拉觀景台 Wangara Lookout|3||https://en.wikivoyage.org/wiki/Ikara-Flinders_Ranges_National_Park|Ikara-Flinders Ranges National Park – Wikivoyage|7 公里來回健行
+flinders|剃刀背觀景台 Razorback Lookout|0.25|0.5
+flinders|布拉奇納峽谷地質路線 Brachina Gorge Geological Trail|2|3
+flinders|阿卡魯岩畫 Arkaroo Rock|1|1.5
+flinders|斯托克斯山觀景台 Stokes Hill Lookout|0.25|0.5
+flinders|老威爾佩納牧場 Old Wilpena Station|0.5|1
+flinders|聖峽谷 Sacred Canyon (Yura Mulka)|1|2
+florence|聖母百花大教堂 Cattedrale di Santa Maria del Fiore|1.5|2.5
+florence|學院美術館 Galleria dell’Accademia|1|2
+florence|佛羅倫斯中央市場 Mercato Centrale|0.75|1.5
+florence|波波里花園 Giardino di Boboli|1.5|2.5
+florence|聖米尼亞托大殿 San Miniato al Monte|0.5|1
+florence|比薩斜塔 Torre di Pisa|1|2
+florence|錫耶納主教座堂 Duomo di Siena|1|2
+florence|聖馬可修道院博物館 Museo di San Marco|1|1.5
+franzjosef|冰河谷觀景步道 Franz Josef Glacier Walk|1|1.5
+franzjosef|羅伯茲角步道 Roberts Point Track|5|6
+franzjosef|馬瑟森湖 Lake Matheson|1.5|2
+franzjosef|福克斯冰河南岸步道 Fox Glacier South Side Walkway|1|2
+franzjosef|塔塔雷水道隧道 Tatare Tunnels Walk|1|1.5
+franzjosef|吉列斯比海灘 Gillespies Beach|1|2
+franzjosef|霍基蒂卡峽谷 Hokitika Gorge|0.5|1.5
+fredericton|國王碼頭歷史村 Kings Landing|3|4|https://kingslanding.nb.ca/plan-your-visit|Plan Your Visit – Kings Landing
+fredericton|駐軍歷史區 Historic Garrison District|1|2
+fredericton|比弗布魯克美術館 Beaverbrook Art Gallery|1|2
+fredericton|基督堂座堂 Christ Church Cathedral|0.5|1
+fredericton|比爾索普步行橋 Bill Thorpe Walking Bridge|0.5|1
+fredericton|新伯倫瑞克省議會 Legislative Assembly of New Brunswick|0.5|1
+fredericton|舊總督府 Old Government House|0.5|1
+fredericton|東部科學館 Science East|1.5|2.5
+freycinet|圖爾維爾角 Cape Tourville|0.5|0.75
+freycinet|友善海灘 Friendly Beaches|1|2
+freycinet|蜜月灣 Honeymoon Bay|0.5|1.5
+freycinet|沉睡灣 Sleepy Bay|0.5|1
+freycinet|哈澤德海灘 Hazards Beach|4|5
+freycinet|莫爾廷潟湖 Moulting Lagoon|0.25|0.5
+freycinet|東岸自然世界 East Coast Natureworld|1.5|2.5
+fukuoka|能古島 Nokonoshima|3|5
+fukuoka|中洲屋台 Nakasu Yatai|1|2
+fukuoka|海之中道海洋世界 Marine World Uminonakamichi|2|3.5
+fukuoka|櫛田神社 Kushida Shrine|0.5|1
+fukuoka|柳川遊船 Yanagawa River Cruise|0.75|1
+fukuoka|門司港懷舊區 Mojiko Retro|2|3
+fukuoka|櫻井二見浦 Sakurai Futamigaura|0.5|0.75
+fukuoka|吉野里歷史公園 Yoshinogari Historical Park|2|3
+fukuoka|福岡城跡 Fukuoka Castle Ruins|0.75|1.5
+fukuoka|小倉城 Kokura Castle|1|1.5
+fukuoka|河內藤園 Kawachi Wisteria Garden|0.5||https://watabi.org/articles/kawachi-fujien-2027|Watabi：河內藤園2027|繞一圈，拍照另計
+fukuoka|平尾臺 Hiraodai|1.5|3
+fukuoka|皿倉山 Mount Sarakura|1|2
+fukuoka|唐津城 Karatsu Castle|1|1.5
+fukuoka|東長寺 Tocho-ji Temple|0.5|0.75
+fukuoka|福岡亞洲美術館 Fukuoka Asian Art Museum|1|1.5
+fukuoka|南藏院釋迦涅槃像 Nanzoin Reclining Buddha|0.5|1
+furano|富田農場 Farm Tomita|1|2
+furano|白金青池 Shirogane Blue Pond|0.5|0.75
+furano|四季彩之丘 Shikisai-no-oka|1|2
+furano|白鬚瀑布 Shirahige Falls|0.25|0.5
+furano|旭山動物園 Asahiyama Zoo|2|3.5
+furano|北西之丘展望公園 Hokusei-no-oka|0.25|0.5
+furano|富良野起司工房 Furano Cheese Factory|0.5|1
+fuzhou|三坊七巷 Three Lanes and Seven Alleys|2|3
+fuzhou|福道 Fudao Forest Trail|1|2
+fuzhou|華林寺 Hualin Temple|0.5|1
+fuzhou|上下杭 Shangxiahang|1|2
+fuzhou|鼓山與湧泉寺 Gushan|4|5|https://www.eastchinatrip.com/zh-hant/gushan-mountain-fuzhou-travel-guide/|福州鼓山旅遊攻略，East China Trip
+fuzhou|林則徐紀念館 Lin Zexu Memorial|0.75|1.5
+fuzhou|福州西湖公園 West Lake Park|1|2
+fuzhou|煙台山 Yantai Hill|1|2
+gangneung|烏竹軒 Ojukheon|1|1.5
+gangneung|鏡浦台與鏡浦湖 Gyeongpodae|0.5|1
+gangneung|安木海邊咖啡街 Anmok Coffee Street|1|2
+gangneung|獻花路 Heonhwa Road|0.5|1
+gangneung|船橋莊 Seongyojang|1|1.5
+gangneung|哈斯拉藝術世界 Haslla Art World|1.5|2.5
+gangneung|大關嶺羊群牧場 Daegwallyeong Sheep Ranch|1|2
+gangneung|秋岩燭台岩 Chuam Candle Rock|0.5|1
+gdansk|馬爾堡城堡 Zamek w Malborku|3.5|3.5|https://en.wikivoyage.org/wiki/Malbork|Malbork – Wikivoyage|跟語音導覽走完，最長
+gdansk|主城市政廳 Ratusz Głównego Miasta|0.75|1.5
+gdansk|阿圖斯宮 Dwór Artusa|0.5|1
+gdansk|第二次世界大戰博物館 Muzeum II Wojny Światowej|2.5|4
+gdansk|歐洲團結中心 Europejskie Centrum Solidarności|2|3
+gdansk|奧利瓦主教座堂 Katedra Oliwska|0.5|1
+gdansk|西盤半島 Westerplatte|1|2
+gdansk|索波特木棧碼頭 Molo w Sopocie|1|2
+geiranger|峽灣遊船 Geirangerfjord|1|2
+geiranger|達爾斯尼巴觀景台 Dalsnibba Skywalk|0.5|1
+geiranger|老鷹之路觀景台 Ørnesvingen|0.25|0.5
+geiranger|弗萊達爾懸崖 Flydalsjuvet|0.25|0.5
+geiranger|精靈之路 Trollstigen|0.5|1.5
+geiranger|挪威峽灣中心 Norsk Fjordsenter|1|1.5
+geiranger|奧勒松阿克斯拉山 Mt Aksla|0.5|1
+geneva|大噴泉 Jet d'Eau|0.25|0.5
+geneva|西庸城堡 Château de Chillon|1|2|https://www.chillon.ch/en/|西庸城堡 Château de Chillon
+geneva|萬國宮 Palais des Nations|1||https://www.ungeneva.org/en/visit|UN Geneva: visit|導覽；安檢另抓 30 分鐘
+geneva|聖彼得大教堂 Cathédrale St-Pierre|0.75|1.5
+geneva|拉沃梯田葡萄園 Lavaux|2|4
+geneva|歐洲核子研究中心科學之門 CERN Science Gateway|2|3
+geneva|薩萊夫山纜車 Téléphérique du Salève|1.5|3
+geneva|紅十字與紅新月博物館 Musée de la Croix-Rouge|1.5|2
+giantscauseway|巨人堤道石柱 Giant's Causeway stones|1|2
+giantscauseway|卡里克空中繩橋 Carrick-a-Rede Rope Bridge|1.5||https://www.nationaltrust.org.uk/visit/northern-ireland/carrick-a-rede/booking-your-visit-to-cross-the-bridge|National Trust: Booking your visit to cross the Carrick-a-Rede bridge
+giantscauseway|鄧路斯城堡 Dunluce Castle|0.5|1
+giantscauseway|白園灣 White Park Bay|1|2
+giantscauseway|黑暗樹籬 The Dark Hedges|0.25|0.5
+giantscauseway|巨人堤道布什米爾斯鐵路 Giant's Causeway and Bushmills Railway|0.75|1
+giantscauseway|老布什米爾酒廠 Old Bushmills Distillery|1|1.5
+ginzan|銀山溫泉街 Ginzan Onsen|1|2
+ginzan|白銀瀑布與銀礦遺跡 Shirogane Falls|0.5|1
+ginzan|藏王纜車與樹冰 Zao Ropeway|1.5|3
+ginzan|藏王御釜 Okama Crater|0.5|1
+ginzan|藏王溫泉大露天風呂 Zao Onsen Dairotemburo|1|1.5
+ginzan|文翔館 Bunshokan|1|1.5
+glencoe|格倫科遊客中心 Glencoe Visitor Centre|0.5|1
+glencoe|布阿查勒山 Buachaille Etive Mòr|0.25|0.5
+glencoe|格倫芬南高架橋 Glenfinnan Viaduct|1|2
+glencoe|尼維斯山區纜車 Nevis Range Mountain Gondola|1.5|3
+glencoe|斯迪爾瀑布 Steall Waterfall|1.5|2.5
+glencoe|格倫科小湖 Glencoe Lochan|0.75|1.5
+glencoe|西高地博物館 West Highland Museum|0.75|1.5
+goldcoast|天際點觀景台 SkyPoint Observation Deck|1|1.5
+goldcoast|可倫賓野生動物保護區 Currumbin Wildlife Sanctuary|3|5
+goldcoast|華納兄弟電影世界 Warner Bros. Movie World|5|8
+goldcoast|拜倫角 Cape Byron|1.5|2.5
+goldcoast|伯利岬國家公園 Burleigh Head National Park|1|2
+goldcoast|伯利海灘 Burleigh Beach|1|3
+goldcoast|海洋世界 Sea World|5|8
+goldcoast|危險角 Point Danger|0.25|0.5
+goldcoast|芬格爾岬 Fingal Head|0.5|1.5
+grampians|尖峰觀景台步道 The Pinnacle Walk|1.5|2|https://www.parks.vic.gov.au/places-to-see/parks/grampians-national-park/attractions/central-grampians/things-to-do/the-pinnacle-walks|Parks Victoria: The Pinnacle walks|從 Sundial 出發來回
+grampians|博羅卡觀景台 Boroka Lookout|0.25|0.5
+grampians|里德觀景台與陽台岩 Reeds Lookout & The Balconies|0.75|1.5
+grampians|維納斯浴池 Venus Baths|1|1.5
+grampians|麥肯齊瀑布 MacKenzie Falls|1|2
+grampians|霍爾斯加普動物園 Halls Gap Zoo|1.5|2.5
+grossglockner|法蘭茲約瑟夫高地 Kaiser-Franz-Josefs-Höhe|1.5|3
+grossglockner|雪絨花峰觀景台 Edelweißspitze|0.5|0.75
+grossglockner|克里姆爾瀑布 Krimmler Wasserfälle|1.25||https://www.austria.info/de-at/locations/krimmler-wasserfaelle/|Austria.info: Krimmler Wasserfälle|走到最上段瀑布，單程
+grossglockner|海利根布魯特朝聖教堂 Heiligenblut|0.5|0.75
+grossglockner|基茨斯泰因峰 Kitzsteinhorn|2|5
+grossglockner|阿普里亞赫水磨坊 Apriacher Stockmühlen|0.5|1
+grossglockner|布魯克城堡 Schloss Bruck|1|1.5
+guadalajara|卡瓦尼亞斯博物館 Museo Cabañas|1|2
+guadalajara|瓜達拉哈拉主教座堂 Catedral de Guadalajara|0.5|1
+guadalajara|哈利斯科州政府宮 Palacio de Gobierno|0.5|1
+guadalajara|庫爾沃酒廠 Mundo Cuervo, Tequila|1|1.5|https://www.tequilasource.com/blog/mundo-cuervo-tours.html|Mundo Cuervo tours – TequilaSource|導覽；含品飲約 1.5 小時
+guadalajara|圓形金字塔遺址 Guachimontones|1.5|2.5
+guadalajara|特拉克帕克陶瓷博物館 Museo Regional de la Cerámica|0.75|1.5
+guadalajara|薩波潘聖母聖殿 Basílica de Zapopan|0.5|1
+guadalajara|贖罪聖殿 Templo Expiatorio|0.5|0.75
+guadalajara|瓜達拉哈拉動物園 Zoológico Guadalajara|3|5
+guadalajara|科洛莫斯森林 Bosque Los Colomos|1|2
+guanajuato|皮皮拉紀念像 El Pípila|0.5|1
+guanajuato|木乃伊博物館 Museo de las Momias|0.75|1.5
+guanajuato|格拉納迪塔斯穀倉 Alhóndiga de Granaditas|1|1.5
+guanajuato|華雷斯劇院 Teatro Juárez|0.5|1
+guanajuato|伊達爾戈市場 Mercado Hidalgo|0.5|1
+guanajuato|親吻巷 Callejón del Beso|0.25|0.5
+guanajuato|聯合花園 Jardín de la Unión|0.5|1
+guanajuato|聖卡耶塔諾教堂 Templo de San Cayetano|0.5|0.75
+guanajuato|里維拉故居博物館 Museo Casa Diego Rivera|0.75|1.5
+guanajuato|奧利亞水壩 Presa de la Olla|0.75|1.5
+guangzhou|陳家祠 Chen Clan Ancestral Hall|1|2
+guangzhou|廣州塔 Canton Tower|1.5|2.5
+guangzhou|南越王博物院王墓展區 Nanyue King Mausoleum Museum|1|2
+guangzhou|沙面 Shamian Island|1|2
+guangzhou|越秀公園 Yuexiu Park|1.5|3
+guangzhou|石室聖心大教堂 Sacred Heart Cathedral|0.5|0.75
+guangzhou|白雲山 Baiyun Mountain|2|4
+guangzhou|長隆國際大馬戲 Chimelong International Circus|1.5|2
+guilin|灕江楊堤至興坪 Li River, Yangdi to Xingping|1.5|3
+guilin|龍脊梯田 Longji Rice Terraces|2||https://en.wikivoyage.org/wiki/Longsheng|Longsheng – Wikivoyage|平安寨走到觀景點
+guilin|遇龍河 Yulong River|1.5|3
+guilin|象鼻山 Elephant Trunk Hill|0.5|1
+guilin|獨秀峰與靖江王城 Solitary Beauty Peak & Jingjiang Princes’ City|1.5|2.5
+guilin|蘆笛岩 Reed Flute Cave|1|1.5
+guilin|陽朔西街 West Street, Yangshuo|1|2
+guilin|堯山 Yaoshan Hill|1.5|2.5
+guilin|大圩古鎮 Daxu Ancient Town|1|2
+guilin|日月雙塔 Sun and Moon Pagodas|0.5|0.75
+guilin|七星公園 Seven Star Park|1.5|3
+gwangju|國立亞洲文化殿堂 Asia Culture Center|1.5|3
+gwangju|5·18 民主化運動紀錄館 May 18 Archives|1|2
+gwangju|竹綠苑 Juknokwon|1|2
+gwangju|無等山國家公園 Mudeungsan|3|6
+gwangju|瀟灑園 Soswaewon|0.75|1.5
+gwangju|國立光州博物館 Gwangju National Museum|1.5|2.5
+gwangju|良洞市場 Yangdong Market|0.75|1.5
+gyeongju|佛國寺 Bulguksa|1.5|2
+gyeongju|石窟庵 Seokguram Grotto|0.75|1.5
+gyeongju|大陵苑與天馬塚 Daereungwon Tomb Complex|1|1.5
+gyeongju|東宮與月池 Donggung Palace & Wolji Pond|0.75|1
+gyeongju|國立慶州博物館 Gyeongju National Museum|1.5|2.5
+gyeongju|皇理團路 Hwangnidan-gil|1|2
+gyeongju|瞻星臺 Cheomseongdae|0.25|0.5
+gyeongju|月精橋與校村 Woljeonggyo Bridge & Gyochon Village|1|1.5
+gyeongju|良洞村 Yangdong Folk Village|2||https://www.telltrip.com/domestic-travel/gyeongju-yangdong-village-unesco-heritage/|Tell Trip：경주 양동마을|跟解說員導覽
+gyeongju|文武大王陵 Underwater Tomb of King Munmu|0.25|0.5
+gyeongju|南山三陵谷 Samneung Valley, Namsan|2|4
+gyeongju|慶州世界 Gyeongju World|4|8
+gyeongju|普門湖 Bomunho Lake|1|2
+haikou|騎樓老街 Qilou Old Street|1|2
+haikou|火山口公園 Haikou Volcano Geopark|1.5|2.5
+haikou|海南省博物館 Hainan Museum|1.5|2.5
+haikou|東寨港紅樹林 Dongzhaigang Mangroves|1||https://en.wikivoyage.org/wiki/Haikou|Haikou – Wikivoyage|坐船遊紅樹林
+haikou|五公祠 Five Officials Temple|0.75|1
+haikou|雲洞圖書館 Cloudscape Library|0.5|1
+haikou|海南科技館 Hainan Science Museum|2|3
+haikou|假日海灘 Holiday Beach|1|2
+hakodate|函館山 Mount Hakodate|1|2
+hakodate|五稜郭塔 Goryokaku Tower|0.75|1.5
+hakodate|五稜郭與箱館奉行所 Fort Goryokaku|1|1.5
+hakodate|函館朝市 Hakodate Morning Market|0.75|1.5
+hakodate|元町 Motomachi|1.5|2.5
+hakodate|金森紅磚倉庫 Kanemori Red Brick Warehouses|1|1.5
+hakodate|青函連絡船紀念館摩周丸 Mashu-maru|0.75|1.5
+hakodate|大沼國定公園 Onuma Park|1.5|3
+halifax|佩姬灣燈塔 Peggy's Cove Lighthouse|1|2
+halifax|哈利法克斯城堡 Halifax Citadel|1.5|2.5
+halifax|大西洋海事博物館 Maritime Museum of the Atlantic|2|3|https://audiala.com/en/canada/halifax/maritime-museum-of-the-atlantic|Maritime Museum of the Atlantic – Audiala
+halifax|21號碼頭移民博物館 Pier 21|1.5||https://en.wikivoyage.org/wiki/Halifax|Halifax – Wikivoyage|含 30 分鐘影片
+halifax|哈利法克斯海濱步道 Halifax Waterfront|1|2
+halifax|哈利法克斯公共花園 Halifax Public Gardens|0.5|1
+halifax|普萊曾特角公園 Point Pleasant Park|1|2
+halifax|探索中心 Discovery Centre|1.5|2.5
+halifax|哈利法克斯中央圖書館 Halifax Central Library|0.5|1
+halifax|約克堡壘 York Redoubt|1|1.5
+hamburg|微縮景觀世界 Miniatur Wunderland|3|4
+hamburg|易北愛樂廳 Elbphilharmonie|0.5|1
+hamburg|倉庫城 Speicherstadt|1|2
+hamburg|易北河舊隧道 Alter Elbtunnel|0.5|1
+hamburg|聖米迦勒教堂 St. Michaelis|0.5|1
+hamburg|植物與花卉公園 Planten un Blomen|1|2
+hamburg|聖保利棧橋 Landungsbrücken|0.5|1
+hamburg|哈根貝克動物園 Tierpark Hagenbeck|3|5
+hangzhou|烏鎮西柵 Wuzhen Western Quarter|3|5
+hangzhou|西溪國家濕地公園 Xixi National Wetlands Park|2|4
+hangzhou|六和塔 Liuhe Pagoda|0.75|1.5
+hangzhou|良渚博物院 Liangzhu Museum|1|2|https://airial.travel/attractions/china/hangzhou/liangzhu-museum-6siSozxJ|Liangzhu Museum
+hangzhou|胡雪岩故居 Former Residence of Hu Xueyan|1|1.5
+hangzhou|西湖遊船與三潭印月 West Lake Boat & Three Pools|1.5|2.5
+hangzhou|龍井村與九溪 Longjing Village & Nine Creeks|2|3|https://hangzhou-hiking-guide.pages.dev/trails/longjing-to-nine-creeks/|Longjing to Nine Creeks Hike|龍井走到九溪的步道
+hangzhou|拱宸橋與橋西街區 Gongchen Bridge & Qiaoxi Quarter|1.5|3
+hangzhou|浙江省博物館之江館 Zhejiang Provincial Museum, Zhijiang|2|3
+hangzhou|吳山與河坊街 Wushan Hill & Hefang Street|1.5|3
+hangzhou|郭莊 Guo’s Villa|0.5|1
+hangzhou|淨慈寺 Jingci Temple|0.5|1
+hangzhou|胡慶餘堂中藥博物館 Huqingyutang Chinese Medicine Museum|0.75|1.5
+hangzhou|杭州植物園 Hangzhou Botanical Garden|1.5|2.5
+hangzhou|南潯古鎮小蓮莊 Nanxun & Little Lotus Garden|2|4
+harbin|冰雪大世界 Harbin Ice and Snow World|3|4
+harbin|聖索菲亞教堂 St. Sophia Cathedral|0.5|1
+harbin|中央大街 Zhongyang Street|1|2
+harbin|七三一部隊罪證陳列館 Unit 731 Museum|2|3
+harbin|東北虎林園 Siberian Tiger Park|1||https://en.wikivoyage.org/wiki/Harbin|Harbin – Wikivoyage|坐園區巴士看虎
+harbin|濱洲鐵路橋 Old Songhua River Railway Bridge|0.5|1
+harbin|太陽島 Sun Island|1.5|3
+harbin|猶太新會堂 Harbin Jewish New Synagogue|0.5|1
+hartford|馬克吐溫故居 Mark Twain House & Museum|1.5|2
+hartford|神祕港海事博物館 Mystic Seaport Museum|3|5
+hartford|吉列城堡州立公園 Gillette Castle State Park|1||https://ctparks.com/parks/gillette-castle-state-park|Gillette Castle State Park – Connecticut State Parks and Forests|城堡內部自助參觀
+hartford|神祕港水族館 Mystic Aquarium|2|3.5
+hartford|耶魯皮博迪自然史博物館 Yale Peabody Museum|1.5|3
+hartford|拜內克古籍善本圖書館 Beinecke Rare Book & Manuscript Library|0.5|1
+hartford|沃茲沃斯藝術博物館 Wadsworth Atheneum|1.5|3
+hartford|康乃狄克科學中心 Connecticut Science Center|2|3.5
+hartford|布什內爾公園 Bushnell Park|0.5|1
+hcmc|戰爭遺跡博物館 War Remnants Museum|1.5|2.5
+hcmc|獨立宮 Independence Palace|1|2
+hcmc|濱城市場 Ben Thanh Market|0.75|1.5
+hcmc|古芝地道 Cu Chi Tunnels|2|3|https://mekongsmile.com/cu-chi-tunnels/|Cu Chi Tunnels Guide: Ben Dinh vs Ben Duoc
+hcmc|西貢歌劇院 Saigon Opera House|1|1.5
+hcmc|玉皇殿 Jade Emperor Pagoda|0.5|0.75
+hcmc|穗城會館天后廟 Thien Hau Pagoda|0.5|0.75
+hcmc|越南歷史博物館 Museum of Vietnamese History|1|2
+hcmc|地標塔81觀景台 Landmark 81 SkyView|1|1.5
+helena|蒙大拿州議會大廈 Montana State Capitol|0.75|1.5
+helena|蒙大拿遺產中心 Montana Heritage Center|1.5|3
+helena|山之門遊船 Gates of the Mountains|1.5|2
+helena|聖海倫娜主教座堂 Cathedral of St. Helena|0.5|1
+helena|李德小巷 Reeder's Alley|0.25|0.75
+helena|海倫娜山 Mount Helena City Park|2|4
+helena|大北方旋轉木馬 Great Northern Carousel|0.5|1
+helena|探索工坊兒童科學館 ExplorationWorks|1.5|2.5
+helsinki|赫爾辛基大教堂 Helsingin tuomiokirkko|0.5|0.75
+helsinki|芬蘭堡 Suomenlinna|3|5
+helsinki|岩石教堂 Temppeliaukion kirkko|0.5|0.75
+helsinki|頌歌中央圖書館 Oodi|0.75|1.5
+helsinki|老市場大廳 Vanha kauppahalli|0.5|1
+helsinki|雅典娜美術館 Ateneum|1.5|2.5
+helsinki|努克西奧國家公園 Nuuksio|2|4
+helsinki|林納馬基遊樂園 Linnanmäki|3|6
+himeji|姬路城 Himeji Castle|2|3
+himeji|好古園 Koko-en Garden|0.75|1.5
+himeji|書寫山圓教寺 Engyo-ji|2.5|4
+himeji|姬路中央公園 Himeji Central Park|4|7
+himeji|神戶港塔 Kobe Port Tower|0.75|1.5
+himeji|北野異人館 Kitano Ijinkan|1.5|3
+himeji|白鶴酒造資料館 Hakutsuru Sake Museum|0.75|1
+himeji|明石海峽大橋舞子海上步道 Akashi Kaikyo Bridge|0.5|1
+hiraizumi|中尊寺金色堂 Chuson-ji Konjikido|1.5|2.5
+hiraizumi|毛越寺淨土庭園 Motsu-ji|0.75|1.5
+hiraizumi|達谷窟毘沙門堂 Takkoku-no-Iwaya|0.5|0.75
+hiraizumi|嚴美溪 Genbikei Gorge|0.75|1
+hiraizumi|猊鼻溪遊船 Geibikei Gorge Boat|1.5||https://en.wikivoyage.org/wiki/Ichinoseki|Ichinoseki – Wikivoyage|來回遊船
+hiraizumi|平泉文化遺產中心 Hiraizumi Cultural Heritage Center|0.5|1
+hiraizumi|歷史公園江刺藤原之鄉 Esashi-Fujiwara Heritage Park|1.5|3
+hirosaki|弘前城與弘前公園 Hirosaki Castle|2||https://www.hirosaki-kanko.or.jp/edit.html?id=cat02_spring_sakura|弘前櫻花祭 2027年會期與收費|繞公園一圈
+hirosaki|津輕藩睡魔村 Tsugaru-han Neputa Village|1|1.5
+hirosaki|仲町武家屋敷 Nakacho Samurai District|0.5|1
+hirosaki|弘前磚倉庫美術館 Hirosaki Museum of Contemporary Art|1|1.5
+hirosaki|藤田紀念庭園 Fujita Memorial Garden|0.5|1
+hirosaki|岩木山神社 Iwakiyama Shrine|0.5|1
+hirosaki|岩木山與天際線公路 Mount Iwaki|1.5|3
+hirosaki|暗門瀑布 Anmon Falls|2|3
+hiroshima|原爆圓頂館 A-Bomb Dome|0.25|0.5
+hiroshima|廣島和平紀念資料館 Hiroshima Peace Memorial Museum|1.5|2.5
+hiroshima|嚴島神社 Itsukushima Shrine|0.75|1.5
+hiroshima|彌山 Mt. Misen|2|3.5
+hiroshima|大和博物館 Yamato Museum|1.5|2.5
+hiroshima|錦帶橋 Kintaikyo Bridge|0.75|1.5
+hiroshima|馬自達博物館 Mazda Museum|1.5||https://en.wikivoyage.org/wiki/Hiroshima|Hiroshima – Wikivoyage|導覽
+hiroshima|縮景園 Shukkeien Garden|0.75|1.5
+hiroshima|大久野島（兔島） Okunoshima|2|4
+hiroshima|大聖院 Daisho-in|0.75|1
+hiroshima|千疊閣 Senjokaku|0.25|0.5
+hiroshima|三瀧寺 Mitaki-dera|0.75|1.5
+hobart|威靈頓山 kunanyi / Mount Wellington|1|2
+hobart|新舊藝術博物館 Museum of Old and New Art (MONA)|3|5
+hobart|亞瑟港歷史遺址 Port Arthur Historic Site|3|6
+hobart|薩拉曼卡廣場 Salamanca Place|1|2
+hobart|菲欣納國家公園與酒杯灣 Freycinet National Park (Wineglass Bay)|1.5|3
+hobart|博諾龍野生動物保護區 Bonorong Wildlife Sanctuary|1.5|3
+hobart|塔斯馬尼亞博物館與美術館 Tasmanian Museum and Art Gallery|1.5|2
+hobart|砲台角 Battery Point|1|1.5
+hobart|皇家塔斯馬尼亞植物園 Royal Tasmanian Botanical Gardens|1.5|2.5
+hobart|卡斯凱德女囚工廠 Cascades Female Factory|1|1.5
+hohhot|內蒙古博物院 Inner Mongolia Museum|2|3
+hohhot|大召 Da Zhao Temple|1|1.5
+hohhot|塞上老街 Saishang Old Street|0.5|1
+hohhot|昭君博物院 Zhaojun Tomb|1.5|2
+hohhot|清真大寺 Great Mosque of Hohhot|0.5|0.75
+hohhot|敕勒川草原 Chilechuan Grassland|2|4
+hohhot|希拉穆仁草原 Xilamuren Grassland|3|6
+hongkong|天壇大佛 Tian Tan Buddha|3|5|https://www.wanderinchina.com/zh/destinations/hongkong/ngong-ping-360-big-buddha/|香港昂坪360與天壇大佛攻略|含昂坪 360 纜車與寶蓮寺
+hongkong|廟街夜市 Temple Street Night Market|1|2
+hongkong|九龍寨城公園 Kowloon Walled City Park|0.75|1.5
+hongkong|香港濕地公園 Hong Kong Wetland Park|2|3
+hongkong|香港迪士尼樂園 Hong Kong Disneyland|6|8
+hongkong|萬佛寺 10,000 Buddhas Monastery|1|2
+hongkong|香港海洋公園 Ocean Park Hong Kong|5|8
+hongkong|昂坪360纜車 Ngong Ping 360|1|2
+hongkong|香港歷史博物館 Hong Kong Museum of History|2|3
+hongkong|香港M+博物館 M+ Museum|2|3.5
+hongkong|赤柱市集與美利樓 Stanley Market & Murray House|1.5|2.5
+hongkong|大帽山 Tai Mo Shan|1.5|2.5
+hongkong|香港太空館 Hong Kong Space Museum|1|2
+hongkong|香港鐵路博物館 Hong Kong Railway Museum|0.5|1
+hongkong|林村許願樹 Lam Tsuen Wishing Trees|0.25|0.5
+hongkong|中環至半山自動扶梯 Central–Mid-Levels Escalator|0.5|1
+honolulu|珍珠港亞利桑那號紀念館 USS Arizona Memorial|1.5|2.5
+honolulu|伊奧拉尼王宮 ʻIolani Palace|1|1.5|https://www.iolanipalace.org/?p=1072|ʻIolani Palace ticket information|導覽
+honolulu|畢夏普博物館 Bishop Museum|2|3.5
+honolulu|馬諾阿瀑布 Mānoa Falls|1.5|2
+honolulu|玻里尼西亞文化中心 Polynesian Cultural Center|5|8
+honolulu|檀香山美術館 Honolulu Museum of Art|1.5|2.5
+honolulu|可可火山口植物園 Koko Crater Botanical Garden|1.5||https://www.honolulu.gov/dpr/honolulu-botanical-gardens/koko-crater-botanical-garden/|可可火山口植物園 Koko Crater Botanical Garden
+honolulu|珍珠港航空博物館 Pearl Harbor Aviation Museum|1.5|2.5
+honolulu|龐奇包火山口國家公墓 National Memorial Cemetery of the Pacific|0.5|1
+honolulu|恐龍灣自然保護區 Hanauma Bay|2|4
+houston|休士頓太空中心 Space Center Houston|4|6
+houston|休士頓自然科學博物館 Houston Museum of Natural Science|2|4
+houston|梅尼爾收藏館 Menil Collection|1|2
+houston|水牛河灣公園 Buffalo Bayou Park|1|2
+houston|赫曼公園 Hermann Park|1.5|3
+houston|羅斯科禮拜堂 Rothko Chapel|0.25|0.5
+houston|休士頓動物園 Houston Zoo|2.5|4
+houston|水牆公園 Gerald D. Hines Waterwall Park|0.25|0.5
+houston|貝奧灣莊園 Bayou Bend Collection and Gardens|1.5|2
+houston|國家殯葬歷史博物館 National Museum of Funerary History|1|2
+hsinchu|新竹都城隍廟 Hsinchu City God Temple|1|1.5
+hsinchu|東門城迎曦門 Yingxi Gate|0.25|0.5
+hsinchu|新竹市玻璃工藝博物館 Hsinchu Glass Museum|0.75|1.5
+hsinchu|新竹市立動物園 Hsinchu Zoo|1|2
+hsinchu|南寮漁港 Nanliao Fishing Harbor|1|2.5
+hsinchu|內灣老街 Neiwan Old Street|1.5|2.5
+hsinchu|北埔老街 Beipu Old Street|1.5|2
+hsinchu|姜阿新洋樓 Jiang A-Sin Mansion|0.75|1
+huangguoshu|黃果樹大瀑布與水簾洞 Huangguoshu Waterfall|3||https://www.sohu.com/a/1048113785_121123793|黄果树景区暑期预约与开放时间攻略（2026-07）|全程走完
+huangguoshu|陡坡塘瀑布 Doupotang Waterfall|0.75|1
+huangguoshu|天星橋 Tianxingqiao|2|3
+huangguoshu|花江峽谷大橋 Huajiang Canyon Bridge|1.5|3
+huangguoshu|龍宮 Dragon Palace|1.5|2.5
+huangguoshu|天龍屯堡 Tianlong Tunpu|1|2
+huangguoshu|安順文廟 Anshun Confucian Temple|0.5|1
+huangshan|黃山迎客松 Welcoming-Guest Pine, Huangshan|0.5|1
+huangshan|黃山光明頂 Bright Summit, Huangshan|0.5|1
+huangshan|黃山西海大峽谷 West Sea Grand Canyon, Huangshan|3|5
+huangshan|宏村 Hongcun Village|2|3
+huangshan|西遞 Xidi Village|1.5|2.5
+huangshan|屯溪老街 Tunxi Old Street|1|2
+huangshan|徽州古城與許國石坊 Huizhou Ancient City & Xu Guo Arch|1.5|3
+huangshan|棠樾牌坊群 Tangyue Memorial Archways|1||https://chinadiscovery.com/anhui/huangshan/tangyue-memorial-archways.html|Tangyue Memorial Archways
+huangshan|木坑竹海 Mukeng Bamboo Forest|1|2
+huangshan|翡翠谷 Emerald Valley|1|3|https://www.wingontravel.com/discovery/scenic-emerald-valley-76769|翡翠谷景點介紹
+huangshan|齊雲山 Mount Qiyun|3|5
+huangshan|呈坎 Chengkan Village|1.5|2.5
+huashan|西峰 West Peak|1|2
+huashan|南峰 South Peak|1|2
+huashan|東峰下棋亭 East Peak Chess Pavilion|1|2
+huashan|北峰 North Peak|1|2
+huashan|西嶽廟 Xiyue Temple|1|2
+huashan|玉泉院 Jade Spring Temple|0.5|1
+huashan|永樂宮 Yongle Palace|1|2
+hukou|壺口瀑布 Hukou Falls|1.5|2.5
+hukou|克難坡 Kenanpo|1|2
+hukou|乾坤灣 Qiankun Bend|4|6|https://www.dahepiao.com/lvyounews1/20250425510976.html|大河票務網：乾坤湾 2025 門票與時間|至少，最好排一整天
+hukou|掛甲山摩崖造像 Guajiashan Cliff Carvings|0.5|0.75
+hukou|雲丘山冰洞群 Yunqiu Mountain Ice Caves|3|5
+hukou|南泥灣大生產展覽館 Nanniwan Exhibition Hall|0.75|1.5
+hulunbuir|莫爾格勒河 Mo'ergele River|1.5|3
+hulunbuir|海拉爾國家森林公園 Hailar Forest Park|1|2
+hulunbuir|海拉爾要塞紀念園 Hailar Fortress Memorial|1|2
+hulunbuir|呼倫貝爾自然博物館 Museum of Natural History|1|2
+hulunbuir|鄂溫克博物館 Evenki Museum|1||https://www.wingontravel.com/discovery/scenic-evenki-museum-82213|永安旅遊：鄂溫克博物館
+hulunbuir|巴彥呼碩敖包 Bayanhushuo|0.75|1.5
+incheon|傳燈寺 Jeondeungsa|1|1.5
+incheon|仁川中華街 Incheon Chinatown|1|2
+incheon|江華和平瞭望台 Ganghwa Peace Observatory|0.75|1.5
+incheon|江華富近里支石墓 Ganghwa Dolmen|0.25|0.5
+incheon|月尾島 Wolmido|2|3
+incheon|開港場街 Open Port Street|1|2
+incheon|松島國際城市 Songdo|1|2
+incheon|蘇萊浦口 Sorae Port|0.75|1.5
+indianapolis|印第安納波利斯賽車場博物館 Indianapolis Motor Speedway Museum|1.5|2.5
+indianapolis|印第安納波利斯兒童博物館 Childrens Museum of Indianapolis|3|5
+indianapolis|士兵與水手紀念碑 Soldiers and Sailors Monument|0.25|0.75
+indianapolis|白河州立公園與中央運河 White River State Park and Canal|1|2
+indianapolis|紐菲爾茲美術館與花園 Newfields|2|3.5
+indianapolis|艾特喬格美國印第安與西部藝術博物館 Eiteljorg Museum|1|2
+indianapolis|康納草原互動歷史公園 Conner Prairie|2.5|4
+indianapolis|印第安納波利斯動物園 Indianapolis Zoo|3|4
+indianapolis|印第安納州立博物館 Indiana State Museum|2|3
+indianapolis|印第安納戰爭紀念館 Indiana War Memorial|0.75|1.5
+innsbruck|黃金屋頂 Goldenes Dachl|0.25|0.75
+innsbruck|北鏈哈費勒卡爾峰 Nordkette Hafelekar|3||https://nordkette.com/en/faq/|Nordkette: FAQ
+innsbruck|霍夫堡皇宮 Hofburg|1|1.5
+innsbruck|安布拉斯城堡 Schloss Ambras|1||https://www.schlossambras-innsbruck.at/en/visit-tickets|Schloss Ambras: tickets & hours
+innsbruck|阿爾卑斯動物園 Alpenzoo|1.5|2.5
+innsbruck|貝吉瑟爾跳台 Bergisel|0.75|1.5
+innsbruck|施華洛世奇水晶世界 Swarovski Kristallwelten|2|3
+innsbruck|市政塔樓 Stadtturm|0.5|0.75
+inverness|厄克特城堡 Urquhart Castle|1|2
+inverness|卡洛登古戰場 Culloden Battlefield|2||https://www.nts.org.uk/visit/places/culloden/planning-your-visit|National Trust for Scotland: Culloden, planning your visit
+inverness|印威內斯城堡展館 Inverness Castle Experience|1|2
+inverness|克拉瓦石堆墓 Clava Cairns|0.5|0.75
+inverness|喬治堡 Fort George|1.5|2.5
+inverness|夏儂里岬 Chanonry Point|0.75|1.5
+inverness|維多利亞市場 Victorian Market|0.5|0.75
+inverness|福耶斯瀑布 Falls of Foyers|0.5|1
+iseshima|內宮 Naiku|1.5|2
+iseshima|外宮 Geku|0.75|1
+iseshima|托福橫丁 Okage Yokocho|1|2
+iseshima|夫婦岩 Meoto Iwa|0.5|0.75
+iseshima|鳥羽水族館 Toba Aquarium|1.5|3
+iseshima|御木本真珠島 Mikimoto Pearl Island|1|2
+iseshima|橫山展望台 Yokoyama Observatory|0.5|1
+ishigaki|川平灣 Kabira Bay|0.75|1.5
+ishigaki|竹富島 Taketomi Island|2.5|5
+ishigaki|平久保崎燈塔 Hirakubozaki Lighthouse|0.25|0.5
+ishigaki|米原海灘 Yonehara Beach|1|3
+ishigaki|由布島 Yubu Island|1.5|2
+ishigaki|浦內川 Urauchi River|2|4
+ishigaki|石垣島鐘乳洞 Ishigaki Stalactite Cave|0.5|1
+istanbul|聖索菲亞大教堂 Hagia Sophia|0.75|1.5|https://istanbul.com/hagia-sophia|Hagia Sophia — Tickets, Hours & What to See
+istanbul|托卡比皇宮 Topkapı Palace|3|4|https://istanbul.com/topkapi-palace|Topkapı Palace — Tickets, Hours & What to See|含後宮
+istanbul|藍色清真寺 Sultanahmet Mosque (Blue Mosque)|0.5|0.75
+istanbul|地下水宮殿 Basilica Cistern|0.75|1|https://istanbul.com/basilica-cistern|Basilica Cistern — Tickets, Hours & What’s Down There
+istanbul|大巴扎 Grand Bazaar|1|2|https://istanbul.com/blog/exploring-grand-bazaar|Grand Bazaar|認真買要排半天
+istanbul|蘇萊曼尼耶清真寺 Süleymaniye Mosque|0.75|1.5
+istanbul|加拉達塔 Galata Tower|1||https://istanbul.com/galata-tower|Galata Tower — Tickets, Hours & What to See
+istanbul|多爾瑪巴赫切宮 Dolmabahçe Palace|2|3|https://istanbul.com/dolmabahce-palace|Dolmabahçe Palace — Tickets, Hours & What to See
+istanbul|卡里耶清真寺 Kariye Mosque (Chora Church)|0.75|1.25|https://istanbul.com/kariye-mosque|Chora Church (Kariye Mosque) — Tickets, Mosaics & Hours
+istanbul|香料市集 Spice Bazaar|0.5|1
+istanbul|少女塔 Maiden's Tower|1|1.5
+istanbul|歐塔科伊 Ortaköy|0.75|1.5
+istanbul|迷你土耳其公園 Miniatürk|1.5|2
+izu|城崎海岸與門脇吊橋 Jogasaki Coast|0.5|1|https://odekake7.net/jyogasakikaigan-9817/|城崎海岸停車場整理
+izu|大室山 Mount Omuro|0.75|1
+izu|修善寺溫泉 Shuzenji Onsen|1|2
+izu|堂島洞窟遊船 Dogashima Cave Cruise|0.5|1
+izu|河津七瀑 Kawazu Seven Falls|1|2
+izu|熱海MOA美術館 MOA Museum of Art|1.5|2.5
+izu|伊豆仙人掌動物公園 Izu Shaboten Zoo|2|3
+izumo|出雲大社 Izumo Taisha|1|2
+izumo|島根縣立古代出雲歷史博物館 Shimane Museum of Ancient Izumo|1|1.5
+izumo|稻佐之濱 Inasa Beach|0.25|0.5
+izumo|出雲日御碕燈塔 Hinomisaki Lighthouse|0.5|1
+izumo|松江城 Matsue Castle|1|2
+izumo|松江堀川遊船 Horikawa Sightseeing Boat|0.75|1
+izumo|足立美術館 Adachi Museum of Art|1.5|2.5
+jackson_ms|密西西比民權博物館 Mississippi Civil Rights Museum|2|3.5
+jackson_ms|艾佛斯故居國家紀念地 Medgar and Myrlie Evers Home National Monument|0.5|1
+jackson_ms|密西西比州議會大廈 Mississippi State Capitol|0.5|1
+jackson_ms|落羽杉沼澤 Cypress Swamp (Natchez Trace)|0.5|0.75
+jackson_ms|尤多拉韋爾蒂故居 Eudora Welty House & Garden|1.5||https://welty.mdah.ms.gov/visit|Visit - Eudora Welty House & Garden
+jackson_ms|密西西比自然科學博物館 Mississippi Museum of Natural Science|1.5|2.5
+jackson_ms|農林博物館 Mississippi Agriculture & Forestry Museum|1.5|2.5
+jackson_ms|舊州議會大廈博物館 Old Capitol Museum|1|1.5
+jackson_ms|密西西比美術館 Mississippi Museum of Art|1|2
+jacksonhole|傑克遜鎮廣場 Jackson Town Square|0.75|1.5
+jacksonhole|國家麋鹿保護區 National Elk Refuge|0.5|1.5
+jacksonhole|國家野生動物藝術博物館 National Museum of Wildlife Art|1.5|2
+jacksonhole|傑克遜霍爾山地度假村 Jackson Hole Mountain Resort|3|7
+jacksonhole|傑克遜霍爾歷史博物館 History Jackson Hole|0.75|1
+jacksonhole|雪王山 Snow King Mountain|1.5|4
+jacksonhole|大塔吉度假村 Grand Targhee Resort|4|8
+jeju|城山日出峰 Seongsan Ilchulbong|1|2
+jeju|漢拏山 Hallasan|5|9
+jeju|萬丈窟 Manjanggul Lava Tube|1|1.5
+jeju|挾才海灘 Hyeopjae Beach|1|3
+jeju|正房瀑布 Jeongbang Waterfall|0.5|1
+jeju|中文大浦柱狀節理 Jusangjeolli Cliff|0.5|0.75
+jeju|雪綠茶博物館 O'sulloc Tea Museum|1|1.5
+jeju|濟州石頭公園 Jeju Stone Park|1.5|3
+jeju|東門市場 Dongmun Market|1|2
+jeju|城邑民俗村 Seongeup Folk Village|0.75|1.5
+jeju|濟州4·3和平公園 Jeju April 3 Peace Park|1.5|2.5
+jeju|山房山 Sanbangsan|0.75|1.5
+jeonju|全州南部市場 Jeonju Nambu Market|1|2
+jeonju|德津公園 Deokjin Park|0.75|1.5
+jeonju|國立全州博物館 Jeonju National Museum|1|2
+jeonju|全州鄉校 Jeonju Hyanggyo|0.5|0.75
+jeonju|馬耳山塔寺 Maisan & Tapsa Temple|1.5|2
+jeonju|內藏山 Naejangsan|2|4
+jeonju|益山彌勒寺址 Mireuksa Temple Site|1|2
+jeonju|群山時間旅行村 Gunsan Time Travel Village|1.5|3
+jeonju|南原廣寒樓苑 Gwanghalluwon|0.75|1.5
+jeonju|滋滿壁畫村 Jaman Mural Village|0.5|1
+jeonju|任實起司主題樂園 Imsil Cheese Theme Park|1.5|3
+jeonju|高敞邑城 Gochang-eupseong|1|1.5
+jeonju|全州動物園 Jeonju Zoo|1.5|2.5
+jeonju|全州自然生態博物館 Jeonju Natural Ecology Museum|0.75|1.5
+jeonju|八福藝術工廠 팔복예술공장|0.75|1.5
+jeonju|國立無形遺產院 국립무형유산원|1|1.5
+jerseycity|自由州立公園 Liberty State Park|1|2
+jerseycity|自由女神渡輪 Ferry to the Statue of Liberty and Ellis Island|4|6
+jerseycity|自由科學中心 Liberty Science Center|2.5|4
+jerseycity|雕塑園 Grounds For Sculpture|2.5|4
+jerseycity|紐華克藝術博物館 The Newark Museum of Art|1.5|3
+jerseycity|普林斯頓大學美術館 Princeton University Art Museum|1.5|3
+jerseycity|聖心聖殿主教座堂 Cathedral Basilica of the Sacred Heart|0.5|1
+jerseycity|布蘭奇布魯克公園 Branch Brook Park|1|2
+jerseycity|霍博肯碼頭公園 Pier A Park|0.5|0.75
+jerseycity|洛伊澤西劇院 Loew's Jersey Theatre|2|3
+jervisbay|海厄姆斯海灘 Hyams Beach|1|3
+jervisbay|聖喬治角燈塔遺跡 Cape St George Lighthouse|0.5|1
+jervisbay|布德里植物園 Booderee Botanic Gardens|1||https://en.wikivoyage.org/wiki/Jervis_Bay|Jervis Bay – Wikivoyage|環湖步道，園內最長
+jervisbay|垂直角燈塔 Point Perpendicular Lighthouse|0.5|1
+jervisbay|汽船海灘步道 Steamers Beach Walk|2||https://en.wikivoyage.org/wiki/Jervis_Bay|Jervis Bay – Wikivoyage|步道來回，單程約 1 小時
+jervisbay|傑維斯灣海事博物館 Jervis Bay Maritime Museum|0.75|1.5
+jiayuguan|嘉峪關關城 Jiayu Pass Fortress|2|3
+jiayuguan|懸壁長城 Overhanging Great Wall|1|2
+jiayuguan|長城第一墩 First Beacon Tower|0.5|1
+jiayuguan|嘉峪關長城博物館 Great Wall Museum|0.75|1.5
+jiayuguan|魏晉墓 Wei-Jin Tombs|0.5|0.75
+jiayuguan|酒泉鐘鼓樓 Jiuquan Drum Tower|0.25|0.5
+jiayuguan|方特絲路神畫 Fantawild Silk Road|5|8
+jinan|趵突泉 Baotu Spring|1|2
+jinan|大明湖 Daming Lake|1.5|3
+jinan|百花洲老街 Jinan Old Town|1|2
+jinan|黑虎泉 Black Tiger Spring|0.25|0.75
+jinan|千佛山 Thousand Buddha Hill|1.5|3
+jinan|山東博物館 Shandong Museum|2|3
+jinan|靈巖寺 Lingyan Temple|1.5|3
+jinan|濟南動物園 Jinan Zoo|2|4
+jirisan|老姑壇 Nogodan|3|4
+jirisan|華嚴寺 Hwaeomsa|1|2
+jirisan|雙溪寺 Ssanggyesa|0.75|1.5
+jirisan|花開市集 Hwagae Market|0.5|1.5
+jirisan|崔參判宅 Choi Champandaek|0.75|1.5
+jirisan|三聖宮 Samseonggung|1.5|2.5
+jirisan|四聖庵 Saseongam|0.5|1
+jiufen|九份老街 Jiufen Old Street|1.5|3
+jiufen|新北市立黃金博物館 Gold Museum|1.5|3
+jiufen|野柳地質公園 Yehliu Geopark|1.5|2.5
+jiufen|十分瀑布 Shifen Waterfall|0.75|1.5
+jiufen|猴硐貓村與煤礦博物園區 Houtong Cat Village & Coal Mine Park|1|2.5
+jiufen|平溪老街 Pingxi Old Street|0.75|1.5
+jiufen|十三層遺址 Remains of the 13 Levels|0.25|0.5
+jiufen|和平島地質公園 Heping Island GeoPark|1|2
+jiufen|正濱漁港彩色屋 Zhengbin Fishing Port|0.25|0.75
+jiufen|基隆山步道 Mount Keelung Trail|0.75||https://en.wikivoyage.org/wiki/Jiufen|Jiufen – Wikivoyage|只算單程登頂
+jiufen|南雅奇岩 Nanya Rocks|0.25|0.5
+jiufen|新平溪煤礦博物園區 Taiwan Coal Mine Museum|1.5|2.5
+jiuhuashan|肉身寶殿 Roushen Hall|0.5|1
+jiuhuashan|化城寺 Huacheng Temple|0.5|1
+jiuhuashan|天台峰與天台寺 Tiantai Peak|2|4
+jiuhuashan|百歲宮 Baisui Palace|1|2
+jiuhuashan|祇園寺 Zhiyuan Temple|0.5|1
+jiuhuashan|大願文化園 Dayuan Cultural Park|1|2.5
+jiuzhaigou|諾日朗瀑布 Nuorilang Falls|0.25|0.75
+jiuzhaigou|五花海 Five Flower Lake|0.5|1
+jiuzhaigou|長海 Long Lake|0.5|0.75
+jiuzhaigou|樹正群海 Shuzheng Lakes|1|2
+jiuzhaigou|黃龍 Huanglong|3|5
+jiuzhaigou|松潘古城 Songpan Old Town|1|2|https://www.chinahighlights.com/jiuzhaigou/attraction/songpan-ancient-town.htm|Songpan Ancient Town（China Highlights）
+jokulsarlon|冰河湖遊船 Jökulsárlón|0.5|1.25|https://icelagoon.is/|Jökulsárlón Glacier Lagoon boat tours|兩棲船 30–40 分，橡皮艇 75 分
+jokulsarlon|鑽石沙灘 Diamond Beach|0.5|1.5
+jokulsarlon|菲亞德冰河湖 Fjallsárlón|0.5|1.5
+jokulsarlon|斯瓦蒂瀑布 Svartifoss|1.5|2.5
+jokulsarlon|斯卡夫塔山遊客中心 Skaftafellsstofa|0.5|1.5
+jokulsarlon|穆拉峽谷 Múlagljúfur|1.5|3
+jokulsarlon|西角山 Vestrahorn / Stokksnes|1|2
+kagoshima|櫻島湯之平展望所 Yunohira Observatory|0.25|0.5
+kagoshima|櫻島遊客中心 Sakurajima Visitor Center|0.5|1
+kagoshima|仙巖園 Sengan-en|1.5|3
+kagoshima|城山展望台 Shiroyama Observatory|0.25|0.5
+kagoshima|維新故鄉館 Museum of the Meiji Restoration|1|1.5
+kagoshima|鹿兒島水族館 Kagoshima City Aquarium|1.5|2.5
+kagoshima|霧島神宮 Kirishima Jingu|0.75|1.5
+kagoshima|指宿砂蒸溫泉 Ibusuki Onsen|1|1.5
+kaifeng|清明上河園 Qingming Garden|4|7
+kaifeng|鐵塔 Iron Pagoda|1|1.5
+kaifeng|萬歲山武俠城 Wansui Mountain|4|8
+kaifeng|大相國寺 Daxiangguo Temple|1|1.5
+kaifeng|龍亭公園 Longting Park|1|2
+kaifeng|書店街與鼓樓夜市 Shudian Street|1|2
+kaifeng|開封府 Kaifeng Prefecture|1.5|2.5
+kaifeng|開封博物館 Kaifeng Museum|2|3
+kaikoura|賞鯨船 Whale Watch Kaikoura|3.25||https://whalewatch.co.nz/your-experience/our-tours/whale-watch-tour/|Whale Watch Kaikōura – Whale Watch Tour|含報到、安全說明與接駁
+kaikoura|基恩角海獅岩台 Point Kean Viewpoint|0.5|1.5
+kaikoura|費夫之家 Fyffe House|0.5|1
+kaikoura|凱庫拉博物館 Kaikoura Museum|0.75|1.5
+kaikoura|與海豚同游 Dolphin Encounter|3|3.5
+kaikoura|費夫山步道 Mt Fyffe|3|8
+kaiping|自力村碉樓群 Zili Village|1|2
+kaiping|立園 Li Garden|1.5|2.5
+kaiping|錦江里碉樓群 Jinjiangli|0.75|1.5
+kaiping|馬降龍碉樓群 Majianglong|1|1.5
+kaiping|赤坎華僑古鎮 Chikan|1.5|3
+kaiping|赤坎南樓 South Tower|0.25|0.5
+kaiping|三門里迎龍樓 Sanmenli|0.5|0.75
+kakadu|烏比爾岩畫 Ubirr|1|2
+kakadu|布隆奎岩畫 Burrungkuy (Nourlangie)|1|2
+kakadu|黃水潭 Yellow Water (Ngurrungurrudjba)|0.5|1.5
+kakadu|卡希爾渡口 Cahills Crossing|0.5|1
+kakadu|吉姆吉姆瀑布 Jim Jim Falls|2|4
+kakadu|瓦拉詹文化中心 Warradjan Aboriginal Cultural Centre|0.75|1.5
+kakadu|納烏蘭賈觀景台 Nawurlandja Lookout|0.5|1
+kakunodate|角館武家屋敷街 Kakunodate Samurai District|1|2
+kakunodate|青柳家 Aoyagi Samurai Manor|0.75|1.5
+kakunodate|田澤湖與辰子像 Lake Tazawa and Tatsuko Statue|0.5|1.5
+kakunodate|抱返溪谷 Dakigaeri Gorge|1|1.5
+kakunodate|乳頭溫泉鄉鶴之湯 Tsurunoyu Onsen|1|2
+kakunodate|秋田駒岳 Mount Akita-Komagatake|4.5||https://www.env.go.jp/nature/nationalparks/list/towada-hachimantai/course/15/|秋田駒岳 車輛管制（環境省）|環境省健行路線全程
+kakunodate|樺細工傳承館 Kabazaiku Museum|0.5|1
+kalbarri|卡爾巴里天空步道 Kalbarri Skywalk|0.5|1
+kalbarri|自然之窗 Nature's Window|0.5|1
+kalbarri|之字彎觀景台 Z Bend|0.5|1.5
+kalbarri|赫特潟湖粉紅湖 Hutt Lagoon|0.25|0.75
+kalbarri|紅崖 Red Bluff|0.5|1|https://exploreparks.dbca.wa.gov.au/site/red-bluff|Explore Parks WA: Red Bluff
+kalbarri|島岩 Island Rock|0.25|0.5
+kalbarri|老鷹峽 Eagle Gorge|0.5|0.75|https://exploreparks.dbca.wa.gov.au/site/eagle-gorge|Explore Parks WA: Eagle Gorge|下到沙灘的步道來回
+kamakura|高德院鎌倉大佛 Kotoku-in Great Buddha|0.5|0.75
+kamakura|鶴岡八幡宮 Tsurugaoka Hachimangu|0.75|1.5
+kamakura|長谷寺 Hasedera|1|1.5
+kamakura|小町通 Komachi-dori|0.75|1.5
+kamakura|江之島展望燈塔 Enoshima Sea Candle|0.75|1.5
+kamakura|新江之島水族館 Enoshima Aquarium|1.5|3
+kamakura|報國寺 Hokokuji|0.5|1
+kamakura|錢洗弁財天 Zeniarai Benten|0.5|0.75
+kamakura|建長寺 Kenchoji|0.75|1.5
+kamakura|圓覺寺 Engakuji|0.75|1.5
+kamakura|江之島岩屋洞窟 Enoshima Iwaya Caves|0.5|1
+kamakura|明月院 Meigetsuin|0.5|1.5|https://kaibutsu-blog.com/meigetsuin-ajisai-2026/|明月院あじさい2026|速覽 30–40 分，含後庭 60–90 分
+kamakura|鎌倉高校前平交道 Kamakurakokomae Crossing|0.25|0.5
+kanas|喀納斯湖 Kanas Lake|1.5|3
+kanas|觀魚台 Guanyutai|1|1.5
+kanas|月亮灣 Moon Bay|0.25|0.5
+kanas|神仙灣 Fairy Bay|0.5|1.5
+kanas|禾木村 Hemu Village|2|4
+kanas|白哈巴村 Baihaba Village|1.5|3
+kanas|吉克普林滑雪場 Gikpring Ski Resort|4|8
+kanazawa|兼六園 Kenroku-en|1|2
+kanazawa|白川鄉荻町合掌村 Shirakawa-go Ogimachi|2|4
+kanazawa|東茶屋街 Higashi Chayagai|1|2
+kanazawa|近江町市場 Omicho Market|1|1.5
+kanazawa|金澤城公園 Kanazawa Castle Park|1|2
+kanazawa|妙立寺（忍者寺） Myoryu-ji Ninja Temple|0.75||https://www.gltjp.com/ja/directory/item/12569/|GOOD LUCK TRIP：妙立寺（忍者寺）|全程跟導覽，約 40–50 分
+kanazawa|長町武家屋敷 Nagamachi Samurai District|1|1.5
+kanazawa|金澤21世紀美術館 21st Century Museum of Contemporary Art|1|2
+kanazawa|五箇山相倉集落 Ainokura Village|1|1.5
+kanazawa|千里濱渚海濱公路 Chirihama Nagisa Driveway|0.25|0.75
+kanazawa|那谷寺 Natadera Temple|1|1.5
+kanazawa|鈴木大拙館 D.T. Suzuki Museum|0.5|1
+kanazawa|中谷宇吉郎雪科學館 Museum of Snow and Ice|0.75|1.5
+kansascity|國家一戰博物館與紀念塔 National WWI Museum and Memorial|2|4
+kansascity|尼爾森阿特金斯美術館 Nelson-Atkins Museum of Art|2|3
+kansascity|聯合車站 Union Station|0.5|1.5
+kansascity|歷史城市市場 City Market|1|2
+kansascity|鄉村俱樂部廣場 Country Club Plaza|1|2
+kansascity|黑人聯盟棒球博物館 Negro Leagues Baseball Museum|1||https://www.nlbm.com/|www.nlbm.com
+kansascity|美國爵士博物館 American Jazz Museum|1|1.5|https://en.wikivoyage.org/wiki/The_Jazz_Track|The Jazz Track – Wikivoyage
+kansascity|堪薩斯市動物園暨水族館 Kansas City Zoo and Aquarium|3|5
+kansascity|歡樂世界樂園 Worlds of Fun|5|8
+kansascity|金錢博物館 Money Museum|0.5|1
+kaohsiung|駁二藝術特區 Pier-2 Art Center|1.5|3
+kaohsiung|旗津海岸公園 Cijin Coast Park|1.5|3
+kaohsiung|佛光山佛陀紀念館 Fo Guang Shan Buddha Museum|2|4
+kaohsiung|打狗英國領事館 British Consulate at Takow|1|1.5
+kaohsiung|蓮池潭 Lotus Lake|1|2
+kaohsiung|國立科學工藝博物館 National Science and Technology Museum|2|4
+kaohsiung|衛武營國家藝術文化中心 Weiwuying|0.75|2
+kaohsiung|瑞豐夜市 Ruifeng Night Market|1|2
+karijini|福特斯庫瀑布與蕨池 Fortescue Falls & Fern Pool|1.5|3
+karijini|韋阿諾峽谷 Weano Recreation Area|1|3
+karijini|喬佛瀑布 Joffre Falls|0.75|2
+karijini|諾克斯觀景台 Knox Lookout|0.25|0.5
+karijini|漢默斯利峽谷 Hamersley Gorge|1|2
+karijini|卡拉米納峽谷 Kalamina Gorge|1|3
+karijini|布魯斯山 Mount Bruce (Punurrunha)|4|6
+karuizawa|白絲瀑布 Shiraito Falls|0.5|0.75
+karuizawa|舊輕井澤銀座通 Old Karuizawa Ginza|1|2
+karuizawa|蕭紀念禮拜堂 Shaw Memorial Church|0.25|0.5
+karuizawa|雲場池 Kumoba Pond|0.5|0.75
+karuizawa|舊三笠飯店 Former Mikasa Hotel|0.75|1.5
+karuizawa|榆樹街小鎮與蜻蜓之湯 Harunire Terrace|1|2.5
+karuizawa|輕井澤王子購物廣場 Prince Shopping Plaza|1.5|3
+karuizawa|碓冰第三橋梁（眼鏡橋） Megane-bashi|0.5|1
+kashgar|喀什古城 Kashgar Old City|2|4
+kashgar|艾提尕爾清真寺 Id Kah Mosque|0.5|1
+kashgar|香妃園 Afaq Khoja Mausoleum|1|1.5
+kashgar|牛羊大巴扎 Livestock Market|1|2
+kashgar|汗巴扎美食街 Khan Bazaar Food Street|1|1.5
+kashgar|阿圖什天門 Shipton's Arch|3|5|https://www.wingontravel.com/discovery/scenic-atushi-tianmen-scenic-area-10793781|永安旅遊：阿圖什天門景區
+kashgar|莫爾寺遺址 Mo'er Temple Ruins|0.5|1
+kelowna|邁拉峽谷棧橋 Myra Canyon Trestles|2|4
+kelowna|傳教山酒莊 Mission Hill Family Estate|1|2
+kelowna|諾克斯山公園 Knox Mountain Park|1|2.5
+kelowna|湖濱公園 Waterfront Park|0.75|1.5
+kelowna|博伊斯蓋羅海灘 Boyce-Gyro Beach Park|1|3
+kelowna|米遜溪區域公園 Mission Creek Regional Park|1|2
+kelowna|伯特倫溪公園 Bertram Creek Regional Park|1.5|4
+kenting|國立海洋生物博物館 National Museum of Marine Biology and Aquarium|2.5|4
+kenting|鵝鑾鼻公園 Eluanbi Park|1|2
+kenting|龍磐公園 Longpan Park|0.5|0.75
+kenting|墾丁國家森林遊樂區 Kenting National Forest Recreation Area|2|3
+kenting|恆春出火地質公園 Chuhuo Eternal Fire|0.25|0.75
+kenting|恆春古城 Hengchun Old Town|0.5|1.5
+kenting|風吹砂 Fongchueisha|0.25|0.75
+kenting|白沙灣 Baisha Bay|1|2.5
+kenting|貓鼻頭公園 Maobitou|0.5|1
+kenting|墾丁大街 Kenting Street|1|2
+kerry|莫克羅斯宅邸與傳統農場 Muckross House and Traditional Farms|1.5|3.5
+kerry|托克瀑布 Torc Waterfall|0.5|1
+kerry|仕女觀景點 Ladies View|0.25|0.5
+kerry|羅斯城堡 Ross Castle|0.75|1
+kerry|鄧洛山口 Gap of Dunloe|2||https://en.wikipedia.org/wiki/Gap_of_Dunloe|Wikipedia: Gap of Dunloe|走到山口最高點來回
+kerry|斯凱利格・麥可島 Skellig Michael|2.5||https://heritageireland.ie/places-to-visit/skellig-michael|Heritage Ireland: Skellig Michael|島上時間，不含船程
+kerry|斯利角 Slea Head|0.25|0.75
+keywest|海明威故居 Hemingway Home|1|1.5
+keywest|馬洛里廣場 Mallory Square|1|2
+keywest|札卡里泰勒堡州立公園 Fort Zachary Taylor|1.5|4
+keywest|七哩橋 Seven Mile Bridge|0.25|0.5
+keywest|巴伊亞翁達州立公園 Bahia Honda State Park|2|4
+keywest|海龜醫院 The Turtle Hospital|1|1.5
+keywest|基韋斯特燈塔 Key West Lighthouse|0.5|1
+keywest|杜魯門小白宮 Harry S. Truman Little White House|0.75|1.5
+keywest|鴿子礁 Pigeon Key|1.5|3
+kgari|麥肯齊湖 Lake McKenzie (Boorangoora)|1.5|3
+kgari|馬希諾號沉船 SS Maheno|0.25|0.5
+kgari|伊萊溪 Eli Creek|0.5|1.5
+kgari|中央站 Central Station|1|2.5
+kgari|瓦比湖 Lake Wabby|1.5|3
+kgari|印度人岬 Indian Head|0.5|1
+kgari|香檳池 Champagne Pools|1|2
+kingscanyon|環崖步道 Kings Canyon Rim Walk|3|4|https://discovercentralaustralia.com/things-to-do/walks-hikes/kings-canyon|Discover Central Australia: Kings Canyon walks
+kingscanyon|國王溪步道 Kings Creek Walk|1|1.5
+kingscanyon|凱瑟琳泉步道 Kathleen Springs Walk|1.5|2
+kingscanyon|卡爾克原住民文化體驗 Karrke Aboriginal Cultural Experience|1|1.5
+kingscanyon|光之塔 Light-Towers|1|1.5
+kinmen|翟山坑道 Zhaishan Tunnel|0.5|1
+kinmen|山后民俗文化村 Shanhou Folk Culture Village|1|1.5
+kinmen|古寧頭戰史館 Guningtou Battle Museum|0.5|1
+kinmen|馬山觀測所 Mashan Observation Post|0.5|0.75
+kinmen|陳景蘭洋樓 Chen Jing-lan Mansion|0.5|1
+kinmen|建功嶼 Jiangong Islet|0.5|1
+kinmen|莒光樓 Juguang Tower|0.5|1
+kochi|高知城 Kochi Castle|1|2
+kochi|弘人市場 Hirome Market|1|1.5
+kochi|日曜市 Sunday Market|1|2
+kochi|桂濱 Katsurahama|1|2.5
+kochi|牧野植物園 Makino Botanical Garden|2|3
+kochi|仁淀川にこ淵 Nikobuchi|0.5|0.75
+kochi|龍河洞 Ryugado Cave|0.75|1.5
+kochi|野市動物公園 Noichi Zoo|2|3
+kotor|科托城牆與聖喬凡尼要塞 San Giovanni|0.75|1.5|https://eurocityguide.com/montenegro/kotor-old-town-guide|Euro City Guide: Kotor Old Town|只算單程登頂
+kotor|聖特里豐主教座堂 Katedrala sv. Tripuna|0.5|0.75
+kotor|佩拉斯特 Perast|1|2.5
+kotor|礁石聖母島 Gospa od Škrpjela|0.5|1
+kotor|涅戈什陵墓 Njegošev mauzolej|1|1.5
+kotor|科托纜車 Kotor Cable Car|2||https://taraohreilly.com/kotor-cable-car-alpine-coaster-review-guide/|Tara O'Reilly: Kotor Cable Car guide|含山上的軌道滑車
+kotor|布德瓦老城 Budva|2|4
+koyasan|奧之院 Okunoin|1.5|2.5
+koyasan|壇上伽藍 Danjo Garan|1|1.5
+koyasan|金剛峯寺 Kongobu-ji|0.75|1
+koyasan|靈寶館 Reihokan Museum|0.75|1.5
+koyasan|熊野本宮大社 Kumano Hongu Taisha|1|1.5
+koyasan|那智瀑布與熊野那智大社 Nachi Falls|1.5|2.5
+koyasan|湯之峰溫泉壺湯 Tsuboyu|0.5|1
+krakow|瓦維爾皇家城堡 Zamek Królewski na Wawelu|2|4
+krakow|中央集市廣場與紡織會館 Sukiennice|0.75|1.5
+krakow|維利奇卡鹽礦 Kopalnia Soli Wieliczka|2|3|https://www.wieliczka-saltmine.com/individual-tourist/tourist-route|Tourist Route, Wieliczka Salt Mine|旅客路線導覽
+krakow|奧斯威辛－比克瑙紀念館 Auschwitz-Birkenau|3.5|5
+krakow|辛德勒工廠 Fabryka Emalia Oskara Schindlera|1.5|2.5
+krakow|舊猶太會堂 Stara Synagoga|0.75|1
+krakow|科希丘什科土丘 Kopiec Kościuszki|0.75|1.5
+krakow|波蘭航空博物館 Muzeum Lotnictwa Polskiego|1.5|3
+kualalumpur|雙子星塔 Petronas Twin Towers|1|1.5
+kualalumpur|黑風洞 Batu Caves|1.5|3|https://pickyourtrail.com/attractions/malaysia/batu-caves|Batu Caves
+kualalumpur|吉隆坡塔 KL Tower|1|1.5
+kualalumpur|伊斯蘭藝術博物館 Islamic Arts Museum Malaysia|1.5|2.5
+kualalumpur|蘇丹阿都沙末大廈 Sultan Abdul Samad Building|0.5|1
+kualalumpur|天后宮 Thean Hou Temple|0.5|1
+kualalumpur|吉隆坡飛禽公園 KL Bird Park|2|3
+kualalumpur|國家清真寺 Masjid Negara (National Mosque)|0.5|1
+kualalumpur|吉隆坡森林生態公園 KL Forest Eco Park|1|1.5
+kualalumpur|鬼仔巷 Kwai Chai Hong|0.25|0.75
+kumamoto|熊本城 Kumamoto Castle|1.5|2.5
+kumamoto|水前寺成趣園 Suizenji Jojuen Garden|0.75|1
+kumamoto|櫻之馬場城彩苑 Sakuranobaba Johsaien|0.75|1.5
+kumamoto|通潤橋 Tsujun Bridge|0.25|0.75
+kumamoto|八千代座 Yachiyoza Theatre|0.75||https://yamaga.site/?page_id=1948|八千代座 參觀說明|館內與資料館導覽
+kumamoto|金峰山 Mount Kinpo|0.5|1
+kumamoto|熊本市動植物園 Kumamoto City Zoo|1.5|3
+kunming|石林 Stone Forest|2.5|4
+kunming|西山龍門 Western Hills & Dragon Gate|1|2|https://www.chinahighlights.com/kunming/tours/kunming-highlights.htm|3-Day Essence of Kunming（China Highlights）|只算沿龍門棧道走下山
+kunming|翠湖公園 Green Lake Park|1|1.5
+kunming|雲南省博物館 Yunnan Provincial Museum|2||https://en.wikivoyage.org/wiki/Kunming|Kunming – Wikivoyage
+kunming|斗南花市 Dounan Flower Market|1|2
+kunming|雲南陸軍講武堂 Yunnan Military Academy|1|1.5
+kunming|雲南民族村 Yunnan Nationalities Village|2|4
+kunming|九鄉風景區 Jiuxiang Caves|2|3
+kusatsu|湯畑 Yubatake|0.25|0.75
+kusatsu|熱乃湯攪湯表演 Netsu-no-yu|0.5|0.75
+kusatsu|西之河原公園與露天風呂 Sainokawara|1|2
+kusatsu|草津熱帶圈 Kusatsu Nettaiken|1|1.5
+kusatsu|大瀧乃湯 Otaki-no-yu|1|2
+kusatsu|鬼押出園 Onioshidashi Park|0.75|1.5
+kusatsu|澀峠 Shibu Pass|0.25|0.5
+kyoto|金閣寺 Kinkaku-ji|0.75|1|https://watabi.org/articles/kinkakuji-guide|金閣寺門票、開放時間（2026-11 更新）
+kyoto|嵐山竹林 Arashiyama Bamboo Grove|0.5|1
+kyoto|錦市場 Nishiki Market|1|1.5
+kyoto|三十三間堂 Sanjusangen-do|0.5|1|https://www.jeepe.jp/ja/articles/sanjusangendo-guide-kyoto-1523|三十三間堂 参拝ガイド
+kyoto|南禪寺 Nanzen-ji|1.5|2.5|https://todolist-japan.com/zh/nanzenji-temple-guide/|南禪寺攻略2026
+kyoto|京都鐵道博物館 Kyoto Railway Museum|2|3
+kyoto|銀閣寺 Ginkaku-ji|0.75|1
+kyoto|平等院 Byodo-in|1|2
+kyoto|八坂神社與祇園 Yasaka Shrine & Gion|1|2
+kyoto|東寺 To-ji|1|1.5
+kyoto|龍安寺 Ryoan-ji|0.5|1
+kyoto|東福寺 Tofuku-ji|1|2
+kyoto|貴船神社 Kifune Shrine|0.75|1.5
+kyoto|醍醐寺 Daigo-ji|1.5|2.5
+kyoto|京都國立博物館 Kyoto National Museum|1.5|2.5
+kyoto|京都車站 Kyoto Station Building|1||https://en.wikivoyage.org/wiki/Kyoto/Central|Kyoto/Central – Wikivoyage
+kyoto|建仁寺 Kennin-ji|0.75|1
+kyoto|河井寬次郎紀念館 Kawai Kanjiro's House|0.5|1
+la|洛杉磯郡立美術館 LACMA|3|4|https://www.redawning.com/explore/attraction/david-geffen-galleries|David Geffen Galleries, Los Angeles – RedAwning|只算大衛格芬展廳
+la|洛杉磯郡自然史博物館 Natural History Museum of Los Angeles County|2|3
+la|彼得森汽車博物館 Petersen Automotive Museum|2|3|https://petersen.org/pages/visit|Visit – Petersen Automotive Museum|地下車庫導覽另計
+la|華特迪士尼音樂廳 Walt Disney Concert Hall|0.5|1
+la|漢庭頓圖書館與植物園 The Huntington|3|5
+la|華茲塔 Watts Towers|0.5|1
+la|中國戲院 TCL Chinese Theatre|0.25|0.75
+la|格里菲斯天文台 Griffith Observatory|1.5|3
+la|好萊塢星光大道 Walk of Fame|0.5|1
+la|The Broad 當代美術館 / DTLA|1|2
+lakedistrict|丘頂 Hill Top|0.75|1.5
+lakedistrict|貓鈴山 Catbells|3|4
+lakedistrict|卡索力石圈 Castlerigg Stone Circle|0.25|0.75
+lakedistrict|埃拉瀑布 Aira Force|1|2
+lakedistrict|阿什尼斯橋 Ashness Bridge|0.25|0.5
+lakedistrict|鴿舍 Dove Cottage|1|1.5
+lakedistrict|溫德米爾碼頭船舶館 Windermere Jetty Museum|1|2
+lanzhou|甘肅省博物館 Gansu Provincial Museum|2|3
+lanzhou|中山橋 Zhongshan Bridge|0.5|1|https://ph.trip.com/moments/poi-zhongshan-bridge-77873|Trip.com：Zhongshan Bridge
+lanzhou|白塔山公園 White Pagoda Mountain Park|1.5|2.5
+lanzhou|正寧路夜市 Zhengning Road Night Market|1|2
+lanzhou|蘭州水墨丹霞 Shuimo Danxia|4|5|https://www.dahepiao.com/lvyounews1/20250411509255.html|大河票務網：兰州水墨丹霞 2025 票价与时间
+lanzhou|炳靈寺石窟 Bingling Temple Grottoes|1.5||https://www.travelchinaguide.com/attraction/gansu/lanzhou/bingling.htm|TravelChinaGuide：Bingling Thousand Buddha Caves|要趕回程船，不含船程
+lanzhou|水車博覽園 Waterwheel Expo Park|0.5|1
+lanzhou|蘭州野生動物園 Lanzhou Wildlife Park|3|5
+leshan|樂山大佛 Leshan Giant Buddha|2.5|4
+leshan|峨眉山金頂 Golden Summit|2|4
+leshan|萬年寺 Wannian Temple|1||https://us.trip.com/blog/mount-emei/|Trip.com: Mount Emei
+leshan|報國寺 Baoguo Temple|0.5|1
+leshan|羅城古鎮 Luocheng Old Town|1|2
+leshan|蘇稽古鎮 Suji Old Town|1|2
+leshan|平羌小三峽 Pingqiang Little Three Gorges|1|2.5
+lhasa|布達拉宮 Potala Palace|1||https://en.wikivoyage.org/wiki/Lhasa|Lhasa – Wikivoyage|只算宮殿內的導覽
+lhasa|大昭寺 Jokhang Temple|1|2
+lhasa|八廓街 Barkhor Street|1|2
+lhasa|色拉寺 Sera Monastery|1.5|2.5
+lhasa|羅布林卡 Norbulingka|1.5|2.5
+lhasa|羊卓雍措 Yamdrok Lake|0.5|1.5
+lhasa|哲蚌寺 Drepung Monastery|1.5|2.5
+lhasa|西藏博物館 Tibet Museum|1.5|2.5
+lhasa|甘丹寺 Ganden Monastery|1.5|3
+lhasa|桑耶寺 Samye Monastery|1.5|3
+lhasa|西藏犛牛博物館 Yak Museum of Tibet|1|1.5
+lhasa|文成公主實景劇 Princess Wencheng Show|1.5|2
+libo|小七孔古橋 Xiaoqikong Bridge|0.25|0.5
+libo|拉雅瀑布與68級跌水 Laya Waterfall|0.75|1.5
+libo|臥龍潭 Wolong Pool|0.25|0.5
+libo|鴛鴦湖 Yuanyang Lake|0.75|1.5
+libo|大七孔 Daqikong|1|2
+libo|瑤山古寨 Yaoshan Village|2|4
+libo|荔波古鎮 Libo Old Town|1|2
+lima|拉爾科博物館 Museo Larco|1.5|2.5
+lima|主廣場 Plaza Mayor|0.5|1
+lima|聖方濟各修道院 Convento de San Francisco|1|1.5
+lima|魔法噴泉公園 Circuito Mágico del Agua|1.5|2.5
+lima|普克亞納遺址 Huaca Pucllana|1|1.5
+lima|帕查卡馬克遺址 Pachacámac|2|3
+lima|嘆息橋 Puente de los Suspiros|0.25|0.75
+lima|利馬美術館 Museo de Arte de Lima (MALI)|1.5|2.5
+lima|傳說公園動物園 Parque de las Leyendas|2.5|4
+lima|維亞溼地 Pantanos de Villa|1|2
+lisbon|佩納宮 Palácio Nacional da Pena|2|3
+lisbon|雷加萊拉莊園 Quinta da Regaleira|1.5|3
+lisbon|聖喬治城堡 Castelo de São Jorge|1|2
+lisbon|里斯本海洋館 Oceanário de Lisboa|2|3
+lisbon|羅卡角 Cabo da Roca|0.25|0.75
+lisbon|河濱市場 Time Out Market Lisboa|0.75|1.5
+lisbon|卡爾莫修道院遺跡 Convento do Carmo|0.75|1
+lisbon|商業廣場 Praça do Comércio|0.25|0.5
+lisbon|發現者紀念碑 Padrão dos Descobrimentos|0.5|1
+liuqiu|東港華僑市場 Donggang Fish Market|0.75|1.5
+liuqiu|花瓶岩 Vase Rock|0.25|0.5
+liuqiu|美人洞 Beauty Cave|0.5|1
+liuqiu|山豬溝 Shanzhu Ditch|0.5|0.75
+liuqiu|烏鬼洞 Black Dwarf Cave|0.5|0.75
+liuqiu|東隆宮 Donglong Temple|0.5|1
+liuqiu|王船文化館 Wangchuan Museum|0.5|1
+ljubljana|盧布亞納城堡 Ljubljanski grad|1.5|2.5
+ljubljana|三重橋 Tromostovje|0.25|0.5
+ljubljana|龍橋 Zmajski most|0.25|0.5
+ljubljana|中央市場 Osrednja tržnica|0.5|1
+ljubljana|波斯托伊納鐘乳石洞 Postojnska jama|1.5||https://en.wikivoyage.org/wiki/Postojna|Postojna – Wikivoyage|導覽全程，含小火車
+ljubljana|洞窟城堡 Predjamski grad|0.75|1.5
+ljubljana|什科茨揚洞 Škocjanske jame|1.5||https://en.wikivoyage.org/wiki/Divača|Divača – Wikivoyage|一般導覽，另有更長的路線
+ljubljana|自然史博物館 Prirodoslovni muzej|0.75|1.5
+loire|香波堡 Château de Chambord|2|4
+loire|舍農索堡 Château de Chenonceau|1.5|3
+loire|布盧瓦王家城堡 Château Royal de Blois|1.5|2
+loire|克洛呂塞城堡 Château du Clos Lucé|1.5|3|http://www.vinci-closluce.com|克洛呂塞城堡 Château du Clos Lucé|含城堡、公園與展廳
+loire|雪維尼城堡 Château de Cheverny|1.5|2.5
+loire|肖蒙城堡與花園節 Château de Chaumont-sur-Loire|2|4
+loire|伯瓦勒動物園 ZooParc de Beauval|5|8
+london|倫敦塔 Tower of London|2.5|4
+london|西敏寺 Westminster Abbey|1.5|3|https://www.westminster-abbey.org/faq/|Frequently asked questions - Westminster Abbey|只看重點約 1.5–2 小時
+london|波羅市場 Borough Market|1|1.5
+london|倫敦塔橋 Tower Bridge|1|1.5
+london|空中花園 Sky Garden|0.5|1
+london|國家美術館 National Gallery|1.5|3
+london|倫敦科學博物館 Science Museum|2||https://www.sciencemuseum.org.uk/visit|Visit – Science Museum, London
+london|邱園 Royal Botanic Gardens, Kew|3|5
+london|維多利亞與亞伯特博物館 V&A|2|4
+loscabos|聖盧卡斯角海拱 El Arco|1|2
+loscabos|奇雷諾海灘 Playa Chileno|1.5|4
+loscabos|米哈雷斯廣場 Plaza Mijares|0.5|1.5
+loscabos|聖荷西傳教站教堂 Misión San José del Cabo|0.25|0.5
+loscabos|聖荷西河口濕地 Estero San José|0.75|1.5
+loscabos|文化之家 Casa de la Cultura|0.25|0.5
+louisville|肯塔基德比博物館與賽馬場 Kentucky Derby Museum and Churchill Downs|2|3
+louisville|路易維爾強打者球棒博物館 Louisville Slugger Museum and Factory|2||https://www.sluggermuseum.com/visit|Visit the Museum – Tickets – Louisville Slugger
+louisville|阿里中心 Muhammad Ali Center|1.5|2.5
+louisville|大四橋 Big Four Bridge|0.5|1
+louisville|俄亥俄瀑布州立公園 Falls of the Ohio State Park|1|2
+louisville|路易維爾巨型洞窟 Louisville Mega Cavern|1|2.5
+louisville|路易維爾美人號蒸汽船 Belle of Louisville|2|2.5
+louisville|弗雷澤歷史博物館 Frazier History Museum|1.5|2.5
+louisville|肯塔基科學中心 Kentucky Science Center|2|3
+louisville|康拉德考德威爾故居 Conrad-Caldwell House Museum|1|1.5
+louisville|埃文威廉斯波本體驗館 Evan Williams Bourbon Experience|1|1.5
+lucerne|垂死獅子像 Löwendenkmal|0.25|0.5
+lucerne|瑞吉山 Rigi|3|5
+lucerne|穆塞格城牆 Museggmauer|0.75|1.5
+lucerne|冰川公園 Gletschergarten|1|2
+lucerne|四森林湖遊船 Vierwaldstättersee|3||https://en.wikivoyage.org/wiki/Lucerne|Lucerne – Wikivoyage|琉森到弗呂倫，單程全線
+lucerne|鐵力士山 Titlis|3|5
+lucerne|羅森加特美術館 Sammlung Rosengart|2.5||https://en.wikivoyage.org/wiki/Lucerne|Lucerne – Wikivoyage|看完全部作品
+lucerne|斯普羅伊爾橋 Spreuerbrücke|0.25|0.5
+luguhu|里格半島 Lige Peninsula|0.5|1
+luguhu|走婚橋與草海 Zouhun Bridge|0.5|1
+luguhu|里務比島 Liwubi Island|1.5|2.5
+luguhu|女神灣 Goddess Bay|0.5|1
+luguhu|格姆女神山 Gemu Goddess Mountain|1.5|2.5
+luguhu|摩梭博物館 Mosuo Museum|0.5|1
+luguhu|大落水村碼頭 Daluoshui Pier|0.5|1.5
+lukang|鹿港民俗文物館 Lukang Folk Arts Museum|1|1.5
+lukang|鹿港老街 Lukang Old Street|1|2
+lukang|鹿港天后宮 Lukang Mazu Temple|0.5|1
+lukang|十宜樓 Shiyi Hall|0.25|0.5
+lukang|玻璃媽祖廟 Glass Mazu Temple|0.5|1.5
+lukang|彰化扇形車庫 Changhua Roundhouse|0.5|1
+lukang|八卦山大佛 Bagua Mountain Great Buddha|0.75|1.5
+lukang|彰化孔子廟 Changhua Confucian Temple|0.5|0.75
+luoyang|龍門石窟 Longmen Grottoes|2.5|4
+luoyang|洛陽博物館 Luoyang Museum|2|3
+luoyang|白馬寺 White Horse Temple|1.5|2.5
+luoyang|應天門 Yingtian Gate|0.75|1.5
+luoyang|麗景門與老城 Lijing Gate & Old Town|1|2
+luoyang|關林 Guanlin Temple|0.75|1.5
+luoyang|洛陽古墓博物館 Ancient Tombs Museum|1|2
+luoyang|二里頭夏都遺址博物館 Erlitou Museum|1.5|2.5
+lushan|三疊泉 Sandiequan Falls|3.5|5
+lushan|五老峰 Wulao Peaks|2|3.5
+lushan|含鄱口 Hanpokou|0.5|1
+lushan|錦繡谷與仙人洞 Jinxiu Valley|1|2
+lushan|花徑 Huajing|0.5|1
+lushan|美廬別墅 Meilu Villa|0.5|1
+lushan|白鹿洞書院 White Deer Grotto|1|1.5
+luxembourg|博克砲台 Bock Casemates|0.75|0.75|https://www.luxembourg-city.com/en/place/fortification/bock-casemates-lp|LCTO: Bock Casemates|官方限時最多 45 分鐘
+luxembourg|格倫德區 Grund|1|2
+luxembourg|大公宮 Palais Grand-Ducal|1.25||https://www.luxembourg-city.com/en/visit-grand-ducal-palace|LCTO: Grand Ducal Palace|導覽全程，只在夏天開放
+luxembourg|現代美術館 Mudam|1|2
+luxembourg|盧森堡美軍公墓 American Cemetery|0.5|1
+luxembourg|帕芬塔爾觀景電梯 Pfaffenthal Lift|0.25|0.5
+luxembourg|國立自然史博物館 natur musée|1|2
+luxembourg|維安登城堡 Vianden Castle|1|2
+lv|霓虹燈博物館 Neon Museum|0.75|1.5
+lv|黑幫博物館 The Mob Museum|2|3
+lv|佛瑞蒙街體驗 Fremont Street Experience|1|2.5
+lv|豪客摩天輪 High Roller|0.5|0.75|https://en.wikivoyage.org/wiki/Las_Vegas/The_Strip|Las Vegas/The Strip – Wikivoyage|只算轉一圈
+lv|歡迎來到賭城招牌 Welcome to Fabulous Las Vegas Sign|0.25|0.5
+lv|同溫層塔觀景台 The STRAT Tower|1|2
+lv|原子博物館 Atomic Museum|1.5||https://atomicmuseum.vegas/visit/plan-your-visit/tickets-and-hours|Tickets & Hours – Atomic Museum|官方給學校團體的建議
+lv|曼德勒灣鯊魚礁水族館 Shark Reef Aquarium|1|2
+lv|百樂宮噴泉 & 溫室花園|0.75|1.5
+lyon|里昂舊城 Vieux Lyon|1.5|3
+lyon|富維耶聖母院 Basilique Notre-Dame de Fourvière|0.75|1.5
+lyon|匯流博物館 Musée des Confluences|2|3
+lyon|金頭公園 Parc de la Tête d'Or|1|2.5
+lyon|里昂保羅博古斯市場 Halles de Lyon-Paul Bocuse|0.75|1.5
+lyon|迷你模型與電影博物館 Musée Miniature et Cinéma|1|1.5
+lyon|富維耶古羅馬劇場 Théâtre antique de Lyon|0.5|1
+lyon|佩魯日 Pérouges|1|2
+macau|議事亭前地 Senate Square|0.5|1
+macau|東望洋炮台 Guia Fortress|0.75|1.5
+macau|水舞間 The House of Dancing Water|1.5|2
+macau|媽閣廟 A-Ma Temple|0.5|1
+macau|澳門旅遊塔 Macau Tower|1|2
+macau|路環村 Coloane Village|1|2
+macau|玫瑰堂 St. Dominic’s Church|0.5|0.75
+macau|崗頂前地與伯多祿五世劇院 St. Augustine’s Square & Dom Pedro V Theatre|0.5|1
+macau|永利皇宮表演湖與觀光纜車 Wynn Palace Performance Lake & SkyCab|0.5|1
+macau|石排灣郊野公園與大熊貓館 Seac Pai Van Park & Giant Panda Pavilion|1|2|https://www.wingontravel.com/discovery/scenic-macao-giant-panda-pavilion-24648576|澳門大熊貓館|只算大熊貓館
+macau|西望洋山與主教山小堂 Penha Hill & Chapel|0.25|0.75
+macau|盧家大屋 Lou Kau Mansion|0.25|0.5
+macau|黑沙海灘 Hac Sa Beach|1|3
+macau|澳門科學館 Macao Science Center|2|3
+macau|何東圖書館 Sir Robert Ho Tung Library|0.25|0.5
+macau|東方基金會會址 Casa Garden|0.25|0.75
+madrid|馬德里王宮 Palacio Real|0.75|1.25|https://www.esmadrid.com/informacion-turistica/palacio-real|Palacio Real - esMadrid|廳室 45 分，武器館再加 30 分
+madrid|麗池公園 Parque del Retiro|1|3
+madrid|索菲亞王后藝術中心 Museo Reina Sofía|2|3
+madrid|聖米格爾市場 Mercado de San Miguel|0.75|1.5
+madrid|塞哥維亞城堡 Alcázar de Segovia|0.75|1.25|https://lamaletainquieta.com/alcazar-segovia/|Alcázar de Segovia - La Maleta Inquieta|宮殿 40–45 分，登塔加 25 分
+madrid|托雷多主教座堂 Catedral Primada de Toledo|1|2
+madrid|埃斯科里亞爾修道院 Monasterio de El Escorial|2||https://tickets.patrimonionacional.es/en/tickets/san-lorenzo-del-escorial|Royal Site of San Lorenzo of El Escorial - tickets|官方導覽全程
+madrid|跳蚤市場 El Rastro|1|2
+madrid|提森博物館 Museo Thyssen-Bornemisza|1.5|3
+madrid|馬德里主廣場 Plaza Mayor|0.25|0.75
+maijishan|麥積山石窟 Maijishan Grottoes|2|3
+maijishan|仙人崖 Immortals' Cliffs|1.5|3
+maijishan|伏羲廟 Fuxi Temple|1|2
+maijishan|南郭寺 Nanguo Temple|0.75|1.5
+maijishan|玉泉觀 Yuquan Temple|0.75|1.5
+maijishan|胡氏古民居 Hu Residence|0.5|0.75
+maijishan|天水工業博物館 Tianshui Industry Museum|0.75|1.5
+marrakech|德吉瑪廣場 Jemaa el-Fnaa|1|2
+marrakech|馬若雷勒花園 Jardin Majorelle|0.75|1.5
+marrakech|班尤瑟夫神學院 Ben Youssef Madrasa|0.5|1
+marrakech|巴伊亞宮 Bahia Palace|0.75|1.25|https://www.nomadotravel.app/en/guides/marrakech-palaces-guide|Marrakech's Historic Palaces: Bahia, El Badi & Beyond
+marrakech|老城市集 Souks of Marrakech|1.5|3
+marrakech|薩阿德王朝陵墓 Saadian Tombs|0.5|0.75|https://audiala.com/en/morocco/marrakesh/saadian-tombs|Saadian Tombs
+marrakech|巴迪宮遺址 El Badi Palace|0.75|1.5|https://en.wikivoyage.org/wiki/Marrakech|Marrakech – Wikivoyage
+marrakech|庫圖比亞清真寺 Koutoubia Mosque|0.25|0.5
+marrakech|聖羅蘭博物館 Musée Yves Saint Laurent Marrakech|0.75|1.5
+marrakech|艾本哈杜古城 Aït Benhaddou|1.5|3
+marseille|守護聖母院 Notre-Dame de la Garde|0.75|1.5
+marseille|老港 Vieux-Port|0.5|1.5
+marseille|歐洲與地中海文明博物館 Mucem|2|3
+marseille|籃子區 Le Panier|1|2
+marseille|伊夫堡 Château d'If|1|2
+marseille|蘇吉通峽灣 Calanque de Sugiton|2.5|4
+marseille|卡西與蘇貝朗海崖 Cassis, Falaises Soubeyranes|0.5|1.5
+marseille|科斯凱爾洞窟展館 Cosquer Méditerranée|0.5||https://fr.wikipedia.org/wiki/Cosquer_Méditerranée|Wikipedia: Cosquer Méditerranée|只算坐車看洞窟，約 35 分
+matera|穆爾賈蒂莫內觀景台 Belvedere di Murgia Timone|0.75|1.5
+matera|聖彼得卡維奧索教堂 San Pietro Caveoso|0.5|0.75
+matera|聖彼得巴里薩諾教堂 San Pietro Barisano|0.5|0.75
+matera|馬泰拉主教座堂 Cattedrale di Matera|0.5|0.75
+matera|長蓄水池 Palombaro Lungo|0.5||https://www.wearecravingadventure.com/blog/matera-itinerary/|Craving Adventure: Matera Itinerary
+matera|洞穴屋 Casa Grotta nei Sassi|0.25|0.5
+matera|原罪岩窟教堂 Cripta del Peccato Originale|0.5|1
+matsumoto|松本城 Matsumoto Castle|0.75|1|https://www.matsumoto-castle.jp/info|國寶松本城 觀覽資訊|只算天守內
+matsumoto|舊開智學校 Former Kaichi School|0.75|1
+matsumoto|松本市美術館 Matsumoto City Museum of Art|1|2
+matsumoto|大王山葵農場 Daio Wasabi Farm|1|2
+matsumoto|奈良井宿 Narai-juku|1|2
+matsumoto|妻籠宿 Tsumago-juku|1|3
+matsumoto|美原高原美術館 Utsukushigahara Open-Air Museum|1.5|2.5
+matsuyama|松山城 Matsuyama Castle|1.5|2.5
+matsuyama|道後溫泉本館 Dogo Onsen Honkan|0.75|1.5
+matsuyama|石手寺 Ishite-ji|0.5|1
+matsuyama|下灘站 Shimonada Station|0.25|0.5
+matsuyama|內子八日市護國老街 Uchiko|1|2
+matsuyama|來島海峽大橋與龜老山 Kurushima Kaikyo Bridge|0.5|1
+matsuyama|砥部動物園 Tobe Zoo|2|3.5
+matsuyama|子規紀念博物館 Shiki Memorial Museum|1|1.5
+melbourne|維多利亞女王市場 Queen Victoria Market|1|2
+melbourne|維多利亞州立圖書館 State Library Victoria|0.75|1.5
+melbourne|維多利亞國立美術館 National Gallery of Victoria|2|3
+melbourne|皇家展覽館 Royal Exhibition Building|1|1.5
+melbourne|墨爾本動物園 Melbourne Zoo|3|4
+melbourne|墨爾本天際觀景台 Melbourne Skydeck (Eureka Tower)|0.75|1.5
+melbourne|戰爭紀念館 Shrine of Remembrance|0.75|1.5
+melbourne|月神公園 Luna Park|2|3
+melbourne|庫克船長小屋與費茲羅花園 Cooks' Cottage and Fitzroy Gardens|0.75|1.5
+melbourne|墨爾本博物館 Melbourne Museum|2|3
+merida|大廣場 Plaza Grande|0.5|1
+merida|聖伊德豐索主教座堂 Catedral de San Ildefonso|0.5|0.75
+merida|馬雅世界大博物館 Gran Museo del Mundo Maya|1.5|2.5
+merida|齊比爾查爾敦遺址 Dzibilchaltún|1.5|3
+merida|蒙特霍之家 Casa de Montejo|0.25|0.5
+merida|州政府宮 Palacio de Gobierno|0.5|0.75
+merida|坎頓宮博物館 Palacio Cantón|1|1.5
+merida|索圖塔德佩翁莊園 Hacienda Sotuta de Peón|3|4
+merida|盧卡斯德加爾維斯市場 Mercado Lucas de Gálvez|0.75|1.5
+merida|普羅格雷索海灘 Malecón de Progreso|1.5|3
+meteora|大梅黛奧拉修道院 Megalo Meteoro|1|1.5
+meteora|瓦爾拉姆修道院 Varlaam|0.75|1.5
+meteora|魯薩努修道院 Roussanou|0.5|1
+meteora|聖斯德望修道院 Agios Stefanos|0.5|1
+meteora|聖三一修道院 Agia Triada|0.75|1.5
+meteora|阿德拉赫蒂岩柱 Adrachti|1|1.5
+meteora|自然史與蘑菇博物館 Meteora Natural History Museum|0.75|1.5
+miami|維茲卡亞博物館與花園 Vizcaya Museum and Gardens|1.5|3
+miami|多米諾公園 Máximo Gómez Park|0.25|0.5
+miami|佛羅里達角州立公園 Bill Baggs Cape Florida State Park|1.5|4
+miami|博物館公園 Museum Park|0.5|1.5
+miami|仙童熱帶植物園 Fairchild Tropical Botanic Garden|3||https://fairchildgarden.org/visit/|Visit - Fairchild Tropical Botanic Garden|逛完整座園區
+miami|沃爾夫索尼亞博物館 The Wolfsonian–FIU|1|1.5
+miami|大屠殺紀念碑 Holocaust Memorial Miami Beach|0.5|0.75
+miami|邁阿密兒童博物館 Miami Children's Museum|2|4|https://www.miamichildrensmuseum.org/plan-your-visit|Plan Your Visit - Miami Children's Museum
+miami|藤壺歷史州立公園 Barnacle Historic State Park|0.75|1.5
+miaoli|勝興車站與鐵道自行車 Shengxing Station|1|2.5
+miaoli|龍騰斷橋 Longteng Bridge|0.25|0.75
+miaoli|三義木雕博物館 Sanyi Wood Sculpture Museum|0.75|1.5
+miaoli|臺灣客家文化館 Taiwan Hakka Museum|1|2
+miaoli|南庄老街 Nanzhuang Old Street|1|2
+miaoli|泰安溫泉 Tai'an Hot Springs|1.5|3
+miaoli|白沙屯拱天宮 Gongtian Temple|0.5|0.75
+milan|布雷拉美術館 Pinacoteca di Brera|1.5|2.5
+milan|斯福爾扎城堡 Castello Sforzesco|1.5|3
+milan|史卡拉歌劇院博物館 Museo Teatrale alla Scala|0.75|1.5
+milan|森皮奧內公園 Parco Sempione|0.75|2
+milan|科莫布魯納泰纜車 Funicolare Como-Brunate|1|2
+milan|莫納斯特羅別墅 Villa Monastero|1|2
+milwaukee|密爾瓦基美術館 Milwaukee Art Museum|2|3
+milwaukee|哈雷機車博物館 Harley-Davidson Museum|1.5|2.5
+milwaukee|密爾瓦基公共市場 Milwaukee Public Market|0.5|1.5
+milwaukee|密爾瓦基河濱步道 Milwaukee Riverwalk|1|2
+milwaukee|帕布斯特宅邸 Pabst Mansion|1|1.5
+milwaukee|密契爾公園溫室圓頂 Mitchell Park Domes|1|1.5
+milwaukee|聖若撒法聖殿 Basilica of St. Josaphat|0.5|1
+milwaukee|密爾瓦基郡動物園 Milwaukee County Zoo|3|5
+milwaukee|發現世界科技館 Discovery World|2|3
+milwaukee|露台別墅裝飾藝術博物館 Villa Terrace Decorative Arts Museum|0.75|1.5
+milwaukee|湖濱啤酒廠 Lakefront Brewery|1|2
+minneapolis|明尼阿波利斯雕塑花園 Minneapolis Sculpture Garden|0.75|1.5
+minneapolis|石拱橋 Stone Arch Bridge|0.5|1
+minneapolis|明尼阿波利斯美術館 Minneapolis Institute of Art|1.5|3
+minneapolis|磨坊城市博物館 Mill City Museum|1.5|2
+minneapolis|明尼哈哈瀑布 Minnehaha Falls|0.5|1
+minneapolis|美國購物中心 Mall of America|2|5
+minneapolis|馬卡斯卡湖 Bde Maka Ska|1|3
+minneapolis|格斯里劇院 Guthrie Theater|0.5|0.75
+minneapolis|明尼蘇達科學博物館 Science Museum of Minnesota|2|3.5
+minneapolis|明尼蘇達州議會大廈 Minnesota State Capitol|0.75|1.5
+minneapolis|美國瑞典協會 American Swedish Institute|1|2
+miyazaki|青島神社 Aoshima Shrine|0.75|1.5
+miyazaki|堀切峠 Horikiri Pass|0.25|0.5
+miyazaki|鵜戶神宮 Udo Jingu|0.75|1.5
+miyazaki|日南摩艾公園 Sun Messe Nichinan|1.5|2|https://www.jeepe.jp/ja/articles/sunmesse-nichinan-1463|Sun Messe日南 摩艾像與停留時間（jeepe）
+miyazaki|飫肥城 Obi Castle|1|2
+miyazaki|都井岬 Cape Toi|1|2
+miyazaki|宮崎市鳳凰自然動物園 Phoenix Zoo|2|3
+monterey|蒙特雷灣水族館 Monterey Bay Aquarium|2.5|4
+monterey|羅伯斯角州立自然保護區 Point Lobos State Natural Reserve|2|4
+monterey|17 哩路 17-Mile Drive|1.5|3
+monterey|卡梅爾傳教所 Carmel Mission Basilica|0.75|1.5
+monterey|比克斯比溪大橋 Bixby Bridge|0.25|0.5
+monterey|阿西洛馬州立海灘 Asilomar State Beach|1|2
+monterey|加拉帕塔州立公園 Garrapata State Park|1|2.5
+monterey|蒙特雷州立歷史公園 Monterey State Historic Park|1|2
+monterey|太平洋叢林自然史博物館 Pacific Grove Museum of Natural History|0.75|1.5
+monterrey|第三高爐博物館 Museo del Acero Horno3|2|3
+monterrey|加西亞岩洞 Grutas de García|2|3
+monterrey|奇平克生態公園 Parque Ecológico Chipinque|2|5
+monterrey|聖露西亞河濱步道 Paseo Santa Lucía|1|2
+monterrey|大廣場 Macroplaza|0.5|1
+monterrey|主教府山丘 El Obispado|0.75|1.5
+monterrey|蒙特雷當代藝術館 MARCO|1|2
+monterrey|墨西哥歷史博物館 Museo de Historia Mexicana|1.5|2
+monterrey|州政府宮博物館 Palacio de Gobierno|0.75|1
+montgomery|遺產博物館 The Legacy Museum|3|5|https://legacysites.eji.org/visit/|Visit - The Legacy Sites
+montgomery|國家和平與正義紀念園 National Memorial for Peace and Justice|1|2|https://legacysites.eji.org/visit/|Visit - The Legacy Sites
+montgomery|羅莎帕克斯博物館 Rosa Parks Museum|1|1.5
+montgomery|德克斯特大道浸信會教堂 Dexter Avenue King Memorial Baptist Church|0.75|1
+montgomery|阿拉巴馬州議會大廈 Alabama State Capitol|0.5|1
+montgomery|民權紀念碑 Civil Rights Memorial|0.25|0.5
+montgomery|自由乘車者博物館 Freedom Rides Museum|0.5|1
+montgomery|河濱公園 Riverfront Park|0.5|1
+montgomery|蒙哥馬利美術館 Montgomery Museum of Fine Arts|1|2
+montreal|蒙特婁植物園 Jardin botanique de Montréal|2|3
+montreal|蒙特婁生態館 Biodôme|1|1.5
+montreal|考古與歷史博物館 Pointe-à-Callière|1.5|2.5
+montreal|聖若瑟聖堂 Saint Joseph's Oratory|1|1.5
+montreal|蒙特婁舊港 Vieux-Port|1|2.5
+montreal|尚塔隆市場 Marché Jean-Talon|0.75|1.5
+montreal|蒙特婁生物圈 Biosphère|1|2
+montreal|雅克卡蒂亞廣場 Place Jacques-Cartier|0.25|0.75
+montreal|蒙特婁美術館 Musée des beaux-arts de Montréal|2|3
+montreal|棲地67 Habitat 67|0.25|0.5
+montreal|蒙特婁科學中心 Centre des sciences de Montréal|2|3
+mostar|莫斯塔爾古橋 Stari most|0.25|0.75
+mostar|科斯基清真寺 Koski Mehmed-pašina džamija|0.5|0.75
+mostar|老市集街 Kujundžiluk|0.75|1.5
+mostar|前線街區 Bulevar|0.25|0.75
+mostar|布拉加伊泉與修道院 Tekija Blagaj|0.75|2|https://expmo.pages.dev/blagaj-tekke/|Blagaj Tekke: 2026 Guide|2 小時含午餐和玩水
+mostar|卡拉維察瀑布 Vodopad Kravica|1.5|3
+mostar|波奇泰利 Počitelj|0.75|1.5
+mtfuji|河口湖 Lake Kawaguchi|1|2.5
+mtfuji|新倉富士淺間神社 Arakura Fuji Sengen Shrine|1|1.5
+mtfuji|富士山五合目 Mt. Fuji 5th Station (Subaru Line)|0.5|1.5
+mtfuji|忍野八海 Oshino Hakkai|0.5|1
+mtfuji|箱根雕刻之森美術館 Hakone Open-Air Museum|1.5|2.5
+mtfuji|蘆之湖 Lake Ashi|1|2
+mtfuji|箱根神社 Hakone Shrine|0.5|1
+mtfuji|大涌谷 Owakudani|0.5|1
+mtfuji|富士急樂園 Fuji-Q Highland|5|8
+mtfuji|白絲瀑布 Shiraito Falls|0.5|1
+mtfuji|本栖湖 Lake Motosu|0.5|1.5
+mtfuji|波拉美術館 Pola Museum of Art|1.5|2
+munich|寧芬堡宮 Schloss Nymphenburg|1.5|3
+munich|英國花園 Englischer Garten|1|2.5
+munich|維克圖阿連市場 Viktualienmarkt|0.5|1
+munich|老彼得塔 Alter Peter|0.5|1
+munich|老繪畫陳列館 Alte Pinakothek|2||https://www.muenchen.de/sehenswuerdigkeiten/alte-pinakothek|Alte Pinakothek: Entdeckt Kunst von da Vinci bis Rembrandt - muenchen.de
+munich|海拉布倫動物園 Tierpark Hellabrunn|3|4
+munich|維斯朝聖教堂 Wieskirche|0.5|0.75
+myvatn|代提瀑布 Dettifoss|1|2
+myvatn|黑色城堡 Dimmuborgir|1|2
+myvatn|納馬斯卡德地熱區 Námaskarð / Hverir|0.5|1
+myvatn|惠爾山火口 Hverfjall|0.75|1.5
+myvatn|米湖溫泉 Earth Lagoon Mývatn|1.5|2.5
+myvatn|眾神瀑布 Goðafoss|0.5|1
+myvatn|胡薩維克鯨魚博物館 Húsavík Whale Museum|1|1.5
+myvatn|阿克雷里植物園 Akureyri Botanical Garden|0.5|1
+nafplio|邁錫尼獅子門 Mykines|1.5|2.5
+nafplio|埃皮達魯斯古劇場 Epidavros|1|2
+nafplio|帕拉米迪要塞 Palamidi|1.5|2
+nafplio|布爾齊海上堡壘 Bourtzi|0.75|1.5
+nafplio|梯林斯 Tiryntha|0.75|1
+nafplio|上科林斯 Akrokorinthos|1.5|2.5
+nafplio|科林斯運河 Dioryga Korinthou|0.25|0.5
+nagano|地獄谷野猿公苑 Jigokudani Monkey Park|1.5|2.5
+nagano|善光寺 Zenko-ji|1|2
+nagano|戶隱神社 Togakushi Shrine|2|3.5
+nagano|橫手山與志賀草津公路 Mount Yokote|0.5|1
+nagano|澀溫泉 Shibu Onsen|1|2
+nagano|北齋館 Hokusai Museum|0.75|1.5
+nagano|長野縣立美術館 Nagano Prefectural Art Museum|1|2
+nagasaki|長崎原爆資料館 Nagasaki Atomic Bomb Museum|1|2
+nagasaki|長崎和平公園 Peace Park|0.5|1
+nagasaki|出島 Dejima|1|1.5
+nagasaki|哥拉巴園 Glover Garden|1|2
+nagasaki|大浦天主堂 Oura Cathedral|0.5|1
+nagasaki|稻佐山 Mount Inasa|0.75|1.5
+nagasaki|軍艦島登島船 Gunkanjima Cruise|2.5|3
+nagasaki|雲仙溫泉 Unzen Onsen|1|2
+nagoya|名古屋城 Nagoya Castle|1.5|2.5
+nagoya|豐田產業技術紀念館 Toyota Museum of Industry|2|3
+nagoya|吉卜力公園 Ghibli Park|4|6
+nagoya|熱田神宮 Atsuta Shrine|1|1.5
+nagoya|大須觀音與商店街 Osu Kannon|1|2
+nagoya|磁浮鐵道館 SCMAGLEV and Railway Park|2|3
+nagoya|犬山城 Inuyama Castle|1|2
+nagoya|博物館明治村 Meiji Mura|3|5
+nanchang|滕王閣 Tengwang Pavilion|1.5|2
+nanchang|江西省博物館 Jiangxi Museum|2|3
+nanchang|海昏侯國遺址公園 Haihunhou Site|2|4
+nanchang|南昌之星 Star of Nanchang|0.5|1
+nanchang|繩金塔 Shengjin Pagoda|0.5|1
+nanchang|八大山人紀念館 Bada Shanren|1|1.5
+nanchang|秋水廣場 Qiushui Square|0.5|1
+nanchang|八一廣場 Bayi Square|0.25|0.5
+nanjing|中山陵 Sun Yat-sen Mausoleum|1.5|2.5
+nanjing|明孝陵 Ming Xiaoling Mausoleum|1.5|2.5
+nanjing|南京博物院 Nanjing Museum|3|4|https://www.eastchinatrip.com/zh-hant/nanjing-museum-travel-guide/|南京博物院參觀指南（East China Trip）
+nanjing|侵華日軍南京大屠殺遇難同胞紀念館 Nanjing Massacre Memorial Hall|1.5|2.5
+nanjing|中華門與明城牆 Zhonghuamen & City Wall|1|2
+nanjing|夫子廟與秦淮河 Confucius Temple & Qinhuai River|1.5|3
+nanjing|玄武湖 Xuanwu Lake|1.5|2.5
+nanjing|紅山森林動物園 Hongshan Forest Zoo|3|4
+napa|那帕谷品酒列車 Napa Valley Wine Train|3|6
+napa|愛之堡酒莊 Castello di Amorosa|1||https://castellodiamorosa.com/faq|FAQ – Castello di Amorosa|導覽步行段約 1 小時
+napa|奧克斯波公共市場 Oxbow Public Market|0.75|1.5
+napa|貝靈哲酒莊 Beringer Vineyards|1|2
+napa|加州老忠實間歇泉 Old Faithful Geyser of California|0.75|1.5
+napa|貝爾磨坊州立歷史公園 Bale Grist Mill State Historic Park|0.75|1.5
+napa|舊金山索拉諾傳教所與索諾瑪廣場 Mission San Francisco Solano|0.75|1.5
+napa|博思納帕谷州立公園 Bothe-Napa Valley State Park|1.5|4
+napa|小火車樂園 Sonoma TrainTown|1.5|3
+napier|裝飾藝術導覽與海濱音樂殼 Soundshell|1.5|2.5|https://www.artdeconapier.com/walking-tours/|Art Deco Napier – Walking Tours|兩種步行導覽的全程
+napier|塘鵝岬 Cape Kidnappers|5||https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/cape-kidnappers-gannet-reserve/|DOC – Cape Kidnappers Gannet Reserve|從克利夫頓沿海灘來回步行
+napier|特瑪塔峰 Te Mata Peak|0.5|1.5
+napier|霍克斯灣博物館 Kahukura Hawke's Bay Museum|1|2
+napier|紐西蘭國家水族館 National Aquarium of New Zealand|1.5|2.5
+napier|海洋溫水池 Ocean Spa|1|2.5
+napier|礁石之女帕妮婭像 Pania of the Reef|0.25|0.5
+naples|龐貝古城 Pompeii|3|6
+naples|赫庫蘭尼姆遺址 Ercolano|2||https://en.wikivoyage.org/wiki/Herculaneum|Wikivoyage: Herculaneum
+naples|拿坡里國立考古博物館 MANN|2|3
+naples|聖塞維諾小堂 Cappella Sansevero|0.5||https://www.museosansevero.it/en/|聖塞維諾小堂 Cappella Sansevero|語音導覽約 25 分鐘
+naples|聖埃莫堡 Castel Sant'Elmo|0.75|1.5
+naples|維蘇威火山口步道 Gran Cono|1.5|2.5
+naples|皮耶特拉薩鐵道博物館 Museo di Pietrarsa|1.5|2.5
+naples|聖真納羅地下墓穴 Catacombe di San Gennaro|1|1.5
+nara|東大寺 Todai-ji|1|2
+nara|春日大社 Kasuga Taisha|1|2
+nara|法隆寺 Horyu-ji|1.5|2.5
+nara|吉野山 Mount Yoshino|3|6
+nara|奈良町 Naramachi|1.5|2.5
+nara|唐招提寺 Toshodai-ji|0.75|1.5
+nara|藥師寺 Yakushi-ji|0.75|1.5
+nara|石舞臺古墳 Ishibutai Tumulus|0.5|1
+nara|飛鳥寺 Asuka-dera|0.5|0.75
+nara|平城宮跡 Heijo Palace Site|1|2.5
+nara|依水園 Isuien Garden|0.75|1.5
+nara|興福寺 Kofuku-ji|0.5|1
+nara|奈良國立博物館 Nara National Museum|1.5|2.5
+nashville|鄉村音樂名人堂 Country Music Hall of Fame and Museum|2||https://countrymusichalloffame.org/plan-your-visit/know-before-you-go|know before you go
+nashville|下百老匯音樂酒吧街 Lower Broadway Honky Tonks|1.5|4
+nashville|萊曼禮堂 Ryman Auditorium|1|2.5
+nashville|納許維爾帕德嫩神廟 The Parthenon|0.75|1.5
+nashville|大奧普里 Grand Ole Opry|2|2.5
+nashville|切克伍德莊園與花園 Cheekwood Estate and Gardens|2|3
+nashville|約翰席根索勒行人橋 John Seigenthaler Pedestrian Bridge|0.5|0.75
+nashville|隱士莊園 The Hermitage|2||https://en.wikivoyage.org/wiki/Nashville|Nashville – Wikivoyage
+nashville|雷德諾湖州立公園 Radnor Lake State Park|1|2.5
+nashville|兩百週年紀念州立公園 Bicentennial Capitol Mall State Park|0.5|1.5
+nashville|納許維爾動物園 Nashville Zoo at Grassmere|3|4
+neworleans|國家二戰博物館 The National WWII Museum|3|5
+neworleans|典藏廳 Preservation Hall|0.75|1.5
+neworleans|法國人街 Frenchmen Street|1.5|3.5
+neworleans|花園區 Garden District|1|2
+neworleans|城市公園 City Park|1.5|3
+neworleans|皇家街 Royal Street|1|2
+neworleans|聖路易主教座堂 St. Louis Cathedral|0.25|0.5
+neworleans|長老會館 The Presbytère|1|1.5
+neworleans|奧杜邦動物園 Audubon Zoo|2.5|4
+neworleans|紐奧良美術館 New Orleans Museum of Art|1.5|2.5
+nice|盎格魯街濱海大道 Promenade des Anglais|1|2
+nice|薩雷亞廣場市集 Cours Saleya|0.75|1.5
+nice|摩納哥老城 Monaco-Ville|1.5|2.5
+nice|摩納哥海洋博物館 Musée océanographique|2|3
+nice|摩納哥異國植物園 Jardin Exotique|1|2
+nice|蒙地卡羅賭場 Casino de Monte-Carlo|0.5|1
+nice|摩納哥親王汽車收藏館 Collection de Voitures de S.A.S. le Prince de Monaco|1|1.5
+nikko|日光東照宮 Nikko Toshogu|1.5|2.5
+nikko|華嚴瀑布 Kegon Falls|0.5|1
+nikko|大猷院 Taiyuin Mausoleum|0.75|1.5
+nikko|中禪寺湖 Lake Chuzenji|1|3
+nikko|戰場之原 Senjogahara|2|3.5
+nikko|日光江戶村 Edo Wonderland Nikko Edomura|4|6
+nikko|東武世界廣場 Tobu World Square|1.5|2.5
+nikko|輪王寺 Rinno-ji|0.5|1
+nikko|神橋 Shinkyo Bridge|0.25|0.5
+nikko|憾滿之淵 Kanmangafuchi Abyss|0.5|1
+nikko|日光二荒山神社 Futarasan Shrine|0.5|0.75
+ningbo|普陀山 Mount Putuo|6|10
+ningbo|天一閣 Tianyi Pavilion|1.5|2.5
+ningbo|寧波博物館 Ningbo Museum|1.5|2.5
+ningbo|月湖 Moon Lake|0.75|1.5
+ningbo|保國寺 Baoguo Temple|1|1.5
+ningbo|東錢湖 Dongqian Lake|2|4
+ningbo|阿育王寺 Ayuwang Temple|0.75|1.5
+ningbo|寧波雅戈爾動物園 Ningbo Zoo|2.5|4
+normandy|阿瓦爾門與尖岩 Porte d'Aval et l'Aiguille|0.5|1.5
+normandy|阿蒙崖與守護聖母小教堂 Falaise d'Amont|0.75|1.5
+normandy|翁弗勒爾老港 Honfleur, Vieux Bassin|1|2
+normandy|諾曼第美軍公墓 Normandy American Cemetery|1|2
+normandy|貝葉主教座堂 Cathédrale de Bayeux|0.5|1
+normandy|費康修士宮 Palais Bénédictine|1|1.5
+normandy|翁弗勒爾蝴蝶園 Naturospace|0.75|1|https://www.naturospace.com/|翁弗勒爾蝴蝶園 Naturospace
+nyc|自由女神像 Statue of Liberty|3|5
+nyc|中央公園 Central Park|1.5|4
+nyc|九一一紀念館 National September 11 Memorial & Museum|0.75|1.5|https://www.911memorial.org/visit|Visit - National September 11 Memorial & Museum|只算地下博物館
+nyc|美國自然史博物館 American Museum of Natural History|3|5
+nyc|高線公園 High Line|1|1.5
+nyc|現代藝術博物館 Museum of Modern Art|2|3
+nyc|帝國大廈 Empire State Building|1|2
+nyc|時報廣場 Times Square|0.5|1
+oaxaca|阿爾班山 Monte Albán|2|3
+oaxaca|聖多明各教堂 Templo de Santo Domingo|0.5|1
+oaxaca|瓦哈卡文化博物館 Museo de las Culturas de Oaxaca|2|3
+oaxaca|石化瀑布 Hierve el Agua|2|3|https://cityvoyagerhub.com/es/naturaleza-aventura/hierve-el-agua-desde-oaxaca-excursion/|Hierve el Agua desde Oaxaca – CityVoyagerHub
+oaxaca|瓦哈卡民族植物園 Jardín Etnobiológico de Oaxaca|1|2|https://en.wikivoyage.org/wiki/Oaxaca_(city)|Oaxaca (city) – Wikivoyage|西語導覽 1 小時、英語 2 小時
+oaxaca|米特拉遺址 Mitla|1|2
+oaxaca|圖勒大樹 Árbol del Tule|0.25|0.5
+oaxaca|特拉科盧拉週日市集 Mercado de Tlacolula|1.5|3
+oaxaca|憲法廣場 Zócalo de Oaxaca|0.5|1
+oaxaca|瓦哈卡織品博物館 Museo Textil de Oaxaca|0.75|1.5
+oaxaca|馬塔特蘭梅斯卡爾酒鎮 Santiago Matatlán|1.5|3
+okayama|岡山後樂園 Korakuen Garden|1|2
+okayama|岡山城 Okayama Castle|0.75|1.5
+okayama|倉敷美觀地區 Kurashiki Bikan|1.5|3
+okayama|大原美術館 Ohara Museum of Art|1|2
+okayama|備中松山城 Bitchu Matsuyama Castle|1|2
+okayama|吉備津神社 Kibitsu Shrine|0.5|1
+okayama|鷲羽山展望台 Mount Washu|0.5|1
+okayama|桃太郎機關博物館 Momotaro Museum|0.5|0.75
+okc|奧克拉荷馬市國家紀念園區 Oklahoma City National Memorial|1.5||https://memorialmuseum.com/visit/|memorialmuseum.com|博物館平均停留時間
+okc|國家牛仔與西部遺產博物館 National Cowboy and Western Heritage Museum|2|3
+okc|第一美國人博物館 First Americans Museum|1.5|2.5
+okc|磚城娛樂區 Bricktown|1|2
+okc|剪尾霸鶲公園 Scissortail Park|1|2
+okc|萬象植物園 Myriad Botanical Gardens|1|2
+okc|骨骼博物館 Museum of Osteology|0.75|1.5
+okc|奧克拉荷馬市動物園 Oklahoma City Zoo and Botanical Garden|3|4
+okc|奧克拉荷馬科學博物館 Science Museum Oklahoma|2|4
+okc|美國班鳩琴博物館 American Banjo Museum|0.75|1.5
+okc|奧克拉荷馬州議會大廈 Oklahoma State Capitol|0.75|1.5
+okinawa|首里城 Shuri Castle|1.5|2.5
+okinawa|沖繩美麗海水族館 Okinawa Churaumi Aquarium|2|3
+okinawa|古宇利島與古宇利大橋 Kouri Island|1|2
+okinawa|國際通與第一牧志公設市場 Kokusai-dori & Makishi Market|1.5|3
+okinawa|萬座毛 Cape Manzamo|0.25|0.5|https://activityjapan.com/feature/onnason-manzamo/|アクティビティジャパン：万座毛
+okinawa|齋場御嶽 Sefa-utaki|1||https://rurubu.jp/andmore/article/17833|るるぶ&more.：斎場御嶽
+okinawa|玉泉洞與沖繩世界 Okinawa World & Gyokusendo Cave|3|5|https://www.gyokusendo.co.jp/okinawaworld/|玉泉洞與沖繩世界 Okinawa World & Gyokusendo Cave
+okinawa|姬百合和平祈念資料館 Himeyuri Peace Museum|1|1.5
+okinawa|美濱美國村 Mihama American Village|1.5|3
+okinawa|勝連城跡 Katsuren Castle Ruins|0.5||https://www.katsuren-jo.jp/|勝連城跡 Katsuren Castle Ruins|只算城跡，山下資料館另計 1 小時
+okinawa|識名園 Shikinaen Garden|0.75|1
+okinawa|叢林樂園沖繩 JUNGLIA Okinawa|5|8
+okinawa|波上宮 Naminoue Shrine|0.5|0.75
+omaha|亨利多利動物園暨水族館 Henry Doorly Zoo and Aquarium|4|6
+omaha|老市場區 Old Market|1|2
+omaha|喬斯林美術館 Joslyn Art Museum|1.5|2.5
+omaha|鮑勃凱瑞行人橋 Bob Kerrey Pedestrian Bridge|0.5|1
+omaha|德罕博物館 The Durham Museum|2||https://durhammuseum.org/visit/hours-and-admission/|hours and admission
+omaha|勞瑞森花園 Lauritzen Gardens|1.5|2.5
+omaha|奧馬哈河濱公園 The RiverFront|0.75|1.5
+omaha|喬斯林城堡 Joslyn Castle|0.75|1.5
+omaha|路易斯與克拉克步道遊客中心 Lewis and Clark National Historic Trail Headquarters|0.25|0.75
+omaha|摩門拓荒步道中心 Mormon Trail Center|0.5|1
+onomichi|千光寺 Senko-ji|0.5|1
+onomichi|千光寺山纜車 Senkoji Ropeway|0.5|1
+onomichi|貓之細道 Cat Alley|0.5|0.75
+onomichi|耕三寺與未來心之丘 Kosan-ji|1|2
+onomichi|大山祇神社 Oyamazumi Shrine|1|1.5
+onomichi|龜老山展望公園 Kirosan Park|0.25|0.5
+onomichi|鞆之浦 Tomonoura|1.5|2.5
+onomichi|今治城 Imabari Castle|0.75|1.5
+orlando|華特迪士尼世界 Walt Disney World|8|16
+orlando|奧蘭多環球影城 Universal Orlando|8|16
+orlando|甘迺迪太空中心遊客園區 Kennedy Space Center Visitor Complex|4|7
+orlando|維基瓦泉州立公園 Wekiwa Springs State Park|2|4
+orlando|哈里盧花園 Harry P. Leu Gardens|1|2
+orlando|奧蘭多海洋世界 SeaWorld Orlando|5|8
+orlando|哈利波特禁忌之旅 Harry Potter and the Forbidden Journey|0.25|0.5
+orlando|吉力馬札羅野生動物之旅 Kilimanjaro Safaris|0.25|0.5
+orlando|七矮人礦山車 Seven Dwarfs Mine Train|0.25|0.5
+orlando|驚魂古塔 The Twilight Zone Tower of Terror|0.25|0.5
+orlando|勇闖聖母峰 Expedition Everest|0.25|0.5
+osaka|海遊館 Osaka Aquarium Kaiyukan|2|3
+osaka|日本環球影城 Universal Studios Japan|6|10
+osaka|通天閣 Tsutenkaku|0.75|1.5
+osaka|黑門市場 Kuromon Market|0.75|1.5
+osaka|住吉大社 Sumiyoshi Taisha|0.5|1
+osaka|四天王寺 Shitennoji Temple|0.75|1.5
+osaka|阿倍野HARUKAS展望臺 Abeno Harukas 300|1|2
+osaka|大阪市立科學館 Osaka Science Museum|1.5|3
+osaka|箕面瀑布 Minoh Falls|1.5|2.5
+osaka|大阪天滿宮與天神橋筋商店街 Osaka Tenmangu & Tenjinbashi-suji|1.5|3
+osaka|國立文樂劇場 National Bunraku Theatre|2|4
+osaka|造幣局櫻花通道 Japan Mint & Mint Museum|0.75|1.5
+osaka|日本民家集落博物館 Open-Air Museum of Old Japanese Farmhouses|1|1.5
+osaka|天保山大摩天輪 Tempozan Ferris Wheel|0.25|0.5
+osaka|全興寺地獄堂 Senko-ji Temple Hell Hall|0.5|1
+osaka|大阪市立美術館 Osaka City Museum of Fine Arts|1|2
+oslo|挪威民俗博物館 Norsk Folkemuseum|2|4|https://norskfolkemuseum.no/en/plan-your-visit|Plan your visit - Norsk Folkemuseum
+oslo|挪威國家博物館 Nasjonalmuseet|2|3
+oslo|霍爾門科倫滑雪跳台 Holmenkollen|1|2
+oslo|阿克斯胡斯城堡 Akershus festning|0.75|1.5
+oslo|索倫加海水浴場 Sørenga sjøbad|1|2.5
+oslo|奧斯陸市政廳 Oslo rådhus|0.5|1
+oslo|阿克爾河步道 Akerselva|1|2.5
+oslo|伊曼紐・維格蘭陵墓 Emanuel Vigeland Museum|0.5|1
+otaru|小樽運河 Otaru Canal|0.5|1
+otaru|神威岬 Cape Kamui|1|1.5
+otaru|小樽音樂盒堂 Otaru Music Box Museum|0.5|1
+otaru|小樽天狗山 Mount Tengu|1|2
+otaru|余市蒸餾所 Nikka Yoichi Distillery|1|2
+otaru|島武意海岸 Shimamui Coast|0.25|0.5
+otaru|小樽水族館 Otaru Aquarium|1.5|2.5
+otaru|彩繪玻璃美術館 Stained Glass Museum|0.5|1
+ottawa|國會山莊 Parliament Hill|0.5|0.75|https://visit.parl.ca/|國會山莊 Parliament Hill|單場導覽 30–40 分鐘
+ottawa|加拿大歷史博物館 Canadian Museum of History|2|3.5
+ottawa|加拿大國立美術館 National Gallery of Canada|2|3
+ottawa|拜沃德市場 ByWard Market|1|2
+ottawa|麗都運河 Rideau Canal|1|2
+ottawa|基韋基角 Kiwekì Point|0.5|0.75
+ottawa|加拿大戰爭博物館 Canadian War Museum|2|3
+ottawa|迪芬地堡 Diefenbunker|1.5|2.5
+ottawa|加拿大農業與食品博物館 Canada Agriculture and Food Museum|1.5|2.5
+ottawa|加拿大航空航太博物館 Canada Aviation and Space Museum|1.5|3
+paju|第三地道 Third Tunnel|0.75|1
+paju|都羅瞭望台 Dora Observatory|0.5|1
+paju|臨津閣與和平纜車 Imjingak & Peace Gondola|1|2
+paju|格里夫斯營區 Camp Greaves|0.5|1
+paju|烏頭山統一瞭望台 Odusan Observatory|1|1.5
+paju|黑里藝術村 Heyri Art Valley|1.5|3
+paju|平和樂園 Pyeonghwa Land|0.5|1
+palermo|帕拉提那禮拜堂 Cappella Palatina|0.5|1
+palermo|蒙雷阿萊大教堂 Duomo di Monreale|1|2
+palermo|巴勒摩主教座堂 Cattedrale di Palermo|0.5|1.5
+palermo|隱修士聖若望教堂 San Giovanni degli Eremiti|0.5|0.75
+palermo|嘉布遣會地下墓穴 Catacombe dei Cappuccini|1|1|https://en.wikivoyage.org/wiki/Palermo|Palermo – Wikivoyage|最多不超過 1 小時
+palermo|巴勒摩植物園 Orto Botanico|1|2
+palermo|蒙德羅海灘 Mondello|1|3
+palermo|切法盧 Cefalù|2|4
+palmsprings|棕櫚泉空中纜車 Palm Springs Aerial Tramway|2|4
+palmsprings|塔奎茲峽谷 Tahquitz Canyon|1.5|2.5
+palmsprings|棕櫚泉美術館 Palm Springs Art Museum|1.5|2.5
+palmsprings|沙漠動植物園 The Living Desert Zoo and Gardens|2|3|https://www.livingdesert.org/visit|Visit – The Living Desert Zoo and Gardens
+palmsprings|棕櫚泉航空博物館 Palm Springs Air Museum|2|3.5
+palmsprings|阿瓜卡連特文化博物館 Agua Caliente Cultural Museum|1.5|2|https://visitpalmsprings.com/agua-caliente-cultural-museum/|Agua Caliente Cultural Museum – Visit Palm Springs
+paris|奧塞美術館 Musée d'Orsay|2|3
+paris|巴黎聖母院 Notre-Dame de Paris|0.5|1.5
+paris|凡爾賽宮 Château de Versailles|4|7
+paris|凱旋門 Arc de Triomphe|0.75|1.5
+paris|聖心堂 Basilique du Sacré-Cœur|0.75|1.5
+paris|盧森堡公園與盧森堡宮 Jardin du Luxembourg|1|2
+paris|阿里格市集 Marché d'Aligre|0.75|1.5
+paris|拉雪茲神父公墓 Cimetière du Père-Lachaise|1.5|2.5
+parkcity|猶他奧林匹克公園 Utah Olympic Park|1||https://engenmuseum.org/visit-musuem/|Visit the Alf Engen Ski Museum|只算園內兩座博物館
+parkcity|帕克城山地度假村 Park City Mountain|4|8
+parkcity|帕克城博物館 Park City Museum|1||https://parkcityhistory.org/visit|Visit – Park City Museum
+parkcity|埃及劇院 Egyptian Theatre|1.5|2.5
+parkcity|鹿谷度假村 Deer Valley Resort|4|8
+parkcity|麥克波林農場 McPolin Farm|0.25|0.75
+penghu|奎壁山摩西分海 Kuibishan Tidal Path|1|1.5
+penghu|二崁聚落 Erkan Village|0.75|1.5
+penghu|鯨魚洞與小門嶼 Whale Cave, Xiaomen|0.5|1
+penghu|西嶼西臺 Xiyu Western Fort|0.5|1
+penghu|澎湖跨海大橋 Penghu Great Bridge|0.25|0.5
+penghu|澎湖天后宮 Penghu Tianhou Temple|0.5|0.75
+penghu|隘門沙灘 Aimen Beach|1|2
+perth|國王公園 Kings Park and Botanic Garden|1.5|3
+perth|羅特尼斯島 Rottnest Island|5|8
+perth|弗里曼特爾監獄 Fremantle Prison|1.5|2.5
+perth|弗里曼特爾市場 Fremantle Markets|1|2
+perth|科特斯洛海灘 Cottesloe Beach|1|3
+perth|西澳博物館 WA Museum Boola Bardip|2|3
+perth|伯斯鑄幣廠 The Perth Mint|1||https://www.perthmint.com/visit/book-a-tour|Book a tour
+perth|西澳沉船博物館 WA Shipwrecks Museum|1|2
+perth|伯斯動物園 Perth Zoo|3|4
+perth|約翰福雷斯特國家公園 John Forrest National Park|1.5|3
+philadelphia|獨立廳 Independence Hall|0.5|1
+philadelphia|自由鐘 Liberty Bell Center|0.25|0.75
+philadelphia|瑞丁車站市場 Reading Terminal Market|1|1.5
+philadelphia|費城藝術博物館 Philadelphia Museum of Art|2|4
+philadelphia|長木花園 Longwood Gardens|3|5
+philadelphia|巴恩斯基金會 Barnes Foundation|1.5|2.5
+philadelphia|東州教養所 Eastern State Penitentiary|2||https://easternstate.org/historic-site/know-before-you-go|Know Before You Go - Eastern State Penitentiary
+philadelphia|賓大考古與人類學博物館 Penn Museum|2|3
+philadelphia|埃爾弗雷斯巷 Elfreth's Alley|0.25|0.5
+philadelphia|費城市政廳 Philadelphia City Hall|0.5|1
+philadelphia|班傑明富蘭克林大橋步道 Benjamin Franklin Bridge Walkway|0.75|1.5
+phx|樂器博物館 Musical Instrument Museum|3|4
+phx|赫德博物館 Heard Museum|1.5|2.5
+phx|西塔里埃森 Taliesin West|1|1.5
+phx|南山公園 South Mountain Park and Preserve|1|3
+phx|駱駝背山 Camelback Mountain|1.5|3
+phx|亞利桑那科學中心 Arizona Science Center|2|3.5
+phx|鳳凰城動物園 Phoenix Zoo|3|4
+phx|賽達夫瓦基博物館與考古公園 S'edav Va'aki Museum|1|1.5
+phx|火焰殿堂消防博物館 Hall of Flame Museum|1|1.5
+phx|羅森故居 Rosson House|1|1.5
+picosdeeuropa|科瓦東加湖 Lagos de Covadonga|2|3.5
+picosdeeuropa|科瓦東加聖殿 Santuario de Covadonga|0.75|1.5
+picosdeeuropa|富恩特德纜車 Teleférico de Fuente Dé|1|2.5
+picosdeeuropa|卡雷斯步道 Ruta del Cares|3|7
+picosdeeuropa|布爾內斯地下纜車 Funicular de Bulnes|1.5|3
+picosdeeuropa|波特斯 Potes|1|2
+picosdeeuropa|布爾內斯橘峰 Naranjo de Bulnes|0.25|0.5
+pingyao|平遙城牆 City Walls|1|2
+pingyao|日昇昌票號 Rishengchang Exchange House|0.5|1
+pingyao|平遙縣衙 County Yamen|0.75|1.5
+pingyao|雙林寺 Shuanglin Temple|1|1.5
+pingyao|鎮國寺 Zhenguo Temple|0.5|1
+pingyao|王家大院 Wang Family Compound|2|3
+pingyao|張壁古堡 Zhangbi Castle|1.5|2.5
+pittsburgh|迪尤肯纜車 Duquesne Incline|0.5|1
+pittsburgh|安迪沃荷博物館 The Andy Warhol Museum|1.5|3
+pittsburgh|卡內基藝術與自然史博物館 Carnegie Museums of Art and Natural History|3|5
+pittsburgh|狹長區 Strip District|1|2
+pittsburgh|菲普斯溫室植物園 Phipps Conservatory|1.5|2.5
+pittsburgh|學習大教堂 Cathedral of Learning|0.5|1
+pittsburgh|國家鳥園 National Aviary|1.5|2
+pittsburgh|卡明科學中心 Kamin Science Center|2.5|4
+pittsburgh|弗里克匹茲堡博物館 The Frick Pittsburgh|1.5|3
+pohang|浦項太空步道 Space Walk|0.5|1
+pohang|虎尾岬 Homigot|0.75|1.5
+pohang|九龍浦日式老街 Guryongpo|0.75|1.5
+pohang|竹島市場 Jukdo Market|1|1.5
+pohang|寶鏡寺與十二瀑布 Bogyeongsa|2|3
+pohang|二加里船錨瞭望台 Igari Anchor|0.25|0.5
+pohang|良洞民俗村 Yangdong Folk Village|1.5|2.5
+portland|波特蘭日本庭園 Portland Japanese Garden|1.5|2|https://www.travelportland.com/attractions/portland-japanese-garden/|Portland Japanese Garden – Travel Portland
+portland|波特蘭週六市集 Portland Saturday Market|1|2
+portland|蘭蘇園 Lan Su Chinese Garden|1|1.5
+portland|皮托克宅邸 Pittock Mansion|1|1.5
+portland|波特蘭美術館 Portland Art Museum|2|3
+portland|奧勒岡科學工業博物館 OMSI|2.5|4
+portland|波特蘭空中纜車 Portland Aerial Tram|0.5|1
+portland|森林公園 Forest Park|1.5|4
+portland|水晶泉杜鵑花園 Crystal Springs Rhododendron Garden|0.75|1.5
+porto|萊羅書店 Livraria Lello|0.75|1|https://livrarialello.pt/en/faqs/|Livraria Lello FAQs – Tickets, Visits Info
+porto|里貝拉河岸 Ribeira|1|2
+porto|教士塔 Torre dos Clérigos|0.5|1
+porto|聖本篤車站 Estação de São Bento|0.25|0.5
+porto|皮尼揚車站 Estação do Pinhão|0.25|0.5
+porto|莫羅花園 Jardim do Morro|0.25|0.75
+porto|博良市場 Mercado do Bolhão|0.75|1.5
+porto|葡萄酒世界文化園區 WOW Porto|2|4
+prague|舊猶太公墓與猶太會堂 Starý židovský hřbitov|1.5|2.5
+prague|高堡 Vyšehrad|1.5|2.5
+prague|佩特任瞭望塔 Petřínská rozhledna|1|1.5
+prague|納普拉夫卡農夫市集 Náplavka Farmers’ Market|0.75|1.5
+prague|市民會館 Obecní dům|1||https://prague.eu/en/objevujte/municipal-house-obecni-dum/|Municipal House – Prague City Tourism|入內導覽
+prague|國家博物館 Národní muzeum|2|3
+prague|布拉格動物園 Zoo Praha|3|5
+preikestolen|聖壇岩 Preikestolen|4|5|https://preikestolen365.com/|Preikestolen 365 – official website|來回步行
+preikestolen|謝拉格卡石 Kjeragbolten|5|6|https://kjerag.info/|Kjerag – official website|來回步行
+preikestolen|呂瑟峽灣汽車渡輪 Lysebotn|2.5|3.5
+preikestolen|弗洛里木梯 Flørli 4444|4||https://lysefjorden365.com/florli/|Lysefjorden 365 – Flørli|爬木梯加走林道下山
+preikestolen|史塔萬格老城 Gamle Stavanger|0.75|1.5
+preikestolen|挪威石油博物館 Norwegian Oil Museum|1.5|2
+preikestolen|岩中劍 Sverd i fjell|0.25|0.5
+providence|聽濤山莊 The Breakers|1|2
+providence|紐波特懸崖步道 Newport Cliff Walk|1|3
+providence|羅德島設計學院美術館 RISD Museum|1.5|2.5
+providence|羅德島州議會大廈 Rhode Island State House|0.5|1
+providence|水景公園 Waterplace Park and Riverwalk|0.5|1
+providence|羅傑威廉斯公園動物園 Roger Williams Park Zoo|2|3
+providence|亞當斯堡 Fort Adams|1|1.5|https://fortadams.org/visit/|Visit - Fort Adams|自助約 1 小時、導覽 90 分鐘
+providence|普羅維登斯雅典娜圖書館 The Providence Athenaeum|0.5|0.75
+providence|國際網球名人堂 International Tennis Hall of Fame|1|2
+puertovallarta|海濱大道 Malecón|1|2
+puertovallarta|亡者海灘 Playa Los Muertos|1|3
+puertovallarta|瓜達盧佩聖母教堂 Parroquia de Nuestra Señora de Guadalupe|0.25|0.5
+puertovallarta|十字架山觀景台 Mirador Cerro de la Cruz|0.75|1.5
+puertovallarta|巴亞爾塔植物園 Vallarta Botanical Garden|2|3.5
+puertovallarta|庫阿萊河島 Isla Cuale|0.75|1.5
+puertovallarta|海軍博物館 Museo Naval|0.75|1.5
+puertovallarta|外國佬峽谷 Gringo Gulch|0.5|1
+punakaiki|薄餅岩與噴水洞步道 Pancake Rocks and Blowholes Walk|0.5||https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/paparoa-national-park/things-to-do/tracks/pancake-rocks-and-blowholes-walk/|DOC – Pancake Rocks and Blowholes Walk
+punakaiki|杜魯門步道 Truman Track|0.5|1
+punakaiki|波羅拉里河步道 Pororari River Track|1.5|3.5
+punakaiki|普納凱基洞穴 Punakaiki Cavern|0.25|0.5
+punakaiki|帕帕羅瓦步道 Paparoa Track|4|8
+punakaiki|惡風角海獅棲地 Cape Foulwind|0.5|1
+qingdao|嶗山太清宮 Laoshan Taiqing Palace|2.5|4
+qingdao|八大關 Badaguan|1.5|3
+qingdao|棧橋 Zhanqiao Pier|0.5|1
+qingdao|聖彌愛爾大教堂 St. Michael's Cathedral|0.5|0.75
+qingdao|仰口 Yangkou|2|4
+qingdao|小麥島公園 Xiaomai Island Park|0.5|1
+qingdao|青島海底世界與水族館 Qingdao Underwater World|2|3
+qingdao|青島啤酒博物館 Tsingtao Brewery Museum|1|1.5|https://en.wikivoyage.org/wiki/Qingdao|Qingdao – Wikivoyage
+qinghailake|二郎劍景區 Erlangjian|1.5|3
+qinghailake|黑馬河 Heimahe|0.5|1
+qinghailake|日月山 Riyue Mountain|0.5|1
+qinghailake|原子城紀念館 Atomic City Memorial Hall|1|1.5
+qinghailake|塔爾寺 Kumbum Monastery|2|3|https://www.tulatour.com/destination/taersi/|塔尔寺介绍与门票（tulatour）
+qinghailake|橡皮山埡口 Xiangpi Mountain Pass|0.25|0.5
+quanzhou|開元寺 Kaiyuan Temple|1|2
+quanzhou|泉州海外交通史博物館 Maritime Museum|1|2
+quanzhou|清淨寺 Qingjing Mosque|0.5|0.75
+quanzhou|清源山老君岩 Qingyuan Mountain|1.5|3
+quanzhou|洛陽橋 Luoyang Bridge|0.75|1.5
+quanzhou|天后宮 Tianhou Temple|0.5|0.75
+quanzhou|安平橋 Anping Bridge|1|1.5
+quanzhou|崇武古城 Chongwu Ancient City|1.5|2.5
+quebec_city|芳堤娜城堡 Château Frontenac|0.25|0.75
+quebec_city|小尚普蘭區 Quartier Petit Champlain|0.75|1.5
+quebec_city|蒙莫朗西瀑布 Chute Montmorency|1.5|2.5
+quebec_city|杜弗林平台 Terrasse Dufferin|0.5|1
+quebec_city|魁北克城塞 Citadelle de Québec|1.5|2|https://www.lacitadelle.qc.ca/en/admission-hours|Admission & hours – La Citadelle de Québec
+quebec_city|皇家廣場 Place Royale|0.25|0.5
+quebec_city|文明博物館 Musée de la civilisation|1.5|3
+quebec_city|魁北克國立美術館 Musée national des beaux-arts du Québec|1.5|3
+quebec_city|亞伯拉罕平原 Plaines d'Abraham|0.75|2
+quebec_city|魁北克省議會大樓 Hôtel du Parlement|0.75|1.5
+queenstown|箭鎮華人聚落 Arrowtown Chinese Settlement|0.5|0.75
+queenstown|益智世界 Puzzling World|1.5|2.5
+queenstown|卡瓦勞橋高空彈跳 Kawarau Bridge Bungy|1.5||https://www.bungy.co.nz/queenstown/kawarau-bungy-centre/kawarau-bridge-bungy/|卡瓦勞橋高空彈跳 Kawarau Bridge Bungy|自行開車前往、含彈跳
+queenstown|奇異鳥公園 Kiwi Park Queenstown|1.5|2.5
+queenstown|沙特歐瓦噴射快艇 Shotover Jet|1||https://www.shotoverjet.com/faq/|FAQ|自行開車；船上約 25 分鐘
+queenstown|國家運輸與玩具博物館 National Transport & Toy Museum|1.5|2.5
+regina|薩斯喀徹溫省議會大樓 Saskatchewan Legislative Building|0.5|1
+regina|皇家騎警遺產中心 RCMP Heritage Centre|1|2
+regina|皇家薩斯喀徹溫博物館 Royal Saskatchewan Museum|1.5|2.5
+regina|瓦斯卡納中心 Wascana Centre|1|2.5
+regina|薩斯喀徹溫科學中心 Saskatchewan Science Centre|2|3
+regina|麥肯齊美術館 MacKenzie Art Gallery|1|2
+regina|維多利亞公園 Victoria Park|0.25|0.75
+reno|國家汽車博物館 National Automobile Museum|1.5|2.5
+reno|維吉尼亞城 Virginia City|2|4
+reno|內華達美術館 Nevada Museum of Art|1|2
+reno|聖拉斐爾牧場公園 Rancho San Rafael Regional Park|1|2
+reno|內華達探索博物館 The Discovery|1.5|3
+reno|艾德懷德公園 Idlewild Park|0.5|1.5
+reno|第四區學校博物館 Fourth Ward School Museum|0.75|1.5
+reno|太浩帕利塞茲滑雪場 Palisades Tahoe|4|8
+reno|玫瑰山滑雪場 Mt. Rose Ski Tahoe|4|8
+rhinevalley|羅蕾萊岩 Loreley|0.5|1.5
+rhinevalley|馬克斯堡 Marksburg|1|1.5
+rhinevalley|萊茵岩城堡 Burg Rheinfels|1|2
+rhinevalley|博帕德纜椅 Sesselbahn Boppard|1|2
+rhinevalley|埃倫布賴特施泰因要塞 Ehrenbreitstein|1.5|2.5
+rhinevalley|下瓦爾德紀念碑 Niederwalddenkmal|0.75|1.5
+rhinevalley|埃爾茨堡 Burg Eltz|1.5|2.5
+riga|黑頭宮 Melngalvju nams|0.75|1.5
+riga|聖彼得教堂 Svētā Pētera baznīca|0.5|1
+riga|里加主教座堂 Rīgas Doms|0.5|1
+riga|中央市場 Rīgas Centrāltirgus|0.75|1.5
+riga|阿爾伯特街 Alberta iela|0.5|0.75
+riga|朗代爾宮 Rundāles pils|2|3
+riga|圖萊達城堡 Turaidas pils|1.5|2.5
+riga|尤爾馬拉海灘 Jūrmala|1|3
+rio|救世基督像 Christ the Redeemer (Cristo Redentor)|1|2
+rio|糖麵包山 Sugarloaf Mountain (Pão de Açúcar)|1.5|2.5
+rio|塞拉隆階梯 Escadaria Selarón|0.5|0.75
+rio|明日博物館 Museu do Amanhã|1.5|2.5
+rio|里約植物園 Jardim Botânico do Rio de Janeiro|1.5|2.5
+rio|馬拉卡納球場 Maracanã Stadium|1|2
+rio|阿爾波多岩 Arpoador|0.5|1
+rio|拉吉公園 Parque Lage|0.75|1.5
+rio|聖特雷莎老電車 Santa Teresa Tram|0.75|1.5
+rio|羅德里戈弗雷塔斯潟湖 Lagoa Rodrigo de Freitas|1|2
+rio|聖塞巴斯蒂安大教堂 Metropolitan Cathedral of Saint Sebastian|0.25|0.5
+rio|提茹卡國家公園 Tijuca National Park|2|4
+rome|梵蒂岡博物館 Musei Vaticani|2.5|4
+rome|聖彼得大教堂 Basilica di San Pietro|1|2
+rome|萬神殿 Pantheon|0.5|0.75
+rome|古羅馬廣場與帕拉蒂尼山 Foro Romano e Palatino|2|3
+rome|聖天使城堡 Castel Sant’Angelo|1.5|2
+rome|亞壁古道 Via Appia Antica|1.5|4
+rome|泰斯塔喬市場 Mercato di Testaccio|0.75|1.5
+ronda|新橋 Puente Nuevo|0.5|1
+ronda|隆達鬥牛場 Plaza de Toros|0.75|1.5
+ronda|阿拉伯浴場 Baños Árabes|0.5|0.75
+ronda|塞特尼爾 Setenil de las Bodegas|1|2
+ronda|薩阿拉與格拉薩萊馬 Zahara de la Sierra|1.5|3
+ronda|皮萊塔洞穴 Cueva de la Pileta|1||https://andalucia.com/adventure/cuevadelapileta.htm|Andalucia.com: Cueva de la Pileta
+ronda|國王步道 Caminito del Rey|2.5|4
+rothenburg|羅騰堡市政廳塔樓 Rathausturm|0.5|0.75
+rothenburg|聖雅各教堂 St. Jakobskirche|0.5|1
+rothenburg|丁克爾斯比爾聖喬治教堂 St. Georg|0.5|0.75
+rothenburg|訥德林根聖喬治教堂塔樓 Daniel|0.75|1
+rothenburg|里斯隕石坑博物館 Rieskrater Museum|0.75|1.5
+rothenburg|符茲堡主教宮 Würzburger Residenz|1.5|2.5
+rothenburg|哈爾堡城堡 Schloss Harburg|1|1.5
+rotterdam|小孩堤防風車群 Kinderdijk|2|3
+rotterdam|市集大廳 Markthal|0.5|1
+rotterdam|方塊屋 Kubuswoningen|0.25|0.75
+rotterdam|布尼根美術館倉庫 Depot Boijmans|1.5|2
+rotterdam|歐洲之桅 Euromast|0.75|1.5
+rotterdam|布萊多普動物園 Diergaarde Blijdorp|3|4
+rotterdam|馬斯朗防潮閘 Maeslantkering|0.75|1.5
+rotterdam|台夫特新教堂 Nieuwe Kerk Delft|0.75|1.5
+rovaniemi|聖誕老人村 Santa Claus Village|2|4
+rovaniemi|北極科學中心 Arktikum|1.5|2.5
+rovaniemi|奧納斯山自然步道 Ounasvaara|1.5|2.5
+rovaniemi|奧蒂瀑布 Auttiköngäs|1|2
+rovaniemi|拉努阿野生動物園 Ranua|2|3.5
+rovaniemi|聖誕老人地下樂園 SantaPark|2|4
+rovaniemi|北極圈健行區 Napapiirin retkeilyalue|1|3
+salzburg|薩爾斯堡要塞 Festung Hohensalzburg|1.5|2.5
+salzburg|莫札特出生地 Mozarts Geburtshaus|1||https://mozarteum.at/en/mozart-museums/mozarts-birthplace|莫札特出生地 Mozarts Geburtshaus
+salzburg|糧食胡同 Getreidegasse|0.5|1
+salzburg|米拉貝爾宮花園 Schloss Mirabell|0.5|1
+salzburg|海爾布倫宮機關噴泉 Schloss Hellbrunn|0.75||https://www.salzburg.info/es/guia-de-viaje/salzburg-a-z/hellbrunn-schloss-und-wasserspiele_az_5390|Salzburg.info: Schloss Hellbrunn|只算機關噴泉，約 50 分鐘
+salzburg|溫特斯貝格山纜車 Untersbergbahn|2|4
+salzburg|聖彼得墓園與地下墓窟 Friedhof St. Peter|0.5|1
+salzburg|自然之家 Haus der Natur|2|3
+sanmiguel|聖米迦勒教區教堂 Parroquia de San Miguel Arcángel|0.5|0.75
+sanmiguel|中央花園 El Jardín|0.25|0.75
+sanmiguel|阿托托尼爾科聖殿 Santuario de Atotonilco|0.5|1
+sanmiguel|查科植物園 El Charco del Ingenio|1.5|3
+sanmiguel|奧羅拉紡織廠藝術區 Fábrica La Aurora|1|2
+sanmiguel|聖母谷遺址 Cañada de la Virgen|2.5||https://en.wikipedia.org/wiki/Ca%C3%B1ada_de_la_Virgen|Cañada de la Virgen – Wikipedia|從遊客中心出發來回
+sanmiguel|街角玩具博物館 Museo La Esquina|0.5|1
+sanmiguel|伊格納西奧・拉米雷斯文化中心 Centro Cultural Ignacio Ramírez|0.5|1
+sanmiguel|阿連德故居博物館 Museo Casa de Allende|0.75|1.5
+sanmiguel|華雷斯公園 Parque Benito Juárez|0.5|1
+sanqingshan|南清園 Nanqing Garden|2|3
+sanqingshan|高空棧道 Cliff Walkways|2|4
+sanqingshan|三清宮 Sanqing Palace|0.5|1
+sanqingshan|望仙谷 Wangxian Valley|3|5
+sanqingshan|婺源篁嶺 Huangling Village|2.5|4
+sanqingshan|靈山 Lingshan Cliff Walk|3|5
+sanqingshan|神農宮溶洞 Shennong Cave|1|2
+santafe|總督府與新墨西哥歷史博物館 Palace of the Governors|1.5|2.5
+santafe|國際民俗藝術博物館 Museum of International Folk Art|1|2
+santafe|歐姬芙博物館 Georgia O'Keeffe Museum|1|1.5
+santafe|洛雷托禮拜堂 Loretto Chapel|0.25|0.5
+santafe|聖方濟各主教座堂 Cathedral Basilica of St. Francis|0.5|0.75
+santafe|聖米格爾禮拜堂 San Miguel Chapel|0.25|0.75
+santafe|燕子牧場生活史博物館 El Rancho de las Golondrinas|2||https://golondrinas.org/plan-your-visit/hoursfees/|Hours & Fees – El Rancho de las Golondrinas
+santafe|印第安藝術與文化博物館 Museum of Indian Arts & Culture|1|2
+santafe|新墨西哥州議會大廈 New Mexico State Capitol|0.5|1
+santiago|聖克里斯托瓦爾山 Cerro San Cristóbal|2|3.5
+santiago|前哥倫布藝術博物館 Museo Chileno de Arte Precolombino|1.5|2.5
+santiago|聶魯達故居 La Chascona|0.75|1.5
+santiago|天空觀景台 Sky Costanera (Gran Torre)|0.75|1.5
+santiago|聖露西亞山 Cerro Santa Lucía|0.75|1.5
+santiago|拉維加中央市場 La Vega Central|0.75|1.5
+santiago|多明尼各手工藝村 Centro Artesanal Los Dominicos|1|2
+santiago|記憶與人權博物館 Museo de la Memoria y los Derechos Humanos|1.5|3
+santiago|莫內達宮 Palacio de La Moneda|0.5|1
+santiago|國立美術館 Museo Nacional de Bellas Artes|1|2
+santiago|互動科學館 Museo Interactivo Mirador (MIM)|2|4
+santiago|金塔諾馬爾公園 Parque Quinta Normal|1.5|3.5
+santiago_es|聖地牙哥主教座堂 Catedral|1|2
+santiago_es|奧布拉多伊羅廣場 Praza do Obradoiro|0.25|0.5
+santiago_es|阿巴斯托斯市場 Mercado de Abastos|0.5|1
+santiago_es|阿拉米達公園 Parque da Alameda|0.5|1
+santiago_es|加利西亞民俗博物館 Museo do Pobo Galego|1|1.5
+santiago_es|朝聖博物館 Museo das Peregrinacións|1|1.5
+santiago_es|菲斯特拉燈塔 Faro de Fisterra|0.75|1.5
+santiago_es|海克力士塔 Torre de Hércules|0.75|1.5
+sanya|蜈支洲島 Wuzhizhou Island|4|8
+sanya|南山文化旅遊區 Nanshan|3|4.5
+sanya|大東海 Dadonghai Beach|1|3
+sanya|亞龍灣熱帶天堂森林公園 Yalong Bay Forest Park|2|4
+sanya|鹿回頭公園 Luhuitou Park|1|2
+sanya|天涯海角 Tianya Haijiao|1.5|2.5
+sanya|西島 West Island|3|6
+sanya|三亞千古情景區 Sanya Romance Park|3|5
+sapporo|大通公園與札幌電視塔 Odori Park & Sapporo TV Tower|1|2
+sapporo|莫埃來沼公園 Moerenuma Park|1.5|3
+sapporo|札幌啤酒博物館 Sapporo Beer Museum|1|1.5
+sapporo|支笏湖 Lake Shikotsu|1|2.5
+sapporo|白色戀人公園 Shiroi Koibito Park|1.5|2.5
+sapporo|北海道開拓村 Historical Village of Hokkaido|2|3
+sapporo|藻岩山 Mount Moiwa|1|2
+sapporo|北海道廳舊本廳舍（紅磚廳舍） Former Hokkaido Government Office|0.75|1.5
+sapporo|定山溪溫泉 Jozankei Onsen|1.5|4
+sapporo|二條市場 Nijo Market|0.5|1
+saskatoon|瓦努斯克溫遺產公園 Wanuskewin Heritage Park|2|3
+saskatoon|西部開發博物館 Western Development Museum|1.5|2.5
+saskatoon|雷邁現代美術館 Remai Modern|1.5|2.5
+saskatoon|米瓦辛河岸步道 Meewasin Trail|0.75|2
+saskatoon|林業農場公園動物園 Forestry Farm Park & Zoo|1.5|3
+saskatoon|加拿大烏克蘭博物館 Ukrainian Museum of Canada|0.75|1.5
+saskatoon|金斯曼公園遊樂場 Playland at Kinsmen Park|1|2
+savannah|福賽斯公園 Forsyth Park|0.5|1.5
+savannah|沃姆斯洛歷史遺址 Wormsloe State Historic Site|1|2
+savannah|河街 River Street|1|2
+savannah|博納文圖爾墓園 Bonaventure Cemetery|1|2
+savannah|薩凡納施洗聖約翰主教座堂 Cathedral Basilica of St. John the Baptist|0.5|0.75
+savannah|泰碧島燈塔 Tybee Island Light Station|0.75|1.5
+savannah|特爾費爾博物館 Telfair Museums|1.5|3
+savannah|喬治亞州鐵路博物館 Georgia State Railroad Museum|1|2
+savannah|城市市場 City Market|0.5|1.5
+sayram|松樹頭 Songshutou|0.75|1.5
+sayram|克勒湧珠 Kele Springs|0.25|0.5
+sayram|點將台 Dianjiangtai|0.5|0.75
+sayram|果子溝大橋觀景點 Guozigou Bridge Viewpoint|0.25|0.5
+sayram|惠遠古城 Huiyuan Ancient City|1|2
+sayram|六星街 Six-Star Street|1|2
+sayram|漢人街大巴扎 Hanren Street Bazaar|0.75|1.5
+sb|聖塔芭芭拉傳教所 Old Mission Santa Barbara|0.75|1.5
+sb|史登斯碼頭 Stearns Wharf|0.5|1.5
+sb|聖塔芭芭拉植物園 Santa Barbara Botanic Garden|1|2|https://sbbotanicgarden.org/|聖塔芭芭拉植物園 Santa Barbara Botanic Garden
+sb|聖塔芭芭拉自然史博物館 Santa Barbara Museum of Natural History|1.5|2.5
+sb|聖塔芭芭拉動物園 Santa Barbara Zoo|2|3
+sb|放克區 Funk Zone|1|2.5
+sb|聖塔芭芭拉藝術工藝市集 Santa Barbara Arts and Crafts Show|0.75|1.5
+sb|聖塔芭芭拉美術館 Santa Barbara Museum of Art|1|2
+sb|聖塔芭芭拉要塞 El Presidio de Santa Bárbara|0.5|1
+sb|聖塔芭芭拉港 Santa Barbara Harbor|0.75|1.5
+sb|蝴蝶海灘 Butterfly Beach|1|2
+sd|巴爾波亞公園 Balboa Park|3|7
+sd|卡布里歐國家紀念區 Cabrillo National Monument|1.5|2.5
+sd|拉荷亞灣 La Jolla Cove|1|2.5
+sd|聖地牙哥野生動物園 San Diego Zoo Safari Park|4|7
+sd|煤氣燈街區 Gaslamp Quarter|1|2
+sd|貝爾蒙特公園 Belmont Park|1.5|3
+sd|索萊達山 Mount Soledad|0.25|0.5
+sd|聖地牙哥傳教所 Mission San Diego de Alcalá|0.75|1
+sd|奇卡諾公園 Chicano Park|0.5|1
+sd|多利松州立自然保護區 Torrey Pines State Natural Reserve|1|2.5
+seattle|奇胡利玻璃藝術園 Chihuly Garden and Glass|1|2|https://www.chihulygardenandglass.com/visit/plan-your-visit|Plan Your Visit – Chihuly Garden and Glass
+seattle|飛行博物館 The Museum of Flight|2.5|4
+seattle|西雅圖水族館 Seattle Aquarium|2|3
+seattle|巴拉德船閘 Hiram M. Chittenden Locks|0.75|1.5
+seattle|流行文化博物館 Museum of Pop Culture|2|3
+seattle|西雅圖中央圖書館 Seattle Central Library|0.5|1
+seattle|煤氣廠公園 Gas Works Park|0.5|1
+seattle|發現公園 Discovery Park|1.5|3
+seattle|弗里蒙特巨魔 Fremont Troll|0.25|0.5
+seattle|凱瑞公園 Kerry Park|0.25|0.5
+sedona|聖十字教堂 Chapel of the Holy Cross|0.5|0.75
+sedona|惡魔橋步道 Devil's Bridge Trail|2|3
+sedona|滑石州立公園 Slide Rock State Park|1.5|3
+sedona|紅岩州立公園 Red Rock State Park|1.5|2.5
+sedona|帕拉特基遺址 Palatki Heritage Site|1|2
+sedona|博因頓峽谷 Boynton Canyon|2.5|4
+sedona|斷箭步道 Broken Arrow Trail|1.5|2
+sedona|塞多納遺產博物館 Sedona Heritage Museum|0.75|1
+sendai|松島灣觀光船 Matsushima Bay Cruise|0.75||https://www.matsushima.or.jp/timesheet/|松島島嶼觀光船 時刻表|仁王丸航程約 50 分鐘
+sendai|瑞巖寺 Zuigan-ji|0.5|0.75|https://www.zuiganji.or.jp/guide/|瑞巖寺 參拜時間與費用
+sendai|瑞鳳殿 Zuihoden|0.5|1|https://www.sentabi.jp/spots/2|瑞鳳殿（仙台旅日和）
+sendai|青葉城跡 Sendai Castle Ruins|0.75||https://www.sentabi.jp/spots/60|仙台城跡（仙台旅日和）|城跡約 40 分、資料館 25 分
+sendai|鹽竈水產物仲卸市場 Shiogama Fish Market|0.75|1.5
+sendai|山寺立石寺 Yamadera|2|3|https://en.wikivoyage.org/wiki/Yamagata|Yamagata – Wikivoyage|上下山來回
+sendai|秋保大瀑布 Akiu Great Falls|0.5|1.5
+sendai|八木山動物公園 Yagiyama Zoo|2|3
+seoul|宗廟 Jongmyo Shrine|1|1.5
+seoul|廣藏市場 Gwangjang Market|0.75|1.5
+seoul|德壽宮 Deoksugung|1|2
+seoul|清溪川 Cheonggyecheon Stream|0.5|1.5
+seoul|樂天世界 Lotte World Adventure|5|8
+seoul|國立現代美術館首爾館 MMCA Seoul|1.5|2.5
+seoul|樂天世界塔 Seoul Sky, Lotte World Tower|1|1.5
+seoul|戰爭紀念館 War Memorial of Korea|2|3
+seoul|漢陽都城駱山段 Seoul City Wall, Naksan Section|1||https://mediahub.seoul.go.kr/archives/2014466|서울시 미디어허브：한양도성 낙산구간|單程步行 2.1 公里
+seoul|崇禮門與南大門市場 Namdaemun Gate & Market|1|2
+seoul|東大門設計廣場 DDP|0.75|2
+seoul|北漢山 Bukhansan National Park|4|6
+seoul|昌慶宮 Changgyeonggung Palace|1|1.5
+seoul|星空圖書館與會展商場 Starfield Library, COEX Mall|0.75|2
+seoul|汝矣島漢江公園 Yeouido Hangang Park|1|3
+seoul|明洞聖堂 Myeongdong Cathedral|0.5|0.75
+seoul|奉恩寺 Bongeunsa Temple|0.5|1
+seville|塞維亞主教座堂與希拉達塔 Catedral de Sevilla y Giralda|3||https://www.civitatis.com/en/seville/tickets-cathedral/|Seville Cathedral tickets - Civitatis|完整參觀
+seville|彼拉多之家 Casa de Pilatos|1|1.5
+seville|特里亞納市場 Mercado de Triana|0.75|1.5
+seville|瑪麗亞・路易莎公園 Parque de María Luisa|1|2
+seville|佛朗明哥舞蹈博物館 Museo del Baile Flamenco|1|2
+seville|黃金塔 Torre del Oro|0.5|0.75
+seville|塞維亞美術館 Museo de Bellas Artes de Sevilla|1.5|2.5
+seville|魔幻島樂園 Isla Mágica|5|8
+sf|金門公園 Golden Gate Park|2|5
+sf|渡輪大廈 Ferry Building|0.75|1.5
+sf|加州科學院 California Academy of Sciences|2.5|4
+sf|藝術宮 Palace of Fine Arts|0.5|1
+sf|阿拉莫廣場與彩繪女士 Alamo Square|0.25|0.5
+sf|九曲花街 Lombard Street|0.25|0.5
+sf|科伊特塔 Coit Tower|0.5|1
+sf|探索館 Exploratorium|3|4|https://www.citypass.com/san-francisco/exploratorium|San Francisco CityPASS – Exploratorium
+sf|舊金山現代藝術博物館 SFMOMA|2|3.5
+sf|雙子峰 Twin Peaks|0.25|0.75
+sf|華特迪士尼家族博物館 Walt Disney Family Museum|1.5|2.5
+sf|金門大橋 Battery Spencer 觀景點|0.25|0.5
+shanghai|豫園 Yu Garden|1|2
+shanghai|上海中心大廈 Shanghai Tower|1|2
+shanghai|上海迪士尼樂園 Shanghai Disneyland|8|10
+shanghai|朱家角古鎮 Zhujiajiao|2|3.5
+shanghai|四行倉庫抗戰紀念館 Sihang Warehouse Battle Memorial|1|1.5
+shanghai|龍華寺 Longhua Temple|0.5|1
+shanghai|上海科技館 Shanghai Science and Technology Museum|3|5
+shanghai|東方明珠 Oriental Pearl Tower|1|2
+shanghai|上海博物館人民廣場館 Shanghai Museum, People’s Square|2|3
+shanghai|上海自然博物館 Shanghai Natural History Museum|2|4
+shanghai|上海當代藝術博物館 Power Station of Art|1.5|2.5
+shanghai|上海市歷史博物館 Shanghai History Museum|1.5|2.5
+shanghai|田子坊 Tianzifang|1|2
+shanghai|玉佛禪寺 Jade Buddha Temple|0.75|1.5
+shanghai|中華藝術宮 China Art Museum|2|3
+shanghai|上海動物園 Shanghai Zoo|2.5|4
+shanghai|泰晤士小鎮 Thames Town|1|2
+shanghai|上海博物館東館 Shanghai Museum East|2.5|4
+shanghai|上海猶太難民紀念館 Shanghai Jewish Refugees Museum|1|1.5
+shanghai|上海天文館 Shanghai Astronomy Museum|4|6
+shangrila|松贊林寺 Songzanlin Monastery|1.5|2.5
+shangrila|普達措國家公園 Pudacuo National Park|3.5|5
+shangrila|獨克宗古城 Dukezong Old Town|1.5|2.5
+shangrila|納帕海 Napa Lake|1|2
+shangrila|虎跳峽上峽谷 Upper Tiger Leaping Gorge|1.5|2.5
+shangrila|東竹林寺 Dongzhulin Monastery|0.5|1
+shangrila|白馬雪山埡口 Baima Snow Mountain Pass|0.25|0.5
+shanhaiguan|天下第一關 First Pass Under Heaven|2|4|https://www.travelchinaguide.com/china_great_wall/scene/hebei/shanhaiguan/index.htm|TravelChinaGuide：Shanhaiguan Great Wall|城牆約 2 小時，古城再 2 小時
+shanhaiguan|老龍頭 Old Dragon's Head|3|4|https://www.travelchinaguide.com/china_great_wall/scene/hebei/shanhaiguan/laolongtou.htm|TravelChinaGuide：Laolongtou
+shanhaiguan|角山長城 Jiaoshan Great Wall|2|4|https://www.travelchinaguide.com/china_great_wall/scene/hebei/jiaoshan.htm|TravelChinaGuide：Jiaoshan|依步道路線不同
+shanhaiguan|鴿子窩公園 Pigeon Nest Park|1|2
+shanhaiguan|老虎石海上公園 Tiger Rock Beach|1|2
+shanhaiguan|秦皇島野生動物園 Qinhuangdao Wildlife Park|3|4
+shanhaiguan|沙丘美術館 UCCA Dune|1|2
+shaoxing|魯迅故里 Lu Xun Native Place|1.5|3
+shaoxing|沈園 Shen Garden|0.75|1.5
+shaoxing|東湖 East Lake|1.5|2.5
+shaoxing|蘭亭 Lanting|1.5|2.5
+shaoxing|八字橋 Bazi Bridge|0.25|0.5
+shaoxing|倉橋直街 Cangqiao Street|0.75|1.5
+shaoxing|會稽山大禹陵 Kuaiji Mountain|1.5|3
+shaoxing|中國黃酒博物館 Yellow Wine Museum|0.75|1.5
+sharkbay|猴子米亞海豚 Monkey Mia Dolphins|1|2
+sharkbay|貝殼沙灘 Shell Beach|0.5|1
+sharkbay|佩隆牧場遺址 Peron Homestead Precinct|0.75|2
+sharkbay|哈梅林池疊層石 Hamelin Pool Stromatolites|0.5|1
+sharkbay|鯊魚灣海洋公園 Ocean Park Aquarium|0.75|1|https://oceanpark.com.au/|Ocean Park Aquarium
+sharkbay|鯊魚灣探索中心 Shark Bay Discovery Centre|0.75|1.5
+sharkbay|鷹崖 Eagle Bluff|0.5|0.75
+shennongjia|神農谷 Shennong Valley|1|3
+shennongjia|板壁岩 Banbiyan|0.75|1.5
+shennongjia|大九湖 Dajiuhu Wetland|3|4.5
+shennongjia|官門山 Guanmenshan|1.5|3
+shennongjia|天生橋 Tianshengqiao|0.75|1.5
+shennongjia|神農壇 Shennong Altar|0.75|1.5
+shennongjia|天燕景區 Tianyan|2|3.5
+shenyang|瀋陽故宮 Shenyang Imperial Palace|2|3|https://en.wikivoyage.org/wiki/Shenyang|Shenyang – Wikivoyage
+shenyang|張學良舊居 Zhang Xueliang's Former Residence|1.5||https://www.thechinajourney.com/shenyang-travel-guide/|The China Journey：Shenyang travel guide|金融博物館另計
+shenyang|中街 Zhongjie Street|1|2
+shenyang|清昭陵與北陵公園 Zhaoling Tomb|2|3|https://en.wikivoyage.org/wiki/Shenyang|Shenyang – Wikivoyage|陵寢加公園
+shenyang|清福陵 Fuling Tomb|1|2
+shenyang|九一八歷史博物館 September 18 Museum|2||https://en.wikivoyage.org/wiki/Shenyang|Shenyang – Wikivoyage
+shenyang|遼寧省博物館 Liaoning Provincial Museum|2.5|4
+shenyang|遼寧古生物博物館 Paleontological Museum of Liaoning|1.5|2.5
+shenzhen|平安金融中心雲際觀光層 Ping An Finance Centre|1|1.5
+shenzhen|大鵬所城 Dapeng Fortress|1.5|2.5
+shenzhen|深圳博物館（歷史民俗館） Shenzhen Museum|1.5|2.5
+shenzhen|錦繡中華民俗村 Splendid China Folk Village|4|6
+shenzhen|梧桐山 Wutong Mountain|4|6
+shenzhen|大芬油畫村 Dafen Oil Painting Village|1|2
+shenzhen|深圳灣公園 Shenzhen Bay Park|1|2
+shenzhen|深圳自然博物館 Shenzhen Natural History Museum|2|3
+shirahama|白良濱 Shirarahama Beach|1|3
+shirahama|崎之湯 Saki-no-Yu|0.5|1
+shirahama|三段壁洞窟 Sandanbeki Cave|0.5|1
+shirahama|千疊敷 Senjojiki|0.25|0.75
+shirahama|圓月島 Engetsu Island|0.25|0.5
+shirahama|冒險大世界 Adventure World|5|8
+shirahama|橋杭岩 Hashigui-iwa|0.25|0.5
+shiretoko|知床五湖 Shiretoko Five Lakes|1.75|3|https://www.goko.go.jp/ground_pathway.html|知床五湖 地面步道|5/10–7/31 跟嚮導走地面步道
+shiretoko|弗雷佩瀑布步道 Furepe Falls|0.75|1.5
+shiretoko|卡姆伊瓦卡湯瀑布 Kamuiwakka Falls|1.5|2.5
+shiretoko|知床峠 Shiretoko Pass|0.25|0.5
+shiretoko|歐辛克辛瀑布 Oshinkoshin Falls|0.25|0.5
+shiretoko|知床世界遺產中心 World Heritage Conservation Center|0.25|0.75
+shiretoko|鄂霍次克流冰館 Okhotsk Ryuhyo Museum|1|1.5
+siguniang|雙橋溝 Shuangqiao Valley|8||https://www.sgns.cn/understand/sqg|四姑娘山官網：雙橋溝
+siguniang|長坪溝 Changping Valley|8||https://www.sgns.cn/understand/cpg|四姑娘山官網：長坪溝
+siguniang|海子溝 Haizi Valley|4||https://www.sgns.cn/understand/hzg|四姑娘山官網：海子溝
+siguniang|貓鼻梁觀景台 Maobiliang Viewpoint|0.25|0.5
+siguniang|臥龍神樹坪熊貓基地 Shenshuping Panda Base|2|3
+siguniang|沃日土司官寨 Wori Chieftain Fortress|0.5|1
+singapore|新加坡植物園 Singapore Botanic Gardens|2|3
+singapore|新加坡動物園 Singapore Zoo|3|5
+singapore|夜間野生動物園 Night Safari|2.5|3.5
+singapore|飛禽天堂 Bird Paradise|3|4
+singapore|新加坡國家美術館 National Gallery Singapore|3||https://www.nationalgallery.sg/visit|Visit
+singapore|新加坡國家博物館 National Museum of Singapore|2|3
+singapore|佛牙寺 Buddha Tooth Relic Temple|0.75|1.5
+singapore|天福宮 Thian Hock Keng|0.5|0.75
+singapore|虎豹別墅 Haw Par Villa|1|2
+singapore|烏敏島 Pulau Ubin|3|6
+singapore|新加坡環球影城 Universal Studios Singapore|5|8
+singapore|亞洲文明博物館 Asian Civilisations Museum|1.5|2.5
+singapore|西樂索砲台 Fort Siloso|1|2
+skye|斯托爾老人 Old Man of Storr|2|2.5
+skye|奎朗 Quiraing|2|4
+skye|仙女池 Fairy Pools|1|2
+skye|尼斯特角 Neist Point|1|2
+skye|登維根城堡 Dunvegan Castle|2||https://www.dunvegancastle.com/visit/|Dunvegan Castle & Gardens: Visit
+skye|波特里 Portree|1|2
+skye|天空島生活博物館 Skye Museum of Island Life|0.75|1.5
+slc|猶他自然史博物館 Natural History Museum of Utah|2|3|https://nhmu.utah.edu/visit/hours|Hours – Natural History Museum of Utah
+slc|雪鳥纜車與隱峰 Snowbird Aerial Tram|1.5|3
+slc|此地遺產公園 This Is The Place Heritage Park|1.5|3
+slc|紅山丘植物園 Red Butte Garden|1.5|2.5
+slc|霍格爾動物園 Hogle Zoo|2.5|4
+slc|崔西鳥園 Tracy Aviary|1|2
+slc|吉爾加雕塑花園 Gilgal Sculpture Garden|0.25|0.5
+slc|猶他美術館 Utah Museum of Fine Arts|1.5|2.5
+slc|克拉克天文館 Clark Planetarium|1|2
+snowdonia|斯諾登登山火車 Snowdon Mountain Railway|2.5||https://snowdonrailway.co.uk/times-prices/|Snowdon Mountain Railway: Times & prices|來回山頂全程
+snowdonia|卡那封城堡 Caernarfon Castle|1.5|2.5
+snowdonia|康威城堡 Conwy Castle|1|2
+snowdonia|伊德瓦爾冰斗 Cwm Idwal|2|3
+snowdonia|波特梅里恩村 Portmeirion|2|4
+snowdonia|燕子瀑布 Swallow Falls|0.25|0.5
+snowdonia|費斯廷約格鐵路 Ffestiniog Railway|4||https://en.wikivoyage.org/wiki/Porthmadog|Porthmadog – Wikivoyage|搭火車來回全程
+snowymountains|科修斯科纜車與鷹巢 Kosciuszko Chairlift & Eagles Nest|1|2.5
+snowymountains|科修斯科山頂 Mount Kosciuszko Summit|6|8|https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/Mount-Kosciuszko-Summit-walk|NSW National Parks: Mount Kosciuszko Summit walk
+snowymountains|夏洛特隘口觀景台 Charlotte Pass Lookout|0.25|0.75
+snowymountains|亞仁勾比利溶洞 Yarrangobilly Caves|2|4
+snowymountains|藍湖 Blue Lake|4|5.5
+snowymountains|史卡梅爾斯嶺觀景台 Scammells Ridge Lookout|0.25|0.5
+snowymountains|華萊士克雷吉觀景台 Wallace Craigie Lookout|0.25|0.5
+sofia|里拉修道院 Rilski manastir|1.5|3
+sofia|亞歷山大・涅夫斯基大教堂 Aleksandar Nevski|0.5|0.75
+sofia|博亞納教堂 Boyanska tsarkva|0.5|0.75
+sofia|聖喬治圓形教堂 Sveti Georgi|0.25|0.5
+sofia|索菲亞歷史博物館 Sofia History Museum|1|1.5
+sofia|國家歷史博物館 National Museum of History|2|3
+sofia|國家自然史博物館 National Museum of Natural History|1|1.5
+sofia|金橋石河 Zlatnite Mostove|0.5|1.5
+sokcho|雪嶽山纜車與權金城 Seoraksan Cable Car & Gwongeumseong|1|2
+sokcho|束草觀光水產市場 Sokcho Tourist & Fishery Market|1|1.5
+sokcho|新興寺 Sinheungsa|0.5|1
+sokcho|蔚山岩 Ulsanbawi|4|5
+sokcho|阿爸村 Abai Village|1|2
+sokcho|洛山寺 Naksansa|1|2
+sokcho|束草海灘 Sokcho Beach|0.75|1.5
+sokcho|飛龍瀑布 Biryong Falls|1.5|2.5
+sokcho|休休庵 Hyuhyuam|0.5|1
+sokcho|五色鑄錢谷 Osaek Jujeongol Valley|1.5|3
+sokcho|河趙臺海灘 Hajodae Beach|1|3
+sokcho|雪嶽水樂園 Seorak Waterpia|3|6
+sokcho|高城統一展望臺 Goseong Unification Observatory|1|1.5
+songshan|少林寺 Shaolin Temple|1|1.5|https://us.trip.com/blog/shaolin-temple/|Shaolin Temple in Henan: Tickets, Kung Fu Shows & Pagoda Forest|只看常住院，不含武術表演
+songshan|少林寺塔林 Pagoda Forest|0.5|0.75
+songshan|少室山與三皇寨 Shaoshi Mountain|3|4|https://us.trip.com/blog/shaolin-temple/|Shaolin Temple in Henan: Tickets, Kung Fu Shows & Pagoda Forest|搭纜車上山，走棧道
+songshan|嵩陽書院 Songyang Academy|0.5|1
+songshan|中嶽廟 Zhongyue Temple|1|1.5
+songshan|觀星台 Gaocheng Observatory|0.5|1
+songshan|嵩岳寺塔 Songyue Pagoda|0.5|0.75
+split|戴克里先宮 Dioklecijanova palača|2|3|https://eurocityguide.com/croatia/split-diocletian-palace-complete-visitor-guide|Euro City Guide: Diocletian's Palace
+split|聖多米努斯主教座堂 Katedrala sv. Duje|0.75|1.5
+split|馬揚山 Marjan|1.5|3
+split|巴奇維采海灘 Bačvice|1|3
+split|青蛙標本館 Froggyland|0.5|0.75
+split|特羅吉爾 Trogir|1.5|3
+split|克利斯要塞 Tvrđava Klis|0.75|2|https://www.theglobetrotter.co.uk/2025/11/visiting-klis-fortress-split-croatia.html|The Globetrotter: Visiting Klis Fortress
+split|克爾卡國家公園 Krka|3|5
+stjohns|信號山 Signal Hill|1|2
+stjohns|斯必爾角燈塔 Cape Spear|1|1.5
+stjohns|奎迪維迪漁村 Quidi Vidi|1|2
+stjohns|紐芬蘭文化館 The Rooms|1.5|2.5
+stjohns|砲台村 The Battery|0.5|1
+stjohns|聖若翰洗者聖殿 Basilica of St. John the Baptist|0.5|0.75
+stjohns|阿默斯特堡 Fort Amherst|0.5|0.75
+stjohns|鐵路海岸博物館 Railway Coastal Museum|0.75|1.5
+stjohns|小港迷你水族館 Petty Harbour Mini Aquarium|0.5|1
+stjohns|東海岸步道 East Coast Trail|1.5|4
+stjohns|紀念大學植物園 MUN Botanical Garden|1|2
+stockholm|瓦薩號博物館 Vasa Museum|1.5|2.5
+stockholm|舊城大廣場 Stortorget|0.5|1
+stockholm|斯堪森露天博物館 Skansen|3|5
+stockholm|斯德哥爾摩市政廳 Stockholm City Hall|0.75||https://stadshuset.stockholm/en/visit-stockholm-city-hall/guided-tours/|Stockholm City Hall – Guided tours|導覽時間
+stockholm|蒙特利烏斯步道 Monteliusvägen|0.5|0.75
+stockholm|厄斯特馬爾姆市場 Östermalms Saluhall|0.5|1
+stockholm|林地墓園 Skogskyrkogården|1|2
+stockholm|阿巴合唱團博物館 ABBA The Museum|1.5|2|https://abbathemuseum.com/en/plan-your-visit|ABBA The Museum – Plan your visit
+strasbourg|史特拉斯堡聖母主教座堂 Cathédrale Notre-Dame|1|2
+strasbourg|小法蘭西 Petite France|1|1.5
+strasbourg|沃邦水壩與廊橋 Barrage Vauban, Ponts Couverts|0.25|0.75
+strasbourg|上柯尼斯堡 Château du Haut-Koenigsbourg|1.5|2
+strasbourg|希克維爾 Riquewihr|1|2.5
+strasbourg|恩特林登博物館 Musée Unterlinden|1.5|2.5
+strasbourg|科爾馬小威尼斯 Petite Venise|0.5|0.75
+strasbourg|科學樂園 Le Vaisseau|2|3
+suncheon|順天灣濕地 Suncheon Bay Wetland|2|3
+suncheon|順天灣國家庭園 Suncheon Bay National Garden|2.5|4
+suncheon|樂安邑城 Naganeupseong|1|2
+suncheon|仙巖寺 Seonamsa|1|2
+suncheon|麗水海上纜車 Yeosu Maritime Cable Car|1|1.5
+suncheon|向日庵 Hyangiram|1|1.5
+suncheon|鎮南館 Jinnamgwan|0.5|0.75
+sunmoonlake|日月潭向山自行車道 Xiangshan Bikeway|1|2
+sunmoonlake|慈恩塔 Ci-en Pagoda|0.5|1
+sunmoonlake|伊達邵 Ita Thao|1|2
+sunmoonlake|九族文化村 Formosan Aboriginal Culture Village|4|7
+sunmoonlake|車埕 Checheng|1|2
+sunmoonlake|中台禪寺 Chung Tai Chan Monastery|1|2.5
+sunmoonlake|紙教堂 Paper Dome|0.75|1.5
+sunmoonlake|溪頭自然教育園區 Xitou Nature Education Area|2|4
+sunmoonlake|水里蛇窯 Shuili Snake Kiln|1|2
+sunmoonlake|廣興紙寮 Kuanghsing Paper Factory|1|2
+sunmoonlake|集集武昌宮 Jiji Wuchang Temple|0.25|0.5
+suwon|水原華城 Hwaseong Fortress|2|3|https://en.wikivoyage.org/wiki/Suwon|Suwon – Wikivoyage|沿城牆走一圈
+suwon|華城行宮 Hwaseong Haenggung|1|1.5
+suwon|訪花隨柳亭 Banghwasuryujeong|0.25|0.75
+suwon|韓國民俗村 Korean Folk Village|3|5
+suwon|愛寶樂園 Everland|5|8
+suwon|湖巖美術館 Ho-Am Art Museum|1.5|2.5
+suwon|解憂齋廁所博物館 Haewoojae Museum|0.75|1.5
+suwon|光教山 Mount Gwanggyo|3|5
+suzhou|拙政園 Humble Administrator's Garden|1.5|2.5
+suzhou|蘇州博物館本館 Suzhou Museum|1.5|2.5
+suzhou|留園 Lingering Garden|1|2
+suzhou|虎丘 Tiger Hill|1|2
+suzhou|平江路 Pingjiang Road|1|2
+suzhou|盤門 Panmen Gate|0.75|1.5
+suzhou|周莊古鎮 Zhouzhuang|3|5
+suzhou|退思園 Retreat & Reflection Garden|0.75|1.5
+sydney|港灣大橋與橋塔觀景台 Sydney Harbour Bridge & BridgeMuseum|0.75|1.5
+sydney|回聲角觀景台 Echo Point (Three Sisters)|0.5|1.5
+sydney|皇家植物園 Royal Botanic Garden Sydney|1|2
+sydney|塔龍加動物園 Taronga Zoo|3|5
+sydney|海德公園軍營 Hyde Park Barracks|1.5||https://mhnsw.au/visit-us/hyde-park-barracks/plan-your-visit/|Plan your visit
+sydney|新南威爾斯美術館 Art Gallery of New South Wales|1.5|3
+sydney|澳洲博物館 Australian Museum|2|3
+sydney|誼園 Chinese Garden of Friendship|0.5|1
+sydney|維多利亞女王大廈 Queen Victoria Building|0.5|1
+sydney|卡梅植物學灣國家公園 Kamay Botany Bay National Park|1.5|3
+taichung|清境農場 Cingjing Farm|2|3.5
+taichung|合歡山武嶺 Hehuanshan Wuling|0.5|1
+taichung|國立自然科學博物館 National Museum of Natural Science|3|6
+taichung|逢甲夜市 Fengjia Night Market|1.5|3
+taichung|鹿港龍山寺 Lukang Longshan Temple|0.5|1
+taichung|國立臺灣美術館 National Taiwan Museum of Fine Arts|1.5|2.5
+taichung|審計新村 Shenji New Village|0.75|1.5
+taichung|后豐鐵馬道與花樑鋼橋 Houfeng Bikeway|3||https://bunnyann.tw/back-in/|后豐鐵馬道一日遊|騎單車來回，含沿途停留
+taichung|八卦山大佛 Great Buddha of Baguashan|0.5|1
+taichung|麗寶樂園 Lihpao Land|4|8
+taichung|路思義教堂 Luce Memorial Chapel|0.25|0.5
+taichung|彩虹眷村 Rainbow Village|0.5|0.75
+taichung|亞洲大學附屬現代美術館 Asia University Museum of Modern Art|1|1.5
+taichung|大坑風景區步道 Dakeng Trails|2|3|https://en.wikivoyage.org/wiki/Taichung/Central_Taichung|Taichung/Central Taichung – Wikivoyage|步道繞一圈
+taichung|大甲鎮瀾宮 Dajia Jenn Lann Temple|0.5|0.75
+taichung|梧棲漁港 Wuqi Fishing Port|1|1.5
+taichung|921 地震教育園區 921 Earthquake Museum|1.5|2.5
+tainan|安平古堡 Anping Fort|0.75|1.5
+tainan|安平樹屋 Anping Tree House|0.5|1
+tainan|赤崁樓 Chihkan Tower|0.5|1
+tainan|井仔腳瓦盤鹽田 Jingzaijiao Tile-paved Salt Fields|0.5|1
+tainan|十鼓仁糖文創園區 Ten Drum Culture Village|1.5|3
+tainan|臺南孔子廟 Tainan Confucius Temple|0.5|1
+tainan|花園夜市 Garden Night Market|1.5|2.5
+tainan|臺南市美術館 Tainan Art Museum|1.5|2.5
+tainan|億載金城 Eternal Golden Castle|0.5|1
+tainan|七股鹽山 Cigu Salt Mountain|1|2|https://cigu.tybio.com.tw/|七股鹽山 Cigu Salt Mountain
+tainan|草山月世界 Caoshan Moon World|1|2
+tainan|臺南左鎮化石園區 Tainan Zuojhen Fossil Park|1|2
+tainan|臺南山上花園水道博物館 Tainan Shan-Shang Garden and Old Waterworks Museum|1.5|2.5
+tainan|南科考古館 Museum of Archaeology, Tainan Branch|1|2
+tainan|關子嶺溫泉與水火同源 Guanziling Hot Springs|2|3.5
+taipei|艋舺龍山寺 Longshan Temple|0.5|1
+taipei|中正紀念堂 Chiang Kai-shek Memorial Hall|0.75|1.5
+taipei|饒河街夜市 Raohe Street Night Market|1|2
+taipei|臺北市立動物園 Taipei Zoo|3|5
+taipei|大龍峒保安宮 Dalongdong Baoan Temple|0.5|1
+taipei|松山文創園區 Songshan Cultural and Creative Park|1|2
+taipei|陽明山小油坑 Xiaoyoukeng, Yangmingshan|0.5|0.75
+taipei|淡水紅毛城 Fort San Domingo|0.75|1.5
+taipei|北投地熱谷 Beitou Thermal Valley|0.5|0.75
+taipei|華山1914文化創意產業園區 Huashan 1914 Creative Park|1|2
+taipei|新北市立鶯歌陶瓷博物館 Yingge Ceramics Museum|1.5|2.5
+taipei|新北市美術館 New Taipei City Art Museum|1.5|2.5
+taipei|三峽祖師廟 Sanxia Zushi Temple|0.5|1
+taipei|烏來瀑布 Wulai Waterfall|1|2.5
+taipei|西門紅樓 The Red House|0.5|1
+taipei|臺北自來水園區 Taipei Water Park|1|2
+taipei|國家鐵道博物館（臺北機廠） National Railway Museum|1|2
+taishan|南天門與岱頂 South Gate to Heaven|1.5|3
+taishan|紅門登山步道 Red Gate|4|7
+taishan|岱廟 Dai Temple|1|2
+taishan|桃花峪 Peach Blossom Valley|2|4
+taishan|孔廟與孔府 Temple of Confucius|2|3.5
+taishan|孔林 Cemetery of Confucius|1|1.5
+taishan|方特歡樂世界 Fantawild|5|8
+taitung|三仙台 Sanxiantai|0.5|1
+taitung|小野柳 Xiaoyeliu|0.5|1
+taitung|國立臺灣史前文化博物館 National Museum of Prehistory|2|3
+taitung|鹿野高台 Luye Highland|0.5|1.5
+taitung|池上伯朗大道 Brown Avenue|1|2
+taitung|多良車站 Duoliang Station|0.25|0.5
+taitung|知本國家森林遊樂區 Zhiben Forest|1|2|https://recreation.forest.gov.tw/Forest/RA?typ=0&typ_id=0700001|台灣山林悠遊網 – 知本|走景觀步道
+takamatsu|栗林公園 Ritsurin Garden|1||https://www.my-kagawa.jp/ritsuringarden/feature/ritsuringarden/guide|栗林公園 使用說明|導覽路線走一圈
+takamatsu|地中美術館 Chichu Art Museum|1|2
+takamatsu|直島新美術館 Naoshima New Museum of Art|1|1.5
+takamatsu|倍樂生之家美術館 Benesse House Museum|1|1.5
+takamatsu|四國村 Shikoku Mura|1|2
+takamatsu|金刀比羅宮 Kotohira-gu|1.5|2.5
+takamatsu|玉藻公園高松城跡 Tamamo Park|0.5|1
+takamatsu|野口勇庭園美術館 Isamu Noguchi Garden Museum|1|1.5
+takayama|三町老街 Sanmachi|1|2
+takayama|宮川朝市 Miyagawa Morning Market|0.5|1
+takayama|高山陣屋 Takayama Jinya|0.75|1.5
+takayama|飛驒民俗村 Hida Folk Village|1|2
+takayama|上高地河童橋 Kappabashi, Kamikochi|1.5|3
+takayama|新穗高纜車 Shinhotaka Ropeway|1.5|2.5
+takayama|高山祭屋臺會館 Takayama Festival Floats Hall|0.5|0.75
+takayama|飛驒古川老街與祭典會館 Hida-Furukawa & Festival Museum|1.5|2.5
+takayama|飛驒大鐘乳洞 Hida Great Limestone Cave|0.75||https://rurubu.jp/andmore/spot/80020701|るるぶ&more.：飛騨大鍾乳洞
+takayama|大正池 Taisho Pond|1||https://www.mlit.go.jp/tagengo-db/R3-00349.html|観光庁多言語解説：上高地 大正池|步道走到河童橋，單程
+takayama|下呂溫泉合掌村 Gero Onsen Gassho Village|1|2
+takayama|飛驒高山祭之森 Matsuri no Mori|0.75|1.5
+tallinn|市政廳廣場 Raekoda|0.5|0.75
+tallinn|窺廚塔 Kiek in de Kök|1|2
+tallinn|水上飛機港博物館 Lennusadam|2|3
+tallinn|卡德里奧宮 Kadrioru loss|1|2
+tallinn|庫穆美術館 KUMU|1.5|2.5
+tallinn|愛沙尼亞露天博物館 Eesti Vabaõhumuuseum|2|3.5
+tallinn|亞歷山大・涅夫斯基主教座堂 Aleksander Nevski katedraal|0.25|0.5
+tallinn|拉赫馬國家公園 Lahemaa rahvuspark|3|6
+taranaki|北埃格蒙特登山口 North Egmont|0.5|1.5
+taranaki|普阿凱環線與倒影湖 Pouakai Circuit|7.5|9.5|https://www.doc.govt.nz/parks-and-recreation/places-to-go/taranaki/places/te-papa-kura-o-taranaki/things-to-do/tracks/pouakai-crossing/|DOC – Pouākai Crossing|當日縱走 19 公里
+taranaki|道森瀑布與威爾基斯水潭 Dawson Falls|1|2
+taranaki|戈維特－布魯斯特美術館與倫萊中心 Govett-Brewster Art Gallery|1|2
+taranaki|普克庫拉公園 Pukekura Park|1|2
+taranaki|普克阿里基博物館 Puke Ariki|1|2
+taranaki|風杖 Wind Wand|0.25|0.5
+taroko|清水斷崖（崇德遊憩區） Qingshui Cliffs|0.5|0.75
+taroko|太魯閣臺地與得卡倫步道 Taroko Terrace & Dekalun Trail|1|2.5
+taroko|天祥與祥德寺 Tianxiang & Xiangde Temple|1|2.5
+taroko|七星潭 Qixingtan Beach|0.5|1.5
+taroko|遠雄海洋公園 Farglory Ocean Park|4|7
+taroko|松園別館 Pine Garden|0.5|1
+taroko|花蓮文化創意產業園區 Hualien Cultural and Creative Industries Park|0.75|1.5
+taroko|鯉魚潭 Liyu Lake|1|2
+taroko|東大門夜市 Dongdamen Night Market|1.5|2.5
+taroko|花蓮縣石雕博物館 Hualien County Stone Sculpture Museum|0.75|1.5
+taroko|花蓮鐵道文化園區 Hualien Railway Culture Park|0.5|0.75
+tateyama|黑部水壩 Kurobe Dam|1|2
+tateyama|室堂平與御庫裏池 Murodo and Mikurigaike|1.5|2.5
+tateyama|雪之大谷 Yuki-no-Otani|0.5|1
+tateyama|彌陀原 Midagahara|1|2
+tateyama|稱名瀑布 Shomyo Falls|1.5|2
+tateyama|黑部峽谷小火車 Kurobe Gorge Railway|3|5
+tateyama|富山市玻璃美術館 Toyama Glass Art Museum|1|1.5
+tatras|斯特爾布斯凱湖 Štrbské pleso|1|2
+tatras|洛姆尼茨基峰 Lomnický štít|2|3
+tatras|波普拉德湖 Popradské pleso|2.5|4
+tatras|斯科克瀑布 Vodopád Skok|3.5|5
+tatras|別利安斯卡洞穴 Belianska jaskyňa|1.25||https://www.ssj.sk/en/jaskyna/2-belianska-cave|Belianska Cave, Slovak Caves Administration|洞內導覽時間
+tatras|凱日馬羅克木造教堂 Drevený artikulárny kostol|0.5|0.75
+tatras|斯皮什城堡 Spišský hrad|1|2
+teanau|米佛峽灣 Milford Sound|2|3.5
+teanau|蒂阿瑙螢火蟲洞 Te Anau Glowworm Caves|2.5||https://www.realnz.com/en/experiences/glowworm-caves/te-anau-glowworm-caves/|RealNZ – Te Anau Glowworm Caves|含來回遊湖船程
+teanau|神奇峽灣 Doubtful Sound|7|8
+teanau|鏡湖 Mirror Lakes|0.25|0.5
+teanau|荷馬隧道 Homer Tunnel|0.25|0.5
+teanau|深淵步道 The Chasm|0.25|0.5
+teanau|蒂阿瑙鳥類保護區 Te Anau Bird Sanctuary|0.5|0.75
+thessaloniki|白塔 Lefkos Pyrgos|0.5|1
+thessaloniki|羅馬圓頂殿 Rotonda|0.5|0.75
+thessaloniki|聖德米特里教堂 Agios Dimitrios|0.5|1
+thessaloniki|塞薩洛尼基考古博物館 Archaeological Museum|1.5|2
+thessaloniki|七塔堡壘 Eptapyrgio|0.5|1
+thessaloniki|莫迪亞諾市場 Agora Modiano|0.5|1
+thessaloniki|維爾吉納王陵與艾蓋王宮 Aigai|2|3
+thessaloniki|諾伊西斯科學館 NOESIS|2|3
+tianjin|五大道 Five Avenues|1.5|3
+tianjin|天津之眼 Tianjin Eye|0.5|1
+tianjin|意式風情區 Italian Town|1|1.5
+tianjin|古文化街 Ancient Cultural Street|1|2
+tianjin|天津博物館 Tianjin Museum|1.5|2.5
+tianjin|國家海洋博物館 National Maritime Museum|2.5|4
+tianjin|濱海圖書館 Tianjin Binhai Library|0.5|1
+tianjin|大沽口砲台 Dagukou Forts|1|1.5
+tijuana|革命大道 Avenida Revolución|1|2
+tijuana|提華納文化中心 CECUT|1.5|3
+tijuana|提華納海灘 Playas de Tijuana|1|2
+tijuana|陀螺互動博物館 Museo Interactivo El Trompo|1.5|3
+tijuana|莫雷洛斯公園 Parque Morelos|1|2.5
+tijuana|提華納燈塔 Faro de Tijuana|0.25|0.5
+tokushima|祖谷藤橋 Iya no Kazurabashi|0.5|0.75
+tokushima|大步危峽遊船 Oboke Gorge|0.5||https://mannaka.co.jp/sightseeingboat/|大步危峽觀光遊覽船|遊船來回
+tokushima|祖谷溪小便小僧 Iya Valley Viewpoint|0.25|0.5
+tokushima|落合集落 Ochiai Village|0.5|1
+tokushima|名頃稻草人之里 Nagoro|0.5|1
+tokushima|渦之道 Uzu-no-Michi|0.5||https://www.uzunomichi.jp/usage-guide-uzu-no-michi/|渦之道 票價與休館日|不含旁邊的架橋記念館
+tokushima|大塚國際美術館 Otsuka Museum of Art|3|5
+tokyo|東京晴空塔 Tokyo Skytree|1.5|2.5
+tokyo|明治神宮 Meiji Shrine|1|1.5
+tokyo|築地場外市場 Tsukiji Outer Market|1|2
+tokyo|新宿御苑 Shinjuku Gyoen|1.5|2.5
+tokyo|國立科學博物館 National Museum of Nature and Science|3|4|https://eleschool-compass.com/taiken/daisuki/science/kahaku.html|国立科学博物館 見学ガイド|只看常設展
+tokyo|江戶東京博物館 Edo-Tokyo Museum|2|3
+tokyo|東京鐵塔 Tokyo Tower|1|1.5
+tokyo|皇居與東御苑 Imperial Palace & East Gardens|1|1.5|https://watabi.org/articles/tokyo-imperial-palace-visit-guide|Watabi：皇居參觀攻略（2026-10更新）|只算東御苑，皇居導覽另需約2小時
+tokyo|豐洲光影美術館 teamLab Planets TOKYO|2|3
+tokyo|東京都廳展望室 Tokyo Metropolitan Government Observatories|0.5|1
+tokyo|豐洲市場 Toyosu Market|1|2
+tokyo|國立西洋美術館 National Museum of Western Art|1.5|2.5
+tokyo|高尾山 Mount Takao|3|5
+tokyo|濱離宮恩賜庭園 Hama-rikyu Gardens|1|1.5
+tokyo|歌舞伎座 Kabukiza Theatre|1|2|https://en.wikivoyage.org/wiki/Tokyo/Ginza|Tokyo/Ginza – Wikivoyage|只看一幕
+tokyo|葛西臨海公園 Kasai Rinkai Park|2|4
+tokyo|神田明神 Kanda Myojin Shrine|0.5|0.75
+tokyo|兩國國技館 Ryogoku Kokugikan|2.5|4
+tokyo|三鷹之森吉卜力美術館 Ghibli Museum|1.5|2.5
+tongyeong|統營纜車 Tongyeong Cable Car|1.5|2
+tongyeong|東皮朗壁畫村 Dongpirang|0.75|1.5
+tongyeong|外島 Oedo Botania|2|3.5
+tongyeong|海金剛 Haegeumgang|1|2
+tongyeong|風之丘 Windy Hill|0.5|1
+tongyeong|達牙公園 Dal-a Park|0.5|0.75
+tongyeong|巨濟戰俘營遺址公園 Geoje POW Camp|1|2
+toronto|皇家安大略博物館 Royal Ontario Museum|2|3.5
+toronto|聖羅倫斯市場 St. Lawrence Market|0.75|1.5
+toronto|卡薩羅馬城堡 Casa Loma|1.5|2.5
+toronto|古釀酒廠區 Distillery District|1|2
+toronto|安大略美術館 Art Gallery of Ontario|2|3
+toronto|雷普利水族館 Ripley's Aquarium of Canada|1.5|2.5
+toronto|市政廳與菲利普斯廣場 Nathan Phillips Square|0.5|0.75
+toronto|多倫多動物園 Toronto Zoo|3|5
+toronto|冰球名人堂 Hockey Hall of Fame|1.5|2.5
+toronto|阿迦汗博物館 Aga Khan Museum|1.5|2
+toronto|貝塔鞋子博物館 Bata Shoe Museum|1|1.5
+tottori|鳥取砂丘 Tottori Sand Dunes|1|2
+tottori|砂之美術館 The Sand Museum|0.75|1.5
+tottori|浦富海岸 Uradome Coast|1|2
+tottori|三德山三佛寺 Sanbutsu-ji|2|3
+tottori|倉吉白壁土藏群 Kurayoshi|1|1.5
+tottori|大山寺 Daisen-ji|1|2
+tottori|水木茂之路 Mizuki Shigeru Road|1|2
+towada|奧入瀨溪流 Oirase Stream|4||https://aomori-tourism.com/en/feature/detail_131.html|Towada & Oirase Travelogue|走完全程，單程
+towada|十和田湖遊覽船 Lake Towada Cruise|0.75|1|https://en.wikivoyage.org/wiki/Towada-Hachimantai_National_Park|Towada-Hachimantai National Park – Wikivoyage|搭一趟船
+towada|十和田神社與乙女之像 Towada Shrine|0.5|1
+towada|發荷峠展望台 Hakka Pass|0.25|0.5
+towada|八甲田纜車 Hakkoda Ropeway|1|2
+towada|睡魔之家 Nebuta House Wa Rasse|1|1.5
+toyako|有珠山纜車 Usuzan Ropeway|0.75|1|https://usuzan.hokkaido.jp/ja/|有珠山纜車 運行時間與2027年停駛公告|搭纜車加山頂展望台
+toyako|昭和新山 Showa-shinzan|0.25|0.5
+toyako|洞爺湖溫泉湖畔 Toyako Onsen|1|2
+toyako|登別地獄谷 Noboribetsu Jigokudani|0.5|1
+toyako|西山山麓火口散策路 Nishiyama Crater Trail|0.75|1.5
+toyako|登別尼克斯海洋公園 Noboribetsu Marine Park Nixe|2|3
+toyako|民族共生象徵空間 Upopoy|2|3.5
+transylvania|布朗城堡 Castelul Bran|1|2
+transylvania|黑教堂 Biserica Neagră|0.5|0.75
+transylvania|坦帕山 Tâmpa|1|2
+transylvania|織工堡壘 Bastionul Țesătorilor|0.5|0.75
+transylvania|佩萊什城堡 Castelul Peleș|1.5|2.5
+transylvania|巴萊亞湖與特蘭斯法加拉山公路 Bâlea Lac|1|2
+transylvania|亞洛米察洞穴 Peștera Ialomiței|0.75|1.5
+transylvania|錫吉什瓦拉鐘塔 Turnul cu Ceas|0.5|1
+tromso|特羅姆瑟纜車 Fjellheisen|1|2
+tromso|北極大教堂 Ishavskatedralen|0.25|0.5
+tromso|極地博物館 Polar Museum|1|1.5
+tromso|北極水族館 Polaria|1|1.5
+tromso|北極大學博物館 Tromsø Museum|1|1.5
+tromso|北極高山植物園 Arctic Alpine Botanic Garden|0.5|1
+tromso|電報灣沙灘 Telegrafbukta|0.5|1
+tromso|索馬島 Sommarøy|1|3
+tucson|亞利桑那－索諾拉沙漠博物館 Arizona-Sonora Desert Museum|2||https://www.desertmuseum.org/visit|Hours & Admission – Arizona-Sonora Desert Museum
+tucson|聖沙勿略傳教所 Mission San Xavier del Bac|0.5|1
+tucson|皮馬航空航太博物館 Pima Air & Space Museum|2.5|4
+tucson|萊蒙山景觀公路 Mount Lemmon|3|5
+tucson|土桑植物園 Tucson Botanical Gardens|1|2
+tucson|托霍諾丘爾花園 Tohono Chul|1|2
+tucson|德格拉齊亞陽光畫廊 DeGrazia Gallery in the Sun|0.75|1.5
+tucson|卡塔利娜州立公園 Catalina State Park|1.5|4
+tucson|巨穴山公園 Colossal Cave Mountain Park|1|2
+tucson|土桑美術館 Tucson Museum of Art|1|2
+tucson|里德公園動物園 Reid Park Zoo|1.5|2.5
+turpan|交河故城 Jiaohe Ruins|1.5|2.5
+turpan|高昌故城 Gaochang Ruins|1.5|2
+turpan|柏孜克里克千佛洞 Bezeklik Caves|1|1.5
+turpan|火焰山 Flaming Mountains|0.25|0.5
+turpan|坎兒井民俗園 Karez Folk Garden|0.75|1
+turpan|蘇公塔 Emin Minaret|0.5|0.75
+turpan|葡萄溝 Grape Valley|1|2
+urumqi|天山天池 Tianshan Tianchi|2.5|4
+urumqi|新疆維吾爾自治區博物館 Xinjiang Museum|1.5|2.5
+urumqi|國際大巴扎 International Grand Bazaar|1|2
+urumqi|紅山公園 Hongshan Park|1|1.5
+urumqi|人民公園 People's Park|0.5|1
+urumqi|亞洲大陸地理中心 Geographical Centre of Asia|0.5|0.75
+valdorcia|皮恩扎 Pienza|1.5|2.5
+valdorcia|維諾尼溫泉村 Bagno Vignoni|0.5|1
+valdorcia|維塔萊塔小禮拜堂 Cappella di Vitaleta|0.5|1
+valdorcia|蒙塔奇諾要塞 Fortezza di Montalcino|0.5|1
+valdorcia|聖安蒂莫修道院 Abbazia di Sant'Antimo|0.5|1
+valdorcia|蒙特普齊亞諾大廣場 Piazza Grande|0.5|1.5
+valdorcia|西恩納田野廣場 Piazza del Campo|1|2.5
+valencia|瓦倫西亞水族館 L'Oceanogràfic|3|4|https://www.visitvalencia.com/en/what-to-see-valencia/oceanografic-valencia|Visit Valencia: Oceanogràfic
+valencia|藝術科學城 Ciutat de les Arts|1|2
+valencia|絲綢交易所 Llotja de la Seda|0.5|0.75
+valencia|中央市場 Mercat Central|0.5|1
+valencia|瓦倫西亞主教座堂 Catedral de València|0.75|1.5
+valencia|圖里亞河道公園 Jardí del Túria|1|2
+valencia|瓦倫西亞生態動物園 Bioparc|3|4
+valencia|阿爾布費拉潟湖 L'Albufera|2|3
+vancouver|格蘭維爾島 Granville Island|1.5|3
+vancouver|卑詩大學人類學博物館 Museum of Anthropology|1.5|2.5
+vancouver|松雞山纜車 Grouse Mountain|2|4
+vancouver|煤氣鎮 Gastown|0.5|1
+vancouver|加拿大廣場 Canada Place|0.5|0.75
+vancouver|伊莉莎白女王公園 Queen Elizabeth Park|0.75|1.5
+vancouver|溫哥華水族館 Vancouver Aquarium|1.5|2
+vancouver|溫哥華中山公園 Dr. Sun Yat-Sen Classical Chinese Garden|0.5|1
+vancouver|科學世界 Science World|2|3
+vancouver|范度森植物園 VanDusen Botanical Garden|1|2
+vancouver|傑里科海灘 Jericho Beach|1|3
+venice|聖馬可大教堂 Basilica di San Marco|1|1.5
+venice|里阿爾托橋與市場 Ponte di Rialto e Mercato|0.5|1
+venice|聖喬治馬焦雷教堂 San Giorgio Maggiore|0.5|1
+venice|佩姬·古根漢美術館 Peggy Guggenheim Collection|1.5|2
+venice|威尼斯猶太區 Ghetto di Venezia|1|1.5
+verdon|崇高觀景點 Point Sublime|0.5|0.75
+verdon|馬特爾步道 Sentier Martel|6|8
+verdon|聖十字湖 Lac de Sainte-Croix|2|4
+verdon|聖瑪麗穆斯蒂耶 Moustiers-Sainte-Marie|1|2
+verdon|韋爾東史前博物館 Musée de Préhistoire des gorges du Verdon|1.5|2.5
+verdon|瓦朗索高原 Plateau de Valensole|0.5|1.5
+verdon|卡斯特蘭 Castellane|1|1.5
+verona|維洛納圓形劇場 Arena di Verona|1|1.5
+verona|茱麗葉之家 Casa di Giulietta|0.5|0.75
+verona|百草廣場 Piazza delle Erbe|0.5|1
+verona|聖彼得堡壘觀景台 Castel San Pietro|0.5|0.75
+verona|老城堡博物館 Castelvecchio|1.5|2
+verona|朱斯蒂花園 Giardino Giusti|0.75|1.5
+verona|西爾苗內城堡 Castello Scaligero|1|1.5
+verona|巴爾多山纜車 Funivia Malcesine|2|4
+victoria_bc|布查花園 Butchart Gardens|1.5|2|https://www.butchartgardens.com/plan-your-visit/|Plan your visit – The Butchart Gardens
+victoria_bc|卑詩省議會大廈 BC Parliament Buildings|0.75|1.5
+victoria_bc|皇家卑詩博物館 Royal BC Museum|2|4|https://royalbcmuseum.bc.ca/|皇家卑詩博物館 Royal BC Museum
+victoria_bc|漁人碼頭 Fisherman's Wharf|0.5|1
+victoria_bc|克雷格達羅赫城堡 Craigdarroch Castle|0.75||https://thecastle.ca/plan/plan-your-visit|Plan your visit – Craigdarroch Castle
+victoria_bc|比肯山公園 Beacon Hill Park|1|2
+victoria_bc|維多利亞唐人街 Victoria Chinatown|0.75|1.5
+victoria_bc|維多利亞蝴蝶園 Victoria Butterfly Gardens|1|1.5
+victoria_bc|天鵝湖自然保護區 Swan Lake Nature Sanctuary|1|2
+victoria_bc|奔馳野雁步道 Galloping Goose Trail|1.5|3
+victoria_bc|阿布哈茲花園 Abkhazi Garden|0.5|1
+victoria_bc|維多利亞昆蟲館 Victoria Bug Zoo|0.75|1
+vienna|美泉宮 Schloss Schönbrunn|2|4
+vienna|聖史蒂芬大教堂 Stephansdom|1|2
+vienna|上美景宮 Oberes Belvedere|1.5|2.5
+vienna|納許市場 Naschmarkt|0.75|1.5
+vienna|維也納摩天輪 Wiener Riesenrad|0.75|1.5
+vienna|自然史博物館 Naturhistorisches Museum|2|3
+vienna|百水之家 Hundertwasserhaus|0.25|0.5
+vik|雷尼斯黑沙灘 Reynisfjara|0.5|1
+vik|斯科加瀑布 Skógafoss|0.5|1
+vik|塞里雅蘭瀑布 Seljalandsfoss|0.5|1
+vik|戴爾赫拉伊岬角 Dyrhólaey|0.5|1
+vik|斯科加民俗博物館 Skógar Museum|1|2
+vik|熔岩秀 Lava Show|0.75|1
+vik|索爾海馬冰河 Sólheimajökull|0.75|1.5
+vilnius|蓋迪米納斯塔 Gedimino pilies bokštas|0.75|1.5
+vilnius|特拉凱島堡 Trakų salos pilis|1.5|2.5
+vilnius|聖安娜教堂 Šv. Onos bažnyčia|0.25|0.5
+vilnius|黎明門 Aušros vartai|0.25|0.5
+vilnius|烏祖皮斯 Užupis|1|1.5
+vilnius|佔領與自由抗爭博物館 Okupacijų ir laisvės kovų muziejus|1.5|2
+vilnius|能源與科技博物館 Energetikos ir technikos muziejus|1|2
+vilnius|烏祖特拉基斯莊園 Užutrakio dvaras|0.75|1.5
+waitomo|懷托摩螢火蟲洞 Waitomo Glowworm Caves|0.75||https://www.waitomo.com/glowworms-and-caves/waitomo-glowworm-caves|Discover Waitomo – Waitomo Glowworm Caves
+waitomo|魯阿庫里洞 Ruakuri Cave|2||https://www.waitomo.com/glowworms-and-caves/ruakuri-cave|Discover Waitomo – Ruakuri Cave
+waitomo|阿拉努伊洞 Aranui Cave|1||https://www.waitomo.com/glowworms-and-caves/aranui-cave|Discover Waitomo – Aranui Cave
+waitomo|曼加波胡天然橋 Mangapohue Natural Bridge|0.5|0.75
+waitomo|馬羅科帕瀑布 Marokopa Falls|0.25|0.5
+waitomo|奧托羅杭加奇異鳥館 Ōtorohanga Kiwi House|1|2
+warsaw|老城集市廣場 Rynek Starego Miasta|1|1.5
+warsaw|華沙皇家城堡 Zamek Królewski|1.5|2.5
+warsaw|華沙起義博物館 Muzeum Powstania Warszawskiego|2|3
+warsaw|波蘭猶太人歷史博物館 POLIN|2|3
+warsaw|文化科學宮 Pałac Kultury i Nauki|0.75|1.5
+warsaw|瓦津基公園水上宮殿 Pałac na Wyspie|1|2
+warsaw|維拉諾夫宮 Pałac w Wilanowie|1.5|3
+warsaw|哥白尼科學中心 Centrum Nauki Kopernik|2.5|4
+wellington|紐西蘭國立博物館 Te Papa Tongarewa|2|3.5
+wellington|紅色纜車 Wellington Cable Car|0.5|1
+wellington|西蘭迪亞生態保護區 Zealandia Te Māra a Tāne|2|4
+wellington|維多利亞山觀景台 Mount Victoria Lookout|0.5|0.75
+wellington|維塔工作室 Wētā Workshop|1.5|2|https://www.wetaworkshop.com/tours/wellington/experiences/tour|Wētā Workshop tour
+wellington|馬蒂烏島 Matiu/Somes Island|2|2.5|https://eastbywest.co.nz/ferry-services/matiu-somes-island/|Mātiu / Somes Island|島上停留時間，不含渡輪
+wellington|植物園 Wellington Botanic Garden ki Paekākā|1|2
+wellington|國會大廈蜂巢 Parliament Buildings (The Beehive)|0.75|1.5
+wellington|東方灣 Oriental Bay|0.5|1.5
+wellington|紅岩海岸 Pariwhero / Red Rocks|2|3
+wichita|平原守護者雕像 Keeper of the Plains|0.25|0.5
+wichita|探索廣場科學館 Exploration Place|2|3.5
+wichita|老牛鎮博物館 Old Cowtown Museum|1.5|2.5
+wichita|威奇托植物園 Botanica Wichita|1|2
+wichita|塞奇威克郡動物園 Sedgwick County Zoo|3|4
+wichita|世界珍寶博物館 Museum of World Treasures|1|2
+wichita|威奇托美術館 Wichita Art Museum|1|2
+wichita|威奇托老城 Old Town Wichita|1|2
+wilsonsprom|吱吱沙灘 Squeaky Beach|1|2
+wilsonsprom|奧伯隆山 Mount Oberon|2||https://www.parks.vic.gov.au/places-to-see/parks/wilsons-promontory-national-park/things-to-do/mount-oberon|Parks Victoria: Mount Oberon
+wilsonsprom|威士忌灣 Whisky Bay|0.75|1.5
+wilsonsprom|諾曼海灘 Norman Beach|1|3
+wilsonsprom|野生動物步道 Prom Wildlife Walk|0.75|1
+wilsonsprom|莉莉皮莉溪谷步道 Lilly Pilly Gully Nature Walk|1.5||https://www.parks.vic.gov.au/places-to-see/sites/lilly-pilly-gully-nature-walk|Parks Victoria: Lilly Pilly Gully Nature Walk
+winnipeg|加拿大人權博物館 Canadian Museum for Human Rights|2.5|3.5
+winnipeg|福克斯 The Forks|1|2.5
+winnipeg|阿西尼博因公園 Assiniboine Park|2.5|5
+winnipeg|曼尼托巴博物館 Manitoba Museum|1.5|3
+winnipeg|加拿大皇家鑄幣廠 Royal Canadian Mint|0.75|1.5
+winnipeg|曼尼托巴省議會大樓 Manitoba Legislative Building|0.5|1
+winnipeg|聖博尼法斯主教座堂 Saint Boniface Cathedral|0.5|0.75
+winnipeg|溫尼伯美術館 Winnipeg Art Gallery|1|2
+winnipeg|加拿大西部皇家航空博物館 Royal Aviation Museum|1.5|2.5
+winnipeg|曼尼托巴兒童博物館 Manitoba Children's Museum|1.5|2.5
+winnipeg|基爾多南公園 Kildonan Park|0.75|1.5
+wudangshan|金頂與金殿 Golden Summit|1.5|3
+wudangshan|南岩宮 Nanyan Palace|1|1.5
+wudangshan|紫霄宮 Purple Heaven Palace|0.75|1.5
+wudangshan|太子坡 Taizi Slope|0.5|1
+wudangshan|瓊台三觀 Qiongtai|0.75|1.5
+wudangshan|逍遙谷 Xiaoyao Valley|1|2
+wudangshan|武當博物館 Wudang Museum|1|1.5
+wuhan|黃鶴樓 Yellow Crane Tower|1.5|2
+wuhan|湖北省博物館 Hubei Provincial Museum|2|3
+wuhan|東湖磨山 Moshan Hill, East Lake|2|4
+wuhan|東湖櫻花園 East Lake Cherry Blossom Park|1|2
+wuhan|江漢路步行街 Jianghan Road|1|2
+wuhan|歸元寺 Guiyuan Temple|0.75|1.5
+wuhan|武漢植物園 Wuhan Botanical Garden|2|3
+wuhan|武漢歡樂谷 Happy Valley Wuhan|5|8
+wutaishan|塔院寺 Tayuan Temple|0.5|1
+wutaishan|顯通寺 Xiantong Temple|0.75|1.5
+wutaishan|菩薩頂 Pusading|0.75|1.5
+wutaishan|黛螺頂 Dailuoding|1|2
+wutaishan|殊像寺 Shuxiang Temple|0.5|0.75
+wutaishan|佛光寺 Foguang Temple|1|1.5
+wutaishan|南禪寺 Nanchan Temple|0.5|0.75
+wuxi|黿頭渚 Yuantouzhu|3|5
+wuxi|靈山大佛 Lingshan Grand Buddha|2.5|4
+wuxi|惠山古鎮與寄暢園 Huishan|1.5|3
+wuxi|拈花灣 Nianhua Bay|1.5|3
+wuxi|南長街 Nanchang Street|1|2
+wuxi|東林書院 Donglin Academy|0.5|1
+wuxi|無錫動物園 Wuxi Zoo|2|3
+wuxi|宜興竹海 Yixing Bamboo Sea|2.5|4
+wuyishan|九曲溪竹筏 Nine-Bend River Rafting|1.5|1.75|https://en.wikivoyage.org/wiki/Mount_Wuyi|Mount Wuyi – Wikivoyage
+wuyishan|天遊峰 Tianyou Peak|1.5|2.5
+wuyishan|大紅袍 Da Hong Pao Valley|1.5|2.5
+wuyishan|水簾洞 Water Curtain Cave|1|1.5
+wuyishan|一線天 Thread of Sky|0.5|1
+wuyishan|虎嘯岩 Tiger Roaring Rock|1|2
+wuyishan|武夷宮 Wuyi Palace|0.25|0.5
+wuyuan|篁嶺 Huangling|3|5
+wuyuan|李坑 Likeng|1|2
+wuyuan|江灣 Jiangwan|1|2
+wuyuan|景德鎮御窯遺址與博物館 Imperial Kiln|1.5|2.5
+wuyuan|古窯民俗博覽區 Ancient Kiln Museum|1.5|2.5
+wuyuan|陶溪川 Taoxichuan|1|2
+wuyuan|瑤里古鎮 Yaoli|1.5|2.5
+xiamen|鼓浪嶼日光岩 Sunlight Rock, Gulangyu|1|1.5
+xiamen|南普陀寺 Nanputuo Temple|1|1.5
+xiamen|萬石植物園 Xiamen Botanical Garden|2|4
+xiamen|胡里山砲台 Hulishan Fortress|1|1.5
+xiamen|環島路音樂廣場 Music Square|0.5|1
+xiamen|嘉庚公園 Jiageng Park|0.75|1.5
+xiamen|雲上廈門觀光廳 Above the Clouds|0.75|1
+xiamen|華安二宜樓 Eryi Lou Tulou|1|2
+xian|回民街 Xi'an Muslim Quarter|1|2
+xian|化覺巷清真大寺 Great Mosque of Xi'an|0.75|1.5|https://chinafortravelers.com/guides/great-mosque-xian/|Great Mosque of Xi'an 2026: Can You Visit, Tickets, Entrance
+xian|西安碑林博物館 Beilin Museum|1.5|2.5
+xian|小雁塔與西安博物院 Small Wild Goose Pagoda|1.5|2
+xian|華清宮 Huaqing Palace|1.5|3
+xian|大唐芙蓉園 Tang Paradise|2|4
+xian|西安鐘樓 Bell Tower of Xi'an|0.5|1
+xian|大唐不夜城 Grand Tang Mall|1.5|2.5
+xian|乾陵 Qianling Mausoleum|2|3.5
+xian|陝西歷史博物館秦漢館 Shaanxi History Museum Qin & Han Hall|1.5|2.5
+xian|大明宮國家遺址公園 Daming Palace National Heritage Park|1.5|3
+xian|茂陵 Maoling Mausoleum|0.75|1.5
+xian|陝西考古博物館 Shaanxi Archaeology Museum|2|3
+xian|西安半坡博物館 Banpo Museum|1|1.5
+xian|青龍寺 Qinglong Temple|0.5|1
+xian|高家大院 Gao Family Compound|0.5|1
+xian|終南山 Zhongnan Mountains|3|6
+xian|廣仁寺 Guangren Temple|0.5|0.75
+xijiang|西江東引觀景台 Dongyin Viewpoint|0.5|1
+xijiang|西江苗族博物館 Xijiang Miao Museum|1.5||https://uk.trip.com/travel-guide/destination/xijiang-miao-village-120531/|Trip.com：Xijiang Miao Village Travel Guide
+xijiang|郎德上寨 Langde Upper Village|1.5|2.5
+xijiang|鎮遠古城 Zhenyuan Old Town|4|8
+xijiang|青龍洞古建築群 Qinglong Cave Temples|1|1.5
+xijiang|石屏山 Shiping Mountain|1.5|2
+xijiang|下司古鎮 Xiasi Ancient Town|1|2
+xishuangbanna|西雙版納熱帶植物園 Xishuangbanna Tropical Botanical Garden|3|5
+xishuangbanna|野象谷 Wild Elephant Valley|3||https://m.cncn.com/piao/10093|野象谷門票與索道資訊（欣欣旅遊）
+xishuangbanna|望天樹景區 Wangtianshu Canopy Walkway|2|3
+xishuangbanna|告莊西雙景星光夜市 Starlight Night Market|1.5|2.5
+xishuangbanna|西雙版納總佛寺 Zongfo Temple|0.5|1
+xishuangbanna|曼聽公園 Manting Park|1|2
+xishuangbanna|勐景來傣寨 Mengjinglai Dai Village|1|2
+xishuangbanna|景真八角亭 Jingzhen Octagonal Pavilion|0.25|0.5
+yakushima|白谷雲水峽 Shiratani Unsuikyo|4|5|https://yakukan.jp/spot/6985.html|白谷雲水峽（屋久島觀光協會）|走到太鼓岩的健行路線
+yakushima|繩文杉 Jomon Sugi|9|10|https://yakukan.jp/spot/7006.html|繩文杉（屋久島觀光協會）
+yakushima|屋久杉樂園 Yakusugiland|1|3
+yakushima|大川瀑布 Oko-no-taki|0.5|0.75
+yakushima|屋久杉自然館 Yakusugi Museum|1|1.5
+yakushima|平內海中溫泉 Hirauchi Kaichu Onsen|0.5|1
+yakushima|永田濱 Nagata Beach|0.5|1.5
+yamaguchi|萩城下町 Hagi Castle Town|1.5|2.5
+yamaguchi|松陰神社與松下村塾 Shoin Shrine|0.5|1
+yamaguchi|萩明倫學舍 Meirin Gakusha|1|1.5
+yamaguchi|萩城跡指月公園 Hagi Castle Ruins|1|2
+yamaguchi|元乃隅神社 Motonosumi Shrine|0.5|1
+yamaguchi|角島大橋 Tsunoshima Bridge|0.75|1.5
+yamaguchi|秋芳洞 Akiyoshido Cave|1|2
+yangmingshan|小油坑 Xiaoyoukeng|0.5|0.75
+yangmingshan|擎天崗 Qingtiangang|1|1.5
+yangmingshan|竹子湖 Zhuzihu|1|2
+yangmingshan|冷水坑 Lengshuikeng|0.5|1
+yangmingshan|地熱谷 Beitou Thermal Valley|0.5|0.75
+yangmingshan|紅毛城 Fort San Domingo|0.75|1.5
+yangmingshan|淡水老街 Tamsui Old Street|1|2
+yangzhou|瘦西湖 Slender West Lake|3|4|https://c.m.163.com/news/a/L74BHSP70556NFX3.html|瘦西湖旺季預約說明（網易，2026年）
+yangzhou|個園與東關街 Geyuan Garden|1.5|2.5
+yangzhou|何園 He Garden|1.5|2
+yangzhou|中國大運河博物館 China Grand Canal Museum|2|3.5
+yangzhou|大明寺 Daming Temple|1|2
+yangzhou|鎮江西津渡 Xijindu|1|2
+yangzhou|鎮江金山 Jinshan|1.5|2.5
+yangzhou|茱萸灣與揚州動物園 Zhuyuwan & Zoo|2.5|4
+yantai|蓬萊閣 Penglai Pavilion|2|3.5
+yantai|煙台山 Yantai Hill|2||https://en.wikivoyage.org/wiki/Yantai|Yantai – Wikivoyage|含公園周邊的老洋房
+yantai|朝陽街 Chaoyang Street|0.75|1.5
+yantai|張裕酒文化博物館 Changyu Museum|1.5||https://en.wikivoyage.org/wiki/Yantai|Yantai – Wikivoyage|館內導覽
+yantai|養馬島 Yangma Island|2|4
+yantai|長島 Changdao Islands|5|8
+yantai|劉公島 Liugong Island|4|6
+yantai|煙台自然博物館 Natural History Museum|1.5||https://en.wikivoyage.org/wiki/Yantai|Yantai – Wikivoyage
+yichang|三峽大壩 Three Gorges Dam|2|3
+yichang|三峽人家 Tribe of the Three Gorges|4|6
+yichang|三遊洞 Sanyou Cave|1.5|2.5
+yichang|屈原故里 Qu Yuan Hometown|1.5|3
+yichang|三峽大瀑布 Three Gorges Waterfall|2|4
+yichang|宜昌博物館 Yichang Museum|1.5|2.5
+yichang|玉泉寺 Yuquan Temple|1|2
+yilan|太平山莊 Taipingshan|3|6
+yilan|見晴懷古步道 Jianqing Historic Trail|0.75|1
+yilan|礁溪溫泉公園 Jiaoxi Hot Springs Park|0.5|1.5
+yilan|國立傳統藝術中心 National Center for Traditional Arts|2|4
+yilan|蘭陽博物館 Lanyang Museum|1.5|2.5
+yilan|龜山島 Guishan Island|2.5|4
+yilan|羅東夜市 Luodong Night Market|1|2
+yinchuan|西夏陵 Western Xia Tombs|2|3.5
+yinchuan|賀蘭山岩畫 Helan Mountain Rock Art|1.5|2.5
+yinchuan|鎮北堡西部影城 Western China Film Studio|2|4
+yinchuan|寧夏博物館 Ningxia Museum|1.5|2.5
+yinchuan|一百零八塔 108 Stupas|1|2
+yinchuan|沙湖 Shahu Lake|2|4
+yinchuan|賀蘭山國家森林公園 Helan Mountain Forest Park (Suyukou)|3|5
+yinchuan|承天寺塔 Chengtian Temple Pagoda|0.5|1
+yokohama|橫濱紅磚倉庫 Yokohama Red Brick Warehouse|1|2
+yokohama|橫濱中華街 Yokohama Chinatown|1|2
+yokohama|三溪園 Sankeien Garden|1.5|2.5
+yokohama|合味道紀念館 Cup Noodles Museum|1.5|2.5
+yokohama|大棧橋碼頭 Osanbashi Pier|0.5|0.75
+yokohama|山下公園與冰川丸 Yamashita Park|1|2
+yokohama|橫濱海洋塔 Yokohama Marine Tower|0.75|1
+yokohama|2027橫濱國際園藝博覽會 GREEN×EXPO 2027|5|8
+york|約克大教堂 York Minster|1|2
+york|國家鐵道博物館 National Railway Museum|2|3.5
+york|約克城牆步道 York City Walls|1|2
+york|肉鋪街 The Shambles|0.5|1
+york|約維克維京中心 JORVIK Viking Centre|1|1.5
+york|克利福德塔 Clifford's Tower|0.5|0.75
+york|約克城堡博物館 York Castle Museum|1.5|2.5
+york|約克博物館花園 York Museum Gardens|0.5|1
+yunnan|玉龍雪山 Jade Dragon Snow Mountain|3|4|https://travel.sina.cn/2026-07-11/detail-inihmerf5065343.d.html|玉龍雪山攻略（2026-07）|只算大索道，含排隊；藍月谷另計
+yunnan|麗江古城 Old Town of Lijiang|2|4
+yunnan|木府 Mu Family Mansion|2||https://en.wikivoyage.org/wiki/Lijiang|Lijiang – Wikivoyage
+yunnan|黑龍潭公園 Black Dragon Pool|1|1.5
+yunnan|虎跳峽 Tiger Leaping Gorge|2|3.5
+yunnan|白沙古鎮 Baisha Old Town|2|4
+yunnan|束河古鎮 Shuhe Old Town|1.5|3
+yunnan|拉市海濕地公園 Lashihai Wetland Park|2|3
+yunnan|沙溪古鎮與興教寺 Shaxi Old Town & Xingjiao Temple|2|3
+yunnan|石鐘山石窟 Shizhongshan Grottoes|2|4
+yunnan|玉峰寺 Yufeng Monastery|1||https://www.yunnanexploration.com/?p=6240|Yufeng Monastery in Lijiang
+yunnan|金龍橋 Jinlong Bridge|0.25|0.5
+yuntaishan|紅石峽與子房湖 Red Stone Gorge|2|3
+yuntaishan|茱萸峰 Zhuyu Peak|1.5|3
+yuntaishan|疊彩洞 Diecai Tunnels|0.25|0.5
+yuntaishan|百家岩 Baijiayan|0.5|1
+yuntaishan|峰林峽 Fenglin Gorge|2|4
+yuntaishan|青天河 Qingtian River|2|4
+yuntaishan|陳家溝 Chenjiagou Village|1|2
+zhangjiajie|張家界國家森林公園 Zhangjiajie National Forest Park|8|16
+zhangjiajie|百龍天梯與袁家界 Bailong Elevator & Yuanjiajie|2|3.5
+zhangjiajie|天子山 Tianzi Mountain|2|4
+zhangjiajie|天門山 Tianmen Mountain|4|6
+zhangjiajie|張家界大峽谷玻璃橋 Zhangjiajie Grand Canyon Glass Bridge|2|4
+zhangjiajie|黃龍洞 Huanglong Cave|2|3
+zhangjiajie|寶峰湖 Baofeng Lake|1.5|2.5
+zhangjiajie|芙蓉鎮 Furong Ancient Town|2|4
+zhangjiajie|七十二奇樓 72 Strange Towers|1|2
+zhangjiajie|普光禪寺 Puguang Temple|0.5|1
+zhangye|七彩丹霞觀景台 Qicai Danxia|2|3
+zhangye|冰溝丹霞 Binggou Danxia|1.5|3
+zhangye|張掖大佛寺 Giant Buddha Temple|1|1.5
+zhangye|馬蹄寺石窟 Mati Temple Grottoes|2|4
+zhangye|平山湖大峽谷 Pingshanhu Grand Canyon|2.5|4
+zhangye|黑河濕地公園 Heihe Wetland Park|1|2
+zhangye|張掖市博物館 Zhangye Museum|0.75|1.5
+zhengzhou|河南博物院 Henan Museum|2|3
+zhengzhou|只有河南戲劇幻城 Drama City|5|8
+zhengzhou|河南省科技館 Science Museum|2.5|4
+zhengzhou|黃河風景名勝區 Yellow River Park|2|4
+zhengzhou|二七紀念塔 Erqi Tower|0.5|0.75
+zhengzhou|中原福塔 Zhongyuan Tower|1|2
+zhengzhou|商城遺址 Shang City Walls|0.5|1
+zurich|萊茵瀑布 Rheinfall|1|2
+zurich|玉特利山 Uetliberg|1|2
+zurich|琉森卡貝爾橋 Kapellbrücke|0.25|0.5
+zurich|瑞士蓮巧克力之家 Lindt Home of Chocolate|1.5|2.5
+zurich|皮拉圖斯山 Pilatus|3||https://en.wikivoyage.org/wiki/Lucerne|Lucerne – Wikivoyage
+zurich|瑞士交通博物館 Verkehrshaus der Schweiz|2|3|https://www.verkehrshaus.ch/en/|瑞士交通博物館 Verkehrshaus der Schweiz|官方列的短版參觀
+zurich|蘇黎世動物園 Zoo Zürich|2.5|4
+zurich|瑞士國家博物館 Landesmuseum Zürich|1.5|2.5

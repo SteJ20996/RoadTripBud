@@ -8,9 +8,13 @@ hb|sr|ss|c|
 ac|08:00|16:00|e|4-10
 ac|08:00|15:00|e|11-3
 mv|07:00|16:30|e|5-9
-mv|08:00|14:30|e|10-4
+mv|08:00|14:30|e|10-3
+mv|07:00|15:30|e|4-4
 fourcorners|08:00|19:45|e|6-7
-fourcorners|08:00|16:45|e|8-5
+fourcorners|08:00|18:45|e|8-9
+fourcorners|08:00|16:45|e|10-3
+fourcorners|08:00|17:45|e|4-4
+fourcorners|08:00|18:45|e|5-5
 petrified|08:00|17:00|c|
 saguaro|05:00|20:30|c|
 vof|sr|ss|c|

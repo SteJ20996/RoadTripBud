@@ -630,7 +630,7 @@ test('browser', opts, async s => {
       assert.equal(await p.inputValue('#langSelect'), 'ko');
       assert.equal(await text(p, '#originName'), '부산');
     }),
-    s.test('the last five routes can be brought back, and small edits are not listed', async t => {
+    s.test('the last twenty routes can be brought back, and small edits are not listed', async t => {
       const p = await open(t, { state: { lang: 'en' } }), stops = () => p.evaluate(() => { const s = JSON.parse(localStorage.sjrt01_state); return [s.origin, s.end, ...s.selected].join(); });
       const rows = () => p.locator('#recentSelect option:not([value=""]):not([disabled])').allInnerTexts();
       assert.deepEqual(await rows(), []);
@@ -640,7 +640,7 @@ test('browser', opts, async s => {
       assert.deepEqual(await rows(), [], 'one stop less is still the same route');
       const mine = await stops(), days = await text(p, '#figDays');
       await p.click('#tab-places');
-      const presets = await p.locator('#presetList [data-preset]').evaluateAll(l => l.slice(0, 7).map(b => b.dataset.preset));
+      const presets = await p.locator('#presetList [data-preset]').evaluateAll(l => l.map(b => b.dataset.preset));
       await p.click(`[data-preset="${presets[0]}"]`);
       assert.equal((await rows()).length, 1);
       assert.match((await rows())[0], new RegExp(`^Los Angeles → .+ → Los Angeles \\(${days} days, 11 stops\\)$`));
@@ -650,16 +650,18 @@ test('browser', opts, async s => {
       assert.equal(await p.inputValue('#recentSelect'), '', 'ready to choose again');
       await p.click('#tab-places');
       for (const id of presets) await p.click(`[data-preset="${id}"]`);
-      assert.equal((await rows()).length, 5);
+      await p.click('[data-group=EU]');
+      for (const id of await p.locator('#presetList [data-preset]').evaluateAll(l => l.map(b => b.dataset.preset))) await p.click(`[data-preset="${id}"]`);
+      assert.equal((await rows()).length, 20);
       const before = await rows();
-      assert.equal(new Set(before).size, 5);
+      assert.equal(new Set(before).size, 20);
       await p.reload();
       assert.deepEqual(await rows(), before, 'kept in the browser');
       // a preference slider picks new stops at every step, but leaves one entry behind
       const now = await stops();
       await p.click('#tab-prefs');
       for (const v of [40, 60, 80]) await p.$eval('#mixSlider', (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
-      assert.deepEqual((await rows()).slice(1), before.slice(0, 4));
+      assert.deepEqual((await rows()).slice(1), before.slice(0, 19));
       await p.selectOption('#recentSelect', '0');
       assert.equal(await stops(), now);
     }),
