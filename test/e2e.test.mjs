@@ -605,7 +605,7 @@ test('browser', opts, async s => {
     }),
 
     s.test('a loop runs either way, with the timing problems of each', async t => {
-      const p = await open(t, { state: { startDate: '2099-07-02', departHour: 11 } });
+      const p = await open(t, { state: { startDate: '2099-12-07', departHour: 11 } });
       const names = () => p.locator('#dayList .stop .nm').allTextContents();
       const first = [...new Set(await names())];
       assert.match(await text(p, '#tripTools .dir'), /時間不順[\s\S]*時間不順/);
@@ -618,7 +618,7 @@ test('browser', opts, async s => {
       await p.click('#tripTools [data-tool=timed]');
       assert.ok(await problems() < before);
       assert.match(await text(p, '#tripTools'), /已依開放時間/);
-      assert.match(await text(p, '#dayList .day-head'), /7月2日/);
+      assert.match(await text(p, '#dayList .day-head'), /12月7日/);
     }),
 
     s.test('trip and language survive a reload', async t => {
@@ -858,6 +858,52 @@ test('browser', opts, async s => {
       await p.waitForFunction(() => /can’t be reached/.test(document.querySelector('#card .fx-row').textContent));
       assert.equal(await p.locator('#card .fx').count(), 0);
       assert.match(await p.locator('#card .body').innerText(), /日圓/);
+    }),
+    s.test('the trip as text: complete for a reader without a signal and for another AI', async t => {
+      const p = await open(t, { state: { origin: 'phx', selected: ['phx', 'sedona', 'gc', 'mv', 'fourcorners'], states: [], startDate: '2099-01-06' } });
+      await p.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(PAGE).origin });
+      await p.click('#tripTools [data-tool=export]');
+      const full = await p.inputValue('#exportText'), days = +await text(p, '#figDays');
+      for (const name of ['鳳凰城', '塞多納', '大峽谷', '紀念碑谷', '四角紀念碑']) assert.ok(full.includes(name), name);
+      assert.equal(full.match(/^== 第 \d+ 天/gm).length, days);
+      assert.match(full, /座標：36\.0544, -112\.1401/);
+      assert.match(full, /每人 US\$10/);
+      assert.match(full, /至少保持 100 英尺/, 'how far to stay from wildlife');
+      assert.match(full, /這站不是城市/, 'a night at a park says that rooms may be few');
+      assert.ok(full.trim().split('== 給 AI 的說明 ==')[1].includes('不要編造'), 'the instructions come last');
+      assert.doesNotMatch(full, /undefined|null|NaN|\{\w+\}|<\w/);
+      const links = full.match(/https:\/\/www\.google\.com\/maps\/dir\/\S+/g);
+      assert.ok(links.length >= days);
+      for (const u of links) assert.ok((new URL(u).searchParams.get('waypoints') || '').split('|').length <= 3, 'phones take three stops on the way');
+      await p.click('#exportCopy');
+      assert.equal(await p.evaluate(() => navigator.clipboard.readText()), full);
+      const [file] = await Promise.all([p.waitForEvent('download'), p.click('#exportSave')]);
+      assert.equal(file.suggestedFilename(), `roadtrip-phx-${days}d.txt`);
+      await p.click('#exportSize [data-size=short]');
+      const short = await p.inputValue('#exportText');
+      assert.ok(short.length < full.length * 0.85 && short.includes('座標') && short.includes('給 AI 的說明'));
+
+      // The link inside opens the same trip for someone else, and keeps what they had.
+      const link = full.match(/https?:\/\/\S+#trip\S+/)[0], q = await open(t, { state: { origin: 'paris', selected: ['paris', 'brussels'], states: [] } });
+      await q.evaluate(u => { location.hash = new URL(u).hash; }, link);
+      await q.waitForFunction(() => /鳳凰城/.test(document.getElementById('originName').textContent));
+      const names = x => x.locator('#dayList .stop .nm').allTextContents();
+      assert.deepEqual(await names(q), await names(p));
+      assert.equal(await q.evaluate(() => location.hash), '');
+      assert.match(await q.locator('#recentSelect option').nth(1).innerText(), /巴黎/);
+      // Nonsense in a link changes nothing, and numbers out of range fall back.
+      await q.evaluate(() => { location.hash = '#trip?o=nowhere&s=la'; });
+      await q.evaluate(() => { location.hash = '#trip?o=la&s=la.lv.constructor&tripDays=99999&idealHours=-3&startDate=2099-99-99&lang=xx'; });
+      await q.waitForFunction(() => /洛杉磯/.test(document.getElementById('originName').textContent));
+      const s = await q.evaluate(() => JSON.parse(localStorage.sjrt01_state));
+      assert.deepEqual([s.selected, s.tripDays, s.idealHours, s.startDate, s.lang], [['la', 'lv'], 0, 6.5, '', 'zh-TW']);
+    }),
+    s.test('a day opens in the map service that can drive there', async t => {
+      const links = async (origin, selected) => { const p = await open(t, { state: { origin, selected, states: [] } }); return p.locator('#dayList .nav a').evaluateAll(l => l.map(a => a.href)); };
+      const [us, kr, cn] = [await links('la', ['la', 'lv', 'zion']), await links('seoul', ['seoul', 'jeonju', 'busan']), await links('beijing', ['beijing', 'pingyao', 'xian'])];
+      assert.ok(us.length && us.every(u => u.startsWith('https://www.google.com/maps/dir/')));
+      assert.ok(kr.length && kr.every(u => u.startsWith('https://map.kakao.com/link/')), 'Google has no driving directions in South Korea');
+      assert.ok(cn.length && cn.every(u => u.startsWith('https://uri.amap.com/navigation?')));
     }),
     s.test('Google: switching keeps the view, and a refused key falls back to Esri', async t => {
       const p = await open(t, { google: true });

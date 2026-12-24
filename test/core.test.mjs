@@ -411,18 +411,57 @@ test('sunrise, sunset and time zones are right to a few minutes', () => {
 });
 
 test('the clock finds closed gates and rush hours, and a new order can fix them', () => {
-  const opts = { ...west, today: '2026-12-23', departHour: 11 }, plain = core.buildItinerary(opts), back = core.buildItinerary({ ...opts, reverse: true });
+  // A plan made without knowing any opening hours, looked at by one that does.
+  const blind = createCore({ ...D, ZONES: zones });
+  const opts = { ...west, today: '2026-12-23', departHour: 11 }, plain = blind.buildItinerary(opts), back = blind.buildItinerary({ ...opts, reverse: true });
   const a = timed.clock(plain, opts), b = timed.clock(back, opts);
-  assert.ok(b.issues.some(x => x.kind === 'late' && x.id === 'hb'), 'Horseshoe Bend is closed by evening');
-  assert.ok(b.score > a.score, 'one way round is smoother than the other');
-  const better = timed.retime({ ...opts, reverse: true });
-  assert.ok(timed.clock(better, opts).score < b.score);
-  assert.deepEqual([...better.route].sort(), [...back.route].sort());
-  assert.ok(better.days.length <= back.days.length);
+  assert.ok(a.issues.some(x => x.kind === 'late' && x.id === 'mv'), 'Monument Valley is closed by evening');
+  assert.ok(a.score > b.score, 'one way round is smoother than the other');
+  const better = timed.retime(opts);
+  assert.ok(timed.clock(better, opts).score < a.score);
+  assert.deepEqual([...better.route].sort(), [...plain.route].sort());
+  assert.ok(!timed.clock(timed.buildItinerary(opts), opts).issues.some(x => x.kind === 'late'), 'a plan that knows the hours leaves the shut stop for the morning');
   // 2027-01-03 is a Sunday: no weekday rush, but the drive home from Las Vegas jams
   const vegas = { origin: 'la', selectedIds: ['la', 'lv'], idealHours: 6, limitHours: 9, departHour: 11, startDate: '2027-01-02' };
   const kinds = timed.clock(core.buildItinerary(vegas), vegas).issues.map(x => x.kind);
   assert.deepEqual(kinds, ['jam']);
+});
+
+test('days hold the visits as well as the driving, and every stop is seen once', () => {
+  const timed = createCore({ ...D, ZONES: zones, VISIT_HOURS: hours, STAYS: JSON.parse(read('data/stays.json')) });
+  const check = (opts, name) => {
+    const plan = timed.buildItinerary(opts), c = timed.clock(plan, opts), seen = [];
+    const room = Math.min(opts.idealHours + 4, 22 - opts.departHour);
+    plan.days.forEach((d, i) => {
+      const r = c.days[i], where = `${name} day ${i + 1}`;
+      if (d.owed) seen.push(d.stay);
+      if (r.morning) seen.push(r.morning);
+      d.legs.forEach((l, k) => { if (r.stays[k]) seen.push(l.to); });
+      // Only a day of one long stretch may run late: it cannot be made shorter.
+      if (d.legs.length > 1) {
+        const hours = d.legs.reduce((s, l, k) => s + l.hours + (k < d.legs.length - 1 ? timed.planStay(l.to) : 0), 0) + (r.morning ? timed.planStay(r.morning) : 0);
+        assert.ok(hours <= room + 0.01, `${where}: ${hours.toFixed(1)} hours`);
+        assert.ok(d.driveHours <= Math.max(opts.idealHours, opts.limitHours) + 0.01, where);
+      }
+    });
+    assert.deepEqual([...new Set(seen)].sort(), [...new Set(plan.route.slice(1, -1))].sort(), name);
+    assert.equal(seen.length, new Set(seen).size, `${name}: seen once`);
+    return plan;
+  };
+  for (const r of D.REGION_PRESETS) {
+    const ids = [...new Set([r.origin, ...timed.presetStops(r)])];
+    if (ids.length > 60) continue;
+    for (const startDate of ['2027-01-05', '2027-07-06']) {
+      const opts = { origin: r.origin, selectedIds: ids, idealHours: 6.5, limitHours: 9, departHour: 9, startDate }, n = check(opts, r.id).days.length;
+      if (ids.length < 20) for (const more of [1, 4]) assert.equal(check({ ...opts, days: n + more, rest: false }, `${r.id}+${more}`).days.length <= n + more, true);
+    }
+  }
+  // Four Corners country in winter: the Grand Canyon is reached at dusk, so it is seen the next morning.
+  const opts = { origin: 'phx', selectedIds: ['phx', 'sedona', 'gc', 'mv', 'fourcorners'], idealHours: 6.5, limitHours: 9, departHour: 9, startDate: '2027-01-05' };
+  const plan = check(opts, 'winter'), c = timed.clock(plan, opts);
+  assert.equal(plan.days[1].morning, 'gc');
+  assert.equal(c.days[0].tomorrow, 'late');
+  assert.ok(c.days.every(d => d.stops.every(at => at < 20)));
 });
 
 test('fees and passes name a source for every stop', () => {

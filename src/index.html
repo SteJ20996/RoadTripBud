@@ -183,6 +183,20 @@
   <div id="originBody"></div>
 </dialog>
 
+<dialog id="exportDialog" class="picker" aria-labelledby="exportTitle">
+  <header><h2 id="exportTitle" tabindex="-1" data-t="xpButton"></h2><button type="button" class="x" data-close data-aria="close">×</button></header>
+  <div class="scroll">
+    <p class="hint" data-t="xpHint"></p>
+    <div id="exportSize" class="segmented">
+      <button type="button" data-size="full" data-t="xpFull"></button>
+      <button type="button" data-size="short" data-t="xpShort"></button>
+    </div>
+    <textarea id="exportText" readonly data-aria="xpButton" spellcheck="false"></textarea>
+    <p class="hint" id="exportCount"></p>
+  </div>
+  <footer><button type="button" class="wide primary" id="exportCopy" data-t="xpCopy"></button><button type="button" class="wide" id="exportShare" data-t="xpShare" hidden></button><button type="button" class="wide" id="exportSave" data-t="xpSave"></button></footer>
+</dialog>
+
 <dialog id="planDialog" class="picker" aria-labelledby="planTitle">
   <header><h2 id="planTitle" tabindex="-1"></h2><select id="planLang" data-aria="langLabel" hidden></select><button type="button" class="x" data-close data-aria="close">×</button></header>
   <div class="scroll">
