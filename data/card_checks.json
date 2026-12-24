@@ -2,6 +2,244 @@
  "checked": "2026-12-24",
  "note": "原始卡片的核對結果。原始資料檔不改，建置時以 fix 取代。",
  "stops": {
+  "la": {
+   "fix": {
+    "hours": "蓋蒂中心 週二-五/日 10:00-18:30、週六 10:00-21:00；格里菲斯天文台 週二-五 12:00-22:00、週末 10:00-22:00（兩館週一休）",
+    "cutoff": "蓋蒂中心須先訂免費時段票，且 2027-03-15 起閉館整修、預計 2028 春重開（Getty Villa 照常）；天文台傍晚常限流"
+   },
+   "why": "hours: Griffith weekend hours (10:00-22:00) were missing; cutoff: Getty Center closes 2027-03-15 to spring 2028, announced 2026-04-09; unsupported '1 hour before closing' dropped",
+   "sources": [
+    {
+     "title": "Getty: Building Getty's Future",
+     "url": "https://www.getty.edu/about/building-gettys-future/"
+    },
+    {
+     "title": "The Art Newspaper: Getty Center to close for a year from March 2027",
+     "url": "https://www.theartnewspaper.com/2026/04/10/getty-center-to-undergo-major-renovations-close-for-a-year-beginning-march-2027"
+    },
+    {
+     "title": "Griffith Observatory: Visit",
+     "url": "https://griffithobservatory.lacity.gov/visit/"
+    }
+   ]
+  },
+  "lv": {
+   "fix": {
+    "hours": "全天候；The Sphere 依場次開放（《綠野仙蹤》最早約 11:00、最晚約 20:00 開演）；百樂宮噴泉 15:00-24:00（週末 12:00 起）"
+   },
+   "why": "hours: Sphere 'about 14:00-22:00' -> film shows from about 11:00 to 20:00, per December 2026 listings. Bellagio fountain times confirmed.",
+   "sources": [
+    {
+     "title": "Las Vegas Wonders: Sphere shows in December",
+     "url": "https://lasvegaswonders.com/best-sphere-las-vegas-shows-in-december/"
+    },
+    {
+     "title": "TickPick: Wizard of Oz at Sphere, 11 Dec 2026 11:00",
+     "url": "https://www.tickpick.com/buy-the-wizard-of-oz-immersive-film-experience-tickets-sphere-12-11-26-11am/8120259/"
+    },
+    {
+     "title": "Bellagio fountain show times",
+     "url": "https://lasvegasthenandnow.com/bellagio-fountain-show-times-and-songs/"
+    }
+   ]
+  },
+  "sf": {
+   "fix": {
+    "hours": "金門大橋 24h；惡魔島渡輪約 08:40 起、每 30-40 分鐘一班（感恩/聖誕/元旦停駛）；繆爾森林 08:00-日落",
+    "cutoff": "惡魔島建議提早 30-45 分鐘到 Pier 33；繆爾森林停車或接駁須先預約，門票每人 $15 另計，當地無手機訊號"
+   },
+   "why": "hours: first ferry 08:45 -> about 08:40 (2026 schedule), interval 30 -> 30-40 min (NPS); cutoff: arrival advice as the operator words it, Muir Woods $15 entrance fee added",
+   "sources": [
+    {
+     "title": "Alcatraz City Cruises: 2026 schedule",
+     "url": "https://statue-static-content.s3.us-east-1.amazonaws.com/Alcatraz+City+Cruises+-+Schedule.pdf"
+    },
+    {
+     "title": "NPS: Alcatraz hours",
+     "url": "https://www.nps.gov/alca/planyourvisit/hours.htm"
+    },
+    {
+     "title": "NPS: Muir Woods fees",
+     "url": "https://www.nps.gov/muwo/planyourvisit/fees.htm"
+    }
+   ]
+  },
+  "slc": {
+   "fix": {
+    "hours": "聖殿廣場遊客中心 09:00-21:00；猶他州議會大廈 週一-四 07:00-20:00、週五-日與假日 07:00-18:00",
+    "cutoff": "鹽湖聖殿整修中未開放，2027/4/5-10/1 才開放參觀，須先訂票",
+    "reserve": "聖殿 2027 年開放參觀須先訂票，其餘免預約"
+   },
+   "why": "hours: Capitol weekend 08:00-18:00 -> Fri-Sun 07:00-18:00. cutoff, reserve: temple closed until its open house 5 Apr-1 Oct 2027, tickets needed, per the Church newsroom.",
+   "sources": [
+    {
+     "title": "Church newsroom: visitors' center and temple tickets",
+     "url": "https://newsroom.churchofjesuschrist.org/article/temple-square-visitors-center-inside-temple-tickets"
+    },
+    {
+     "title": "Deseret News, 30 Sep 2026: Temple Square",
+     "url": "https://www.deseret.com/faith/2026/09/30/what-to-do-at-temple-square"
+    },
+    {
+     "title": "Utah State Capitol: events",
+     "url": "https://utahstatecapitol.utah.gov/events/list/"
+    }
+   ]
+  },
+  "phx": {
+   "fix": {
+    "hours": "沙漠植物園 每日 07:00-22:00（公告至 2027-02-26；2026 年夏季亦開至 22:00），其他季節時段會調整，以官網為準",
+    "cutoff": "沙漠植物園遇活動日提早清場（12/23、12/26-1/3 為 15:30），12/25 與 2027-02-27、28 休園；最後入園時間官網未列"
+   },
+   "why": "hours: 8-20 (Oct-Apr) / 7-20 (May-Sep) -> daily 7-22 as now posted; cutoff: 'entry stops 1-2 hours before, 20:00 clearance' -> early-closing and closed dates on the visit page",
+   "sources": [
+    {
+     "title": "Desert Botanical Garden: Visit",
+     "url": "https://dbg.org/visit/"
+    },
+    {
+     "title": "Desert Botanical Garden: Desert Oasis summer",
+     "url": "https://dbg.org/media-release/desert-oasis-summer-at-the-garden/"
+    }
+   ]
+  },
+  "sd": {
+   "fix": {
+    "hours": "中途島號航母 10:00-17:00（感恩/聖誕閉館）；動物園 每日 09:00 起，平日約至 17:00、暑假與年底至 20:00",
+    "cutoff": "中途島號 16:00 停止入場；動物園熊貓免票排隊，熊貓離場或閉園即收線，人多時改發當日免費時段票"
+   },
+   "why": "cutoff: 'panda house stops 1 hour before closing' -> the zoo's rule (line closes when pandas go off view or the zoo closes; free same-day timed tickets on busy days); hours: 20:00 also applies to late December",
+   "sources": [
+    {
+     "title": "USS Midway Museum: Know Before You Go",
+     "url": "https://www.midway.org/visit/know-before-you-go"
+    },
+    {
+     "title": "San Diego Zoo: Plan your visit",
+     "url": "https://zoo.sandiegozoo.org/plan-your-visit"
+    },
+    {
+     "title": "San Diego Zoo: Giant panda visit",
+     "url": "https://zoo.sandiegozoo.org/giant-pandas/visit"
+    }
+   ]
+  },
+  "sb": {
+   "fix": {
+    "hours": "縣法院鐘樓 平日 08:00-17:00、週末 10:00-17:00；老修道院 週一-六 09:30-17:00、週日 12:30-17:00",
+    "cutoff": "老修道院 16:00 售出最後一張參觀票；鐘樓於法院閉館前半小時（約 16:30）停止登頂"
+   },
+   "why": "hours: Mission opens 12:30 on Sundays, not 9:30; cutoff: Mission last ticket 16:15 -> 16:00 (Mission's own tour page)",
+   "sources": [
+    {
+     "title": "Old Mission Santa Barbara: Tours",
+     "url": "https://www.santabarbaramission.org/tours"
+    },
+    {
+     "title": "Visit Santa Barbara: County Courthouse",
+     "url": "https://santabarbaraca.com/businesses/santa-barbara-county-courthouse/"
+    }
+   ]
+  },
+  "sedona": {
+   "fix": {
+    "hours": "滑岩州立公園 約 2-11 月 08:00-18:00、冬季 09:00-17:00；每車（1-4 人）5-9 月 $30、10-4 月 $20",
+    "cutoff": "滑岩公園閉園前 1 小時停止入園與戲水；2026-05 起客滿不得在 89A 公路排隊，且只准乘車入園；山火後水質與戲水區開放先查官網"
+   },
+   "why": "hours: 8-17/19 -> 8-18 and winter 9-17, 2026 fees added; cutoff: new entry rule from 2026-05-01 (no queue on 89A, vehicles only) and Pocket Fire flood debris; trail 'sunrise-sunset' dropped as unsupported",
+   "sources": [
+    {
+     "title": "Arizona State Parks: Slide Rock",
+     "url": "https://azstateparks.com/Slide-Rock"
+    },
+    {
+     "title": "Arizona State Parks: entry changes from May 1, 2026",
+     "url": "https://azstateparks.com/press/entry-changes-coming-to-slide-rock-state-park-on-may-1"
+    },
+    {
+     "title": "AZFamily, 2026-09-17: why officials say don't swim",
+     "url": "https://www.azfamily.com/2026/09/17/slide-rock-reopens-after-flooding-heres-why-officials-say-dont-swim/?outputType=amp"
+    }
+   ]
+  },
+  "flag": {
+   "fix": {
+    "cutoff": "望遠鏡觀星約日落後開放、22:00 結束，天候不佳會取消；感恩節、12/24、聖誕與元旦休館",
+    "reserve": "一般門票免預約（Premium Access 須預約）"
+   },
+   "why": "cutoff: 'stargazing entry stops 21:00-21:30' is on no page -> what Lowell states (about sunset to 22:00, weather, four holiday closures); reserve: general admission needs no reservation (FAQ). Hours Wed-Mon 12-22 confirmed",
+   "sources": [
+    {
+     "title": "Lowell Observatory: Visit",
+     "url": "https://lowell.edu/visit/"
+    },
+    {
+     "title": "Lowell Observatory: Visit FAQs",
+     "url": "https://lowell.edu/visit/plan-your-visit/visit-faqs/"
+    }
+   ]
+  },
+  "reno": {
+   "sources": [
+    {
+     "title": "Visit Reno Tahoe",
+     "url": "https://www.visitrenotahoe.com/"
+    }
+   ]
+  },
+  "parkcity": {
+   "fix": {
+    "reserve": "雪季上午山村停車須預約（$29，4 人共乘免費，中午後免費）"
+   },
+   "why": "reserve: 'parking in peak season' -> needed every winter morning at Mountain Village, $29, free for 4+ people or after noon, per the resort. Lifts 09:00-16:00 confirmed.",
+   "sources": [
+    {
+     "title": "Park City Mountain: getting here",
+     "url": "https://www.parkcitymountain.com/explore-the-resort/about-the-resort/getting-here.aspx?tc_1=5"
+    },
+    {
+     "title": "Park City Mountain: hours of operation",
+     "url": "https://www.parkcitymountain.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+    },
+    {
+     "title": "KPCW, 24 Aug 2026: Canyons Village parking",
+     "url": "https://www.kpcw.org/park-city/2026-08-24/park-city-mountain-releases-canyons-village-parking-plan-for-2026-2027-season"
+    }
+   ]
+  },
+  "tucson": {
+   "fix": {
+    "hours": "索諾拉沙漠博物館 夏季 07:30-16:00（2026 年 7 月公告）；其他月份約 08:30-17:00，各來源不一，以官網為準",
+    "cutoff": "最後入園時間官網未明示，舊資料為閉館前約 45 分鐘，建議至少提早 2 小時到"
+   },
+   "why": "hours: summer 7:30-16:00 confirmed on the museum's page of 2026-07-22, the Oct-May hours are not (sources give 7:30 or 8:30); cutoff: 'entry stops 1 hour before' unsupported, only an old listing with 45 minutes",
+   "sources": [
+    {
+     "title": "Arizona-Sonora Desert Museum: hours",
+     "url": "https://desertmuseum.org/hours/"
+    },
+    {
+     "title": "Arizona-Sonora Desert Museum: Hours & Admission",
+     "url": "https://www.desertmuseum.org/visit"
+    }
+   ]
+  },
+  "napa": {
+   "fix": {
+    "reserve": "多數酒莊須預約，少數可現場候位"
+   },
+   "why": "reserve: '80%+ of wineries' has no source -> 'most require reservations, some take walk-ins' (San Francisco Chronicle, Visit Napa Valley)",
+   "sources": [
+    {
+     "title": "San Francisco Chronicle: Napa wineries without reservations",
+     "url": "https://preview-prod.w.sfchronicle.com/food/wine/article/napa-no-reservations-18136254.php"
+    },
+    {
+     "title": "Visit Napa Valley: Wine tasting tips",
+     "url": "https://www.visitnapavalley.com/wineries/wine-tasting-tips/"
+    }
+   ]
+  },
   "mv": {
    "fix": {
     "summary": "納瓦霍部落公園西部史詩巨岩（每人每日 US$10、每車另收 US$15，不適用國家公園年卡）。",
@@ -41,6 +279,2533 @@
     {
      "title": "Navajo Nation Parks: Four Corners Monument",
      "url": "https://navajonationparks.org/navajo-tribal-parks/four-corners-monument/"
+    }
+   ]
+  },
+  "portland": {
+   "fix": {
+    "hours": "鮑威爾書店 10:00-21:00；國際玫瑰試驗園 05:00-22:00；日本花園冬季 10:00-15:30、其他季節較晚（週二休）",
+    "cutoff": "日本花園公告的關門時間即最後入園，入園後可再待 1 小時；市中心街邊夜間切勿留行李在車內"
+   },
+   "why": "hours: Japanese Garden 10:00-17:30 -> 15:30 in winter. cutoff: 'entry stops 30 minutes before closing' -> posted closing is last entry and visitors may stay 1 more hour. Both per the garden.",
+   "sources": [
+    {
+     "title": "Portland Japanese Garden: hours and admission",
+     "url": "https://japanesegarden.org/hours-admission/"
+    },
+    {
+     "title": "Portland Parks: International Rose Test Garden",
+     "url": "https://www.portland.gov/parks/washington-park-international-rose-test-garden"
+    },
+    {
+     "title": "Powell's City of Books",
+     "url": "https://www.powells.com/locations/powells-city-of-books"
+    }
+   ]
+  },
+  "seattle": {
+   "fix": {
+    "hours": "派克市場多數攤位 10:00-17:00（感恩節、聖誕節休）；太空針塔冬季平日約 10:00-19:30、玻璃花園約 10:00-17:30，夏季較晚，逐日公告",
+    "cutoff": "太空針塔採時段票，早到或遲到 5 分鐘以上要改排下一場；市中心 3rd Ave 夜間治安較差建議避開"
+   },
+   "why": "hours: Space Needle 09:00-22:00 and glass garden to 20:00 -> shorter on winter weekdays, posted day by day; market stalls mostly 10:00-17:00. cutoff: '30 minutes before closing' -> timed-entry rule. Per the three official sites.",
+   "sources": [
+    {
+     "title": "Space Needle: FAQ",
+     "url": "https://www.spaceneedle.com/faq"
+    },
+    {
+     "title": "Chihuly Garden and Glass: plan your visit",
+     "url": "https://www.chihulygardenandglass.com/visit/plan-your-visit"
+    },
+    {
+     "title": "Pike Place Market: plan your visit",
+     "url": "https://www.pikeplacemarket.org/about-pike-place-market/plan-your-visit/"
+    }
+   ]
+  },
+  "boise": {
+   "fix": {
+    "hours": "Boise River Greenbelt 河濱步道 日出至日落；老愛達荷監獄歷史遺址 12:00–17:00（夏季 10:00 起）",
+    "cutoff": "監獄遺址最後入場 16:00；市中心停車友善安全"
+   },
+   "why": "hours: Greenbelt 24h -> sunrise to sunset (city page); Old Penitentiary opens at noon outside Memorial Day-Labor Day. cutoff: last admission 45 minutes before -> 16:00 (operator).",
+   "sources": [
+    {
+     "title": "Idaho State Historical Society: Old Idaho Penitentiary",
+     "url": "https://history.idaho.gov/oldpen/"
+    },
+    {
+     "title": "City of Boise: Greenbelt",
+     "url": "https://www.cityofboise.org/departments/parks-and-recreation/parks/boise-greenbelt"
+    }
+   ]
+  },
+  "bozeman": {
+   "sources": [
+    {
+     "title": "Museum of the Rockies: visit",
+     "url": "https://museumoftherockies.org/visit"
+    }
+   ]
+  },
+  "helena": {
+   "fix": {
+    "hours": "蒙大拿州議會大廈 平日 07:00–18:00、週末 09:00–15:00；Gates of the Mountains 遊船夏季營運，2027 年票 1/1 開賣"
+   },
+   "why": "hours: Capitol closes 15:00 at weekends, not 18:00 (state page); boat season 'May-September' -> summer: the operator says closed for 2026, 2027 tickets on sale 1 January, no dates yet.",
+   "sources": [
+    {
+     "title": "Montana General Services: Capitol",
+     "url": "https://gsd.mt.gov/CFM/Capitol-Building"
+    },
+    {
+     "title": "Gates of the Mountains",
+     "url": "https://www.gatesofthemountains.com/"
+    }
+   ]
+  },
+  "denver": {
+   "fix": {
+    "hours": "紅岩劇場公園日出前 1 小時至日落後 1 小時（演出日約 14:00 起清場）；丹佛美術館 10:00-17:00（週二至 20:00，週三休）"
+   },
+   "why": "hours: Denver Art Museum closed on Wednesdays, open to 20:00 on Tuesdays (museum's visit page)",
+   "sources": [
+    {
+     "title": "Denver Art Museum: Plan your visit",
+     "url": "https://www.denverartmuseum.org/en/plan-your-visit"
+    },
+    {
+     "title": "Red Rocks: Getting here and hours",
+     "url": "https://www.redrocksonline.com/plan-your-visit/getting-here/"
+    }
+   ]
+  },
+  "santafe": {
+   "fix": {
+    "hours": "Canyon Road 藝廊街約 10:00-17:00；Meow Wolf 10:00-20:00、週五六至 22:00（週二休）；歐姬芙美術館 10:00-17:00（週三休）"
+   },
+   "why": "hours: 'some Tuesdays/Wednesdays closed' -> Meow Wolf closed Tuesday, O'Keeffe Museum closed Wednesday, per each listing.",
+   "sources": [
+    {
+     "title": "Visit Albuquerque: Meow Wolf",
+     "url": "https://www.visitalbuquerque.org/listing/meow-wolf/9226/"
+    },
+    {
+     "title": "Georgia O'Keeffe Museum: visit",
+     "url": "https://www.okeeffemuseum.org/visit/"
+    }
+   ]
+  },
+  "abq": {
+   "sources": [
+    {
+     "title": "Sandia Peak Tramway: get here",
+     "url": "https://sandiapeak.com/get-here"
+    }
+   ]
+  },
+  "austin": {
+   "fix": {
+    "hours": "德州議會大廈 平日 07:00-20:00、週末 09:00 起；國會橋蝙蝠 3-10 月日落前後；Franklin BBQ 週二-日 11:00 賣到售完（週一休）"
+   },
+   "why": "hours: Capitol 07:00 every day -> weekends from 09:00; bats Mar-Nov -> Mar-Oct; Franklin closed Monday. Per the State Preservation Board, Texas Parks and Wildlife and Franklin.",
+   "sources": [
+    {
+     "title": "State Preservation Board: Capitol hours",
+     "url": "https://tspb.texas.gov/plan/hours/hours.html"
+    },
+    {
+     "title": "Franklin Barbecue",
+     "url": "https://franklinbbq.com/"
+    },
+    {
+     "title": "TPWD: Congress Avenue Bridge bats",
+     "url": "https://tpwd.texas.gov/huntwild/wild/species/bats/bat-watching-sites/congress-avenue-bridge.phtml"
+    }
+   ]
+  },
+  "houston": {
+   "fix": {
+    "hours": "NASA Space Center 多為 10:00-17:00（假期 09:00 起，逐日公告）；自然科學博物館 09:00-17:00、週五-日至 18:00",
+    "cutoff": "自然科學博物館閉館前 30 分鐘停止入場；NASA 園區各日時間不同，先查官網月曆；市區切勿將行李留置車內"
+   },
+   "why": "hours: 'weekends to 18:00' moved from Space Center (not on its calendar) to the science museum (Fri-Sun). cutoff: 'NASA stops selling 1.5 hours before' removed, no source. Per both official pages.",
+   "sources": [
+    {
+     "title": "Space Center Houston: hours",
+     "url": "https://spacecenter.org/hours/"
+    },
+    {
+     "title": "Houston Museum of Natural Science: hours",
+     "url": "https://www.hmns.org/visit/hours-admission/"
+    }
+   ]
+  },
+  "dallas": {
+   "fix": {
+    "cutoff": "第六樓博物館週一二休館、16:15 最後入場；趕牛秀 11:30 場人較少（復活節、感恩節、聖誕節停辦）"
+   },
+   "why": "cutoff: added last entry 16:15 and the days without a cattle drive, per the museum and the Stockyards. Hours confirmed.",
+   "sources": [
+    {
+     "title": "The Sixth Floor Museum: plan your visit",
+     "url": "https://www.jfk.org/plan-your-visit/"
+    },
+    {
+     "title": "Fort Worth Stockyards: cattle drive",
+     "url": "https://www.fortworthstockyards.org/events/fort-worth-herd-twice-daily-cattle-drive"
+    }
+   ]
+  },
+  "okc": {
+   "sources": [
+    {
+     "title": "Oklahoma City National Memorial Museum",
+     "url": "https://memorialmuseum.com/museum/"
+    }
+   ]
+  },
+  "wichita": {
+   "fix": {
+    "hours": "Keeper of the Plains 24h（火盆每晚點 15 分鐘：夏令時間 21:00、冬季 19:00）"
+   },
+   "why": "hours: '19:00/21:00' read as two shows -> one a night, 21:00 in daylight saving time, 19:00 in standard time (tourist board).",
+   "sources": [
+    {
+     "title": "Visit Wichita: Keeper of the Plains",
+     "url": "https://www.visitwichita.com/things-to-do/keeper-of-the-plains/"
+    }
+   ]
+  },
+  "omaha": {
+   "fix": {
+    "hours": "Henry Doorly 動物園 4/1-11/1 09:00-17:00、11/2-3/31 10:00-16:00；Old Market 約 10:00-21:00",
+    "cutoff": "上列為入園時間，館舍多開到之後 1 小時；Lied Jungle 冬季 15:00 先關；感恩節與聖誕節休園"
+   },
+   "why": "hours: winter opening 09:00 -> 10:00 (2 Nov-31 Mar). cutoff: 'entry stops 1 hour before closing' -> the listed times are admission times and buildings stay open 1 hour longer. Both per the zoo's hours page.",
+   "sources": [
+    {
+     "title": "Omaha's Henry Doorly Zoo: hours and admission",
+     "url": "https://www.omahazoo.com/hours-and-admission"
+    }
+   ]
+  },
+  "minneapolis": {
+   "fix": {
+    "hours": "Mall of America 10:00–21:00（週日 11:00–19:00）；Minnehaha 瀑布公園 06:00–24:00"
+   },
+   "why": "hours: Minnehaha's developed areas close at 24:00, only undeveloped ones at 22:00. Mall hours confirmed.",
+   "sources": [
+    {
+     "title": "Mall of America: hours",
+     "url": "https://mallofamerica.com/node/23688"
+    },
+    {
+     "title": "Minnesota Seasons: Minnehaha Regional Park",
+     "url": "https://minnesotaseasons.com/Destinations/Minnehaha_Regional_Park.html"
+    }
+   ]
+  },
+  "desmoines": {
+   "fix": {
+    "hours": "愛荷華州議會大廈 平日 08:00–16:45、週六 08:00–15:45；雕塑公園 日出至 24:00"
+   },
+   "why": "hours: Capitol weekdays 16:30 -> 16:45, Saturday 09:00-16:00 -> 08:00-15:45 (legislature's page); sculpture park opens at sunrise. Sunday closure confirmed.",
+   "sources": [
+    {
+     "title": "Iowa Legislature: tour the Capitol",
+     "url": "https://www.legis.iowa.gov/resources/tourCapitol"
+    },
+    {
+     "title": "Des Moines Public Art: Pappajohn Sculpture Park",
+     "url": "https://dsmpublicartfoundation.org/?p=198"
+    },
+    {
+     "title": "Iowa DAS: visitor resources",
+     "url": "https://das.iowa.gov/visitor-resources"
+    }
+   ]
+  },
+  "kansascity": {
+   "fix": {
+    "hours": "一戰國家博物館 10:00–17:00（週二休，夏季每日開放）；聯合車站 06:00–24:00"
+   },
+   "why": "hours: the WWI Museum is closed on Tuesday, not Monday; daily from Memorial Day to Labor Day (operator). Joe's KC closed on Sundays confirmed (KCTV, 2026-06-23).",
+   "sources": [
+    {
+     "title": "National WWI Museum: visit",
+     "url": "https://www.theworldwar.org/visit"
+    },
+    {
+     "title": "KCTV 2026-06-23: Joe's closed Sundays",
+     "url": "https://www.kctv5.com/2026/06/23/joes-bar-b-que-returns-sunday-closures-citing-significant-strain-staff/"
+    },
+    {
+     "title": "Union Station Kansas City",
+     "url": "https://unionstation.org/experience-kc/"
+    }
+   ]
+  },
+  "chicago": {
+   "fix": {
+    "hours": "千禧公園 06:00–23:00；藝術博物館 11:00–17:00（週四至 20:00，週二休）；Willis Tower 夏季 09:00–22:00，10–2 月至 20:00",
+    "cutoff": "建築遊船冬季只剩少數業者（如 Wendella），河面結冰會停；嚴格避開南城與西城高犯罪區"
+   },
+   "why": "hours: Art Institute is closed on Tuesday only since March 2025, open late on Thursday; Skydeck closes 20:00 October-February (operator). cutoff: boat tours do not all stop in winter: Wendella sails on, First Lady runs to 2026-12-20 (Choose Chicago, 2026-11-24).",
+   "sources": [
+    {
+     "title": "Chicago Gallery News: Art Institute Wednesdays",
+     "url": "https://www.chicagogallerynews.com/articles/six-days-a-week-art-institute-of-chicago-announces-wednesday-hours"
+    },
+    {
+     "title": "Skydeck: hours",
+     "url": "https://theskydeck.com/category/tips"
+    },
+    {
+     "title": "Choose Chicago: architecture in winter",
+     "url": "https://www.choosechicago.com/blog/architecture-history/winter-guide-chicago-architecture/"
+    }
+   ]
+  },
+  "milwaukee": {
+   "fix": {
+    "cutoff": "美術館白色巨翼 10:00 隨館開啟、12:00 拍翼、22:00 收合（強風取消）"
+   },
+   "why": "cutoff: wings close 17:00 -> 22:00, per the museum's Burke Brise Soleil page. Both museums' hours confirmed.",
+   "sources": [
+    {
+     "title": "Milwaukee Art Museum: Burke Brise Soleil",
+     "url": "https://mam.org/visit/burke-brise-soleil//"
+    },
+    {
+     "title": "Milwaukee Art Museum: visit",
+     "url": "https://mam.org/visit/"
+    },
+    {
+     "title": "Harley-Davidson Museum",
+     "url": "https://www.harley-davidson.com/us/en/experiences/museum.html"
+    }
+   ]
+  },
+  "detroit": {
+   "fix": {
+    "hours": "亨利福特博物館 每日 09:30–17:00；底特律美術館 週二–四 09:00–16:00、週五至 21:00、週末 10:00–17:00",
+    "cutoff": "底特律美術館週一休館；切勿駛入市中心外圍廢棄住宅街區"
+   },
+   "why": "hours: DIA times spelled out, Friday to 21:00 (operator). cutoff: 'most museums close Monday' contradicted the Henry Ford's daily opening -> only the DIA.",
+   "sources": [
+    {
+     "title": "Detroit Institute of Arts: visit",
+     "url": "https://dia.org/visit"
+    },
+    {
+     "title": "The Henry Ford: tickets and hours",
+     "url": "https://www.thehenryford.org/visit/henry-ford-museum/tickets-and-hours"
+    }
+   ]
+  },
+  "indianapolis": {
+   "fix": {
+    "hours": "賽車場博物館 09:00–17:00（11–2 月 10:00–16:00）；兒童博物館 10:00–17:00，週一休（夏季每日），2027/1/11–15 閉館"
+   },
+   "why": "hours: Speedway museum has shorter winter hours; Children's Museum opens Mondays in summer and closes 11-15 January 2027 (both operators).",
+   "sources": [
+    {
+     "title": "IMS Museum: plan your visit",
+     "url": "https://imsmuseum.org/plan-your-visit/"
+    },
+    {
+     "title": "Children's Museum of Indianapolis: hours",
+     "url": "https://www.childrensmuseum.org/visit/hours"
+    }
+   ]
+  },
+  "columbus": {
+   "fix": {
+    "hours": "富蘭克林溫室植物園 10:00-17:00；The Book Loft 書屋每日 10:00-23:00"
+   },
+   "why": "hours: Book Loft closes 21:00 -> 23:00, per the shop's page. Conservatory hours confirmed.",
+   "sources": [
+    {
+     "title": "The Book Loft of German Village",
+     "url": "https://bookloft.com/"
+    },
+    {
+     "title": "Franklin Park Conservatory: plan a visit",
+     "url": "https://www.fpconservatory.org/plan-a-visit/"
+    }
+   ]
+  },
+  "neworleans": {
+   "sources": [
+    {
+     "title": "Cafe du Monde: locations",
+     "url": "https://shop.cafedumonde.com/locations"
+    }
+   ]
+  },
+  "jackson_ms": {
+   "sources": [
+    {
+     "title": "Mississippi Civil Rights Museum: visit",
+     "url": "https://mcrm.mdah.ms.gov/visit"
+    }
+   ]
+  },
+  "montgomery": {
+   "fix": {
+    "hours": "Legacy Museum 週三-一 09:00-17:00（週二休；感恩節、聖誕、元旦休館，12/24 與 12/31 提早至 12:00）",
+    "cutoff": "Legacy Museum 最後入場 16:00；$5 一票通四處遺址、博物館須選時段，建議網上先買，現場當日票有限"
+   },
+   "why": "hours: Wed-Sun, closed Mon and Tue -> Wed-Mon, closed Tue; cutoff: last entry 15:30 -> 16:00 and 'must buy online' -> recommended, $5 (EJI Legacy Sites visit page and FAQ)",
+   "sources": [
+    {
+     "title": "EJI Legacy Sites: Visit",
+     "url": "https://legacysites.eji.org/visit/"
+    },
+    {
+     "title": "EJI Legacy Sites: FAQ",
+     "url": "https://legacysites.eji.org/visit/faq/"
+    }
+   ]
+  },
+  "nashville": {
+   "sources": [
+    {
+     "title": "Country Music Hall of Fame",
+     "url": "https://www.countrymusichalloffame.org/"
+    },
+    {
+     "title": "Way: Lower Broadway parking",
+     "url": "https://www.way.com/parking/city/nashville/lower-broadway-parking/"
+    }
+   ]
+  },
+  "louisville": {
+   "fix": {
+    "hours": "賽馬博物館 3–11 月 08:00–17:00，冬季 09:00 起、週日更晚；路易維爾球棒工廠 09:00–17:00（週日 10:00–16:00）"
+   },
+   "why": "hours: Derby Museum opens 08:00 March-November and later in winter; Slugger Museum is 10:00-16:00 on Sundays (operators).",
+   "sources": [
+    {
+     "title": "Kentucky Derby Museum: visit guide",
+     "url": "https://www.derbymuseum.org/visit-guide"
+    },
+    {
+     "title": "Louisville Slugger Museum: visit",
+     "url": "https://www.sluggermuseum.com/visit"
+    }
+   ]
+  },
+  "charlotte": {
+   "fix": {
+    "hours": "NASCAR 賽車名人堂 10:00-17:00（週二通常休，假期延至 18:00；2027/1/4-8 閉館換展）；Uptown 綠道全天候",
+    "cutoff": "藍嶺公路冬季常因冰雪分段封閉，另有維修封路，出發前先查 NPS 路況頁"
+   },
+   "why": "hours: added the 4-8 Jan 2027 closure and holiday hours, per the hall's page. cutoff: only high parts closed by ice -> many sections closed for weather and also for repairs, per the NPS road status of 20 Dec 2026.",
+   "sources": [
+    {
+     "title": "NASCAR Hall of Fame: plan a visit",
+     "url": "https://www.nascarhall.com/plan-a-visit"
+    },
+    {
+     "title": "NPS: Blue Ridge Parkway road closures",
+     "url": "https://www.nps.gov/blri/planyourvisit/roadclosures.htm"
+    }
+   ]
+  },
+  "atlanta": {
+   "fix": {
+    "hours": "喬治亞水族館多為 09:00–20:00 或 21:00；可口可樂世界 10:00–19:00（週五至週日較晚），依日期不同",
+    "fact": "喬治亞水族館 2025 年 8 月後只剩一頭鯨鯊，仍是西半球唯一人工飼養的；搭配北郊 Buford Hwy 與 Duluth 亞洲美食很順路。"
+   },
+   "why": "fact: 'several whale sharks' -> one left (Yushan) after Taroko died in August 2025 (AP, 2026-05-07). hours: World of Coca-Cola 10-17/18 -> 10-19, later Fri-Sun; aquarium closing varies by date.",
+   "sources": [
+    {
+     "title": "AP via KTAR, 2026-05-07: whale shark",
+     "url": "https://ktar.com/national-news/injured-us-military-veterans-find-relief-and-awe-swimming-with-a-whale-shark-at-georgia-aquarium"
+    },
+    {
+     "title": "Georgia Aquarium: tickets",
+     "url": "https://www.georgiaaquarium.org/tickets"
+    },
+    {
+     "title": "World of Coca-Cola: FAQ",
+     "url": "https://www.worldofcoca-cola.com/plan-your-visit/faq"
+    }
+   ]
+  },
+  "savannah": {
+   "fix": {
+    "hours": "歷史廣場全天；Forsyth 公園 07:00–23:00 或全天（來源不一，以現場為準）；河濱街 River Street 約 10:00–22:00"
+   },
+   "why": "hours: Forsyth Park 24h conflicts with the state tourism page (07:00-23:00); both stated.",
+   "sources": [
+    {
+     "title": "Explore Georgia: Forsyth Park",
+     "url": "https://exploregeorgia.org/savannah/outdoors-nature/parks/forsyth-park"
+    }
+   ]
+  },
+  "miami": {
+   "fix": {
+    "hours": "South Beach 日出至 24:00；Wynwood Walls 塗鴉牆 10:30–18:30；Vizcaya 花園 週三–一 09:30–16:30"
+   },
+   "why": "hours: Wynwood Walls 10:00-19:00/20:00 -> 10:30-18:30 daily (operator); South Beach 24h -> sunrise to midnight (city page for Lummus Park).",
+   "sources": [
+    {
+     "title": "Wynwood Walls: admissions",
+     "url": "https://thewynwoodwalls.com/admissions"
+    },
+    {
+     "title": "City of Miami Beach: Lummus Park",
+     "url": "https://www.miamibeachfl.gov/city-hall/parks-and-recreation/parks-facilities-directory/lummus-park/"
+    },
+    {
+     "title": "Vizcaya Museum and Gardens",
+     "url": "https://vizcaya.org/"
+    }
+   ]
+  },
+  "orlando": {
+   "sources": [
+    {
+     "title": "TouringPlans: Universal Express",
+     "url": "https://www.touringplans.com/universal-orlando/universal-express"
+    },
+    {
+     "title": "BlogMickey: Disney World hours, January 2027",
+     "url": "https://blogmickey.com/2026/12/disney-world-extends-park-hours-into-early-january/"
+    }
+   ]
+  },
+  "dc": {
+   "fix": {
+    "cutoff": "航太博物館須訂免費時段票；華盛頓紀念碑登頂票 30 天前開放、每張手續費 $1，當日免費票常發完；避開東南側部分高犯罪區"
+   },
+   "why": "cutoff: the monument's online ticket is not free but carries a $1 fee, released 30 days ahead (NPS); Air and Space still requires free timed passes for everyone",
+   "sources": [
+    {
+     "title": "NPS: Washington Monument fees and passes",
+     "url": "https://www.nps.gov/wamo/planyourvisit/fees.htm"
+    },
+    {
+     "title": "National Air and Space Museum: Visit",
+     "url": "https://airandspace.si.edu/visit/museum-dc"
+    }
+   ]
+  },
+  "baltimore": {
+   "fix": {
+    "hours": "國家水族館 10:00–17:00（週五至 21:00、週末至 18:00，依月份調整）；海軍官校遊客中心 09:00–17:00（1–2 月至 16:00）",
+    "cutoff": "巴爾的摩切勿偏離 Inner Harbor / Fells Point 觀光帶；海軍官校不接受持外國護照者一般參觀，美國公民須帶 REAL ID 或護照"
+   },
+   "why": "cutoff: 'passport or REAL ID' -> the academy's access page says foreign passports are not permitted for general public access. hours: aquarium 10-17, Friday to 21:00, weekends to 18:00 (current table); visitor center to 16:00 in January-February.",
+   "sources": [
+    {
+     "title": "US Naval Academy: base access",
+     "url": "https://usna.edu/Visit/BaseAccess.php"
+    },
+    {
+     "title": "National Aquarium: visit",
+     "url": "https://aqua.org/visit"
+    },
+    {
+     "title": "Naval Academy visitor center",
+     "url": "https://navalacademytourism.com/visitor-center"
+    }
+   ]
+  },
+  "dover": {
+   "fix": {
+    "hours": "Cape Henlopen 州立公園 08:00-日落；Tanger Outlets 10:00-20:00（週五六至 21:00、週日至 19:00）",
+    "cutoff": "夏季海灘週末上午停車位緊俏；州立海灘公園 3/1-11/30 收費，外州車每日 $20（2026）"
+   },
+   "why": "hours: outlets 10-21 daily -> 21:00 only on Friday and Saturday (visitor listing); cutoff: 2026 ocean-park fee of $20 for out-of-state cars added (Delaware News, 2026-02-24)",
+   "sources": [
+    {
+     "title": "Delaware News, 2026-02-24: park fee season",
+     "url": "https://news.delaware.gov/2026/02/24/fee-season-begins-march-1-for-75th-anniversary"
+    },
+    {
+     "title": "Visit Southern Delaware: Tanger Outlets",
+     "url": "https://visitsoutherndelaware.com/listing/tanger-outlets-rehoboth-beach"
+    },
+    {
+     "title": "Visit Southern Delaware: Cape Henlopen",
+     "url": "https://visitsoutherndelaware.com/listing/cape-henlopen-state-park"
+    }
+   ]
+  },
+  "philadelphia": {
+   "fix": {
+    "hours": "自由鐘 09:00-17:00；獨立廳 09:00-17:00（2026/12/26 起免票自由參觀）；費城藝術博物館 週四-一 10:00-17:00（週五至 20:45）",
+    "cutoff": "獨立廳旺季導覽須於 Recreation.gov 訂 $1 時段票（最早 30 天前），要不要票以 NPS 公告為準；避開北費城 Kensington",
+    "reserve": "獨立廳旺季須訂票（$1），冬季免票"
+   },
+   "why": "hours, cutoff, reserve: ticket 'always' or 'Mar-Dec' -> no ticket from 26 Dec 2026, timed $1 ticket in tour season, per the NPS hours and ticket pages. Art museum: Friday to 20:45 added.",
+   "sources": [
+    {
+     "title": "NPS: Independence hours",
+     "url": "https://www.nps.gov/inde/planyourvisit/hours.htm"
+    },
+    {
+     "title": "NPS: Independence Hall tickets",
+     "url": "https://www.nps.gov/inde/planyourvisit/independencehalltickets.htm"
+    },
+    {
+     "title": "Philadelphia Museum of Art",
+     "url": "https://www.philamuseum.org/"
+    }
+   ]
+  },
+  "pittsburgh": {
+   "fix": {
+    "hours": "Duquesne Incline 百年纜車每日 06:30-00:30（只收現金、不找零）；卡內基自然歷史博物館 10:00-17:00（週二休）"
+   },
+   "why": "hours: incline starts 05:30 -> 06:30, exact cash only, per the operator. Carnegie and Fallingwater closing days confirmed.",
+   "sources": [
+    {
+     "title": "Duquesne Incline",
+     "url": "https://www.duquesneincline.org/"
+    },
+    {
+     "title": "Fallingwater: tours",
+     "url": "https://fallingwater.org/visit/fallingwater-tours/"
+    },
+    {
+     "title": "Carnegie Museum of Natural History",
+     "url": "https://carnegiemnh.org/museum-events/"
+    }
+   ]
+  },
+  "jerseycity": {
+   "fix": {
+    "cutoff": "2026 年過河進曼哈頓 E-ZPass 尖峰 $16.79、無 E-ZPass 約 $23，60 街以南另收擁堵費；建議停澤西市搭 PATH"
+   },
+   "why": "cutoff: 'about $16+' -> $16.79 peak E-ZPass and $23.30 without a tag from Jan 2026, plus the congestion toll, per ROI-NJ and the Port Authority. Liberty State Park hours confirmed.",
+   "sources": [
+    {
+     "title": "ROI-NJ, 5 Jan 2026: toll increases",
+     "url": "https://www.roi-nj.com/2026/01/05/transportation/higher-gas-taxes-e-zpass-costs-greet-new-jersey-residents-in-new-year/"
+    },
+    {
+     "title": "Port Authority NY NJ: 2026 toll guide",
+     "url": "https://www.panynj.gov/content/dam/bridges-tunnels/2026-toll-rates/Truckers%20Guide_Eng_Jan%202026.pdf"
+    },
+    {
+     "title": "Time Out: Liberty State Park hours",
+     "url": "https://www.timeout.com/jersey-city/attractions/liberty-state-park"
+    }
+   ]
+  },
+  "nyc": {
+   "fix": {
+    "cutoff": "曼哈頓 60 街以南尖峰擁堵費 $9（2026），室內停車費極高（$50-80/日）；自由女神皇冠票官方建議提前 3-4 個月訂"
+   },
+   "why": "cutoff: crown tickets 2-3 months -> 3-4 months ahead, per the official ferry operator; congestion charge now named as $9. Met Museum hours confirmed.",
+   "sources": [
+    {
+     "title": "Statue City Cruises: crown tickets FAQ",
+     "url": "https://www.cityexperiences.com/ms/new-york/city-cruises/statue/faq/purchasing-crown-tickets/"
+    },
+    {
+     "title": "The Met: plan your visit",
+     "url": "https://metmuseum.org/plan-your-visit"
+    },
+    {
+     "title": "GCN: NYC congestion pricing",
+     "url": "https://gcn.com/nyc-congestion-pricing-traffic-down/23571/"
+    }
+   ]
+  },
+  "hartford": {
+   "fix": {
+    "hours": "耶魯美術館 週二-五 10:00-17:00（9-6 月週四至 20:00）、週六日 11:00-17:00（免費）；神秘港博物館 10:00-17:00，冬季至 16:00",
+    "cutoff": "耶魯美術館週一休館；神秘港 2027/1/2-3/26 僅週五至週日開放，12/24-25 休；I-95 週末易塞車"
+   },
+   "why": "hours: Yale weekend opening 10:00 -> 11:00, Thursday to 20:00 Sep-Jun; Mystic Seaport winter hours to 16:00; cutoff: Mystic Seaport open Friday-Sunday only 2027-01-02 to 03-26 (operator pages)",
+   "sources": [
+    {
+     "title": "Yale University Art Gallery: visit",
+     "url": "https://artgallery.yale.edu/visit"
+    },
+    {
+     "title": "Mystic Seaport Museum: hours and tickets",
+     "url": "https://mysticseaport.org/visit/hours-tickets/"
+    }
+   ]
+  },
+  "providence": {
+   "fix": {
+    "hours": "Cliff Walk 懸崖步道日出-日落（免費，Narragansett 至 Webster 段封閉須繞道）；The Breakers 豪宅 2027/1/4 起每日 09:00-17:00",
+    "reserve": "The Breakers 2027 年起採時段票，建議先線上買"
+   },
+   "why": "hours: The Breakers 10:00-17:00 -> 09:00-17:00 daily from 4 Jan 2027, and one Cliff Walk section still closed. reserve: 'none needed' -> timed tickets in 2027. Per the Newport Mansions, city and news pages.",
+   "sources": [
+    {
+     "title": "Newport Mansions: plan a visit",
+     "url": "https://www.newportmansions.org/plan-a-visit/"
+    },
+    {
+     "title": "City of Newport: Cliff Walk",
+     "url": "https://www.newportri.gov/en-us/city-hall/departments/public-services/tree-parks-open-space/cliff-walk"
+    },
+    {
+     "title": "WJAR, 15 Oct 2026: Cliff Walk repairs",
+     "url": "https://turnto10.com/news/local/newport-cliff-walk-repairs-clear-major-hurdle-with-completion-eyed-for-2029-october-15-2026"
+    }
+   ]
+  },
+  "boston": {
+   "fix": {
+    "hours": "自由之路戶外 24h；波士頓美術館 10:00–17:00（週四、五至 22:00，週二休）；昆西市場 10:00–21:00（週日 11:00–19:00）"
+   },
+   "why": "hours: MFA is open to 22:00 on Thursday and Friday; Quincy Market is 11:00-19:00 on Sundays.",
+   "sources": [
+    {
+     "title": "CityPASS: Museum of Fine Arts",
+     "url": "https://www.citypass.com/boston/museum-fine-arts-boston"
+    },
+    {
+     "title": "Seaport Boston: Faneuil Hall Marketplace",
+     "url": "https://www.seaportboston.com/visit-boston/faneuil-hall-marketplace"
+    }
+   ]
+  },
+  "anchorage": {
+   "fix": {
+    "hours": "安克拉治博物館 5-9 月每日 10:00-18:00；10-4 月 週二-六 10:00-18:00、週日 12:00-18:00（週一休）；Tony Knowles 海岸單車道沿海灣而行"
+   },
+   "why": "hours: 'museum 10:00-18:00' -> winter schedule added (closed Monday, Sunday from noon, Oct-Apr) per the museum's hours page; '24h' for the coastal trail dropped because no source for it was found",
+   "sources": [
+    {
+     "title": "Anchorage Museum: Hours & Tickets",
+     "url": "https://www.anchoragemuseum.org/visit/hours-tickets"
+    }
+   ]
+  },
+  "denali": {
+   "fix": {
+    "hours": "園區全年開放；夏季自用車只能到 15 英里處的 Savage River，再進去須搭巴士（5 月中至 9 月中）",
+    "cutoff": "Pretty Rocks 新橋 2026/9 完工，2027 年恢復全線巴士；Eielson 遊客中心 2027 年起換屋頂，最多關閉兩年；巴士票請提前訂"
+   },
+   "why": "cutoff: 'landslide repair, buses only to Mile 43' -> bridge finished 2 Sep 2026, full bus service in 2027, Eielson closed up to 2 years: matches checked_access and the NPS conditions page. hours: buses from mid-May, not end of May.",
+   "sources": [
+    {
+     "title": "NPS: Denali current conditions",
+     "url": "https://www.nps.gov/dena/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "NPS: Denali operating hours",
+     "url": "https://www.nps.gov/dena/planyourvisit/hours.htm"
+    },
+    {
+     "title": "NPS: Denali fees",
+     "url": "https://www.nps.gov/dena/planyourvisit/fees.htm"
+    }
+   ]
+  },
+  "glacierbay": {
+   "fix": {
+    "hours": "園區全年開放，服務集中在 5 月底至 9 月初；無陸路可達，由朱諾搭機約 30 分鐘或搭渡輪（夏季約每週 2 班）到 Gustavus，或搭郵輪"
+   },
+   "why": "hours: 'open May-Sept' -> open all year with services mainly late May to early September, and access through Gustavus, per NPS. Limit of 2 cruise ships a day confirmed.",
+   "sources": [
+    {
+     "title": "NPS: Glacier Bay basic information",
+     "url": "https://www.nps.gov/glba/planyourvisit/basicinfo.htm"
+    },
+    {
+     "title": "NPS: Glacier Bay directions",
+     "url": "https://www.nps.gov/glba/planyourvisit/directions.htm"
+    },
+    {
+     "title": "NPS: Glacier Bay vessel management",
+     "url": "https://www.nps.gov/glba/learn/management/vessel.htm"
+    }
+   ]
+  },
+  "honolulu": {
+   "fix": {
+    "hours": "鑽石頭山 06:00–18:00（最後時段 16:00）；恐龍灣 週三–日 06:45–16:00（13:30 停止入場）；珍珠港 07:00–17:00"
+   },
+   "why": "hours: added Hanauma Bay's last entry, 13:30 (it was missing, and 2.5 hours before closing); 16:00 at Diamond Head is the last reservation slot, entry ends 16:30. Booking rules confirmed.",
+   "sources": [
+    {
+     "title": "Hawaii State Parks: Diamond Head",
+     "url": "https://dlnr.hawaii.gov/dsp/parks/oahu/diamond-head-state-monument/"
+    },
+    {
+     "title": "City of Honolulu: Hanauma Bay",
+     "url": "https://www.honolulu.gov/dpr/hanauma-bay-nature-preserve/"
+    },
+    {
+     "title": "NPS: Pearl Harbor basic information",
+     "url": "https://www.nps.gov/pearlharbor/planyourvisit/basicinfo.htm"
+    }
+   ]
+  },
+  "vancouver": {
+   "fix": {
+    "hours": "全天候；史丹利公園 06:00-22:00；卡皮蘭諾吊橋 3-5、9-10 月 09:00-18:00，6-8 月 08:00-20:00，冬季燈節 11:00-22:00（12/25 休）",
+    "cutoff": "卡皮蘭諾吊橋為限時段票，燈節期間 21:00 最後入場；從西雅圖過 Peace Arch 海關週末常排 1-2 小時"
+   },
+   "why": "hours: Capilano one timetable -> seasonal hours, incl. 11:00-22:00 for 2026-11-20 to 2027-01-10; cutoff: 'sales stop 1 h before' -> timed tickets, last entry 21:00 in the light season (operator page)",
+   "sources": [
+    {
+     "title": "Capilano Suspension Bridge: tickets and hours",
+     "url": "https://capbridge.com/tickets-and-hours"
+    },
+    {
+     "title": "Vancouver tourism guide 2026: Capilano",
+     "url": "https://www.vancouvertourism.org/?p=344"
+    },
+    {
+     "title": "Audiala: Stanley Park",
+     "url": "https://audiala.com/en/canada/vancouver/stanley-park"
+    }
+   ]
+  },
+  "victoria_bc": {
+   "fix": {
+    "hours": "布查特花園 09:00 或 10:00 起，入園至 16:00-17:00（6 月-9/15 週三-日至 22:00、12 月 15:00-21:00）；渡輪約 1-2 小時一班",
+    "cutoff": "布查特花園聖誕及 2027-01-18 至 31 休園，夏季週六煙火（2026 年 7/4-9/5）；渡輪訂位者須開船前 30 分鐘報到，旺季無訂位常等 2-3 班"
+   },
+   "why": "hours: '9-17, Saturday to 22:00 in summer' -> month table on the rates page (Wed-Sun to 22:00 June to mid-September, 15-21 in December); cutoff: closure 2027-01-18 to 31, 2026 fireworks dates",
+   "sources": [
+    {
+     "title": "Butchart Gardens: Hours & Rates",
+     "url": "https://butchartgardens.com/rates"
+    },
+    {
+     "title": "Butchart Gardens: Saturday evening fireworks",
+     "url": "https://butchartgardens.com/?p=22542"
+    },
+    {
+     "title": "BC Ferries: check-in times",
+     "url": "https://www.bcferries.com/routes-fares/schedules/daily/PLH-TSA"
+    }
+   ]
+  },
+  "kelowna": {
+   "fix": {
+    "hours": "酒莊品酒室多在中午前後至傍晚（Mission Hill 冬季 12:00 起，17:00 或 18:00 止）；湖濱步道全天候開放",
+    "cutoff": "Mission Hill 旺季（2026 年為 5-9 月）須預約或會員才可入園，其餘時間以官網為準；7-8 月山火季須留意能見度"
+   },
+   "why": "hours: '10:00-17:00' does not fit the winery the card names -> Mission Hill opens at 12:00 (winery site); cutoff: from May 2026 a reservation is needed to enter the winery at all",
+   "sources": [
+    {
+     "title": "Mission Hill Family Estate",
+     "url": "https://www.missionhillwinery.com:443"
+    },
+    {
+     "title": "Mission Hill on Tock: Iconic Oculus Experience",
+     "url": "https://www.exploretock.com/missionhillwinery/experience/557550/iconic-oculus-experience"
+    }
+   ]
+  },
+  "calgary": {
+   "fix": {
+    "hours": "全天候；卡加利塔 10:00-21:00（6-8 月至 22:00，聖誕休）；牛仔節為每年 7 月上中旬（10 天）",
+    "cutoff": "牛仔節期間市區房價翻倍須提早 3 個月訂房；CTrain 市中心免費區目前保留（2027 年初再議），夜間留意治安"
+   },
+   "why": "hours: Tower to 22:00 in June-August and closed on Christmas Day; cutoff: council deferred the decision on the free fare zone to early 2027 (vote of 2026-05-26)",
+   "sources": [
+    {
+     "title": "Calgary Tower: Visit",
+     "url": "https://www.calgarytower.com/visit"
+    },
+    {
+     "title": "LiveWire Calgary, 2026-05-26: free fare zone decision deferred",
+     "url": "https://livewirecalgary.com/2026/05/26/calgary-city-council-dodges-decision-on-downtown-free-fare-zone/"
+    }
+   ]
+  },
+  "saskatoon": {
+   "fix": {
+    "hours": "全天候；萬努斯克溫原住民文化遺址（Wanuskewin）09:30-17:00，12/25-1/1 與 10-4 月國定假日休館"
+   },
+   "why": "hours: 09:30-17:00 confirmed; holiday closing added (operator page). Seven bridges matches the city's own page",
+   "sources": [
+    {
+     "title": "Wanuskewin: hours and admission",
+     "url": "https://wanuskewin.com/visit/hours-admission/"
+    },
+    {
+     "title": "City of Saskatoon: bridges",
+     "url": "https://saskatoon.ca/moving-around/bridges"
+    }
+   ]
+  },
+  "regina": {
+   "fix": {
+    "hours": "RCMP 遺產中心 11:00-17:00，5 月下旬至 9 月初 10:00-17:00；瓦斯卡納湖公園全天候",
+    "cutoff": "皇家騎警閱兵與落日儀式只在夏季特定日期開放（2026 年落日儀式為 7/1、7、14、21）；北美大草原冬季嚴寒達 -30°C"
+   },
+   "why": "hours: summer opening 10:00 added; cutoff: 'certain times' -> 2026 sunset ceremony dates (RCMP page)",
+   "sources": [
+    {
+     "title": "RCMP: events at Depot Division",
+     "url": "https://rcmp.ca/en/depot/services-and-information/events-depot-division"
+    },
+    {
+     "title": "To Do Canada: RCMP Heritage Centre",
+     "url": "https://www.todocanada.ca/city/regina/listing/rcmp-heritage-centre/"
+    }
+   ]
+  },
+  "winnipeg": {
+   "fix": {
+    "cutoff": "人權博物館 2027-01-11 至 18 年度維護休館，聖誕、12/26、元旦亦休；市中心北側 North End 治安較差夜間避開"
+   },
+   "why": "cutoff: 'ticket sales stop 45 minutes before closing' found nowhere -> replaced by the closure dates on the museum's hours page. Hours Tue-Sun 10-17 and The Forks 7-22 confirmed",
+   "sources": [
+    {
+     "title": "Canadian Museum for Human Rights: Hours & Admission Fees",
+     "url": "https://humanrights.ca/node/3"
+    },
+    {
+     "title": "Canadian Museum for Human Rights: Visit",
+     "url": "https://humanrights.ca/visit"
+    },
+    {
+     "title": "The Forks Market",
+     "url": "https://theforks.com/attractions/the-forks-market"
+    }
+   ]
+  },
+  "toronto": {
+   "fix": {
+    "hours": "CN 塔 10:00-23:00（21:00 最後入場）；皇家安大略博物館 10:00-17:30，週一休；群島渡輪 06:30-23:30，冬季只到 Ward's Island"
+   },
+   "why": "hours: CN Tower 09:30-21:00 -> 10:00-23:00, last entry 21:00; ROM Monday closing added; ferry 06:30-23:00 -> 23:30, winter service to Ward's Island only (operator and city pages)",
+   "sources": [
+    {
+     "title": "CN Tower: hours",
+     "url": "https://cntower.ca/plan-your-visit/tickets-and-hours/hours"
+    },
+    {
+     "title": "ROM: visitor information",
+     "url": "https://rom.on.ca/visit/visitor-information"
+    },
+    {
+     "title": "City of Toronto: ferry schedules",
+     "url": "https://www.toronto.ca/explore-enjoy/parks-gardens-beaches/toronto-island-park/all-ferry-schedules/"
+    }
+   ]
+  },
+  "ottawa": {
+   "fix": {
+    "hours": "國會免費導覽時段以訂票頁為準；加拿大國家美術館約 10:00 起，週四至 20:00，平日關門時間來源不一，冬季淡季週一常休",
+    "cutoff": "國會中央大樓整修關閉，改參觀西翼與參議院大樓，各需一張免費票，先上網訂；西翼須出示政府核發附照證件"
+   },
+   "why": "hours: 'Parliament tours 09:00-16:30' has no source -> see booking page; gallery Monday closing in slow winter months added; cutoff: Centre Block tour -> Centre Block closed for rehabilitation, tours at West Block and Senate building with separate free tickets and photo ID (Parliament visitor site)",
+   "sources": [
+    {
+     "title": "Parliament of Canada: visit",
+     "url": "https://visitez.parl.ca/sites/Visit/default/en_CA"
+    },
+    {
+     "title": "Parliament of Canada: House of Commons at West Block",
+     "url": "https://visitez.parl.ca/sites/Visit/default/en_CA/HOC"
+    },
+    {
+     "title": "Destination Ontario: National Gallery of Canada",
+     "url": "https://www.destinationontario.com/en-ca/national-gallery-of-canada"
+    }
+   ]
+  },
+  "montreal": {
+   "fix": {
+    "hours": "聖母聖殿 週一至六 09:00-16:00、週日 12:30-16:00；AURA 光影秀場次每日不同，見訂票頁；皇家山公園 06:00-24:00"
+   },
+   "why": "hours: basilica 09:00-16:30 daily -> Mon-Sat 09:00-16:00, Sun 12:30-16:00; AURA fixed 18:00/20:00 -> times vary by day (basilica pages). Mount Royal hours and the red-light rule confirmed",
+   "sources": [
+    {
+     "title": "Notre-Dame Basilica: hours and access",
+     "url": "https://www.basiliquenotredame.ca/en/hours-access"
+    },
+    {
+     "title": "Notre-Dame Basilica: AURA",
+     "url": "https://www.basiliquenotredame.ca/en/aura"
+    },
+    {
+     "title": "SAAQ: turning right on a red light",
+     "url": "https://saaq.gouv.qc.ca/en/road-safety/modes-transportation/automobile/turning-right-red-light"
+    }
+   ]
+  },
+  "quebec_city": {
+   "fix": {
+    "hours": "舊城區 24h；蒙莫朗西瀑布公園全年開放，冬季 07:00-22:00（纜車依季節）；聖安妮峽谷約 5 月初至 10 月下旬 09:00-16:00，夏季至 17:00"
+   },
+   "why": "hours: Montmorency 09:00-17:00 is the manor building, not the park -> park 07:00-22:00 in winter; Canyon Sainte-Anne season dates and hours added (operator page: May 7 to Oct 25)",
+   "sources": [
+    {
+     "title": "Sepaq: Parc de la Chute-Montmorency",
+     "url": "https://www.sepaq.com/en/destinations/parc-chute-montmorency/plan"
+    },
+    {
+     "title": "Canyon Sainte-Anne: rates and schedule",
+     "url": "https://canyonsa.qc.ca/en/rates-and-schedule/"
+    }
+   ]
+  },
+  "fredericton": {
+   "fix": {
+    "hours": "比弗布魯克美術館多為 10:00-17:00，週五、六延長至晚間，週一休館；衛兵換崗 7-8 月特定時段"
+   },
+   "why": "hours: gallery daily 10-17 -> closed Mondays since 2025-02-01, longer Friday and Saturday hours (gallery notice)",
+   "sources": [
+    {
+     "title": "Beaverbrook Art Gallery: change of hours",
+     "url": "https://beaverbrookartgallery.org/?p=3999"
+    },
+    {
+     "title": "HMDB: Changing of the Guard, Fredericton",
+     "url": "https://www.hmdb.org/m.asp?m=152399"
+    }
+   ]
+  },
+  "halifax": {
+   "fix": {
+    "hours": "哈利法克斯城堡 每日約 09:00-17:00，5/7-10/31 全面開放，11 月至 5/6 僅中庭、展覽關閉；佩姬灣燈塔戶外全年開放"
+   },
+   "why": "hours: Citadel 9-17 all year -> full programme May 7 to October 31 only; in winter just the Parade Square is open (Parks Canada hours page)",
+   "sources": [
+    {
+     "title": "Parks Canada: Halifax Citadel hours",
+     "url": "https://parks.canada.ca/lhn-nhs/ns/halifax/visit/heures-hours"
+    }
+   ]
+  },
+  "charlottetown": {
+   "fix": {
+    "cutoff": "聯邦大橋進島免費、離島收過橋費，小客車 CAD $20（2025-08 起由 $50.25 調降）；11-4 月多數海岸小店歇業"
+   },
+   "why": "cutoff: toll 'about CAD $50+' -> CAD $20 since 2025-08-01 (operator via CBC, federal government). Green Gables 9-17, May 1 to October 31, 2026 confirmed",
+   "sources": [
+    {
+     "title": "CTV News: Confederation Bridge toll cut to $20",
+     "url": "https://www.ctvnews.ca/canada/article/canada-slashes-confederation-bridge-toll-to-20-starting-friday/"
+    },
+    {
+     "title": "Prime Minister of Canada, 2025-07-28: transportation costs cut",
+     "url": "https://www.pm.gc.ca/en/news/news-releases/2025/07/28/canadas-new-government-cuts-transportation-costs-atlantic-canada"
+    },
+    {
+     "title": "Parks Canada: Green Gables hours",
+     "url": "https://parks.canada.ca/lhn-nhs/pe/greengables/visit/heures-hours"
+    }
+   ]
+  },
+  "stjohns": {
+   "fix": {
+    "hours": "訊號山遊客中心與斯皮爾角燈塔 2026 年 6/1-10/9 每日 10:00-18:00；兩處園區戶外全年開放",
+    "cutoff": "自駕上紐芬蘭島須搭 Marine Atlantic 渡輪（北雪梨→Port aux Basques 約 6-8 小時），旺季提早訂船位；冬季常因風暴停航"
+   },
+   "why": "hours: Signal Hill 9-17 -> 10-18, June 1 to October 9, 2026 (Parks Canada); cutoff: crossing 6-7 h -> 6-8 h (Nova Scotia tourism), winter cancellations of December 2026",
+   "sources": [
+    {
+     "title": "Parks Canada: Signal Hill hours",
+     "url": "https://www.parks.canada.ca/lhn-nhs/nl/signalhill/visit/heures---hours"
+    },
+    {
+     "title": "Parks Canada: Cape Spear hours",
+     "url": "https://parks.canada.ca/lhn-nhs/nl/spear/visit/heures-hours"
+    },
+    {
+     "title": "Nova Scotia: Getting here by sea",
+     "url": "https://www.novascotia.com/travel-info/getting-here/sea"
+    }
+   ]
+  },
+  "tijuana": {
+   "fix": {
+    "cutoff": "美國國務院 2026 年列下加州 Level 3（重新考慮是否前往）；建議只在白天的觀光與商業區活動；開車須買墨西哥車險，回美過關尖峰可能超過 2 小時"
+   },
+   "why": "cutoff: Level 3 is 'Reconsider travel', not 'be cautious'; the wait of 1.5-3 h -> can pass 2 h at peak times, the only figure found (2025).",
+   "sources": [
+    {
+     "title": "US State Department: Mexico travel advisory",
+     "url": "https://travel.state.gov/en/international-travel/travel-advisories/mexico.html"
+    },
+    {
+     "title": "Travel Off Path: Mexico advisory by state (updated 2026-05-29)",
+     "url": "https://www.traveloffpath.com/dashboard/travel-advisories/san-miguel-de-allende"
+    },
+    {
+     "title": "Newsweek: Tijuana travel advisory",
+     "url": "https://www.newsweek.com/tijuana-travel-advisory-info-for-americans-amid-mexico-violence-11574405"
+    }
+   ]
+  },
+  "ensenada": {
+   "sources": [
+    {
+     "title": "Zeta Tijuana, 2026-05-04: tolls",
+     "url": "https://zetatijuana.com/2026/05/aumenta-peaje-y-persisten-baches-en-la-carretera-escenica/"
+    },
+    {
+     "title": "Travel Off Path: Mexico advisory by state (updated 2026-05-29)",
+     "url": "https://www.traveloffpath.com/dashboard/travel-advisories/san-miguel-de-allende"
+    }
+   ]
+  },
+  "loscabos": {
+   "fix": {
+    "hours": "全天候；情人海灘與拱門玻璃船 08:00–16:30；賞鯨季 12/15 起至 4 月中或月底（來源不一）"
+   },
+   "why": "hours: whale season opens 15 December 2026; the end is given as 15 or 30 April. Level 2 confirmed.",
+   "sources": [
+    {
+     "title": "The Cabo Sun: 2026-27 whale season rules",
+     "url": "https://thecabosun.com/los-cabos-whale-season-booking-rules-and-dates-tourists-need-to-know-as-2026-2027-season-approaches/"
+    },
+    {
+     "title": "The Cabo Sun: season opens",
+     "url": "https://thecabosun.com/cabo-whale-watching-season-officially-opens-tomorrow-the-rules-every-tourist-should-know/"
+    },
+    {
+     "title": "Travel Off Path: Mexico advisory by state (updated 2026-05-29)",
+     "url": "https://www.traveloffpath.com/dashboard/travel-advisories/san-miguel-de-allende"
+    }
+   ]
+  },
+  "monterrey": {
+   "fix": {
+    "hours": "Chipinque 生態公園 05:30-21:00（末車 19:00、步行 20:00 前入園）；Fundidora 鋼鐵遺址公園 06:00-22:00"
+   },
+   "why": "hours: Chipinque 06:00-20:00 -> 05:30-21:00 with last car 19:00 and last walker 20:00, per the park's own hours page. Fundidora confirmed.",
+   "sources": [
+    {
+     "title": "Parque Chipinque: horarios",
+     "url": "https://www.chipinque.org.mx/horarios"
+    },
+    {
+     "title": "Milenio: Parque Fundidora hours and parking",
+     "url": "https://amp.milenio.com/politica/comunidad/estacionamientos-de-parque-fundidora-horario-precio-cuales-son"
+    }
+   ]
+  },
+  "guadalajara": {
+   "fix": {
+    "hours": "歷史中心全天候；Tequila 鎮 Mundo Cuervo 酒廠採分場導覽（45 分鐘起），José Cuervo 列車主要在週六開，場次以官網為準"
+   },
+   "why": "hours: 'distilleries 09:00-17:00' has no source -> bookable guided tours from 45 minutes and a train that runs on Saturdays, per the distillery's own pages. Level 3 for Jalisco confirmed.",
+   "sources": [
+    {
+     "title": "Mundo Cuervo: La Rojena Distillery tours",
+     "url": "https://mundocuervo.com/la-rojena-distillery/"
+    },
+    {
+     "title": "Mundo Cuervo: Jose Cuervo Express",
+     "url": "https://mundocuervo.com/jose-cuervo-express-1/"
+    },
+    {
+     "title": "Riviera Maya News, 10 Jun 2026: US advisory levels by Mexican state",
+     "url": "https://www.rivieramayanews.mx/us-issues-travel-advisory-for-mexico-ahead-of-2026-world-cup-classifies-states-by-risk-level/"
+    }
+   ]
+  },
+  "guanajuato": {
+   "fix": {
+    "hours": "歷史中心 24h；皮皮拉纜車約 08:00–21:45（週六 09:00、週日 10:00 起）；木乃伊博物館 09:00–18:00"
+   },
+   "why": "hours: funicular opens 08:00 on weekdays, 10:00 on Sunday (listing). The Highway 45D warning is confirmed (advisory of 2026-05-29).",
+   "sources": [
+    {
+     "title": "Travel Off Path: Mexico advisory by state (updated 2026-05-29)",
+     "url": "https://www.traveloffpath.com/dashboard/travel-advisories/san-miguel-de-allende"
+    },
+    {
+     "title": "Zona Turistica: funicular",
+     "url": "https://www.zonaturistica.com/que-hacer-en-el-lugar-turistico/1873/funicular-guanajuato.html"
+    }
+   ]
+  },
+  "cdmx": {
+   "fix": {
+    "hours": "國家人類學博物館 週二–日 09:00–18:00；芙烈達博物館 週二–日 10:00–18:00（週三 11:00 起、週四至 21:00）；兩館週一休",
+    "resUrl": "https://boletos.museofridakahlo.org.mx/en/tickets/museo-frida-kahlo-cdmx"
+   },
+   "why": "hours: Frida Kahlo Museum closes 18:00 (21:00 Thursday) and opens 11:00 on Wednesday (operator). resUrl: boletosfridakahlo.org -> the ticket site the museum itself links to.",
+   "sources": [
+    {
+     "title": "Museo Frida Kahlo: visit",
+     "url": "https://www.museofridakahlo.org.mx/visit/?lang=en"
+    },
+    {
+     "title": "Chilango: Museo de Antropologia 2026",
+     "url": "https://www.chilango.com/noticias/costo-boleto-museo-de-antropologia-2026/"
+    },
+    {
+     "title": "N+: Hoy No Circula for visitors",
+     "url": "https://www.nmas.com.mx/ciudad-de-mexico/movilidad/como-funciona-hoy-no-circula-foraneos-con-sin-contingencia-cdmx-guia/"
+    }
+   ]
+  },
+  "oaxaca": {
+   "sources": [
+    {
+     "title": "INAH: Monte Alban",
+     "url": "https://lugares.inah.gob.mx/en/node/5803"
+    },
+    {
+     "title": "Riviera Maya News, 10 Jun 2026: US advisory levels by Mexican state",
+     "url": "https://www.rivieramayanews.mx/us-issues-travel-advisory-for-mexico-ahead-of-2026-world-cup-classifies-states-by-risk-level/"
+    }
+   ]
+  },
+  "cancun": {
+   "sources": [
+    {
+     "title": "Xcaret: official FAQ",
+     "url": "https://www.xcaret.com/en/faqs"
+    },
+    {
+     "title": "Ferryscanner: Cancun - Isla Mujeres",
+     "url": "https://www.ferryscanner.com/es/rutas-ferry/ferry-cancun-todos-los-puertos-isla-mujeres"
+    }
+   ]
+  },
+  "merida": {
+   "sources": [
+    {
+     "title": "adn40, 30 Sep 2026: Museo Maya de Merida",
+     "url": "https://www.adn40.mx/mexico/2026-09-30/los-adultos-mayores-pagan-25-pesos-el-museo-maya-de-merida-que-conviene-visitar-durante-el-paseo-de-las-animas/"
+    },
+    {
+     "title": "Riviera Maya News, 10 Jun 2026: US advisory levels by Mexican state",
+     "url": "https://www.rivieramayanews.mx/us-issues-travel-advisory-for-mexico-ahead-of-2026-world-cup-classifies-states-by-risk-level/"
+    }
+   ]
+  },
+  "paris": {
+   "fix": {
+    "hours": "羅浮宮 09:00–18:00（週三、五至 21:00，週二閉館）；艾菲爾鐵塔 09:30–23:45，依季節調整",
+    "resUrl": "https://ticket.louvre.fr/"
+   },
+   "why": "hours: Louvre is open late on Wednesday as well as Friday (louvre.fr); Eiffel hours vary by season. resUrl: www.ticketlouvre.fr now redirects (301) to ticket.louvre.fr.",
+   "sources": [
+    {
+     "title": "Louvre: hours and admission",
+     "url": "https://www.louvre.fr/en/hours-admission-directions"
+    },
+    {
+     "title": "Eiffel Tower: news",
+     "url": "https://www.toureiffel.paris/en/News"
+    },
+    {
+     "title": "Selectra: ZFE Grand Paris, fines moved to 2028",
+     "url": "https://selectra.info/energie/actualites/marche/zfe-grand-paris-crit-air-3-amendes-2028"
+    }
+   ]
+  },
+  "nice": {
+   "fix": {
+    "hours": "英國人散步大道全天候；城堡山公園 08:30–20:00（10–3 月至 18:00）"
+   },
+   "why": "hours: Castle Hill park closes 18:00 October-March (tourist board page).",
+   "sources": [
+    {
+     "title": "Nice tourist board: Parc de la Colline du Chateau",
+     "url": "https://www.explorenicecotedazur.com/fiche/parc-de-la-colline-du-chateau/"
+    }
+   ]
+  },
+  "rome": {
+   "fix": {
+    "summary": "永恆之城與露天古羅馬博物館；自駕嚴禁誤闖 ZTL 限行區（誤入一次罰 €83 起）。",
+    "hours": "羅馬競技場 08:30–19:15（冬季至 16:30）；梵蒂岡博物館 週一–六 08:00–20:00，每月最後週日 09:00–14:00，其他週日休",
+    "cutoff": "競技場門票 30 天前開賣、須選時段，閉館前 1 小時停止入場；梵蒂岡最後入場 18:00，也要先訂票；切勿開車進歷史中心 ZTL"
+   },
+   "why": "summary: ZTL fine EUR 100+ -> from EUR 83 (legal range EUR 83-332). hours: Vatican Museums open on the last Sunday of the month. cutoff: Vatican last entry is 18:00, two hours before closing, not one (both operators).",
+   "sources": [
+    {
+     "title": "Colosseum: hours",
+     "url": "https://colosseo.it/orari/"
+    },
+    {
+     "title": "Vatican Museums: hours",
+     "url": "https://www.museivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html"
+    },
+    {
+     "title": "SicurAUTO: ZTL fines",
+     "url": "https://www.sicurauto.it/news/codice-della-strada/multa-zona-traffico-limitato-quanto-costa/"
+    }
+   ]
+  },
+  "florence": {
+   "sources": [
+    {
+     "title": "Uffizi Galleries",
+     "url": "https://www.uffizi.it/en/the-uffizi"
+    }
+   ]
+  },
+  "venice": {
+   "fix": {
+    "hours": "全天候；聖馬可大教堂 09:30–17:15（週日 14:00 起）；水上巴士 Vaporetto 全天營運",
+    "cutoff": "進城費 2027 年 3/26–8/15 間共 72 天、08:30–16:30 徵收，提前至少 10 天付 €5，之後 €10；過夜免付但要線上登記；車停羅馬廣場或 Mestre"
+   },
+   "why": "cutoff: old rules (until 16:00, 3 days) contradicted checked_notice -> 2027 rules (until 16:30, 10 days, 72 dates). hours: the basilica opens to visitors at 14:00 on Sundays.",
+   "sources": [
+    {
+     "title": "L'Adige/ANSA 2026-11-20: 2027 fee",
+     "url": "https://www.ladige.it/attualita/ticket-venezia-le-tariffe-saranno-invariate-per-il-2027-vsxa238n"
+    },
+    {
+     "title": "Venice access fee, official site",
+     "url": "https://cda.ve.it/en/"
+    },
+    {
+     "title": "St Mark's Basilica: tickets",
+     "url": "https://tickets.basilicasanmarco.it/en/products/welcome/5937"
+    }
+   ]
+  },
+  "zurich": {
+   "fix": {
+    "hours": "班霍夫大街與老城全天候；瑞士國家博物館 週二-日 10:00-17:00（週四至 19:00）",
+    "cutoff": "上瑞士高速公路須有 CHF 40 年票，電子版或貼紙皆可（2027 年票效期 2026/12/1-2028/1/31），未購罰 CHF 200 並須補買；超速照相極嚴格"
+   },
+   "why": "hours: Thursday to 19:00 added (museum page); cutoff: 'electronic vignette' required -> e-vignette or sticker, 2027 validity added, fine is CHF 200 plus the vignette",
+   "sources": [
+    {
+     "title": "ch.ch: motorway vignette",
+     "url": "https://www.ch.ch/en/vehicles-and-traffic/cars-and-other-vehicles/motorway-vignette/"
+    },
+    {
+     "title": "Swiss customs: Via Portal",
+     "url": "https://www.bazg.admin.ch/en/electronic-vignette-via-portal-purchase"
+    },
+    {
+     "title": "Swiss National Museum Zurich: visitor information",
+     "url": "https://www.landesmuseum.ch/en/your-visit/information-for-visitors"
+    }
+   ]
+  },
+  "munich": {
+   "fix": {
+    "hours": "瑪麗亞廣場木偶報時 11:00、12:00（3–10 月加 17:00）；寧芬堡宮 4/1–10/15 09:00–18:00，其餘日期 10:00–16:00",
+    "cutoff": "進市區環保區須有綠色 Umweltplakette 貼紙，Euro 4 以下柴油車有貼紙也禁入；啤酒節（2027 年 9/18–10/3）期間房價大漲"
+   },
+   "why": "hours: 17:00 chime is March-October only; Nymphenburg winter opening 09:00 -> 10:00 (operator pages). cutoff: added the Euro 4 diesel ban (city page); 'October' -> 2027 dates 18 Sep-3 Oct (muenchen.de); 'prices x3' dropped, unsupported.",
+   "sources": [
+    {
+     "title": "muenchen.de: Glockenspiel",
+     "url": "https://www.muenchen.de/sehenswuerdigkeiten/top-sehenswuerdigkeiten/glockenspiel"
+    },
+    {
+     "title": "Nymphenburg Palace: opening hours",
+     "url": "https://schloss-nymphenburg.de/englisch/tourist/opening.htm"
+    },
+    {
+     "title": "City of Munich: Umweltzone",
+     "url": "https://stadt.muenchen.de/infos/umweltzone-muenchen.html"
+    }
+   ]
+  },
+  "berlin": {
+   "fix": {
+    "hours": "國會大廈玻璃穹頂 08:00-24:00（21:45 最後入場，2027 年有數段封閉）；博物館島多為 週二-日 10:00-18:00，佩加蒙館 2027/6/4 重開"
+   },
+   "why": "hours: last admission 21:45 and 2027 dome closures added (3/29-4/2, 4/19-23, 7/19-23, 8/16-11/19, roof terrace stays open); Pergamonmuseum reopening date added. Free registration and green sticker confirmed",
+   "sources": [
+    {
+     "title": "Bundestag: dome",
+     "url": "https://www.bundestag.de/en/visittheBundestag/dome-245686"
+    },
+    {
+     "title": "Staatliche Museen: what's new",
+     "url": "https://www.smb.museum/en/whats-new/"
+    },
+    {
+     "title": "visitBerlin: environmental zone",
+     "url": "https://www.visitberlin.de/en/environmental-zone"
+    }
+   ]
+  },
+  "barcelona": {
+   "fix": {
+    "hours": "聖家堂 09:00 起（週日 10:30），4–9 月至 20:00，3、10 月至 19:00，冬季與週六至 18:00；奎爾公園 09:30–19:30（冬季至 17:30）"
+   },
+   "why": "hours: Sagrada Familia closes 18:00 on Saturdays, opens 10:30 on Sundays, 19:00 in March/October; Park Guell closes 17:30 in winter (operator pages).",
+   "sources": [
+    {
+     "title": "Sagrada Familia: schedules",
+     "url": "https://sagradafamilia.org/en/schedules-how-to-get"
+    },
+    {
+     "title": "Park Guell: prices and times",
+     "url": "https://parkguell.barcelona/en/planning-your-visit/prices-and-times"
+    }
+   ]
+  },
+  "madrid": {
+   "fix": {
+    "hours": "普拉多美術館 10:00–20:00（週日至 19:00）；馬德里王宮 10:00–19:00（10–3 月至 18:00，週日至 16:00）",
+    "cutoff": "馬德里中央低排放區（ZBEDEP）外地車不能穿越，只有停進區內已登記的停車場或飯店才可進入；外國車牌規定請先查市府"
+   },
+   "why": "hours: palace closes 18:00 October-March and 16:00 on Sundays (2026 guide checked against the operator). cutoff: 'must park outside' -> B/C-label cars may enter to park in a registered garage or hotel (RACE, 2026-03-18).",
+   "sources": [
+    {
+     "title": "esmadrid: Museo del Prado",
+     "url": "https://www.esmadrid.com/informacion-turistica/museo-del-prado"
+    },
+    {
+     "title": "La Maleta Inquieta: Palacio Real 2026",
+     "url": "https://lamaletainquieta.com/palacio-real-madrid/"
+    },
+    {
+     "title": "RACE: acceso Madrid Central",
+     "url": "https://www.race.es/acceso-madrid-central"
+    }
+   ]
+  },
+  "london": {
+   "fix": {
+    "hours": "大英博物館 10:00–17:00（週五至 20:30，免費）；倫敦塔 09:00–17:30（冬季至 16:30）",
+    "cutoff": "市中心壅塞費（Congestion Charge）2026 年起 £18/天，不達標車輛另付 ULEZ £12.5/天；建議市內搭地鐵、出城往牛津/科茨沃爾德再取車"
+   },
+   "why": "cutoff: Congestion Charge GBP 15 -> GBP 18 a day since 2026-01-02; ULEZ GBP 12.50 applies to non-compliant cars. hours: Tower of London closes 16:30 in winter.",
+   "sources": [
+    {
+     "title": "Visit London: Congestion Charge",
+     "url": "https://www.visitlondon.com/traveller-information/getting-around-london/congestion-charge?lp_ls=en"
+    },
+    {
+     "title": "British Museum: visit",
+     "url": "https://www.britishmuseum.org/visiting"
+    },
+    {
+     "title": "Historic Royal Palaces: Tower opening times",
+     "url": "https://www.hrp.org.uk/tower-of-london/visit/opening-times/"
+    }
+   ]
+  },
+  "edinburgh": {
+   "sources": [
+    {
+     "title": "Historic Environment Scotland: Edinburgh Castle",
+     "url": "https://www.historicenvironment.scot/visit-a-place/places/edinburgh-castle/prices-times/"
+    }
+   ]
+  },
+  "vienna": {
+   "fix": {
+    "hours": "美泉宮 08:30 起，11/3-3/31 至 17:00、7-8 月至 18:00、其餘至 17:30；藝術史博物館 10:00-18:00（週四至 21:00，部分時期週一休）",
+    "cutoff": "奧地利高速須買通行票，2026/12/1 起只有數位版（2027 年 10 日票 €13.00）；美泉宮 Palace Ticket（原 Grand Tour）建議提前訂時段"
+   },
+   "why": "hours: Schönbrunn 17:30 all year -> 17:00 in winter, 18:00 in July-August; KHM Thursday to 21:00 (museum page); cutoff: vignette digital only since 2026-12-01 with 2027 price; Grand Tour renamed Palace Ticket",
+   "sources": [
+    {
+     "title": "Schönbrunn: opening times",
+     "url": "https://www.schoenbrunn.at/en/visitor-information/opening-times"
+    },
+    {
+     "title": "KHM: hours and admission",
+     "url": "https://khm.at/en/visit/besucherinformation/hours-admission/"
+    },
+    {
+     "title": "Vienna.at: motorway vignette 2027",
+     "url": "https://www.vienna.at/autobahn-vignette-2027-those-who-buy-early-save-money/10578995"
+    }
+   ]
+  },
+  "amsterdam": {
+   "fix": {
+    "hours": "梵谷博物館 09:00–18:00（週五至 21:00，部分日期 17:00 關）；國家博物館 09:00–17:00",
+    "cutoff": "梵谷博物館與安妮之家 100% 採提前數週線上實名售票，現場絕無票；市中心路邊停車 2026 年 €8.05/小時，務必停 P+R 轉電車"
+   },
+   "why": "hours: Van Gogh Museum closes 21:00 on Fridays and 17:00 on some dates. cutoff: centre parking EUR 7.5 -> EUR 8.05 an hour in 2026.",
+   "sources": [
+    {
+     "title": "Parkeren in de stad: Amsterdam 2026",
+     "url": "https://www.parkerenindestad.nl/amsterdam"
+    },
+    {
+     "title": "Holland Explorer: Van Gogh Museum",
+     "url": "https://holland-explorer.com/van-gogh-museum/"
+    },
+    {
+     "title": "Anne Frank House: tickets",
+     "url": "https://www.annefrank.org/en/museum/tickets/"
+    }
+   ]
+  },
+  "prague": {
+   "fix": {
+    "hours": "布拉格城堡區 06:00-22:00（室內古蹟 4-10 月 09:00-17:00、11-3 月至 16:00）；天文鐘使徒 08:00-23:00 整點現身"
+   },
+   "why": "hours: castle interiors 17:00 all year -> 16:00 in November-March (castle page); the clock's hourly show runs 08:00-23:00 only",
+   "sources": [
+    {
+     "title": "Prague Castle: opening hours",
+     "url": "https://hrad.cz/en/prague-castle-for-visitors/opening-hours"
+    },
+    {
+     "title": "Prague.eu: Old Town Hall with Astronomical Clock",
+     "url": "https://prague.eu/en/objevujte/old-town-hall-with-astronomical-clock/"
+    }
+   ]
+  },
+  "oslo": {
+   "sources": [
+    {
+     "title": "MUNCH: opening hours",
+     "url": "https://www.munch.no/en/visit-us/opening-hours/"
+    },
+    {
+     "title": "AutoPASS: foreign vehicles",
+     "url": "https://www.autopass.no/en/user/foreign-vehicles-2/"
+    }
+   ]
+  },
+  "athens": {
+   "fix": {
+    "hours": "雅典衛城 4–8 月 08:00–20:00，9–10 月逐步提早到 18:00，11–3 月 08:00–17:00",
+    "cutoff": "衛城採預約時段制，閉園前 20–30 分鐘停止入場（來源不一）；夏季高溫超 40°C 時正午可能臨時關閉；市中心 Omonia 廣場夜間避開",
+    "resUrl": "https://tickets.hh.gr/en/venues/acropolis-of-athens-tickets"
+   },
+   "why": "hours: closing moves from 19:30 to 18:00 through September-October, not 20:00 until October. cutoff: last entry 30 min -> 20-30 min, the operator says 20, guides 30. resUrl: hhticket.gr -> the ticket address the operator now names (hh.gr).",
+   "sources": [
+    {
+     "title": "Hellenic Heritage: Acropolis of Athens",
+     "url": "https://www.hh.gr/en/?p=1582"
+    },
+    {
+     "title": "grandpl.com: Acropolis in winter",
+     "url": "https://grandpl.com/en/greece/article/acropolis-in-winter-when-is-it-open-and-how-much-are-tickets/"
+    }
+   ]
+  },
+  "tokyo": {
+   "sources": [
+    {
+     "title": "JAF: driving in Japan",
+     "url": "https://english.jaf.or.jp/use-jaf-more/drive-in-japan"
+    },
+    {
+     "title": "Go Tokyo: Shibuya Sky",
+     "url": "https://www.gotokyo.org/en/spot/1749/index.html"
+    }
+   ]
+  },
+  "kyoto": {
+   "sources": [
+    {
+     "title": "Kiyomizu-dera",
+     "url": "https://kiyomizudera.or.jp/"
+    },
+    {
+     "title": "Kyoto City tourism: Kinkaku-ji",
+     "url": "https://ja.kyoto.travel/flower/momiji/single.php?flower_id=1216"
+    },
+    {
+     "title": "SoraNews24: Gion private lanes",
+     "url": "https://soranews24.com/2024/05/31/tourist-ban-now-in-effect-in-kyotos-gion-geisha-district-but-are-visitors-obeying-the-rules/"
+    }
+   ]
+  },
+  "osaka": {
+   "fix": {
+    "cutoff": "USJ 超級任天堂世界旺日須有快速通關，或入園後用官方 App 抽整理券（2026/1/5 起園內不再發券）；黑門市場觀光客價偏高，在地覓食更推天滿／福島"
+   },
+   "why": "cutoff: timed tickets in the park -> only in the USJ app since 2026-01-05, kiosks removed; free entry is possible on quiet days",
+   "sources": [
+    {
+     "title": "Castel: Super Nintendo World timed tickets",
+     "url": "https://castel.jp/p/6185"
+    },
+    {
+     "title": "Lawson Ticket: USJ guide",
+     "url": "https://l-tike.com/leisure/usj/"
+    }
+   ]
+  },
+  "fukuoka": {
+   "fix": {
+    "hours": "天神／中洲屋台約 18:00–01:00；阿蘇火山口自 2026/2/2 起封閉，12/18 仍為警戒 2 級、火口 1 公里內管制",
+    "cutoff": "高千穗峽划船乘船前 2 週開放預約、至 2 天前截止，熱門日要搶；阿蘇火山口何時重開，出發前查環境省與氣象廳公告"
+   },
+   "why": "hours: 'crater opens according to gas level' -> closed since 2026-02-02, alert level 2 with a 1 km exclusion on 2026-12-18 (JMA); yatai to about 01:00; cutoff: boat booking window made exact",
+   "sources": [
+    {
+     "title": "Japan Meteorological Agency: Aso, 2026-12-18",
+     "url": "https://www.data.jma.go.jp/vois/data/report/volinfo/VK20261218160000_503.html"
+    },
+    {
+     "title": "Ministry of the Environment: Aso topics",
+     "url": "https://www.env.go.jp/park/aso/topics/index.html"
+    },
+    {
+     "title": "Watabi: Takachiho boat guide",
+     "url": "https://watabi.org/articles/takachiho-guide"
+    }
+   ]
+  },
+  "seoul": {
+   "fix": {
+    "hours": "景福宮週二公休，11–2 月 09:00–17:00、春秋至 18:00、6–8 月至 18:30（1 小時前停止入場）；弘大／明洞商圈至深夜",
+    "cutoff": "Google Maps 在韓國仍缺步行／開車導航，最快 2027 年初改善，先用 Naver Map 或 KakaoMap；租車須持國際駕照，台灣核發者先問租車行收不收"
+   },
+   "why": "hours: 09:00-18:00 all year -> 17:00 in Nov-Feb, 18:30 in Jun-Aug; cutoff: Google was cleared to use the map data in November 2026, service expected from early 2027; '1949 permits only' -> Korean law also accepts 1968 permits and bilateral recognition, Taiwan has had an agreement since February 2022 (https://cars.tvbs.com.tw/life/39439) though some rental firms refused it",
+   "sources": [
+    {
+     "title": "Seoul tourism: Gyeongbokgung guide",
+     "url": "https://www.seoultourism.org/gyeongbokgung-palace-guide/"
+    },
+    {
+     "title": "Kyunghyang: Google meets map export conditions, 2026-11-13",
+     "url": "https://www.khan.co.kr/en/article/202611131506017"
+    },
+    {
+     "title": "Korean legal guide: driving with an international permit",
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/668/1-1-2-17/parsed/content.view.html"
+    }
+   ]
+  },
+  "busan": {
+   "fix": {
+    "hours": "海雲台膠囊列車末班依季節（冬季約 18:00），以官網為準；廣安里無人機秀每週六，10–2 月 19:00、21:00，3–9 月 20:00、22:00",
+    "cutoff": "海雲台天空膠囊列車日落場次搶手，官網每週二開賣約 4 週後的票；山城道路陡峭狹窄"
+   },
+   "why": "hours: capsule 09:30-19:30 all year -> last ride about 18:00 in winter (sources differ on the start, 08:30-09:30); drone show times added (Busan city page); cutoff: 'book 2 weeks ahead' -> tickets open about 4 weeks ahead on Tuesdays",
+   "sources": [
+    {
+     "title": "Busan city: Gwangalli drone show 2026",
+     "url": "https://www.busan.go.kr/eng/bsevents/1713160"
+    },
+    {
+     "title": "Trvlogue: Sky Capsule booking",
+     "url": "https://www.trvlogue.com/ko/busan-sky-capsule-booking"
+    },
+    {
+     "title": "Trvlogue: Haeundae Blueline Park guide 2026",
+     "url": "https://www.trvlogue.com/en/busan-blueline-park-guide-1"
+    }
+   ]
+  },
+  "taipei": {
+   "fix": {
+    "hours": "故宮博物院 週二-日 09:00–17:00（16:30 停止售票；週一原則休館，部分週一加開，見官網公告）；夜市 17:00–00:00"
+   },
+   "why": "hours: 'closed Mondays' -> closed Mondays except announced ones (2026-12-07 and several in January-March 2027); ticket sales stop 16:30",
+   "sources": [
+    {
+     "title": "Yam Travel: National Palace Museum",
+     "url": "https://travel.yam.com/post/2479"
+    },
+    {
+     "title": "CNA: National Palace Museum extended opening",
+     "url": "https://www.cna.com.tw/news/acul/202608050117.aspx"
+    }
+   ]
+  },
+  "tainan": {
+   "sources": [
+    {
+     "title": "Bunnyann: Garden Night Market",
+     "url": "https://bunnyann.tw/garden-nigh/"
+    },
+    {
+     "title": "TVBS: Tainan night markets",
+     "url": "https://supertaste.tvbs.com.tw/amp/food/359183"
+    }
+   ]
+  },
+  "hongkong": {
+   "fix": {
+    "hours": "太平山頂纜車 07:30–23:00；維港夜景全晚可看（幻彩詠香江已於 2026/11/18 停辦，2027 年起改辦不定期光影活動）"
+   },
+   "why": "hours: Symphony of Lights 20:00 -> ended 2026-11-18, replaced by irregular light events; Peak Tram hours confirmed",
+   "sources": [
+    {
+     "title": "Xinhua: last Symphony of Lights",
+     "url": "https://www.news.cn/gangao/20261118/57c547acca1545f8ae2c1358e61f047c/c.html"
+    },
+    {
+     "title": "SCMP: Symphony of Lights takes its final bow",
+     "url": "https://scmp.com/news/hong-kong/hong-kong-economy/article/3374218/what-look-forward-hong-kongs-symphony-lights-takes-its-final-bow"
+    },
+    {
+     "title": "Peak Tram guide: schedule",
+     "url": "https://www.hk-victoria-peak.com/peak-tram-hong-kong-ultimate-guide-tickets-schedule"
+    }
+   ]
+  },
+  "macau": {
+   "sources": [
+    {
+     "title": "Trvlogue: Hong Kong-Macau Golden Bus",
+     "url": "https://www.trvlogue.com/zh-Hant/hongkong-macau-gold-bus"
+    },
+    {
+     "title": "Mirror Media: House of Dancing Water, November 2026",
+     "url": "https://www.mirrormedia.mg/story/amp/20261111tour001"
+    }
+   ]
+  },
+  "beijing": {
+   "fix": {
+    "hours": "故宮 週二-日，4–10 月 08:30–17:00（¥60）、11–3 月 08:30–16:30（¥40），閉館前 1 小時停止入場；慕田峪長城時間依季節，行前查公告"
+   },
+   "why": "hours: Palace Museum 17:00 all year -> 16:30 in Nov-Mar, last entry one hour earlier; Mutianyu 07:30-18:00 has no source (07:30-19:30 ran only 2026-07-13 to 08-10) -> varies by season. 7-day 20:00 ticket release and Tiananmen booking confirmed",
+   "sources": [
+    {
+     "title": "The Paper: Palace Museum tickets 2026",
+     "url": "https://www.thepaper.cn/newsDetail_forward_33650330"
+    },
+    {
+     "title": "Visit Beijing: Mutianyu summer hours",
+     "url": "https://www.visitbeijing.com.cn/article/4SfgXWB3bYl"
+    },
+    {
+     "title": "Shanghai government: temporary driving permit for foreigners",
+     "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html"
+    }
+   ]
+  },
+  "shanghai": {
+   "fix": {
+    "hours": "外灘 24 小時（景觀燈冬季約 18:00、夏季約 19:00 起）；上海博物館東館 10:00–18:00（週二休），人民廣場館 09:00–17:00（週一休）",
+    "cutoff": "外牌車輛工作日 07:00–20:00 禁行高架，內環內地面早晚高峰也限行；Alipay／WeChat Pay 可綁海外信用卡，導航建議高德地圖",
+    "reserve": "上博東館散客免預約，人民廣場館特展須購票；迪士尼須提前預約",
+    "fact": "安福路、武康路與外灘藍調時刻質感極高；夜間熱鬧，但陌生人邀喝茶、喝酒或按摩請婉拒；搭高鐵到杭州最快約 45 分鐘。"
+   },
+   "why": "cutoff: out-of-town plates 'rush hours' -> barred from elevated roads 07:00-20:00 on workdays; hours/reserve: museum has two sites, East Hall open without booking and closed Tuesday, People's Square ticketed until 2027-11-14; fact: '30 min to Hangzhou' -> about 45 min at best, and 'completely safe at midnight' toned down because of the scam notice already on the card",
+   "sources": [
+    {
+     "title": "Shanghai Bendibao: rules for out-of-town plates",
+     "url": "https://sh.bendibao.com/traffic/201987/208561.shtm"
+    },
+    {
+     "title": "Shanghai Museum: opening and booking, October 2026",
+     "url": "https://www.shobserver.cn/sgh/detail?id=4066231"
+    },
+    {
+     "title": "Ctrip: Shanghai-Hangzhou trains",
+     "url": "https://m.ctrip.com/html5/trains/shanghai-hangzhou-g"
+    }
+   ]
+  },
+  "xian": {
+   "fix": {
+    "hours": "兵馬俑 08:30 起，約 17:00 停止入場（11 月中至 3 月中約 16:30）；大唐不夜城入夜至約 23:00 燈火最盛",
+    "cutoff": "陝西歷史博物館免費票提前 5 天 17:00 放票，極難搶，週一閉館；兵馬俑距市區約 1 小時車程，別搭黑車"
+   },
+   "why": "hours: 08:30-17:00 is the entry window, earlier in the off season; Datang lights start at dusk, before 19:00 in winter; cutoff: 'several days ahead' -> released 5 days ahead at 17:00 (June 2026 report), Monday closing added",
+   "sources": [
+    {
+     "title": "Ctrip: Terracotta Warriors",
+     "url": "https://gs.ctrip.com/html5/you/sight/yaozhoudistrict2015822/1444.html"
+    },
+    {
+     "title": "Toutiao: Terracotta Warriors season hours",
+     "url": "https://www.toutiao.com/zixun/7536383041590315023"
+    },
+    {
+     "title": "Sina: Shaanxi History Museum tickets 2026",
+     "url": "https://travel.sina.cn/2026-06-27/detail-iniewhan4496529.d.html"
+    }
+   ]
+  },
+  "monterey": {
+   "fix": {
+    "hours": "蒙特雷灣水族館 約 10:00–17:00（依日期調整，聖誕休館）；17-Mile Drive 日出至日落（每車約 $12.25）",
+    "cutoff": "水族館票有日期，官網建議先線上購票；午後海霧常起，17-Mile Drive 建議上午或日落前開"
+   },
+   "why": "hours: 17-Mile Drive $12 -> about $12.25 (the operator's own 17-Mile Drive page; its FAQ still says $12); cutoff: 'must book a time slot' -> the aquarium recommends advance dated tickets",
+   "sources": [
+    {
+     "title": "Pebble Beach: 17-Mile Drive",
+     "url": "https://www.pebblebeach.com/17-Mile-Drive"
+    },
+    {
+     "title": "Monterey Bay Aquarium: Visit",
+     "url": "https://www.montereybayaquarium.org/visit"
+    }
+   ]
+  },
+  "palmsprings": {
+   "fix": {
+    "hours": "棕櫚泉空中纜車 週一-五 10:00、週末與假日 08:00 首班，末班上山 20:00、末班下山 21:30（2026-10-05 至 2027-05-27）",
+    "cutoff": "夏季 6–9 月地面常超 45°C，僅適合清晨泳池或搭纜車上山避暑；纜車每年秋季檢修停駛約四週（2026 年為 9/8-10/4）"
+   },
+   "why": "hours: last tram up 20:00 and the validity dates added; cutoff: 'closed in September' -> about four weeks, 2026-09-08 to 10-04 (Tramway notice)",
+   "sources": [
+    {
+     "title": "Palm Springs Aerial Tramway: Contact and hours",
+     "url": "https://pstramway.com/contact/"
+    },
+    {
+     "title": "Tramway Annual Preventative Maintenance Closure 2026",
+     "url": "https://www.pstramway.com/wp-content/uploads/2026/08/2026-09-01-Tramway-Annual-Preventative-Maintenance-Closure.pdf"
+    }
+   ]
+  },
+  "keywest": {
+   "fix": {
+    "hours": "海明威故居 09:00–17:00（成人 $19，只在現場售票，刷卡加 3%）；馬洛里廣場每日日落慶典"
+   },
+   "why": "hours: 'cash only' -> cash or card, 3% card fee; adult $19, sold only at the gate (operator's rates page).",
+   "sources": [
+    {
+     "title": "Hemingway Home: rates and info",
+     "url": "https://www.hemingwayhome.com/rates-info"
+    },
+    {
+     "title": "NPS: Dry Tortugas fees",
+     "url": "https://www.nps.gov/drto/planyourvisit/fees.htm"
+    }
+   ]
+  },
+  "charleston": {
+   "fix": {
+    "hours": "歷史老城全天；Boone Hall 莊園 週一至六 09:00–17:00、週日 12:00–17:00"
+   },
+   "why": "hours: Boone Hall 09:00 every day -> Sunday from 12:00, per the plantation's own page.",
+   "sources": [
+    {
+     "title": "Boone Hall Plantation",
+     "url": "https://boonehallplantation.com/"
+    }
+   ]
+  },
+  "jacksonhole": {
+   "sources": [
+    {
+     "title": "Jackson Hole Mountain Resort: summer tram",
+     "url": "https://www.jacksonhole.com/summer-activities/summer-tram"
+    },
+    {
+     "title": "Unofficial Networks, 24 Nov 2026: opening day",
+     "url": "https://unofficialnetworks.com/2026/11/24/jackson-hole-confirms-opening-day/"
+    }
+   ]
+  },
+  "sanmiguel": {
+   "sources": [
+    {
+     "title": "Travel Off Path: Mexico advisory by state (updated 2026-05-29)",
+     "url": "https://www.traveloffpath.com/dashboard/travel-advisories/san-miguel-de-allende"
+    },
+    {
+     "title": "US State Department: Mexico travel advisory",
+     "url": "https://travel.state.gov/en/international-travel/travel-advisories/mexico.html"
+    }
+   ]
+  },
+  "puertovallarta": {
+   "fix": {
+    "cutoff": "哈利斯科州 2026 年列美國國務院 Level 3（重新考慮前往），2 月曾有幫派封路；出城往瓜達拉哈拉請走白天收費高速"
+   },
+   "why": "cutoff: 'safety is steady' -> Level 3 state and the February 2026 cartel roadblocks, per a university travel alert and June 2026 news. Whale season Dec-Mar confirmed.",
+   "sources": [
+    {
+     "title": "University of Maryland Baltimore travel alert, Feb 2026",
+     "url": "https://www.umaryland.edu/global-hub/international-travel/umb-travel-alerts/mexico-22526/"
+    },
+    {
+     "title": "Riviera Maya News, 10 Jun 2026: US advisory levels by Mexican state",
+     "url": "https://www.rivieramayanews.mx/us-issues-travel-advisory-for-mexico-ahead-of-2026-world-cup-classifies-states-by-risk-level/"
+    },
+    {
+     "title": "Cronica, 3 Dec 2026: whale season 2026-27",
+     "url": "https://www.cronica.com.mx/negocios/2026/12/03/temporada-de-ballenas-jorobadas-2026-2027-en-jalisco-fechas-donde-verlas-y-que-debes-saber/"
+    }
+   ]
+  },
+  "milan": {
+   "sources": [
+    {
+     "title": "Italian culture ministry: Cenacolo Vinciano, April 2026",
+     "url": "https://cultura.gov.it/evento/25-aprile-2026-apertura-festiva-al-cenacolo-vinciano"
+    },
+    {
+     "title": "alVolante: Area C rules",
+     "url": "https://www.alvolante.it/da_sapere/legge-e-burocrazia/area-c-milano-mappa-orari-e-regole-379981"
+    }
+   ]
+  },
+  "seville": {
+   "fix": {
+    "hours": "皇家王宮 09:30–17:00（4–9 月至 19:00）；西班牙廣場免費，08:00–24:00（所在公園冬季 22:00 關）"
+   },
+   "why": "hours: Plaza de Espana is not open all day: 08:00-24:00, the park around it closes 22:00 in winter (Picuco, November 2026, citing Visita Sevilla). Still free.",
+   "sources": [
+    {
+     "title": "Picuco: Sevilla, updated November 2026",
+     "url": "https://www.picuco.com/es-es/blog/que-ver-en-sevilla-en-1-2-3-y-4-dias"
+    },
+    {
+     "title": "GuruWalk: Royal Alcazar tickets",
+     "url": "https://www.guruwalk.com/es/a/sevilla/entradas-para-royal-alcazar-of-seville"
+    }
+   ]
+  },
+  "lisbon": {
+   "fix": {
+    "hours": "辛特拉佩納宮 09:30–18:30（18:00 停止入場，分時段）；貝倫塔 2026 年 5 月重開，約 10:00–17:30（來源不一），週一休",
+    "reserve": "佩納宮、貝倫塔與熱羅尼莫斯修道院須預約"
+   },
+   "why": "hours/reserve: Belem Tower reopened 2026-05-27 with 30-minute slots and about 900 visitors a day; its hours differ between sources (09:30 or 10:00 opening). Pena last admission 18:00 (operator).",
+   "sources": [
+    {
+     "title": "Parques de Sintra: Pena",
+     "url": "https://www.parquesdesintra.pt/en/parks-monuments/park-and-national-palace-of-pena"
+    },
+    {
+     "title": "Diario de Noticias: Torre de Belem reabre",
+     "url": "https://www.dn.pt/cultura/torre-de-belm-reabre-com-acesso-limitado-a-900-visitantes-por-dia"
+    },
+    {
+     "title": "The Better Vacation: Torre de Belem",
+     "url": "https://thebettervacation.com/pt/Lisboa/torre-de-belem/"
+    }
+   ]
+  },
+  "porto": {
+   "fix": {
+    "hours": "萊羅書店 09:00 起，19:00 或 19:30 打烊（官網兩頁不一，須預約購票）；酒窖品酒 10:00–18:00"
+   },
+   "why": "hours: two pages of the bookshop itself give 19:00 and 19:30.",
+   "sources": [
+    {
+     "title": "Livraria Lello: schedules and rules",
+     "url": "https://www.livrarialello.pt/en/schedules-and-rules"
+    },
+    {
+     "title": "Livraria Lello: how to visit us",
+     "url": "https://www.livrarialello.pt/en/how-to-visit-us"
+    }
+   ]
+  },
+  "dubrovnik": {
+   "fix": {
+    "hours": "古城牆夏季 08:00–19:30，11–3 月 09:00–15:00；Srđ 山纜車 09:00 起，依月份收班，冬季有停駛期",
+    "cutoff": "建議買 Dubrovnik Pass（2026 年 €40，旺季與城牆門票同價，另含公車）；老城周邊有車輛管制區，停車位少，每小時 €1.3–20，依區域與季節",
+    "resUrl": "https://experiencedubrovnik.com/"
+   },
+   "why": "hours: walls close 15:00 November-March; cable car closing time varies by month. cutoff: pass price named (EUR 40 in 2026); parking EUR 5-10 -> EUR 1.3-20/h by zone and season (In Your Pocket); traffic zone since June 2025. resUrl: tzdubrovnik.hr redirects (301) to the new tourist-board site.",
+   "sources": [
+    {
+     "title": "Absolute Croatia: City Walls 2026",
+     "url": "https://www.absolute-croatia.com/dubrovnik/attractions/city-walls"
+    },
+    {
+     "title": "In Your Pocket: Dubrovnik parking",
+     "url": "https://www.inyourpocket.com/dubrovnik/getting-around/Parking"
+    },
+    {
+     "title": "Dubrovnik Cable Car: timetable",
+     "url": "https://dubrovnikcablecar.com/timetable-and-prices"
+    }
+   ]
+  },
+  "budapest": {
+   "fix": {
+    "hours": "塞切尼溫泉 07:00–20:00（週五至 22:00，週末 08:00 起）；國會大廈導覽須預約時段",
+    "cutoff": "匈牙利使用福林（HUF，非歐元），刷卡很普及，切勿在路邊換匯店換錢；上高速須線上購買電子通行證（e-Matrica）",
+    "fact": "搭多瑙河夜遊船經過點燈的國會大廈瞬間絕對起雞皮疙瘩，住宿與餐價普遍比維也納便宜。"
+   },
+   "why": "hours: bath closes 22:00 on Fridays, opens 08:00 at weekends (operator). cutoff and fact: '99% card acceptance' and '60% of Vienna prices' removed, no source.",
+   "sources": [
+    {
+     "title": "Szechenyi Bath: opening hours",
+     "url": "https://www.szechenyibath.hu/opening-hours"
+    },
+    {
+     "title": "Hungarian Parliament: ticket prices",
+     "url": "https://www.parlament.hu/web/visitors/ticket-prices"
+    }
+   ]
+  },
+  "jeonju": {
+   "fix": {
+    "hours": "韓屋村 24 小時；慶基殿 09:00 起，11–2 月至 18:00、春秋至 19:00、6–8 月至 20:00（1 小時前停止入場）；正殿 2026 年整修，重開看公告"
+   },
+   "why": "hours: 09:00-18:00 all year -> to 19:00 in spring and autumn, 20:00 in June-August; main hall under repair, planned 2026-03-26 to 12-17",
+   "sources": [
+    {
+     "title": "Travel Map Journey: Gyeonggijeon during repairs (checked 2026-09-14)",
+     "url": "https://travelmapjourney.com/jeonju-gyeonggijeon-construction-visit-guide/"
+    }
+   ]
+  },
+  "taichung": {
+   "sources": [
+    {
+     "title": "Gofunit: Cingjing Farm",
+     "url": "https://gofunit.com/%e6%b8%85%e5%a2%83%e8%be%b2%e5%a0%b4%e4%b8%80%e6%97%a5%e9%81%8a/"
+    },
+    {
+     "title": "Uptogo: Gaomei Wetlands",
+     "url": "https://uptogo.com.tw/?p=697742"
+    }
+   ]
+  },
+  "hangzhou": {
+   "fix": {
+    "hours": "西湖 24 小時免費開放；靈隱寺 07:30–17:30（17:00 停止入場）；烏鎮西柵夜景開放時間依季節",
+    "cutoff": "2026 年春秋週末與節假日 08:00–17:00 西湖景區單雙號限行，靈隱與南山路另須前一天申請「西湖通」；建議停外圍改搭地鐵或騎共享單車",
+    "reserve": "靈隱寺免門票，須提前 1–7 天實名預約；烏鎮住宿建議提前訂"
+   },
+   "why": "hours: Lingyin 07:00-18:00 -> 07:30-17:30, last entry 17:00; reserve: paid 'incense ticket' -> free since 2025-12-01, real-name booking 1-7 days ahead, no same-day; cutoff: odd-even rule limited to spring and autumn 2026 weekends and holidays, plus permit (Hangzhou news)",
+   "sources": [
+    {
+     "title": "Hangzhou News: Lingyin free with booking from 2025-12-01",
+     "url": "https://hznews.hangzhou.com.cn/chengshi/content/2025-11/20/content_9127604.htm"
+    },
+    {
+     "title": "Hangzhou News: West Lake autumn 2026 traffic rule",
+     "url": "https://hznews.hangzhou.com.cn/chengshi/content/2026-09/08/content_9301341.htm"
+    },
+    {
+     "title": "Guangming: West Lake spring 2026 traffic rule",
+     "url": "https://m.gmw.cn/2026-03/01/content_1304360339.htm"
+    }
+   ]
+  },
+  "chongqing": {
+   "fix": {
+    "hours": "洪崖洞亮燈約 18:30–23:00（4 月中至 10 月中約 19:30 起）；武隆天生三橋 08:30–16:30，夏季提早開、延後關"
+   },
+   "why": "hours: lights 19:30 all year -> 18:30 since 2026-10-17, 19:30 from mid April; Three Natural Bridges confirmed at 08:30-16:30 with longer summer hours",
+   "sources": [
+    {
+     "title": "Sohu: Hongyadong lights from 2026-10-17",
+     "url": "https://m.sohu.com/a/1089060488_121106884"
+    },
+    {
+     "title": "Guangming: Hongyadong lights from 2026-04-15",
+     "url": "https://m.gmw.cn/2026-04/12/content_1304415372.htm"
+    },
+    {
+     "title": "East China Trip: Three Natural Bridges tickets",
+     "url": "https://www.eastchinatrip.com/zh-hant/china-attraction-tickets/chongqing/three-natural-bridges-tickets/"
+    }
+   ]
+  },
+  "sydney": {
+   "fix": {
+    "hours": "邦迪步道 24 小時；歌劇院導覽 09:00–17:00；藍山 Scenic World 平日 10:00–16:00、週末與學校假期 09:00–17:00"
+   },
+   "why": "hours: Scenic World 09:00-17:00 daily -> weekdays 10:00-16:00, weekends and NSW school holidays 09:00-17:00, per its own page. Opera House tours and the 3-day toll rule confirmed.",
+   "sources": [
+    {
+     "title": "Scenic World: helpful information",
+     "url": "https://www.scenicworld.com.au/helpful-information"
+    },
+    {
+     "title": "Sydney Opera House: tour enquiries",
+     "url": "https://www.sydneyoperahouse.com/tour-enquiries"
+    },
+    {
+     "title": "Service NSW: toll notices",
+     "url": "https://www.service.nsw.gov.au/guide/pay-toll-notice"
+    }
+   ]
+  },
+  "melbourne": {
+   "fix": {
+    "hours": "CBD 免費電車全天；菲利普島企鵝約日落後歸巢（日落後全面禁止拍照錄影，手機也不行）"
+   },
+   "why": "hours: 'no flash' -> no photography or filming at all after sunset, per Phillip Island Nature Parks.",
+   "sources": [
+    {
+     "title": "Phillip Island Nature Parks: important information",
+     "url": "https://www.penguins.org.au/visit/important-information/"
+    },
+    {
+     "title": "Phillip Island Nature Parks: media and filming",
+     "url": "https://penguins.org.au/about/media-and-filming/"
+    }
+   ]
+  },
+  "goldcoast": {
+   "fix": {
+    "cutoff": "海灘游泳務必只在紅黃雙旗之間（防離岸流）；拜倫灣燈塔停車每車每小時 AUD $10、每日限 1 小時，建議山下步行上坡看海豚與鯨魚"
+   },
+   "why": "cutoff: 'very few spaces' -> AUD $10 per vehicle per hour, 1 hour a day at most, per NSW National Parks. Koala holding at Currumbin confirmed.",
+   "sources": [
+    {
+     "title": "NSW National Parks: Cape Byron Lighthouse",
+     "url": "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/cape-byron-lighthouse/visitor-info"
+    },
+    {
+     "title": "Currumbin Wildlife Sanctuary: koala photo",
+     "url": "https://currumbinsanctuary.com.au/visit/see-and-do/animals/experiences/koala-photo/"
+    }
+   ]
+  },
+  "brisbane": {
+   "sources": [
+    {
+     "title": "Lone Pine Koala Sanctuary: FAQs",
+     "url": "https://lonepinekoalasanctuary.com/faqs/"
+    },
+    {
+     "title": "Queensland Parks: vehicle access permits",
+     "url": "https://parks.qld.gov.au/management/managed-areas/recreation/vehicle-permits"
+    }
+   ]
+  },
+  "adelaide": {
+   "fix": {
+    "hours": "SeaLink 渡輪每日多班，2026 年底換新船與時刻表；海豹灣 09:00–17:00（16:00 最後入場，目前暫停下沙灘，只走木棧道）"
+   },
+   "why": "hours: removed the 45-minute crossing (new ships and timetable in late 2026); Seal Bay now has last entry 16:00 and no beach access, per the SA parks page.",
+   "sources": [
+    {
+     "title": "SA Parks: Seal Bay opening hours",
+     "url": "https://www.parks.sa.gov.au/experiences/seal-bay/plan-your-visit/opening-hours-and-getting-here"
+    },
+    {
+     "title": "InDaily, 10 Dec 2026: new Kangaroo Island ferry",
+     "url": "https://www.indailysa.com.au/news/just-in/2026/12/10/new-ki-ferry-and-modra-swings-into-clifftop-golf-course"
+    }
+   ]
+  },
+  "perth": {
+   "fix": {
+    "hours": "羅特尼斯島渡輪約 07:00–18:30，依船公司與季節而異（島上無私家車，租單車環島最棒）",
+    "cutoff": "不可觸摸或餵食 Quokka（現場罰 AUD $200，起訴最高 $10,000）；西澳城際動輒數百公里，出城務必滿油並帶備用飲用水"
+   },
+   "why": "hours: 07:30-18:00 -> about 07:00-18:30, per SeaLink's timetable and Ferryscanner. cutoff: 'high fine' -> AUD $200 on the spot, up to $10,000 in court, per 2026 news.",
+   "sources": [
+    {
+     "title": "SeaLink: Rottnest ferry timetable",
+     "url": "https://www.sealink.com.au/rottnest-island/ferry-information/ferry-timetable/"
+    },
+    {
+     "title": "Ferryscanner: Rottnest Island - Perth",
+     "url": "https://www.ferryscanner.com/en/ferry-routes/ferry-rottnest-island-perth-all-ports"
+    },
+    {
+     "title": "Gizmodo: AUD $200 fine over a quokka",
+     "url": "https://gizmodo.com/jerk-shoves-vape-in-quokkas-face-for-disgusting-photo-gets-200-fine-2000837445"
+    }
+   ]
+  },
+  "hobart": {
+   "sources": [
+    {
+     "title": "Tasmania Parks: entry fees",
+     "url": "https://parks.tas.gov.au/explore-our-parks/know-before-you-go/park-passes-and-entry-fees"
+    },
+    {
+     "title": "Salamanca Market: dates",
+     "url": "https://www.salamancamarket.com.au/About-us/Market-dates"
+    }
+   ]
+  },
+  "auckland": {
+   "fix": {
+    "hours": "天空塔 09:30 開，週一至四到 20:00、週五至日依季節到 20:30-21:30（最後入場早 45 分鐘）；懷赫科島渡輪每小時一班（40 分鐘）"
+   },
+   "why": "hours: Sky Tower 'to 20:00' every day -> later on Fri-Sun, last entry 45 minutes earlier, per SkyCity. NZeTA $17 in the app and IVL $100 confirmed.",
+   "sources": [
+    {
+     "title": "SkyCity Auckland: Sky Tower",
+     "url": "https://www.skycityauckland.co.nz/sky-tower/"
+    },
+    {
+     "title": "MBIE: what is the IVL",
+     "url": "https://www.mbie.govt.nz/immigration-and-tourism/tourism/tourism-funding/international-visitor-conservation-and-tourism-levy/what-is-the-ivl"
+    }
+   ]
+  },
+  "wellington": {
+   "fix": {
+    "summary": "世界最酷小首都！Te Papa 國家博物館、維塔工作室（Weta Workshop 魔戒特效）與跨海峽往南島的庫克海峽渡輪起點。",
+    "hours": "Te Papa 10:00–18:00（國際旅客 16 歲以上 NZD $35，48 小時有效）；紅色纜車平日 07:30、週末 08:30 起，收班 19:00–21:00",
+    "fact": "Te Papa 展陳水準堪比大英博物館（國際旅客 16 歲起收費），古巴街咖啡與餐廳很有個性；若只玩南島可直接飛基督城或皇后鎮。"
+   },
+   "why": "summary, hours, fact: Te Papa 'free' -> NZD $35 for international visitors aged 16+, per the museum. hours: cable car 07:30-20:00 daily -> varies by day, per its own page.",
+   "sources": [
+    {
+     "title": "Te Papa: international visitor entry",
+     "url": "https://www.tepapa.govt.nz/visit/tickets-international-visitor-museum-entry"
+    },
+    {
+     "title": "Wellington Cable Car",
+     "url": "https://www.wellingtoncablecar.co.nz/"
+    }
+   ]
+  },
+  "christchurch": {
+   "fix": {
+    "hours": "基督城植物園 07:00 開，11-2 月到 21:00、3 與 10 月到 20:30、4-9 月到 18:30；國際南極中心 09:00–16:30（聖誕節休）"
+   },
+   "why": "hours: gardens 'to 20:30' all year -> by season 18:30, 20:30 or 21:00, per the city council; Antarctic Centre 17:30 -> 16:30, per its own page.",
+   "sources": [
+    {
+     "title": "Christchurch City Council: Botanic Gardens hours",
+     "url": "https://ccc.govt.nz/parks-and-gardens/christchurch-botanic-gardens/visit/botanic-gardens-opening-hours"
+    },
+    {
+     "title": "International Antarctic Centre: plan your visit",
+     "url": "https://www.iceberg.co.nz/plan-your-visit/"
+    }
+   ]
+  },
+  "queenstown": {
+   "fix": {
+    "hours": "Skyline 纜車夏季 09:00–21:15（末班上山）；Fergburger 漢堡 07:00–02:30",
+    "cutoff": "瓦納卡 Blue Pools 停車場 2027/1 起收費（$2.50/半小時，僅刷卡，違規罰 $75），其他 DOC 停車場 2026/12/14 起陸續收費；皇冠山脈公路冬季須備雪鏈"
+   },
+   "why": "cutoff: Blue Pools charge from Dec 2026 -> January 2027, other sites from 14 Dec 2026, per DOC. hours: gondola 09:30-21:00 -> 09:00-21:15; Fergburger 08:00-04:30 -> 07:00-02:30, per their own pages.",
+   "sources": [
+    {
+     "title": "DOC: paid car parks",
+     "url": "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/paid-car-parks/"
+    },
+    {
+     "title": "Skyline Queenstown: opening hours",
+     "url": "https://queenstown.skyline.co.nz/opening-hours/"
+    },
+    {
+     "title": "Fergburger",
+     "url": "https://www.fergburger.com/"
+    }
+   ]
+  },
+  "singapore": {
+   "fix": {
+    "hours": "濱海灣花園戶外 05:00–02:00 免費（19:45/20:45 燈光秀；2027/1/3 前傍晚擎天樹須持活動票）；花穹／雲霧林 09:00–21:00",
+    "cutoff": "地鐵極發達完全不需自駕；入境前 3 天內須填免費 SG Arrival Card，口香糖禁止攜入，亂丟垃圾會罰"
+   },
+   "why": "hours: Supertree Grove needs a Christmas event ticket in the evening until 3 Jan 2027, per the Gardens. cutoff: 'chewing banned' -> the law bans bringing gum in; card is due within 3 days, per ICA.",
+   "sources": [
+    {
+     "title": "Gardens by the Bay: opening hours",
+     "url": "https://www.gardensbythebay.com.sg/en/plan-your-visit/opening-hours.html"
+    },
+    {
+     "title": "ICA: SG Arrival Card",
+     "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration"
+    },
+    {
+     "title": "Singapore Statutes: chewing gum import ban",
+     "url": "https://sso.agc.gov.sg/SL/272A-RG4"
+    }
+   ]
+  },
+  "bangkok": {
+   "fix": {
+    "hours": "大皇宮 08:30–16:30（15:30 停止售票，衣著須過膝過肩）；喬德夜市已遷至 Ratchada（MRT 泰國文化中心站），約 17:00–00:00"
+   },
+   "why": "hours: Grand Palace closes 15:30 -> open to 16:30, tickets sold to 15:30, per the palace site; Jodd Fairs moved to Ratchada and opens about 17:00, per a 2026 guide.",
+   "sources": [
+    {
+     "title": "The Grand Palace",
+     "url": "https://www.royalgrandpalace.th/en/search/palace"
+    },
+    {
+     "title": "Travjoy: Jodd Fairs Ratchada, 2026 guide",
+     "url": "https://travjoy.com/blog/jodd-fairs-night-market-bangkok-a-complete-2026-guide-to-the-ratchada-site"
+    }
+   ]
+  },
+  "chiangmai": {
+   "fix": {
+    "hours": "清萊白廟 08:00–17:30（外國人 2026 年起 200 泰銖）；週日古城夜市約 16:00–22:30"
+   },
+   "why": "hours: White Temple 17:00 -> 17:30 and the foreigners' fee of 200 THB since 1 Jan 2026; Sunday market from 17:00 -> about 16:00, per the news and guides listed.",
+   "sources": [
+    {
+     "title": "Khaosod English: White Temple doubles admission fee",
+     "url": "https://www.khaosodenglish.com/tourism/2025/11/10/chiang-rais-white-temple-doubles-admission-fee-for-foreign-tourists/"
+    },
+    {
+     "title": "Thai Holiday Guide: Wat Rong Khun",
+     "url": "https://www.thaiholidayguide.com/attraction/wat-rong-khun-white-temple/"
+    },
+    {
+     "title": "Hotels.com: markets in Chiang Mai",
+     "url": "https://www.hotels.com/go/thailand/best-markets-chiang-mai"
+    }
+   ]
+  },
+  "danang": {
+   "fix": {
+    "hours": "巴拿山 08:00–22:00（纜車約 08:00–19:00）；會安古鎮 18:00 點燈後最夢幻",
+    "cutoff": "9–11 月為越南中部雨季偶有颱風與淹水，最佳乾季為 2–8 月；巴拿山想拍空景佛手橋須趕 08:00 首班纜車"
+   },
+   "why": "hours: cable car to 17:00 -> about 19:00, park to 22:00. cutoff: 'first car 07:30' -> 08:00. Per the operator group and the city tourism page.",
+   "sources": [
+    {
+     "title": "Sun Paradise Land: Ba Na Hills 2026",
+     "url": "https://sunparadiseland.com/en/SunParadiseLandDaNang/tin-tuc/ba-na-hills-ticket-prices-2026-cable-car-fares-and-saving-tips-7745"
+    },
+    {
+     "title": "Da Nang Fantasticity: 2026 admission prices",
+     "url": "https://danangfantasticity.com/en/news/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites"
+    },
+    {
+     "title": "Sun World Ba Na Hills",
+     "url": "https://sunworld.vn/en/banahills"
+    }
+   ]
+  },
+  "hcmc": {
+   "fix": {
+    "hours": "中央郵局 07:30–18:00（週日 08:00 起，來源不一）；戰爭遺跡博物館 07:30–17:30（17:00 停止售票）"
+   },
+   "why": "hours: post office same time daily -> Sunday from 08:00; museum ticket desk closes 17:00. Per the guides listed.",
+   "sources": [
+    {
+     "title": "Vinpearl: War Remnants Museum",
+     "url": "https://vinpearl.com/vi/bao-tang-chung-tich-chien-tranh"
+    },
+    {
+     "title": "Vietnamtour: Saigon Central Post Office",
+     "url": "https://vietnamtour.in/saigon-central-post-office/"
+    }
+   ]
+  },
+  "kualalumpur": {
+   "sources": [
+    {
+     "title": "Pelago: Petronas Twin Towers",
+     "url": "https://pelago.com/en/activity/prwqr-petronas-twin-towers-kuala-lumpur-kuala-lumpur"
+    },
+    {
+     "title": "Lowyat, 2026: PLUS plate-reading tolls",
+     "url": "https://www.lowyat.net/2026/398681/plus-anpr-southern-region-six-toll/"
+    }
+   ]
+  },
+  "dubai": {
+   "notice": {
+    "text": "美國國務院把阿聯列為 Level 3（重新考慮是否前往），2026/12/21 續發，理由是恐怖攻擊與武裝衝突；英國外交部說局勢可能突然升高。出發前先查警示、航班與保險是否承保。安全分沒有把這項算進去。",
+    "sources": [
+     {
+      "title": "U.S. State Department: United Arab Emirates travel advisory",
+      "url": "https://travel.state.gov/en/international-travel/travel-advisories/united-arab-emirates.html"
+     },
+     {
+      "title": "GOV.UK: United Arab Emirates travel advice",
+      "url": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates"
+     }
+    ]
+   },
+   "fix": {
+    "hours": "哈里發塔觀景台時間依票種與日期不同，以票面為準；音樂噴泉每晚 18:00–23:00 每半小時一場",
+    "badge": "夜景科幻感強，先查旅遊警示",
+    "fact": "美國對阿聯列 Level 3（2026/12/21 續發，提到衝突可能快速升高），出發前先查航班與領空；12 月晚上看音樂噴泉很舒服，老城黃金市集也值得逛。"
+   },
+   "why": "badge/fact: 'safest in the world' is out of date: US Level 3, renewed 2026-12-21; UK warns of sudden escalation and airspace closures (current 2026-12-24). hours: Burj Khalifa 08:30-23:00 unsupported, sellers conflict. Fountain times confirmed.",
+   "sources": [
+    {
+     "title": "UK FCDO: United Arab Emirates",
+     "url": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates"
+    },
+    {
+     "title": "Dawn: US renews UAE travel advisory, 2026-12-21",
+     "url": "https://www.dawn.com/news/2052842/renewed-us-travel-advisory-warns-of-increased-risk-of-houthi-attacks"
+    },
+    {
+     "title": "Khaleej Times: Dubai Fountain guide",
+     "url": "https://www.khaleejtimes.com/travel/uae-attractions/dubai-fountain-a-complete-guide-to-free-show-timings-best-viewing-spots-ticket-options"
+    }
+   ]
+  },
+  "abudhabi": {
+   "notice": {
+    "text": "美國國務院把阿聯列為 Level 3（重新考慮是否前往），2026/12/21 續發，理由是恐怖攻擊與武裝衝突；英國外交部說局勢可能突然升高。出發前先查警示、航班與保險是否承保。安全分沒有把這項算進去。",
+    "sources": [
+     {
+      "title": "U.S. State Department: United Arab Emirates travel advisory",
+      "url": "https://travel.state.gov/en/international-travel/travel-advisories/united-arab-emirates.html"
+     },
+     {
+      "title": "GOV.UK: United Arab Emirates travel advice",
+      "url": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates"
+     }
+    ]
+   },
+   "fix": {
+    "hours": "大清真寺 09:00–20:30（週五 11:30–14:30 不開放參觀）；羅浮宮 10:00–18:30（週五至週日至 20:30，週一閉館）",
+    "cutoff": "大清真寺 2026 年 9 月起收費，外國訪客 AED 10，請先線上預約；男女都要穿寬鬆長衣褲，女性戴頭巾；距杜拜約 1.5 小時車程",
+    "reserve": "大清真寺門票與羅浮宮建議線上預約",
+    "badge": "建築藝術出色，先查旅遊警示",
+    "fact": "傍晚的大清真寺倒影與羅浮宮穹頂光影很美，可從杜拜安排一整天；美國對阿聯列 Level 3（2026/12/21 續發），出發前先查。"
+   },
+   "why": "cutoff/reserve: 'free' -> AED 10 for foreign visitors since September 2026 (operator's FAQ, The National). hours: mosque closes 20:30, not 22:00; Louvre to 20:30 Friday-Sunday. fact/badge: US advisory Level 3, renewed 2026-12-21.",
+   "sources": [
+    {
+     "title": "Sheikh Zayed Grand Mosque Centre: FAQ",
+     "url": "https://szgmc.gov.ae/en/FAQs"
+    },
+    {
+     "title": "Louvre Abu Dhabi: plan your visit",
+     "url": "https://louvreabudhabi.ae/en/visit/plan-your-visit"
+    },
+    {
+     "title": "Dawn: US renews UAE travel advisory, 2026-12-21",
+     "url": "https://www.dawn.com/news/2052842/renewed-us-travel-advisory-warns-of-increased-risk-of-houthi-attacks"
+    }
+   ]
+  },
+  "istanbul": {
+   "fix": {
+    "reserve": "地下水宮建議現場購票；托普卡匹皇宮週二休",
+    "fact": "搭公營渡輪約 60 里拉（2026 年 7 月起票價，刷 Istanbulkart）就能橫渡歐亞餵海鷗；但近年歐元計價景點門票較貴，留心預算。"
+   },
+   "why": "fact: ferry 'under $1' -> 58.52-65.21 TL since 2026-07-20. reserve: the Basilica Cistern has a new operator since 2026-06-02 with no confirmed official online shop; Topkapi is closed on Tuesdays. Hagia Sophia EUR 25 confirmed.",
+   "sources": [
+    {
+     "title": "Ferry fares, 10% rise from 2026-07-20",
+     "url": "https://www.feribotseferleri.com.tr/en/announcements/meclis-karari-onayladi-toplu-ulasim-ucretlerine-yuzde-10-zam"
+    },
+    {
+     "title": "The Istanbul Insider: Hagia Sophia fee",
+     "url": "https://theistanbulinsider.com/hagia-sophia-tickets-and-entrance-fee/"
+    },
+    {
+     "title": "Istanbul Tourist Information: museum prices",
+     "url": "https://istanbul-tourist-information.com/istanbul-museum-ticket-prices/"
+    }
+   ]
+  },
+  "cairo": {
+   "fix": {
+    "hours": "吉薩金字塔 07:00 起，約 16:00 停止入場；大埃及博物館 09:00–18:00（週三、六至 21:00），閉館前 1 小時停止入場",
+    "reserve": "大埃及博物館須官網預訂時段（2026/11 起外國成人 EGP 1,830）",
+    "resUrl": "https://tickets.gem.eg/"
+   },
+   "why": "hours: pyramids' last entry about 16:00; GEM to 21:00 on Wednesday and Saturday (official ticket site). reserve: tickets only through the official site, EGP 1,830 since 2026-11-01. resUrl: visit-gem.com redirects to tickets.gem.eg.",
+   "sources": [
+    {
+     "title": "Grand Egyptian Museum: tickets",
+     "url": "https://tickets.gem.eg/"
+    },
+    {
+     "title": "Egyptian Streets 2026-10-27: new GEM prices",
+     "url": "https://egyptianstreets.com/2026/10/27/grand-egyptian-museum-announces-new-ticket-price-increase/"
+    },
+    {
+     "title": "Pyramidsland: Giza guide",
+     "url": "https://www.pyramidsland.com/blog/giza-pyramids-guide"
+    }
+   ]
+  },
+  "marrakech": {
+   "fix": {
+    "hours": "馬若雷勒花園 08:00–18:30（18:00 停止入場，只賣官網時段票）；沙漠營地建議 3 天 2 夜往返"
+   },
+   "why": "hours: garden 08:30-18:00 -> 08:00-18:30, last entry 18:00, online tickets only (operator).",
+   "sources": [
+    {
+     "title": "Jardin Majorelle: the garden",
+     "url": "https://www.jardinmajorelle.com/en/thegarden/"
+    }
+   ]
+  },
+  "chefchaouen": {
+   "sources": [
+    {
+     "title": "Lonely Planet: Chefchaouen",
+     "url": "https://www.lonelyplanet.com/articles/weekend-itinerary-chefchaouen"
+    },
+    {
+     "title": "Drink Tea Travel: Chefchaouen",
+     "url": "https://drinkteatravel.com/blue-city-chefchaouen-morocco/"
+    }
+   ]
+  },
+  "capetown": {
+   "fix": {
+    "hours": "桌山纜車夏季約 07:30–20:00、冬季 08:30–18:00（遇強風立即停運）；好望角 06:00–18:00（4–9 月 07:00–17:00）"
+   },
+   "why": "hours: cableway hours are seasonal (07:30 first car on 2026-12-22; 08:30-18:00 in May 2026); Cape Point gate 07:00-17:00 April-September (operators). Fees agree with checked_fee.",
+   "sources": [
+    {
+     "title": "Table Mountain Aerial Cableway",
+     "url": "https://www.tablemountain.net/"
+    },
+    {
+     "title": "Cape Point: visit us",
+     "url": "https://capepoint.co.za/visitus/"
+    },
+    {
+     "title": "SANParks: Table Mountain fees",
+     "url": "https://www.sanparks.org/parks/table-mountain/rates-entry-fees"
+    }
+   ]
+  },
+  "lima": {
+   "fix": {
+    "cutoff": "住宿選 Miraflores 與 Barranco 海濱區；利馬 2026 年秋仍因犯罪處於緊急狀態，往返機場用授權計程車或 Uber，夜間勿獨行老城區外圍"
+   },
+   "why": "cutoff: added the state of emergency in Lima and Callao, per Canada's travel advice and 2026 news. Central takes bookings up to 4 months ahead, confirmed.",
+   "sources": [
+    {
+     "title": "Government of Canada: travel advice for Peru",
+     "url": "https://travel.gc.ca/en/destinations/peru"
+    },
+    {
+     "title": "Rio Times: safety in Peru 2026",
+     "url": "https://www.riotimesonline.com/safety-peru-expats-2026/"
+    },
+    {
+     "title": "Central: reservations",
+     "url": "https://centralrestaurante.com.pe/en/reservations"
+    }
+   ]
+  },
+  "santiago": {
+   "fix": {
+    "hours": "聖克里斯托瓦爾山纜車週二至日 10:00 起，收班 18:45 或 19:45（來源不一，週一停駛）；酒莊品酒 10:00–17:00"
+   },
+   "why": "hours: cable car 10:00-19:00 daily -> closed Monday, closing time given as 18:45 or 19:45 by two 2026 reports.",
+   "sources": [
+    {
+     "title": "Meganoticias, 12 Jun 2026: teleferico and funicular",
+     "url": "https://www.meganoticias.cl/dato-util/524489-teleferico-funicular-santiago-precios-entradas-horarios-vacaciones-invierno-12-06-2026.html"
+    },
+    {
+     "title": "Encancha, 16 May 2026: Teleferico de Santiago",
+     "url": "https://www.encancha.cl/enlahora/panoramas/2026/05/16/teleferico-de-santiago-precios-horarios-y-entretenidos-panoramas-para-realizar-en-el-cerro-san-cristobal/"
+    }
+   ]
+  },
+  "buenosaires": {
+   "fix": {
+    "hours": "雅典人書店週一至六 09:00–21:00、週日 11:00 起；博卡區 Caminito 建議 10:00–17:00 白天遊覽"
+   },
+   "why": "hours: bookshop 09:00 every day -> Sunday from 11:00, per the city tourism page.",
+   "sources": [
+    {
+     "title": "Buenos Aires tourism: El Ateneo Grand Splendid",
+     "url": "https://turismo.buenosaires.gob.ar/es/atractivo/el-ateneo-grand-splendid"
+    }
+   ]
+  },
+  "rio": {
+   "fix": {
+    "hours": "基督山小火車 08:00–18:00；糖麵包山纜車 08:00–21:00（19:30 最後上山，日落最美）",
+    "fact": "站在基督像腳下看糖麵包山與大海美到窒息；2026/8 至 2027/5 底更換電扶梯，最後 80 階要自己爬、參觀人數減半，務必先訂票。"
+   },
+   "why": "hours: train to 19:00 -> 18:00; Sugarloaf 08:30-20:00 -> 08:00-21:00, last ride up 19:30. fact: escalators out until end of May 2027, 80 steps, half capacity. Per both operators' pages.",
+   "sources": [
+    {
+     "title": "Trem do Corcovado: useful information",
+     "url": "https://www.tremdocorcovado.rio/en/about/informacoes-uteis"
+    },
+    {
+     "title": "Trem do Corcovado: works",
+     "url": "https://www.tremdocorcovado.rio/reformas"
+    },
+    {
+     "title": "Bondinho Pao de Acucar",
+     "url": "https://bondinho.com.br/en"
     }
    ]
   }

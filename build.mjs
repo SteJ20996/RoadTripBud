@@ -40,6 +40,7 @@ for (const [id, c] of Object.entries(checks.stops)) {
     if (!(key in o) || o[key] === text) throw new Error(`card_checks.json: nothing to correct in ${id}.${key}`);
     o[key] = text;
   }
+  if (c.notice) (data.NOTICES ||= {})[id] = { ...c.notice, checked: checks.checked };
   data.CHECKS.stops[id] = { ...(c.sources && { sources: c.sources }), ...(c.open && { open: true }) };
 }
 
