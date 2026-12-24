@@ -2379,7 +2379,8 @@ function createCore(DATA) {
   }
   // Within `miles` of the straight line from a to b, and not a drive back past either end.
   function nearLine(a, b, p, miles) {
-    if (straightMiles(a, p) + straightMiles(p, b) - straightMiles(a, b) > miles) return false;
+    // A quick no: a place within `miles` of the line adds at most twice that to the straight drive.
+    if (straightMiles(a, p) + straightMiles(p, b) - straightMiles(a, b) > 2 * miles) return false;
     const n = Math.max(1, Math.ceil(straightMiles(a, b) / 25));
     const turn = ((b.lon - a.lon + 540) % 360 + 360) % 360 - 180; // the short way round
     for (let k = 0; k <= n; k++) {
@@ -2675,7 +2676,7 @@ const STRINGS = {
   planRadius: ['離起點最遠', 'Farthest from the start', '출발지에서 최대 거리', '出発地からの最大距離', 'Distance maximale du départ', 'Distancia máxima de la salida'],
   planDetour: ['離直線路徑最遠', 'Farthest off the direct line', '직선 경로에서 최대 거리', '直線経路からの最大距離', 'Écart maximal du trajet direct', 'Desvío máximo de la línea directa'],
   planDrive: ['直線 {d}，單程約開 {h}', '{d} straight line, about {h} one way', '직선 {d}, 편도 약 {h}', '直線 {d}、片道約 {h}', '{d} à vol d’oiseau, env. {h} l’aller', '{d} en línea recta, unas {h} de ida'],
-  planLine: ['直線 {d}', '{d} straight line', '직선 {d}', '直線 {d}', '{d} à vol d’oiseau', '{d} en línea recta'],
+  planLine: ['直線路徑兩側各 {d}內', 'within {d} either side of the direct line', '직선 경로 양쪽 {d} 이내', '直線経路の両側 {d} 以内', 'jusqu’à {d} de part et d’autre du trajet direct', 'hasta {d} a cada lado de la línea directa'],
   planSum: ['{days}，{n} 站，開車 {h}，{d}', '{days}, {n} stops, {h} driving, {d}', '{days}, {n}곳, 운전 {h}, {d}', '{days}・{n} か所・運転 {h}・{d}', '{days}, {n} étapes, {h} de route, {d}', '{days}, {n} paradas, {h} al volante, {d}'],
   planFar: ['最遠到{name}，離起點 {d}', 'Farthest stop: {name}, {d} from the start', '가장 먼 곳: {name}, 출발지에서 {d}', '最も遠い場所は{name}、出発地から {d}', 'Étape la plus lointaine : {name}, à {d} du départ', 'Parada más lejana: {name}, a {d} de la salida'],
   planShortAll: ['這一帶的站玩完只要 {days}。', 'The places around here fill only {days}.', '이 일대의 장소는 {days}이면 다 봅니다.', 'この一帯の場所は {days} で回れます。', 'Les lieux de cette région ne remplissent que {days}.', 'Los lugares de esta zona solo llenan {days}.'],

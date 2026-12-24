@@ -918,7 +918,8 @@ function createCore(DATA) {
   }
   // Within `miles` of the straight line from a to b, and not a drive back past either end.
   function nearLine(a, b, p, miles) {
-    if (straightMiles(a, p) + straightMiles(p, b) - straightMiles(a, b) > miles) return false;
+    // A quick no: a place within `miles` of the line adds at most twice that to the straight drive.
+    if (straightMiles(a, p) + straightMiles(p, b) - straightMiles(a, b) > 2 * miles) return false;
     const n = Math.max(1, Math.ceil(straightMiles(a, b) / 25));
     const turn = ((b.lon - a.lon + 540) % 360 + 360) % 360 - 180; // the short way round
     for (let k = 0; k <= n; k++) {
