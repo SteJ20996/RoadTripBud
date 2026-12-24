@@ -3901,6 +3901,7 @@ function renderOrigin() {
 // ===================================================================== plan by days and distance
 const daysText = n => new Intl.NumberFormat(state.lang, { style: 'unit', unit: 'day', unitDisplay: 'long' }).format(n);
 const WIDEST_LOOP = 1000, WIDEST_LINE = 400; // miles: as far as the planner looks by itself
+const MOST_LOOP = 3000, MOST_LINE = 2000; // miles: as far as the range slider goes
 const roundUp = mi => Math.ceil(mi / 25) * 25;
 const PLAN_PREFS = ['idealHours', 'limitHours', 'mixPct', 'safetyWeight', 'travel', 'startDate', 'departHour', 'originPlay'];
 // The first visit starts here with three questions; everything else waits behind the advanced button.
@@ -3936,7 +3937,7 @@ function renderPlan() {
   const r = draft.result = !ready ? null : core.planTrip({ ...tripOpts(), ...prefs, origin, end: loop ? '' : end, via, days, radius: start, widest: draft.rangeSet ? 0 : loop ? WIDEST_LOOP : WIDEST_LINE });
   // The slider moves in round numbers of the unit the traveller reads.
   const range = $('planRadiusSlider'), unit = miles ? 1 : 1.609344, step = miles ? 25 : 50, value = r ? r.radius : start;
-  const least = loop ? via && origin ? roundUp(core.straightMiles(POIS[origin], POIS[via])) : 50 : 25, most = loop ? Math.max(WIDEST_LOOP, least + 500) : WIDEST_LINE;
+  const least = loop ? via && origin ? roundUp(core.straightMiles(POIS[origin], POIS[via])) : 50 : 25, most = loop ? Math.max(MOST_LOOP, least + 500) : MOST_LINE;
   const snap = mi => Math.round(mi * unit / step) * step;
   Object.assign(range, { step, min: snap(least), max: snap(most) });
   range.value = snap(value);
@@ -4733,7 +4734,7 @@ function shareLink() {
   return `${/^https?:$/.test(location.protocol) ? location.origin + location.pathname : SITE}#trip?${q}`;
 }
 // Limits of the sliders: a link is written by anyone.
-const SHARED_LIMITS = { tripDays: [0, 21], radius: [50, 1000], detour: [25, 400], idealHours: [3, 10], limitHours: [4, 14], mixPct: [0, 100], safetyWeight: [0, 100], departHour: [5, 12] };
+const SHARED_LIMITS = { tripDays: [0, 21], radius: [50, 3000], detour: [25, 2000], idealHours: [3, 10], limitHours: [4, 14], mixPct: [0, 100], safetyWeight: [0, 100], departHour: [5, 12] };
 function readShared(hash) {
   if (!hash.startsWith('#trip?')) return null;
   const q = new URLSearchParams(hash.slice(6)), known = id => Object.hasOwn(POIS, id || ''), r = {};
