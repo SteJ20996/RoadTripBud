@@ -146,6 +146,8 @@ const presetName = r => state.lang.startsWith('zh') ? content(noEmoji(r.label)) 
 
 const unitFmt = (n, unit, digits) => new Intl.NumberFormat(state.lang, { style: 'unit', unit, unitDisplay: 'short', maximumFractionDigits: digits }).format(n);
 const hoursText = h => unitFmt(h, 'hour', 1), minutesText = m => unitFmt(m, 'minute', 0);
+// Time kept for a stop: under two hours in minutes, otherwise to the half hour.
+const visitText = h => h < 2 ? minutesText(Math.round(h * 4) * 15) : hoursText(Math.round(h * 2) / 2);
 // Distances follow the road signs where the trip starts.
 const usesMiles = (id = state.origin) => id ? ['US', 'GB'].includes(core.countryOf(POIS[id])) : /^en-(US|GB)$/i.test(navigator.language);
 // Arrival times are estimates, so they are shown to the nearest five minutes.
@@ -325,7 +327,8 @@ const issueCount = n => n ? n === 1 ? t('dirIssue') : t('dirIssues', { n }) : t(
 // Trip-wide tools: plan by days, which way round, and whether another order fits the clock better.
 function renderTools() {
   const loop = !state.end, n = plan.clock.issues.length;
-  let html = `<button type="button" class="wide" data-tool="plan">${esc(t('planOpen'))}</button>`;
+  let html = `<button type="button" class="wide" data-tool="plan">${esc(t('planOpen'))}</button>` +
+    (plan.route.length > 1 ? `<button type="button" class="wide" data-tool="export"><b>${esc(t('xpButton'))}</b><small>${esc(t('xpButtonNote'))}</small></button>` : '');
   if (loop && plan.route.length > 3) {
     const other = state.timed ? solve(tripOpts({ reverse: !state.reverse }), true) : solve(tripOpts({ route: [...plan.route].reverse() }));
     const [ahead, back] = state.reverse ? [other, plan] : [plan, other];
@@ -346,9 +349,10 @@ function renderTools() {
   $('tripTools').innerHTML = html;
 }
 function nightRow() { return `<li class="stop night">${esc(t('overnight'))}</li>`; }
+const legRoad = l => l.sea ? t(l.sea === 'ferry' ? 'ferryLeg' : 'flightLeg') : l.hwy ? content(l.hwy) : t(l.estimated ? 'estimatedRoad' : 'mainRoads');
+const legPart = l => l.parts > 1 ? t('partOf', { part: l.part, parts: l.parts }) : '';
 function legRow(l) {
-  const road = l.sea ? t(l.sea === 'ferry' ? 'ferryLeg' : 'flightLeg') : l.hwy ? content(l.hwy) : t(l.estimated ? 'estimatedRoad' : 'mainRoads');
-  const part = l.parts > 1 ? t('partOf', { part: l.part, parts: l.parts }) : '';
+  const road = legRoad(l), part = legPart(l);
   return `<li class="leg${l.sea ? ' sea' : ''}">${l.estimated || !l.sea && !l.hwy ? esc(road) : `<b>${esc(road)}</b>`}<span>${dots(distText(l.miles), hoursText(l.hours), part)}</span></li>`;
 }
 // Every known RV campground near a stop, whichever station lists it, so the distance is honest.
@@ -364,19 +368,50 @@ const campsAround = id => {
   return [...found.values()];
 };
 // Where to sleep after a day's last stop: campgrounds for an RV, green zones for everyone else.
-function nightHtml(d) {
+function nightPicks(d) {
   const last = d.legs.at(-1), id = d.stay || last && last.part === last.parts && last.to;
-  if (!id) return '';
-  if (!isRv()) {
-    const green = (CITY_MICRO[id]?.zones || []).filter(z => z.tier === 'safe').sort((a, b) => b.score - a.score).slice(0, 2);
-    return green.length ? `<div class="sleep"><b>${esc(t('nightArea'))}</b><button type="button" class="link" data-open="${id}">${dots(...green.map(z => content(z.name)))}</button></div>` : '';
-  }
-  const all = campsAround(id), ok = all.filter(x => campFit(x.c) < 2).sort((a, b) => campFit(a.c) - campFit(b.c) || a.d - b.d), within = { d: distText(NIGHT_MILES) };
-  const line = ({ c, d }) => dots(d > 5 && t('distAway', { d: distText(d) }), campLimitFt(c) ? t('fitYes', { n: lengthText(state.rvType === 'trailer' && c.trailerMaxFt || c.rvMaxFt, c.rvMaxM) }) : t('fitUnknown'));
-  const body = !all.length ? `<span>${esc(t('noCampData', within))}</span>`
-    : (ok.length ? `<ul>${ok.slice(0, 3).map(x => `<li>${goTo(x.c, x.c.name)}<small>${line(x)}</small></li>`).join('')}</ul>` : `<span>${esc(t('noCampFit', within))}</span>`) +
-      (campsOf(id).length > 3 ? `<button type="button" class="link" data-open="${id}">${esc(t('seeAll', { n: campsOf(id).length }))}</button>` : '');
+  if (!id) return null;
+  if (!isRv()) return { id, remote: remoteNight(id), zones: (CITY_MICRO[id]?.zones || []).filter(z => z.tier === 'safe').sort((a, b) => b.score - a.score).slice(0, 2) };
+  const all = campsAround(id);
+  return { id, any: all.length > 0, camps: all.filter(x => campFit(x.c) < 2).sort((a, b) => campFit(a.c) - campFit(b.c) || a.d - b.d).slice(0, 3) };
+}
+// A park may have no room at all, so its nights say so and name the closest city stop, if one is within an hour or so.
+function remoteNight(id) {
+  if (POIS[id].type !== 'park') return '';
+  const [near] = STOPS.filter(p => p.type === 'city' && !core.seaLegType(id, p.id)).map(p => ({ p, d: core.straightMiles(POIS[id], p) })).sort((a, b) => a.d - b.d);
+  return t('nightPark') + (near?.d <= 60 ? ` ${t('nightNear', { name: nameOf(near.p), d: distText(near.d) })}` : '');
+}
+const campLine = ({ c, d }) => [d > 5 && t('distAway', { d: distText(d) }), campLimitFt(c) ? t('fitYes', { n: lengthText(state.rvType === 'trailer' && c.trailerMaxFt || c.rvMaxFt, c.rvMaxM) }) : t('fitUnknown')];
+function nightHtml(d) {
+  const n = nightPicks(d), within = { d: distText(NIGHT_MILES) };
+  if (!n) return '';
+  if (n.remote) return `<div class="sleep"><b>${esc(t('nightArea'))}</b><span>${esc(n.remote)}</span></div>`;
+  if (n.zones) return n.zones.length ? `<div class="sleep"><b>${esc(t('nightArea'))}</b><button type="button" class="link" data-open="${n.id}">${dots(...n.zones.map(z => content(z.name)))}</button></div>` : '';
+  const body = !n.any ? `<span>${esc(t('noCampData', within))}</span>`
+    : (n.camps.length ? `<ul>${n.camps.map(x => `<li>${goTo(x.c, x.c.name)}<small>${dots(...campLine(x))}</small></li>`).join('')}</ul>` : `<span>${esc(t('noCampFit', within))}</span>`) +
+      (campsOf(n.id).length > 3 ? `<button type="button" class="link" data-open="${n.id}">${esc(t('seeAll', { n: campsOf(n.id).length }))}</button>` : '');
   return `<div class="sleep"><b>${esc(t('nightCamp'))}</b>${body}</div>`;
+}
+// A driving day with everything there is to say about it: when to leave, and for each leg the arrival, the visit and the notes.
+function dayFacts(d, i) {
+  const rec = plan.clock.days[i], bad = plan.clock.issues.filter(x => x.dayIndex === i).map(x => ({ ...x, text: issueText(x) }));
+  const from = d.legs[0].from, last = d.legs.at(-1), leaving = x => x.kind === 'rushOut' && x.id === from;
+  // Roads that are shut on this date. Told only when there is a date to judge by.
+  const shutAt = id => {
+    const names = state.startDate ? parkRoads(id, rec.day).filter(r => r.shut && r.kind === 'shut' && !r.extra).map(r => guideName(r.name)) : [];
+    return names.length ? [{ text: t('tipShut', { list: listText(names) }) }] : [];
+  };
+  return {
+    rec, from, onWay: d.legs[0].part > 1,
+    notes: [...(rec.morning ? [{ info: true, text: t('seeFirst', { h: visitText(core.planStay(rec.morning)) }) }] : []), ...bad.filter(leaving)],
+    legs: d.legs.map((l, k) => ({
+      l, shut: state.startDate && l.part === 1 ? shutOnLeg(l, rec.day).map(r => t('tipLeg', { road: guideName(r.name) })) : [],
+      at: rec.stops[k], stay: rec.stays[k] ? t('stayHere', { h: visitText(rec.stays[k]) }) : '',
+      notes: l.part < l.parts ? [] : [...bad.filter(x => x.id === l.to && !leaving(x)), ...shutAt(l.to),
+        ...(TRANSIT.cities[l.to] ? [{ info: true, lot: true, id: l.to, text: t('lotTip', { name: content(TRANSIT.cities[l.to].park[0].name) }) }] : []),
+        ...(l === last && rec.tomorrow ? [{ info: true, text: t(rec.tomorrow === 'shut' ? 'nextMorning' : 'nextMorningLate') }] : [])]
+    }))
+  };
 }
 function renderTrip() {
   renderTools();
@@ -391,24 +426,15 @@ function renderTrip() {
     } else if (!d.legs.length) {
       return '';
     } else {
-      const rec = plan.clock.days[i], bad = plan.clock.issues.filter(x => x.dayIndex === i).map(x => ({ ...x, text: issueText(x) }));
-      const first = d.legs[0].from, leaving = x => x.kind === 'rushOut' && x.id === first;
-      const last = d.legs.at(-1), tomorrow = plan.clock.days[i + 1]?.morning;
-      // Roads that are shut on this date. Told only when there is a date to judge by.
-      const shutAt = id => {
-        const names = state.startDate ? parkRoads(id, rec.day).filter(r => r.shut && r.kind === 'shut' && !r.extra).map(r => guideName(r.name)) : [];
-        return names.length ? [{ text: t('tipShut', { list: listText(names) }) }] : [];
-      };
-      const shutLeg = l => state.startDate && l.part === 1 ? shutOnLeg(l, rec.day).map(r => `<li class="tip bad">${esc(t('tipLeg', { road: guideName(r.name) }))}</li>`).join('') : '';
-      rows = (d.legs[0].part > 1 ? nightRow() : stopRow(first, t('leaveAt', { t: timeText(rec.start) }), bad.filter(leaving))) +
-        d.legs.map((l, k) => legRow(l) + shutLeg(l) + (l.part < l.parts ? nightRow() : stopRow(l.to, timeText(rec.stops[k]), [...bad.filter(x => x.id === l.to && !leaving(x)), ...shutAt(l.to),
-          ...(TRANSIT.cities[l.to] ? [{ info: true, id: l.to, text: t('lotTip', { name: content(TRANSIT.cities[l.to].park[0].name) }) }] : []),
-          ...(l === last && tomorrow === l.to ? [{ info: true, text: t('nextMorning') }] : [])]))).join('');
+      const f = dayFacts(d, i);
+      rows = (f.onWay ? nightRow() : stopRow(f.from, t('leaveAt', { t: timeText(f.rec.start) }), f.notes)) +
+        f.legs.map(({ l, shut, at, stay, notes }) => legRow(l) + shut.map(x => `<li class="tip bad">${esc(x)}</li>`).join('') +
+          (l.part < l.parts ? nightRow() : stopRow(l.to, timeText(at) + (stay && ` · ${stay}`), notes))).join('');
     }
     const totals = d.stay ? '' : `<span>${dots(distText(d.miles), hoursText(d.driveHours + d.seaHours))}</span>`;
     return `<section class="day" style="--c:${d.color}">
       <button type="button" class="day-head" data-day="${i}" title="${esc(t('showDay', { n: i + 1 }))}"><b>${esc(t('dayN', { n: i + 1 }))}</b>${state.startDate ? `<span>${esc(dateText(plan.clock.days[i].day))}</span>` : ''}${totals}${d.overIdeal ? `<em>${esc(t('overIdeal'))}</em>` : ''}</button>
-      <ol class="strip" style="--c:${d.color}">${rows}</ol>${i < plan.days.length - 1 ? nightHtml(d) : ''}
+      <ol class="strip" style="--c:${d.color}">${rows}</ol>${i < plan.days.length - 1 ? nightHtml(d) : ''}${navHtml(d)}
     </section>`;
   }).join('') + campusesNear() + passDeal();
   const deal = $('dayList').querySelector('.deal');
@@ -762,6 +788,10 @@ function renderRecent() {
 }
 function reopenRoute(i) {
   const r = recentRoutes()[i];
+  openRoute(r);
+  toast(t('toastReopened', { route: routeTitle(r) }));
+}
+function openRoute(r) {
   keepRoute();
   if (r.origin !== state.origin) rememberStart(r.origin);
   for (const k of ROUTE_KEYS) if (typeof r[k] === typeof DEFAULTS[k]) state[k] = r[k];
@@ -770,7 +800,6 @@ function reopenRoute(i) {
   if (state.card) closeCard();
   showTab('trip');
   tripChanged({ fit: true });
-  toast(t('toastReopened', { route: routeTitle(r) }));
 }
 // Back to a clean map: no stops, filters or map settings. The start, the preferences and the language stay.
 function resetMap() {
@@ -899,7 +928,11 @@ function amapLink(from, to, mode) {
   return `https://uri.amap.com/navigation?${from ? `from=${at(from)}&` : ''}to=${at(to)}&mode=${mode}`;
 }
 // an unconfirmed pin must not become a navigation target, so those are searched by name
-const directions = o => outLink(inChina(o) && !o.approx ? amapLink(null, o, 'car') : `https://www.google.com/maps/dir/?api=1&destination=${o.approx ? encodeURIComponent(o.approx) : `${o.lat},${o.lon}`}`, t('directions'));
+// Google gives no driving directions in South Korea yet (the press expects it in early 2027), so those links open KakaoMap.
+const nearestTo = o => STOPS.reduce((a, p) => { const d = core.straightMiles(o, p); return d < a.d ? { p, d } : a; }, { d: Infinity }).p;
+const inKorea = o => o.lat > 33 && o.lat < 38.7 && o.lon > 124.5 && o.lon < 132 && core.countryOf(nearestTo(o)) === 'KR';
+const kakaoAt = (o, i = 0) => `${encodeURIComponent((o.name || String(i + 1)).replace(/[,/]/g, ' '))},${o.lat},${o.lon}`;
+const directions = o => outLink(!o.approx && inChina(o) ? amapLink(null, o, 'car') : !o.approx && inKorea(o) ? `https://map.kakao.com/link/to/${kakaoAt(o)}` : `https://www.google.com/maps/dir/?api=1&destination=${o.approx ? encodeURIComponent(o.approx) : `${o.lat},${o.lon}`}`, t('directions'));
 const approxNote = o => o.approx ? `<span class="dim">${esc(t('approx'))}</span>` : '';
 const goTo = (o, name) => `<button type="button" class="link" data-go="${o.lat},${o.lon}">${esc(name)}</button>`;
 
@@ -1169,8 +1202,7 @@ function pricedPopup(html, lat, lon) {
   if (!state.currency || !rates) return html;
   const box = document.createElement('template');
   box.innerHTML = `<div>${html}</div>`;
-  const near = STOPS.reduce((a, p) => { const d = core.straightMiles({ lat, lon }, p); return d < a.d ? { p, d } : a; }, { d: Infinity }).p;
-  addPrices(box.content.firstChild, core.currencyOf(near));
+  addPrices(box.content.firstChild, core.currencyOf(nearestTo({ lat, lon })));
   return box.content.firstChild.innerHTML;
 }
 let currencyList = '';
@@ -1205,6 +1237,174 @@ function pricesChanged() {
   const choosing = document.activeElement?.matches('#card [data-currency]');
   renderCard();
   if (choosing) $('card').querySelector('[data-currency]')?.focus({ preventScroll: true });
+}
+
+// ===================================================================== the trip as text
+// One text for three uses: to read without a signal, to send to a companion, and to paste into any AI assistant.
+const SITE = 'https://roadtripbutler.com/';
+const exporting = { full: true };
+const thisRoute = () => ({ ...Object.fromEntries(ROUTE_KEYS.map(k => [k, state[k]])), days: plan.days.length, stops: order.size });
+// A park is driven to by its recommended gate, not by the point in its middle.
+function driveTo(id) {
+  const gates = GUIDES[id]?.entrances || [], gate = gates.find(e => e.name === ROADS.parks[id]?.gate?.name) || gates[0];
+  return { lat: gate?.lat ?? POIS[id].lat, lon: gate?.lon ?? POIS[id].lon, name: nameOf(POIS[id]) };
+}
+// Links that open a whole day in a map service. On phones Google takes three stops on the way and Kakao five; Amap gets one leg at a time.
+function dayLinks(d) {
+  const links = [], chains = [];
+  for (const l of d.legs) {
+    const chain = chains.at(-1);
+    if (l.sea) chains.push(null);
+    else if (chain) chain.push(l);
+    else chains.push([l]);
+  }
+  for (const chain of chains.filter(Boolean)) {
+    const ids = [chain[0].from, ...chain.map(l => l.to)], pts = ids.map(driveTo), here = chain[0].part > 1; // already under way: from where the phone is
+    const kind = pts.some(inChina) ? 'amap' : pts.some(inKorea) ? 'kakao' : 'google', most = { amap: 1, kakao: 6, google: 4 }[kind];
+    for (let i = 0; i < pts.length - 1; i += most) {
+      const part = pts.slice(i, i + most + 1), from = here && !i ? null : part[0], to = part.at(-1), at = o => `${o.lat},${o.lon}`;
+      const url = kind === 'amap' ? amapLink(from, to, 'car')
+        : kind === 'kakao' ? (from ? `https://map.kakao.com/link/by/car/${part.map(kakaoAt).join('/')}` : `https://map.kakao.com/link/to/${kakaoAt(to)}`)
+        : `https://www.google.com/maps/dir/?api=1${from ? `&origin=${at(from)}` : ''}&destination=${at(to)}${part.length > 2 ? `&waypoints=${part.slice(1, -1).map(at).join('%7C')}` : ''}&travelmode=driving`;
+      links.push({ url, name: `${from ? `${from.name} → ` : '→ '}${to.name}` });
+    }
+  }
+  return links;
+}
+const navHtml = d => { const list = dayLinks(d); return list.length ? `<p class="nav"><b>${esc(t('directions'))}</b>${list.map(x => outLink(x.url, x.name)).join('')}</p>` : ''; };
+// The route in the address after #, which browsers do not send to the server.
+function shareLink() {
+  const q = new URLSearchParams({ o: state.origin, s: state.selected.join('.') });
+  if (state.end) q.set('e', state.end);
+  for (const k of ROUTE_KEYS) if (!['origin', 'end', 'selected'].includes(k) && state[k] !== DEFAULTS[k]) q.set(k, state[k]);
+  return `${/^https?:$/.test(location.protocol) ? location.origin + location.pathname : SITE}#trip?${q}`;
+}
+// Limits of the sliders: a link is written by anyone.
+const SHARED_LIMITS = { tripDays: [0, 21], radius: [50, 1000], detour: [25, 400], idealHours: [3, 10], limitHours: [4, 14], mixPct: [0, 100], safetyWeight: [0, 100], departHour: [5, 12] };
+function readShared(hash) {
+  if (!hash.startsWith('#trip?')) return null;
+  const q = new URLSearchParams(hash.slice(6)), known = id => Object.hasOwn(POIS, id || ''), r = {};
+  if (!known(q.get('o'))) return null;
+  for (const k of ROUTE_KEYS) {
+    const v = q.get(k), d = DEFAULTS[k];
+    r[k] = d;
+    if (v === null) continue;
+    if (typeof d === 'boolean') r[k] = v === 'true';
+    else if (typeof d === 'number') { const [lo, hi] = SHARED_LIMITS[k] || [d, d]; r[k] = v !== '' && +v >= lo && +v <= hi ? +v : d; }
+  }
+  Object.assign(r, { origin: q.get('o'), end: known(q.get('e')) && q.get('e') !== q.get('o') ? q.get('e') : '', selected: [...new Set((q.get('s') || '').split('.').filter(known))],
+    via: known(q.get('via')) ? q.get('via') : '', travel: q.get('travel') === 'rv' ? 'rv' : 'car', startDate: /^\d{4}-\d\d-\d\d$/.test(q.get('startDate')) && !isNaN(Date.parse(q.get('startDate'))) ? q.get('startDate') : '' });
+  if (!r.selected.includes(r.origin)) r.selected.unshift(r.origin);
+  return r;
+}
+function openShared() {
+  const r = readShared(location.hash);
+  if (!r) return false;
+  history.replaceState(null, '', location.pathname + location.search);
+  state.started = true;
+  document.querySelectorAll('dialog[open]').forEach(x => x.close());
+  openRoute(r);
+  toast(t('toastShared', { route: routeTitle(thisRoute()) }));
+  return true;
+}
+
+function tripText(full = true) {
+  const out = [], put = (...lines) => out.push(...lines.filter(x => x || x === '')), zh = /^(zh|ja)/.test(state.lang), told = new Set();
+  const pair = (k, v) => v ? `${k}${zh ? '：' : ': '}${v}` : '', and = (...x) => x.filter(Boolean).join(zh ? '，' : ', ');
+  const place = o => `${(+o.lat).toFixed(4)}, ${(+o.lon).toFixed(4)}`;
+  // Prices also in the traveller's own money, as on the cards.
+  const say = (text, id) => {
+    let s = content(text || '').trim();
+    if (state.currency && rates) for (const p of core.findPrices(s, core.currencyOf(POIS[id])).reverse()) { const own = inOwnMoney(p); if (own) s = `${s.slice(0, p.end)} ${own}${s.slice(p.end)}`; }
+    return s;
+  };
+  const title = id => { const p = POIS[id], local = p.localName || p.latinName; return local && local !== nameOf(p) ? `${nameOf(p)} (${local})` : nameOf(p); };
+  // What to know about a stop. In short: where it is, when it is open, and what must be booked.
+  const facts = id => {
+    if (told.has(id)) return [];
+    told.add(id);
+    const p = POIS[id], g = GUIDES[id], gate = g?.entrances?.length && driveTo(id), fees = PASSES.stops[id], ride = TRANSIT.cities[id], c = CLIMATE[id], day = parkDay(id), rows = [];
+    const row = (k, v) => { const x = pair(k, v); if (x) rows.push(`  - ${x}`); };
+    if (DATA.NOTICES?.[id]) row(t('notice'), say(DATA.NOTICES[id].text, id));
+    if (full && (p.summary || p.why)) rows.push(`  - ${say(p.summary || p.why, id)}`);
+    row(t('xpPlace'), place(p));
+    if (gate) row(t('bestGate'), `${guideName((g.entrances.find(e => e.lat === gate.lat && e.lon === gate.lon) || g.entrances[0]).name)} (${place(gate)})`);
+    row(t('hours'), say(p.hours, id));
+    row(t('cutoff'), say(p.cutoff, id));
+    row(t('booking'), say(p.reserve, id));
+    if (fees) row(t('passes'), and(fees.atb && t(`atb_${fees.atb}`), ...[fees.car && t('feeCar', { n: fees.car }), fees.person && t('feePerson', { n: fees.person }), fees.nonresident && t('feeForeign', { n: fees.nonresident })].filter(Boolean).map(x => say(x, id)), !(fees.car || fees.person) && say(fees.note, id)));
+    if (g?.access) {
+      row(t('wildlife'), g.wildlife.map(w => content(w.name) + (w.distance_m ? ` ${t('keepAway', { d: awayText(w) })}` : '')).join(zh ? '、' : '; '));
+      row(t('hazards'), g.hazards.map(h => full ? `${content(h.name)} (${content(h.note)})` : content(h.name)).join(zh ? '；' : '; '));
+    }
+    if (ride) row(t('ride'), and(content(ride.park[0].name), place(ride.park[0]), full && say(ride.park[0].ride, id), full && say(ride.park[0].cost, id)));
+    if (full) {
+      if (p.truth?.fact) row(t('truth'), say(p.truth.fact, id));
+      if (p.tour) row(t('uniEnter'), say(p.tour, id));
+      const sights = (CITY_ATTRACTIONS[id] || []).slice(0, FIRST_SIGHTS);
+      if (sights.length) row(t('attractions'), sights.map(a => `${sightName(a)} (${stayText(DATA.STAYS.sights[a.id])})`).join(zh ? '；' : '; '));
+      if (c) { const m = new Date(day).getUTCMonth(); row(t('weather'), t('wxUsual', { m: new Intl.DateTimeFormat(state.lang, { month: 'long', timeZone: 'UTC' }).format(day), hi: degrees(c.hi[m], id), lo: degrees(c.lo[m], id), mm: `${c.rain[m]} mm` })); }
+    }
+    row(t('officialSite'), p.resUrl || p.url);
+    return rows;
+  };
+  const dayName = i => t('dayN', { n: i + 1 }) + (state.startDate ? ` ${dateText(plan.clock.days[i].day)}` : '');
+  const sum = k => plan.days.reduce((s, d) => s + d[k], 0);
+  put(`RoadTrip Butler | ${routeTitle(thisRoute())}`, and(distText(sum('miles')), `${Math.round(sum('driveHours'))} ${t('driveUnit')}`, sum('seaHours') && t('seaHours', { h: sum('seaHours').toFixed(1) }), t('leaveAt', { t: timeText(state.departHour) }), isRv() && pair(t('travelRv'), lengthText(state.rvFt))),
+    t('xpMade', { d: new Intl.DateTimeFormat(state.lang, { dateStyle: 'medium' }).format(new Date()) }), t('xpOffline'), pair(t('xpOpen'), shareLink()), t('contentNote'));
+  if (state.currency && rates) put(t('fxRate', { d: new Intl.DateTimeFormat(state.lang, { dateStyle: 'medium' }).format(rates.at) }) + ' Rates By Exchange Rate API https://www.exchangerate-api.com');
+  put('', `== ${t('xpOverview')} ==`);
+  plan.days.forEach((d, i) => put(`${dayName(i)}${zh ? '：' : ': '}${d.stay ? t('originPlayDay', { name: nameOf(POIS[d.stay]) }) : [d.legs[0].part > 1 ? t('overnight') : nameOf(POIS[d.legs[0].from]), ...d.legs.map(l => l.part < l.parts ? t('overnight') : nameOf(POIS[l.to]))].join(' → ')}`));
+  plan.days.forEach((d, i) => {
+    put('', `== ${dayName(i)} ==`);
+    if (d.stay) put(t('originPlayDay', { name: title(d.stay) }), ...facts(d.stay));
+    else if (d.legs.length) {
+      const f = dayFacts(d, i), last = i === plan.days.length - 1;
+      put(and(distText(d.miles), hoursText(d.driveHours + d.seaHours)));
+      if (!f.onWay) put(`${title(f.from)} ${t('leaveAt', { t: timeText(f.rec.start) })}`, ...f.notes.map(n => `  ! ${n.text}`), ...(i ? [] : facts(f.from)));
+      f.legs.forEach(({ l, shut, at, stay, notes }, k) => {
+        put(`  ↓ ${and(legRoad(l), distText(l.miles), hoursText(l.hours), legPart(l))}`, ...shut.map(x => `  ! ${x}`));
+        if (l.part < l.parts) return put(t('overnight'));
+        const home = last && k === f.legs.length - 1 && !state.end;
+        put(`${timeText(at)} ${title(l.to)}${stay ? ` | ${stay}` : ''}`, ...notes.filter(n => !n.lot).map(n => `  ! ${n.text}`), ...(home ? [] : facts(l.to)));
+      });
+    }
+    const n = i < plan.days.length - 1 && nightPicks(d);
+    if (n?.remote) put(pair(t('nightArea'), n.remote));
+    if (n?.zones?.length) put(pair(t('nightArea'), n.zones.map(z => content(z.name)).join(zh ? '、' : '; ')));
+    if (n?.camps) put(pair(t('nightCamp'), n.camps.map(x => `${x.c.name} (${place(x.c)}; ${campLine(x).filter(Boolean).join('; ')})`).join('; ') || t(n.any ? 'noCampFit' : 'noCampData', { d: distText(NIGHT_MILES) })));
+    dayLinks(d).forEach(x => put(`${pair(t('directions'), x.name)} ${x.url}`));
+  });
+  put('', `== ${t('xpAiTitle')} ==`, t('xpAi', { site: SITE }));
+  return out.join('\n').replace(/\n{3,}/g, '\n\n') + '\n';
+}
+function openExport() {
+  $('exportDialog').showModal();
+  renderExport();
+  $('exportTitle').focus();
+}
+function renderExport() {
+  const text = tripText(exporting.full);
+  press('#exportSize button', 'size', exporting.full ? 'full' : 'short');
+  $('exportText').value = text;
+  $('exportText').scrollTop = 0;
+  $('exportCount').textContent = t('xpCount', { n: new Intl.NumberFormat(state.lang).format([...text].length) });
+  $('exportShare').hidden = !navigator.share;
+}
+async function copyExport() {
+  const box = $('exportText');
+  try { await navigator.clipboard.writeText(box.value); } catch {
+    box.select(); // pages without a secure address have no clipboard
+    if (!document.execCommand('copy')) return;
+  }
+  toast(t('toastCopied'));
+}
+function saveExport() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([$('exportText').value], { type: 'text/plain;charset=utf-8' }));
+  a.download = `roadtrip-${state.origin}-${plan.days.length}d.txt`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
 }
 
 // ===================================================================== how long to stay
@@ -2046,8 +2246,14 @@ on('planRadiusSlider', 'input', e => { draft.rangeSet = true; draft[draft.loop ?
 pickFrom('tripTools', 'dir', v => { state.reverse = v === '1'; tripChanged(); $('tripTools').querySelector(`[data-dir="${v}"]`)?.focus(); });
 pickFrom('tripTools', 'tool', v => ({
   plan: () => openPlan(), swap: swapEnds, timed: () => { state.timed = !state.timed; tripChanged(); },
-  clock: showDate
+  clock: showDate, export: openExport
 })[v]());
+pickFrom('exportSize', 'size', v => { exporting.full = v === 'full'; renderExport(); });
+on('exportCopy', 'click', copyExport);
+on('exportSave', 'click', saveExport);
+on('exportShare', 'click', () => navigator.share({ title: `RoadTrip Butler | ${routeTitle(thisRoute())}`, text: $('exportText').value }).catch(() => {})); // closing the share sheet is no error
+on('exportDialog', 'click', e => { if (e.target === e.currentTarget || e.target.closest('[data-close]')) $('exportDialog').close(); });
+addEventListener('hashchange', openShared);
 on('startDate', 'change', e => { state.startDate = e.target.value >= today() ? e.target.value : ''; tripChanged(); });
 document.querySelector('.tabs').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]');
@@ -2198,6 +2404,6 @@ showTab('trip');
 leafletEngine.show(true);
 leafletEngine.setBase();
 tripChanged({ fit: true });
-if (!state.started) openPlan({ first: true });
+if (!openShared() && !state.started) openPlan({ first: true });
 loadRates();
 document.fonts?.ready.then(() => engine().tidy());

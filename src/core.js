@@ -414,6 +414,8 @@ function createCore(DATA) {
   // opts: { origin, end, selectedIds, idealHours, limitHours, originPlay, colorMode, days, reverse, route }
   // reverse drives a loop the other way round; route is a finished order that is used as it is.
   // No driving day exceeds limitHours; a longer road leg is split with overnight stops en route.
+  // A day holds the driving and the time at the stops. Where a stop is reached too late to see it, the day ends there
+  // and the visit opens the next one (`morning`); a visit and a long drive that do not fit together get a day each.
   // days spreads a short trip over that many days; it never squeezes a long one. Days that are still left are spent
   // at the stops with the most to see, unless rest is false. `driving` counts the days before those.
   function buildItinerary(opts) {
@@ -432,13 +434,14 @@ function createCore(DATA) {
           part: p + 1, parts, fracFrom: p / parts, fracTo: (p + 1) / parts });
       }
     }
-    let groups = fillDays(legs, ideal, limit);
-    const want = Math.min(legs.length, (opts.days || 0) - (opts.originPlay ? 1 : 0));
-    if (want && want >= groups.length) groups = spreadDays(legs, want, ideal, limit);
+    const rules = dayRules(opts, ideal, limit);
+    let groups = fillDays(legs, rules);
+    const want = Math.min(Math.max(legs.length, groups.length), (opts.days || 0) - (opts.originPlay ? 1 : 0));
+    if (want && want >= groups.length) groups = spreadDays(legs, want, rules) || groups;
 
-    const days = groups.map(list => {
+    const days = groups.map(({ legs: list, morning = '', stay }) => {
       const sum = (key, keep = () => true) => list.reduce((s, l) => keep(l) ? s + l[key] : s, 0);
-      return { legs: list, miles: sum('miles'), driveHours: sum('hours', l => !l.sea), seaHours: sum('hours', l => l.sea) };
+      return { legs: list, miles: sum('miles'), driveHours: sum('hours', l => !l.sea), seaHours: sum('hours', l => l.sea), morning, ...(stay && { stay, owed: true }) }; // owed: the only visit to that stop
     });
     const empty = { legs: [], miles: 0, driveHours: 0, seaHours: 0 };
     if (opts.originPlay) days.unshift({ ...empty, stay: opts.origin });
@@ -471,26 +474,63 @@ function createCore(DATA) {
     for (let i = days.length - 1; i >= 0; i--) {
       const id = at(days[i]), n = extra.get(id);
       if (!n || days.findIndex(d => at(d) === id) !== i) continue;
-      days.splice(i + 1, 0, ...Array.from({ length: n }, () => ({ legs: [], miles: 0, driveHours: 0, seaHours: 0, stay: id })));
+      const owed = days[i + 1]?.morning === id;
+      if (owed) days[i + 1].morning = ''; // the free day is when it is seen
+      days.splice(i + 1, 0, ...Array.from({ length: n }, () => ({ legs: [], miles: 0, driveHours: 0, seaHours: 0, stay: id, owed })));
     }
   }
-  // As few days as the ideal hours allow. Each part of a split leg starts a new day.
-  function fillDays(legs, ideal, limit) {
-    const groups = [];
-    let now = 0;
-    for (const l of legs) {
-      const then = now + l.hours;
-      // Go past the ideal only if that lands closer to it than stopping here would.
-      const fits = then <= ideal || (then <= limit && then - ideal < ideal - now);
-      if (groups.length && l.parts === 1 && fits) {
-        groups[groups.length - 1].push(l);
-        now = then;
-      } else {
-        groups.push([l]);
-        now = l.hours;
+  // What fits into one day, by the clock at the place. Without a start date the opening hours are today's.
+  // A day is the driving hours asked for and four more at the stops, so more driving also means a longer day.
+  const DAY_EXTRA = 4, LATEST = 22; // the second: when a day is over at the latest
+  function dayRules(opts, ideal, limit) {
+    const base = utcDay(opts.startDate || opts.today || new Date().toISOString().slice(0, 10)), depart = opts.departHour ?? 9;
+    const room = Math.max(6, Math.min(ideal + DAY_EXTRA, LATEST - depart));
+    return {
+      ideal, limit, room, most: opts.dayStops || Infinity,
+      // Times are hours after midnight UTC: `zero` when the day begins, `t` when the car leaves.
+      start(n, from, morning) {
+        const day = base + (n + (opts.originPlay ? 1 : 0)) * DAY_MS, zero = depart - zoneOffset(from, day);
+        if (!morning) return { day, zero, t: zero, seen: 0 };
+        const w = visitHours(morning, day), seen = planStay(morning);
+        return { day, zero, t: Math.max(zero, w ? w.opens - zoneOffset(morning, day) : zero) + seen, seen };
+      },
+      // When a visit on arrival would be over; null when the place is shut by then or the day too short.
+      visit(id, { day, zero }, at) {
+        const shift = zoneOffset(id, day), w = visitHours(id, day);
+        if (w && at + shift > w.last) return null;
+        const done = Math.max(at, w ? w.opens - shift : at) + planStay(id);
+        const dusk = opts.startDate && POIS[id].type === 'park' ? sunTime(id, day, false) : null;
+        return done - zero > room || (dusk !== null && done + shift > dusk + 0.5) ? null : done;
       }
-    }
-    return groups;
+    };
+  }
+  // As few days as the hours allow. Each part of a split leg starts a new day.
+  function fillDays(legs, rules) {
+    const { ideal, limit, room, most } = rules, days = [];
+    let today = null, driven = 0, morning = '';
+    legs.forEach((l, i) => {
+      const then = driven + l.hours;
+      // Go past the ideal only if that lands closer to it than stopping here would.
+      const fits = then <= ideal || (then <= limit && then - ideal < ideal - driven);
+      if (!today || morning || l.parts > 1 || !fits || today.legs.length >= most || today.t + l.hours - today.zero > room) {
+        let begin = rules.start(days.length, l.from, morning);
+        if (morning && begin.t + l.hours - begin.zero > room + 1.5) {
+          days.push({ legs: [], stay: morning });
+          morning = '';
+          begin = rules.start(days.length, l.from, '');
+        }
+        days.push(today = { legs: [], morning, ...begin });
+        driven = 0;
+        morning = '';
+      }
+      today.legs.push(l);
+      driven += l.hours;
+      today.t += l.hours;
+      if (l.part < l.parts || i === legs.length - 1) return;
+      const done = rules.visit(l.to, today, today.t);
+      if (done === null) morning = l.to; else today.t = done;
+    });
+    return days;
   }
   // Exactly `count` days, as even as possible, counting time at the stops as well as the driving.
   const STOP_HOURS = 1.5, STAY_MOST = 4; // unknown stays, and the most one stop may take out of a driving day
@@ -498,25 +538,48 @@ function createCore(DATA) {
   const STAYS = DATA.STAYS?.stops || {};
   const planStay = id => STAYS[id] ? Math.min(STAY_MOST, Math.max(0.5, (STAYS[id].min + (STAYS[id].max || STAYS[id].min)) / 2)) : STOP_HOURS;
   const stayAfter = l => l.part < l.parts ? 0 : planStay(l.to);
-  function spreadDays(legs, count, ideal, limit) {
-    const n = legs.length, share = legs.reduce((s, l) => s + l.hours + stayAfter(l), 0) / count;
-    const best = Array.from({ length: count + 1 }, () => new Float64Array(n + 1).fill(Infinity)), cut = best.map(() => []);
-    best[0][0] = 0;
+  function spreadDays(legs, count, rules) {
+    const { ideal, limit, room, most } = rules, n = legs.length;
+    const share = legs.reduce((s, l, i) => s + l.hours + (i < n - 1 ? stayAfter(l) : 0), 0) / count;
+    // best[day][legs driven][1 when the last stop is still to be seen]
+    const table = fill => Array.from({ length: count + 1 }, () => Array.from({ length: n + 1 }, () => [fill, fill]));
+    const best = table(Infinity), how = table(null);
+    best[0][0][0] = 0;
     for (let d = 1; d <= count; d++) {
-      for (let from = d - 1; from < n; from++) {
-        if (best[d - 1][from] === Infinity) continue;
-        for (let to = from + 1, h = 0, stay = 0; to <= n; to++) {
-          h += legs[to - 1].hours;
-          stay += stayAfter(legs[to - 1]);
-          if (to - from > 1 && (h > limit || legs[to - 1].parts > 1)) break;
-          const total = best[d - 1][from] + (h + stay - share) ** 2 + 9 * Math.max(0, h - ideal) ** 2;
-          if (total < best[d][to]) { best[d][to] = total; cut[d][to] = from; }
+      for (let from = 0; from < n; from++) {
+        for (const open of [0, 1]) {
+          const before = best[d - 1][from][open];
+          if (before === Infinity) continue;
+          const morning = open ? legs[from - 1].to : '';
+          const put = (to, still, cost) => { if (cost < best[d][to][still]) { best[d][to][still] = cost; how[d][to][still] = [from, open]; } };
+          if (open) put(from, 0, before + (planStay(morning) - share) ** 2 + 4);
+          const begin = rules.start(d - 1, legs[from].from, morning);
+          let { t, seen: busy } = begin, h = 0;
+          for (let to = from + 1; to <= n; to++) {
+            const l = legs[to - 1];
+            if (to - from > 1 && (h + l.hours > limit || l.parts > 1 || to - from > most || t + l.hours - begin.zero > room)) break;
+            h += l.hours;
+            t += l.hours;
+            busy += l.hours;
+            const cost = () => before + (busy - share) ** 2 + 9 * Math.max(0, h - ideal) ** 2 + 9 * Math.max(0, t - begin.zero - room) ** 2;
+            if (to === n || l.part < l.parts) { put(to, 0, cost()); break; }
+            const done = rules.visit(l.to, begin, t);
+            if (done === null) { put(to, 1, cost()); break; }
+            busy += done - t;
+            t = done;
+            put(to, 0, cost());
+          }
         }
       }
     }
-    const groups = [];
-    for (let d = count, to = n; d; to = cut[d--][to]) groups.unshift(legs.slice(cut[d][to], to));
-    return groups;
+    if (best[count][n][0] === Infinity) return null;
+    const days = [];
+    for (let d = count, to = n, still = 0; d; d--) {
+      const [from, open] = how[d][to][still];
+      days.unshift(from === to ? { legs: [], stay: legs[to - 1].to } : { legs: legs.slice(from, to), morning: open ? legs[from - 1].to : '' });
+      [to, still] = [from, open];
+    }
+    return days;
   }
 
   // ---------------------------------------------------------------- the clock: opening hours and rush hours
@@ -571,7 +634,7 @@ function createCore(DATA) {
     let nextMorning = null;
     plan.days.forEach((d, i) => {
       const day = base + i * DAY_MS, weekday = opts.startDate ? new Date(day).getUTCDay() : null;
-      const rec = { day, weekday, stops: [], morning: null };
+      const rec = { day, weekday, stops: [], stays: [], morning: null, tomorrow: '' }; // tomorrow: why the last stop waits, shut or late
       days.push(rec);
       if (!d.legs.length) { nextMorning = null; return; } // a day at the stop leaves time for what was shut last night
       const local = (id, t) => t + zoneOffset(id, day);
@@ -591,12 +654,16 @@ function createCore(DATA) {
           local(l.from, t) < j.hours[1] && local(l.from, t + l.hours) > j.hours[0]);
         if (jam) flag('jam', l.to, { key: jam.key });
         t += l.hours;
-        if (l.part < l.parts) return rec.stops.push(null);
+        if (l.part < l.parts) return rec.stops.push(null), rec.stays.push(0);
         const id = l.to, at = local(id, t), lastOfDay = k === d.legs.length - 1, tripOver = lastOfDay && i === plan.days.length - 1;
         rec.stops.push(at);
-        const w = loop && tripOver ? null : visitHours(id, day);
-        if (w && at > w.last) {
-          if (lastOfDay) { if (!tripOver) nextMorning = id; } else flag('late', id, { at, until: w.until, visit: w.kind });
+        const w = loop && tripOver ? null : visitHours(id, day), wait = lastOfDay && !tripOver && (w && at > w.last ? 'shut' : plan.days[i + 1].morning === id || plan.days[i + 1].owed ? 'late' : '');
+        rec.stays.push(tripOver || wait ? 0 : planStay(id));
+        if (wait) {
+          rec.tomorrow = wait;
+          nextMorning = id;
+        } else if (w && at > w.last) {
+          if (!lastOfDay) flag('late', id, { at, until: w.until, visit: w.kind });
         } else if (w && at < w.opens && !lastOfDay) {
           if (w.opens - at > 0.5) flag('early', id, { at, opens: w.opens, visit: w.kind });
           t += w.opens - at;
@@ -759,7 +826,7 @@ function createCore(DATA) {
   // opts: { origin, end, via, days, radius, idealHours, limitHours, originPlay, safetyWeight, mixPct }
   // A loop stays within `radius` miles of the start; a one-way trip within `radius` of the line to its end.
   // With `widest`, the radius grows up to that when the places inside it do not fill the days, but never across water.
-  const DAY_STOPS = 4, DAY_EXTRA = 4; // most stops in a day, and hours at stops on top of the ideal driving
+  const DAY_STOPS = 4; // most stops in a day
   function planTrip(opts) {
     let best = planWithin(opts);
     for (const step of [1.35, 1.8, 2.4, 3.2]) {
@@ -772,7 +839,7 @@ function createCore(DATA) {
   function planWithin(opts) {
     const { origin, days, radius } = opts, end = opts.end || origin;
     const fixed = opts.via && opts.via !== origin && opts.via !== end ? [opts.via] : [];
-    const build = (stops, spread, rest = false) => buildItinerary({ ...opts, end, selectedIds: stops, days: spread, rest });
+    const build = (stops, spread, rest = false) => buildItinerary({ ...opts, end, selectedIds: stops, days: spread, rest, dayStops: DAY_STOPS });
     const minDays = build(fixed).days.length;
     if (minDays > days) return { stops: fixed, minDays, radius, ...build(fixed) };
 
@@ -798,15 +865,14 @@ function createCore(DATA) {
       const cities = stops.filter(id => POIS[id].type === 'city').length, short = cities < stops.length * opts.mixPct / 100;
       return (1 - weight + weight * Math.max(0.1, (p.safety - 40) / 50) + (CITY_MICRO[p.id] ? 0.15 : 0)) * ((p.type === 'city') === short ? 1.4 : 1);
     };
-    const fits = plan => plan.days.length <= days && plan.days.every(d => d.legs.length < 2 ||
-      (d.legs.length <= DAY_STOPS && d.driveHours + d.seaHours + d.legs.reduce((s, l) => s + stayAfter(l), 0) <= opts.idealHours + DAY_EXTRA));
+    const fits = plan => plan.days.length <= days;
     // A loop first picks its far point, so a wider radius is a longer trip. With a must-visit place, the far point lies beyond it.
     if (end === origin) {
       const away = p => straightMiles(POIS[origin], p), via = stops.length ? POIS[stops[0]] : null;
       const round = p => hop(origin, via ? via.id : p.id) + (via ? hop(via.id, p.id) : 0) + hop(p.id, origin);
       for (const band of [0.65, 0.55, 0.45, 0.35, 0.25]) {
         if (via && opts.radius * band < away(via) * 1.1) break;
-        const far = pool.filter(p => away(p) >= opts.radius * band && round(p) <= 0.75 * days * opts.idealHours && fits(build([...stops, p.id], days)))
+        const far = pool.filter(p => away(p) >= opts.radius * band && round(p) <= 0.75 * days * opts.idealHours && fits(build([...stops, p.id])))
           .sort((a, b) => (via ? worth(b) / round(b) - worth(a) / round(a) : 0) || worth(b) - worth(a) || away(b) - away(a))[0];
         if (!far) continue;
         stops.push(far.id);
@@ -818,13 +884,13 @@ function createCore(DATA) {
       const route = optimizeRoute(stops, origin, end);
       const detour = p => Math.min(...(route.length > 1 ? route.slice(1).map((b, i) => hop(route[i], p.id) + hop(p.id, b) - hop(route[i], b)) : [2 * hop(origin, p.id)]));
       const ranked = pool.map(p => ({ p, v: worth(p) / (1 + detour(p)) })).sort((a, b) => b.v - a.v).map(x => x.p);
-      const next = ranked.findIndex(p => fits(build([...stops, p.id], days)));
+      const next = ranked.findIndex(p => fits(build([...stops, p.id])));
       if (next < 0) break;
       stops.push(ranked[next].id);
       pool = ranked.slice(next + 1); // what does not fit now never will
     }
     // Of the two ways round a loop, take the one that meets fewer closed gates and rush hours.
-    const plan = build(stops, days, true), back = end === origin && stops.length > 1 && buildItinerary({ ...opts, days, route: [...plan.route].reverse() });
+    const plan = build(stops, days, true), back = end === origin && stops.length > 1 && buildItinerary({ ...opts, days, dayStops: DAY_STOPS, route: [...plan.route].reverse() });
     const reverse = !!back && fits(back) && clock(back, opts).score < clock(plan, opts).score;
     return { stops, minDays, reverse, radius, ...(reverse ? back : plan) };
   }
