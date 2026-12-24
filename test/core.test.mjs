@@ -608,7 +608,7 @@ test('corrections to the original cards name their pages and the reason', () => 
     for (const s of c.sources || []) assert.ok(s.title && /^https?:/.test(s.url), id);
     if (c.fix) assert.ok(c.why && c.sources?.length, `${id}: a correction needs a reason and a page`);
   }
-  assert.ok(!/\$8\/人/.test(C.stops.fourcorners.fix.summary) && /\$10/.test(C.stops.fourcorners.fix.summary));
+  assert.ok(!/\$8\/人/.test(C.stops.fourcorners.fix.summary) && /每人 US\$10/.test(C.stops.fourcorners.fix.summary));
 });
 
 test('prices in the texts are read with the right currency', () => {
