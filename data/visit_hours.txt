@@ -1,5 +1,5 @@
 # When a stop can be visited. Read from the hours and cutoff texts of the original catalogue (sjrt01_full_geo_data.json)
-# and of the eastern parks added later (east_parks.json).
+# and of the stops added later (east_parks.json, world_stops.json).
 # Only stops that shut as a whole, or whose main sight (kind starts with m) does. A stop that is not listed is open all
 # day or its text gives no usable time, and then nothing is checked. Months the text does not cover are left out,
 # except where the stricter time is used.
@@ -68,3 +68,58 @@ isleroyale|08:00|08:45|e|6-8
 doorcounty|06:00|23:00|c|
 killarney|08:00|22:00|c|
 mauricie|sr|22:00|c|
+cliffsofmoher|09:00|17:00|c|1-2
+cliffsofmoher|08:00|19:00|c|3-4
+cliffsofmoher|08:00|21:00|c|5-8
+cliffsofmoher|08:00|19:00|c|9-10
+cliffsofmoher|09:00|17:00|c|11-12
+grossglockner|06:00|19:15|e|5-5
+grossglockner|05:30|20:15|e|6-8
+grossglockner|06:00|18:45|e|9-11
+transylvania|09:00|19:00|e|4-10
+transylvania|09:00|18:00|e|11-3
+chengde|08:00|16:40|e|11-3
+chengde|07:00|17:10|e|5-9
+datong|08:30|16:30|c|11-3
+datong|07:00|17:00|e|4-10
+luoyang|08:00|18:00|e|3-10
+luoyang|08:00|17:00|e|11-2
+songshan|08:00|16:30|e|
+wuyishan|06:30|18:00|c|3-10
+wuyishan|07:00|17:00|c|11-2
+jiuzhaigou|08:30|14:00|e|12-3
+leshan|07:30|18:30|c|4-9
+leshan|08:00|17:30|c|10-3
+huangguoshu|06:30|17:00|e|7-8
+qinghailake|08:00|18:30|c|11-3
+zhangye|08:30|17:00|c|11-2
+nagano|08:30|17:00|c|4-10
+nagano|09:00|16:00|c|11-3
+iseshima|05:00|18:00|c|1-4
+iseshima|05:00|19:00|c|5-8
+iseshima|05:00|18:00|c|9-9
+iseshima|05:00|17:00|c|10-12
+izumo|06:00|19:00|c|1-12
+beppu|08:00|17:00|c|1-12
+andong|09:00|18:00|c|4-9
+andong|09:00|17:00|c|10-3
+suncheon|08:00|17:00|e|11-2
+suncheon|08:00|18:00|e|3-4
+suncheon|08:00|19:00|e|5-8
+suncheon|08:00|18:00|e|9-10
+waitomo|09:00|17:00|c|
+kaiping|09:00|17:30|e|
+wudangshan|07:30|17:00|c|
+enshi|08:00|16:00|e|3-11
+enshi|08:30|15:00|e|12-2
+detian|07:30|17:00|e|
+libo|08:00|16:30|e|
+fanjingshan|08:00|15:00|e|
+daocheng|08:20|15:50|e|12-3
+siguniang|08:30|15:00|e|12-3
+siguniang|08:00|15:00|e|4-11
+maijishan|08:30|17:30|c|4-10
+maijishan|09:00|17:00|c|11-3
+jiayuguan|08:00|18:30|c|5-10
+jiayuguan|09:00|18:30|c|11-4
+tateyama|08:40|15:00|e|4-11

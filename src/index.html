@@ -132,6 +132,10 @@
     <div class="map-top">
       <label class="float fly"><span class="sr" data-t="flyTo"></span><select id="flySelect"></select></label>
       <button type="button" class="float" id="overviewBtn" data-t="overview"></button>
+      <div class="map-trip">
+        <label class="float recent"><span class="sr" data-t="recentRoutes"></span><select id="recentSelect"></select></label>
+        <button type="button" class="float" id="resetBtn" data-t="resetMap"></button>
+      </div>
     </div>
 
     <div id="labelDock" class="float" role="group" data-aria="labelsTitle">
@@ -202,7 +206,7 @@
     <p id="planSummary" role="status"></p>
     <div id="planPreview"></div>
   </div>
-  <footer><button type="button" class="wide primary" id="planApply" data-t="planApply"></button><p class="hint" id="planReplaces" data-t="planReplaces"></p><button type="button" class="link" id="planExample" data-close data-t="planExample" hidden></button></footer>
+  <footer><button type="button" class="wide primary" id="planApply" data-t="planApply"></button><p class="hint" id="planReplaces"></p><button type="button" class="link" id="planLook" data-close data-t="planLook" hidden></button></footer>
 </dialog>
 
 <dialog id="engineDialog" aria-labelledby="engineTitle">

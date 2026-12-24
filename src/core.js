@@ -92,14 +92,25 @@ function createCore(DATA) {
     inState('EA-JP'), inState('EA-TW'), inState('EA-KR'), inState('OC-AU'),
     inState('MEA-MA'), inState('MEA-AE'), inState('MEA-TR'), inState('MEA-ZA'), inState('MEA-TZ'),
     // countries with universities but no stops: by air, as nobody has checked a way there by road
-    inState('EU-FI'), inState('EU-RU'), inState('SEA-IN'), inState('SEA-KZ'), inState('SEA-ID'), inState('MEA-SA'), inState('MEA-QA'),
+    inState('EU-RU'), inState('SEA-IN'), inState('SEA-KZ'), inState('SEA-ID'), inState('MEA-SA'), inState('MEA-QA'),
     oneOf('hobart', 'cradlemountain'),                          // Bass Strait
     oneOf('auckland', 'rotorua', 'tongariro', 'wellington'),    // Cook Strait
     oneOf('maui', 'haleakala'),                                 // the only two stops sharing a Hawaiian island
-    oneOf('okinawa'), oneOf('sapporo'), oneOf('jeju'), oneOf('santorini'), oneOf('glacierbay'),
+    oneOf('okinawa'), oneOf('yakushima'), oneOf('ishigaki'), oneOf('sapporo'), oneOf('jeju'), oneOf('penghu'), oneOf('kinmen'), oneOf('liuqiu'), oneOf('santorini'), oneOf('crete'), oneOf('sanya'), oneOf('glacierbay'),
     oneOf('bali'), oneOf('komodo'), oneOf('palawan'), oneOf('galapagos'),
     oneOf('honolulu'), oneOf('kauai'), oneOf('hawaiivolcanoes')
   ];
+  // Across the Baltic: Finland and the Baltic states are a long way round by land from Sweden, Norway and Denmark.
+  const isFinland = inState('EU-FI'), isBaltic = p => ['EU-EE', 'EU-LV', 'EU-LT'].includes(p.state);
+  const isScandinavia = p => ['EU-SE', 'EU-NO', 'EU-DK'].includes(p.state);
+  const inFarNorth = oneOf('lofoten', 'tromso', 'abisko', 'rovaniemi');
+  function balticLeg(a, b) {
+    if (isFinland(b) || isScandinavia(b) && !isFinland(a)) [a, b] = [b, a];
+    if (isFinland(a) && b.state === 'EU-EE') return 'ferry'; // Helsinki-Tallinn, two hours
+    if (isFinland(a) && isScandinavia(b)) return inFarNorth(a) && inFarNorth(b) ? null : a.lat < 63 && b.lat < 63 && b.state === 'EU-SE' ? 'ferry' : 'flight';
+    if (isFinland(a) && !isFinland(b)) return 'flight';
+    return isScandinavia(a) && isBaltic(b) ? 'flight' : null;
+  }
   const isYucatan = p => p.state === 'MX-QROO' || p.state === 'MX-YUC';
   const isBajaSur = inState('MX-BCS');
 
@@ -111,7 +122,9 @@ function createCore(DATA) {
     if (FLIGHT_LANDMASS.some(t => only(t, a, b))) return 'flight';
     if (FERRY_LANDMASS.some(t => only(t, a, b))) return 'ferry';
     if (only(inState('EU-GR'), a, b) && (a.lon < 15 || b.lon < 15)) return 'flight';
-    if (only(oneOf('lofoten'), a, b) && (a.lat < 63 || b.lat < 63)) return 'flight';
+    const baltic = balticLeg(a, b);
+    if (baltic) return baltic;
+    if (only(inFarNorth, a, b) && (a.lat < 63 || b.lat < 63) && !(isFinland(a) && isFinland(b))) return 'flight';
     if (only(inState('MEA-EG'), a, b)) return 'ferry'; // Nuweiba-Aqaba, Red Sea
     // Gulf of California: southern Baja <-> mainland Mexico
     if (only(isBajaSur, a, b) && [a, b].every(p => p.state.startsWith('MX-')) &&
@@ -401,7 +414,8 @@ function createCore(DATA) {
   // opts: { origin, end, selectedIds, idealHours, limitHours, originPlay, colorMode, days, reverse, route }
   // reverse drives a loop the other way round; route is a finished order that is used as it is.
   // No driving day exceeds limitHours; a longer road leg is split with overnight stops en route.
-  // days spreads a short trip over that many days; it never squeezes a long one.
+  // days spreads a short trip over that many days; it never squeezes a long one. Days that are still left are spent
+  // at the stops with the most to see, unless rest is false. `driving` counts the days before those.
   function buildItinerary(opts) {
     const ideal = opts.idealHours, limit = Math.max(opts.idealHours, opts.limitHours);
     const route = opts.route || optimizeRoute(opts.selectedIds, opts.origin, opts.end || opts.origin);
@@ -427,7 +441,9 @@ function createCore(DATA) {
       return { legs: list, miles: sum('miles'), driveHours: sum('hours', l => !l.sea), seaHours: sum('hours', l => l.sea) };
     });
     const empty = { legs: [], miles: 0, driveHours: 0, seaHours: 0 };
-    if (opts.originPlay) days.unshift({ ...empty, originPlay: true });
+    if (opts.originPlay) days.unshift({ ...empty, stay: opts.origin });
+    const driving = days.length;
+    if (opts.rest !== false && driving < (opts.days || 0)) restDays(days, opts.days - driving, opts.originPlay ? '' : opts.origin);
     if (!days.length) days.push({ ...empty });
 
     const palette = opts.colorMode === 'week' ? WEEK_COLORS : DAY_COLORS;
@@ -435,7 +451,28 @@ function createCore(DATA) {
       d.color = palette[(opts.colorMode === 'week' ? Math.floor(i / 7) : i) % palette.length];
       d.overIdeal = d.driveHours > ideal + 0.05;
     });
-    return { route, days };
+    return { route, days, driving };
+  }
+  // Whole days a stop is worth beyond the hours a driving day leaves for it: what its sources suggest, or for a city
+  // one day for every five sights we list.
+  const SIGHTS = DATA.CITY_ATTRACTIONS || {}, REST_MOST = 2;
+  const restRoom = id => Math.min(REST_MOST, STAYS[id] ? Math.round(((STAYS[id].max || STAYS[id].min) - planStay(id)) / 8)
+    : POIS[id].type === 'city' ? Math.floor((SIGHTS[id] || []).length / 5) : 0);
+  // Puts up to `spare` days without driving after the days that end at a stop. Nobody needs a day off at home.
+  function restDays(days, spare, home) {
+    const room = new Map(), extra = new Map(), share = ([id, left]) => left / (1 + (extra.get(id) || 0)); // spread over the stops
+    const at = d => d.stay || (d.legs.length && d.legs[d.legs.length - 1].part === d.legs[d.legs.length - 1].parts ? d.legs[d.legs.length - 1].to : '');
+    for (const d of days) if (at(d) && at(d) !== home && !room.has(at(d))) room.set(at(d), restRoom(at(d)) - (d.stay ? 1 : 0));
+    for (; spare > 0; spare--) {
+      const [id] = [...room].filter(([x, left]) => left > (extra.get(x) || 0)).reduce((a, b) => share(b) > share(a) ? b : a, ['', 0]);
+      if (!id) break;
+      extra.set(id, (extra.get(id) || 0) + 1);
+    }
+    for (let i = days.length - 1; i >= 0; i--) {
+      const id = at(days[i]), n = extra.get(id);
+      if (!n || days.findIndex(d => at(d) === id) !== i) continue;
+      days.splice(i + 1, 0, ...Array.from({ length: n }, () => ({ legs: [], miles: 0, driveHours: 0, seaHours: 0, stay: id })));
+    }
   }
   // As few days as the ideal hours allow. Each part of a split leg starts a new day.
   function fillDays(legs, ideal, limit) {
@@ -536,7 +573,7 @@ function createCore(DATA) {
       const day = base + i * DAY_MS, weekday = opts.startDate ? new Date(day).getUTCDay() : null;
       const rec = { day, weekday, stops: [], morning: null };
       days.push(rec);
-      if (!d.legs.length) return;
+      if (!d.legs.length) { nextMorning = null; return; } // a day at the stop leaves time for what was shut last night
       const local = (id, t) => t + zoneOffset(id, day);
       const peak = (id, t) => isBigCity(id) && weekday !== 0 && weekday !== 6 && PEAKS.some(([a, b]) => local(id, t) >= a && local(id, t) < b);
       const flag = (kind, id, extra) => issues.push({ kind, id, dayIndex: i, ...extra });
@@ -673,7 +710,7 @@ function createCore(DATA) {
     const all = Object.values(POIS).filter(p => p.type !== 'campus');
     if (!states.length) return all;
     const set = new Set(states);
-    return all.filter(p => set.has(p.state));
+    return all.filter(p => set.has(p.state) || set.has(p.area));
   }
 
   function presetStops(preset) {
@@ -721,13 +758,23 @@ function createCore(DATA) {
   // Picks stops for a trip of a given length.
   // opts: { origin, end, via, days, radius, idealHours, limitHours, originPlay, safetyWeight, mixPct }
   // A loop stays within `radius` miles of the start; a one-way trip within `radius` of the line to its end.
+  // With `widest`, the radius grows up to that when the places inside it do not fill the days, but never across water.
   const DAY_STOPS = 4, DAY_EXTRA = 4; // most stops in a day, and hours at stops on top of the ideal driving
   function planTrip(opts) {
-    const { origin, days } = opts, end = opts.end || origin;
+    let best = planWithin(opts);
+    for (const step of [1.35, 1.8, 2.4, 3.2]) {
+      if (!opts.widest || best.minDays > opts.days || best.driving >= opts.days || opts.radius * step / 1.35 >= opts.widest) break;
+      const more = planWithin({ ...opts, roadOnly: true, radius: Math.min(opts.widest, Math.round(opts.radius * step / 25) * 25) });
+      if (more.driving > best.driving) best = more;
+    }
+    return best;
+  }
+  function planWithin(opts) {
+    const { origin, days, radius } = opts, end = opts.end || origin;
     const fixed = opts.via && opts.via !== origin && opts.via !== end ? [opts.via] : [];
-    const build = (stops, spread) => buildItinerary({ ...opts, end, selectedIds: stops, days: spread });
+    const build = (stops, spread, rest = false) => buildItinerary({ ...opts, end, selectedIds: stops, days: spread, rest });
     const minDays = build(fixed).days.length;
-    if (minDays > days) return { stops: fixed, minDays, ...build(fixed) };
+    if (minDays > days) return { stops: fixed, minDays, radius, ...build(fixed) };
 
     const memo = new Map();
     const hop = (a, b) => {
@@ -744,7 +791,7 @@ function createCore(DATA) {
       // North American borders need papers and often other insurance, so crossing one is the traveller's call
       (continentOf(p) !== 'NA' || countries.has(countryOf(p))));
     const byRoad = near.filter(p => !seaLegType(origin, p.id) || !seaLegType(end, p.id));
-    let pool = byRoad.length >= 4 ? byRoad : near;
+    let pool = opts.roadOnly || byRoad.length >= 4 ? byRoad : near;
 
     const weight = opts.safetyWeight / 100, stops = [...fixed];
     const worth = p => {
@@ -777,9 +824,9 @@ function createCore(DATA) {
       pool = ranked.slice(next + 1); // what does not fit now never will
     }
     // Of the two ways round a loop, take the one that meets fewer closed gates and rush hours.
-    const plan = build(stops, days), back = end === origin && stops.length > 1 && buildItinerary({ ...opts, days, route: [...plan.route].reverse() });
+    const plan = build(stops, days, true), back = end === origin && stops.length > 1 && buildItinerary({ ...opts, days, route: [...plan.route].reverse() });
     const reverse = !!back && fits(back) && clock(back, opts).score < clock(plan, opts).score;
-    return { stops, minDays, reverse, ...(reverse ? back : plan) };
+    return { stops, minDays, reverse, radius, ...(reverse ? back : plan) };
   }
   // Within `miles` of the straight line from a to b, and not a drive back past either end.
   function nearLine(a, b, p, miles) {
