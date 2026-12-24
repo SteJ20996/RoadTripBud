@@ -726,7 +726,7 @@ function hoursSettled() {
 
 // ===================================================================== recent routes and starting over
 // A route is kept when another takes its place. Adding or removing one stop is still the same route.
-const KEPT_ROUTES = 5;
+const KEPT_ROUTES = 20;
 const ROUTE_KEYS = ['origin', 'end', 'selected', ...Object.keys(FRESH), 'radius', 'detour', 'rangeSet', ...PLAN_PREFS];
 const routeKey = r => [r.origin, r.end, r.tripDays, ...[...r.selected].sort()].join(' ');
 const recentRoutes = () => state.trips.filter(r => routeKey(r) !== routeKey(state)).slice(0, KEPT_ROUTES);
@@ -1050,7 +1050,7 @@ function parkHtml(id) {
     html += section('viewpoints', g.viewpoints.length, rows(g.viewpoints, v => `${goTo(v, guideName(v.name))}<span>${esc(content(v.note))}</span>${viewFacts(v)}`));
   }
   if (camps.length) html += section('camps', camps.length, rows(camps, c => goTo(c, c.name) + campHtml(c)) + (US_CAMPS.parks[id] === all ? sourceHtml({ checked: US_CAMPS.checked, sources: [{ title: US_CAMPS.source, url: US_CAMPS.url }] }) + `<p class="hint">${esc(t('campSource'))}</p>` : ''));
-  return `${html}</div>${g ? sourceHtml(g) : ''}${g?.access && !POIS[id].estimated ? `<p class="hint">${esc(t('olderData'))}</p>` : ''}`;
+  return `${html}</div>${g ? sourceHtml(g) : ''}${g?.access && !POIS[id].estimated && (!DATA.CHECKS.stops[id] || DATA.CHECKS.stops[id].open) ? `<p class="hint">${esc(t('olderData'))}</p>` : ''}`;
 }
 
 // ---------------------------------------------------------------- leaving the car outside a city
@@ -1106,17 +1106,23 @@ function passDeal() {
 // ===================================================================== how long to stay
 // Sources speak of half days (4 h), full days (8 h) and several days.
 function stayText({ min, max }) {
-  const unit = h => h >= 8 ? daysText(Math.round(h / 4) / 2) : h < 1 ? minutesText(Math.round(h * 60)) : hoursText(h);
+  const short = h => h < 1 || (h < 2 && h * 2 % 1 > 0); // 75 minutes, not 1.3 hours
+  const unit = h => h >= 8 ? daysText(Math.round(h / 4) / 2) : short(h) ? minutesText(Math.round(h * 60)) : hoursText(h);
   if (!max || max === min) return t(max ? 'stayAbout' : 'stayLeast', { h: unit(min) });
-  const same = (min >= 8) === (max >= 8) && (min < 1) === (max < 1);
+  const same = (min >= 8) === (max >= 8) && short(min) === short(max);
   if (!same) return t('stayRange', { a: unit(min), b: unit(max) });
-  const number = h => (h >= 8 ? Math.round(h / 4) / 2 : h < 1 ? Math.round(h * 60) : h).toLocaleString(state.lang, { maximumFractionDigits: 2 });
+  const number = h => (h >= 8 ? Math.round(h / 4) / 2 : short(h) ? Math.round(h * 60) : h).toLocaleString(state.lang, { maximumFractionDigits: 2 });
   return unit(max).replace(number(max), `${number(min)}–${number(max)}`);
 }
 function stayHtml(s, id) {
   if (!s) return '';
   const short = id && s.min > core.planStay(id) ? `<p class="hint">${esc(t('stayShort', { h: hoursText(core.planStay(id)) }))}</p>` : '';
-  return `<h3>${esc(t('stay'))}</h3><p><b>${esc(stayText(s))}</b>${s.note ? `<br>${esc(content(s.note))}` : ''}</p>${short}${unreadNote(s)}${sourceHtml({ checked: DATA.STAYS.checked, sources: [{ title: s.title, url: s.url }] })}`;
+  return `<h3>${esc(t('stay'))}</h3><p><b>${esc(s.url ? stayText(s) : t('guess', { x: stayText(s) }))}</b>${s.note ? `<br>${esc(content(s.note))}` : ''}</p>${short}${s.url ? unreadNote(s) + sourceHtml({ checked: s.checked || DATA.STAYS.checked, sources: [{ title: s.title, url: s.url }] }) : `<p class="hint">${esc(t('stayGuess'))}</p>`}`;
+}
+// What it takes to see everything listed for a city.
+function sightsTime(list) {
+  const h = list.reduce((s, a) => { const x = DATA.STAYS.sights[a.id]; return s + (x.min + (x.max || x.min)) / 2; }, 0);
+  return `<p class="hint">${esc(t('stayAll', { n: list.length, h: h >= 8 ? daysText(Math.round(h / 4) / 2) : hoursText(Math.round(h)) }))}</p>`;
 }
 
 // ===================================================================== weather
@@ -1207,7 +1213,8 @@ function poiCard(id) {
   let body = notice ? `<div class="cut"><h3>${esc(t('notice'))}</h3><p>${esc(content(notice.text))}</p>${sourceHtml(notice)}</div>` : '';
   body += `<p>${esc(content(p.summary))}</p>${stayHtml(DATA.STAYS.stops[id], id)}${sightsHtml(id)}${transitHtml(id)}${weatherHtml(id)}${passHtml(id)}${parkHtml(id)}`;
   body += `<h3>${esc(t('truth'))}</h3><p><b>${esc(content(noEmoji(p.truth.badge)))}</b><br>${esc(content(p.truth.fact))}</p>${p.estimated ? `<p class="hint">${esc(t('safetyGuessNote'))}</p>` : ''}`;
-  body += factsHtml(p) + licenceHtml(p);
+  const check = DATA.CHECKS.stops[id];
+  body += factsHtml(p) + (check ? sourceHtml({ checked: DATA.CHECKS.checked, sources: check.sources }) + (check.open ? `<p class="hint">${esc(t('cardOpen'))}</p>` : '') : '') + licenceHtml(p);
   if (micro) {
     body += `<div class="row-between"><h3>${esc(t('zonesTitle'))}</h3><button type="button" class="link" data-card="fly">${esc(t('viewZones'))}</button></div>
       <ul class="zones">${micro.zones.map(z => `<li class="t-${z.tier}"><div><span>${esc(content(z.name))}</span><span>${z.score} ${esc(z.grade)}</span></div>${esc(content(z.note))}<small>${zoneTip(z)}</small>${sourceHtml(z)}</li>`).join('')}</ul>
@@ -1231,10 +1238,10 @@ const FIRST_SIGHTS = 6;
 function sightsHtml(id) {
   const all = CITY_ATTRACTIONS[id] || [];
   if (!all.length) return '';
-  const row = a => `<li><button type="button" data-sight="${a.id}">${esc(sightName(a))}</button><small>${dots(a.kind && t(`kind_${a.kind}`), DATA.STAYS.sights[a.id] && stayText(DATA.STAYS.sights[a.id]), a.book === 'must' && t('bookMust'))}</small></li>`;
+  const row = a => `<li><button type="button" data-sight="${a.id}">${esc(sightName(a))}</button><small>${dots(a.kind && t(`kind_${a.kind}`), stayText(DATA.STAYS.sights[a.id]), a.book === 'must' && t('bookMust'))}</small></li>`;
   const rest = all.slice(FIRST_SIGHTS);
   return `<div class="row-between"><h3>${esc(t('attractions'))} ${all.length}</h3><button type="button" class="link" data-card="sights">${esc(t('showPlace'))}</button></div>
-    <ul class="links">${all.slice(0, FIRST_SIGHTS).map(row).join('')}</ul>${rest.length ? `<details data-section="sights"${openSections.has('sights') ? ' open' : ''}><summary>${esc(t('moreSights', { n: rest.length }))}</summary><ul class="links">${rest.map(row).join('')}</ul></details>` : ''}`;
+    ${sightsTime(all)}<ul class="links">${all.slice(0, FIRST_SIGHTS).map(row).join('')}</ul>${rest.length ? `<details data-section="sights"${openSections.has('sights') ? ' open' : ''}><summary>${esc(t('moreSights', { n: rest.length }))}</summary><ul class="links">${rest.map(row).join('')}</ul></details>` : ''}`;
 }
 // The Chinese part of a sight's name, or the name visitors with another language will find on signs.
 function sightName(a) {
@@ -1245,7 +1252,7 @@ const siteLink = url => url ? `<p><a href="${esc(url)}" target="_blank" rel="noo
 // Shorter entries: what is there, whether to book, and the official page for the hours of the day.
 function briefCard(a, city) {
   return cardHead(sightName(a), `<span>${esc(t('attractionIn', { city }))}</span><span>${esc(t(`kind_${a.kind}`))}</span>`) +
-    `<div class="body"><p>${esc(content(a.why))}</p>
+    `<div class="body"><p>${esc(content(a.why))}</p>${stayHtml(DATA.STAYS.sights[a.id])}
       ${a.book ? `<h3>${esc(t('booking'))}</h3><p>${esc(t({ must: 'bookMust', advised: 'bookAdvised', none: 'bookNone' }[a.book]))}</p>` : ''}
       ${a.note ? `<h3>${esc(t('beforeYouGo'))}</h3><p>${esc(content(a.note))}</p>` : ''}
       <p class="hint">${esc(t(a.sources ? 'briefChecked' : 'briefUnread'))}</p>${siteLink(a.url)}

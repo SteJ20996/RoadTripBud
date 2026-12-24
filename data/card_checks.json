@@ -1,0 +1,48 @@
+{
+ "checked": "2026-12-24",
+ "note": "原始卡片的核對結果。原始資料檔不改，建置時以 fix 取代。",
+ "stops": {
+  "mv": {
+   "fix": {
+    "summary": "納瓦霍部落公園西部史詩巨岩（每人每日 US$10、每車另收 US$15，不適用國家公園年卡）。",
+    "hours": "環線土路：3/8-4/30 最早 07:00；5-9 月 07:00-19:00；10/17 起 08:00-17:00（感恩節、聖誕、元旦閉園）",
+    "cutoff": "環線最後入場：10/17 起 14:30、3/8-4/30 與 10 月上旬 15:30、5-9 月 16:30。露營車、廂型露營車、機車與大型 SUV 禁入環線",
+    "reserve": "先到先入。官網一頁寫環線只開放導覽團，另一頁仍列自駕入場時間，出發前先致電確認"
+   },
+   "why": "summary: $8 per person -> $10 per person and day plus $15 per vehicle. cutoff: spring and early October limits and the ban on RVs, camper vans, motorcycles and large SUVs were missing. reserve: the park page says the loop is open to guided tours only (in a paragraph that still asks for masks, so perhaps old), the operators page still gives entry times and vehicle rules",
+   "open": "whether private cars may drive the loop",
+   "sources": [
+    {
+     "title": "Navajo Nation Parks: Monument Valley",
+     "url": "https://navajonationparks.org/tribal-parks/monument-valley/"
+    },
+    {
+     "title": "Navajo Nation Parks: Monument Valley tour operators, hours and vehicle rules",
+     "url": "https://navajonationparks.org/guided-tour-operators/monument-valley-tour-operators/"
+    }
+   ]
+  },
+  "fourcorners": {
+   "fix": {
+    "summary": "一腳踩四州（AZ/UT/CO/NM）的部落公園打卡點（2026 年起 US$10，舊價 $8；按人或按車收費說法不一，以收費亭為準）。",
+    "hours": "08:00 開門；閉園 5/23-8/14 20:00、5/1-5/22 與 8/15-9/30 19:00、3/28-4/30 18:00、10/1-3/27 17:00（重大節日休）"
+   },
+   "why": "summary: $8 per person -> $10. The operator announces higher fees at all locations from 2026-01-01; its entry-fee page still says $8. A Native tourism directory lists $10.00 per person, card only; a traveller reports $10 per vehicle. hours: the spring and autumn closing times were missing",
+   "open": "per person or per vehicle",
+   "sources": [
+    {
+     "title": "Navajo Nation Parks: fee increase on January 1, 2026",
+     "url": "https://navajonationparks.org/guided-tour-operators/monument-valley-tour-operators/"
+    },
+    {
+     "title": "Destination Native America: Four Corners Monument",
+     "url": "https://destinationnativeamerica.com/listings/four-corners-monument-navajo-tribal-park"
+    },
+    {
+     "title": "Navajo Nation Parks: Four Corners Monument",
+     "url": "https://navajonationparks.org/navajo-tribal-parks/four-corners-monument/"
+    }
+   ]
+  }
+ }
+}

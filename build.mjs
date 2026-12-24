@@ -30,11 +30,33 @@ for (const [o, key, from, to] of [
   o[key] = o[key].replace(from, to);
 }
 
+// The original cards came undated. Each was checked again: what was wrong is replaced here, never in the catalogue itself.
+const checks = JSON.parse(read('data/card_checks.json'));
+data.CHECKS = { checked: checks.checked, stops: {} };
+for (const [id, c] of Object.entries(checks.stops)) {
+  const p = data.POIS[id];
+  for (const [key, text] of Object.entries(c.fix || {})) {
+    const o = key in p.truth ? p.truth : p;
+    if (!(key in o) || o[key] === text) throw new Error(`card_checks.json: nothing to correct in ${id}.${key}`);
+    o[key] = text;
+  }
+  data.CHECKS.stops[id] = { ...(c.sources && { sources: c.sources }), ...(c.open && { open: true }) };
+}
+
 // Park guides and campgrounds. Stations with neither simply show no park section.
 data.GUIDES = JSON.parse(read('data/parks.json')).parks;
 data.PARK_ROADS = JSON.parse(read('data/park_roads.json'));
 data.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 data.STAYS = JSON.parse(read('data/stays.json'));
+// Every sight needs a time: from a page that says so (it has an address), or our estimate.
+for (const line of read('data/sight_times.txt').split('\n')) {
+  if (!line || line[0] === '#') continue;
+  const [stop, name, min, max, url, title, note] = line.split('|');
+  const a = data.CITY_ATTRACTIONS[stop]?.find(x => x.name === name);
+  if (!a) throw new Error(`sight_times.txt: no sight ${stop} ${name}`);
+  data.STAYS.sights[a.id] ||= { min: +min, ...(max && { max: +max }), ...(url && { url, title, checked: '2026-12-24' }), ...(note && { note }) };
+}
+for (const [stop, list] of Object.entries(data.CITY_ATTRACTIONS)) for (const a of list) if (!data.STAYS.sights[a.id]) throw new Error(`sight_times.txt: no time for ${stop} ${a.name}`);
 data.PASSES = JSON.parse(read('data/passes.json'));
 for (const [id, city] of Object.entries(JSON.parse(read('data/rv_cities.json')).cities)) {
   if (data.GUIDES[id]) throw new Error(`${id} has both a park guide and a city RV guide`);

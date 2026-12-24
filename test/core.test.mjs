@@ -577,3 +577,36 @@ test('city sights: near their city, described, credited and not listed twice', (
     assert.equal(new Set(names).size, names.length, `${id} lists a sight twice: ${names.filter((n, i) => names.indexOf(n) !== i)}`);
   }
 });
+
+test('every stop and every sight has a time to allow, and an estimate never claims a page', () => {
+  const T = JSON.parse(read('data/stays.json')), html = read('index.html');
+  for (const id of Object.keys(D.POIS)) {
+    const s = T.stops[id];
+    assert.ok(s?.min > 0 && (!s.max || s.max >= s.min), id);
+    assert.equal(s.basis === 'estimate', !s.url, `${id}: a page or an estimate, not both`);
+  }
+  const all = Object.fromEntries(Object.entries(JSON.parse(read('data/expansion_eu_ea.json')).cities).map(([id, c]) => [id, c.attractions || []]));
+  for (const [id, list] of [...Object.entries(D.CITY_ATTRACTIONS), ...Object.entries(SEE.cities)]) all[id] = [...(all[id] || []), ...list];
+  const seen = new Set();
+  for (const line of read('data/sight_times.txt').split('\n')) {
+    if (!line || line[0] === '#') continue;
+    const [stop, name, min, max, url, title] = line.split('|'), key = `${stop} ${name}`;
+    assert.ok(all[stop].some(a => a.name === name) && !seen.has(key), key);
+    seen.add(key);
+    assert.ok(+min > 0 && +min <= 24 && (!max || (+max >= +min && +max <= 24)), `${key} ${min} ${max}`);
+    assert.ok(url ? /^https?:/.test(url) && title : max, `${key}: an estimate is a range`);
+  }
+  assert.equal(seen.size + Object.keys(T.sights).length, Object.values(all).flat().length);
+  assert.ok(!/daintreemuseum/.test(html), 'that address belongs to a gambling site now');
+});
+
+test('corrections to the original cards name their pages and the reason', () => {
+  const C = JSON.parse(read('data/card_checks.json')), O = JSON.parse(read('data/sjrt01_full_geo_data.json')).POIS;
+  for (const [id, c] of Object.entries(C.stops)) {
+    assert.ok(O[id], id);
+    assert.ok(c.sources?.length || c.open, `${id}: a page, or why none was found`);
+    for (const s of c.sources || []) assert.ok(s.title && /^https?:/.test(s.url), id);
+    if (c.fix) assert.ok(c.why && c.sources?.length, `${id}: a correction needs a reason and a page`);
+  }
+  assert.ok(!/\$8\/人/.test(C.stops.fourcorners.fix.summary) && /\$10/.test(C.stops.fourcorners.fix.summary));
+});
