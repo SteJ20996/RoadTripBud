@@ -1,0 +1,1496 @@
+{
+ "note": "旅費估算用的數字。油價是每公升含稅零售價（當地貨幣）；perKm 是收費高速公路每公里的過路費，share 是主要公路中收費路段大約占的比例；passes 是通行證。basis、weak、unsure 是查證紀錄，建置時會去掉。",
+ "checked": "2026-12-24",
+ "scanAdult": 83.5,
+ "scanGroup": 167.5,
+ "fuel": {
+  "AE": {
+   "cur": "AED",
+   "petrol": 3.16,
+   "diesel": 4.24,
+   "asOf": "2026-12-01",
+   "raw": "Special 95 Dh3.16, Super 98 Dh3.28, E-Plus 91 Dh3.09, diesel Dh4.24 per litre",
+   "title": "UAE Fuel Price Committee, via Gulf News",
+   "url": "https://gulfnews.com/business/energy/uae-petrol-diesel-prices-for-december-2026-announced-1.500765579",
+   "unsure": "Regulated and reset monthly, new prices from 1 Jan 2027. Prices moved by 0.88 AED/l from November to December."
+  },
+  "AL": {
+   "cur": "ALL",
+   "petrol": 161,
+   "diesel": 181,
+   "asOf": "2026-12-15",
+   "raw": "Benzinë 161 lekë, naftë (gazoil) 181 lekë per litre, maximum retail price from 14:30 on 15 Dec 2026",
+   "title": "Vizion Plus quoting the Transparency Board (Bordi i Transparencës), 15 Dec 2026",
+   "url": "https://www.vizionplus.tv/bordi-publikon-cmimet-e-reja-te-karburanteve-me-sa-do-te-tregtohet-nafta-dhe-benzina/",
+   "unsure": "Maximum price, valid until the board meets again; no later decision was found up to 24 Dec. Some papers print 169 for petrol, which looks like a slip: 161 is given by the state news agency ATA and Vizion Plus and fits the step down from 163. The board has met every few days this month."
+  },
+  "AR": {
+   "cur": "ARS",
+   "petrol": 2119,
+   "diesel": 2255,
+   "asOf": "2026-12-18",
+   "raw": "YPF Ciudad de Buenos Aires, diciembre 2026: súper $2119, gasoil (grado 2) $2255, euro (grado 3) $2509 por litro",
+   "title": "Surtidores.com.ar, YPF prices in Buenos Aires city",
+   "url": "https://surtidores.com.ar/precios/",
+   "unsure": "Not a national average: the energy ministry's station data did not answer. YPF in Buenos Aires city is at the cheap end; Mendoza is 3 percent higher for petrol and 6 percent for diesel, and Shell and Axion charge more. IARAF confirms 2,119 for 14-18 Dec. Modern diesels may need grade 3 (2,509). Deferred fuel and CO2 tax increases are due on 1 Jan 2027 unless postponed again."
+  },
+  "AT": {
+   "cur": "EUR",
+   "petrol": 1.636,
+   "diesel": 1.893,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "AU": {
+   "cur": "AUD",
+   "petrol": 1.92,
+   "diesel": 2.39,
+   "asOf": "2026-12-16",
+   "raw": "Petrol $1.92, diesel $2.39 per litre, average of the 5 largest cities (ACCC report of 18 Dec 2026)",
+   "title": "Australian Government fuel statistics (ACCC data)",
+   "url": "https://fuelplan.gov.au/fuel-statistics",
+   "unsure": "Average of Sydney, Melbourne, Brisbane, Adelaide and Perth, not a true national average. FuelRadar, a private tracker, has 2.01 / 2.45 for all stations on 23 Dec, and remote roads cost much more. ACCC said on 23 Dec that petrol rose in most capitals. The ACCC and AIP sites refuse automated reading."
+  },
+  "BA": {
+   "cur": "BAM",
+   "petrol": 2.78,
+   "diesel": 3.39,
+   "asOf": "2026-12-24",
+   "raw": "Super 95 2,78 KM, dizel 3,39 KM per litre, average for Bosnia and Herzegovina, 24 Dec 2026",
+   "title": "cijenegoriva.ba, average of station prices",
+   "url": "https://www.cijenegoriva.ba/",
+   "unsure": "Private price portal; no official figure covers the whole country. It agrees with the Federation trade ministry's averages, which were 2.82 / 3.43 on 15 Dec and falling. Republika Srpska has no official average. Diesel ranges from about 3.19 (Sarajevo) to 3.59 (Neum)."
+  },
+  "BE": {
+   "cur": "EUR",
+   "petrol": 1.692,
+   "diesel": 1.981,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "BG": {
+   "cur": "EUR",
+   "petrol": 1.404,
+   "diesel": 1.668,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "BO": {
+   "cur": "BOB",
+   "diesel": 17.18,
+   "asOf": "2026-12-24",
+   "raw": "Precio Final Regulado del Diesel Oil: Bs 17,18 por litro desde el 24/12/2026",
+   "title": "Agencia Nacional de Hidrocarburos (ANH)",
+   "url": "https://www.anh.gob.bo/w2019/contenido.php?s=522",
+   "unsure": "Petrol is null: foreign plates pay a separate 'international' price and the newest one found is Bs 8.68/l, in force from 18 Aug 2026 (seen charged on 1 Sep by El Post), too old to use unseen. Locals pay Bs 6.96, still frozen in late December. Diesel: the regulated price has moved with the market since September and changes every week or two; no December text says whether foreign plates pay more than 17.18. The head of YPFB named 12 Jan 2027 as the date to free the petrol price, the ministry denies any date."
+  },
+  "BR": {
+   "cur": "BRL",
+   "petrol": 6.45,
+   "diesel": 7.05,
+   "asOf": "2026-12-19",
+   "raw": "Gasolina comum R$ 6,45, diesel S-10 R$ 7,05 por litro, média nacional, semana 13-19/12/2026",
+   "title": "ANP weekly price survey, via Times Brasil / Estadão",
+   "url": "https://timesbrasil.com.br/brasil/gasolina-recua-015-e-diesel-cai-084-gas-de-cozinha-encarece/",
+   "unsure": "ANP's own bulletin was not opened. Federal PIS/Cofins ends on 1 Jan 2027 and the new CBS is charged from 8 Jan; state ICMS rises on 1 Feb 2027 (petrol 1.57 to 1.64 BRL/l, diesel 1.17 to 1.30)."
+  },
+  "CA": {
+   "cur": "CAD",
+   "petrol": 1.55,
+   "diesel": null,
+   "regions": {
+    "NL": {
+     "petrol": 1.773,
+     "diesel": 2.494
+    },
+    "PE": {
+     "petrol": 1.678,
+     "diesel": 2.395
+    },
+    "NS": {
+     "petrol": 1.634,
+     "diesel": 2.434
+    },
+    "NB": {
+     "petrol": 1.638,
+     "diesel": 2.476
+    },
+    "QC": {
+     "petrol": 1.688,
+     "diesel": 2.71
+    },
+    "ON": {
+     "petrol": 1.559,
+     "diesel": 2.31
+    },
+    "MB": {
+     "petrol": 1.407,
+     "diesel": 2.39
+    },
+    "SK": {
+     "petrol": 1.396,
+     "diesel": 2.328
+    },
+    "AB": {
+     "petrol": 1.276,
+     "diesel": 2.137
+    },
+    "BC": {
+     "petrol": 1.851,
+     "diesel": 2.623
+    },
+    "YT": {
+     "petrol": 1.853,
+     "diesel": 2.575
+    },
+    "NT": {
+     "petrol": 1.73,
+     "diesel": 2.336
+    }
+   },
+   "asOf": "2026-11",
+   "title": "Statistics Canada, table 18-10-0001-01",
+   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000101"
+  },
+  "CH": {
+   "cur": "CHF",
+   "petrol": 1.76,
+   "diesel": 2.12,
+   "asOf": "2026-12-17",
+   "raw": "Bleifrei 95 1.76, Bleifrei 98 1.87, Diesel 2.12 CHF per litre, survey of 17 Dec 2026",
+   "title": "TCS (Touring Club Schweiz), Benzinpreis Schweiz",
+   "url": "https://www.tcs.ch/de/camping-reisen/reiseinformationen/wissenswertes/fahrkosten-gebuehren/benzinpreise-schweiz.php",
+   "unsure": "National average by the motoring club; down from 1.79 / 2.17 on 14 Dec. No tax change for 1 January 2027 was found."
+  },
+  "CL": {
+   "cur": "CLP",
+   "petrol": 1561,
+   "diesel": 1471,
+   "asOf": "2026-12-24",
+   "raw": "Promedio nacional: 93 $1.561, 95 $1.608, 97 $1.661, diésel $1.471 por litro (precios informados a la CNE)",
+   "title": "Gasmy, national average of station prices reported to the energy commission CNE",
+   "url": "https://gasmy.cl/bencineras/precios",
+   "unsure": "Petrol is 93 octane; 95 is 1,608. Gasmy is a private site that averages official CNE station reports. Another site quoting CNE for Santiago on 23 Dec (93: 1,507, diesel: 1,458) is close to gasmy's Santiago figures. Prices are reset every Thursday; the 24 Dec change (93 +7.1, diesel -32.9 CLP) may not yet show at every station."
+  },
+  "CN": {
+   "cur": "CNY",
+   "petrol": 7.84,
+   "diesel": 7.46,
+   "asOf": "2026-12-25",
+   "raw": "全国平均: 92号汽油 7.84元/升 after the cut of 24 Dec 2026 24:00 (-0.22); 0号柴油 7.69 before the cut - 0.23 = 7.46元/升",
+   "title": "17173 news, 24 Dec 2026 (national average after the cut); size of the cut from NDRC notice of 24 Dec 2026",
+   "url": "https://news.17173.com/content/12242026/153244005.shtml",
+   "weak": true,
+   "unsure": "Petrol = 92 octane, diesel = No. 0. China publishes provincial caps, not an official per-litre national average. The averages come from media; another outlet's pre-cut average (8.00 / 7.66, Sina 23 Dec) would give 7.78 / 7.43. The diesel average is our subtraction (price before the cut minus the official 0.23 cut). Provincial caps after the cut bracket the figure (Shanghai 7.76, Sichuan 7.89), so the level is sound to about 0.1. Official notice: https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261224_1410806.html . Hainan petrol is far dearer than elsewhere. Next adjustment falls in January 2027."
+  },
+  "CZ": {
+   "cur": "CZK",
+   "petrol": 37.36,
+   "diesel": 38.97,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "raw": "1.527 / 1.593 EUR"
+  },
+  "DE": {
+   "cur": "EUR",
+   "petrol": 1.904,
+   "diesel": 2.078,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "DK": {
+   "cur": "DKK",
+   "petrol": 15.37,
+   "diesel": 14.35,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "raw": "2.056 / 1.92 EUR"
+  },
+  "EC": {
+   "cur": "USD",
+   "petrol": 0.814,
+   "diesel": 0.798,
+   "asOf": "2026-12-12",
+   "raw": "Extra y Ecopaís USD 3,08 (ARCH: 3,081), diésel premium USD 3,02 (ARCH: 3,019) por galón, 12/12/2026 al 11/01/2027",
+   "title": "Hydrocarbons regulator ARCH, via El Comercio",
+   "url": "https://www.elcomercio.com/actualidad/negocios/precio-de-los-combustibles-en-ecuador-baja-desde-el-12-de-diciembre/",
+   "unsure": "Petrol is Extra/Ecopaís (about 85 octane). Súper is not price-controlled and costs far more (about USD 4.70 per gallon suggested). Regulated prices change on the 12th of each month, next on 12 Jan 2027."
+  },
+  "EE": {
+   "cur": "EUR",
+   "petrol": 1.633,
+   "diesel": 1.822,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "EG": {
+   "cur": "EGP",
+   "petrol": 24.5,
+   "diesel": 22.5,
+   "asOf": "2026-12-10",
+   "raw": "92 octane EGP 24.50, 95 octane EGP 26.50, 80 octane EGP 22.75, diesel EGP 22.50 per litre",
+   "title": "Automatic Fuel Pricing Committee, via Egypt Oil & Gas",
+   "url": "https://egyptoil-gas.com/news/egypt-raises-fuel-prices-as-oil-currency-pressures-mount/",
+   "unsure": "Petrol is 92 octane; 95 is 26.50. Regulated price, raised on 10 Dec 2026. Next committee meeting is due around the end of March 2027."
+  },
+  "ES": {
+   "cur": "EUR",
+   "petrol": 1.428,
+   "diesel": 1.606,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "FI": {
+   "cur": "EUR",
+   "petrol": 2.073,
+   "diesel": 2.447,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "FR": {
+   "cur": "EUR",
+   "petrol": 1.934,
+   "diesel": 1.892,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "GB": {
+   "cur": "GBP",
+   "petrol": 1.483,
+   "diesel": 1.817,
+   "asOf": "2026-12-21",
+   "title": "GOV.UK, Weekly road fuel prices",
+   "url": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices"
+  },
+  "GR": {
+   "cur": "EUR",
+   "petrol": 1.882,
+   "diesel": 1.798,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "HK": {
+   "cur": "HKD",
+   "petrol": 34.72,
+   "diesel": 36.68,
+   "asOf": "2026-12-24",
+   "raw": "Standard petrol HK$34.72/L at all five companies; diesel HK$36.68/L at Esso, PetroChina, Shell, Sinopec, HK$36.83 at Caltex (updated 09:25, 24 Dec 2026)",
+   "title": "Consumer Council (Hong Kong), Oil Price Watch",
+   "url": "https://oil-price.consumer.org.hk/en/",
+   "unsure": "List (pump) prices incl. duty. Walk-in discounts are large: net petrol HK$22.72 (Esso) to 33.82 (Caltex), net diesel HK$23.68 (Esso) to 34.83, so many drivers pay clearly less. Diesel page: https://oil-price.consumer.org.hk/en/diesel"
+  },
+  "HR": {
+   "cur": "EUR",
+   "petrol": 1.615,
+   "diesel": 1.825,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "HU": {
+   "cur": "HUF",
+   "petrol": 577.0,
+   "diesel": 656.5,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "raw": "1.574 / 1.791 EUR"
+  },
+  "ID": {
+   "cur": "IDR",
+   "petrol": 15950,
+   "diesel": 23700,
+   "asOf": "2026-12-22",
+   "raw": "Pertamax (RON 92) Rp15.950, Dexlite (CN 51) Rp23.700, Pertamina Dex Rp25.200, Pertalite Rp10.000, Solar subsidi Rp6.800 per litre, DKI Jakarta",
+   "title": "CNBC Indonesia, Pertamina prices of 22 Dec 2026",
+   "url": "https://www.cnbcindonesia.com/news/20261222081626-4-796198/resmi-harga-bbm-di-spbu-pertamina-bp-shell-berlaku-22-desember-2026",
+   "unsure": "Non-subsidised grades, which anyone can buy; press reports give the same prices for Bali and Nusa Tenggara. Several Sumatran provinces charge Rp16,300 for Pertamax. Subsidised Pertalite (Rp10,000) and Solar (Rp6,800) need a QR code registered to the car by its owner, so a rental car may or may not be able to use them; no rule specific to foreigners was found. Two outlets print older diesel prices (22,500 / 23,950). Pertamina reviews prices monthly: next review on 1 January 2027, and the guarantee on subsidised prices ends 31 Dec 2026."
+  },
+  "IE": {
+   "cur": "EUR",
+   "petrol": 1.689,
+   "diesel": 1.867,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "IN": {
+   "cur": "INR",
+   "petrol": 102.12,
+   "diesel": 95.2,
+   "asOf": "2026-12-24",
+   "raw": "New Delhi: petrol Rs 102.12, diesel Rs 95.20 per litre",
+   "title": "Goodreturns, daily state-wise prices of the oil companies",
+   "url": "https://www.goodreturns.in/petrol-price.html",
+   "unsure": "Delhi price, not a national average; state tax makes petrol up to 14 percent dearer elsewhere, see regions. Diesel is on the site's diesel-price page. Other news sites give the same metro prices for 22 Dec. Prices have hardly changed since May 2026."
+  },
+  "IS": {
+   "cur": "ISK",
+   "petrol": 256.5,
+   "diesel": 320.1,
+   "asOf": "2026-12-24",
+   "raw": "95 octane 256.5 kr, diesel 320.1 kr per litre: mean of 243 stations, 24 Dec 2026 (median 261.1 / 322.6)",
+   "title": "Gasvaktin, open station price data for all Icelandic chains (our mean)",
+   "url": "https://github.com/gasvaktin/gasvaktin",
+   "unsure": "List prices without loyalty discounts, computed by us from the published station file. Falling: the same mean was 267.1 / 325.0 on 7 Dec, which agrees with the TCS figure of that day. Range from 215 / 284 (Costco, members only) to 263.4 / 327.5. IMPORTANT: since 1 Jan 2026 Iceland charges a separate distance fee instead of most fuel tax, 6.95 kr/km for vehicles up to 3.5 t, which is not in the pump price. The 2027 budget bill would raise it to 8.05 kr/km and the carbon tax by 5.2% from 1 January 2027 (quoted from search results of the travel industry federation SAF's comment); we could not confirm that the bill was passed."
+  },
+  "IT": {
+   "cur": "EUR",
+   "petrol": 1.868,
+   "diesel": 2.132,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "JO": {
+   "cur": "JOD",
+   "petrol": 1.03,
+   "diesel": 0.9,
+   "asOf": "2026-12-01",
+   "raw": "Unleaded 90: 1030, unleaded 95: 1325, diesel: 900 fils per litre",
+   "title": "Ministry of Energy and Mineral Resources, retail prices from 1 Dec 2026",
+   "url": "https://www.memr.gov.jo/EBV4.0/Root_Storage/AR/EB_List_Page/p1-12-2026.pdf",
+   "unsure": "Petrol is 90 octane, the ordinary grade; 95 is 1.325. Regulated and reset monthly, new prices from 1 Jan 2027."
+  },
+  "JP": {
+   "cur": "JPY",
+   "petrol": 175.0,
+   "diesel": 164.6,
+   "asOf": "2026-12-21",
+   "raw": "レギュラー175.0円, 軽油164.6円 per litre, tax included, survey of Monday 21 Dec 2026",
+   "title": "燃料価格.com, quoting the weekly retail survey of the Agency for Natural Resources and Energy (METI)",
+   "url": "https://nenryo-kakaku.com/",
+   "unsure": "METI's own page refuses automated reading, so this is quoted second-hand; a second republisher (https://pps-net.org/oilstand) gives the same 175.0 / 164.6. The subsidy aims at about 175 yen for regular; press reports say the government will keep that level from January into spring 2027."
+  },
+  "KH": {
+   "cur": "KHR",
+   "petrol": 3900,
+   "diesel": 4300,
+   "asOf": "2026-12-21",
+   "raw": "Regular petrol (Gasoline 92) 3,900 riel, diesel 4,300 riel per litre, from 13:00 on 21 Dec 2026 to 1 Jan 2027",
+   "title": "DAP News quoting the Ministry of Commerce, 21 Dec 2026",
+   "url": "https://dap-news.com/national/2026/12/21/656076/",
+   "unsure": "Ministry-set price, reported alike by DAP News, Oknha News and Cambodia Dispatch; the end date comes from the latter two and the ministry notice itself was not read. A new price period starts on 1 January 2027. Commercial trackers show about 5,000-5,100 riel for petrol, which does not match the ministry price (possibly a premium grade)."
+  },
+  "KR": {
+   "cur": "KRW",
+   "petrol": 1833.5,
+   "diesel": 1824.2,
+   "asOf": "2026-12-17",
+   "raw": "휘발유 1,833.5원, 경유 1,824.2원 per litre, national station average, week of 13-17 Dec 2026",
+   "title": "SBS Biz quoting Opinet (Korea National Oil Corporation), 19 Dec 2026",
+   "url": "https://biz.sbs.co.kr/amp/article/20000353857",
+   "unsure": "Prices are falling; a search result quoted a daily average of 1,808.76 / 1,800.99 for 23 Dec (article not verified). Regional petrol spread is small: Daegu 1,803.8 to Jeju 1,877.4. The government's 1,724 / 1,713 won is the cap on what refiners charge, not the pump price; it is frozen until about 7 Jan 2027. The fuel tax cut runs to 31 Jan 2027."
+  },
+  "KZ": {
+   "cur": "KZT",
+   "petrol": 316,
+   "diesel": 357,
+   "asOf": "2026-11-30",
+   "raw": "Ноябрь 2026, в среднем по стране: АИ-92 255, АИ-95 316, дизтопливо летнее 357, дизтопливо зимнее 600 тенге за литр",
+   "title": "Bureau of National Statistics, via Reuters / The Moscow Times",
+   "url": "https://ru.themoscowtimes.com/2026/12/09/roznichnye-ceny-na-motornoe-toplivo-v-kazahstane-vyrosli-na-2-v-noya-okt-byuro-a813947",
+   "unsure": "November average. Petrol is 95 octane; 92 is 255. Diesel is the summer grade; winter diesel, needed in the cold months, averages 600. A dearer price for foreign plates was planned in 2024; whether it applies now could not be confirmed. Extra excise is cut from 1 Jan 2027."
+  },
+  "LA": {
+   "cur": "LAK",
+   "petrol": 29560,
+   "diesel": 29520,
+   "asOf": "2026-12-13",
+   "raw": "Vientiane Capital: Regular 29,560 KIP, Gasoline 95 34,340 KIP, Diesel 29,520 KIP per litre (homepage dated 13/12/2026; same prices in the table of 26/11/2026)",
+   "title": "Lao State Fuel Enterprise, price board for Vientiane Capital",
+   "url": "https://www.laostatefuel.com/en",
+   "weak": true,
+   "unsure": "Read only through search results, because the site shows a verification page to automated readers. The prices date from 26 Nov 2026 and may have changed since 13 Dec. No ministry notice from December was found. Vientiane price; the state sets prices by province and remote provinces pay more. Gasoline 95 is about 16% dearer than regular."
+  },
+  "LI": {
+   "cur": "CHF",
+   "petrol": 1.76,
+   "diesel": 2.12,
+   "asOf": "2026-12-17",
+   "raw": "Copied from Switzerland: Bleifrei 95 1.76, Diesel 2.12 CHF per litre",
+   "title": "TCS (Touring Club Schweiz), Swiss average used for Liechtenstein",
+   "url": "https://www.tcs.ch/de/camping-reisen/reiseinformationen/wissenswertes/fahrkosten-gebuehren/benzinpreise-schweiz.php",
+   "weak": true,
+   "unsure": "No December 2026 figure for Liechtenstein was found, so this is the Swiss average. Liechtenstein uses the franc and shares the Swiss customs and fuel tax area."
+  },
+  "LT": {
+   "cur": "EUR",
+   "petrol": 1.65,
+   "diesel": 2.037,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "LU": {
+   "cur": "EUR",
+   "petrol": 1.558,
+   "diesel": 1.745,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "LV": {
+   "cur": "EUR",
+   "petrol": 1.644,
+   "diesel": 1.824,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "MA": {
+   "cur": "MAD",
+   "petrol": 14.1,
+   "diesel": 14.98,
+   "asOf": "2026-12-16",
+   "raw": "Essence environ 14,10 DH, gasoil environ 14,98 DH le litre (prix indicatifs) après la baisse de 52 centimes du 16/12/2026",
+   "title": "Finances News Hebdo",
+   "url": "https://fnh.ma/articles/prix-des-carburants-baisse-de-52-centimes",
+   "weak": true,
+   "unsure": "Prices are free, no official average exists; these are the newspaper's approximate figures. Another outlet puts diesel at 15.20 to 15.50 after the same cut. Afriquia in Casablanca on 1 Dec: petrol 14.09, diesel 15.20. Prices are usually revised around the 1st and 16th, so a change around 1 Jan 2027 is likely."
+  },
+  "ME": {
+   "cur": "EUR",
+   "petrol": 1.62,
+   "diesel": 1.7,
+   "asOf": "2026-12-22",
+   "raw": "Eurosuper 95 1,62 €, Eurosuper 98 1,66 €, eurodizel 1,70 € per litre, maximum retail price 22-28 Dec 2026",
+   "title": "Investitor.me quoting the Ministry of Energy and Mining, 21 Dec 2026",
+   "url": "https://investitor.me/2026/12/21/dizel-od-ponoci-ponovo-jeftiniji-cijene-benzina-ostaju-iste/",
+   "unsure": "Same price nationwide, reset every Tuesday (next 29 Dec). The government has cut excise for short periods through 2026; no decision for January 2027 was found, so the price may move when a cut lapses."
+  },
+  "MK": {
+   "cur": "MKD",
+   "petrol": 84.0,
+   "diesel": 86.0,
+   "asOf": "2026-12-22",
+   "raw": "Еуросупер БС-95 84,00 денари, Еуросупер БС-98 86,00, Еуродизел БС 86,00 денари per litre, from 22 Dec 2026",
+   "title": "Nafta.hr quoting the Energy Regulatory Commission (RKE)",
+   "url": "https://nafta.hr/sr/severna-makedonija-evrodizel-jeftiniji-2-centa-benzin-isti/",
+   "unsure": "Regulated maximum price, the same nationwide; one source dates it 21 Dec, the local papers 22 Dec. The temporary excise cut (1 denar on petrol, 2 on diesel) was extended only to 28 Dec 2026; no decision for January 2027 was found."
+  },
+  "MO": {
+   "cur": "MOP",
+   "raw": "No figure newer than July 2026 found. Last seen: average unleaded MOP 15.7-16.7/L, late July 2026 (Macau Daily Times)",
+   "title": "DSEDT station price list (only the 29 Dec 2025 edition is served)",
+   "url": "https://www.dsedt.gov.mo/public/data/oil/price/attach/3249c89ed6dae566cbffb16bcd5382d9277be566/tc/gasoline_pricelist.pdf",
+   "weak": true,
+   "unsure": "Null on purpose: the official station price list still served to us is dated 29 Dec 2025 (unleaded 13.98-15.07, diesel 15.40-16.60), and the newest press figure is from late July 2026, before the autumn price moves. The Consumer Council's fuel price app has current prices, which we could not read."
+  },
+  "MX": {
+   "cur": "MXN",
+   "petrol": 23.733,
+   "diesel": 26.991,
+   "asOf": "2026-12-22",
+   "raw": "Regular $23.733, Premium $28.641, diésel $26.991 por litro, promedio nacional",
+   "title": "PETROIntelligence national averages, via Ámbito México",
+   "url": "https://www.ambito.com/mexico/economia/cambia-el-precio-la-gasolina-magna-premium-y-diesel-hoy-22-diciembre-2026-checa-todos-los-valores-actualizados-n6358556",
+   "unsure": "The consumer agency Profeco gave almost the same on 18 Dec (23.70 / 26.97). IEPS fuel tax rises on 1 Jan 2027 by about 0.26 MXN/l (regular) and 0.28 (diesel); voluntary caps of 24 and 27 MXN/l may absorb part of it."
+  },
+  "MY": {
+   "cur": "MYR",
+   "petrol": 3.37,
+   "diesel": 4.22,
+   "asOf": "2026-12-24",
+   "raw": "RON95 tanpa subsidi RM3.37, RON97 RM3.70, diesel tanpa subsidi RM4.22 per litre, 24-30 Dec 2026; BUDI95 (citizens) RM1.99, BUDI Diesel RM2.10",
+   "title": "Ministry of Finance Malaysia, press release 23 Dec 2026",
+   "url": "https://www.mof.gov.my/portal/ms/berita/siaran-media/harga-runcit-petrol-dan-diesel-tanpa-subsidi-kekal-kerajaan-madani-terus-komited-ringankan-beban-rakyat",
+   "unsure": "The price shown is what a foreigner pays in a Malaysian-registered (rental) car: unsubsidised RON95. The RM1.99 BUDI95 price needs a Malaysian MyKad. A foreign-registered car (e.g. from Singapore or Thailand) may not buy RON95 at all, enforced against drivers since 1 April 2026, and must take RON97 at RM3.70. In Sabah, Sarawak and Labuan, December press reports still list diesel at RM2.15; whether a non-citizen gets that price is unclear. Prices change every Thursday, next on 31 Dec 2026."
+  },
+  "NL": {
+   "cur": "EUR",
+   "petrol": 2.088,
+   "diesel": 2.049,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "NO": {
+   "cur": "NOK",
+   "petrol": 23.4,
+   "diesel": 26.46,
+   "asOf": "2026-11-30",
+   "raw": "Bensin, blyfri 95 oktan 23,40; avgiftspliktig diesel 26,46 kr per liter, monthly average November 2026",
+   "title": "Statistics Norway (SSB), table 09654",
+   "url": "https://www.ssb.no/statbank/table/09654",
+   "unsure": "Official monthly average; December was not out yet. December is probably lower: DrivstoffAppen said on 17 Dec that petrol was about 2.75 and diesel about 1.65 kr below the previous three months' average. TCS shows about 25.2 / 25.9 kr on 7 Dec (converted from francs), so sources differ by 1-2 kr. Prices swing by weekday. TAX CHANGE on 1 January 2027: road-use duty drops to 3.37 kr (petrol) and 0.84 kr (diesel) while the CO2 tax rises; all told about 0.9 kr less for diesel and about 0.25 kr more for petrol incl. VAT (our sum from the published rates)."
+  },
+  "NZ": {
+   "cur": "NZD",
+   "petrol": 2.916,
+   "diesel": 2.721,
+   "asOf": "2026-12-11",
+   "raw": "Week ending 11 Dec 2026: regular 91 291.6 c/l, 95 306.7 c/l, diesel 272.1 c/l (adjusted retail price); posted price 295.0 / 314.4 / 272.5 c/l",
+   "title": "MBIE weekly fuel price monitoring (provisional)",
+   "url": "https://www.mbie.govt.nz/assets/Data-Files/Energy/Weekly-fuel-price-monitoring/weekly-table.csv",
+   "unsure": "The figure includes typical discounts; the posted pump price is about 3 cents higher for 91. Diesel vehicles also pay road user charges, 76 NZD per 1,000 km for light vehicles (0.076 NZD/km), which are not in the pump price. The fuel tax rise planned for 1 Jan 2027 was cancelled."
+  },
+  "PE": {
+   "cur": "PEN",
+   "petrol": 5.04,
+   "diesel": 5.82,
+   "asOf": "2026-12-24",
+   "raw": "Lima, promedio: gasolina regular S/19.09, premium S/20.49, diésel S/22.03 por galón (US gallon)",
+   "title": "Quipuy, Lima averages from Osinergmin Facilito data",
+   "url": "https://quipuy.pe/combustibles",
+   "weak": true,
+   "unsure": "Lima only, no national average found; prices outside Lima can be quite different. Small private site using the regulator's data. Infobae's Facilito range for Lima on 24 Dec fits: regular 17.49-20.50, diesel 19.89-26.99 PEN per gallon. The regulator's current diesel price band ends on 31 Dec 2026."
+  },
+  "PH": {
+   "cur": "PHP",
+   "petrol": 67.4,
+   "diesel": 79.5,
+   "asOf": "2026-12-21",
+   "raw": "Metro Manila, week of 15-21 Dec 2026: RON 95 common price P67.40 (range 63.83-77.00), diesel P79.50 (range 75.20-81.80) per litre",
+   "title": "Expressway.PH, republishing the Department of Energy's NCR price monitoring",
+   "url": "https://www.expressway.ph/fuel-prices/manila",
+   "weak": true,
+   "unsure": "Metro Manila, not a national average (the DOE publishes none that we found). Second-hand; the last official table we read ourselves is for 1-7 Dec (RON 95 common price 65.10, range 59.10-79.50; diesel 82.40, range 75.70-85.90), which fits once the later changes are applied. A further cut on 22 Dec (petrol about -0.40, diesel about -3.30) is not included. Prices vary a lot between brands."
+  },
+  "PL": {
+   "cur": "PLN",
+   "petrol": 5.81,
+   "diesel": 6.719,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "raw": "1.311 / 1.516 EUR"
+  },
+  "PT": {
+   "cur": "EUR",
+   "petrol": 1.832,
+   "diesel": 1.906,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "QA": {
+   "cur": "QAR",
+   "petrol": 2.05,
+   "diesel": 2.05,
+   "asOf": "2026-12-01",
+   "raw": "Premium 91 QAR 2.05, Super 95 QAR 2.10, diesel QAR 2.05 per litre",
+   "title": "QatarEnergy December 2026 prices, via Qatar News Agency",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-11/30/qatarenergy-sets-fuel-prices-for-december-2026",
+   "unsure": "Petrol is 91 octane; 95 is 2.10. Regulated and reset monthly, new prices from 1 Jan 2027."
+  },
+  "RO": {
+   "cur": "RON",
+   "petrol": 8.944,
+   "diesel": 10.16,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "raw": "1.672 / 1.9 EUR"
+  },
+  "RS": {
+   "cur": "RSD",
+   "petrol": 190,
+   "diesel": 227,
+   "asOf": "2026-12-18",
+   "raw": "Evropremijum BMB 95 190 dinara, evrodizel 227 dinara per litre, maximum price from 15:00 on 18 Dec to 25 Dec 2026",
+   "title": "Srpske.rs quoting the Ministry of Internal and Foreign Trade, 18 Dec 2026",
+   "url": "https://srpske.rs/vesti/ekonomija/2026/12/18/gorivo-do-25-decembra-benzin-190-dizel-227-dinara",
+   "unsure": "Regulated maximum, reset every Friday; new prices are due on 25 Dec at 15:00. LIKELY TO CHANGE around 1 January 2027: the 25% excise cut runs to 27 Dec and the price cap itself to 31 Dec 2026, and no extension had been announced by 24 Dec."
+  },
+  "RU": {
+   "cur": "RUB",
+   "petrol": 78.93,
+   "diesel": 89.86,
+   "asOf": "2026-12-21",
+   "raw": "АИ-95 78,93, АИ-92 72,55, дизтопливо 89,86 рубля за литр, средняя по России",
+   "title": "Rosstat, release of 23 Dec 2026, via Reuters / The Moscow Times",
+   "url": "https://ru.themoscowtimes.com/2026/12/23/rost-roznichnyh-cen-na-benzin-v-rf-zamedlilsya-do-0-4-za-15-21-dek-rosstat-a814910",
+   "unsure": "Petrol is 95 octane; 92 is 72.55. Fuel excise rises on 1 Jan 2027; Reuters puts the whole tax effect at about 3.6 RUB/l on petrol and 3.4 on diesel, probably passed on gradually."
+  },
+  "SA": {
+   "cur": "SAR",
+   "petrol": 2.18,
+   "diesel": 1.79,
+   "asOf": "2026-12-11",
+   "raw": "Gasoline 91 SAR 2.18, 95 SAR 2.33, 98 SAR 3.89, diesel SAR 1.79 per litre, December 2026",
+   "title": "Aramco retail fuels",
+   "url": "https://www.aramco.com/en/what-we-do/energy-products/retail-fuels",
+   "unsure": "Petrol is 91 octane; 95 is 2.33. Aramco reviews the diesel price once a year on 1 January (1.66 to 1.79 in 2026), and nothing is announced yet for 2027. Petrol is updated around the 11th of each month."
+  },
+  "SE": {
+   "cur": "SEK",
+   "petrol": 18.2,
+   "diesel": 22.42,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "raw": "1.622 / 1.998 EUR"
+  },
+  "SG": {
+   "cur": "SGD",
+   "petrol": 3.56,
+   "diesel": 4.01,
+   "asOf": "2026-12-24",
+   "raw": "95-octane S$3.56/L at Esso, Shell, SPC, Caltex, Sinopec; diesel S$4.04, 3.99, 4.00, 4.04, 3.98 (simple mean 4.01)",
+   "title": "Motorist.sg petrol price comparison",
+   "url": "https://www.motorist.sg/petrol-prices",
+   "unsure": "Posted prices before discounts (card discounts are commonly large). Motorist.sg shows no date; https://numbers.sg/prices/petrol/ read the brands' own pages on 24 Dec 2026 and gives the same 3.56 for Shell, Caltex and SPC. No official average exists; the diesel figure is our mean of five brands."
+  },
+  "SI": {
+   "cur": "EUR",
+   "petrol": 1.465,
+   "diesel": 1.683,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "SK": {
+   "cur": "EUR",
+   "petrol": 1.543,
+   "diesel": 1.718,
+   "asOf": "2026-12-21",
+   "title": "European Commission, Weekly Oil Bulletin",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "TH": {
+   "cur": "THB",
+   "petrol": 38.19,
+   "diesel": 38.64,
+   "asOf": "2026-12-25",
+   "raw": "แก๊สโซฮอล์ 95 38.19 บาท, ดีเซล (B7) 38.64 บาท, E20 29.60 บาท, เบนซิน 47.68 บาท per litre at PTT and Bangchak; last change 12 Dec, held for 25 Dec 2026",
+   "title": "PPTV HD36, pump prices of PTT and Bangchak for 25 Dec 2026",
+   "url": "https://www.pptvhd36.com/wealth/economic/289289",
+   "unsure": "Petrol = gasohol 95 (E10), the ordinary rental-car grade. Prices are for the Bangkok area before a small local tax; prices elsewhere can differ slightly. E20 is much cheaper (29.60) because of a tax cut that runs to 27 Jan 2027."
+  },
+  "TR": {
+   "cur": "TRY",
+   "petrol": 78.4,
+   "diesel": 90.3,
+   "asOf": "2026-12-24",
+   "raw": "Ankara: benzin 78,40 TL, motorin 90,30 TL; İstanbul Avrupa 77,40 / 89,20; İzmir 78,70 / 90,60 TL per litre",
+   "title": "GZT, pump prices of 24 Dec 2026",
+   "url": "https://www.gzt.com/ekonomi/benzine-zam-geldi-mi-son-dakika-lpgye-ve-motorine-zam-var-mi-24-aralik-2026-istanbul-ankara-izmir-benzin-fiyatlari-4292553",
+   "unsure": "Ankara is used because no national average is published; it lies between Istanbul and Izmir. Several papers give the same figures. Petrol rose 2.30-2.40 TRY on 24 Dec and diesel 3.20 on 22 Dec. Fuel tax is normally indexed in January; economists quoted in the press expect more than 2 TRY/l extra, but no decision is published."
+  },
+  "TW": {
+   "cur": "TWD",
+   "petrol": 32.7,
+   "diesel": 29.9,
+   "asOf": "2026-12-21",
+   "raw": "95無鉛 32.7元, 92無鉛 31.2元, 98無鉛 34.7元, 超級柴油 29.9元 per litre, valid 21-27 Dec 2026",
+   "title": "Central News Agency quoting CPC Corporation, 19 Dec 2026",
+   "url": "https://cna.com.tw/news/afe/202612190152.aspx",
+   "unsure": "CPC reference price, held down by CPC absorbing part of the cost; unchanged for 14 weeks. The fuel excise cut runs to 31 Mar 2027 (Executive Yuan), so no tax change on 1 January 2027."
+  },
+  "TZ": {
+   "cur": "TZS",
+   "petrol": 3608,
+   "diesel": 3926,
+   "asOf": "2026-12-02",
+   "raw": "EWURA cap, Dar es Salaam: petrol Sh3,608, diesel Sh3,926 per litre",
+   "title": "EWURA December 2026 cap prices, via The Chanzo",
+   "url": "https://thechanzo.com/2026/12/02/petrol-and-diesel-prices-fall-in-december-as-kerosene-rises/",
+   "unsure": "Maximum prices for Dar es Salaam, not a national average; towns inland are up to 6 percent higher. No figure for Arusha was found. The next caps are expected in the first week of January 2027."
+  },
+  "US": {
+   "cur": "USD",
+   "petrol": 0.877,
+   "diesel": 1.265,
+   "asOf": "2026-12-21",
+   "raw": "EIA week of 2026-12-21, USD per US gallon, regular / on-highway diesel: US 3.32 / 4.79; New England 3.33 / 5.40; Central Atlantic 3.52 / 5.47; Lower Atlantic 3.12 / 4.72; Midwest 3.03 / 4.60; Gulf Coast 2.92 / 4.44; Rocky Mountain 2.98 / 4.70; West Coast less California 3.81 / 5.15; California 4.99 / 6.29. AAA 2026-12-24: Alaska 3.8862 / 5.3859; Hawaii 5.5145 / 7.1669. Converted at 3.78541 l per gallon",
+   "title": "EIA Gasoline and Diesel Fuel Update, week of 21 Dec 2026, republished by US Gas Gauge (Alaska, Hawaii: AAA)",
+   "url": "https://usgasgauge.com/gas-prices/regions",
+   "unsure": "eia.gov refuses automated reading, so the EIA figures come from US Gas Gauge, which republishes them rounded to the cent. Checks: its week-on-week changes fit the 14 Dec EIA table printed by Blue Book Services and FleetOwner (US 3.393 / 5.015); AAA on 24 Dec has US 3.354 / 4.988 and California 5.157 / 6.781, so AAA diesel runs 4 to 8 percent above EIA. Alaska and Hawaii are AAA state averages of 24 Dec, not the EIA week. EIA's West Coast less California also contains Alaska and Hawaii. About eight states change fuel tax on 1 Jan 2027 (Michigan +1.8 cents per gallon, New Jersey -1.0).",
+   "regions": {
+    "New England": {
+     "petrol": 0.88,
+     "diesel": 1.427
+    },
+    "Central Atlantic": {
+     "petrol": 0.93,
+     "diesel": 1.445
+    },
+    "Lower Atlantic": {
+     "petrol": 0.824,
+     "diesel": 1.247
+    },
+    "Midwest": {
+     "petrol": 0.8,
+     "diesel": 1.215
+    },
+    "Gulf Coast": {
+     "petrol": 0.771,
+     "diesel": 1.173
+    },
+    "Rocky Mountain": {
+     "petrol": 0.787,
+     "diesel": 1.242
+    },
+    "West Coast less California": {
+     "petrol": 1.006,
+     "diesel": 1.36
+    },
+    "California": {
+     "petrol": 1.318,
+     "diesel": 1.662
+    },
+    "Alaska": {
+     "petrol": 1.027,
+     "diesel": 1.423
+    },
+    "Hawaii": {
+     "petrol": 1.457,
+     "diesel": 1.893
+    }
+   }
+  },
+  "VN": {
+   "cur": "VND",
+   "petrol": 18631,
+   "diesel": 22357,
+   "asOf": "2026-12-24",
+   "raw": "Xăng E10 RON95-III 18.631 đồng/lít, E5 RON92 17.903, dầu diesel 0.05S 22.357 đồng/lít, ceiling from 15:00 on 24 Dec 2026",
+   "title": "Người Đưa Tin quoting the Ministry of Industry and Trade / Ministry of Finance price notice of 24 Dec 2026",
+   "url": "https://www.nguoiduatin.vn/gia-xang-dau-dieu-chinh-tu-15h-hom-nay-24-12-204261224155234112.htm",
+   "unsure": "Regulated ceiling; remote areas can be somewhat higher. LIKELY TO RISE on 1 January 2027: the Ministry of Finance has proposed bringing back 10% VAT on fuel, which it estimates at about +1,900 dong for petrol and +2,400 dong for diesel; still a proposal on 24 Dec. The zero environmental tax is proposed to stay until 31 Mar 2027. Next price notice expected 31 Dec 2026."
+  },
+  "XK": {
+   "cur": "EUR",
+   "petrol": 1.36,
+   "diesel": 1.56,
+   "asOf": "2026-12-24",
+   "raw": "Benzinë 1.36 €, naftë 1.56 € per litre, maximum price for 24 Dec 2026",
+   "title": "Dukagjini quoting the Ministry of Industry, Entrepreneurship, Trade and Innovation, 24 Dec 2026",
+   "url": "https://www.dukagjini.com/en/2026/12/diesel-rises-cent/",
+   "unsure": "Maximum price, reset almost daily; within 1.33-1.36 (petrol) and 1.52-1.56 (diesel) since 16 Dec."
+  },
+  "ZA": {
+   "cur": "ZAR",
+   "petrol": 26.72,
+   "diesel": 30.66,
+   "asOf": "2026-12-02",
+   "raw": "Inland: 95 R26.72, 93 R26.35, diesel 0.005% R30.66 (wholesale) per litre; coast: 95 R25.85, 93 R25.56, diesel 0.005% R29.89",
+   "title": "Official December prices (DMPR), via Stuff South Africa",
+   "url": "https://stuff.co.za/2026/12/01/december-fuel-prices-massive-r3-l-petrol-price-cut/",
+   "unsure": "Petrol is the regulated inland pump price. Diesel has no regulated pump price: the figure is wholesale, so stations usually charge somewhat more. New prices apply from 6 Jan 2027: the temporary levy relief ends (petrol +1.00, diesel +1.50 ZAR/l), yet the forecast of 18 Dec is still a net fall to about 26.44 for 95 inland and 29.13 for diesel."
+  }
+ },
+ "tolls": {
+  "AE": {
+   "unknown": true
+  },
+  "AL": {
+   "unknown": true
+  },
+  "AR": {
+   "cur": "ARS",
+   "perKm": 30,
+   "share": 0.2,
+   "rv": 2.0,
+   "basis": "La Plata-Mar del Plata (Autovia 2) 370 km = 2 x 8,600 = 17,200 ARS since 9 Oct 2026 = 46/km. Rosario-Cordoba 410 km = 2 plazas x 1,500 = 3,000 ARS (national tariff of Feb 2026) = 7/km. Together 20,200/780 = 26, raised to 30 because Zarate, Colonia Elia and Yerua on routes 12/14 went up to 5,867 ARS with TelePASE and 11,734 without on 11 Dec 2026. Share: own estimate; about 9,000 km of national roads are or will be toll concessions, of a national network of roughly 40,000 km.",
+   "title": "Infozona: Ruta 2 tolls, Oct-Nov 2026",
+   "url": "https://www.infozona.com.ar/peajes-ruta-2-costa-atlantica-noviembre-2026/",
+   "year": 2026,
+   "weak": true,
+   "unsure": "Very rough: 7 to 50 ARS/km depending on the road, and prices rise several times a year. No current plaza list for Buenos Aires-Rosario-Cordoba found. Without TelePASE some national plazas cost double. rv 2.0: vehicles over 2.30 m high or with dual wheels pay double at national plazas (1,500 / 3,000).",
+   "wide": true
+  },
+  "AT": {
+   "cur": "EUR",
+   "passes": [
+    {
+     "days": 1,
+     "price": 9.8
+    },
+    {
+     "days": 10,
+     "price": 13
+    }
+   ]
+  },
+  "AU": {
+   "unknown": true
+  },
+  "BA": {
+   "cur": "BAM",
+   "perKm": 0.12,
+   "share": 0.25,
+   "rv": 2.5,
+   "basis": "share 0.25 is an estimate for whole drives, not from a source; researched share of the motorways alone: 0.8. Federation, from 1 Nov 2026: Sarajevo sjever-Zenica sjever 8.00 / 60.8 km = 0.13; Sarajevo zapad-Bradina 4.00 / roughly 25 km. Republika Srpska: Banja Luka-Doboj 7.00 / ~72 km = 0.10; Banja Luka-Gradiska 3.50 / ~34 km = 0.10. Sum 22.50 / 192 km = 0.12. Share: stretches with a published toll make up roughly 0.8 of the about 283 km of motorway. rv = 2.0 in the Federation (class II) and 3.0 in Republika Srpska (class III), weighted by these tolls 2.5.",
+   "title": "Zenicablog, new A1 toll list from 1 Nov 2026",
+   "url": "https://www.zenicablog.com/od-1-novembra-skuplja-cestarina-na-a1-ovo-su-nove-cijene/",
+   "year": 2026,
+   "weak": true,
+   "unsure": "The Republika Srpska tolls rest on a 2019 price list that 2026 guides still repeat; one guide gives 4 BAM for Banja Luka-Gradiska. The country has only about 283 km of motorway: most intercity driving is on free main roads, so do not apply the share to whole routes.",
+   "wide": true
+  },
+  "BE": {
+   "planned": "2027-05-01"
+  },
+  "BG": {
+   "cur": "EUR",
+   "passes": [
+    {
+     "days": 1,
+     "price": 5.3
+    },
+    {
+     "days": 7,
+     "price": 10
+    },
+    {
+     "days": 30,
+     "price": 19.9
+    }
+   ]
+  },
+  "BO": {
+   "cur": "BOB",
+   "perKm": 0.06,
+   "share": 0.9,
+   "rv": 1.0,
+   "basis": "Vias Bolivia tariff: 2.00 BOB for 26 km of new dual carriageway and 1.00 for 26 km of old road = 3.00/52 km = 0.058/km. La Paz-Oruro about 228 km = 17 BOB = 0.075/km (press, undated). Share: own estimate; 169 toll stations across the main national network.",
+   "title": "Vias Bolivia: toll tariff Suticollo (PDF)",
+   "url": "https://www.viasbolivia.gob.bo/wp-content/uploads/2016/10/NuevaTarifaSUTICOLLO.pdf",
+   "year": 2026,
+   "weak": true,
+   "unsure": "Old tariff sheet (2016); base rates unchanged since 1992 according to Correo del Sur, 18 Nov 2026, and under review for 2027. The 17 BOB for La Paz-Oruro was contested when introduced and is charged in one direction only. rv 1.0: C-1 includes minibuses and small buses; C-2 pays double. Amounts are tiny either way.",
+   "wide": true
+  },
+  "BR": {
+   "cur": "BRL",
+   "perKm": 0.12,
+   "share": 0.28,
+   "basis": "Via Dutra Sao Paulo-Rio about 402 km, from 1 Sept 2026: Aruja 4.60 + Guararema 4.60 + Jacarei 8.20 + Moreira Cesar 17.10 + Itatiaia 14.70 = 49.20 BRL = 0.122/km in either direction. Fernao Dias Sao Paulo-Belo Horizonte 562 km = 8 x 3.70 = 29.60 BRL = 0.053/km. Sao Paulo state motorways cost more (single plazas 14.50-20.40). 0.12 is the Dutra level, between the two. Share: 27.7% of the 114,900 km of main paved roads surveyed by CNT in 2026 are under concession (31,800 km).",
+   "title": "Motiva RioSP: Via Dutra tolls from 1 Sept 2026",
+   "url": "https://rodovias.motiva.com.br/riosp/noticias/2026/agosto/pedagios-da-via-dutra-e-da-rio-santos-terao-novos-valores-a-part/",
+   "year": 2026,
+   "weak": true,
+   "unsure": "Range 0.05-0.25 BRL/km; the two federal routes alone average 0.08, state roads in Sao Paulo pull it up (no km-based check made there). Dutra length from general knowledge. Share counts concession roads, a few of which have no toll plaza yet. rv null: the toll goes by axles and dual wheels, so 1.0 with single rear wheels and probably 2.0 with dual rear wheels; no source read for motorhomes.",
+   "wide": true
+  },
+  "CA": {
+   "unknown": true
+  },
+  "CH": {
+   "cur": "CHF",
+   "passes": [
+    {
+     "days": 365,
+     "price": 40
+    }
+   ]
+  },
+  "CL": {
+   "cur": "CLP",
+   "perKm": 37,
+   "share": 0.6,
+   "rv": 1.8,
+   "basis": "Santiago-La Serena about 470 km = 18,100 CLP (38.5/km); Santiago-Temuco about 677 km = 24,600 CLP (36.3/km), El Mostrador 7 Sept 2026; together 42,700/1,147 = 37.2. Official 2026 table for Ruta 5 Talca-Chillan: car 3,300 per main plaza, motorhome (casas rodantes, category 4) 5,900 = 1.79x. Share: own estimate; Ruta 5 from Caldera to Pargua is mostly tolled, the far north, the far south and side roads are mostly free.",
+   "title": "Ministry of Public Works: Ruta 5 Talca-Chillan report May 2026 (tariff table)",
+   "url": "https://concesiones.mop.gob.cl/uploads/sites/4/2026/07/Informe-Ejecutivo_Ruta-5_TalcaChillan-mayo2026.pdf",
+   "year": 2026,
+   "unsure": "Route totals taken from a search extract of El Mostrador (https://www.elmostrador.cl/datos-utiles/2026/09/07/fiestas-patrias-2026-cuanto-cuestan-los-peajes-desde-santiago-por-la-ruta-5-norte-y-sur/), distances not sourced. Tariffs rise every January (3,100 to 3,300 last time); 2027 not published yet. La Tercera says a motorhome pays like a car unless it is a double-axle model, against the official table. Share not sourced.",
+   "wide": true
+  },
+  "CN": {
+   "cur": "CNY",
+   "perKm": 0.5,
+   "share": 0.8,
+   "rv": 2.0,
+   "basis": "share 0.8 is an estimate for whole drives, not from a source; researched share of the motorways alone: 0.9. Official Guangdong tariff: 0.45 CNY/km on four-lane, 0.60 on six-lane and wider motorways. Shenzhen-Shantou G15 286.6 km = 128.95 CNY; Guangzhou-Shenzhen 122.8 km = 73.70 CNY; together 202.65/409.4 = 0.495. Other provinces: Zhejiang 0.40-0.45/km plus 5 CNY per trip, Jiangsu 0.55 on new six-lane roads. Share: 161,220 of 169,100 km of expressway were tolled in the 2021 national bulletin (last one found) = 0.95; an intercity drive also has some free road at both ends, so 0.9 (own estimate).",
+   "title": "Shenzhen government: motorway toll standards (Guangdong)",
+   "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglsfbz/content/post_9464574.html",
+   "year": 2026,
+   "unsure": "No national rate; each province sets its own, typically 0.40-0.60 CNY/km. The Guangdong page is dated Dec 2021 but still the tariff in use; Zhejiang and Jiangsu figures come from search extracts. rv 2.0 is for 6 m and longer (class 3 in Guangdong); a motorhome under 6 m with up to 9 seats pays the car toll (1.0). Cars with up to 7 seats are free on Spring Festival, Qingming, Labour Day and National Day holidays; ETC gives 5% off.",
+   "wide": true
+  },
+  "CZ": {
+   "cur": "CZK",
+   "passes": [
+    {
+     "days": 1,
+     "price": 230
+    },
+    {
+     "days": 10,
+     "price": 300
+    },
+    {
+     "days": 30,
+     "price": 480
+    }
+   ]
+  },
+  "EC": {
+   "unknown": true,
+   "unsure": "perKm null on purpose: tolled length found is about 1,000 km (606 km Guayas concessions, 392 km Panavial) against a state network of about 10,000 km (borderline, the full toll list was not found). On the tolled roads themselves: about 0.02 USD/km. Aloag-Santo Domingo is not charged since 9 Dec 2026. rv null: buses and 2-axle trucks pay double (2.00), cars, SUVs and pickups 1.00; motorhomes are not named. A trailer axle adds 0.50. Share not sourced.",
+   "title": "Panavial: tariffs",
+   "url": "https://www.panavial.com/tarifas/"
+  },
+  "EG": {
+   "unknown": true
+  },
+  "ES": {
+   "unknown": true,
+   "unsure": "2027 tolls rise on 1 Jan by up to about 4.6%, not officially confirmed when checked (AP-9 Ferrol-Tui would be 29.35). Prices per km differ widely: AP-9 0.13, AP-66 0.21, AP-6 0.23; the AP-68 stretch in Alava dropped to about 0.06. State-rescued motorways are free from 00:00 to 06:00. rv 1.0 assumes single rear wheels (AP-9 rule: vehicles without twin wheels are light); twin rear wheels pay the heavy class.",
+   "title": "Diario de Leon / Europa Press, autopistas mas caras 2026",
+   "url": "https://www.diariodeleon.es/leon/260730/2092778/leon-peajes-ap-66-autopistas-caras-espana-ap-71-sale-ese-grupo-horario-nocturno.html"
+  },
+  "FR": {
+   "cur": "EUR",
+   "perKm": 0.117,
+   "share": 0.78,
+   "rv": 2.3,
+   "basis": "2026 tolls: Paris (Fleury)-Lyon (Villefranche) A6 41.30 / ~380 km; Paris-Bordeaux A10 60.90 / ~520 km; Lyon-Marseille/Aix A7 28.10 / ~235 km; Lyon-Spanish border A7/A9 55.50 / ~430 km; Bordeaux-Toulouse A62 22.90 / ~215 km. Sum 208.70 EUR / 1,780 km = 0.117. Distances measured by route planner. Share: 9,211 km of concession motorway out of 11,751 km (transport ministry statistics) = 0.78. rv = classe 3 / classe 1 over these routes = 2.28.",
+   "title": "VINCI Autoroutes, tarifs des principales liaisons 2026",
+   "url": "https://www.vinci-autoroutes.com/static/b9b8279934080436ee3bba255c7835e2/vinci_autoroutes-tarifs-principales-liaisons-2026.pdf",
+   "year": 2026,
+   "unsure": "2027 tolls apply from 1 Feb 2027; the ministry expects about +2.5% on average, not yet decreed. The Paris-Lyon figure is the APRR grid as quoted by badge-autoroute.com. rv 2.3 is for a vehicle 3 m or higher (classe 3); a motorhome under 3 m is classe 2 and pays about 1.55 times."
+  },
+  "GB": {
+   "unknown": true
+  },
+  "GR": {
+   "cur": "EUR",
+   "perKm": 0.075,
+   "share": 0.9,
+   "rv": 2.5,
+   "basis": "Tolls from 1 Jan 2027: Athens-Thessaloniki 38.25 / ~465 km; Elefsina-Patra 14.40 / ~180 km; Korinthos-Kalamata 12.35 / ~152 km; Antirrio-Ioannina 15.75 / ~196 km: these four 80.75 / 993 km = 0.081. Egnatia Igoumenitsa-Kipoi 30.45 / ~665 km = 0.046. All five 111.20 / 1,658 km = 0.067. 0.075 is chosen between the two because most trips use the first four. Share: the concession motorways add up to roughly 0.9 of a network of about 2,528 km. rv = category 3 / category 2 (Rio 7.10/2.80, Elaiona 10.20/4.00).",
+   "title": "ERT News, toll list 2027",
+   "url": "https://www.ertnews.gr/eidiseis/ellada/ayksanontai-oi-times-sta-diodia-to-2027-analytika-i-lista-pou-tha-isxysei/",
+   "year": 2027,
+   "unsure": "0.075 is an editorial midpoint, not a straight average: use about 0.08 in the south and on Athens-Thessaloniki, 0.046 on the Egnatia. One outlet prints 37.10 for Athens-Thessaloniki; the gap equals the 1.15 station at Malgara, probably left out. The Rio-Antirrio bridge is extra. Any vehicle over 2.20 m is category 3, so campervans pay it too.",
+   "wide": true
+  },
+  "HK": {
+   "unknown": true
+  },
+  "HR": {
+   "cur": "EUR",
+   "perKm": 0.07,
+   "share": 0.93,
+   "rv": 1.55,
+   "basis": "HAC price list: Zagreb-Split 26.40 / ~379 km = 0.070; Zagreb-Karamatici (towards Dubrovnik) 33.70 / ~483 km = 0.070; Zagreb-Lipovac 18.60 / ~272 km = 0.068. Share: about 1,290 km tolled of about 1,360 km; only the city bypasses (Zagreb, Split, Rijeka) are free. rv = skupina II / I: Zagreb-Split 41.40/26.40 = 1.57, Zagreb-Lipovac 28.20/18.60 = 1.52.",
+   "title": "HAC, cjenik A1",
+   "url": "https://www.hac.hr/hr/cestarina/cjenik/a1",
+   "year": 2026,
+   "unsure": "The list on the operator's site is dated 1 Jan 2023 and is still the one shown. HAC said the Crolibertas system due on 1 March 2027 brings no price rise, but its 2027 tariffs and discounts were not published. The network lengths behind the share come from secondary sources."
+  },
+  "HU": {
+   "cur": "HUF",
+   "passes": [
+    {
+     "days": 1,
+     "price": 5630
+    },
+    {
+     "days": 10,
+     "price": 6990
+    },
+    {
+     "days": 30,
+     "price": 11320
+    }
+   ]
+  },
+  "ID": {
+   "unknown": true,
+   "unsure": "perKm null on purpose: toll roads are about 3,128 km against 47,603 km of untolled national roads (6%), so a national average would mislead. Java is the exception: its long routes run mostly on toll roads. On the tolled roads themselves: about 1250 IDR/km. Older sections are cheaper, new ones up to about 2,000/km. Section lengths partly from Wikipedia, the last 40 km before Palembang estimated. Ferry Merak-Bakauheni not included. rv 1.0: group I also holds small buses and light trucks (from general knowledge, not checked). Holiday discounts of 20-30% on some dates. Share not sourced.",
+   "title": "detikOto quoting BPJT: tolls Jakarta to Semarang, Surabaya, Palembang",
+   "url": "https://oto.detik.com/berita/d-8394947/daftar-tarif-tol-buat-mudik-dari-jakarta-ke-semarang-surabaya-dan-palembang"
+  },
+  "IE": {
+   "cur": "EUR",
+   "perKm": 0.063,
+   "share": 0.21,
+   "rv": 1.0,
+   "basis": "Tolls from 1 Jan 2027 (TII table), with TII scheme lengths: M4 3.70 / 40 km, M7/M8 Portlaoise 2.40 / 40, M8 Fermoy 2.40 / 18, M6 2.40 / 56, M1 2.40 / 53, M3 two plazas 3.60 / 60. Sum 16.90 / 267 km = 0.063. Whole trips: Dublin-Cork 4.80 / 251 km, Dublin-Galway 6.10 / 209 km. Share: 267 km of about 1,300 km of motorway and dual carriageway (TII) = 0.2.",
+   "title": "TII, toll rates from 1 January 2027",
+   "url": "https://www.tii.ie/en/news/tii-news/toll-rates-from-1st-january-2027",
+   "year": 2027,
+   "unsure": "Tolls are flat per plaza, so per-km figures are only a rough guide; adding plazas is more exact. The M50 around Dublin is not included: 4.00 per pass for an unregistered car in 2027 (2.70 with a tag, 3.30 with a video account). rv 1.0 follows motorhome guides that say campers pay the car rate; no official class text was found, and some sources say larger ones pay more."
+  },
+  "IN": {
+   "cur": "INR",
+   "perKm": 1.6,
+   "share": 0.45,
+   "basis": "Mixed value. New expressways: Mumbai-Nagpur (Samruddhi) 701 km = 1,717 INR = 2.45/km; Delhi-Meerut 82 km = 175 = 2.13/km; Mumbai-Pune 94.5 km = 320 = 3.39/km. Ordinary national highways: Delhi-Jaipur about 280 km = 250-300 and Delhi-Chandigarh about 250 km = 300-370, i.e. 1.0-1.4/km. Most tolled km are ordinary highways, hence 1.6. Share: own estimate; 1,209 fee plazas on a national highway network of roughly 146,000 km.",
+   "title": "Curly Tales: Samruddhi Mahamarg revised toll rates",
+   "url": "https://curlytales.com/samruddhi-mahamarg-toll-now-starts-at-km-revised-rates-now-effective-till",
+   "year": 2026,
+   "weak": true,
+   "unsure": "The blend is an editorial judgement: 1.2 fits national highways, 2.5 fits expressways. Highway examples come from TollGuru. rv null: a motorhome may count as car/van or as light commercial vehicle (LCV pays about 1.6x); no rule found. Paying without a valid FASTag costs more. The annual pass (3,075 INR, 200 crossings) is for Indian private vehicles. Share not sourced.",
+   "wide": true
+  },
+  "IS": {
+   "cur": "ISK",
+   "passes": [
+    {
+     "days": 1,
+     "price": 1770
+    }
+   ]
+  },
+  "IT": {
+   "cur": "EUR",
+   "perKm": 0.088,
+   "share": 0.87,
+   "rv": 1.02,
+   "basis": "Official Autostrade per l'Italia tariff from 1 Jan 2026 incl. 22% VAT: 0.07869 EUR/km on flat land, 0.09315 in mountains. Real 2026 tolls (Altroconsumo): Milano-Venezia Mestre 22.30 / 272 km, Firenze-Roma 20.00 / 254, Napoli-Bari 21.60 / 260, Pescara-Roma 21.40 / 208, Bologna-Ancona 15.70 / 199, Bologna-Firenze 8.90 / 97, Torino-Novara 11.50 / 83. Sum 121.40 / 1,373 km = 0.088. Share: about 6,070 km tolled (AISCAT: its 5,100 km are 84%) of about 7,000 km = 0.87; toll-free are mainly the state-run southern motorways such as A2 Salerno-Reggio. rv = classe B 0.08054 / classe A 0.07869.",
+   "title": "Autostrade per l'Italia, come si calcola il pedaggio",
+   "url": "https://www.autostrade.it/en/il-pedaggio/come-si-calcola-il-pedaggio",
+   "year": 2026,
+   "unsure": "Any 2027 increase is normally decreed in the last days of December and was not published when checked. Turin-Milan (about 0.14/km) and A24/A25 (about 0.10) are dearer than the average. rv holds for two axles; a third axle pays class 3 (about 1.35)."
+  },
+  "JO": {
+   "unknown": true
+  },
+  "JP": {
+   "cur": "JPY",
+   "perKm": 22.7,
+   "share": 0.8,
+   "fixed": 165,
+   "rv": 1.0,
+   "basis": "NEXCO route search, ordinary car, normal fare, 25 Dec 2026: Tokyo-Nagoya 314.6 km = 7,320; Tokyo-Suita (Osaka) 468.5 km = 10,840; Dazaifu-Kagoshima 266.1 km = 6,110. Less the fixed 165 JPY: 22.7, 22.8 and 22.3 per km. Tariff (MLIT): (150 JPY + 24.6 JPY/km) x 1.10 tax, 25% off the km from 100 to 200 and 30% off beyond 200. Short trips cost more per km (Sapporo-Asahikawa 133.2 km = 3,800, 27.3/km), very long ones less (Kawaguchi-Aomori 679.5 km = 14,100, 20.5/km). Share = tolled part of expressway km, own estimate; 12,396 km of trunk expressway were open at the end of March 2026 (MLIT), roughly 10,000 km of it run by the toll companies, the rest free.",
+   "title": "MLIT Road Data Book 2024: expressway toll structure; amounts from NEXCO East route search (driveplaza.com)",
+   "url": "https://www.mlit.go.jp/road/toukei_chousa/road_db/pdf/2024/6-1-8.pdf",
+   "year": 2026,
+   "unsure": "ETC holiday discount: about 30% off for ordinary and kei cars on Saturdays, Sundays and holidays on rural sections, not in the Tokyo/Osaka zones and not on peak dates and long weekends (26 Dec 2026-11 Jan 2027, for example). ETC only, so not counted. From 4 Feb 2027 the night discount changes and ETC cars get a larger long-distance reduction. City expressways are separate: Shuto Expressway 32.472 JPY/km since 1 Oct 2026, cap 2,130. rv 1.0 rests on camper owners' sites (campers on 8-number plates normally pay as ordinary cars); if classed as medium vehicle it is 1.2 (Tokyo-Nagoya 8,750)."
+  },
+  "KH": {
+   "unknown": true,
+   "unsure": "perKm null on purpose: fewer than about 15% of main-road km cost a car anything, so an average would mislead. On the tolled roads themselves: about 0.08 USD/km. Only one route exists, so no second route to compare. No official tariff page could be read. rv null: type B (small buses, trucks 2-8 t) pays 0.12 = 1.5x, but the class of a motorhome is not stated. The Bavet motorway is not open yet.",
+   "title": "TollGuru: Cambodia toll roads",
+   "url": "https://tollguru.com/cambodia-toll"
+  },
+  "KR": {
+   "cur": "KRW",
+   "perKm": 44.3,
+   "share": 0.95,
+   "fixed": 900,
+   "rv": 1.0,
+   "basis": "Korea Expressway Corporation tariff, closed system: base charge 900 KRW + 44.3 KRW/km, unchanged since 2015 (Newsis, 10 July 2026, quoting the KRIHS institute). Computed: 100 km = 5,330; 325 km = 15,298; 400 km = 18,620. Share = tolled part of expressway km, own estimate; nearly all expressways are tolled.",
+   "title": "Newsis: expressway tolls unchanged since 2015",
+   "url": "https://www.newsis.com/view/NISX20260710_0003703992",
+   "year": 2026,
+   "unsure": "Worked out from the tariff, not from a published route price: ex.co.kr could not be reached. Private motorways, city sections and roads with more or fewer than four lanes differ. rv: class 1 also covers small vans; class 2 would be only 2% dearer (45.2/km, secondary source). Free on the Seollal and Chuseok holidays."
+  },
+  "KZ": {
+   "unknown": true,
+   "unsure": "perKm null on purpose: fewer than about 15% of main-road km cost a car anything (borderline: about 14% by own estimate), so an average would mislead. On the tolled roads themselves: about 2.4 KZT/km. Rates are fixed in units of the MRP, which rises from 4,325 to 4,693 KZT in 2027: about 2.6/km afterwards, 2.25 in advance, if the shares stay the same. Almaty ring road (BAKAD) is separate: 657 KZT per hour from 1 Jan 2027, half price if paid within 7 working days. rv null: buses and trucks pay from 8.3/km by seats or load, and on category II-III roads too; class of a motorhome not found. Network length not sourced.",
+   "title": "Lada.kz: new toll roads and rates (transport ministry)",
+   "url": "https://www.lada.kz/kazakhstan-news/156788-novye-platnye-dorogi-poiaviatsia-v-kazakhstane-nazvany-napravleniia-i-tarify.html"
+  },
+  "LA": {
+   "unknown": true,
+   "unsure": "perKm null on purpose: fewer than about 15% of main-road km cost a car anything, so an average would mislead. On the tolled roads themselves: about 1454 LAK/km. Only one route exists. The tariff is set in USD, the kip price follows the operator's exchange rate. rv null: by seats a motorhome pays as a car (1.0), by weight as a truck of 2-5 t it pays 0.13 USD/km (1.9x); not stated which applies.",
+   "title": "Laotian Times: new toll rates Vientiane-Vang Vieng (tariff board as picture)",
+   "url": "https://laotiantimes.com/2026/01/02/updated-toll-charges-begin-on-vientiane-vang-vieng-expressway/"
+  },
+  "MA": {
+   "cur": "MAD",
+   "perKm": 0.38,
+   "share": 0.7,
+   "rv": 1.65,
+   "basis": "share 0.7 is an estimate for whole drives, not from a source; researched share of the motorways alone: 0.95. ADM's current table: Nouaceur (Casablanca)-Amskroud (Agadir) 167 / ~415 km; Casablanca-Rabat 25 / ~65 km; Kenitra-Tanger Med port 89 / ~230 km; Fes-Oujda 106 / ~310 km. Sum 387 / 1,020 km = 0.38. Casablanca-Marrakech 83 / ~205 km = 0.40. Share: the whole ADM network of about 1,800 km is tolled apart from city sections; estimated 0.95. rv = classe 2 / classe 1 over the four routes = 1.67 (1.44 Casablanca-Rabat, 1.49 to Marrakech).",
+   "title": "Autoroutes du Maroc, grille tarifaire",
+   "url": "https://www.adm.co.ma/fr/grille-tarifaire-sur-le-reseau",
+   "year": 2026,
+   "unsure": "Many sites still quote the older grid (Casablanca-Rabat 23), also in a 2024 PDF on ADM's own site; one article dates the rise to 1 April 2026. Expressways (voies express), a further 2,200 km or so, are a separate network and not in the share.",
+   "wide": true
+  },
+  "MK": {
+   "cur": "MKD",
+   "perKm": 2.5,
+   "share": 0.85,
+   "rv": 2.8,
+   "basis": "Booth prices 2026: Skopje-Gevgelija 40+80+60+80+100 = 360 / ~137 km = 2.6; Skopje-Gostivar 40+40+30+30 = 140 / ~64 km = 2.2; Miladinovci-Stip 120 / ~50 km = 2.4. Sum 620 / 251 km = 2.5. Check: Tabanovce-Gevgelija 380 / 170 km = 2.2. Share: nearly all of the about 317 km of motorway has booths, estimated 0.85. rv = category III / I-B on the same roads (1,600 / 580).",
+   "title": "Faktor.mk, holiday travel costs, 7 Dec 2026",
+   "url": "https://faktor.mk/so-avtomobil-za-praznicite-kolku-kje-ve-chinat-gorivoto-patarinite-i-parkingot-do-solun-belgrad-sofija-i-ohrid",
+   "year": 2026,
+   "unsure": "The Faktor article adds both Sopot and Otovica (80 each) and gets 440 for Skopje-Gevgelija; other 2026 guides count one of them and give 360, used here. No official price table could be read. The Miladinovci-Stip toll and all category III tolls come from commercial guides; ADAC confirms that a motorhome over 1.30 m at the front axle is category III. The Kicevo-Ohrid stretch is not a motorway yet. The share is an estimate.",
+   "wide": true
+  },
+  "MO": {
+   "unknown": true
+  },
+  "MX": {
+   "cur": "MXN",
+   "perKm": 2.25,
+   "share": 0.85,
+   "basis": "CAPUFE tariff since 30 Nov 2026. Mexico City-Acapulco 159 + 683 = 842 MXN over 80.3 + 271.5 = 351.8 km = 2.39/km (842 also in N+ news). Mexico City-Veracruz 235 + 96 + 181 + 44 + 288 = 844 MXN over 397.8 km = 2.12/km. Together 1,686/749.6 = 2.25. Share = tolled part of motorway km, own estimate: long-distance motorways are nearly all toll roads (11,382 km), free ones are mostly bypasses and city sections.",
+   "title": "CAPUFE: tariffs in force 2026 (PDF)",
+   "url": "https://pot.capufe.mx/gobmx/transparencia/Doc/TransparenciaF/Tarifas/Vigentes/2026/Tarifas-vigentes-2026.pdf",
+   "year": 2026,
+   "unsure": "Wide spread: about 1.6/km on Mexico City-Irapuato, about 3.6/km on Durango-Mazatlan (836 MXN). Lengths of the two routes from Wikipedia after the ministry's traffic data; those of the two outliers are approximate. Share is not sourced; counted over all federal roads it would be 0.22 (11,382 of 51,311 km, Proyectos Mexico 2025). rv null: a 2-axle truck (C2) pays 1.8x on Cuernavaca-Acapulco (1,221) and 2.0x on Mexico-Cuernavaca (322); whether a motorhome with single rear wheels passes as auto was not found."
+  },
+  "MY": {
+   "cur": "MYR",
+   "perKm": 0.1115,
+   "share": 0.6,
+   "rv": 1.0,
+   "basis": "PLUS tariff 11.15 sen/km since 1 Feb 2020, fixed until the concession ends in 2058 (paultan.org; same figure in a Ministry of Finance notice). Published route prices: Damansara-Juru 35.26, Jalan Duta-Juru 35.50, Sungai Besi-Skudai 33.21 MYR (at 0.1115/km that is 316-318 km and 298 km). Share: own estimate; peninsular motorways nearly all tolled, Pan Borneo Highway in Sabah and Sarawak free.",
+   "title": "Paul Tan: PLUS toll rates cut 18%, no change until 2058",
+   "url": "https://paultan.org/2020/01/31/toll-fares-on-plus-highways-reduced-by-18-from-feb-1-no-change-in-rates-until-concession-ends-in-2058",
+   "year": 2026,
+   "unsure": "Other concessions (Karak, East Coast, city roads) charge a fixed price per plaza, often more per km. rv 1.0 holds for 4 wheels; with 5 or 6 wheels (dual rear) a motorhome is class 2, whose PLUS rate per km was not found. Share not sourced.",
+   "wide": true
+  },
+  "NO": {
+   "unknown": true
+  },
+  "NZ": {
+   "unknown": true,
+   "cur": "NZD",
+   "dieselKm": 0.076,
+   "title": "NZTA, RUC rates",
+   "url": "https://nzta.govt.nz/vehicles/road-user-charges/ruc-rates-and-transaction-fees",
+   "basis": "76 NZD per 1,000 km up to 3.5 t; heavier motorhomes pay a little more"
+  },
+  "PE": {
+   "cur": "PEN",
+   "perKm": 0.1,
+   "share": 0.4,
+   "rv": 1.0,
+   "basis": "Lima-Pativilca (Norvial) about 182.7 km: 10.50 PEN since 16 July 2026, one plaza (Paraiso), as the Pasamayo plazas are suspended. Pucusana-Ica (Red Vial 6) 221.7 km: 3 x 9.70 = 29.10 PEN. Together 39.60/404.4 = 0.098. Share: own estimate for a drive mostly on the Panamericana; over the whole national network about 24% (6,600 of 27,110 km) is under concession (Ositran, March 2025).",
+   "title": "Norvial: tariffs",
+   "url": "https://www.norvial.com.pe/tarifas/",
+   "year": 2026,
+   "unsure": "Per plaza elsewhere: IIRSA Norte 8.70, IIRSA Centro 8.00, Autopista del Sol about 8.50. The Red Vial 6 price is fixed until 20 Feb 2027 (TollGuru; operator's site not reachable). Tariffs change each January to July by operator. rv 1.0: light covers M1, M2 and N1 (up to 3.5 t); a 2-axle heavy vehicle pays double. Share not sourced.",
+   "wide": true
+  },
+  "PH": {
+   "unknown": true,
+   "unsure": "perKm null on purpose: fewer than about 15% of main-road km cost a car anything, so an average would mislead. On the tolled roads themselves: about 3.7 PHP/km. The 981 total is from expressway.ph and may still hold the old NLEX part (411, now 440 since Jan 2026). rv 2.4: the regulator's matrix puts 2-axle vehicles over 7 ft high in class 2 (Balintawak-Rosario 2,337; NLEX 1,099 against 440); other sites say 7.5 ft. The regulator's site refused reading (403), quoted from search. Share is a rough guess.",
+   "title": "GMA News: SLEX and STAR toll rates from 1 July 2026",
+   "url": "https://www.gmanetwork.com/news/money/motoring/992933/slex-star-2nd-tranche-of-toll-hike-to-take-effect-july-1-trb/story"
+  },
+  "PL": {
+   "unknown": true,
+   "unsure": "Very uneven: A2 Nowy Tomysl-Konin alone is 123 PLN for 150 km (0.82/km). If only roads numbered A are counted (about 1,900 km) the share is about 0.21. No 2027 prices were found. Twin rear wheels pay category 2 (71 instead of 41 per A2 plaza). The A1 price comes from Polish guides, not from the operator's own page.",
+   "title": "Autostrada Wielkopolska, tabele oplat 09.2026",
+   "url": "https://www.autostrada-a2.pl/wp-content/uploads/2026/09/AW-tabele-oplat-09.2026_01.pdf"
+  },
+  "PT": {
+   "cur": "EUR",
+   "perKm": 0.099,
+   "share": 0.65,
+   "rv": 1.75,
+   "basis": "Brisa 2026: A1 Lisboa-Porto 25.05 / ~272 tolled km = 0.092; A2 Lisboa-Algarve 23.80 / ~222 km = 0.107. Sum 48.85 / 494 km = 0.099. Share: 3,113 km of motorway (Pordata 2025) minus about 1,000 km of former SCUT roads made free since 2025 = about 0.65-0.68. rv = official ratio of classe 2 to classe 1 (IMT), Lisboa-Porto 43.85 against 25.05.",
+   "title": "Publico, portagens 2026 (Brisa)",
+   "url": "https://www.publico.pt/2025/12/31/economia/noticia/portagens-sobem-45-centimos-lisboa-porto-50-centimos-lisboa-algarve-2159746",
+   "year": 2026,
+   "unsure": "From 1 Jan 2027 tolls may rise by up to 3.83% (Lisboa-Porto about 26.00); the final tables were not found. The Publico page itself refuses automated reading, the figures were read from search results and agree with other outlets."
+  },
+  "RO": {
+   "cur": "RON",
+   "passes": [
+    {
+     "days": 1,
+     "price": 22
+    },
+    {
+     "days": 10,
+     "price": 30
+    },
+    {
+     "days": 30,
+     "price": 48
+    }
+   ]
+  },
+  "RS": {
+   "cur": "RSD",
+   "perKm": 5.61,
+   "share": 0.9,
+   "rv": 1.5,
+   "basis": "Government tariff from 1 Jan 2027: 5.6065 RSD per km for category I. Check: Belgrade-Nis expected 1,220 / 217 km = 5.62. Operator's list in force since 1 July 2026: Belgrade-Nis jug 1,180, Belgrade-Presevo 2,060 / ~360 km = 5.7. Share: practically every intercity motorway is tolled (about 1,100 km built); free are the Belgrade bypass and city stretch for cars and some new expressways. rv = K2 / K1 in the operator's list (1,770 / 1,180).",
+   "title": "Biznis.rs, putarine 2027 (Sluzbeni glasnik)",
+   "url": "https://biznis.rs/vesti/srbija/putarine-od-januara-skuplje-za-oko-cetiri-odsto-od-beograda-do-nisa-za-1-220-dinara/",
+   "year": 2027,
+   "unsure": "The station price list for 2027 was not out yet; only the rate per km is fixed. rv: ADAC puts two-axle vehicles up to 3.5 t and over 1.9 m in category II (1.5 times), but the operator's own text puts only vans there and other vehicles over 1.9 m in category III, which costs 3 times. A coach-built motorhome may be charged 3.0. The share is an estimate.",
+   "wide": true
+  },
+  "RU": {
+   "cur": "RUB",
+   "perKm": 5.8,
+   "share": 0.4,
+   "rv": 1.7,
+   "basis": "Weekday tolls 2026 without transponder: M-4 Moscow-Krasnodar 5,040 / 1,105 tolled km = 4.6; M-12 Moscow-Kazan 5,250 / ~806 km = 6.5; M-11 Moscow-St Petersburg 4,580 / 666 km = 6.9. Sum 14,870 / 2,577 km = 5.8. Share: about 3,680 km tolled by Avtodor against roughly 9,000 km of expressways = 0.4. rv = category III / I on M-4 (8,400 / 5,040); category III is two axles and over 2.6 m high.",
+   "title": "T-J, platnye dorogi",
+   "url": "https://t-j.ru/platnie-dorogi/",
+   "year": 2026,
+   "unsure": "Friday to Sunday and holidays cost about 15-20% more (M-4 6,090, M-12 up to 5,909, M-11 more in summer). Avtodor's own tariff page refuses automated reading; it indexes prices around March, and no 2027 tariff was found. The 9,000 km of expressways is from an encyclopedia; most of the federal network of 66,000 km is ordinary free road. Moscow's MSD and St Petersburg's ZSD are extra.",
+   "wide": true
+  },
+  "SE": {
+   "unknown": true
+  },
+  "SG": {
+   "unknown": true
+  },
+  "SI": {
+   "cur": "EUR",
+   "passes": [
+    {
+     "days": 7,
+     "price": 16
+    },
+    {
+     "days": 30,
+     "price": 32
+    }
+   ]
+  },
+  "SK": {
+   "cur": "EUR",
+   "passes": [
+    {
+     "days": 1,
+     "price": 8.1
+    },
+    {
+     "days": 10,
+     "price": 10.8
+    },
+    {
+     "days": 30,
+     "price": 17.1
+    }
+   ]
+  },
+  "TH": {
+   "unknown": true,
+   "unsure": "perKm null on purpose: fewer than about 15% of main-road km cost a car anything, so an average would mislead. On the tolled roads themselves: about 1.3 THB/km. The 105 THB for M7 comes from TollGuru only; the km from an exit list on Wikipedia. rv 1.0 with 4 wheels, 1.6 with 6 wheels. Bangkok city expressways are flat-price and not included. M6 is still a free trial, no toll date found; motorways free 30 Dec 2026-4 Jan 2027. Share is a rough guess.",
+   "title": "Prachachat: M81 toll rates",
+   "url": "https://www.prachachat.net/?p=1948786"
+  },
+  "TR": {
+   "cur": "TRY",
+   "perKm": 2.6,
+   "share": 0.6,
+   "rv": 1.5,
+   "basis": "share 0.6 is an estimate for whole drives, not from a source; researched share of the motorways alone: 0.9. Two price levels. State motorways (tariff of 1 Jan 2026): Istanbul-Ankara 338 / 381 km = 0.89, Istanbul-Edirne 168 / 212 km = 0.79; five such roads average 0.82. Private motorways (1 July 2026): Gebze-Izmir 2,895 / ~420 km including the Osmangazi bridge = 6.9, Ankara-Nigde 925 / ~290 km = 3.2, North Marmara Kurnakoy-Akyazi 600 / ~130 km = 4.6; together 5.3. Weighted by network length (2,282 km state, 1,566 km private) = 2.6. Share: nearly all otoyol is tolled except some city ring roads, estimated 0.9. rv = class 2 / class 1 over four of these routes = 1.48.",
+   "title": "Ursa Avukatlik, toll table quoting KGM (1 Jan and 1 July 2026)",
+   "url": "https://ursaavukatlik.com/otoyol-gecis-ucreti-hesaplama/",
+   "year": 2026,
+   "weak": true,
+   "unsure": "One average hides an eightfold spread; Istanbul-Ankara costs 0.9 per km and Istanbul-Izmir 6.9. New tariffs usually start on 1 January and were not published; one site projects about +28% for 2027. KGM's own pages did not answer, so figures come from sites quoting it. Isbank gives 2,525 for Istanbul-Izmir; 2,895 matches the 17.5% rise of July 2026. Much intercity driving is on free divided highways, which are not in the share. rv is 1.15 on state roads and about 1.6 to Izmir.",
+   "wide": true
+  },
+  "TW": {
+   "cur": "TWD",
+   "perKm": 1.2,
+   "share": 0.6,
+   "freeKm": 20,
+   "rv": 1.0,
+   "basis": "Official freeway tariff: first 20 km per day free, then 1.2 TWD/km, 0.9 TWD/km for the part above 200 km in a day. Example: 200 km in a day = 180 x 1.2 = 216; 350 km = 216 + 150 x 0.9 = 351. Share: own estimate; all national freeways are tolled, the provincial expressways (Tai 61 and others) are free.",
+   "title": "Freeway mileage toll rates (official annex)",
+   "url": "https://www.rootlaw.com.tw/Attach/S-Doc/02011510020001-001.pdf",
+   "year": 2026,
+   "unsure": "Above 200 km a day 1.2/km gives too much (about 13% at 350 km) because of the 0.9 rate. rv 1.0 is an inference (small vehicle up to 3.5 t); large vehicles pay 1.5/km = 1.25x. No change for 2027 found. Share not sourced.",
+   "wide": true
+  },
+  "US": {
+   "unknown": true
+  },
+  "VN": {
+   "unknown": true,
+   "unsure": "perKm null on purpose: even if every expressway were tolled, 3,345 km against 24,595 km of national roads is 12%; the length of tolled BOT sections on national roads was not found (borderline). On the tolled roads themselves: about 1250 VND/km. On the long North-South route most sections charge 900/km, on BOT and VEC roads 1,700-2,100/km. The present Hanoi-Hai Phong price is worked back from the announced 246,000 (+12%), now postponed to 1 April 2027; Nha Trang-Cam Lam rises to 1,900/km on 1 June 2027. rv 1.0: group 1 = under 12 seats or under 2 t load. Share not sourced.",
+   "title": "PLO: toll rates on five North-South expressways",
+   "url": "https://plo.vn/chi-tiet-ve-muc-thu-phi-tren-5-tuyen-cao-toc-bac-nam-tu-1-3-2026-post896940.html"
+  },
+  "ZA": {
+   "cur": "ZAR",
+   "perKm": 0.8,
+   "share": 0.4,
+   "rv": 1.0,
+   "basis": "SANRAL tariffs from 1 March 2026: N3 De Hoek+Wilge+Tugela+Mooi 331 / ~415 km = 0.80 (347.50 to Durban with Mariannhill); N1 Pretoria-Beitbridge 357.50 / ~473 km = 0.76; N4 Pretoria-Komatipoort 356 / ~420 km = 0.85. Sum 1,044.50 / 1,308 km = 0.80. Share: the tolls on the main N1-N4 routes average about 0.32-0.38 per km driven, equal to roughly 0.4 of the distance at 0.80. Of all national roads only about 13% are tolled.",
+   "title": "SANRAL toll tariff poster, 1 March 2026",
+   "url": "https://images.caxton.co.za/wp-content/uploads/sites/110/2026/02/6748-SANRAL-Toll-Tariff-A3-Poster-v2.pdf",
+   "year": 2026,
+   "unsure": "Very uneven: Johannesburg-Durban is tolled almost all the way (347.50 for 571 km), Johannesburg-Cape Town only 252 for 1,397 km, and the N2 Garden Route has one plaza (73). The next change is due in March 2027. rv 1.0 is for single rear wheels; an axle with more than two wheels counts as heavy, and class 2 costs about 1.6 to 2.8 times class 1. The gazette definition does not name motorhomes.",
+   "wide": true
+  }
+ },
+ "areas": {
+  "CT": "New England",
+  "ME": "New England",
+  "MA": "New England",
+  "NH": "New England",
+  "RI": "New England",
+  "VT": "New England",
+  "DE": "Central Atlantic",
+  "DC": "Central Atlantic",
+  "MD": "Central Atlantic",
+  "NJ": "Central Atlantic",
+  "NY": "Central Atlantic",
+  "PA": "Central Atlantic",
+  "FL": "Lower Atlantic",
+  "GA": "Lower Atlantic",
+  "NC": "Lower Atlantic",
+  "SC": "Lower Atlantic",
+  "VA": "Lower Atlantic",
+  "WV": "Lower Atlantic",
+  "IL": "Midwest",
+  "IN": "Midwest",
+  "IA": "Midwest",
+  "KS": "Midwest",
+  "KY": "Midwest",
+  "MI": "Midwest",
+  "MN": "Midwest",
+  "MO": "Midwest",
+  "NE": "Midwest",
+  "ND": "Midwest",
+  "OH": "Midwest",
+  "OK": "Midwest",
+  "SD": "Midwest",
+  "TN": "Midwest",
+  "WI": "Midwest",
+  "AL": "Gulf Coast",
+  "AR": "Gulf Coast",
+  "LA": "Gulf Coast",
+  "MS": "Gulf Coast",
+  "NM": "Gulf Coast",
+  "TX": "Gulf Coast",
+  "CO": "Rocky Mountain",
+  "ID": "Rocky Mountain",
+  "MT": "Rocky Mountain",
+  "UT": "Rocky Mountain",
+  "WY": "Rocky Mountain",
+  "AZ": "West Coast less California",
+  "NV": "West Coast less California",
+  "OR": "West Coast less California",
+  "WA": "West Coast less California",
+  "CA": "California",
+  "AK": "Alaska",
+  "HI": "Hawaii",
+  "CA-NL": "NL",
+  "CA-PE": "PE",
+  "CA-NS": "NS",
+  "CA-NB": "NB",
+  "CA-QC": "QC",
+  "CA-ON": "ON",
+  "CA-MB": "MB",
+  "CA-SK": "SK",
+  "CA-AB": "AB",
+  "CA-BC": "BC",
+  "CA-YT": "YT",
+  "CA-NT": "NT"
+ },
+ "crossings": [
+  {
+   "names": [
+    "厄勒海峽大橋",
+    "Øresund Bridge",
+    "외레순 다리",
+    "オーレスン橋",
+    "Pont de l’Øresund",
+    "Puente de Øresund"
+   ],
+   "lat": 55.5735,
+   "lon": 12.83,
+   "within": 5,
+   "cur": "DKK",
+   "price": 480
+  },
+  {
+   "names": [
+    "大貝爾特橋",
+    "Great Belt Bridge",
+    "그레이트벨트 다리",
+    "グレートベルト橋",
+    "Pont du Grand Belt",
+    "Puente del Gran Belt"
+   ],
+   "lat": 55.342,
+   "lon": 11.03,
+   "within": 5,
+   "cur": "DKK",
+   "price": 240
+  },
+  {
+   "names": [
+    "布倫納高速公路",
+    "Brenner motorway",
+    "브레너 고속도로",
+    "ブレンナー高速道路",
+    "Autoroute du Brenner",
+    "Autopista del Brennero"
+   ],
+   "lat": 47.005,
+   "lon": 11.507,
+   "within": 3,
+   "cur": "EUR",
+   "price": 13
+  },
+  {
+   "names": [
+    "陶恩高速公路",
+    "Tauern motorway",
+    "타우에른 고속도로",
+    "タウエルン高速道路",
+    "Autoroute des Tauern",
+    "Autopista Tauern"
+   ],
+   "lat": 47.17,
+   "lon": 13.43,
+   "within": 4,
+   "cur": "EUR",
+   "price": 15.5
+  },
+  {
+   "names": [
+    "卡拉萬克隧道",
+    "Karawanks Tunnel",
+    "카라방케 터널",
+    "カラヴァンケントンネル",
+    "Tunnel des Karawanken",
+    "Túnel de Karawanken"
+   ],
+   "lat": 46.47,
+   "lon": 14.0,
+   "within": 3,
+   "cur": "EUR",
+   "price": 9.3
+  },
+  {
+   "names": [
+    "里奧–安提里奧大橋",
+    "Rio–Antirrio Bridge",
+    "리오-안티리오 다리",
+    "リオン・アンティリオン橋",
+    "Pont Rion-Antirion",
+    "Puente de Río-Antírio"
+   ],
+   "lat": 38.321,
+   "lon": 21.773,
+   "within": 3,
+   "cur": "EUR",
+   "price": 15.5
+  },
+  {
+   "names": [
+    "聯邦大橋",
+    "Confederation Bridge",
+    "컨페더레이션 다리",
+    "コンフェデレーション橋",
+    "Pont de la Confédération",
+    "Puente de la Confederación"
+   ],
+   "lat": 46.21,
+   "lon": -63.75,
+   "within": 4,
+   "cur": "CAD",
+   "price": 20
+  }
+ ]
+}

@@ -25,6 +25,17 @@ const inside = (rings, x, y) => {
 let last = null; // the next point is nearly always in the same country
 const has = (c, x, y) => x >= c.box[0] && x <= c.box[2] && y >= c.box[1] && y <= c.box[3] && inside(c.rings, x, y);
 const landAt = (lat, lon) => { if (!last || !has(last, lon, lat)) last = lands.find(c => has(c, lon, lat)) || last; return last?.code; };
+// How far a point lies from the nearest edge of a country, in miles.
+function awayFrom(code, lat, lon) {
+  const k = Math.cos(lat * Math.PI / 180);
+  let best = Infinity;
+  for (const c of lands) if (c.code === code && lon > c.box[0] - 1 && lon < c.box[2] + 1 && lat > c.box[1] - 1 && lat < c.box[3] + 1) for (const r of c.rings) for (let i = 1; i < r.length; i++) {
+    const ax = (r[i - 1][0] - lon) * k, ay = r[i - 1][1] - lat, bx = (r[i][0] - lon) * k, by = r[i][1] - lat, dx = bx - ax, dy = by - ay;
+    const f = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+    best = Math.min(best, Math.hypot(ax + f * dx, ay + f * dy) * 69);
+  }
+  return best;
+}
 const decode = s => { // the same packing as in src/core.js
   const out = []; let i = 0, lat = 0, lon = 0;
   const next = () => { let r = 0, shift = 0, b; do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << shift; shift += 5; } while (b >= 32); return r & 1 ? ~(r >> 1) : r >> 1; };
@@ -40,8 +51,17 @@ function through(line, length) {
     const d = miles(pts[i - 1], pts[i]), n = Math.max(1, Math.ceil(d / 0.5));
     for (let k = 0; k < n; k++) {
       const f = (k + 0.5) / n, code = landAt(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f);
-      if (runs.length && (!code || runs.at(-1).code === code)) runs.at(-1).d += d / n; else if (code) runs.push({ code, d: d / n });
+      const at = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f];
+      if (code && runs.at(-1)?.code !== code) runs.push({ code, d: 0, at: [] });
+      if (!runs.length) continue; // still over water
+      runs.at(-1).d += d / n;
+      runs.at(-1).at.push(at);
     }
+  }
+  // A road that never gets a mile away from the country it left (the A35 by the Rhine) only looks abroad because both lines are coarse.
+  for (let i = 1; i < runs.length - 1; i++) {
+    const r = runs[i];
+    if (r.d < 12 && runs[i - 1].code === runs[i + 1].code && Math.max(...r.at.map(p => awayFrom(runs[i - 1].code, ...p))) < 1) r.code = runs[i - 1].code;
   }
   const sum = new Map(), all = runs.reduce((s, r) => s + r.d, 0) || 1;
   for (const r of runs) sum.set(r.code, (sum.get(r.code) || 0) + r.d);

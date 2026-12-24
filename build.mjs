@@ -1,6 +1,7 @@
 // Assembles src/, data/ and vendor/ into one self-contained HTML file: node build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { addStops, addAreas, addCampuses, addSights } from './tools/add_stops.mjs';
+import { readTickets } from './tools/costs.mjs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const b64 = p => readFileSync(new URL(p, import.meta.url)).toString('base64');
 
@@ -66,6 +67,11 @@ for (const [id, city] of Object.entries(JSON.parse(read('data/rv_cities.json')).
   data.GUIDES[id] = city;
 }
 data.US_CAMPS = JSON.parse(read('data/campgrounds_us.json'));
+// Only what the estimate reads goes into the page; how each figure was found stays in the file.
+data.COSTS = JSON.parse(read('data/costs.json'));
+for (const list of [data.COSTS.fuel, data.COSTS.tolls]) for (const c of Object.values(list)) for (const k of ['basis', 'weak', 'unsure', 'raw', 'grade', 'car', 'year']) delete c[k];
+data.COSTS.tickets = readTickets(read('data/tickets.txt'));
+for (const id of Object.keys(data.COSTS.tickets)) if (!data.POIS[id]) throw new Error(`tickets.txt: unknown stop ${id}`);
 data.DRIVING = JSON.parse(read('data/driving.json'));
 for (const c of Object.values(data.DRIVING.countries)) { delete c.why; delete c.unsure; } // for whoever checks the data, not for the page
 data.TRANSIT = JSON.parse(read('data/transit.json'));

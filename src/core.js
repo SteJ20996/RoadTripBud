@@ -213,7 +213,8 @@ function createCore(DATA) {
       const [minutes, at] = pop();
       if (minutes > best.get(at).minutes) continue;
       for (const e of network.get(at) || []) {
-        const shut = e.through.some(([code]) => CLOSED.includes(code) && !lands.includes(code));
+        // A car from the mainland cannot cut through Mongolia or Kyrgyzstan between two places in China either.
+        const shut = e.through.some(([code]) => !lands.includes(code) && (CLOSED.includes(code) || lands.includes('CN') && !['HK', 'MO'].includes(code)));
         const m = minutes + e.minutes * (shut ? DETOUR : e.land === '-' || lands.includes(e.land) ? 1 : ABROAD);
         if (best.has(e.to) && best.get(e.to).minutes <= m) continue;
         best.set(e.to, { minutes: m, from: at, edge: e });
@@ -975,9 +976,159 @@ function createCore(DATA) {
     return score >= 80 ? 'safe' : score >= 45 ? 'warn' : 'danger';
   }
 
+  // ---------------------------------------------------------------- what the trip costs
+  // Fuel by country, tickets by stop, tolls by country and by the days spent there. Every amount keeps its own currency,
+  // and whatever has no known price is named instead of being left out in silence.
+  const COSTS = DATA.COSTS || { fuel: {}, tolls: {}, tickets: {}, areas: {}, crossings: [] }, FEES = DATA.PASSES || { stops: {}, atb: {} }, KM = 1.609344;
+  // The price of a ticket on a day. Without a date it is the dearest season's; null when that month has no known price.
+  function priceOn(spec, day) {
+    if (!Array.isArray(spec)) return spec;
+    if (day === null) return Math.max(...spec.map(x => x.at(-1)));
+    const month = new Date(day).getUTCMonth() + 1, dated = spec.filter(x => typeof x[0] === 'string' && Date.parse(x[0]) <= day).at(-1);
+    if (dated) return dated[1];
+    const row = spec.find(x => x.length === 3 && (x[0] <= x[1] ? month >= x[0] && month <= x[1] : month >= x[0] || month <= x[1])) || spec.find(x => x.length === 1);
+    return row ? row.at(-1) : null;
+  }
+  // Miles of one drive, or of one day's part of it, in each country it runs through.
+  function milesByLand(l) {
+    const list = landsBetween(l.from, l.to), known = new Map(roadBetween(l.from, l.to)?.lands || []);
+    let shares = list.map(code => [code, known.get(code) || 0]);
+    if (!shares.some(([, d]) => d)) shares = list.map(code => [code, 1]); // no road known: an even split
+    const all = shares.reduce((s, [, d]) => s + d, 0), out = [];
+    let at = 0;
+    for (const [code, d] of shares) {
+      const a = Math.max(at / all, l.fracFrom), b = Math.min((at + d) / all, l.fracTo);
+      if (b > a) out.push([code, l.miles * (b - a) / (l.fracTo - l.fracFrom)]);
+      at += d;
+    }
+    return out;
+  }
+  // How much of a drive in each country is on expressways. The road map keeps no road classes, only minutes, and those
+  // came from 65 mph on expressways and about 45 elsewhere (68 and 55 in North America), so the split can be read back from them.
+  function expressways(aId, bId) {
+    const best = ways(aId, [countryOf(POIS[aId]), countryOf(POIS[bId])]), all = {}, fast = {};
+    for (let at = bId; at !== aId && best.has(at); at = best.get(at).from) {
+      const { miles, minutes, through, land } = best.get(at).edge, [slow, top] = land === '-' ? [45, 65] : [55, 68];
+      if (!miles) continue;
+      const part = Math.max(0, Math.min(1, (1 / slow - minutes / 60 / miles) / (1 / slow - 1 / top)));
+      for (const [code, d] of through) { all[code] = (all[code] || 0) + d; fast[code] = (fast[code] || 0) + d * part; }
+    }
+    return code => all[code] ? fast[code] / all[code] : 1;
+  }
+  // Miles from a point to a straight piece of road, good enough for the few miles that matter here.
+  function milesToSegment([lat, lon], [aLat, aLon], [bLat, bLon]) {
+    const k = Math.cos(lat * Math.PI / 180), x = (bLon - aLon) * k, y = bLat - aLat, px = (lon - aLon) * k, py = lat - aLat;
+    const f = Math.max(0, Math.min(1, (px * x + py * y) / (x * x + y * y || 1)));
+    return Math.hypot(px - f * x, py - f * y) * 69.05;
+  }
+  // The cheapest set of vignettes for the days (numbers, ascending) on which a country's roads are used.
+  function cheapestPasses(days, passes) {
+    const best = [{ cost: 0, used: [] }];
+    days.forEach((day, i) => {
+      best.push(passes.map(p => {
+        const before = best[days.filter((d, k) => k <= i && d <= day - p.days).length];
+        return { cost: before.cost + p.price, used: [...before.used, p.days] };
+      }).reduce((a, b) => b.cost < a.cost ? b : a));
+    });
+    return best[days.length];
+  }
+  // opts: { people, usHome, litres (per 100 km), diesel, own: { CC: price per litre }, tollRoads, rv, dated, clock }
+  function tripCosts(plan, opts) {
+    const people = opts.people, sums = {}, fuel = new Map(), roads = new Map(), crossed = [], left = { sea: 0, fuel: [], toll: [], tickets: [] };
+    const add = (cur, n) => { if (n) sums[cur] = (sums[cur] || 0) + n; };
+    const moneyIn = code => COSTS.fuel[code]?.cur || COSTS.tolls[code]?.cur || (code === 'MO' ? 'MOP' : MONEY[code] || 'EUR');
+    const pump = (code, ends) => {
+      if (opts.own?.[code] > 0) return opts.own[code];
+      const f = COSTS.fuel[code], kind = opts.diesel ? 'diesel' : 'petrol';
+      const near = ends.map(id => countryAt(POIS[id]) === code && f?.regions?.[COSTS.areas[POIS[id].state]]?.[kind]).filter(Boolean);
+      return near.length ? near.reduce((a, b) => a + b, 0) / near.length : f?.[kind] || null;
+    };
+    plan.days.forEach((d, i) => d.legs.forEach(l => {
+      if (l.sea) { if (l.part === 1) left.sea++; return; }
+      const onExpressway = expressways(l.from, l.to);
+      for (const [code, miles] of milesByLand(l)) {
+        const f = fuel.get(code) || { code, cur: moneyIn(code), miles: 0, litres: 0, cost: 0 }, litres = miles * KM * opts.litres / 100, price = pump(code, [l.from, l.to]);
+        f.miles += miles;
+        f.litres += litres;
+        if (price) f.cost += litres * price; else f.unknown = true;
+        fuel.set(code, f);
+        const r = roads.get(code) || { days: new Map(), drives: 0 };
+        // `wide`: the road map is older than the country's motorways, so the share there is of the whole drive.
+        const part = COSTS.tolls[code]?.wide ? 1 : onExpressway(code);
+        r.days.set(i, (r.days.get(i) || 0) + miles * KM * part);
+        if (part > 0.2) r.drives++; // each entry has its fixed charge
+        roads.set(code, r);
+      }
+      if (l.part === 1 && opts.tollRoads && roadBetween(l.from, l.to)) {
+        const line = roadPath(l.from, l.to);
+        for (const x of COSTS.crossings) if (line.some((p, k) => k && milesToSegment([x.lat, x.lon], line[k - 1], p) <= x.within)) crossed.push(x);
+      }
+    }));
+    for (const f of fuel.values()) f.unknown ? left.fuel.push(f.code) : add(f.cur, f.cost);
+
+    const tolls = [];
+    if (opts.tollRoads) {
+      for (const [code, r] of roads) {
+        const c = COSTS.tolls[code], days = [...r.days.keys()].sort((a, b) => a - b);
+        if (!c) continue;
+        const planned = c.planned && opts.dated && opts.clock.days[days.at(-1)].day >= Date.parse(c.planned);
+        if (c.unknown || planned) left.toll.push(code);
+        if (c.passes) { const { cost, used } = cheapestPasses(days, c.passes); tolls.push({ code, cur: c.cur, cost, passes: used }); }
+        if (c.perKm) {
+          const km = [...r.days.values()].reduce((s, d) => s + Math.max(0, d * c.share - (c.freeKm || 0)), 0);
+          const cost = (km * c.perKm + (c.fixed || 0) * r.drives) * (opts.rv ? c.rv || 1 : 1);
+          if (cost) tolls.push({ code, cur: c.cur, cost, km });
+        }
+      }
+      for (const x of new Set(crossed)) tolls.push({ crossing: x, times: crossed.filter(y => y === x).length, cur: x.cur, cost: x.price * crossed.filter(y => y === x).length });
+    }
+    // New Zealand taxes diesel by the kilometre instead of at the pump, whichever roads are taken.
+    if (opts.diesel) for (const f of fuel.values()) {
+      const tax = COSTS.tolls[f.code]?.dieselKm;
+      if (tax) tolls.push({ code: f.code, cur: f.cur, cost: f.miles * KM * tax, km: f.miles * KM, diesel: true });
+    }
+    for (const x of tolls) add(x.cur, x.cost);
+
+    // Every stop that is visited: the start only counts when a day is kept for it.
+    const visits = new Map(), seen = new Set(), scanned = new Set(), tickets = [], us = [], scan = [];
+    plan.days.forEach((d, i) => {
+      const at = id => { const v = visits.get(id) || { day: opts.dated ? opts.clock.days[i].day : null, on: [] }; v.on.push(i); visits.set(id, v); };
+      if (d.stay) at(d.stay);
+      for (const l of d.legs) if (l.part === l.parts && l.to !== plan.route[0]) at(l.to);
+    });
+    for (const [id, { day, on }] of visits) {
+      const x = COSTS.tickets[id], fee = FEES.stops[id];
+      if (fee?.atb === 'yes' && (fee.car || fee.person)) {
+        const park = `us ${fee.park || id}`;
+        if (seen.has(park)) { tickets.push({ id, same: true }); continue; } // Sequoia and Kings Canyon share one fee
+        seen.add(park);
+        us.push({ id, cost: (fee.car || fee.person * people) + (opts.usHome ? 0 : (fee.nonresident || 0) * people) });
+      }
+      if (!x) { if (us.at(-1)?.id !== id) left.tickets.push(id); continue; }
+      if (seen.has(x.with || id)) { tickets.push({ id, same: true }); continue; }
+      seen.add(x.with || id);
+      const p = priceOn(x.p ?? 0, day), c = priceOn(x.c ?? 0, day), cur = x.cur || currencyOf(POIS[id]), times = x.day ? on.length : 1;
+      if (p === null || c === null) { left.tickets.push(id); continue; }
+      // A day's fee is good for every national park of that day.
+      if (x.scan) scan.push({ id, cur, cost: on.filter(i => !scanned.has(i)).map(i => scanned.add(i)).length * (people > 1 ? Math.min(p * people, x.g) : p) });
+      const cost = (x.scan ? 0 : p * people * times) + c * times;
+      if (cost || !x.scan) tickets.push({ id, cur, cost, label: x.label, url: x.url, days: times });
+    }
+    // One annual pass for the car, when it costs less than paying at every gate.
+    const pass = (list, price, cur, key) => {
+      const sum = list.reduce((s, x) => s + x.cost, 0);
+      if (sum > price) tickets.push({ pass: key, cur, cost: price, instead: sum, stops: list.map(x => x.id) });
+      else for (const x of list) tickets.push({ cur, ...x });
+    };
+    pass(us, FEES.atb[opts.usHome ? 'resident' : 'nonresident'], 'USD', 'atb');
+    pass(scan, people > 1 ? Math.min(COSTS.scanGroup, COSTS.scanAdult * people) : COSTS.scanAdult, 'CAD', 'parkscan');
+    for (const x of tickets) if (x.cost) add(x.cur, x.cost);
+    return { sums, fuel: [...fuel.values()], tolls, tickets, left };
+  }
+
   return {
     REGION_PRESETS, continentOf, countryOf, countryAt, landsBetween, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
     legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, optimizeRoute, buildItinerary, planTrip, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
-    presetStops, nearbyIds, autoSelect, scoreTier, currencyOf, findPrices
+    presetStops, nearbyIds, autoSelect, scoreTier, currencyOf, findPrices, tripCosts, priceOn, cheapestPasses, milesByLand
   };
 }
