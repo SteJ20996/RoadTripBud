@@ -391,12 +391,11 @@
   },
   "fourcorners": {
    "fix": {
-    "summary": "一腳踩四州（AZ/UT/CO/NM）的部落公園打卡點（2026 年起 US$10，舊價 $8；按人或按車收費說法不一，以收費亭為準）。",
+    "summary": "一腳踩四州（AZ/UT/CO/NM）的部落公園打卡點（2026 年起每人 US$10，舊價 $8）。",
     "hours": "08:00 開門；閉園 5/23-8/14 20:00、5/1-5/22 與 8/15-9/30 19:00、3/28-4/30 18:00、10/1-3/27 17:00（重大節日休）",
     "cutoff": "感恩節與次日、聖誕、元旦及部落假日休園；門票只收信用卡，別壓線到"
    },
-   "why": "summary: $8 per person -> $10. The operator announces higher fees at all locations from 2026-01-01; its entry-fee page still says $8. A Native tourism directory lists $10.00 per person, card only; a traveller reports $10 per vehicle. hours: the spring and autumn closing times were missing. cutoff: \"sales stop 15 minutes before closing\" is on no page; closing days and card-only payment are",
-   "open": "per person or per vehicle",
+   "why": "summary: $8 per person -> $10 per person. The operator announces higher fees at all locations from 2026-01-01; its entry-fee page still says $8. A visit on 2025-12-24 cost $8 per person, a traveller alone in a car paid $10 on 2026-12-20, and a Native tourism directory lists $10.00 per person, card only. No page gives a price per vehicle. hours: the spring and autumn closing times were missing. cutoff: \"sales stop 15 minutes before closing\" is on no page; closing days and card-only payment are",
    "sources": [
     {
      "title": "Navajo Nation Parks: fee increase on January 1, 2026",
