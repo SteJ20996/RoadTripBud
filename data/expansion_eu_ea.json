@@ -3649,7 +3649,7 @@
      "hours": "常設展 09:30–17:30，特展 10:00–17:00；週一與 1/1 休",
      "cutoff": "官網未標示最後入場時間",
      "reserve": "無需預約（數位體驗館週末一律預約，表演另需預約）",
-     "resUrl": "https://www.nihc.go.kr/index.9is?contentUid=ff8080816f40a80f016f7edd9cf30ddd",
+     "resUrl": "https://www.nihc.go.kr/",
      "review": "專門介紹工藝、表演等無形遺產，兩間常設展免費，2027/3/28 前還有韓紙特展。官網寫明定時導覽暫停、部分展館整修閉館，想聽人解說可能會落空。",
      "tags": [
       "韩国非遗",
@@ -3661,8 +3661,8 @@
      "official": true,
      "sources": [
       {
-       "title": "國立無形遺產院：展覽營運",
-       "url": "https://www.nihc.go.kr/index.9is?contentUid=ff8080816f40a80f016f7edd9cf30ddd"
+       "title": "KTripTips：國立無形遺產院（2026-06 更新）",
+       "url": "https://www.ktriptips.com/kor/culture/3352874"
       }
      ],
      "checked": "2026-12-23"

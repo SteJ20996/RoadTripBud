@@ -180,6 +180,14 @@ test('sights added later go on counting, so a saved trip still names the ones it
   assert.equal(new Set(ids).size, ids.length);
 });
 
+test('a sight that has shut leaves the map, and the ones after it keep their number', () => {
+  const sight = name => ({ name, lat: 0, lon: 0, kind: 'museum', why: '-' });
+  const three = [sight('A'), { ...sight('B'), gone: '2026 年永久停業' }, sight('C')];
+  const list = addSights({ POIS: D.POIS, CITY_ATTRACTIONS: { kyoto: [] } }, { checked: '-', cities: { kyoto: three } }).CITY_ATTRACTIONS.kyoto;
+  assert.deepEqual(list.map(a => a.id), ['see_kyoto_1', 'see_kyoto_3']);
+  for (const [id, sights] of Object.entries(SEE_ASIA.cities)) for (const a of sights) if (a.gone) assert.ok(/\p{Script=Han}/u.test(a.gone) && a.sources?.length, `${id} ${a.name}: what says that it has shut?`);
+});
+
 test('zoomed out, the map leaves out the stops that would crowd others, and the small ones until zoom 7', () => {
   const later = P.filter(p => p.estimated), rows = read('data/fame.txt').split('\n').filter(l => l && l[0] !== '#');
   assert.equal(rows.length, later.length);
@@ -1111,7 +1119,8 @@ test('every stop and every sight has a time to allow, and an estimate never clai
     assert.ok(+min > 0 && +min <= 40 && (!max || (+max >= +min && +max <= 40)), `${key} ${min} ${max}`);
     assert.ok(url ? /^https?:/.test(url) && title : max, `${key}: an estimate is a range`);
   }
-  assert.equal(seen.size + Object.keys(T.sights).length, Object.values(all).flat().length);
+  // A sight that has shut stays in the file, off the map and without a time.
+  assert.equal(seen.size + Object.keys(T.sights).length, Object.values(all).flat().filter(a => !a.gone).length);
   assert.ok(!/daintreemuseum/.test(html), 'that address belongs to a gambling site now');
 });
 

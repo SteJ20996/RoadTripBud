@@ -17,8 +17,8 @@ LAND, SEA = 0.02, 0.08  # degrees the line may be off
 NOT_OURS = [(113.52, 22.08, 113.63, 22.22), (118.14, 24.36, 118.55, 24.55), (119.88, 25.9, 120.6, 26.45)]  # Macau, Kinmen, Matsu
 ISLANDS = [(109.0, 20.85, 109.3, 21.4)]  # Weizhou and Xieyang, with the water to Beihai
 # Sights on a border river or fence, where the map's border runs a little to one side of them: lat, lon, degrees around it.
-ON_THE_BORDER = [(42.58163, 101.27821, 0.06), (40.4283, 124.83175, 0.04), (40.09404, 124.36725, 0.04), (53.476, 122.356, 0.04), (48.3, 134.6, 0.04)]
-# Ceke port, Hekou and Moon Island on the Yalu, Beiji village, Heixiazi
+ON_THE_BORDER = [(42.58163, 101.27821, 0.06), (40.4283, 124.83175, 0.04), (40.09404, 124.36725, 0.04), (53.476, 122.356, 0.04), (53.50212, 123.06579, 0.03), (48.3, 134.6, 0.04)]
+# Ceke port, Hekou and Moon Island on the Yalu, Beiji and Beihong villages, Heixiazi
 china, others, close = [], [], []
 for item in shapefile.Reader(f'{sys.argv[2]}/ne_10m_admin_1_states_provinces', encoding='utf-8', encodingErrors='replace').iterShapeRecords():
     code, shape = item.record['adm0_a3'], shapely.make_valid(shapely.geometry.shape(item.shape.__geo_interface__))

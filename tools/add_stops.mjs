@@ -154,7 +154,7 @@ export function addSights(data, more) {
   for (const [id, list] of Object.entries(more.cities)) {
     if (!data.POIS[id]) throw new Error(`sights: unknown stop ${id}`);
     const old = data.CITY_ATTRACTIONS[id] || [], from = old.filter(a => a.id.startsWith('see_')).length; // a later file goes on counting: trips people saved name sights by their id
-    data.CITY_ATTRACTIONS[id] = [...old, ...list.map((s, i) => ({ id: `see_${id}_${from + i + 1}`, brief: true, ...s, checked: more.checked }))];
+    data.CITY_ATTRACTIONS[id] = [...old, ...list.map((s, i) => ({ id: `see_${id}_${from + i + 1}`, brief: true, ...s, checked: s.checked || more.checked })).filter(s => !s.gone)]; // one that has shut stays in the file, or the numbers after it would move
   }
   // news about places the original data already lists
   for (const [id, n] of Object.entries(more.notices || {})) (data.NOTICES ||= {})[id] ||= { ...n, checked: more.checked };

@@ -266,9 +266,9 @@ arxan|三潭峽 Santan Gorge|1|2
 arxan|不凍河 Unfrozen River|0.5|1
 arxan|駝峰嶺天池 Tuofengling Tianchi|1|2
 arxan|玫瑰峰 Rose Peak|1|2
-arxan|世界地質公園博物館 Arxan Geopark Museum|1|1.5
+arxan|世界地質公園博物館 Arxan Geopark Museum|2|3|https://www.wingontravel.com/discovery/scenic-a-er-shan-shi-dizhi-museum-51541049|永安旅遊：阿爾山世界地質博物館||2026-12-25
 arxan|阿爾山車站 Arxan Railway Station|0.25|0.5
-arxan|白狼峰 White Wolf Peak|2|4
+arxan|白狼峰 White Wolf Peak|3|5|https://you.ctrip.com/sight/arxan120084/70371.html|攜程：阿爾山白狼峰景區||2026-12-25
 arxan|五里泉 Wuli Spring|0.25|0.5
 asahikawa|男山造酒資料館 Otokoyama|0.5|1
 asahikawa|上野農場 Ueno Farm|1|2
@@ -417,17 +417,17 @@ banos|聖母像步道 Mirador de la Virgen|0.75|1.5
 baoji|寶雞青銅器博物院 Baoji Bronzeware Museum|2|3
 baoji|法門寺 Famen Temple|2.5|4
 baoji|太白山國家森林公園 Mount Taibai|6|10
-baoji|金台觀 Jintai Taoist Temple|0.75|1.5
-baoji|五丈原諸葛亮廟 Wuzhangyuan Temple|0.75|1.5
-baoji|姜子牙釣魚台 Jiang Ziya Fishing Terrace|1|2.5
-baoji|炎帝陵 Yandi Mausoleum|0.75|1.5
-baoji|寶雞民俗博物館 Baoji Folk Customs Museum|0.75|1.5
-baoji|關山草原 Guanshan Grassland|2|5
+baoji|金台觀 Jintai Taoist Temple|1|1|https://you.ctrip.com/sight/baoji422/55207.html|攜程：建議遊玩 1 小時||2026-12-25
+baoji|五丈原諸葛亮廟 Wuzhangyuan Temple|1|3|https://you.ctrip.com/sight/qishan2746/55193.html|攜程：建議遊玩 1–3 小時||2026-12-25
+baoji|姜子牙釣魚台 Jiang Ziya Fishing Terrace|2|3|https://you.ctrip.com/sight/baoji422/55189.html|攜程：建議遊玩 2–3 小時||2026-12-25
+baoji|炎帝陵 Yandi Mausoleum|1|3|https://you.ctrip.com/sight/baoji422/55173.html|攜程：建議遊玩 1–3 小時||2026-12-25
+baoji|寶雞民俗博物館 Baoji Folk Customs Museum|1|2|https://you.ctrip.com/sight/baoji422/2696805.html|攜程：建議遊玩 1–2 小時||2026-12-25
+baoji|關山草原 Guanshan Grassland|8|16|https://you.ctrip.com/sight/longcounty2764/52657.html|攜程：建議遊玩 1–2 天||2026-12-25
 baotou|五當召 Wudangzhao Monastery|2|4
 baotou|賽汗塔拉城中草原 Saihantala Urban Grassland|1.5|3
 baotou|包頭博物館 Baotou Museum|1|2
 baotou|包頭稀土博物館 Baotou Rare Earths Museum|1|1.5
-baotou|南海濕地 Nanhai Wetland Park|1|2.5
+baotou|南海濕地 Nanhai Wetland Park|3|5|https://you.ctrip.com/sight/baotou347/45129.html|攜程：南海濕地景區||2026-12-25
 baotou|北方兵器城 Northern Weapons City|1|2
 baotou|昆都侖召 Kundulun Monastery|0.75|1.5
 baotou|美岱召 Meidaizhao Monastery|1|2
@@ -543,9 +543,9 @@ belgrade|共和廣場 Republic Square|0.25|0.5
 belgrade|貝爾格勒動物園 Belgrade Zoo|1|2
 benxi|本溪水洞 Benxi Water Caves|1.5|2.5
 benxi|關門山國家森林公園 Guanmenshan Forest Park|3|6
-benxi|九頂鐵剎山 Jiuding Tiecha Mountain|3|5
-benxi|大石湖風景區 Dashi Lake Scenic Area|3|5
-benxi|本溪湖公園 Benxi Lake Park|0.5|1
+benxi|九頂鐵剎山 Jiuding Tiecha Mountain|3|5|https://you.ctrip.com/sight/benxicounty1446026/17770.html|攜程：鐵剎山||2026-12-25
+benxi|大石湖風景區 Dashi Lake Scenic Area|3|5|https://you.ctrip.com/sight/benxicounty1446026/142517.html|攜程：本溪大石湖風景區||2026-12-25
+benxi|本溪湖公園 Benxi Lake Park|2|2|https://you.ctrip.com/sight/benxi463/17767.html|攜程：本溪湖||2026-12-25
 benxi|廟後山遺址 Miaohoushan Site|0.5|1
 benxi|平頂山森林公園 Pingdingshan Forest Park|1|2.5
 benxi|本溪博物館 Benxi Museum|1|2
@@ -845,7 +845,7 @@ byeonsan|直沼瀑布 Jiksopokpo Falls|2|3
 byeonsan|開巖寺 Gaeamsa Temple|0.5|1
 byeonsan|邊山海水浴場 Byeonsan Beach|1|2
 byeonsan|新萬金海岸步道 Byeonsan Masil Trail|1|2
-byeonsan|扶安青瓷博物館 Buan Celadon Museum|1|1.5
+byeonsan|扶安青瓷博物館 Buan Celadon Museum|2|2|https://www.buan.go.kr/buancela/index.buan?menuCd=DOM_000001101002000000|扶安青瓷博物館：參觀所需時間 2 小時||2026-12-25
 byeonsan|熊淵港鹽醬市場 Gomso Port|0.5|1
 byronbay|拜倫角與燈塔 Cape Byron & Lighthouse|1|2
 byronbay|主海灘 Main Beach|1|3
@@ -1096,7 +1096,7 @@ cheongju|俗離山文藏臺 Munjangdae Trail|6|7|https://knps.or.kr/archive/file
 cheongju|末峙嶺觀景台 Maltijae Observatory|0.25|0.75
 cheongju|青南臺 Cheongnamdae|2|4
 cheongju|上黨山城 Sangdangsanseong|1|2
-cheongju|興德寺址與古印刷博物館 Early Printing Museum|1|1.5
+cheongju|興德寺址與古印刷博物館 Early Printing Museum|1.5|1.5|https://www.cheongju.go.kr/jikjiworld/index.do|清州古印刷博物館：參觀約 1 小時 30 分||2026-12-25
 cheongju|國立清州博物館 Cheongju National Museum|1|2
 cheongju|水岩谷壁畫村 Suamgol|0.5|1.5
 cheongju|清州動物園 Cheongju Zoo|1.5|2.5
@@ -1398,7 +1398,7 @@ dalat|保大第三夏宮 Dinh III Bảo Đại|0.5|1
 dalat|竹林禪院 Thiền viện Trúc Lâm|1|2
 dalat|靈福寺 Chùa Linh Phước|0.5|1
 dali|大理古城 Dali Old Town|3|6
-dali|崇聖寺三塔 Three Pagodas|2|3
+dali|崇聖寺三塔 Three Pagodas|2|4|https://www.dalisanta.com/content/read/202.html|大理三塔景區官網：景區遊覽須知||2026-12-25
 dali|蒼山 Cangshan|3|6
 dali|喜洲古鎮 Xizhou|2|3
 dali|龍龕碼頭 Longkan Wharf|0.5|1.5
@@ -1414,14 +1414,14 @@ dalian|大連森林動物園 Dalian Forest Zoo|2.5|4
 dalian|老虎灘海洋公園 Tiger Beach Ocean Park|3|5
 dalian|俄羅斯風情街 Russian Street|0.5|1
 dalian|龍王塘櫻花園 Longwangtang Cherry Blossom Park|0.75|1.5
-dalian|203高地 203 Metre Hill|1|2
-dalian|白玉山塔 Baiyu Mountain Tower|0.75|1.5
+dalian|203高地 203 Metre Hill|1|3|https://you.ctrip.com/sight/dalian4/1714647.html|攜程：旅順櫻花園（203景區）||2026-12-25
+dalian|白玉山塔 Baiyu Mountain Tower|1|3|https://you.ctrip.com/sight/dalian4/114169.html|攜程：白玉山景區||2026-12-25
 dalian|關東法院舊址博物館 Kwantung Court Museum|0.75|1.5
 dalian|金石灘 Golden Pebble Beach|3|6
-dalian|大連聖亞海洋世界 Sun Asia Ocean World|2.5|4
+dalian|大連聖亞海洋世界 Sun Asia Ocean World|3|5|https://you.ctrip.com/sight/dalian4/14893.html|攜程：大連聖亞海洋世界||2026-12-25
 dalian|發現王國主題公園 Discovery Kingdom Theme Park|4|7
-dalian|勞動公園 Labour Park|0.75|1.5
-dalian|東海公園 Donghai Park|0.75|1.5
+dalian|勞動公園 Labour Park|1|3|https://you.ctrip.com/sight/dalian4/1102.html|攜程：大連勞動公園||2026-12-25
+dalian|東海公園 Donghai Park|3|5|https://you.ctrip.com/sight/dalian4/6687.html|攜程：海之韻公園||2026-12-25
 dallas|六樓博物館 Sixth Floor Museum at Dealey Plaza|1.5|2
 dallas|沃斯堡牲畜圍欄區 Fort Worth Stockyards|1.5|3
 dallas|達拉斯植物園 Dallas Arboretum and Botanical Garden|2|3
@@ -1450,13 +1450,13 @@ danba|黨嶺 Dangling|6|10
 danba|墨石公園 Moshi Stone Forest|1|2
 dandong|鴨綠江斷橋 Yalu River Broken Bridge|0.75|1.5
 dandong|抗美援朝紀念館 War to Resist US Aggression Memorial|2|3
-dandong|虎山長城 Hushan Great Wall|1.5|3
+dandong|虎山長城 Hushan Great Wall|3|5|https://you.ctrip.com/sight/kuandian2137/14932.html|攜程：虎山長城||2026-12-25
 dandong|河口景區 Hekou Scenic Area|2|4
 dandong|鳳凰山 Fenghuang Mountain|4|8
-dandong|安東老街 Andong Old Street|1|2
-dandong|鴨綠江公園 Yalu River Park|0.5|1
-dandong|錦江山公園 Jinjiangshan Park|1|2
-dandong|月亮島 Moon Island|0.5|1.5
+dandong|安東老街 Andong Old Street|1|3|https://you.ctrip.com/sight/dandong315/5072711.html|攜程：安東老街||2026-12-25
+dandong|鴨綠江公園 Yalu River Park|1|3|https://you.ctrip.com/sight/dandong315/17734.html|攜程：鴨綠江公園||2026-12-25
+dandong|錦江山公園 Jinjiangshan Park|2|5|https://you.ctrip.com/sight/dandong315/17735.html|攜程：錦江山公園||2026-12-25
+dandong|月亮島 Moon Island|1|3|https://you.ctrip.com/sight/dandong315/1714648.html|攜程：月亮島||2026-12-25
 danxiashan|陽元山 Yangyuan Mountain|2|3.5
 danxiashan|長老峰觀日亭 Zhanglao Peak|2|4
 danxiashan|韶音亭 Shaoyin Pavilion|0.5|1
@@ -1508,7 +1508,7 @@ dashanbao|跳墩河水庫 Tiaodunhe Reservoir|0.5|1.5
 dashanbao|拖姑清真寺 Tuogu Mosque|0.5|1
 dashanbao|龍氏家祠 Long Family Ancestral Hall|0.5|1
 dashanbao|孟孝琚碑 Meng Xiaoju Stele|0.25|0.5
-dashanbao|清官亭 Qingguan Pavilion|0.5|1
+dashanbao|清官亭 Qingguan Pavilion|1|1|https://www.wingontravel.com/discovery/scenic-qingguanting-park-86473|永安旅遊：清官亭公園||2026-12-25
 datong|雲岡石窟 Yungang Grottoes|2.5|4
 datong|懸空寺 Hanging Monastery|1|2
 datong|應縣木塔 Yingxian Wooden Pagoda|0.5|1
@@ -1516,12 +1516,12 @@ datong|華嚴寺 Huayan Monastery|1|2
 datong|大同城牆 Datong City Walls|1|2
 datong|九龍壁 Nine Dragon Screen|0.25|0.5
 datong|恆山 Mount Heng|3|6
-datong|善化寺 Shanhua Temple|1|2
-datong|大同市博物館 Datong Museum|1.5|2.5
-datong|大同關帝廟 Datong Guandi Temple|0.25|0.75
-datong|大同清真大寺 Datong Great Mosque|0.25|0.5
-datong|大同鼓樓 Datong Drum Tower|0.25|0.5
-datong|大同土林 Datong Earth Forest|1|2
+datong|善化寺 Shanhua Temple|1|2|https://you.ctrip.com/sight/datong275/11309.html|攜程：建議遊玩 1–2 小時||2026-12-25
+datong|大同市博物館 Datong Museum|2|4|https://you.ctrip.com/sight/datong275/76845.html|攜程：建議遊玩 2–4 小時||2026-12-25
+datong|大同關帝廟 Datong Guandi Temple|1|2|https://you.ctrip.com/sight/datong275/51246.html|攜程：建議遊玩 1–2 小時||2026-12-25
+datong|大同清真大寺 Datong Great Mosque|1|2|https://you.ctrip.com/sight/datong275/11308.html|攜程：建議遊玩 1–2 小時||2026-12-25
+datong|大同鼓樓 Datong Drum Tower|0.3|0.7|https://you.ctrip.com/sight/datong275/11508.html|攜程：建議遊玩 20–40 分鐘||2026-12-25
+datong|大同土林 Datong Earth Forest|1|3|https://you.ctrip.com/sight/datong275/1409754.html|攜程：建議遊玩 1–3 小時||2026-12-25
 daxi|大溪老街 Daxi Old Street|1|2.5
 daxi|大溪木藝生態博物館 Daxi Wood Art Ecomuseum|1|2
 daxi|慈湖陵寢與雕塑紀念公園 Cihu Mausoleum|1|2
@@ -1530,7 +1530,6 @@ daxi|石門水庫 Shihmen Reservoir|1|3
 daxi|大溪橋 Daxi Suspension Bridge|0.25|0.5
 daxi|齋明寺 Zhaiming Temple|0.5|1
 daxi|大溪普濟堂 Puji Temple|0.25|0.5
-daxi|金蘭醬油博物館 Kimlan Soy Sauce Museum|0.75|1.5
 daxi|大溪老茶廠 Daxi Tea Factory|1|1.5
 dc|美國國會大廈 U.S. Capitol|1.5|3
 dc|國會圖書館 Library of Congress|1|2
@@ -1635,9 +1634,9 @@ dongchuan|轎子雪山 Jiaozi Snow Mountain|5|8
 dongying|黃河口河海交匯 Yellow River Estuary|2|4
 dongying|黃河口鳥島 Bird Island|1|2
 dongying|黃河三角洲生態旅遊區 Delta Eco Tourism Area|3|6
-dongying|東營科技館 Science and Technology Museum|1.5|3
-dongying|黃河三角洲動物園 Yellow River Delta Zoo|1.5|3
-dongying|天寧寺 Tianning Temple|0.5|1
+dongying|東營科技館 Science and Technology Museum|2|3|https://www.wingontravel.com/discovery/scenic-dongying-science-and-technology-museum-39186740|永安旅遊：建議遊玩 2–3 小時||2026-12-25
+dongying|黃河三角洲動物園 Yellow River Delta Zoo|3|5|https://you.ctrip.com/sight/dongying612/1727875.html|攜程：建議遊玩 3–5 小時||2026-12-25
+dongying|天寧寺 Tianning Temple|1|2|https://you.ctrip.com/sight/dongying612/1675903.html|攜程：建議遊玩 1–2 小時||2026-12-25
 dongying|孫子文化園 Sun Tzu Culture Park|1.5|3
 dordogne|拉斯科四號 Lascaux IV|2||https://www.dordogne-perigord-tourisme.fr/offres/lascaux-iv-centre-international-de-lart-parietal-montignac-lascaux-fr-2939246/|Dordogne-Périgord Tourisme: Lascaux IV
 dordogne|薩爾拉老城與市集 Sarlat, Marché couvert Sainte-Marie|1.5|3
@@ -1737,7 +1736,7 @@ eastrift|瑞穗溫泉 Ruisui Hot Springs|1|2.5
 eastrift|安通溫泉 Antong Hot Springs|1|2
 eastrift|富源國家森林遊樂區 Fuyuan National Forest Recreation Area|2|3
 eastrift|玉里社殘蹟 Yuli Shinto Shrine Ruins|0.25|0.75
-eastrift|秀姑巒溪泛舟 Xiuguluan River Rafting|4|6
+eastrift|秀姑巒溪泛舟 Xiuguluan River Rafting|3|4|https://www.eastcoast-nsa.gov.tw/zh-tw/attractions/detail/13|東海岸國家風景區：秀姑巒溪||2026-12-25
 echigoyuzawa|清津峽溪谷隧道 Kiyotsu Gorge Tunnel|1|2
 echigoyuzawa|湯澤高原纜車 Yuzawa Kogen Ropeway|1.5|3
 echigoyuzawa|雪國館 Yukiguni-kan Museum|0.5|1
@@ -2195,10 +2194,10 @@ guangwushan|光霧山桃園景區 Guangwu Mountain Taoyuan Area|4|8
 guangwushan|米倉山香爐山 Xianglu Peak in Micang Mountain|3|5
 guangwushan|米倉山國家森林公園 Micangshan National Forest Park|2|5
 guangwushan|光霧山諾水河地質公園 Guangwushan Nuoshui River Geopark|1|3
-guangwushan|恩陽古鎮 Enyang Ancient Town|2|3
-guangwushan|巴中南龕摩崖造像 Bazhong Nankan Grottoes|1|2
+guangwushan|恩陽古鎮 Enyang Ancient Town|3|5|https://you.ctrip.com/sight/bazhong703/145015.html|攜程：恩陽古鎮||2026-12-25
+guangwushan|巴中南龕摩崖造像 Bazhong Nankan Grottoes|1|3|https://you.ctrip.com/sight/bazhong703/22133.html|攜程：南龕石窟||2026-12-25
 guangwushan|巴州凌雲塔 Bazhou Lingyun Pagoda|0.25|0.75
-guangwushan|天馬山國家森林公園 Tianma Mountain Forest Park|2|4
+guangwushan|天馬山國家森林公園 Tianma Mountain Forest Park|2|2|https://you.ctrip.com/sight/bazhong703/22131.html|攜程：天馬山國家森林公園||2026-12-25
 guangzhou|陳家祠 Chen Clan Ancestral Hall|1|2
 guangzhou|廣州塔 Canton Tower|1.5|2.5
 guangzhou|南越王博物院王墓展區 Nanyue King Mausoleum Museum|1|2
@@ -2407,7 +2406,7 @@ hanzhong|拜將壇 Altar of Appointing the General|0.5|1
 hanzhong|石門棧道 Shimen Plank Road|1.5|3
 hanzhong|興漢勝境 Xinghan Resort|2|5
 hanzhong|張騫墓 Zhang Qian Tomb|0.5|1
-hanzhong|勉縣溫泉 Mianxian Hot Springs|1.5|3
+hanzhong|勉縣溫泉 Mianxian Hot Springs|3|5|https://you.ctrip.com/sight/miancounty2779/5708210.html|攜程：建議遊玩 3–5 小時||2026-12-25
 hanzhong|黎坪景區 Liping|3|6
 hanzhong|張良廟與紫柏山 Zhang Liang Temple & Mount Zibai|2|5
 harbin|冰雪大世界 Harbin Ice and Snow World|3|4
@@ -2423,7 +2422,7 @@ harbin|黑龍江省博物館 Heilongjiang Provincial Museum|1.5|2
 harbin|哈爾濱大劇院 Harbin Grand Theatre|0.5|1.5
 harbin|龍塔 Dragon Tower|1|1.5
 harbin|哈爾濱防洪勝利紀念塔 Harbin Flood Control Monument|0.25|0.5
-harbin|中東鐵路印象館 Harbin Railway Museum|0.75|1.5
+harbin|中東鐵路印象館 Chinese Eastern Railway Impression Hall|0.75|1.5
 harbin|道外清真寺 Daowai Mosque|0.25|0.75
 harbin|伏爾加莊園 Volga Manor|2|4
 hartford|馬克吐溫故居 Mark Twain House & Museum|1.5|2
@@ -2537,7 +2536,7 @@ hiraizumi|高館義經堂 Takadachi Gikeido Hall|0.25|0.5
 hiraizumi|無量光院跡 Muryoko-in Temple Ruins|0.25|0.5
 hiraizumi|觀自在王院跡 Kanjizaio-in Temple Ruins|0.25|0.5
 hiraizumi|一關市博物館 Ichinoseki City Museum|1|1.5
-hiraizumi|幽玄洞 Yugendo Cave|0.5|1
+hiraizumi|幽玄洞 Yugendo Cave|0.33|0.5|https://www.yuugendo.net/|幽玄洞官網：所要時間20～30分||2026-12-25
 hiraizumi|柳之御所史跡公園 Yanaginogosho Historic Site Park|0.5|1
 hirosaki|弘前城與弘前公園 Hirosaki Castle|2||https://www.hirosaki-kanko.or.jp/edit.html?id=cat02_spring_sakura|弘前櫻花祭 2027年會期與收費|繞公園一圈
 hirosaki|津輕藩睡魔村 Tsugaru-han Neputa Village|1|1.5
@@ -2601,12 +2600,12 @@ hohhot|昭君博物院 Zhaojun Tomb|1.5|2
 hohhot|清真大寺 Great Mosque of Hohhot|0.5|0.75
 hohhot|敕勒川草原 Chilechuan Grassland|2|4
 hohhot|希拉穆仁草原 Xilamuren Grassland|3|6
-hohhot|席力圖召 Xiletu Zhao Temple|0.5|1.5
-hohhot|五塔寺 Five Pagoda Temple|0.5|1
-hohhot|綏遠城將軍衙署 Suiyuan General's Office|1|1.5
-hohhot|烏素圖召 Usutu Zhao Temples|1|2
-hohhot|萬部華嚴經塔 Wanbu Huayan Sutra Pagoda|0.75|1.5
-hohhot|呼和浩特觀音寺 Guanyin Temple of Hohhot|0.25|0.75
+hohhot|席力圖召 Xiletu Zhao Temple|1|2|https://you.ctrip.com/sight/hohhot156/8971.html|攜程：席力圖召||2026-12-25
+hohhot|五塔寺 Five Pagoda Temple|1|2|https://you.ctrip.com/sight/hohhot156/8953.html|攜程：五塔寺||2026-12-25
+hohhot|綏遠城將軍衙署 Suiyuan General's Office|1|3|https://you.ctrip.com/sight/hohhot156/8963.html|攜程：內蒙古自治區將軍衙署博物院||2026-12-25
+hohhot|烏素圖召 Usutu Zhao Temples|1|3|https://you.ctrip.com/sight/hohhot156/8955.html|攜程：烏素圖召||2026-12-25
+hohhot|萬部華嚴經塔 Wanbu Huayan Sutra Pagoda|1|2|https://you.ctrip.com/sight/hohhot156/8954.html|攜程：豐州故城博物館（萬部華嚴經塔）||2026-12-25
+hohhot|呼和浩特觀音寺 Guanyin Temple of Hohhot|1|2|https://you.ctrip.com/sight/hohhot156/1709250.html|攜程：觀音寺||2026-12-25
 hohhot|呼和浩特天主教堂 Hohhot Catholic Church|0.25|0.5
 hoian|日本橋 Chùa Cầu|0.25|0.5
 hoian|進記古宅 Nhà cổ Tấn Ký|0.25|0.5
@@ -2720,7 +2719,7 @@ huashan|西嶽廟 Xiyue Temple|1|2
 huashan|玉泉院 Jade Spring Temple|0.5|1
 huashan|永樂宮 Yongle Palace|1|2
 huashan|蒼龍嶺 Canglong Ridge|0.5|1
-huashan|華山中峰玉女峰 Central Peak|0.5|1
+huashan|華山中峰玉女峰 Central Peak|1|2|https://you.ctrip.com/sight/huayin476/7263.html|攜程：建議遊玩 1–2 小時||2026-12-25
 huashan|長空棧道 Plank Walk in the Sky|0.75|1.5
 huashan|千尺幢 Qianchi Zhuang Stairway|0.25|0.75
 huashan|百尺峽 Baichi Gorge|0.25|0.5
@@ -3011,11 +3010,11 @@ jianglangshan|爛柯山 Lanke Mountain|1|2
 jianmenguan|劍門關景區 Jianmen Pass Scenic Area|3|6
 jianmenguan|翠雲廊 Cuiyun Corridor|1|2
 jianmenguan|昭化古城 Zhaohua Ancient Town|2|4
-jianmenguan|皇澤寺摩崖造像 Huangze Temple|1|2
-jianmenguan|千佛崖 Thousand-Buddha Cliff|1|1.5
-jianmenguan|明月峽 Mingyue Gorge|1.5|2.5
-jianmenguan|覺苑寺 Jueyuan Temple|1|1.5
-jianmenguan|廣元博物館 Guangyuan Museum|1|2
+jianmenguan|皇澤寺摩崖造像 Huangze Temple|1|3|https://you.ctrip.com/sight/guangyuan593/20452.html|攜程：皇澤寺||2026-12-25
+jianmenguan|千佛崖 Thousand-Buddha Cliff|1|3|https://you.ctrip.com/sight/guangyuan593/20448.html|攜程：千佛崖||2026-12-25
+jianmenguan|明月峽 Mingyue Gorge|1|3|https://you.ctrip.com/sight/guangyuan593/20451.html|攜程：明月峽||2026-12-25
+jianmenguan|覺苑寺 Jueyuan Temple|1|2|https://you.ctrip.com/sight/jiange3115/1728676.html|攜程：覺苑寺||2026-12-25
+jianmenguan|廣元博物館 Guangyuan Museum|2|3|https://you.ctrip.com/sight/guangyuan593/3504335.html|攜程：廣元市博物館||2026-12-25
 jianshui|朝陽樓 Chaoyang Gate Tower|0.5|1
 jianshui|建水文廟 Confucian Temple|1|2
 jianshui|朱家花園 Zhu Family Garden|1|1.5
@@ -3055,17 +3054,17 @@ jinan|千佛山 Thousand Buddha Hill|1.5|3
 jinan|山東博物館 Shandong Museum|2|3
 jinan|靈巖寺 Lingyan Temple|1.5|3
 jinan|濟南動物園 Jinan Zoo|2|4
-jinan|五龍潭公園 Five Dragon Pool Park|0.5|1.5
-jinan|芙蓉街 Furong Street|0.5|1.5
-jinan|曲水亭街 Qushuiting Street|0.5|1
-jinan|洪家樓天主堂 Hongjialou Catholic Church|0.5|1
+jinan|五龍潭公園 Five Dragon Pool Park|1|3|https://you.ctrip.com/sight/jinan128/4976.html|攜程：建議遊玩 1–3 小時||2026-12-25
+jinan|芙蓉街 Furong Street|1|2|https://you.ctrip.com/sight/jinan128/114664.html|攜程：建議遊玩 1–2 小時||2026-12-25
+jinan|曲水亭街 Qushuiting Street|1|2|https://you.ctrip.com/sight/jinan128/110242.html|攜程：建議遊玩 1–2 小時||2026-12-25
+jinan|洪家樓天主堂 Hongjialou Catholic Church|1|2|https://you.ctrip.com/sight/jinan128/114668.html|攜程：建議遊玩 1–2 小時||2026-12-25
 jinan|山東美術館 Shandong Art Museum|1|2
-jinan|四門塔風景區 Four Gates Pagoda Scenic Area|1.5|2.5
-jinan|紅葉谷 Red Leaf Valley|2|4
-jinan|華陽宮 Huayang Palace|1|2
+jinan|四門塔風景區 Four Gates Pagoda Scenic Area|1|2|https://you.ctrip.com/sight/jinan128/20918.html|攜程：建議遊玩 1–2 小時||2026-12-25
+jinan|紅葉谷 Red Leaf Valley|3|5|https://you.ctrip.com/sight/jinan128/50902.html|攜程：建議遊玩 3–5 小時||2026-12-25
+jinan|華陽宮 Huayang Palace|1|3|https://you.ctrip.com/sight/jinan128/1831395.html|攜程：建議遊玩 1–3 小時（含華山）||2026-12-25
 jinggangshan|黃洋界 Huangyangjie|1|1.5
 jinggangshan|龍潭 Longtan Waterfalls|2|3
-jinggangshan|井岡山革命博物館 Revolution Museum|1|2
+jinggangshan|井岡山革命博物館 Revolution Museum|2|3|https://you.ctrip.com/sight/jinggangshancity171/17852.html|攜程：井岡山革命博物館||2026-12-25
 jinggangshan|茨坪革命舊址 Ciping Revolutionary Sites|0.75|1.5
 jinggangshan|井岡山革命烈士陵園 Martyrs' Cemetery|0.75|1.5
 jinggangshan|大井 Dajing Village|0.5|1
@@ -3205,7 +3204,7 @@ kaifeng|書店街與鼓樓夜市 Shudian Street|1|2
 kaifeng|開封府 Kaifeng Prefecture|1.5|2.5
 kaifeng|開封博物館 Kaifeng Museum|2|3
 kaifeng|延慶觀 Yanqing Taoist Temple|0.5|1
-kaifeng|開封包公祠 Lord Bao Memorial Temple|0.75|1.5
+kaifeng|開封包公祠 Lord Bao Memorial Temple|1|2|https://www.dahepiao.com/lvyounews1/20250605515581.html|大河票務網：開封包公祠（2025）||2026-12-25
 kaifeng|中國翰園碑林 China Hanyuan Stele Forest|1|2
 kaifeng|繁塔 Po Pagoda|0.25|0.75
 kaifeng|金明池遺址公園 Jinming Pool Site Park|0.5|1.5
@@ -3505,7 +3504,7 @@ kinosaki|城崎溫泉纜車 Kinosaki Ropeway|1|1.5
 kinosaki|玄武洞公園 Genbudo Park|0.75|1.5
 kinosaki|出石城跡 Izushi Castle|1.5|2.5
 kinosaki|竹野濱海灘 Takeno Beach|1|2
-kinosaki|生野銀山 Ikuno Silver Mine|1|2
+kinosaki|生野銀山 Ikuno Silver Mine|0.67|1|https://ikuno-ginzan.co.jp/ryokin/ryokin.html|生野銀山官網：観覧所要時間||2026-12-25
 kiyosato|清泉寮 Seisenryo|0.75|1.5
 kiyosato|吐龍瀑布 Doryu Falls|0.75|1.5
 kiyosato|萌木之村 Moegi no Mura|1|2
@@ -3681,7 +3680,7 @@ kunming|圓通禪寺 Yuantong Temple|0.75|1.5
 kunming|官渡古鎮 Guandu Ancient Town|1.5|3
 kunming|筇竹寺 Qiongzhu Temple|0.75|1.5
 kunming|雲南鐵路博物館 Yunnan Railway Museum|0.75|1.5
-kunming|太和宮金殿 Golden Temple Park|1.5|3
+kunming|太和宮金殿 Golden Temple Park|2|3|https://www.maigoo.com/citiao/115066.html|買購網：昆明金殿名勝區||2026-12-25
 kunming|大觀公園 Daguan Park|1|1.5
 kunming|金馬碧雞坊 Golden Horse and Jade Rooster Archways|0.25|0.5
 kunming|昆明飛虎隊紀念館 Kunming Flying Tigers Memorial|0.5|1
@@ -3791,11 +3790,11 @@ langshan|天生橋 Natural Bridge|1|1.5
 langshan|紫霞峒 Zixia Valley|1|2
 langshan|舜皇山 Shunhuang Mountain|3|5
 langzhong|張飛廟 Zhang Fei Temple|0.75|1.5
-langzhong|清代貢院 Gongyuan Examination Hall|0.5|1
-langzhong|中天樓 Zhongtian Tower|0.25|0.5
-langzhong|華光樓 Huaguang Tower|0.25|0.75
-langzhong|川北道署 North Sichuan Daotai Yamen|0.5|1
-langzhong|風水館 Fengshui Museum|0.5|1
+langzhong|清代貢院 Gongyuan Examination Hall|1|2|https://you.ctrip.com/sight/langzhong831/109792.html|攜程：清代四川貢院||2026-12-25
+langzhong|中天樓 Zhongtian Tower|0.33|0.75|https://you.ctrip.com/sight/langzhong831/1416533.html|攜程：中天樓||2026-12-25
+langzhong|華光樓 Huaguang Tower|0.33|0.75|https://you.ctrip.com/sight/langzhong831/109793.html|攜程：華光樓||2026-12-25
+langzhong|川北道署 North Sichuan Daotai Yamen|1|3|https://you.ctrip.com/sight/langzhong831/2501240.html|攜程：川北道署||2026-12-25
+langzhong|風水館 Fengshui Museum|1|2|https://you.ctrip.com/sight/langzhong831/20243.html|攜程：風水博物館||2026-12-25
 langzhong|胡家院 Hu Family Courtyard|0.25|0.75
 langzhong|滕王閣 Tengwang Pavilion|0.5|1
 lanyu|野銀部落地下屋 Ye-Yin Old Village|0.75|1.5
@@ -3872,10 +3871,10 @@ leshan|羅城古鎮 Luocheng Old Town|1|2
 leshan|蘇稽古鎮 Suji Old Town|1|2
 leshan|平羌小三峽 Pingqiang Little Three Gorges|1|2.5
 leshan|烏尤寺 Wuyou Temple|0.75|1.5
-leshan|犍為文廟 Qianwei Confucian Temple|0.75|1.5
-leshan|郭沫若故居 Guo Moruo Former Residence|0.5|1
-leshan|老霄頂 Laoxiaoding Park|0.5|1
-leshan|美女峰國家森林公園 Meinv Peak National Forest Park|3|5
+leshan|犍為文廟 Qianwei Confucian Temple|1|2|https://you.ctrip.com/sight/qianweicounty3118/127748.html|攜程：建議遊玩 1–2 小時||2026-12-25
+leshan|郭沫若故居 Guo Moruo Former Residence|0.5|0.6|https://you.ctrip.com/sight/leshan103/1508973.html|攜程：建議遊玩 0.5–0.6 小時||2026-12-25
+leshan|老霄頂 Laoxiaoding Park|1|2|https://you.ctrip.com/sight/leshan103/127789.html|攜程：建議遊玩 1–2 小時||2026-12-25
+leshan|美女峰國家森林公園 Meinv Peak National Forest Park|4|8|https://www.wingontravel.com/discovery/scenic-beauty-peak-forest-park-50606145|永安旅遊：建議遊玩 0.5–1 天||2026-12-25
 leshan|鐵牛門 Tieniu Gate|0.25|0.5
 lhasa|布達拉宮 Potala Palace|1||https://en.wikivoyage.org/wiki/Lhasa|Lhasa – Wikivoyage|只算宮殿內的導覽
 lhasa|大昭寺 Jokhang Temple|1|2
@@ -4003,12 +4002,12 @@ london|國家美術館 National Gallery|1.5|3
 london|倫敦科學博物館 Science Museum|2||https://www.sciencemuseum.org.uk/visit|Visit – Science Museum, London
 london|邱園 Royal Botanic Gardens, Kew|3|5
 london|維多利亞與亞伯特博物館 V&A|2|4
-longhushan|仙水岩崖墓群 Xianshui Rock|0.5|1
+longhushan|仙水岩崖墓群 Xianshui Rock|1|1|https://you.ctrip.com/sight/guixi1189/1832065.html|攜程：龍虎山懸棺||2026-12-25
 longhushan|升棺表演 Coffin Hoisting Show|0.5|0.75
 longhushan|瀘溪河竹筏 Luxi River Rafting|1|1.5
-longhushan|象鼻山 Elephant Trunk Hill|0.75|1.5
-longhushan|正一觀 Zhengyi Temple|0.5|0.75
-longhushan|嗣漢天師府 Celestial Master's Mansion|0.75|1.5
+longhushan|象鼻山 Elephant Trunk Hill|1|3|https://you.ctrip.com/sight/guixi1189/65425.html|攜程：龍虎山象鼻山||2026-12-25
+longhushan|正一觀 Zhengyi Temple|1|2|https://you.ctrip.com/sight/guixi1189/134641.html|攜程：龍虎山正一觀||2026-12-25
+longhushan|嗣漢天師府 Celestial Master's Mansion|2|3|https://you.ctrip.com/sight/guixi1189/14381.html|攜程：天師府||2026-12-25
 longhushan|上清古鎮 Shangqing Ancient Town|1|2
 loscabos|聖盧卡斯角海拱 El Arco|1|2
 loscabos|奇雷諾海灘 Playa Chileno|1.5|4
@@ -4110,12 +4109,12 @@ lushan|錦繡谷與仙人洞 Jinxiu Valley|1|2
 lushan|花徑 Huajing|0.5|1
 lushan|美廬別墅 Meilu Villa|0.5|1
 lushan|白鹿洞書院 White Deer Grotto|1|1.5
-lushan|石鐘山 Stone Bell Hill|1.5|2.5
+lushan|石鐘山 Stone Bell Hill|1|3|https://you.ctrip.com/sight/hukou2386/67990.html|攜程：湖口石鐘山||2026-12-25
 lushan|廬山植物園 Lushan Botanical Garden|1|2.5
 lushan|秀峰 Xiufeng Scenic Area|2|3.5
 lushan|龍首崖 Dragon Head Cliff|0.5|1
 lushan|牯嶺鎮 Guling Town|1|2.5
-lushan|九江甘棠湖 Gantang Lake|0.5|1
+lushan|九江甘棠湖 Gantang Lake|2|3|https://you.ctrip.com/sight/jiujiang877/67843.html|攜程：九江甘棠湖||2026-12-25
 luxembourg|博克砲台 Bock Casemates|0.75|0.75|https://www.luxembourg-city.com/en/place/fortification/bock-casemates-lp|LCTO: Bock Casemates|官方限時最多 45 分鐘
 luxembourg|格倫德區 Grund|1|2
 luxembourg|大公宮 Palais Grand-Ducal|1.25||https://www.luxembourg-city.com/en/visit-grand-ducal-palace|LCTO: Grand Ducal Palace|導覽全程，只在夏天開放
@@ -4489,7 +4488,7 @@ moganshan|庾村 Yucun Village|1|2
 moganshan|下渚湖濕地 Xiazhu Lake Wetland|2|3
 moganshan|飛英塔 Feiying Pagoda|0.5|1
 moganshan|湖州錢業會館 Huzhou Bankers Guild Hall|0.5|0.75
-moganshan|下菰城遺址 Xiagucheng Ruins|0.5|1
+moganshan|下菰城遺址 Xiagucheng Ruins|1|1|https://www.wingontravel.com/discovery/scenic-xiagucheng-relic-site-86034|永安旅遊：下菰城遺址||2026-12-25
 mohe|北極村 Beiji Village|3|8
 mohe|龍江第一灣 First Bay of the Heilongjiang|0.75|1.5
 mohe|北紅村 Beihong Village|2|4
@@ -4572,7 +4571,7 @@ morioka|盛岡歷史文化館 Morioka History and Culture Museum|0.75|1.5
 morioka|報恩寺五百羅漢 Hoonji Temple|0.5|0.75
 morioka|岩手縣立美術館 Iwate Museum of Art|1|2
 morioka|盛岡手作村 Morioka Handcrafts Village|1|2.5
-morioka|盛岡市動物公園 Morioka Zoo|1.5|3
+morioka|盛岡市動物公園 Morioka Zoo|2|2.5|https://zoomo.co.jp/guide/|ZOOMO官網：看完全部動物約需2小時||2026-12-25
 morioka|盛岡八幡宮 Morioka Hachimangu|0.25|0.75
 mostar|莫斯塔爾古橋 Stari most|0.25|0.75
 mostar|科斯基清真寺 Koski Mehmed-pašina džamija|0.5|0.75
@@ -4692,7 +4691,7 @@ nagoya|犬山城 Inuyama Castle|1|2
 nagoya|博物館明治村 Meiji Mura|3|5
 nagoya|東山動植物園 Higashiyama Zoo and Botanical Gardens|2.5|5
 nagoya|德川美術館 Tokugawa Art Museum|1|2
-nagoya|名古屋港水族館 Port of Nagoya Aquarium|2|3.5
+nagoya|名古屋港水族館 Port of Nagoya Aquarium|2|3|https://nagoyaaqua.jp/faq/|名古屋港水族館：よくある質問||2026-12-25
 nagoya|則武之森 Noritake Garden|1|2
 nagoya|名古屋市科學館 Nagoya City Science Museum|2|3
 nagoya|白鳥庭園 Shirotori Garden|0.75|1.5
@@ -4725,13 +4724,13 @@ nanchang|繩金塔 Shengjin Pagoda|0.5|1
 nanchang|八大山人紀念館 Bada Shanren|1|1.5
 nanchang|秋水廣場 Qiushui Square|0.5|1
 nanchang|八一廣場 Bayi Square|0.25|0.5
-nanchang|南昌八一起義紀念館 August 1st Uprising Memorial Hall|1|2
-nanchang|佑民寺 Youmin Temple|0.5|1
+nanchang|南昌八一起義紀念館 August 1st Uprising Memorial Hall|1.5|3|https://you.ctrip.com/sight/nanchang175/9055.html|攜程：南昌八一起義紀念館||2026-12-25
+nanchang|佑民寺 Youmin Temple|1|1|https://you.ctrip.com/sight/nanchang175/9071.html|攜程：佑民寺||2026-12-25
 nanchang|汪山土庫 Wangshan Tuku Mansion|1.5|2.5
 nanchang|西山萬壽宮 Xishan Wanshou Palace|1|2
 nanchang|梅嶺 Meiling Mountain|2.5|5
-nanchang|南昌人民公園 Nanchang People’s Park|0.5|1
-nanchang|南昌八一公園 Nanchang Bayi Park|0.5|1
+nanchang|南昌人民公園 Nanchang People’s Park|1|2|https://you.ctrip.com/sight/nanchang175/9072.html|攜程：南昌人民公園||2026-12-25
+nanchang|南昌八一公園 Nanchang Bayi Park|1|2|https://you.ctrip.com/sight/nanchang175/133721.html|攜程：南昌八一公園||2026-12-25
 nanjing|中山陵 Sun Yat-sen Mausoleum|1.5|2.5
 nanjing|明孝陵 Ming Xiaoling Mausoleum|1.5|2.5
 nanjing|南京博物院 Nanjing Museum|3|4|https://www.eastchinatrip.com/zh-hant/nanjing-museum-travel-guide/|南京博物院參觀指南（East China Trip）
@@ -4819,7 +4818,7 @@ narita|香取神宮 Katori Jingu Shrine|0.75|1.5
 narita|航空科學博物館 Museum of Aeronautical Science|1.5|3
 narita|櫻之山公園 Sakuranoyama Park|0.5|1
 narita|千葉縣立房總村 Boso no Mura|1.5|3
-narita|佐原山車會館 Suigo Sawara Dashi Kaikan|0.5|1
+narita|佐原山車會館 Suigo Sawara Dashi Kaikan|0.67|0.67|https://www.city.katori.lg.jp/sightseeing/sawaradashikaikan/guide.html|香取市：水郷佐原山車会館 利用案内||2026-12-25
 nashville|鄉村音樂名人堂 Country Music Hall of Fame and Museum|2||https://countrymusichalloffame.org/plan-your-visit/know-before-you-go|know before you go
 nashville|下百老匯音樂酒吧街 Lower Broadway Honky Tonks|1.5|4
 nashville|萊曼禮堂 Ryman Auditorium|1|2.5
@@ -5032,7 +5031,7 @@ okayama|岡山縣立美術館 Okayama Prefectural Museum of Art|1|1.5
 okayama|曹源寺 Sogenji Temple|0.5|0.75
 okayama|西大寺觀音院 Saidaiji Temple|0.5|0.75
 okayama|造山古墳 Tsukuriyama Burial Mound|0.5|1
-okayama|夢二鄉土美術館 Yumeji Art Museum|0.75|1
+okayama|夢二鄉土美術館 Yumeji Art Museum|0.5|0.75|https://yumeji-art-museum.com/outline/|夢二郷土美術館：利用案内（約30～40分）||2026-12-25
 okayama|岡山市立東方美術館 Okayama Orient Museum|0.75|1.5
 okayama|池田動物園 Ikeda Zoo|1|2
 okc|奧克拉荷馬市國家紀念園區 Oklahoma City National Memorial|1.5||https://memorialmuseum.com/visit/|memorialmuseum.com|博物館平均停留時間
@@ -5094,7 +5093,7 @@ onomichi|多多羅大橋 Tatara Bridge|0.25|0.75
 ordos|響沙灣 Xiangshawan|4|8
 ordos|成吉思汗陵 Genghis Khan Mausoleum|2|3
 ordos|鄂爾多斯博物館 Ordos Museum|1.5|2.5
-ordos|鄂爾多斯國際賽車場 Ordos International Circuit|0.5|1
+ordos|鄂爾多斯國際賽車場 Ordos International Circuit|2|3|https://you.ctrip.com/sight/ordos600/5597411.html|攜程：鄂爾多斯賽車小鎮||2026-12-25
 ordos|蘇泊罕大草原 Subhan Grassland|2|4
 ordos|秦直道 Qin Straight Road|0.5|1.5
 orlando|華特迪士尼世界 Walt Disney World|8|16
@@ -5373,12 +5372,12 @@ pingyao|雙林寺 Shuanglin Temple|1|1.5
 pingyao|鎮國寺 Zhenguo Temple|0.5|1
 pingyao|王家大院 Wang Family Compound|2|3
 pingyao|張壁古堡 Zhangbi Castle|1.5|2.5
-pingyao|平遙城隍廟 Pingyao City God Temple|0.5|1
+pingyao|平遙城隍廟 Pingyao City God Temple|1|2|https://you.ctrip.com/sight/pingyaocounty365/50717.html|攜程：建議遊玩 1–2 小時||2026-12-25
 pingyao|清虛觀 Qingxu Taoist Temple|0.5|1
-pingyao|喬家大院 Qiao Family Compound|2|3
+pingyao|喬家大院 Qiao Family Compound|3|5|https://you.ctrip.com/sight/qicounty3039/74743.html|攜程：建議遊玩 3–5 小時||2026-12-25
 pingyao|渠家大院 Qu Family Compound|1|2
 pingyao|綿山風景區 Mianshan Mountain Scenic Area|4|8
-pingyao|常家莊園 Chang Family Manor|2|3
+pingyao|常家莊園 Chang Family Manor|3|5|https://you.ctrip.com/sight/jinzhong639/74894.html|攜程：建議遊玩 3–5 小時||2026-12-25
 piran|塔替尼廣場 Tartini Square|0.25|0.5
 piran|皮蘭城牆 Piran City Walls|0.25|0.75
 piran|聖喬治教堂鐘樓 St George's Bell Tower|0.25|0.5
@@ -5570,13 +5569,13 @@ qingdao|仰口 Yangkou|2|4
 qingdao|小麥島公園 Xiaomai Island Park|0.5|1
 qingdao|青島海底世界與水族館 Qingdao Underwater World|2|3
 qingdao|青島啤酒博物館 Tsingtao Brewery Museum|1|1.5|https://en.wikivoyage.org/wiki/Qingdao|Qingdao – Wikivoyage
-qingdao|信號山公園 Xinhaoshan Park|0.75|1.5
-qingdao|小青島公園 Little Qingdao Island|0.5|1
-qingdao|德國總督樓舊址博物館 German Governor's Residence Museum|1|1.5
-qingdao|中國人民解放軍海軍博物館 Chinese Navy Museum|2|3
-qingdao|魯迅公園 Lu Xun Park|0.5|1.5
-qingdao|第一海水浴場 No.1 Bathing Beach|1|3
-qingdao|金沙灘 Golden Beach|1.5|3
+qingdao|信號山公園 Xinhaoshan Park|1|3|https://you.ctrip.com/sight/qingdao5/5429.html|攜程：建議遊玩 1–3 小時||2026-12-25
+qingdao|小青島公園 Little Qingdao Island|1|2|https://you.ctrip.com/sight/qingdao5/1266.html|攜程：建議遊玩 1–2 小時||2026-12-25
+qingdao|德國總督樓舊址博物館 German Governor's Residence Museum|1|2|https://you.ctrip.com/sight/qingdao5/5324.html|攜程：建議遊玩 1–2 小時||2026-12-25
+qingdao|中國人民解放軍海軍博物館 Chinese Navy Museum|3|5|https://you.ctrip.com/sight/qingdao5/13208.html|攜程：建議遊玩 3–5 小時||2026-12-25
+qingdao|魯迅公園 Lu Xun Park|1|2|https://you.ctrip.com/sight/qingdao5/1267.html|攜程：建議遊玩 1–2 小時||2026-12-25
+qingdao|第一海水浴場 No.1 Bathing Beach|1|3|https://you.ctrip.com/sight/qingdao5/1268.html|攜程：建議遊玩 1–3 小時||2026-12-25
+qingdao|金沙灘 Golden Beach|3|5|https://you.ctrip.com/sight/qingdao5/141097.html|攜程：建議遊玩 3–5 小時||2026-12-25
 qingdao|嶗山北九水 Beijiushui, Laoshan|2.5|4
 qinghailake|二郎劍景區 Erlangjian|1.5|3
 qinghailake|黑馬河 Heimahe|0.5|1
@@ -5610,7 +5609,7 @@ quanzhou|泉州市博物館 Quanzhou Museum|1|2
 quanzhou|泉州華僑歷史博物館 Quanzhou Museum of Overseas Chinese History|1|1.5
 quanzhou|通淮關岳廟 Tonghuai Guan Yue Temple|0.5|1
 quanzhou|泉州府文廟 Quanzhou Confucian Temple|0.5|1
-quanzhou|靈山聖墓 Lingshan Islamic Holy Tombs|0.5|1
+quanzhou|靈山聖墓 Lingshan Islamic Holy Tombs|0.3|0.5|https://www.wingontravel.com/discovery/scenic-quanzhou-yisilanjiao-temple-77542|永安旅遊：靈山伊斯蘭教聖墓||2026-12-25
 quanzhou|泉州真武廟 Zhenwu Temple of Quanzhou|0.5|1
 quanzhou|蔡氏古民居 Cai Family Ancient Residences|1|2
 quebec_city|芳堤娜城堡 Château Frontenac|0.25|0.75
@@ -5856,9 +5855,9 @@ sanqingshan|婺源篁嶺 Huangling Village|2.5|4
 sanqingshan|靈山 Lingshan Cliff Walk|3|5
 sanqingshan|神農宮溶洞 Shennong Cave|1|2
 sanqingshan|信州古城 Xinzhou Ancient City|1|2
-sanqingshan|龜峰風景區 Guifeng Scenic Area|3|5
-sanqingshan|鵝湖書院 Ehu Academy|0.75|1.5
-sanqingshan|河口古鎮 Hekou Ancient Town|1|2
+sanqingshan|龜峰風景區 Guifeng Scenic Area|4|6|https://you.ctrip.com/sight/yiyang2406/127481.html|攜程：龜峰風景名勝區||2026-12-25
+sanqingshan|鵝湖書院 Ehu Academy|1|1|https://you.ctrip.com/sight/yanshan2389/68177.html|攜程：鵝湖書院||2026-12-25
+sanqingshan|河口古鎮 Hekou Ancient Town|2|3|https://you.ctrip.com/sight/yanshan2389/70727.html|攜程：鉛山河口老街||2026-12-25
 sanqingshan|鉛山連四紙手工造紙體驗 Liansi Paper Workshop in Yanshan|1|2
 sanriku|淨土之濱 Jodogahama Beach|0.75|2
 sanriku|青之洞窟小舟 Blue Cave Boat|0.5|0.75
@@ -6155,7 +6154,7 @@ shaoxing|秋瑾故居 Former Residence of Qiu Jin|0.5|1
 shaoxing|柯岩風景區 Keyan Scenic Area|3|5
 shaoxing|大善塔 Dashan Pagoda|0.25|0.5
 shapotou|沙坡頭景區 Shapotou Scenic Area|4|8
-shapotou|高廟 Gaomiao Temple|0.75|1.5
+shapotou|高廟 Gaomiao Temple|1|3|https://you.ctrip.com/sight/zhongwei1184/50439.html|攜程：高廟保安寺||2026-12-25
 shapotou|北長灘 Beichangtan Village|2|4
 shapotou|中衛鼓樓 Zhongwei Drum Tower|0.25|0.5
 shapotou|大麥地岩畫 Damaidi Rock Art|1|2
@@ -6184,13 +6183,13 @@ shenyang|清福陵 Fuling Tomb|1|2
 shenyang|九一八歷史博物館 September 18 Museum|2||https://en.wikivoyage.org/wiki/Shenyang|Shenyang – Wikivoyage
 shenyang|遼寧省博物館 Liaoning Provincial Museum|2.5|4
 shenyang|遼寧古生物博物館 Paleontological Museum of Liaoning|1.5|2.5
-shenyang|中國工業博物館 China Industrial Museum|1.5|2.5
-shenyang|瀋陽鐵路陳列館 Shenyang Railway Museum|1.5|2.5
-shenyang|瀋陽二戰盟軍戰俘營舊址 Shenyang WWII Allied POW Camp Museum|1|1.5
-shenyang|新樂遺址博物館 Xinle Ancient Ruins Museum|1|1.5
-shenyang|瀋陽太清宮 Taiqing Palace|0.5|0.75
+shenyang|中國工業博物館 China Industrial Museum|2|3|https://you.ctrip.com/sight/shenyang155/78872.html|攜程：中國工業博物館||2026-12-25
+shenyang|瀋陽鐵路陳列館 Shenyang Railway Museum|1.5|3|https://you.ctrip.com/sight/shenyang155/3136160.html|攜程：瀋陽鐵路陳列館||2026-12-25
+shenyang|瀋陽二戰盟軍戰俘營舊址 Shenyang WWII Allied POW Camp Museum|0.5|1|https://you.ctrip.com/sight/shenyang155/1677133.html|攜程：瀋陽二戰盟軍戰俘營遺址陳列館||2026-12-25
+shenyang|新樂遺址博物館 Xinle Ancient Ruins Museum|1|2|https://you.ctrip.com/sight/shenyang155/9265.html|攜程：瀋陽新樂遺址博物館||2026-12-25
+shenyang|瀋陽太清宮 Taiqing Palace|1|2|https://you.ctrip.com/sight/shenyang155/9255.html|攜程：太清宮||2026-12-25
 shenyang|老龍口酒博物館 Laolongkou Wine Museum|0.5|1
-shenyang|瀋陽航空博覽園 Shen-Air Museum|1|2
+shenyang|瀋陽航空博覽園 Shen-Air Museum|1|3|https://you.ctrip.com/sight/shenyang155/141511.html|攜程：瀋飛航空博覽園||2026-12-25
 shenyang|瀋陽審判日本戰犯特別軍事法庭舊址 Shenyang War Criminals Tribunal Site|0.75|1
 shenzhen|平安金融中心雲際觀光層 Ping An Finance Centre|1|1.5
 shenzhen|大鵬所城 Dapeng Fortress|1.5|2.5
@@ -6280,12 +6279,12 @@ shodoshima|妖怪美術館 Yokai Museum|0.75|1.5
 shodoshima|大坂城石切丁場跡 Stone Quarry Ruins|0.5|1
 shunan|蜀南竹海景區 Bamboo Sea Scenic Area|5|8
 shunan|興文石海 Xingwen Geopark|3|5
-shunan|李莊古鎮 Lizhuang|2|3
-shunan|宜賓博物院 Yibin Museum|1|2
-shunan|翠屏山 Cuiping Mountain|1.5|3
-shunan|流杯池公園 Liubeichi Park|0.5|1.5
+shunan|李莊古鎮 Lizhuang|4|8|https://you.ctrip.com/sight/yibin278/49763.html|攜程：建議遊玩 0.5–1 天||2026-12-25
+shunan|宜賓博物院 Yibin Museum|2|3|https://you.ctrip.com/sight/yibin278/1835031.html|攜程：建議遊玩 2–3 小時||2026-12-25
+shunan|翠屏山 Cuiping Mountain|3|5|https://you.ctrip.com/sight/yibin278/49760.html|攜程：建議遊玩 3–5 小時||2026-12-25
+shunan|流杯池公園 Liubeichi Park|1|2|https://you.ctrip.com/sight/yibin278/49770.html|攜程：建議遊玩 1–2 小時||2026-12-25
 shunan|冠英街 Guanying Old Street|0.5|1
-shunan|合江門 Hejiangmen|0.5|1
+shunan|合江門 Hejiangmen|0.5|2|https://you.ctrip.com/sight/yibin278/49781.html|攜程：建議遊玩 0.5–2 小時||2026-12-25
 sibiu|大廣場 The Great Square|0.25|0.75
 sibiu|布魯肯陶爾國家博物館 Brukenthal National Museum|1|2
 sibiu|阿斯特拉露天民俗博物館 ASTRA Museum of Traditional Folk Civilization|2|3.5
@@ -6512,7 +6511,7 @@ sunmoonlake|廣興紙寮 Kuanghsing Paper Factory|1|2
 sunmoonlake|集集武昌宮 Jiji Wuchang Temple|0.25|0.5
 sunmoonlake|日月潭文武廟 Wenwu Temple|0.5|1
 sunmoonlake|水蛙頭步道與九蛙疊像 Shuiwatou Trail|0.5|1
-sunmoonlake|涵碧樓步道 Hanbilou Trail|0.5|1
+sunmoonlake|涵碧樓步道 Hanbilou Trail|1|1|https://www.sunmoonlake.gov.tw/attractions/Attractions?A=20&Id=79|日月潭國家風景區：涵碧文學步道||2026-12-25
 sunmoonlake|明新書院 Mingxin Academy|0.5|0.75
 suva|斐濟博物館 Fiji Museum|1|2
 suva|瑟斯頓花園 Thurston Gardens|0.5|1
@@ -6677,11 +6676,11 @@ taiyuan|晉祠 Jinci Temple|2|3
 taiyuan|山西博物院 Shanxi Museum|2|4
 taiyuan|天龍山石窟 Tianlongshan Grottoes|2|3
 taiyuan|蒙山大佛 Mengshan Giant Buddha|1.5|2.5
-taiyuan|雙塔寺 Twin Pagoda Temple|0.75|1.5
-taiyuan|純陽宮 Chunyang Palace|0.75|1.5
-taiyuan|中國煤炭博物館 China Coal Museum|1|2
-taiyuan|崇善寺 Chongshan Temple|0.5|1
-taiyuan|汾河景區 Fenhe River Park|0.5|1.5
+taiyuan|雙塔寺 Twin Pagoda Temple|1|2|https://you.ctrip.com/sight/taiyuan167/9678.html|攜程：建議遊玩 1–2 小時||2026-12-25
+taiyuan|純陽宮 Chunyang Palace|1|2|https://you.ctrip.com/sight/taiyuan167/145408105.html|攜程：建議遊玩 1–2 小時||2026-12-25
+taiyuan|中國煤炭博物館 China Coal Museum|2|3|https://you.ctrip.com/sight/taiyuan167/50498.html|攜程：建議遊玩 2–3 小時||2026-12-25
+taiyuan|崇善寺 Chongshan Temple|1|2|https://you.ctrip.com/sight/taiyuan167/9680.html|攜程：建議遊玩 1–2 小時||2026-12-25
+taiyuan|汾河景區 Fenhe River Park|1|3|https://you.ctrip.com/sight/taiyuan167/50499.html|攜程：建議遊玩 1–3 小時||2026-12-25
 takamatsu|栗林公園 Ritsurin Garden|1||https://www.my-kagawa.jp/ritsuringarden/feature/ritsuringarden/guide|栗林公園 使用說明|導覽路線走一圈
 takamatsu|地中美術館 Chichu Art Museum|1|2
 takamatsu|直島新美術館 Naoshima New Museum of Art|1|1.5
@@ -6838,14 +6837,14 @@ tianjin|天津博物館 Tianjin Museum|1.5|2.5
 tianjin|國家海洋博物館 National Maritime Museum|2.5|4
 tianjin|濱海圖書館 Tianjin Binhai Library|0.5|1
 tianjin|大沽口砲台 Dagukou Forts|1|1.5
-tianjin|瓷房子 China House Museum|0.75|1.5
-tianjin|楊柳青古鎮 Yangliuqing Ancient Town|2|4
-tianjin|西開教堂 Xikai Church|0.25|0.5
-tianjin|天津自然博物館 Tianjin Natural History Museum|1.5|2.5
-tianjin|靜園 Jing Garden|0.75|1.5
-tianjin|大悲禪院 Dabei Monastery|0.5|1
-tianjin|天津戲劇博物館廣東會館 Tianjin Opera Museum at Guangdong Guild Hall|0.75|1.5
-tianjin|天津動物園 Tianjin Zoo|2|3.5
+tianjin|瓷房子 China House Museum|1|2|https://you.ctrip.com/sight/tianjin154/64504.html|攜程：建議遊玩 1–2 小時||2026-12-25
+tianjin|楊柳青古鎮 Yangliuqing Ancient Town|3|5|https://you.ctrip.com/sight/tianjin154/145540.html|攜程：建議遊玩 3–5 小時||2026-12-25
+tianjin|西開教堂 Xikai Church|0.5|2|https://you.ctrip.com/sight/tianjin154/10630.html|攜程：建議遊玩 0.5–2 小時||2026-12-25
+tianjin|天津自然博物館 Tianjin Natural History Museum|2|3|https://you.ctrip.com/sight/tianjin154/18011.html|攜程：建議遊玩 2–3 小時||2026-12-25
+tianjin|靜園 Jing Garden|1|2|https://you.ctrip.com/sight/tianjin154/10672.html|攜程：建議遊玩 1–2 小時||2026-12-25
+tianjin|大悲禪院 Dabei Monastery|1|2|https://you.ctrip.com/sight/tianjin154/10627.html|攜程：建議遊玩 1–2 小時||2026-12-25
+tianjin|天津戲劇博物館廣東會館 Tianjin Opera Museum at Guangdong Guild Hall|1|1|https://you.ctrip.com/sight/tianjin154/10633.html|攜程：建議遊玩 1 小時||2026-12-25
+tianjin|天津動物園 Tianjin Zoo|3|5|https://you.ctrip.com/sight/tianjin154/10697.html|攜程：建議遊玩 3–5 小時||2026-12-25
 tiantangzhai|天堂寨瀑布群 Tiantangzhai Waterfalls|3|6
 tiantangzhai|天堂寨主峰 Tiantangzhai Summit|2|4
 tiantangzhai|白馬大峽谷 Baima Grand Canyon|1.5|3
@@ -7304,8 +7303,8 @@ weifang|樂道院集中營博物館 Weixian Internment Camp Museum|1|2
 weifang|世界風箏博物館 World Kite Museum|1|2
 weifang|十笏園 Shihu Garden|0.75|1.5
 weifang|楊家埠木版年畫博物館 Yangjiabu New Year Prints Museum|1|2.5
-weifang|坊子德日建築群 Fangzi Eurotown|1|2
-weifang|白浪綠洲濕地公園 Bailang Oasis Wetland Park|1|2
+weifang|坊子德日建築群 Fangzi Eurotown|1|3|https://you.ctrip.com/sight/weifang226/135123.html|攜程：建議遊玩 1–3 小時||2026-12-25
+weifang|白浪綠洲濕地公園 Bailang Oasis Wetland Park|2|3|https://you.ctrip.com/sight/weifang226/125171.html|攜程：建議遊玩 2–3 小時||2026-12-25
 wellington|紐西蘭國立博物館 Te Papa Tongarewa|2|3.5
 wellington|紅色纜車 Wellington Cable Car|0.5|1
 wellington|西蘭迪亞生態保護區 Zealandia Te Māra a Tāne|2|4
@@ -7377,10 +7376,10 @@ wudangshan|十堰市博物館 Shiyan Museum|1|2
 wugongshan|武功山金頂草甸 Wugong Summit Meadows|6|16
 wugongshan|羊獅慕 Yangshimu|3|5
 wugongshan|溫湯鎮 Wentang Hot Spring Town|1.5|3
-wugongshan|義龍洞 Nielong Cave|1|2
+wugongshan|義龍洞 Nielong Cave|1|3|https://you.ctrip.com/sight/shangli2403/141206.html|攜程：孽龍洞||2026-12-25
 wugongshan|安源路礦工人運動紀念館 Anyuan Coal Miners Memorial|1|2
 wugongshan|萍鄉文廟 Pingxiang Confucian Temple|0.5|0.75
-wugongshan|萍鄉博物館 Pingxiang Museum|1|2
+wugongshan|萍鄉博物館 Pingxiang Museum|1|2|https://you.ctrip.com/sight/pingxiang714/2618069.html|攜程：萍鄉博物館||2026-12-25
 wugongshan|楊岐山 Mount Yangqi|2|3
 wuhan|黃鶴樓 Yellow Crane Tower|1.5|2
 wuhan|湖北省博物館 Hubei Provincial Museum|2|3
@@ -7465,7 +7464,7 @@ wuyishan|武夷宮 Wuyi Palace|0.25|0.5
 wuyishan|天心永樂禪寺 Tianxin Yongle Temple|0.5|1
 wuyishan|馬頭岩 Horse Head Rock|1.5|2.5
 wuyishan|閩越王城遺址 Minyue Royal City Ruins|1|2
-wuyishan|大王峰 Great King Peak|0.5|1
+wuyishan|大王峰 Great King Peak|1.5|1.5|https://touch.travel.qunar.com/comment/99972316|去哪兒：大王峰遊客記述||2026-12-25
 wuyishan|五夫鎮 Wufu Town|2|3
 wuyishan|遇林亭窯址 Yulinting Kiln Site|0.5|1
 wuyuan|篁嶺 Huangling|3|5
@@ -7475,12 +7474,12 @@ wuyuan|景德鎮御窯遺址與博物館 Imperial Kiln|1.5|2.5
 wuyuan|古窯民俗博覽區 Ancient Kiln Museum|1.5|2.5
 wuyuan|陶溪川 Taoxichuan|1|2
 wuyuan|瑤里古鎮 Yaoli|1.5|2.5
-wuyuan|汪口村 Wangkou Village|1|2
-wuyuan|清華彩虹橋 Rainbow Bridge of Qinghua|0.5|1
-wuyuan|理坑村 Likeng Village of Officials|1|2
-wuyuan|江嶺 Jiangling Flower Terraces|1|2
-wuyuan|曉起村 Xiaoqi Village|1|2
-wuyuan|虹關村 Hongguan Village|0.75|1.5
+wuyuan|汪口村 Wangkou Village|1|3|https://you.ctrip.com/sight/wuyuan446/17843.html|攜程：婺源汪口||2026-12-25
+wuyuan|清華彩虹橋 Rainbow Bridge of Qinghua|1|2|https://you.ctrip.com/sight/wuyuan446/16728.html|攜程：婺源彩虹橋||2026-12-25
+wuyuan|理坑村 Likeng Village of Officials|2|2|https://you.ctrip.com/sight/wuyuan446/17426.html|攜程：婺源理坑村||2026-12-25
+wuyuan|江嶺 Jiangling Flower Terraces|1|3|https://you.ctrip.com/sight/wuyuan446/25721.html|攜程：婺源江嶺景區||2026-12-25
+wuyuan|曉起村 Xiaoqi Village|2|2|https://you.ctrip.com/sight/wuyuan446/17011.html|攜程：婺源上下曉起||2026-12-25
+wuyuan|虹關村 Hongguan Village|2|2|https://you.ctrip.com/sight/wuyuan446/17451.html|攜程：婺源虹關村||2026-12-25
 wuzhishan|水滿河熱帶雨林風景區 Shuiman River Tropical Rainforest Scenic Area|2|3
 wuzhishan|五指山主峰登山線 Wuzhi Mountain Summit Trail|6|8
 wuzhishan|初保村 Chubao Li Village|0.5|1.5
@@ -7509,7 +7508,7 @@ xiamen|故宮鼓浪嶼外國文物館 Kulangsu Gallery of Foreign Artefacts|1|2
 xiamen|華僑博物院 Overseas Chinese Museum|1|2
 xiamen|中山路步行街 Zhongshan Road Pedestrian Street|1|2
 xiamen|曾厝垵 Zengcuo'an Village|1|2
-xiamen|青礁慈濟宮 Qingjiao Ciji Temple|0.75|1.5
+xiamen|青礁慈濟宮 Qingjiao Ciji Temple|1|2|https://www.wingontravel.com/discovery/scenic-ciji-palace-of-qingjiao-77364|永安旅遊：青礁慈濟祖宮||2026-12-25
 xiamen|廈門園博苑 Xiamen Garden Expo Park|2|4
 xian|回民街 Xi'an Muslim Quarter|1|2
 xian|化覺巷清真大寺 Great Mosque of Xi'an|0.75|1.5|https://chinafortravelers.com/guides/great-mosque-xian/|Great Mosque of Xi'an 2026: Can You Visit, Tickets, Entrance
@@ -7543,7 +7542,7 @@ xianju|如意橋 Ruyi Bridge|0.25|0.75
 xianju|台州府城牆 Taizhou City Wall|1.5|3
 xianju|紫陽古街 Ziyang Old Street|1|2
 xianju|臨海東湖 Linhai East Lake|0.5|1
-xianju|臨海博物館 Linhai Museum|0.75|1.5
+xianju|臨海博物館 Linhai Museum|1|3|https://www.wingontravel.com/discovery/scenic-linhai-museum-46511159|永安旅遊：臨海博物館||2026-12-25
 xianju|國清寺 Guoqing Temple|1|2
 xianju|長嶼硐天 Changyu Dongtian|2|3
 xiapu|太姥山 Taimu Mountain|4|6
@@ -7554,13 +7553,13 @@ xiapu|霞浦沙灘 Xiapu Beach|1|2
 xiapu|霞浦博物館 Xiapu Museum|0.75|1.5
 xiapu|松山天后宮 Songshan Tianhou Temple|0.5|0.75
 xiapu|觀音亭寨 Guanyin Pavilion|0.5|0.75
-xichang|邛海濕地公園 Qionghai Wetland Park|2|4
+xichang|邛海濕地公園 Qionghai Wetland Park|4|8|https://you.ctrip.com/sight/xichang592/19706.html|攜程：建議遊玩 0.5–1 天||2026-12-25
 xichang|邛海 Qionghai Lake|1|3
 xichang|瀘山 Lushan|2|4
 xichang|涼山彝族奴隸社會博物館 Yi Museum|1|2
 xichang|小漁村 Small Fishing Village|0.5|1.5
-xichang|月色風情小鎮 Moonlight Town|1|2
-xichang|大石板古村 Dashiban Village|1|2
+xichang|月色風情小鎮 Moonlight Town|1|2|https://you.ctrip.com/sight/xichang592/4944348.html|攜程：建議遊玩 1–2 小時||2026-12-25
+xichang|大石板古村 Dashiban Village|1|3|https://you.ctrip.com/sight/xichang592/133855620.html|攜程：建議遊玩 1–3 小時||2026-12-25
 xichang|螺髻山 Luoji Mountain|6|8
 xichang|天神堂 Cathedral of the Angels|0.25|0.5
 xijiang|西江東引觀景台 Dongyin Viewpoint|0.5|1
@@ -7572,7 +7571,7 @@ xijiang|石屏山 Shiping Mountain|1.5|2
 xijiang|下司古鎮 Xiasi Ancient Town|1|2
 xijiang|黔東南州民族博物館 Qiandongnan Prefecture Ethnological Museum|1|2
 xijiang|鎮遠和平村舊址 Heping Village Site in Zhenyuan|0.75|1.5
-xijiang|凱里羅漢山森林公園 Luohanshan Forest Park|1|2.5
+xijiang|凱里羅漢山森林公園 Luohanshan Forest Park|1|2|https://www.wingontravel.com/discovery/scenic-luohan-mountain-forest-park-93650|永安旅遊：羅漢山森林公園||2026-12-25
 xilinhot|貝子廟 Beizi Temple|1|2
 xilinhot|額爾敦敖包公園 Erdene Ovoo Park|0.5|1
 xilinhot|平頂山火山群 Pingdingshan Volcanoes|0.5|1.5
@@ -7584,10 +7583,10 @@ xining|青海省博物館 Qinghai Provincial Museum|1.5|2.5
 xining|東關清真大寺 Dongguan Mosque|0.5|1
 xining|北禪寺（北山寺）North Mountain Temple|1|2
 xining|青藏高原野生動物園 Qinghai-Tibet Plateau Wildlife Park|2|3
-xining|青藏高原自然博物館 Plateau Natural History Museum|1.5|2.5
+xining|青藏高原自然博物館 Plateau Natural History Museum|2|3|https://you.ctrip.com/sight/xining237/136219.html|攜程：青藏高原自然博物館||2026-12-25
 xining|莫家街 Mojia Street|0.5|1.5
-xining|老爺山 Laoye Mountain|2|4
-xining|南禪寺 Southern Chan Monastery|0.5|1
+xining|老爺山 Laoye Mountain|3|4|https://you.ctrip.com/sight/datong1446304/9807.html|攜程：大通老爺山||2026-12-25
+xining|南禪寺 Southern Chan Monastery|1|1|https://you.ctrip.com/sight/xining237/136216.html|攜程：南禪寺||2026-12-25
 xinyang|雞公山別墅群與步道 Jigong Mountain Villas and Trails|3|6
 xinyang|報曉峰 Baoxiao Peak|0.5|1
 xinyang|波爾登森林公園 Bolden Forest Park|2|4
@@ -7641,7 +7640,7 @@ yakushima|平內海中溫泉 Hirauchi Kaichu Onsen|0.5|1
 yakushima|永田濱 Nagata Beach|0.5|1.5
 yakushima|湯泊溫泉 Yudomari Onsen|0.5|1
 yakushima|千尋瀑布 Senpiro Falls|0.25|0.75
-yakushima|志戶子榕樹園 Shitogo Gajumaru Banyan Garden|0.5|1
+yakushima|志戶子榕樹園 Shitogo Gajumaru Banyan Garden|0.25|0.25|https://www.town.yakushima.kagoshima.jp/soshiki/kanko_machizukuri/kankosushin/kankospot/kankoshisetu/829.html|屋久島町：志戸子ガジュマル公園||2026-12-25
 yakushima|屋久島水果花園 Yakushima Fruit Garden|0.75|1.5
 yakushima|宮之浦岳 Mount Miyanoura|8|11
 yala|西圖爾帕瓦寺 Sithulpawwa Rajamaha Viharaya|0.75|1.5
@@ -7694,7 +7693,7 @@ yangjiang|紅樹林濕地公園 Hailing Mangrove Wetland Park|1|2
 yangjiang|東平大澳漁村 Dongping Daao Fishing Village|1|3
 yangjiang|陽江風箏博物館 Yangjiang Kite Museum|0.5|1
 yangjiang|北山古寺 Beishan Ancient Temple|0.5|1
-yangjiang|金雞嶺森林公園 Jinjiling Forest Park|1|2
+yangjiang|金雞嶺森林公園 Jinjiling Forest Park|2|3|https://www.wingontravel.com/discovery/scenic-jinjiling-forest-park-73919546|永安旅遊：建議遊玩 2–3 小時||2026-12-25
 yangmingshan|小油坑 Xiaoyoukeng|0.5|0.75
 yangmingshan|擎天崗 Qingtiangang|1|1.5
 yangmingshan|竹子湖 Zhuzihu|1|2
@@ -7716,7 +7715,7 @@ yangzhou|鎮江西津渡 Xijindu|1|2
 yangzhou|鎮江金山 Jinshan|1.5|2.5
 yangzhou|茱萸灣與揚州動物園 Zhuyuwan & Zoo|2.5|4
 yangzhou|汪氏小苑 Wang's Residence|0.75|1
-yangzhou|揚州博物館 Yangzhou Museum|1.5|2.5
+yangzhou|揚州博物館 Yangzhou Museum|2|3|https://www.maigoo.com/citiao/57780.html|買購網：揚州雙博館||2026-12-25
 yangzhou|天寧寺 Tianning Temple|0.75|1
 yangzhou|普哈丁墓園 Puhaddin Tomb Park|0.5|0.75
 yangzhou|史可法紀念館 Shi Kefa Memorial|0.5|0.75
@@ -7738,13 +7737,13 @@ yantai|長島 Changdao Islands|5|8
 yantai|劉公島 Liugong Island|4|6
 yantai|煙台自然博物館 Natural History Museum|1.5||https://en.wikivoyage.org/wiki/Yantai|Yantai – Wikivoyage
 yantai|所城里歷史文化街區 Suochengli Historic Quarter|1|2
-yantai|八仙過海景區 Penglai Eight Immortals Scenic Area|1.5|2.5
+yantai|八仙過海景區 Penglai Eight Immortals Scenic Area|1.5|3|https://you.ctrip.com/sight/yantai170/10581.html|攜程：建議遊玩 1.5–3 小時||2026-12-25
 yantai|牟氏莊園 Mou Family Manor|1.5|2.5
-yantai|煙台市博物館 Yantai Museum|1|2
-yantai|第一海水浴場 No.1 Bathing Beach|0.75|2.5
-yantai|蓬萊三仙山 Penglai Three Immortal Mountains|2|3
-yantai|昆嵛山 Mount Kunyu|3|5
-yantai|太虛宮 Taixu Palace|0.75|1.5
+yantai|煙台市博物館 Yantai Museum|2|3|https://you.ctrip.com/sight/yantai170/1834896.html|攜程：建議遊玩 2–3 小時||2026-12-25
+yantai|第一海水浴場 No.1 Bathing Beach|4|8|https://you.ctrip.com/sight/yantai170/1940072.html|攜程：建議遊玩 0.5–1 天||2026-12-25
+yantai|蓬萊三仙山 Penglai Three Immortal Mountains|3|5|https://you.ctrip.com/sight/yantai170/110244.html|攜程：建議遊玩 3–5 小時||2026-12-25
+yantai|昆嵛山 Mount Kunyu|8|16|https://you.ctrip.com/sight/yantai170/9858.html|攜程：建議遊玩 1–2 天||2026-12-25
+yantai|太虛宮 Taixu Palace|1|2|https://you.ctrip.com/sight/qixia1445082/1408561.html|攜程：建議遊玩 1–2 小時||2026-12-25
 yaremche|普羅比伊瀑布 Probiy Waterfall|0.5|1
 yaremche|霍維拉山 Hoverla|5|8
 yaremche|布科維爾滑雪場 Bukovel|4|8
@@ -7794,12 +7793,12 @@ yinchuan|一百零八塔 108 Stupas|1|2
 yinchuan|沙湖 Shahu Lake|2|4
 yinchuan|賀蘭山國家森林公園 Helan Mountain Forest Park (Suyukou)|3|5
 yinchuan|承天寺塔 Chengtian Temple Pagoda|0.5|1
-yinchuan|海寶塔寺 Haibao Pagoda Temple|0.5|1
+yinchuan|海寶塔寺 Haibao Pagoda Temple|1|1|https://you.ctrip.com/sight/yinchuan239/8820.html|攜程：海寶塔寺||2026-12-25
 yinchuan|水洞溝遺址 Shuidonggou Site|2.5|4
 yinchuan|拜寺口雙塔 Baisikou Twin Pagodas|0.5|1
 yinchuan|銀川玉皇閣 Yuhuang Pavilion|0.25|0.5
 yinchuan|銀川鼓樓 Yinchuan Drum Tower|0.25|0.5
-yinchuan|鳴翠湖國家濕地公園 Mingcui Lake Wetland Park|1.5|3
+yinchuan|鳴翠湖國家濕地公園 Mingcui Lake Wetland Park|3|5|https://you.ctrip.com/sight/yinchuan239/140407.html|攜程：銀川鳴翠湖國家濕地公園||2026-12-25
 yinchuan|寧夏科技館 Ningxia Museum of Science and Technology|1.5|3
 yogyakarta|婆羅浮屠 Borobudur|2|3.5
 yogyakarta|普蘭巴南神廟 Candi Prambanan|1.5|3
@@ -7841,7 +7840,7 @@ yuanyang|新街鎮 Xinjie Old Town|0.5|1.5
 yuanyang|納樓長官司署 Nalou Chieftain Office|1|1.5
 yueyang|岳陽樓 Yueyang Tower|1|2
 yueyang|君山島 Junshan Island|2.5|4
-yueyang|岳陽博物館 Yueyang Museum|1|2
+yueyang|岳陽博物館 Yueyang Museum|1.5|2|https://www.mrjjxw.com/articles/4116787.html|每經智見百科：岳陽市博物館參觀指南||2026-12-25
 yueyang|慈氏塔 Cishi Pagoda|0.25|0.5
 yueyang|岳陽文廟 Confucian Temple|0.5|1
 yueyang|洞庭湖遊船 Dongting Cruise|1|2
@@ -7849,12 +7848,12 @@ yueyang|岳陽非遺中心 Heritage Center|0.75|1.5
 yueyang|張谷英村 Zhangguying Village|2|3
 yulincity|鎮北台 Zhenbeitai|0.5|1.5
 yulincity|紅石峽 Hongshi Gorge|0.75|1.5
-yulincity|榆林老街 Yulin Old Street|1|2.5
+yulincity|榆林老街 Yulin Old Street|2|3|https://you.ctrip.com/sight/yulin485/130369402.html|攜程：建議遊玩 2–3 小時||2026-12-25
 yulincity|榆林市博物館 Yulin City Museum|1|2
 yulincity|陝北歷史文化博物館 Northern Shaanxi Museum|0.75|1.5
 yulincity|榆林鼓樓 Yulin Drum Tower|0.25|0.5
 yulincity|凌霄塔 Lingxiao Pagoda|0.25|0.75
-yulincity|紅鹼淖 Lake Hongjiannao|2|4
+yulincity|紅鹼淖 Lake Hongjiannao|3|5|https://you.ctrip.com/sight/shenmu2762/16793.html|攜程：建議遊玩 3–5 小時||2026-12-25
 yunnan|玉龍雪山 Jade Dragon Snow Mountain|3|4|https://travel.sina.cn/2026-07-11/detail-inihmerf5065343.d.html|玉龍雪山攻略（2026-07）|只算大索道，含排隊；藍月谷另計
 yunnan|麗江古城 Old Town of Lijiang|2|4
 yunnan|木府 Mu Family Mansion|2||https://en.wikivoyage.org/wiki/Lijiang|Lijiang – Wikivoyage
@@ -7960,7 +7959,7 @@ zhangjiakou|張家口市博物館 Zhangjiakou Museum|1|2
 zhangjiakou|雲頂滑雪公園 Genting Secret Garden|4|8
 zhangjiakou|萬龍滑雪場 Wanlong Ski Resort|4|8
 zhangjiakou|翠雲山 Cuiyunshan Resort|3|6
-zhangjiakou|宣化博物館 Xuanhua Museum|0.75|1.5
+zhangjiakou|宣化博物館 Xuanhua Museum|2|3|https://au.trip.com/travel-guide/attraction/zhangjiakou/xuanhua-museum-30575751/|Trip.com: Xuanhua Museum||2026-12-25
 zhangye|七彩丹霞觀景台 Qicai Danxia|2|3
 zhangye|冰溝丹霞 Binggou Danxia|1.5|3
 zhangye|張掖大佛寺 Giant Buddha Temple|1|1.5
@@ -7973,7 +7972,7 @@ zhangye|西來寺 Xilai Temple|0.25|0.75
 zhangye|張掖鼓樓 Zhangye Drum Tower|0.25|0.5
 zhangye|黑水國遺址 Heishuiguo Ruins|0.5|1
 zhangye|高總兵府 Gao Family General's Mansion|0.25|0.5
-zhanjiang|湖光岩 Huguangyan Maar Lake|2|4
+zhanjiang|湖光岩 Huguangyan Maar Lake|3|5|https://www.wingontravel.com/discovery/scenic-huguangyan-scenic-area-81215|永安旅遊：建議遊玩 3–5 小時||2026-12-25
 zhanjiang|硇洲島 Naozhou Island|4|8
 zhanjiang|廣州灣法國公使署舊址 Former French Legation of Kwangchowan|0.5|1
 zhanjiang|聖維多天主教堂 Cathedral of Saint Victor|0.25|0.5
@@ -8014,7 +8013,6 @@ zhengzhou|黃帝故里 Yellow Emperor's Birthplace in Xinzheng|1|2
 zhengzhou|河南省地質博物館 Henan Geological Museum|1|2
 zhengzhou|如意湖 Ruyi Lake|0.5|1
 zhengzhou|鄭州人民公園 Zhengzhou People's Park|0.5|1.5
-zhengzhou|世紀歡樂園 Century Amusement Park|3|6
 zhijin|織金洞 Zhijin Cave|3|4|https://gs.ctrip.com/html5/you/travels/521/4098313.html|織金洞與百里杜鵑遊記（攜程）||2026-12-25
 zhijin|織金大峽谷 Zhijin Grand Canyon|1.5|2|https://gs.ctrip.com/html5/you/travels/521/4098313.html|織金洞與百里杜鵑遊記（攜程）||2026-12-25
 zhijin|百里杜鵑金坡景區 Jinpo Azalea Area|2|4
@@ -8033,14 +8031,14 @@ zhuhai|芒洲濕地公園 Mangzhou Wetland|1|2
 zhuhai|斗門舊街 Doumen Old Street|1|2
 zhuhai|淇澳紅樹林濕地 Qiao Mangroves|1|2
 zigong|自貢恐龍博物館 Dinosaur Museum|2|3
-zigong|鹽業歷史博物館 Salt History Museum|1|2
-zigong|燊海井 Shenhai Well|0.75|1.5
-zigong|中國彩燈博物館 Lantern Museum|0.75|1.5
-zigong|仙市古鎮 Xianshi Old Town|1.5|3
-zigong|桓侯宮 Huanhou Palace|0.25|0.5
-zigong|王爺廟 Wangye Temple|0.5|1
-zigong|榮縣大佛 Rong County Buddha|1|1.5
-zigong|方特恐龍王國 Fantawild Dino Kingdom|4|8
+zigong|鹽業歷史博物館 Salt History Museum|2|3|https://you.ctrip.com/sight/zigong575/63818.html|攜程：建議遊玩 2–3 小時||2026-12-25
+zigong|燊海井 Shenhai Well|1|3|https://you.ctrip.com/sight/zigong575/63828.html|攜程：建議遊玩 1–3 小時||2026-12-25
+zigong|中國彩燈博物館 Lantern Museum|2|3|https://you.ctrip.com/sight/zigong575/63823.html|攜程：建議遊玩 2–3 小時||2026-12-25
+zigong|仙市古鎮 Xianshi Old Town|2|4|https://you.ctrip.com/sight/zigong575/63870.html|攜程：建議遊玩 2–4 小時||2026-12-25
+zigong|桓侯宮 Huanhou Palace|1|2|https://you.ctrip.com/sight/zigong575/127568.html|攜程：建議遊玩 1–2 小時||2026-12-25
+zigong|王爺廟 Wangye Temple|1|2|https://you.ctrip.com/sight/zigong575/1728566.html|攜程：建議遊玩 1–2 小時||2026-12-25
+zigong|榮縣大佛 Rong County Buddha|1|3|https://you.ctrip.com/sight/zigong575/63831.html|攜程：建議遊玩 1–3 小時||2026-12-25
+zigong|方特恐龍王國 Fantawild Dino Kingdom|8|8|https://you.ctrip.com/sight/zigong575/133913249.html|攜程：建議遊玩 1 天||2026-12-25
 ziquejie|紫鵲界梯田觀景區 Ziquejie Terrace Viewpoints|4|6
 ziquejie|正龍村古民居 Zhenglong Village|0.75|1.5
 ziquejie|水車鎮 Shuiche Town|0.5|1

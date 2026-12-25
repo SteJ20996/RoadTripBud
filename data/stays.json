@@ -4892,13 +4892,13 @@
    "min": 8,
    "max": 20,
    "basis": "estimate",
-   "note": "依列出的 8 個景點估算"
+   "note": "依其中 8 個主要景點估算"
   },
   "nanchang": {
    "min": 8,
    "max": 12,
    "basis": "estimate",
-   "note": "依列出的 8 個景點估算"
+   "note": "依其中 8 個主要景點估算"
   },
   "lucca": {
    "min": 16,
@@ -7571,7 +7571,7 @@
    "min": 8,
    "max": 12,
    "basis": "estimate",
-   "note": "依列出的 10 個景點估算"
+   "note": "依列出的 9 個景點估算"
   },
   "xinyang": {
    "min": 8,
