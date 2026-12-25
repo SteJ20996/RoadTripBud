@@ -83,6 +83,7 @@ npm run test:e2e
 | `src/core.js` | 座標轉換、跨海判斷、排程，不碰畫面；其中的中國大陸範圍用 `tools/china_outline.py` 產生 |
 | `src/i18n.js` | 七種語言的介面文字 |
 | `src/app.js` | 介面與兩個地圖引擎 |
+| `vendor/overpass/` | 內嵌的英數字型。上下比例用 `tools/font_metrics.py` 調過，字才會落在按鈕正中間；換新版字型後要重跑一次 |
 | `build.mjs` | 合併成單一 HTML |
 | `wrangler.jsonc`、`.assetsignore` | Cloudflare 的發布設定：網域，以及只公開 `index.html` 和 `share.png` |
 
@@ -94,6 +95,7 @@ npm run test:e2e
 - 虛線只代表搭機、渡輪或郵輪，陸路一律實線。公園裡的封閉道路是深色實線，中央有白色斷續線，不用紅色。
 - GCJ-02 偏移只用在 Google 的普通與地形圖，而且只限中國大陸。港、澳、台、衛星圖和 Esri 都用 WGS-84。大陸的範圍取自 Natural Earth 的國界，陸上誤差約 2 公里；東極、南麂、桂山等離島，以及深圳鹽田、珠海拱北口岸附近會被當成範圍外，加站時要留意。
 - 地圖地名的四種模式不影響介面語言。
+- 介面上的箭頭一律自己畫，不用瀏覽器內建的：下拉選單、可展開的標題、數字欄位都一樣。箭頭離右邊的距離，要等於文字離左邊的距離（`src/style.css` 的 `--in`）。測試會檢查。
 
 ## 分層顯示
 

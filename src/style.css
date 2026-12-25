@@ -12,10 +12,12 @@
   --act: light-dark(#173f8a, #9dbcff);
   --act-ink: light-dark(#ffffff, #0e1a33);
   --safe: #10b981; --warn: #eab308; --danger: #f43f5e;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235a616b' stroke-width='2'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");
   --shadow: 0 1px 2px rgb(0 0 0 / .18), 0 6px 20px rgb(0 0 0 / .14);
   --panel: 400px;
   --cjk: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK TC", system-ui, sans-serif;
 }
+@media (prefers-color-scheme: dark) { :root { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a3abb6' stroke-width='2'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E"); } }
 :root:lang(zh-Hans) { --cjk: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; }
 :root:lang(ja) { --cjk: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, "Noto Sans CJK JP", system-ui, sans-serif; }
 :root:lang(ko) { --cjk: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Noto Sans CJK KR", system-ui, sans-serif; }
@@ -27,6 +29,16 @@ body { background: var(--bg); color: var(--ink); font: 15px/1.5 Overpass, var(--
 h1, h2, h3, p, dl, dd, ul, ol { margin: 0; padding: 0; }
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }
+/* Drop-downs draw their own arrow. The browser's own sits hard against the right edge, whatever the padding. Here it stands
+   as far from the right as the text does from the left (--in), and the box is no wider than what it shows. */
+select { --in: 10px; --up: 8px; appearance: none; field-sizing: content; max-width: 100%; padding: var(--up) calc(var(--in) + 20px) var(--up) var(--in); border: 0; border-radius: 8px; background: var(--arrow) no-repeat right var(--in) center / 12px 8px; text-overflow: ellipsis; cursor: pointer; }
+/* Nor the browser's triangle beside what folds out, nor its two small arrows in a number box: every arrow here is ours. */
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 4px 0 9px; border: solid var(--muted); border-width: 0 2px 2px 0; vertical-align: 3px; rotate: 45deg; }
+details[open] > summary::after { rotate: 225deg; vertical-align: -1px; }
+input[type=number] { appearance: textfield; }
+input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { appearance: none; margin: 0; }
 a { color: var(--act); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid #5b8def; outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -45,9 +57,10 @@ a { color: var(--act); text-underline-offset: 3px; }
 .sign-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .brand { font-weight: 600; font-size: 14px; }
 .brand b { font-weight: 800; margin-right: 4px; }
-.sign select { background: transparent; border: 0; color: #fff; padding: 6px 4px; border-radius: 6px; cursor: pointer; text-overflow: ellipsis; }
+.sign select, #helloLang { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E"); --in: 4px; --up: 6px; color: #fff; }
 .sign select option { color: #15181d; background: #fff; }
-.lang select { font-size: 13px; text-align: right; }
+.lang { flex: none; }
+.lang select { font-size: 13px; }
 .ends { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
 .origin { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; padding: 1px 0; text-align: left; border-radius: 6px; }
 .origin b, .origin small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -162,13 +175,15 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 /* ---- controls floating on the map ---- */
 .float { background: var(--bg); border-radius: 10px; box-shadow: var(--shadow); z-index: 1; }
 .map-top { position: absolute; top: 12px; left: 12px; right: 170px; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }
-.map-trip { display: flex; gap: 8px; }
-.map-top > * { pointer-events: auto; }
-.map-top button, .map-top select { padding: 10px 14px; font-weight: 600; border: 0; background: transparent; border-radius: 10px; }
-.map-top button { background: var(--bg); flex: none; }
+.map-top > div { display: flex; gap: 8px; } /* the two menus, then the two buttons */
+.map-top label, .map-top button { pointer-events: auto; }
+.map-top button, .map-top select { --in: 14px; height: 44px; padding-block: 0; font-weight: 600; border-radius: 10px; }
+.map-top button { padding-inline: var(--in); background: var(--bg); flex: none; }
 .map-top button:hover { background: var(--sunk); }
-.map-top select { width: 100%; cursor: pointer; text-overflow: ellipsis; }
-.recent { width: 164px; }
+.map-top label { display: flex; }
+.map-top label:hover { background: var(--sunk); }
+.map-top select { flex: 1; }
+@supports not (field-sizing: content) { .recent { width: 164px; } } /* or it is as wide as the longest trip in it */
 .map-top option, .map-top optgroup { background: var(--bg); color: var(--ink); }
 #labelDock { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; padding: 8px 6px 6px; max-width: 150px; }
 #labelDock strong { font-size: 13px; padding: 0 8px 4px; }
@@ -249,7 +264,8 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 #card .hint { margin-top: 14px; }
 .fx { color: var(--muted); white-space: nowrap; }
 .currency, .fx-row label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.currency select, .fx-row select { min-width: 0; max-width: 62%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); text-overflow: ellipsis; cursor: pointer; }
+.currency select, .fx-row select, .cost-form select, .cruise-box select { border: 1px solid var(--line); background-color: var(--bg); color: var(--ink); }
+.currency select, .fx-row select { max-width: 62%; }
 .fx-row { margin-top: 14px; color: var(--muted); font-size: 13px; }
 .fx-row p { margin-top: 4px; }
 .fx-row a { color: inherit; }
@@ -412,10 +428,10 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
   .figures dd { font-size: 21px; }
   #figDistance { display: none; }
   .tabs button { padding: 11px 6px; }
-  .map-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; }
-  .map-trip { grid-column: 1 / -1; margin-right: 120px; } /* beside the label switch */
-  .map-trip button, .map-trip select { padding-inline: 9px; }
-  .recent { flex: 1; width: auto; min-width: 0; }
+  .map-top { flex-direction: column; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; }
+  .map-top > div + div { margin-right: 120px; } /* beside the label switch */
+  .fly { flex: 1; }
+  .map-top button, .map-top select { --in: 12px; }
   #labelDock { top: calc(max(10px, env(safe-area-inset-top)) + 54px); right: 10px; padding: 4px; max-width: 112px; }
   #labelDock strong { display: none; }
   #labelDock button { min-height: 40px; font-size: 13px; padding: 6px 8px; }
@@ -458,10 +474,11 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 #legend ul + ul, #legend p + ul { margin-top: 5px; }
 .guide { border: 1px solid var(--line); border-radius: 9px; margin-top: 8px; }
 .guide details + details { border-top: 1px solid var(--line); }
-.guide summary { padding: 11px 12px; font-weight: 650; cursor: pointer; display: flex; align-items: center; gap: 8px; list-style: none; }
-.guide summary::-webkit-details-marker { display: none; }
-.guide summary::after { content: ""; width: 7px; height: 7px; margin-left: auto; border: solid var(--muted); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; }
-.guide details[open] > summary::after { rotate: 225deg; translate: 0 2px; }
+.guide summary { padding: 11px 12px; font-weight: 650; }
+/* a heading or a box as wide as the panel has its arrow at the far end, where the boxes' arrows are */
+.guide summary, #lands > summary, #costs > summary { display: flex; align-items: center; gap: 8px; }
+.guide summary::after, #lands > summary::after, #costs > summary::after { flex: none; margin: 0 3px 0 auto; translate: 0 -2px; }
+.guide details[open] > summary::after, #lands[open] > summary::after, #costs[open] > summary::after { translate: 0 2px; }
 .guide summary small { color: var(--muted); font-weight: 500; }
 .guide details > p, .guide details > .src { padding: 0 12px 12px; display: block; }
 .guide ul { list-style: none; padding: 0 12px 4px; }
@@ -481,7 +498,8 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 .guide .lines + p { padding-top: 4px; }
 #lands, #costs { margin: 4px 0 16px; }
 #lands > summary, #costs > summary { font-size: 15px; font-weight: 700; }
-#lands > summary small, #costs > summary small { color: var(--muted); font-weight: 500; margin-left: 6px; }
+#lands > summary, #costs > summary { padding-right: 12px; }
+#lands > summary small, #costs > summary small { color: var(--muted); font-weight: 500; }
 #lands .guide { font-size: 14px; }
 #lands .hint { margin-top: 6px; }
 #costs { font-size: 14px; }
@@ -491,7 +509,7 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 .cost-form { margin-top: 8px; }
 .cost-form small, .costs small, .total small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
 .cost-form .segmented { margin: 6px 0; }
-.cost-form select { padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+.cost-form select { --in: 8px; --up: 7px; }
 .unit-name { margin: 12px 0 6px; }
 .unit, .pump { display: flex; align-items: center; gap: 6px; flex: none; color: var(--muted); font-size: 13px; }
 .costs li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--line); }
@@ -540,7 +558,7 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 #legend .ln.drive { background: #4f46e5; }
 #legend .ln.shut { background: repeating-linear-gradient(90deg, #15181d 0 6px, #fff 6px 9px); }
 #planRadiusOut { grid-column: 1 / -1; text-align: left; }
-#planLang { margin-left: auto; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; }
+#planLang { --in: 9px; --up: 6px; flex: none; margin-left: auto; border: 1px solid var(--line); font-size: 14px; }
 #planHello { margin: 0 0 12px; font-size: 14px; }
 #planMoreBtn { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; margin-top: 16px; text-align: left; }
 #planMoreBtn small { grid-column: 1; color: var(--muted); font-size: 13px; font-weight: 400; }
@@ -568,7 +586,7 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 .cruises .planned b { font-weight: 650; }
 .cruise-box { margin: 8px 0 0 38px; padding: 9px 12px; background: var(--sunk); border-radius: 9px; font-size: 14px; line-height: 1.45; }
 .cruise-box p { margin: 0 0 6px; }
-.cruise-box select { margin-left: 6px; font: inherit; }
+.cruise-box select { --in: 8px; --up: 4px; margin-left: 6px; }
 .cruise-box .link { padding: 3px 0; text-align: left; }
 .strip .leg.sea span + span { margin-top: 3px; white-space: normal; }
 /* the welcome card, and the question mark on the sign that brings it back */
@@ -582,7 +600,7 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 .hello-sign { margin: 10px; padding: 14px 16px 16px; background: var(--sign); color: #fff; border-radius: 12px; box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 5px #fff; }
 .hello-sign header { gap: 2px; margin: -6px -8px 6px 0; }
 .hello-sign h2 { flex: 1; font-size: 22px; font-weight: 800; outline: 0; }
-#helloLang { max-width: 9em; padding: 6px 4px; border: 0; border-radius: 6px; background: transparent; color: #fff; font-size: 13px; text-align: right; text-overflow: ellipsis; cursor: pointer; }
+#helloLang { flex: none; max-width: 9em; font-size: 13px; }
 #helloLang option { color: #15181d; background: #fff; }
 .hello-sign .x, .hello-sign .x:hover { color: #fff; }
 .hello-sign .x:hover { background: rgb(255 255 255 / .16); }
