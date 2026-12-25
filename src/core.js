@@ -973,10 +973,11 @@ function createCore(DATA) {
     return preset.ids ? [...preset.ids] : poisInStates(preset.states).filter(p => !advisedAgainst(p)).map(p => p.id);
   }
 
-  // Ready-made trips to begin a plan with: the presets that make one journey, some of them one way instead of round.
+  // Ready-made trips to begin a plan with: the presets that make one journey, and routes of one country, state or region
+  // with stops of their own. Those with an end go one way instead of round.
   const TOURS = Object.entries(DATA.TOURS?.trips || {}).map(([id, x]) => {
     const preset = REGION_PRESETS.find(r => r.id === id);
-    return { id, preset, origin: x.origin || preset.origin, end: x.end || '', see: x.see, stops: presetStops(preset), top: DATA.TOURS.top.indexOf(id) + 1 };
+    return { ...x, id, preset, origin: x.origin || preset.origin, end: x.end || '', stops: x.stops || presetStops(preset), top: DATA.TOURS.top.indexOf(id) + 1 };
   });
   const tour = id => TOURS.find(x => x.id === id);
 
@@ -1028,7 +1029,7 @@ function createCore(DATA) {
   // With `widest`, the radius grows up to that when the places inside it do not fill the days, but never across water.
   const DAY_STOPS = 4; // most stops in a day
   // The days a set of stops takes at this pace, none of them free.
-  const wholeTrip = (opts, ids) => buildItinerary({ ...opts, end: opts.end || opts.origin, selectedIds: ids, days: 0, rest: false, dayStops: DAY_STOPS });
+  const wholeTrip = (opts, ids, dayStops = DAY_STOPS) => buildItinerary({ ...opts, end: opts.end || opts.origin, selectedIds: ids, days: 0, rest: false, dayStops });
   function planTrip(opts) {
     if (opts.only) return planWithin({ ...opts, radius: Math.max(50, ...opts.only.map(id => straightMiles(POIS[opts.origin], POIS[id]))) });
     let best = planWithin(opts);

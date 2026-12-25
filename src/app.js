@@ -692,10 +692,13 @@ const tourTrips = new Map();
 // The trip as it comes out at the hours a day the traveller drives, from where it begins by itself.
 function tourTrip(x) {
   const p = draft.prefs, key = [x.id, p.idealHours, p.limitHours, p.departHour, p.startDate, p.originPlay].join();
-  if (!tourTrips.has(key)) tourTrips.set(key, wholeTour(x, x.origin, x.end));
+  if (!tourTrips.has(key)) tourTrips.set(key, easyTour(x, x.origin, x.end));
   return tourTrips.get(key);
 }
-const wholeTour = (x, origin, end) => core.wholeTrip({ ...tripOpts(), ...draft.prefs, origin, end, reverse: false, voyage: null }, x.stops);
+const wholeTour = (x, origin, end, perDay) => core.wholeTrip({ ...tripOpts(), ...draft.prefs, origin, end, reverse: false, voyage: null }, x.stops, perDay);
+// The days suggested leave time to look around: a new place a day on a short route, two on a long one.
+const easyTour = (x, origin, end) => wholeTour(x, origin, end, x.stops.length <= 8 ? 1 : 2);
+const tourName = x => !x.names ? shortName(x.preset) : state.lang.startsWith('zh') ? content(x.names[0]) : x.names[LANG_COL[state.lang]];
 const tourMiles = trip => trip.days.reduce((s, d) => s + d.miles, 0);
 const tourDays = trip => Math.min(trip.days.length, mostDays(tourMiles(trip)));
 const tourLands = x => [...new Set(x.stops.map(id => core.countryOf(POIS[id])))];
@@ -705,15 +708,25 @@ const tourAway = (x, id, stops = x.stops) => Math.min(...stops.map(s => core.str
 const tourNear = (x, id) => tourAway(x, id, x.stops.filter(s => core.seaLegType(id, s) !== 'flight'));
 function tourRow(x) {
   const trip = tourTrip(x), legs = trip.days.flatMap(d => d.legs), by = kind => legs.filter(l => l.sea === kind).length;
-  const facts = [t('placesN', { n: x.stops.length }), distText(tourMiles(trip), x.origin), t('tourDrive', { h: hoursText(Math.round(trip.days.reduce((s, d) => s + d.driveHours, 0))) }),
+  const facts = [x.months && t('tourSeason', { m: monthsText(x.months) }), t('placesN', { n: x.stops.length }), distText(tourMiles(trip), x.origin), t('tourDrive', { h: hoursText(Math.round(trip.days.reduce((s, d) => s + d.driveHours, 0))) }),
     by('flight') && t('tourFlights', { n: by('flight') }), by('ferry') && t('tourFerries', { n: by('ferry') })];
-  return `<li><button type="button" data-tour="${x.id}"${x.id === draft.tour ? ' aria-current="true"' : ''}><b>${esc(shortName(x.preset))}</b><span class="rank">${esc(t('tourAbout', { days: daysText(trip.days.length) }))}</span>
+  return `<li><button type="button" data-tour="${x.id}"${x.id === draft.tour ? ' aria-current="true"' : ''}><b>${esc(tourName(x))}</b><span class="rank">${esc(t('tourAbout', { days: daysText(trip.days.length) }))}</span>
     <small>${esc(x.see.map(id => nameOf(POIS[id])).join(listSep()))}</small><small>${dots(...facts)}</small></button></li>`;
+}
+// Why these months, where that comes from, and whether the dates chosen fall in them.
+function tourNote(x) {
+  if (!x.months) return '';
+  const months = new Set(), from = draft.prefs.startDate;
+  if (from) for (let i = 0; i < draft.days; i++) months.add(new Date(Date.parse(from) + i * 864e5).getUTCMonth() + 1);
+  const off = [...months].filter(m => !x.months.includes(m));
+  return `<div class="tour-note"><p><b>${esc(t('tourSeason', { m: monthsText(x.months) }))}</b> ${esc(x.why.map(w => t(`why_${w}`)).join(' '))}${x.driver ? ` ${esc(t('tourDriver'))}` : ''}</p>
+    ${off.length ? `<p class="off">${esc(t('tourOff', { m: monthsText(off) }))}</p>` : ''}
+    <p class="hint">${esc(t('tourFrom'))} ${x.sources.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join(listSep())}</p></div>`;
 }
 function renderTours(q) {
   const { group, land, area } = picker, rows = list => `<ul class="tours">${list.map(tourRow).join('')}</ul>`, part = (title, list) => list.length ? `<h3>${esc(title)}</h3>${rows(list)}` : '';
   if (q) {
-    const words = x => fold([shortName(x.preset), toSimplified(shortName(x.preset)), x.preset.label].join(' '));
+    const words = x => fold([tourName(x), toSimplified(tourName(x)), x.names?.join(' ') || x.preset.label].join(' '));
     const found = core.TOURS.filter(x => words(x).includes(q) || x.stops.some(id => haystack.get(id).includes(q) || areaWords.get(areaOf(POIS[id])).includes(q)));
     $('originBody').innerHTML = found.length ? rows(found) : `<p class="empty">${esc(t('noResults', { q: picker.q.trim() }))}</p>`;
     return;
@@ -736,17 +749,20 @@ function renderTours(q) {
   };
   const by = here.length < 2 ? '' : choice('tourLand', 'tourLand', 'tourLands', land, here.flatMap(tourLands), countryName) +
     (land && inLand.length > 1 ? choice('tourArea', 'tourArea', 'tourAreas', area, inLand.flatMap(x => tourAreas(x, land)), stateName) : '');
+  // The routes that keep most to the state or country asked for come first, those only passing through last.
+  const share = x => x.stops.filter(id => area ? areaOf(POIS[id]) === area : core.countryOf(POIS[id]) === land).length / x.stops.length;
   const list = area ? inLand.filter(x => tourAreas(x, land).includes(area)) : inLand, sections = {};
-  for (const x of list) (sections[tourLands(x).length > 1 ? '' : tourLands(x)[0]] ||= []).push(x);
-  $('originBody').innerHTML = (by ? `<div class="tour-by">${by}</div>` : '') + Object.entries(sections).sort((a, b) => !a[0] - !b[0] || b[1].length - a[1].length)
-    .map(([code, xs]) => part(code ? countryName(code) : t('tourMixed'), xs)).join('');
+  for (const x of land ? [...list].sort((a, b) => share(b) - share(a)) : list) (sections[tourLands(x).length > 1 ? '' : tourLands(x)[0]] ||= []).push(x);
+  const mixedFirst = land ? 1 : -1;
+  $('originBody').innerHTML = (by ? `<div class="tour-by">${by}</div>` : '') + Object.entries(sections).map(([code, xs]) => [code, xs, code ? countryName(code) : t('tourMixed')])
+    .sort((a, b) => (!a[0] - !b[0]) * mixedFirst || b[1].length - a[1].length || byName(a[2], b[2])).map(([, xs, title]) => part(title, xs)).join('');
 }
 // A route brings its own start, end and days. A loop may begin at any of its stops, so a start on it stays.
 function chooseTour(id) {
   const x = core.tour(id);
   if (!x) return setDraft({ tour: '' });
   const [origin, end] = !x.end ? [x.stops.includes(draft.origin) ? draft.origin : x.origin, ''] : draft.origin === x.end ? [x.end, x.origin] : [x.origin, x.end];
-  setDraft({ tour: id, origin, end, loop: !end, via: '', days: tourDays(wholeTour(x, origin, end)) });
+  setDraft({ tour: id, origin, end, loop: !end, via: '', days: tourDays(easyTour(x, origin, end)) });
 }
 
 function renderOrigin() {
@@ -842,11 +858,15 @@ function setDraft(change) {
   renderPlan();
   $('planDialog').querySelector(`[data-field=${{ tour: 'planTour', origin: 'planOrigin', end: 'planEnd', via: 'planVia' }[Object.keys(change)[0]]}]`)?.focus();
 }
+function renderTour() {
+  const tour = core.tour(draft.tour);
+  $('planTour').innerHTML = `<button type="button" class="field" data-field="planTour"><span>${esc(t('tour'))}</span><b>${esc(tour ? tourName(tour) : t('tourPick'))}</b></button>${tour ? tourNote(tour) : ''}`;
+}
 function renderPlan() {
   const { origin, end, via, loop, days, prefs, first } = draft, tour = core.tour(draft.tour), miles = usesMiles(origin), d = mi => distText(mi, origin);
   press('#planShape button', 'shape', loop ? 'loop' : 'oneway');
   const row = (field, label, id, none) => `<button type="button" class="field${id || none !== 'planPick' ? '' : ' unset'}" data-field="${field}"><span>${esc(t(label))}</span><b>${esc(id ? nameOf(POIS[id]) : t(none))}</b></button>`;
-  $('planTour').innerHTML = `<button type="button" class="field" data-field="planTour"><span>${esc(t('tour'))}</span><b>${esc(tour ? shortName(tour.preset) : t('tourPick'))}</b></button>`;
+  renderTour();
   $('planPlaces').innerHTML = row('planOrigin', 'originLabel', origin, 'planPick') + row('planEnd', 'endLabel', loop ? '' : end, loop ? 'endLoop' : 'planPick');
   $('planMust').innerHTML = row('planVia', 'planVia', via, 'planAny');
   $('planTitle').textContent = t(first ? 'planWelcome' : 'planOpen');
@@ -2925,7 +2945,7 @@ on('planMore', 'input', e => {
   if (key === 'idealHours') p.limitHours = Math.max(p.limitHours, p.idealHours);
   if (key === 'limitHours') p.idealHours = Math.min(p.idealHours, p.limitHours);
   prefLabels(p);
-  if (key !== 'startDate') planLater();
+  if (key === 'startDate') renderTour(); else planLater(); // the date only tells whether the route is in season
 });
 on('planLang', 'change', e => { $('langSelect').value = e.target.value; $('langSelect').dispatchEvent(new Event('change')); renderPlan(); });
 on('planDialog', 'close', () => { clearTimeout(planTimer); planTimer = 0; state.started = true; state.moreTip ||= draft.tipped; save(); });

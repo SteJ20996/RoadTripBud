@@ -424,6 +424,8 @@ def finish():
                     rows.append(f"{name(a)} {name(b)} {m:.1f} {t * 60:.0f} {land or '-'} {road.replace(' ', '_')} {encode(thin(xy))}")
         edges += rows
         print(len(rows), 'roads,', len(number), 'junctions,', sum(map(len, rows)) // 1024, 'KB')
+    # Set by hand in the file afterwards: Voyageurs is reached by MN-11 from International Falls. The nearest road in a straight
+    # line is Canada's Highway 11 on the far side of Rainy Lake.
     text = json.dumps({'checked': '2026-12-23', 'corridors': corridors, 'roads': edges}, ensure_ascii=False, indent=0)
     open(OUT, 'w').write(text + '\n')
     print(OUT, len(text) // 1024, 'KB; corridors', sum(map(len, corridors.values())) // 1024, 'KB')

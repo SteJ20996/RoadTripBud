@@ -505,7 +505,9 @@ test('a leg across the Pacific is drawn as two short lines', () => {
 
 test('ready-made trips: every preset that is one journey, all of it in the days suggested, and only its stops in fewer', () => {
   const { top, trips } = D.TOURS, overviews = ['all50', 'all_na', 'all_global', 'ca_all10', 'eu_all', 'ea_all', 'oc_all', 'sea_all', 'mea_all', 'sa_all'];
-  assert.deepEqual([...Object.keys(trips), ...overviews].sort(), D.REGION_PRESETS.map(r => r.id).sort(), 'each preset is either offered or an overview');
+  const presets = D.REGION_PRESETS.map(r => r.id);
+  assert.deepEqual([...Object.keys(trips).filter(id => !trips[id].stops), ...overviews].sort(), [...presets].sort(), 'each preset is either offered or an overview');
+  assert.ok(Object.keys(trips).every(id => !trips[id].stops || !presets.includes(id)), 'a route with stops of its own has a name of its own');
   assert.equal(top.length, 6);
   assert.ok(new Set(top.map(id => core.continentOf(D.POIS[core.tour(id).origin]))).size >= 5, 'the best are spread over the world');
   assert.deepEqual(new Set(core.TOURS.map(x => core.continentOf(D.POIS[x.origin]))), new Set(['NA', 'EU', 'EA', 'OC', 'SEA', 'MEA', 'SA']), 'every continent has one');
@@ -521,12 +523,42 @@ test('ready-made trips: every preset that is one journey, all of it in the days 
     for (const l of all.days.flatMap(d => d.legs)) for (const [code] of core.milesByLand(l)) assert.ok(!['RU', 'BY', 'KP', 'IR', 'UA'].includes(code), `${x.id}: ${l.from} to ${l.to} through ${code}`);
     const few = Math.max(2, Math.ceil(n / 2)), part = core.planTrip({ ...opts, only: x.stops, days: few });
     if (part.minDays > few) continue; // one way, and the drive alone takes longer
-    assert.ok(part.days.length <= few && part.route.length > 2, `${x.id} in ${few}`);
+    assert.ok(part.days.length <= few && (part.route.length > 2 || x.stops.length < 4), `${x.id} in ${few}`);
     assert.ok(part.route.every(id => x.stops.includes(id)), x.id);
   }
   // From a start that is not one of its stops, the route is still visited in full.
   const x = core.tour('cn_shanxi'), opts = { ...ask, origin: 'beijing', end: '' }, days = core.wholeTrip(opts, x.stops).days.length;
   assert.deepEqual(new Set(core.planTrip({ ...opts, only: x.stops, days }).route), new Set(['beijing', ...x.stops]));
+});
+
+test('ready-made trips: a route for each country and state with three stops or more, by road, with its season and sources', () => {
+  const places = Object.values(D.POIS).filter(p => p.type !== 'campus' && p.type !== 'port'), count = (list, key) => list.reduce((n, p) => { const k = key(p); n[k] = (n[k] || 0) + 1; return n; }, {});
+  // Ukraine and Israel are left out on purpose; the stops of the Philippines and French Polynesia are islands apart.
+  for (const [code, n] of Object.entries(count(places, core.countryOf))) {
+    const own = core.TOURS.filter(x => x.stops.filter(id => core.countryOf(D.POIS[id]) === code).length > x.stops.length / 2).length;
+    if (['UA', 'IL', 'PH', 'PF'].includes(code)) assert.equal(own, 0, code);
+    else if (n >= 3) assert.ok(own, `${code} has ${n} stops and no route of its own`);
+  }
+  const area = p => p.area || p.state, split = ['US', 'CA', 'CN', 'JP', 'AU', 'NZ'];
+  for (const [code, n] of Object.entries(count(places.filter(p => split.includes(core.countryOf(p))), area))) {
+    if (n < 3 || code === 'EA-JP-O') continue; // Okinawa's islands are flights apart
+    assert.ok(core.TOURS.some(x => x.stops.length <= 13 && x.stops.filter(id => area(D.POIS[id]) === code).length >= 2), `${code} has ${n} stops and no route through it`);
+  }
+  const why = ['snow', 'rain', 'storm', 'heat', 'cold', 'closed', 'leaves', 'bloom', 'wildlife', 'mild'], own = core.TOURS.filter(x => x.names);
+  for (const x of core.TOURS) {
+    assert.ok(x.months.length && x.months.every((m, i) => m >= 1 && m <= 12 && (!i || m > x.months[i - 1])), `${x.id}: ${x.months}`);
+    assert.ok(x.why.length <= 2 && x.why.every(w => why.includes(w)) && (x.why.length || x.months.length === 12), `${x.id}: ${x.why}`);
+    assert.ok(x.sources.length && x.sources.every(([name, url]) => name && /^https?:\/\/[^\s]+$/.test(url)), x.id);
+    assert.match(x.checked, /^2026-1[23]-\d\d$/);
+  }
+  // The road to Voyageurs runs along the American shore of Rainy Lake.
+  for (const l of core.wholeTrip({ origin: 'minneapolis', idealHours: 6.5, limitHours: 9 }, core.tour('us_mn').stops).days.flatMap(d => d.legs)) assert.deepEqual(core.milesByLand(l).map(([code]) => code), ['US'], `${l.from} to ${l.to}`);
+  for (let i = 0; i < 6; i++) assert.equal(new Set(own.map(x => x.names[i])).size, own.length, `names in language ${i}`);
+  for (const x of own) {
+    assert.ok(x.names.length === 6 && x.names.every(Boolean) && x.stops.length >= 3 && x.see.length >= 3, x.id);
+    const { days } = core.wholeTrip({ origin: x.origin, end: x.end, idealHours: 6.5, limitHours: 9, departHour: 9, today: '2027-06-01' }, x.stops, 1);
+    assert.ok(days.every(d => d.legs.every(l => l.sea !== 'flight')), `${x.id} is driven, with a ferry at most`);
+  }
 });
 
 test('New Zealand: the car goes from one island to the other by ferry', () => {

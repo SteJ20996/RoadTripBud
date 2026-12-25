@@ -423,6 +423,9 @@ dialog ol { padding-left: 20px; margin: 8px 0; }
 .tour-by { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-top: 12px; }
 .tour-by select { --in: 12px; min-height: 44px; width: 100%; border: 1px solid var(--line); border-radius: 10px; background-color: var(--bg); text-overflow: ellipsis; }
 #planTour + .segmented { margin-top: 12px; }
+.tour-note { margin-top: 8px; font-size: 13px; }
+.tour-note p + p { margin-top: 4px; }
+.tour-note .off { font-weight: 600; }
 summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 #toast { position: fixed; z-index: 9; left: calc(50% + var(--panel) / 2); bottom: 84px; translate: -50% 0; max-width: min(420px, calc(100% - 32px)); padding: 11px 16px; border-radius: 10px; background: #15181d; color: #fff; font-weight: 600; font-size: 14px; box-shadow: var(--shadow); opacity: 0; visibility: hidden; transition: opacity .18s, visibility .18s; }
 #toast.show { opacity: 1; visibility: visible; }

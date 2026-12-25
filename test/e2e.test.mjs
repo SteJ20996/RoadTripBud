@@ -499,15 +499,35 @@ test('browser', opts, async s => {
       assert.equal(await p.locator('#tourArea').count(), 0);
       await p.selectOption('#tourLand', 'US');
       await p.selectOption('#tourArea', 'UT');
-      assert.deepEqual(await rows(), ['sw4', 'rockies']);
+      assert.deepEqual(await rows(), ['us_ut5', 'rockies', 'us_circle', 'sw4'], 'the one that keeps most to Utah first');
       assert.ok(await p.$eval('#tourArea', el => el === document.activeElement));
       await p.click('#originRegions [data-region=EU]');
       assert.match(await text(p, '#originBody h3'), /跨國路線/);
+      assert.ok(await p.$$eval('#originBody h3', l => l.length) >= 18, 'and a heading for each country');
       await p.selectOption('#tourLand', 'FR');
-      assert.deepEqual(await rows(), ['eu_west']);
+      assert.deepEqual(await rows(), ['fr_normandy', 'fr_alsace', 'fr_provence', 'fr_southwest', 'eu_west']);
+      assert.deepEqual(await p.$$eval('#originBody h3', l => l.map(h => h.textContent)), ['法國', '跨國路線']);
       await p.fill('#originSearch', '青海湖');
       assert.deepEqual(await rows(), ['cn_qinggan']);
-      await p.fill('#originSearch', '紐西蘭');
+      // a route says when to go, why and where that comes from, and tells when the dates chosen are outside those months
+      await p.fill('#originSearch', '冰島環島');
+      const season = m => [...new Intl.DateTimeFormat('zh-TW', { month: 'short' }).format(new Date(2027, m - 1, 15))].join('');
+      const ring = trips.is_ring, off = [1, 2, 12].find(m => !ring.months.includes(m));
+      assert.match(await text(p, '[data-tour=is_ring]'), new RegExp(`約 5 天[\\s\\S]*適合 ${season(ring.months[0])}`));
+      await p.click('[data-tour=is_ring]');
+      assert.match(await text(p, '.tour-note'), /^適合 [\s\S]*路線與季節參考：/);
+      assert.deepEqual(await p.$$eval('.tour-note a', l => l.map(a => a.href)), ring.sources.map(([, url]) => new URL(url).href));
+      assert.equal(await p.locator('.tour-note .off').count(), 0, 'no dates yet');
+      await p.click('#planMoreBtn');
+      const date = (y, m) => p.fill('#planMore [type=date]', `${y}-${String(m).padStart(2, '0')}-10`), year = new Date().getFullYear() + 1;
+      await date(year, off);
+      assert.match(await text(p, '.tour-note .off'), new RegExp(`有一段在 ${season(off)}`));
+      await date(year, ring.months[Math.floor(ring.months.length / 2)]);
+      assert.equal(await p.locator('.tour-note .off').count(), 0);
+      await p.fill('#planMore [type=date]', '');
+      await p.click('#planMoreBtn');
+      await p.click('[data-field=planTour]');
+      await p.fill('#originSearch', '紐西蘭南北島');
       await p.keyboard.press('Enter');
       // one way, with its own start, end and days
       assert.deepEqual([await value('planTour'), await value('planOrigin'), await value('planEnd')], ['紐西蘭南北島自駕', '奧克蘭', '皇后鎮與瓦納卡']);
@@ -527,7 +547,7 @@ test('browser', opts, async s => {
       await p.click('#planMoreBtn');
       assert.ok(await p.locator('#planRadiusSlider').isHidden(), 'no range to set: the stops are the route’s');
       await days(whole - 3);
-      assert.match(await text(p, '#planPreview'), new RegExp(`${whole - 3} 天排得下其中 \\d 站。全部 10 站約要 ${whole} 天。`));
+      assert.match(await text(p, '#planPreview'), new RegExp(`${whole - 3} 天排得下其中 \\d 站。全部 10 站至少要 ${whole} 天。`));
       await p.click(`#planPreview [data-days="${whole}"]`);
       assert.match(await text(p, '#planSummary'), new RegExp(`^${whole} 天，10 站`));
       // a start near the route keeps it
