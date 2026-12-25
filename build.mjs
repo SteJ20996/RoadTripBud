@@ -68,6 +68,8 @@ data.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
 if (data.ROAD_COUNTRIES.roads.split(',').length !== data.ROAD_LINES.roads.length) throw new Error('road_countries.json is out of step with road_lines.json: run tools/road_countries.mjs');
 addRoads(data, JSON.parse(read('data/east_roads.json')));
 data.STAYS = JSON.parse(read('data/stays.json'));
+const { top, trips } = JSON.parse(read('data/tours.json'));
+data.TOURS = { top, trips };
 // Every sight needs a time: from a page that says so (it has an address), or our estimate.
 for (const line of read('data/sight_times.txt').split('\n')) {
   if (!line || line[0] === '#') continue;

@@ -21,6 +21,7 @@ D.COSTS.tickets = readTickets(read('data/tickets.txt'));
 const SEE = JSON.parse(read('data/city_sights.json')), SEE_ASIA = JSON.parse(read('data/asia_sights.json'));
 const FIRST_SIGHTS = structuredClone(SEE.cities);
 for (const [id, list] of Object.entries(SEE_ASIA.cities)) SEE.cities[id] = [...(SEE.cities[id] || []), ...list];
+D.TOURS = JSON.parse(read('data/tours.json'));
 const createCore = new Function(read('src/core.js') + ';return createCore')(), core = createCore(D);
 const FAME = Object.fromEntries(read('data/fame.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')).map(([id, , n]) => [id, +n]));
 setZooms(D, FAME);
@@ -500,6 +501,40 @@ test('a leg across the Pacific is drawn as two short lines', () => {
   assert.equal(paths.length, 2);
   for (const p of paths) assert.ok(Math.abs(p[0][1] - p.at(-1)[1]) < 180);
   assert.equal(core.seaPaths('paris', 'nyc').length, 1);
+});
+
+test('ready-made trips: every preset that is one journey, all of it in the days suggested, and only its stops in fewer', () => {
+  const { top, trips } = D.TOURS, overviews = ['all50', 'all_na', 'all_global', 'ca_all10', 'eu_all', 'ea_all', 'oc_all', 'sea_all', 'mea_all', 'sa_all'];
+  assert.deepEqual([...Object.keys(trips), ...overviews].sort(), D.REGION_PRESETS.map(r => r.id).sort(), 'each preset is either offered or an overview');
+  assert.equal(top.length, 6);
+  assert.ok(new Set(top.map(id => core.continentOf(D.POIS[core.tour(id).origin]))).size >= 5, 'the best are spread over the world');
+  assert.deepEqual(new Set(core.TOURS.map(x => core.continentOf(D.POIS[x.origin]))), new Set(['NA', 'EU', 'EA', 'OC', 'SEA', 'MEA', 'SA']), 'every continent has one');
+  const ask = { idealHours: 6.5, limitHours: 9, safetyWeight: 75, mixPct: 30, departHour: 9, today: '2027-06-01' };
+  for (const x of core.TOURS) {
+    for (const id of [...x.see, x.origin, ...(x.end ? [x.end] : [])]) assert.ok(x.stops.includes(id), `${x.id}: ${id}`);
+    assert.equal(x.see.length, new Set(x.see).size);
+    for (const id of x.stops) assert.ok(!['EU-UA', 'MEA-IL'].includes(D.POIS[id].state), `${x.id}: ${id}`);
+    const opts = { ...ask, origin: x.origin, end: x.end }, whole = core.wholeTrip(opts, x.stops), n = whole.days.length;
+    const all = core.planTrip({ ...opts, only: x.stops, days: n });
+    assert.deepEqual(new Set(all.route), new Set(x.stops), `${x.id} in ${n} days`);
+    assert.equal(all.days.length, n, x.id);
+    for (const l of all.days.flatMap(d => d.legs)) for (const [code] of core.milesByLand(l)) assert.ok(!['RU', 'BY', 'KP', 'IR', 'UA'].includes(code), `${x.id}: ${l.from} to ${l.to} through ${code}`);
+    const few = Math.max(2, Math.ceil(n / 2)), part = core.planTrip({ ...opts, only: x.stops, days: few });
+    if (part.minDays > few) continue; // one way, and the drive alone takes longer
+    assert.ok(part.days.length <= few && part.route.length > 2, `${x.id} in ${few}`);
+    assert.ok(part.route.every(id => x.stops.includes(id)), x.id);
+  }
+  // From a start that is not one of its stops, the route is still visited in full.
+  const x = core.tour('cn_shanxi'), opts = { ...ask, origin: 'beijing', end: '' }, days = core.wholeTrip(opts, x.stops).days.length;
+  assert.deepEqual(new Set(core.planTrip({ ...opts, only: x.stops, days }).route), new Set(['beijing', ...x.stops]));
+});
+
+test('New Zealand: the car goes from one island to the other by ferry', () => {
+  assert.equal(core.seaLegType('wellington', 'abeltasman'), 'ferry');
+  assert.equal(core.seaLegType('kaikoura', 'wellington'), 'ferry');
+  assert.equal(core.seaLegType('auckland', 'christchurch'), 'flight');
+  const x = core.tour('oc_nz'), legs = core.wholeTrip({ origin: x.origin, end: x.end, idealHours: 6.5, limitHours: 9 }, x.stops).days.flatMap(d => d.legs).filter(l => l.sea);
+  assert.deepEqual(legs.map(l => [l.from, l.to, l.sea]), [['wellington', 'abeltasman', 'ferry']]);
 });
 
 test('every preset gives a complete plan inside the driving limit', () => {
