@@ -2245,7 +2245,11 @@ const flightName = c => `${airportText(c.from)} → ${airportText(c.to)}`;
 const firm = code => HOPS.airlines[code], firmsOf = key => HOPS.routes[key].airlines.map(x => flyerName(firm(x.code)));
 const firmsText = key => { const names = firmsOf(key); return names.length > 2 ? t('hopFirms', { a: names[0], n: names.length }) : listText(names); };
 // The flights and the boat between two stops, as far as we know them: { legs: [{ key, from, to }], boat }.
-const crossing = (a, b) => ({ legs: core.hopBetween(a, b)?.legs || [], boat: HOPS.boats.find(x => x.a.includes(a) && x.b.includes(b) || x.b.includes(a) && x.a.includes(b)) });
+// Beside a car ferry only a non-stop flight is worth a word.
+const crossing = (a, b) => {
+  const legs = core.hopBetween(a, b)?.legs || [];
+  return { legs: legs.length > 1 && core.seaLegType(a, b) === 'ferry' ? [] : legs, boat: HOPS.boats.find(x => x.a.includes(a) && x.b.includes(b) || x.b.includes(a) && x.a.includes(b)) };
+};
 const minutesOf = key => { const all = HOPS.routes[key].airlines.map(x => x.min).filter(Boolean); return all.length ? Math.min(...all) : 0; };
 const farePrice = p => new Intl.NumberFormat(state.lang, { style: 'currency', currency: p.cur, maximumFractionDigits: 0 }).format(p.amount);
 const inUsd = p => p.amount / (rates?.rates[p.cur] || 1);
