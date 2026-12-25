@@ -1912,11 +1912,17 @@
   },
   "denali": {
    "fix": {
+    "lat": 63.728443,
+    "lon": -148.886572,
     "hours": "園區全年開放；夏季自用車只能到 15 英里處的 Savage River，再進去須搭巴士（5 月中至 9 月中）",
     "cutoff": "Pretty Rocks 新橋 2026/9 完工，2027 年恢復全線巴士；Eielson 遊客中心 2027 年起換屋頂，最多關閉兩年；巴士票請提前訂"
    },
-   "why": "cutoff: 'landslide repair, buses only to Mile 43' -> bridge finished 2 Sep 2026, full bus service in 2027, Eielson closed up to 2 years: matches checked_access and the NPS conditions page. hours: buses from mid-May, not end of May.",
+   "why": "lat, lon: the summit area, 83 miles from any road -> the park entrance, as the park asks drivers to enter it. cutoff: 'landslide repair, buses only to Mile 43' -> bridge finished 2 Sep 2026, full bus service in 2027, Eielson closed up to 2 years: matches checked_access and the NPS conditions page. hours: buses from mid-May, not end of May.",
    "sources": [
+    {
+     "title": "NPS: Denali directions",
+     "url": "https://www.nps.gov/dena/planyourvisit/directions.htm"
+    },
     {
      "title": "NPS: Denali current conditions",
      "url": "https://www.nps.gov/dena/planyourvisit/conditions.htm"

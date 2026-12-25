@@ -526,6 +526,15 @@ test('browser', opts, async s => {
       assert.equal(await p.locator('.tour-note .off').count(), 0);
       await p.fill('#planMore [type=date]', '');
       await p.click('#planMoreBtn');
+      // and what a driver has to know before setting out
+      await p.click('[data-field=planTour]');
+      await p.fill('#originSearch', '青海湖');
+      await p.click('[data-tour=cn_qinggan]');
+      for (const [lang, words] of [['en', /G227 .* is closed/], ['zh-TW', /G227 .*封閉/]]) {
+        await p.selectOption('#planLang', lang);
+        assert.match(await text(p, '.tour-note p:nth-of-type(2)'), words);
+        assert.equal(await p.getAttribute('.tour-note p:nth-of-type(2) a', 'href'), trips.cn_qinggan.note[3]);
+      }
       await p.click('[data-field=planTour]');
       await p.fill('#originSearch', '紐西蘭南北島');
       await p.keyboard.press('Enter');
@@ -905,7 +914,7 @@ test('browser', opts, async s => {
     }),
 
     s.test('a loop runs either way, with the timing problems of each', async t => {
-      const p = await open(t, { state: { startDate: '2099-12-07', departHour: 11 } });
+      const p = await open(t, { state: { startDate: '2099-12-07', departHour: 8 } });
       const names = () => p.locator('#dayList .stop .nm').allTextContents();
       const first = [...new Set(await names())];
       assert.match(await text(p, '#tripTools .dir'), /時間不順[\s\S]*時間不順/);

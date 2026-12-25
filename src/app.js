@@ -721,6 +721,7 @@ function tourNote(x) {
   const off = [...months].filter(m => !x.months.includes(m));
   return `<div class="tour-note"><p><b>${esc(t('tourSeason', { m: monthsText(x.months) }))}</b> ${esc(x.why.map(w => t(`why_${w}`)).join(' '))}${x.driver ? ` ${esc(t('tourDriver'))}` : ''}</p>
     ${off.length ? `<p class="off">${esc(t('tourOff', { m: monthsText(off) }))}</p>` : ''}
+    ${x.note ? `<p>${esc(state.lang.startsWith('zh') ? content(x.note[0]) : x.note[1])} ${outLink(x.note[3], x.note[2])}</p>` : ''}
     <p class="hint">${esc(t('tourFrom'))} ${x.sources.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join(listSep())}</p></div>`;
 }
 function renderTours(q) {

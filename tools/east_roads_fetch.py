@@ -180,4 +180,5 @@ def main():
     say('done', got, 'row groups', total, 'roads')
 
 
-main()
+if __name__ == '__main__':
+    main()

@@ -139,13 +139,16 @@ export function markMedia(data) {
 }
 
 // The roads of China, Japan, Korea and Taiwan (data/east_roads.json, traced from OpenStreetMap) follow those traced from Natural Earth.
-// Their minutes are driving times; the minutes of the others only tell which way is quicker.
-export function addRoads(data, east) {
+// Their minutes are driving times; the minutes of the others only tell which way is quicker. After them come the few roads elsewhere
+// that Natural Earth lacks (data/gap_roads.json), from the same source.
+export function addRoads(data, east, gaps) {
   const { roads, corridors } = data.ROAD_LINES;
   data.ROAD_LINES.timed = roads.length;
   roads.push(...east.roads);
+  data.ROAD_LINES.gaps = roads.length;
+  roads.push(...gaps.roads);
   Object.assign(corridors, east.corridors);
-  data.ROAD_COUNTRIES.roads += ','.repeat(east.roads.length); // each row names its country itself
+  data.ROAD_COUNTRIES.roads += ','.repeat(east.roads.length) + ',' + gaps.lands; // the rows of the first name their country themselves
   return data;
 }
 

@@ -425,7 +425,11 @@ def finish():
         edges += rows
         print(len(rows), 'roads,', len(number), 'junctions,', sum(map(len, rows)) // 1024, 'KB')
     # Set by hand in the file afterwards: Voyageurs is reached by MN-11 from International Falls. The nearest road in a straight
-    # line is Canada's Highway 11 on the far side of Rainy Lake.
+    # line is Canada's Highway 11 on the far side of Rainy Lake. Kings Canyon is joined to the Lasseter Highway by the sealed
+    # Luritja Road, whose length is taken from Tourism Central Australia (473 km from Alice Springs in all).
+    # Munnar and Carnarvon Gorge lie at the end of a straight line to the nearest road, 1.24 times its length. Denali: the last row,
+    # AK-3 to the park entrance, 240 miles (National Park Service). "round" names the pairs whose long way round is no gap in
+    # the map: the Southern Alps and Lake Michigan lie between them.
     text = json.dumps({'checked': '2026-12-23', 'corridors': corridors, 'roads': edges}, ensure_ascii=False, indent=0)
     open(OUT, 'w').write(text + '\n')
     print(OUT, len(text) // 1024, 'KB; corridors', sum(map(len, corridors.values())) // 1024, 'KB')
