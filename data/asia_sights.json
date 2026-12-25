@@ -1,6 +1,17 @@
 {
  "checked": "2026-12-25",
  "note": "Sights at the stops of asia_stops.json, and more of them at the East Asian stops the map already had. Places come from Wikivoyage (CC BY-SA 4.0, dump of 2026-12-01), Wikidata (CC0) and OpenStreetMap (ODbL). Entries with sources were checked against those pages on the date above; the others were not, and say so on their card.",
+ "notices": {
+  "iwamiginzan": {
+   "text": "龍源寺間步因土石崩落封路，2026/12/7 起公告暫停開放，沒有重開日期。電動接駁車只到清水寺前停車場；那裡的清水谷精煉所遺跡、清水寺和新切間步仍可參觀。",
+   "sources": [
+    {
+     "title": "石見銀山公式（大田市）：龍源寺間歩 休場のお知らせ（2026-12-07）",
+     "url": "https://www.ginzan-wm.jp/iwamiginzan-ryugenzimabu-closedforthetimebeing/?parent=ooda"
+    }
+   ]
+  }
+ },
  "cities": {
   "saihanba": [
    {
@@ -13752,8 +13763,12 @@
     "kind": "landmark",
     "why": "唯一不必跟團就能自行走進的銀礦坑道，也可請導覽解說。",
     "book": "none",
-    "note": "冬季開放至16:00",
+    "note": "坍方封路，暫停開放，重開日未定；可改看清水寺前的新切間步",
     "sources": [
+     {
+      "title": "石見銀山公式（大田市）：龍源寺間歩 休場のお知らせ（2026-12-07）",
+      "url": "https://www.ginzan-wm.jp/iwamiginzan-ryugenzimabu-closedforthetimebeing/?parent=ooda"
+     },
      {
       "title": "はじめての石見銀山（2025）",
       "url": "https://www.ginzan-wm.jp/wp-content/uploads/2025/03/R7.2.28_%E3%81%AF%E3%81%98%E3%82%81%E3%81%A6%E3%81%AE%E7%9F%B3%E8%A6%8B%E9%8A%80%E5%B1%B1.pdf"
