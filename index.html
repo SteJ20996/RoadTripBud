@@ -3792,7 +3792,6 @@ try {
   for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === typeof DEFAULTS[k] && Array.isArray(saved[k]) === Array.isArray(DEFAULTS[k])) state[k] = saved[k];
   if (!store.get(STORE)) Object.assign(state, { lang: browserLang(), group: homeGroup() });
   else if (saved.started === undefined) state.started = true; // visitors from before the questions existed
-  if (store.get(STORE) && saved.hello === undefined) state.hello = true; // and from before the card, who know the site
   // Until now everyone began with an example from Los Angeles. Whoever never changed it did not choose it.
   const example = ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'];
   if (saved.lang && saved.rangeSet === undefined && state.origin === 'la' && !state.end && !state.planned && String(state.selected) === String(example)) {
@@ -6708,7 +6707,7 @@ on('engineDialog', 'click', e => { if (e.target === e.currentTarget || e.target.
 addEventListener('resize', () => { if (state.engine === 'leaflet') leafletEngine.map.invalidateSize(); });
 
 // ===================================================================== welcome card
-// What the site is and what it can do: once for a first visitor, and again from the question mark on the sign.
+// What the site is and what it can do: once for everyone, those who came before it too, and again from the question mark.
 // A shared trip opens without it, since whoever sent the link has said what it is; the card waits for the next visit.
 function renderHello() {
   $('helloPrefs').textContent = t('helloPrefs', { more: t('planMore') });
