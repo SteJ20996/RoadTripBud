@@ -277,6 +277,9 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 .social small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tags { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 8px; font-size: 13.5px; }
 #card .hint { margin-top: 14px; }
+.body.hop > p + p { margin-top: 10px; }
+.body.hop > p.hint { margin: 0; }
+.nb { white-space: nowrap; }
 .fx { color: var(--muted); white-space: nowrap; }
 .currency, .fx-row label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .currency select, .fx-row select, .cost-form select, .cruise-box select { border: 1px solid var(--line); background-color: var(--bg); color: var(--ink); }
@@ -584,6 +587,10 @@ dl.ride .link { padding: 0; min-height: 0; text-align: start; }
 .segmented.kinds { flex-wrap: wrap; margin-top: 12px; }
 .segmented.kinds button { flex: 1 0 auto; padding-inline: 6px; white-space: nowrap; }
 #airBtn { margin-top: 12px; }
+#hopBtn { margin-top: 8px; }
+.strip .leg .link { display: block; padding: 3px 0; text-align: left; font-size: inherit; line-height: 1.4; }
+.strip .leg small { display: block; font-size: 13px; line-height: 1.45; }
+.record summary { padding: 8px 0; font-size: 14px; }
 .lots { list-style: none; border-bottom: 1px solid var(--line); margin: 8px 0; }
 .gap + .gap { margin-top: 8px; }
 #legend i.lot { font-size: 11px; font-style: normal; border-width: 2px; }

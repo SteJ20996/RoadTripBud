@@ -2791,9 +2791,8 @@
    "country": "TZ",
    "phone": null,
    "licence": {
-    "what": "公司自稱是受坦尚尼亞民航局（TCAA）監理、每年檢查的航空業者；沒找到官方名單",
-    "url": "https://www.balloonsafaris.com/safety",
-    "weak": true
+    "what": "歐盟的飛安禁飛名單列出它的營運許可 TCAA/AOC/029；坦尚尼亞所有業者都在這份名單上（2026 年 12 月 10 日版）",
+    "url": "https://transport.ec.europa.eu/transport-themes/eu-air-safety-list_en"
    },
    "accidents": [
     {

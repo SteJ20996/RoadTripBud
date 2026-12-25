@@ -1526,6 +1526,43 @@ test('browser', opts, async s => {
       assert.match(await stopped.locator('#card').innerText(), /空中觀光[\s\S]*下龍灣/);
       assert.equal(await stopped.locator('#card [data-ride]').count(), 0);
     }),
+    s.test('flights between islands: in the day list, on the stop card, on one list, and in the text', async t => {
+      const p = await open(t, { state: { origin: 'honolulu', selected: ['honolulu', 'maui', 'kauai', 'hawaiivolcanoes'], states: [] } });
+      const legs = p.locator('#dayList .leg.sea'), n = await legs.count();
+      assert.ok(n >= 4);
+      for (let i = 0; i < n; i++) assert.ok(await legs.nth(i).locator('[data-hop]').count(), 'every leg names its flight');
+      assert.match(await legs.first().innerText(), /檀香山 HNL → .+ [A-Z]{3} · [\s\S]*起飛前還車/);
+      await legs.locator('[data-hop]').first().click();
+      const card = p.locator('#card');
+      assert.match(await card.innerText(), /定期班機[\s\S]*想帶車過去[\s\S]*班次[\s\S]*價格/);
+      const more = card.locator('details.record').first();
+      assert.equal(await more.getAttribute('open'), null);
+      await more.locator('summary').click();
+      assert.match(await more.innerText(), /安全紀錄[\s\S]*歐盟禁飛名單/);
+      await card.locator('[data-card=back]').click();
+      assert.match(await card.innerText(), /跨島班機 \d/);
+      await card.locator('.links.air [data-hop]').first().click();
+      await card.locator('[data-card=back]').click();
+      await card.locator('[data-card=hops]').click();
+      const list = p.locator('#originBody [data-flight]');
+      assert.ok(await list.count() >= 6);
+      await p.fill('#originSearch', 'santorini');
+      await p.waitForFunction(() => document.querySelectorAll('#originBody [data-flight*=JTR]').length);
+      assert.equal(await list.count(), await p.locator('#originBody [data-flight*=JTR]').count());
+      await list.first().click();
+      assert.match(await card.locator('h2').innerText(), /JTR/);
+      await p.locator('[data-tool=export]').first().click();
+      assert.match(await p.inputValue('#exportText'), /搭機[\s\S]*起飛前還車[\s\S]*HNL → [\s\S]*https:/);
+      // where nobody flies, the boat, with or without the car
+      for (const [origin, to, words] of [['aomori', 'hakodate', /渡輪[\s\S]*津輕海峽[\s\S]*先問租車公司/], ['xiamen', 'kinmen', /渡輪[\s\S]*小三通[\s\S]*只載人/]]) {
+        const q = await open(t, { state: { origin, selected: [origin, to], states: [] } }), leg = q.locator('#dayList .leg.sea').first();
+        assert.match(await leg.innerText(), words);
+        await leg.locator('[data-hop]').click();
+        assert.match(await q.locator('#card').innerText(), /車子\s*(可以開上船|不能上船)/);
+      }
+      const road = await open(t, { state: { origin: 'kaohsiung', selected: ['kaohsiung', 'liuqiu'], states: [] } });
+      assert.equal(await road.locator('#dayList .leg.sea').count(), 0, 'Donggang is on the main island');
+    }),
     s.test('a day opens in the map service that can drive there', async t => {
       const links = async (origin, selected) => { const p = await open(t, { state: { origin, selected, states: [] } }); return p.locator('#dayList .nav a').evaluateAll(l => l.map(a => a.href)); };
       const [us, kr, cn] = [await links('la', ['la', 'lv', 'zion']), await links('seoul', ['seoul', 'jeonju', 'busan']), await links('beijing', ['beijing', 'pingyao', 'xian'])];

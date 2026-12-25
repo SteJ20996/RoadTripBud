@@ -75,6 +75,11 @@ data.TOURS = { top, trips };
   const { rides, places, operators } = JSON.parse(read('data/air_tours.json'));
   data.AIR = { rides, places, operators };
 }
+// Scheduled flights to and between islands, and the boats where nobody flies.
+{
+  const { airports, airlines, routes, boats, eu } = JSON.parse(read('data/island_flights.json'));
+  data.HOPS = { airports, airlines, routes, boats, eu };
+}
 // Every sight needs a time: from a page that says so (it has an address), or our estimate.
 for (const line of read('data/sight_times.txt').split('\n')) {
   if (!line || line[0] === '#') continue;
