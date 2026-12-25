@@ -219,6 +219,18 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 .zones li::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 5px; border-radius: 3px; background: var(--k); }
 .zones div { display: flex; justify-content: space-between; gap: 10px; font-weight: 650; font-size: 15px; }
 .zones small { display: block; color: var(--muted); font-size: 13px; }
+.sos-nums { display: flex; flex-wrap: wrap; gap: 8px; }
+.sos-nums a { display: flex; flex-direction: column; align-items: center; min-width: 76px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, #f43f5e 12%, var(--sunk)); color: inherit; text-decoration: none; }
+.sos-nums b { font-size: 20px; }
+.sos-nums small { color: var(--muted); font-size: 12px; text-align: center; }
+.sos-lines { list-style: none; }
+.sos-lines li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.sos-lines li:last-child { border: 0; }
+.sos-lines span { color: var(--muted); font-size: 12px; }
+.sos-lines small { display: block; color: var(--muted); font-size: 13px; }
+.guide.sos > details > :not(summary) { margin-left: 12px; margin-right: 12px; }
+.guide.sos details.home { border: 1px solid var(--line); border-radius: 9px; margin-bottom: 12px; }
+.guide.sos details.home > :not(summary) { margin-left: 12px; margin-right: 12px; }
 .foods { list-style: none; }
 .foods li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .foods li:last-child { border: 0; }

@@ -911,6 +911,41 @@ function licenceHtml(p) {
   const s = n.text[LANG_COL[state.lang]];
   return `<h3>${esc(t('licence'))}</h3><p>${esc(content(s))}</p><p>${outLink(n.url, n.site)}</p>`;
 }
+// ===================================================================== emergency numbers
+// The country's numbers, then whatever the stop's state, province or city adds, and the lines travellers' own countries keep open.
+const SOS = DATA.SOS;
+const telLink = (tel, show) => `<a href="tel:${esc(tel)}">${esc(show || tel)}</a>`;
+// Whose consular line comes first is a guess from the language; all are listed.
+const HOME = { 'zh-TW': ['TW', 'HK', 'MO'], 'zh-CN': ['CN', 'HK', 'MO', 'SG', 'MY', 'TW'], en: ['US', 'GB', 'CA', 'AU', 'NZ', 'IE', 'SG'], ko: ['KR'], ja: ['JP'], 'fr-FR': ['FR', 'BE', 'CH', 'CA'], 'es-MX': ['MX', 'ES', 'AR', 'CO'] };
+// The stop's city and its state or province, each named: US states and Canadian provinces in the app's language, others in Chinese or Latin letters.
+function sosFor(p) {
+  const code = core.countryAt(p), key = SOS.at[p.id], r = SOS.regions[key], st = key?.startsWith('US-') ? key.slice(3) : key;
+  const regionName = r && (STATES[st] ? STATES[st].names[LANG_IDS.indexOf(state.lang)] : state.lang.startsWith('zh') ? content(r.name.zh) : r.name.latin);
+  return { code, here: SOS.countries[code], local: [SOS.cities[p.id] && { ...SOS.cities[p.id], label: nameOf(p) }, r && { ...r, label: regionName }].filter(Boolean) };
+}
+const homeLines = () => { const first = HOME[state.lang] || []; return [...SOS.consular].sort((a, b) => (first.indexOf(a.for) + 1 || 99) - (first.indexOf(b.for) + 1 || 99)); };
+function sosNumbers(e) {
+  return [e.all && [e.all, t('sosAllShort')], ...[['police', 'sosPolice'], ['ambulance', 'sosAmbulance'], ['fire', 'sosFire']].filter(([k]) => e[k] && e[k] !== e.all).map(([k, label]) => [e[k], t(label)])].filter(Boolean);
+}
+function sosHtml(p) {
+  const { code, here, local } = sosFor(p), e = RULES[code]?.emergency;
+  if (!e) return '';
+  const nums = sosNumbers(e), local_ = local.flatMap(x => x.lines || []), known = new Set(local_.map(x => x.tel));
+  const lines = [...local_, ...(here?.lines || []).filter(x => !known.has(x.tel))];
+  const road = (h, name) => `<p><b>${esc(t('sosRoadIn', { name }))}</b><br>${esc(content(h.how))}<br>${esc(content(h.cost))}</p>`;
+  // The names are in Chinese and say what each line is for; other languages get the kind of line above it.
+  const row = x => `<li>${x.kind && !state.lang.startsWith('zh') ? `<span>${esc(t(`sosKind_${x.kind}`))}</span> ` : ''}<b>${esc(content(x.name))}</b> ${telLink(x.tel, x.show)}${x.note ? `<small>${esc(content(x.note))}</small>` : ''}</li>`;
+  const cited = [...local, here].filter(Boolean).flatMap(x => [...(x.lines || []), ...(x.highway ? [x.highway, { url: x.highway.url2, title: x.highway.title2 }] : [])]).filter(x => x.url);
+  const home = homeLines();
+  return `<div class="guide sos"><details data-section="sos"${openSections.has('sos') ? ' open' : ''}><summary>${esc(t('sosTitle'))}<small>${esc(nums.map(([n]) => n).join(' / '))}</small></summary>
+    <p class="sos-nums">${nums.map(([n, label]) => `<a href="tel:${esc(n)}"><b>${esc(n)}</b><small>${esc(label)}</small></a>`).join('')}</p>
+    ${local.filter(x => x.highway).map(x => road(x.highway, x.label)).join('')}${here?.highway ? road(here.highway, landName(code)) : ''}
+    ${lines.length ? `<p><b>${esc(t('sosLines'))}</b></p><ul class="sos-lines">${lines.map(row).join('')}</ul>` : ''}
+    ${here?.tips?.length ? `<ul class="lines">${here.tips.map(x => `<li>${esc(content(x))}</li>`).join('')}</ul>` : ''}
+    <p class="hint">${esc(t('sosNote'))}</p>${sourceHtml({ checked: SOS.checked, sources: [...new Map(cited.map(x => [x.url, { title: x.title, url: x.url }])).values()] })}
+    <details class="home"><summary>${esc(t('sosHome'))}</summary><ul class="sos-lines">${home.map(row).join('')}</ul>${sourceHtml({ checked: SOS.checked, sources: home.map(x => ({ title: x.title, url: x.url })) })}</details>
+  </details></div>`;
+}
 // The driving rules of the country, folded away under one line.
 function landHtml(p) {
   const code = core.countryAt(p), c = RULES[code];
@@ -1538,6 +1573,10 @@ function tripText(full = true) {
     const row = (k, v) => { const x = pair(k, v); if (x) rows.push(`  - ${x}`); };
     if (p.advisory) row(t(`warn_${p.advisory.level}`), `${say(p.advisory.text, id)} (GOV.UK ${p.advisory.updated})`);
     if (DATA.NOTICES?.[id]) row(t('notice'), say(DATA.NOTICES[id].text, id));
+    for (const x of sosFor(p).local) {
+      if (x.highway) row(t('sosRoadIn', { name: x.label }), say(`${x.highway.how} ${x.highway.cost}`, id));
+      if (x.lines?.length) row(`${t('sosLines')} (${x.label})`, x.lines.map(l => `${content(l.name)} ${l.show}`).join(zh ? '；' : '; '));
+    }
     if (full && (p.summary || p.why)) rows.push(`  - ${say(p.summary || p.why, id)}`);
     row(t('xpPlace'), place(p));
     if (gate) row(t('bestGate'), `${guideName((g.entrances.find(e => e.lat === gate.lat && e.lon === gate.lon) || g.entrances[0]).name)} (${place(gate)})`);
@@ -1576,7 +1615,10 @@ function tripText(full = true) {
     for (const [k, text, link] of rows) if (k !== 'drvFine' && (full || k !== 'spd')) put(`  - ${pair(t(k), inMoney(text, landMoney(code)))}${link && ['toll', 'warn'].includes(k) ? ` ${link[0]}` : ''}`);
     if (full && fines.length) put(`  - ${pair(t('drvFine'), fines.join(zh ? '；' : '; '))}`);
     if (full && LICENCE_NOTES[code]) put(`  - ${pair(t('licence'), content(LICENCE_NOTES[code].text[LANG_COL[state.lang]]))}`);
+    const h = SOS.countries[code]?.highway;
+    if (h) put(`  - ${pair(t('sosRoad'), inMoney(`${content(h.how)} ${content(h.cost)}`, landMoney(code)))}`);
   }
+  if (order.length) put(`${t('sosHome')}${zh ? '：' : ': '}${homeLines().slice(0, 3).map(x => `${content(x.name)} ${x.show}`).join(zh ? '；' : '; ')}`);
   if (order.length) put(t('drvNote'), order.some(code => !stopsIn.has(code)) && t('drvPassNote'), isRv() && t('drvRv'));
   plan.days.forEach((d, i) => {
     put('', `== ${dayName(i)} ==`);
@@ -1749,7 +1791,7 @@ function poiCard(id) {
   body += `<p>${esc(content(p.summary))}</p>${stayHtml(DATA.STAYS.stops[id], id)}${sightsHtml(id)}${transitHtml(id)}${weatherHtml(id)}${passHtml(id)}${parkHtml(id)}`;
   body += `<h3>${esc(t('truth'))}</h3><p><b>${esc(content(noEmoji(p.truth.badge)))}</b><br>${esc(content(p.truth.fact))}</p>${p.estimated ? `<p class="hint">${esc(t({ advisory: 'safetyAdvisedNote', country: 'safetyCountryNote' }[p.safetyCap] || 'safetyGuessNote'))}</p>` : ''}`;
   const check = DATA.CHECKS.stops[id];
-  body += factsHtml(p) + (check ? sourceHtml({ checked: DATA.CHECKS.checked, sources: check.sources }) + (check.open ? `<p class="hint">${esc(t('cardOpen'))}</p>` : '') : '') + licenceHtml(p) + landHtml(p);
+  body += factsHtml(p) + (check ? sourceHtml({ checked: DATA.CHECKS.checked, sources: check.sources }) + (check.open ? `<p class="hint">${esc(t('cardOpen'))}</p>` : '') : '') + licenceHtml(p) + landHtml(p) + sosHtml(p);
   if (micro) {
     body += `<div class="row-between"><h3>${esc(t('zonesTitle'))}</h3><button type="button" class="link" data-card="fly">${esc(t('viewZones'))}</button></div>
       <ul class="zones">${micro.zones.map(z => `<li class="t-${z.tier}"><div><span>${esc(content(z.name))}</span><span>${z.score} ${esc(z.grade)}</span></div>${esc(content(z.note))}<small>${zoneTip(z)}</small>${sourceHtml(z)}</li>`).join('')}</ul>

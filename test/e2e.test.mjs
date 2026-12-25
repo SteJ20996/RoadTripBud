@@ -338,6 +338,29 @@ test('browser', opts, async s => {
       assert.ok(await p.locator('#card .foods + .src a[href^="https://katzsdelicatessen.com"]').count());
     }),
 
+    s.test('a card gives the emergency numbers, and what the city, the state and the country say about a motorway breakdown', async t => {
+      const p = await open(t, { state: { origin: 'nyc', selected: ['nyc', 'philadelphia'], started: true, group: 'NA', states: [] } });
+      await p.click('[data-tab=places]');
+      await p.click('#placeList [data-open=nyc]');
+      const box = p.locator('#card .guide.sos');
+      assert.match(await box.locator('summary').first().innerText(), /緊急電話與道路救援\s*911/);
+      await box.locator('summary').first().click();
+      const all = await box.innerText();
+      assert.match(all, /911\s*警察、救護、消防/);
+      assert.match(all, /紐約市：高速公路上出事[^]*DARP[^]*\$125[^]*紐約州：高速公路上出事[^]*Thruway[^]*美國：高速公路上出事/);
+      assert.ok(await box.locator('a[href="tel:18008422233"]').count(), 'the Thruway line can be dialled');
+      assert.ok(await box.locator('.src a[href^="https://www.nyc.gov/"]').count());
+      await box.locator('details.home summary').click();
+      assert.match(await box.locator('details.home li').first().innerText(), /臺灣外交部/, 'the consular line of the language comes first');
+      await p.click('[data-card=close]');
+      await p.click('[data-tab=trip]');
+      await p.click('#tripTools [data-tool=export]');
+      const full = await p.inputValue('#exportText');
+      assert.match(full, /美國\n[^]*- 高速公路上出事：緊急撥 911/);
+      assert.match(full, /紐約市：高速公路上出事：紐約市高速公路事故由市府指定/);
+      assert.match(full, /各國駐外急難專線：臺灣外交部/);
+    }),
+
     s.test('China and Japan are listed by region, and a country saved earlier still shows its places', async t => {
       const p = await open(t, { state: { origin: 'shanghai', selected: ['shanghai', 'hangzhou'], states: ['EA-JP'], group: 'EA' } });
       await p.click('#originBtn');

@@ -109,6 +109,28 @@ data.CLIMATE = Object.fromEntries(rows('data/climate.txt').map(([id, at, place, 
 }));
 data.ZONES = Object.fromEntries(rows('data/timezones.txt').flatMap(([zone, ids]) => ids.split(',').map(id => [id, zone])));
 addCampuses(data, JSON.parse(read('data/universities.json')));
+// Emergency numbers and what to do after a breakdown on a motorway: by country, then by the state, province or city a stop is in
+// where its rules differ (admin1.txt names each stop's region), and the lines travellers' own countries keep open for them.
+const sos = JSON.parse(read('data/emergency.json'));
+const regionOf = Object.fromEntries(rows('data/admin1.txt').map(([id, code, , wide]) => [id, [code, wide]]));
+data.SOS = { checked: sos.checked, countries: sos.countries, regions: sos.regions, cities: sos.cities, consular: sos.consular, at: {} };
+for (const [id, p] of Object.entries(data.POIS)) {
+  if (!regionOf[id]) throw new Error(`admin1.txt: no region for ${id}`);
+  // A US state or Canadian province is the catalogue's own, not the shapes', which are coarse along borders (St. Louis would fall in Illinois).
+  const own = !p.state.includes('-') ? `US-${p.state}` : p.state.startsWith('CA-') ? p.state : '';
+  const [code, wide] = own ? [own, ''] : regionOf[id], key = sos.regions[code] ? code : wide && sos.regions[`${code.slice(0, 2)}:${wide}`] ? `${code.slice(0, 2)}:${wide}` : '';
+  if (key) data.SOS.at[id] = key;
+}
+for (const id of Object.keys(sos.cities)) if (!data.POIS[id]) throw new Error(`emergency.json: unknown city ${id}`);
+for (const [code, c] of Object.entries(sos.countries)) {
+  if (!data.DRIVING.countries[code]) throw new Error(`emergency.json: ${code} has no driving rules`);
+  if (!c.core) continue;
+  // An official source that differs from the general numbers replaces them, and is cited beside them.
+  const { all, police, ambulance, fire, url, title } = c.core;
+  data.DRIVING.countries[code].emergency = { all, police, ambulance, fire };
+  data.DRIVING.countries[code].sources.push({ title, url });
+  delete c.core;
+}
 
 const states = Object.fromEntries(read('data/states.txt').trim().split('\n').filter(l => l[0] !== '#').map(l => {
   const [code, area, ...labels] = l.split('|');
