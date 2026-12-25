@@ -1553,6 +1553,12 @@ test('browser', opts, async s => {
       assert.match(await card.locator('h2').innerText(), /JTR/);
       await p.locator('[data-tool=export]').first().click();
       assert.match(await p.inputValue('#exportText'), /搭機[\s\S]*起飛前還車[\s\S]*HNL → [\s\S]*https:/);
+      // beside a ferry, a flight only if it is non-stop
+      for (const [origin, to, flies] of [['goto', 'nagasaki', true], ['amakusa', 'nagasaki', false]]) {
+        const q = await open(t, { state: { origin, selected: [origin, to], states: [] } }), text = await q.locator('#dayList .leg.sea').first().innerText();
+        assert.match(text, /渡輪/);
+        assert.equal(/也能飛/.test(text), flies, `${origin} to ${to}`);
+      }
       // where nobody flies, the boat, with or without the car
       for (const [origin, to, words] of [['aomori', 'hakodate', /渡輪[\s\S]*津輕海峽[\s\S]*先問租車公司/], ['xiamen', 'kinmen', /渡輪[\s\S]*小三通[\s\S]*只載人/]]) {
         const q = await open(t, { state: { origin, selected: [origin, to], states: [] } }), leg = q.locator('#dayList .leg.sea').first();
