@@ -87,19 +87,37 @@ function createCore(DATA) {
   const inState = s => p => p.state === s;
   const oneOf = (...ids) => p => ids.includes(p.id) || ids.includes(p.isle); // a university names a stop on its island
   const onIreland = p => p.state === 'EU-IE' || p.isle === 'ireland';
+  const among = (...states) => p => states.includes(p.state);
   // Each rule names a landmass; a leg that has exactly one end on it must cross water.
-  const FERRY_LANDMASS = [oneOf('victoria_bc', 'tofino')]; // Vancouver Island
+  const FERRY_LANDMASS = [
+    oneOf('victoria_bc', 'tofino'),                             // Vancouver Island
+    oneOf('mallorca'), oneOf('corsica'), oneOf('sardinia'), oneOf('hvar'), oneOf('corfu'), oneOf('valletta'), // car ferries in the Mediterranean
+    oneOf('bali'), oneOf('lombok'),                             // Java-Bali-Lombok, an hour or so each
+    oneOf('kohsamui'), oneOf('langkawi'), oneOf('kangarooisland'), oneOf('moorea'),
+    oneOf('ushuaia')                                            // Tierra del Fuego: the Primera Angostura ferry across the Strait of Magellan
+  ];
   const FLIGHT_LANDMASS = [
     inState('AK'), inState('CA-NL'), inState('EU-IS'), p => p.state === 'EU-UK' && !onIreland(p), onIreland,
-    inState('EA-JP'), inState('EA-TW'), inState('EA-KR'), inState('OC-AU'),
-    inState('MEA-MA'), inState('MEA-AE'), inState('MEA-TR'), inState('MEA-ZA'), inState('MEA-TZ'),
+    inState('EA-JP'), inState('EA-TW'), inState('EA-KR'), inState('OC-AU'), inState('EU-CY'),
+    inState('MEA-MA'), inState('MEA-AE'), inState('MEA-TR'), inState('MEA-MU'), inState('MEA-RE'),
+    among('MEA-ZA', 'MEA-NA', 'MEA-BW', 'MEA-ZM', 'MEA-SZ'),   // southern Africa, one road network
+    among('MEA-TZ', 'MEA-KE'),                                  // East Africa
+    // Rental cars may not cross from Israel into Jordan or Egypt, and Colombia and Ecuador are reached by air:
+    // the roads to their neighbours run through areas the UK Foreign Office advises against.
+    inState('MEA-IL'), inState('SA-CO'), inState('SA-EC'),
+    // The roads from Medellín and Bogotá to the Caribbean coast cross Bajo Cauca, southern Córdoba, Bolívar and Cesar,
+    // where the UK Foreign Office advises against all but essential travel (December 2026).
+    oneOf('cartagena'),
+    among('SEA-IN', 'SEA-NP'), inState('SEA-LK'), inState('SEA-PH'), // Myanmar shuts the way from India to Southeast Asia
+    inState('OC-FJ'), inState('OC-WS'), inState('OC-TO'), inState('OC-VU'), inState('OC-NC'), inState('OC-PF'), inState('OC-CK'),
     // countries with universities but no stops: by air, as nobody has checked a way there by road
-    inState('EU-RU'), inState('SEA-IN'), inState('SEA-KZ'), inState('SEA-ID'), inState('MEA-SA'), inState('MEA-QA'),
+    inState('SEA-KZ'), inState('SEA-ID'), inState('MEA-SA'), inState('MEA-QA'),
     oneOf('hobart', 'cradlemountain'),                          // Bass Strait
     oneOf('auckland', 'rotorua', 'tongariro', 'wellington'),    // Cook Strait
     oneOf('maui', 'haleakala'),                                 // the only two stops sharing a Hawaiian island
     oneOf('okinawa'), oneOf('yakushima'), oneOf('ishigaki'), oneOf('sapporo'), oneOf('jeju'), oneOf('penghu'), oneOf('kinmen'), oneOf('liuqiu'), oneOf('santorini'), oneOf('crete'), oneOf('sanya'), oneOf('glacierbay'),
-    oneOf('bali'), oneOf('komodo'), oneOf('palawan'), oneOf('galapagos'),
+    oneOf('komodo'), oneOf('palawan'), oneOf('galapagos'), oneOf('laketoba'), oneOf('bohol'), oneOf('kotakinabalu'), oneOf('kuching'), oneOf('brunei'), // Sumatra, Borneo: Malaysian rental cars may not enter Brunei, which lies between Sabah and Sarawak
+    oneOf('madeira'), oneOf('tenerife'), oneOf('rhodes'), oneOf('zanzibar'), oneOf('tanna'), oneOf('borabora'), oneOf('rapanui'),
     oneOf('honolulu'), oneOf('kauai'), oneOf('hawaiivolcanoes')
   ];
   // Across the Baltic: Finland and the Baltic states are a long way round by land from Sweden, Norway and Denmark.
@@ -124,10 +142,17 @@ function createCore(DATA) {
     if (FLIGHT_LANDMASS.some(t => only(t, a, b))) return 'flight';
     if (FERRY_LANDMASS.some(t => only(t, a, b))) return 'ferry';
     if (only(inState('EU-GR'), a, b) && (a.lon < 15 || b.lon < 15)) return 'flight';
+    // Southern Italy and the far shore of the Adriatic and Ionian seas: the car ferries from Bari and Brindisi to Dubrovnik,
+    // Bar, Durrës, Vlorë, Igoumenitsa and Patras are the way across; by road it is round by Trieste.
+    const southItaly = p => p.state === 'EU-IT' && p.lat < 42, farShore = p => ['EU-AL', 'EU-ME', 'EU-GR', 'EU-MK'].includes(p.state) || ['EU-HR', 'EU-BA'].includes(p.state) && p.lat < 44;
+    if (southItaly(a) && farShore(b) || southItaly(b) && farShore(a)) return 'ferry';
     const baltic = balticLeg(a, b);
     if (baltic) return baltic;
     if (only(inFarNorth, a, b) && (a.lat < 63 || b.lat < 63) && !(isFinland(a) && isFinland(b))) return 'flight';
     if (only(inState('MEA-EG'), a, b)) return 'ferry'; // Nuweiba-Aqaba, Red Sea
+    if ([a, b].map(countryOf).sort().join() === 'KH,TH') return 'flight'; // the land border is shut (UK Foreign Office, December 2026)
+    // Buquebus and Colonia Express carry cars across the Río de la Plata; the bridges upriver are a long way round
+    if ([a, b].some(p => p.id === 'buenosaires') && [a, b].some(p => p.state === 'SA-UY')) return 'ferry';
     // Gulf of California: southern Baja <-> mainland Mexico
     if (only(isBajaSur, a, b) && [a, b].every(p => p.state.startsWith('MX-')) &&
         [a, b].every(p => p.state !== 'MX-BC')) return 'flight';
@@ -170,16 +195,23 @@ function createCore(DATA) {
   // Lines traced along a public road map: one for most corridors, and a network for every other pair.
   const LINES = DATA.ROAD_LINES || { corridors: {}, roads: [] };
   const ABROAD = 5; // a road through a third country counts as this many times longer
-  const CLOSED = ['BY', 'RU', 'UA', 'KP']; // no way through for a holiday: war, or borders shut to visitors by car
+  // No way through for a holiday: war, or borders shut to visitors by car. A trip with a stop in one of them may use its roads.
+  const CLOSED = ['UA', 'MM', 'VE', 'PK', 'AF', 'SY', 'IQ', 'YE', 'LY', 'SD', 'SS', 'SO'];
+  // Never on any route, not even the long way round, and no stop there.
+  const NEVER = ['RU', 'BY', 'KP', 'IR'];
+  // Land borders shut between two countries that are otherwise open (Thailand and Cambodia, UK Foreign Office, December 2026).
+  const SHUT = [['TH', 'KH']];
   const DETOUR = 20;
   const network = new Map(); // junction or stop -> [{ to, miles, minutes, land, name, row, back, through }]
   // Miles per country in driving order. A stretch with one code lies in that country all the way.
   const THROUGH = DATA.ROAD_COUNTRIES || { roads: '', corridors: {} };
   const milesIn = (text, miles) => text ? text.split(' ').map(x => { const [, code, d] = x.match(/^(\w\w)([\d.]*)$/); return [code, d ? +d : miles]; }) : [];
   const roadLands = THROUGH.roads.split(',');
+  const barred = through => { const codes = through.map(([code]) => code); return codes.some(code => NEVER.includes(code)) || SHUT.some(pair => pair.every(code => codes.includes(code))); };
   LINES.roads.forEach((row, i) => {
     const [a, b, miles, minutes, land, name] = row.split(' ', 6);
     const edge = { miles: +miles, minutes: +minutes, land, name: name === '-' ? '' : name.replace('_', ' '), row, through: milesIn(land === '-' ? roadLands[i] : land, +miles) };
+    if (barred(edge.through)) return;
     for (const [from, to, back] of [[a, b, false], [b, a, true]]) {
       if (!network.has(from)) network.set(from, []);
       network.get(from).push({ ...edge, to, back });
@@ -233,7 +265,7 @@ function createCore(DATA) {
     roadLines ||= LINES.roads.map((row, i) => {
       const [a, b, miles, minutes, land, name] = row.split(' ', 6);
       return { a, b, miles: +miles, minutes: +minutes, land, through: milesIn(land === '-' ? roadLands[i] : land, +miles), name: name === '-' ? '' : name.replace('_', ' '), pts: decodeAt(row.slice(row.lastIndexOf(' ') + 1), 1e4) };
-    });
+    }).filter(road => !barred(road.through));
     const { lat, lon } = POIS[id], k = Math.cos(lat * Math.PI / 180), gap = q => Math.hypot(q[0] - lat, (q[1] - lon) * k) * 69;
     let best = { spur: JOIN_MILES };
     for (const road of roadLines) road.pts.forEach((q, i) => { const spur = gap(q); if (spur < best.spur) best = { spur, road, i }; });
@@ -615,7 +647,10 @@ function createCore(DATA) {
     if (!zone) return Math.round(POIS[id].lon / 15);
     const key = zone + day;
     if (!zoneCache.has(key)) {
-      if (!zoneParts.has(zone)) zoneParts.set(zone, new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }));
+      if (!zoneParts.has(zone)) {
+        try { zoneParts.set(zone, new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' })); } catch { zoneParts.set(zone, null); } // a browser older than the zone's name
+      }
+      if (!zoneParts.get(zone)) return Math.round(POIS[id].lon / 15);
       const p = Object.fromEntries(zoneParts.get(zone).formatToParts(day + DAY_MS / 2).map(x => [x.type, +x.value]));
       zoneCache.set(key, (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - day - DAY_MS / 2) / 36e5);
     }
@@ -795,6 +830,8 @@ function createCore(DATA) {
   // ---------------------------------------------------------------- choosing stops
   // Universities are never chosen for anyone: every list below holds cities and parks only.
   const chosenFor = p => p.type !== 'campus' && !p.byBoat;
+  // Where the UK Foreign Office advises against all but essential travel, a stop joins a trip only if the trip already goes to that country.
+  const advisedAgainst = p => ['all', 'essential'].includes(p.advisory?.level);
   function poisInStates(states) {
     const all = Object.values(POIS).filter(p => p.type !== 'campus');
     if (!states.length) return all;
@@ -803,13 +840,13 @@ function createCore(DATA) {
   }
 
   function presetStops(preset) {
-    return preset.ids ? [...preset.ids] : poisInStates(preset.states).map(p => p.id);
+    return preset.ids ? [...preset.ids] : poisInStates(preset.states).filter(p => !advisedAgainst(p)).map(p => p.id);
   }
 
   // Places for a trip that starts somewhere new, nearest first. Those across the water count
   // only when too few can be reached by road.
   function nearbyIds(originId) {
-    const near = Object.values(POIS).filter(p => p.id !== originId && chosenFor(p))
+    const near = Object.values(POIS).filter(p => p.id !== originId && chosenFor(p) && (!advisedAgainst(p) || countryOf(p) === countryOf(POIS[originId])))
       .map(p => ({ id: p.id, d: straightMiles(POIS[originId], p) })).filter(x => x.d < 700).sort((a, b) => a.d - b.d);
     const byRoad = near.filter(x => !seaLegType(originId, x.id));
     return (byRoad.length >= 4 ? byRoad : near).slice(0, 40).map(x => x.id);
@@ -821,7 +858,9 @@ function createCore(DATA) {
     const rank = p => straightMiles(origin, p) * ROAD_FACTOR
       - (opts.safetyWeight / 100) * (p.safety - 60) * 18
       - (CITY_MICRO[p.id] ? 180 : 0);
-    const pool = (opts.pool ? opts.pool.map(id => POIS[id]) : poisInStates(opts.activeStates)).filter(p => p.id !== opts.origin)
+    const pool = (opts.pool ? opts.pool.map(id => POIS[id])
+      : poisInStates(opts.activeStates).filter(p => !advisedAgainst(p) || countryOf(p) === countryOf(origin)))
+      .filter(p => p.id !== opts.origin)
       .map(p => ({ p, r: rank(p) })).sort((x, y) => x.r - y.r).map(x => x.p);
     const cities = pool.filter(p => p.type === 'city'), parks = pool.filter(p => p.type === 'park');
     const total = pool.length;
@@ -878,7 +917,7 @@ function createCore(DATA) {
     const near = Object.values(POIS).filter(p => !given.includes(p.id) && chosenFor(p) && inReach(p) &&
       (p.type === 'city' ? opts.mixPct > 0 : opts.mixPct < 100) &&
       // North American borders need papers and often other insurance, so crossing one is the traveller's call
-      (continentOf(p) !== 'NA' || countries.has(countryOf(p))));
+      (continentOf(p) !== 'NA' || countries.has(countryOf(p))) && (!advisedAgainst(p) || countries.has(countryOf(p))));
     const byRoad = near.filter(p => !seaLegType(origin, p.id) || !seaLegType(end, p.id));
     let pool = opts.roadOnly || byRoad.length >= 4 ? byRoad : near;
 
@@ -933,21 +972,28 @@ function createCore(DATA) {
     US: 'USD', CA: 'CAD', MX: 'MXN', JP: 'JPY', KR: 'KRW', CN: 'CNY', TW: 'TWD', HK: 'HKD', SG: 'SGD', MY: 'MYR', TH: 'THB', VN: 'VND',
     PH: 'PHP', ID: 'IDR', KH: 'KHR', AU: 'AUD', NZ: 'NZD', GB: 'GBP', CH: 'CHF', NO: 'NOK', SE: 'SEK', DK: 'DKK', IS: 'ISK', CZ: 'CZK',
     PL: 'PLN', HU: 'HUF', RO: 'RON', BA: 'BAM', TR: 'TRY', AE: 'AED', MA: 'MAD', JO: 'JOD', EG: 'EGP', TZ: 'TZS', ZA: 'ZAR',
-    AR: 'ARS', CL: 'CLP', PE: 'PEN', BR: 'BRL', BO: 'BOB', EC: 'USD'
+    AR: 'ARS', CL: 'CLP', PE: 'PEN', BR: 'BRL', BO: 'BOB', EC: 'USD',
+    IN: 'INR', NP: 'NPR', LK: 'LKR', LA: 'LAK', BN: 'BND', UA: 'UAH', IL: 'ILS', RS: 'RSD', AL: 'ALL', MK: 'MKD',
+    NA: 'NAD', BW: 'BWP', ZM: 'ZMW', SZ: 'SZL', LS: 'LSL', MU: 'MUR', KE: 'KES', KZ: 'KZT', SA: 'SAR', QA: 'QAR',
+    FJ: 'FJD', WS: 'WST', TO: 'TOP', VU: 'VUV', NC: 'XPF', PF: 'XPF', CK: 'NZD', UY: 'UYU', CO: 'COP'
   };
-  const currencyOf = p => p.id === 'macau' ? 'MOP' : MONEY[countryOf(p)] || 'EUR'; // the other countries in the data all use the euro
-  const CODES = [...new Set(Object.values(MONEY)), 'EUR', 'MOP'].join('|');
-  const SIGNS = { 'US$': 'USD', '$US': 'USD', 'CA$': 'CAD', 'C$': 'CAD', 'A$': 'AUD', 'AU$': 'AUD', 'NZ$': 'NZD', 'HK$': 'HKD', 'NT$': 'TWD', 'S$': 'SGD', 'R$': 'BRL', 'MOP$': 'MOP', 'S/': 'PEN', RM: 'MYR', '€': 'EUR', '£': 'GBP', '₩': 'KRW', '₱': 'PHP', '฿': 'THB', '₺': 'TRY', '₫': 'VND', 'zł': 'PLN', 'Kč': 'CZK', Ft: 'HUF' };
+  const currencyOf = p => p.id === 'macau' ? 'MOP' : MONEY[countryOf(p)] || 'EUR'; // the other countries in the data all use the euro (Bulgaria since 2026, Réunion as part of France)
+  // TOP, the Tongan pa'anga, is left out: it is also the English word in titles such as "TOP 3". Its prices are read from T$ or 潘加.
+  const CODES = [...new Set(Object.values(MONEY)), 'EUR', 'MOP'].filter(code => code !== 'TOP').join('|');
+  const SIGNS = { 'US$': 'USD', '$US': 'USD', 'CA$': 'CAD', 'C$': 'CAD', 'A$': 'AUD', 'AU$': 'AUD', 'NZ$': 'NZD', 'HK$': 'HKD', 'NT$': 'TWD', 'S$': 'SGD', 'R$': 'BRL', 'MOP$': 'MOP', 'S/': 'PEN', RM: 'MYR', 'N$': 'NAD', 'FJ$': 'FJD', 'WS$': 'WST', 'T$': 'TOP', 'B$': 'BND', KSh: 'KES', TSh: 'TZS', '₹': 'INR', '₪': 'ILS', '₴': 'UAH', '€': 'EUR', '£': 'GBP', '₩': 'KRW', '₱': 'PHP', '฿': 'THB', '₺': 'TRY', '₫': 'VND', 'zł': 'PLN', 'Kč': 'CZK', Ft: 'HUF' };
   const WORDS = [[/^美[元金]/, 'USD'], [/^[歐欧]元/, 'EUR'], [/^日[圓圆元]/, 'JPY'], [/^[韓韩][元圜]/, 'KRW'], [/^英[鎊镑]/, 'GBP'], [/^澳[元幣币]/, 'AUD'], [/^[紐纽][元幣币]/, 'NZD'], [/^加[元幣币]/, 'CAD'],
     [/^港[元幣币]/, 'HKD'], [/^澳[門门][元幣币]/, 'MOP'], [/^新?[台臺][幣币]/, 'TWD'], [/^人民[幣币]/, 'CNY'], [/^(瑞士)?法郎|^瑞郎/, 'CHF'], [/^[茲兹][羅罗]提/, 'PLN'], [/^列伊/, 'RON'], [/^福林/, 'HUF'], [/^泰[銖铢]/, 'THB'], [/^里拉/, 'TRY'],
-    [/^瑞典克朗/, 'SEK'], [/^挪威克朗/, 'NOK'], [/^丹[麥麦]克朗/, 'DKK'], [/^捷克克朗/, 'CZK'], [/^冰[島岛]克朗/, 'ISK']];
+    [/^瑞典克朗/, 'SEK'], [/^挪威克朗/, 'NOK'], [/^丹[麥麦]克朗/, 'DKK'], [/^捷克克朗/, 'CZK'], [/^冰[島岛]克朗/, 'ISK'],
+    [/^印度[盧卢]比/, 'INR'], [/^尼泊[爾尔][盧卢]比/, 'NPR'], [/^斯里[蘭兰]卡[盧卢]比/, 'LKR'], [/^(模里西斯|毛里求斯)[盧卢]比/, 'MUR'], [/^新?[謝谢]克[爾尔]/, 'ILS'], [/^格里夫[納纳]/, 'UAH'],
+    [/^(肯[亞尼]亞?|肯尼亚)先令/, 'KES'], [/^(坦尚尼亞|坦桑尼亚)先令/, 'TZS'], [/^[蘭兰]特/, 'ZAR'], [/^[納纳]米比[亞亚]元/, 'NAD'], [/^普拉/, 'BWP'], [/^克瓦查/, 'ZMW'], [/^里[蘭兰]吉尼/, 'SZL'], [/^洛蒂/, 'LSL'],
+    [/^基普/, 'LAK'], [/^(汶[萊莱]|文莱)元/, 'BND'], [/^斐[濟济]元/, 'FJD'], [/^塔拉/, 'WST'], [/^潘加/, 'TOP'], [/^瓦[圖图]/, 'VUV'], [/^太平洋法郎/, 'XPF'], [/^列克/, 'ALL'], [/^代[納纳][爾尔]/, 'MKD']];
   // Names shared by several countries mean the money of the country the card is about.
-  const LOCAL = [[/^克朗|^kr/, /SEK|NOK|DKK|CZK|ISK/], [/^[披比]索/, /MXN|PHP|ARS|CLP/], [/^迪拉姆/, /AED|MAD/], [/^元/, /CNY|TWD|HKD|MOP/], [/^[圓圆]/, /JPY/], [/^¥/, /JPY|CNY/], [/^R$/, /ZAR/]];
-  const DOLLARS = /USD|CAD|AUD|NZD|HKD|SGD|TWD/;
+  const LOCAL = [[/^克朗|^kr/, /SEK|NOK|DKK|CZK|ISK/], [/^[披比]索/, /MXN|PHP|ARS|CLP|COP|UYU/], [/^[盧卢]比|^Rs/, /INR|NPR|LKR|MUR/], [/^先令/, /KES|TZS/], [/^第[納纳][爾尔]/, /JOD|RSD|MKD/], [/^迪拉姆/, /AED|MAD/], [/^元/, /CNY|TWD|HKD|MOP/], [/^[圓圆]/, /JPY/], [/^¥/, /JPY|CNY/], [/^R$/, /ZAR/]];
+  const DOLLARS = /USD|CAD|AUD|NZD|HKD|SGD|TWD|NAD|BND|FJD|WST|TOP/;
   const PRICE = (() => {
     const n = String.raw`(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s?([萬万億亿])?`, to = String.raw`\s?(?:[–~～-]|至|到)\s?`;
-    const before = String.raw`(?:${CODES})\s?\$?|(?:US|CA|C|AU|A|NZ|HK|NT|S|R|MOP)\$|S\/|RM|R(?=\s?\d)|[$€£¥₩₱฿₺₫]`;
-    const after = String.raw`美[元金]|[歐欧日韓韩澳紐纽加港]元|[日][圓圆]|[韓韩]圜|英[鎊镑]|[澳紐纽加港][幣币]|澳[門门][元幣币]|新?[台臺][幣币]|人民[幣币]|(?:瑞士)?法郎|瑞郎|(?:瑞典|挪威|丹[麥麦]|捷克|冰[島岛])?克朗|[茲兹][羅罗]提|列伊|福林|[披比]索|泰[銖铢]|里拉|迪拉姆|元(?![旦宵月素件])|[圓圆](?![形頂顶環环柱弧窗拱丘山])|(?:${CODES})(?![A-Za-z])|US\$|\$US|[€£]|\$(?!\d)|zł|Kč|Ft(?![A-Za-z])|kr(?![A-Za-z])`;
+    const before = String.raw`(?:${CODES})\s?\$?|(?:US|CA|C|AU|A|NZ|HK|NT|S|R|MOP|N|FJ|WS|T|B)\$|S\/|RM|KSh|TSh|Rs\.?|R(?=\s?\d)|[$€£¥₩₱฿₺₫₹₪₴]`;
+    const after = String.raw`美[元金]|[歐欧日韓韩澳紐纽加港]元|[日][圓圆]|[韓韩]圜|英[鎊镑]|[澳紐纽加港][幣币]|澳[門门][元幣币]|新?[台臺][幣币]|人民[幣币]|(?:瑞士)?法郎|瑞郎|(?:瑞典|挪威|丹[麥麦]|捷克|冰[島岛])?克朗|[茲兹][羅罗]提|列伊|福林|[披比]索|泰[銖铢]|里拉|迪拉姆|(?:印度|尼泊[爾尔]|斯里[蘭兰]卡|模里西斯|毛里求斯)?[盧卢]比|新?[謝谢]克[爾尔]|格里夫[納纳]|(?:肯亞|肯尼亚|坦尚尼亞|坦桑尼亚)?先令|[蘭兰]特|[納纳]米比[亞亚]元|普拉|克瓦查|里[蘭兰]吉尼|洛蒂|基普|(?:汶[萊莱]|文莱)元|斐[濟济]元|塔拉|潘加|瓦[圖图]|太平洋法郎|列克|[代第][納纳][爾尔]|元(?![旦宵月素件])|[圓圆](?![形頂顶環环柱弧窗拱丘山])|(?:${CODES})(?![A-Za-z])|US\$|\$US|[€£]|\$(?!\d)|zł|Kč|Ft(?![A-Za-z])|kr(?![A-Za-z])`;
     return new RegExp(String.raw`(?<![A-Za-z$])(${before})\s?${n}(?:${to}(?:${before})?\s?${n}(?![\d:：月年日時时點点]|\/\d))?\+?|(?<![\d.,/:$€£¥A-Za-z])${n}(?:${to}${n})?\s?(${after})`, 'g');
   })();
   const amount = (n, unit) => +n.replace(/,/g, '') * (!unit ? 1 : /[萬万]/.test(unit) ? 1e4 : 1e8);
@@ -960,7 +1006,7 @@ function createCore(DATA) {
       if (!code && sign === '$') {
         // A bare dollar follows a named one in the same text, or else the country's own.
         const named = text.match(/(US|CA|AU|A|NZ|HK|NT)\$|(CAD|AUD|NZD|USD) ?\$/);
-        code = named ? SIGNS[`${named[1]}$`] || named[2] : DOLLARS.test(local) ? local : /MXN|ARS|CLP/.test(local) ? null : 'USD'; // the peso is written $ as well
+        code = named ? SIGNS[`${named[1]}$`] || named[2] : DOLLARS.test(local) ? local : /MXN|ARS|CLP|COP|UYU/.test(local) ? null : 'USD'; // the peso is written $ as well
       }
       code ||= LOCAL.some(([w, ok]) => w.test(sign) && ok.test(local)) ? local : null;
       if (!code) continue;

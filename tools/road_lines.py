@@ -4,7 +4,7 @@
   python3 -I tools/road_lines.py <python packages> <Natural Earth folder> <pairs.json> [out]
 
 Reads the Natural Earth 1:10m roads (public domain): na/ne_10m_roads_north_america for the US, Canada and
-Mexico, world/ne_10m_roads for the rest. Writes one line for each preset corridor, plus the network of roads
+Mexico, world/ne_10m_roads for the rest, and admin1/ne_10m_admin_1_states_provinces for the areas no route may use. Writes one line for each preset corridor, plus the network of roads
 that the quickest ways between all other stops use. The corridors in the original data are not touched.
 """
 import json, re, sys, time
@@ -41,8 +41,41 @@ def local(what):
     return what[0] > 40 or what[1] == ''
 
 
-def read(name, keep):
-    lines, info = [], []
+# Where the UK Foreign Office advises against all travel, or against all but essential travel, no route may go
+# (GOV.UK foreign travel advice, read in December 2026). Western Ukraine is the one such area with stops in it.
+AVOID_REGIONS = {
+    'IN-JK': 'India: the Union Territory of Jammu and Kashmir, the Jammu-Srinagar highway included', 'IN-MN': 'India: Manipur',
+    # Laos's Xaisomboun is not in this edition of the regions; no road between the stops goes through it.
+    'TH-94': 'Thailand: Pattani', 'TH-95': 'Thailand: Yala', 'TH-96': 'Thailand: Narathiwat',
+    **{c: 'Ecuador: coastal provinces' for c in ('EC-E', 'EC-M', 'EC-SE', 'EC-G', 'EC-O', 'EC-R', 'EC-SD')},
+    # The exceptions in the West Bank (East Jerusalem, Bethlehem, Jericho and south of it, Highway 1 from Tel Aviv
+    # and the land south and west of it) leave out Route 1 east of Jerusalem, so a drive to the Dead Sea goes round
+    # by Arad, as rental cars must anyway. Only the Latrun salient, which Highway 1 crosses, is let back in (EXCEPT).
+    'PS-WBK': 'the West Bank', 'PS-GZZ': 'Gaza',
+}
+EXCEPT = [(34.90, 31.80, 35.06, 31.88)]  # west, south, east, north
+UKRAINE_WEST = ('UA-46', 'UA-21', 'UA-26', 'UA-61', 'UA-77')  # Lviv, Zakarpattia, Ivano-Frankivsk, Ternopil, Chernivtsi
+AVOID_BORDERS = [('IND', 'PAK', 10), ('THA', 'KHM', 20)]  # km either side
+
+
+def avoided():
+    """The areas above as one shape, from Natural Earth's first-level regions (public domain) in admin1/."""
+    regions, lands = [], {}
+    for item in shapefile.Reader(f'{FOLDER}/admin1/ne_10m_admin_1_states_provinces', encoding='utf-8', encodingErrors='replace').iterShapeRecords():
+        r, shape = item.record, shapely.geometry.shape(item.shape.__geo_interface__)
+        if r['iso_3166_2'] in AVOID_REGIONS or r['adm0_a3'] == 'UKR' and r['iso_3166_2'] not in UKRAINE_WEST:
+            regions.append(shape)
+        lands.setdefault(r['adm0_a3'], []).append(shape)
+    lands = {k: shapely.union_all(v) for k, v in lands.items()}
+    strips = [shapely.intersection(lands[a].buffer(km / 111), lands[b].buffer(km / 111)) for a, b, km in AVOID_BORDERS]
+    shape = shapely.difference(shapely.union_all(regions + strips), shapely.union_all([shapely.box(*x) for x in EXCEPT]))
+    shapely.prepare(shape)
+    say('areas to avoid read')
+    return shape
+
+
+def read(name, keep, avoid=None):
+    lines, info, left = [], [], 0
     for item in shapefile.Reader(f'{FOLDER}/{name}', encoding='utf-8', encodingErrors='replace').iterShapeRecords():
         what = keep(item.record)
         if not what:
@@ -50,9 +83,13 @@ def read(name, keep):
         parts = list(item.shape.parts) + [len(item.shape.points)]
         for i, j in zip(parts, parts[1:]):
             if j - i > 1 and (local(what) or shapely.intersects_xy(NEAR, *item.shape.points[i]) or shapely.intersects_xy(NEAR, *item.shape.points[j - 1])):
-                lines.append(shapely.LineString(np.round(item.shape.points[i:j], 5)))
+                line = shapely.LineString(np.round(item.shape.points[i:j], 5))
+                if avoid is not None and avoid.intersects(line):
+                    left += 1
+                    continue
+                lines.append(line)
                 info.append(what)
-    say(name, 'read', len(lines))
+    say(name, 'read', len(lines), 'left out in areas to avoid', left)
     return lines, info
 
 
@@ -287,7 +324,7 @@ def corridor_line(net, c):
 def main(half):
     lands = ('US', 'CA', 'MX')
     stops = {k: s for k, s in STOPS.items() if (s['c'] in lands) == (half == 'na')}
-    net = Network(*(read('na/ne_10m_roads_north_america', north_america) if half == 'na' else read('world/ne_10m_roads', elsewhere)), half, stops)
+    net = Network(*(read('na/ne_10m_roads_north_america', north_america) if half == 'na' else read('world/ne_10m_roads', elsewhere, avoided())), half, stops)
     say('stops far from any road:', [(k, round(s['off'])) for k, s in stops.items() if s['off'] > 8])
 
     lines = {}

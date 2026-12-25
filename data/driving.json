@@ -4206,84 +4206,6 @@
     "Toll amounts for 2027 were not found."
    ]
   },
-  "RU": {
-   "side": "R",
-   "warn": {
-    "level": "all",
-    "updated": "2026-12-01",
-    "url": "https://www.gov.uk/foreign-travel-advice/russia"
-   },
-   "emergency": {
-    "all": "112",
-    "police": null,
-    "ambulance": null,
-    "fire": null
-   },
-   "alcohol": {
-    "limit": 0.03,
-    "novice": null,
-    "note": "吐氣上限為 0.16 毫克/公升。"
-   },
-   "speed": {
-    "unit": "km/h",
-    "town": 60,
-    "road": 90,
-    "motorway": 110,
-    "note": "部分收費高速公路標示 130，冬季會調降。"
-   },
-   "toll": {
-    "kinds": [
-     "booths",
-     "electronic"
-    ],
-    "text": "M-4、M-11、M-12 等公路部分路段收費；M-12 莫斯科到喀山 2026 年平日約 5,250 盧布。有些路段沒有閘口，由攝影機記錄，莫斯科 MSD 須在 5 天內上網付清，否則罰 3,000 盧布。",
-    "url": "https://t-j.ru/platnie-dorogi/",
-    "site": "T—Ж"
-   },
-   "rules": [
-    {
-     "text": "全年白天也要開近光燈或日行燈。",
-     "url": "https://www.mentoday.ru/technics/garage/kogda-i-zachem-vklyuchat-blijnii-svet-chto-ob-etom-govoritsya-v-pdd/"
-    },
-    {
-     "text": "12 月到 2 月四輪都必須使用冬季胎。",
-     "url": "https://www1.ru/articles/2026/10/28/zimnie-siny-transportnyi-nalog-i-novaia-lada-cto-zdet-voditelei-v-noiabre-2026-goda.amp.html"
-    },
-    {
-     "text": "2027 年 3 月 1 日起，禁止在路口超車。",
-     "url": "https://pddmaster.ru/novoe/pdd-0327-1.html"
-    }
-   ],
-   "sources": [
-    {
-     "title": "ConsultantPlus: permitted alcohol level",
-     "url": "https://www.consultant.ru/law/podborki/dopustimye_promille/"
-    },
-    {
-     "title": "Auto Mail: paying for the MSD",
-     "url": "https://auto.mail.ru/article/97420-kak-oplatit-proezd-po-msd/"
-    },
-    {
-     "title": "T—Ж: guide to toll roads",
-     "url": "https://t-j.ru/platnie-dorogi/"
-    },
-    {
-     "title": "GOV.UK: Russia",
-     "url": "https://www.gov.uk/foreign-travel-advice/russia/safety-and-security"
-    },
-    {
-     "title": "WHO road safety profile 2023",
-     "url": "https://cdn.who.int/media/docs/default-source/country-profiles/road-safety/road-safety-2023-rus.pdf"
-    }
-   ],
-   "why": "Emergency 112 from gov.uk. Alcohol: 0.16 mg/l breath or 0.3 g/l blood (ConsultantPlus digest of 2026 rulings, WHO), so 0.03. Speeds WHO; from 26 Oct 2026 the 130 km/h stretches of M-4 and M-11 were lowered to 110 for the winter (www1.ru). Tolls: MSD must be paid within 5 calendar days, fine 3,000 RUB for private cars, dropped if the debt is paid within 20 days. New rules from 1 March 2027 ban overtaking at intersections. gov.uk also warns of fuel shortages, frequent spot checks, and that green cards are not accepted.",
-   "unsure": [
-    "Whether cards issued outside Russia work at toll plazas or on the payment sites was not found; expect to need cash or a Russian means of payment.",
-    "Whether foreign plates can be paid online for the MSD was not confirmed.",
-    "The operator's site (avtodor-tr.ru) refuses automated access, so the link is a media guide, not an official page.",
-    "The stricter toll control from 1 Sept 2026 concerns foreign carriers; whether it also covers private cars is unclear."
-   ]
-  },
   "SA": {
    "side": "R",
    "warn": {
@@ -5212,6 +5134,1752 @@
     "Tariffs from about 1 March 2027 are not published.",
     "Card acceptance (Visa and Mastercard, not Amex or Diners) comes from TollGuru; acceptance of foreign cards was not confirmed by SANRAL.",
     "The start of the national demerit-point system keeps moving; not before 2027 in the latest reports."
+   ]
+  },
+  "BN": {
+   "side": "L",
+   "emergency": {
+    "all": null,
+    "police": "993",
+    "ambulance": "991",
+    "fire": "995"
+   },
+   "alcohol": {
+    "limit": 0.08,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 50,
+    "road": 80,
+    "motorway": 100,
+    "note": ""
+   },
+   "toll": {
+    "kinds": [
+     "none"
+    ],
+    "text": "汶萊道路與淡布隆大橋都不收費。從馬來西亞走陸路進出，小客車每趟單程付3汶萊元口岸服務費（2022年公告），機車免付。",
+    "url": "https://www.thevibes.com/articles/business/79439/brunei-to-scrap-ees-charge-for-individuals-starting-monday",
+    "site": "The Vibes"
+   },
+   "rules": [
+    {
+     "text": "外國車入境須至少有3/4油箱，只能在指定加油站買無補貼的V-Power",
+     "url": "https://thescoop.co/2026/03/31/foreign-vehicles-must-have-3-4-tank-to-enter-brunei-from-april-1-doe/"
+    },
+    {
+     "text": "持英國駕照可開90天，之後須向陸路交通局換發汶萊駕照",
+     "url": "https://www.gov.uk/foreign-travel-advice/brunei/safety-and-security"
+    },
+    {
+     "text": "發生車禍不可離開現場或移動車輛，須等警察到場（993）",
+     "url": "https://www.gov.uk/foreign-travel-advice/brunei/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FCDO travel advice Brunei: safety and security (road travel, emergency numbers)",
+     "url": "https://www.gov.uk/foreign-travel-advice/brunei/safety-and-security"
+    },
+    {
+     "title": "The Scoop, 31 Mar 2026: foreign vehicles must have 3/4 tank to enter Brunei from April 1",
+     "url": "https://thescoop.co/2026/03/31/foreign-vehicles-must-have-3-4-tank-to-enter-brunei-from-april-1-doe/"
+    },
+    {
+     "title": "Wikipedia: Drunk driving law by country (Brunei, citing Road Traffic Act Cap. 68)",
+     "url": "https://en.wikipedia.org/wiki/Drunk_driving_law_by_country"
+    },
+    {
+     "title": "Wikipedia: Brunei National Roads System (speed limits)",
+     "url": "https://en.wikipedia.org/wiki/Brunei_National_Roads_System"
+    },
+    {
+     "title": "The Vibes / Borneo Post, 7 Dec 2022: EES charge per vehicle at land control posts",
+     "url": "https://www.thevibes.com/articles/business/79439/brunei-to-scrap-ees-charge-for-individuals-starting-monday"
+    }
+   ],
+   "why": "Emergency: FCDO (updated 19 Mar 2026). Alcohol: Road Traffic Act Cap. 68: 35 micrograms per 100 ml breath or 80 mg per 100 ml blood (as cited from the AGC text by Wikipedia; the Act itself not opened). Speed: no official page found; 100 on dual carriageways, 80 on single carriageways and 50 in towns per Wikipedia and an expat guide. Fuel and entry: since 1 Apr 2026 foreign cars must arrive with at least 3/4 tank and may buy only unsubsidised V-Power at designated stations (The Scoop, citing the Department of Energy); FCDO adds 14 stations, maximum 250 litres, cash. Border: B$3 per car each way through the EES system since 12 Dec 2022, motorcycles exempt (The Vibes). Roads and the Temburong bridge are toll-free.",
+   "unsure": [
+    "Speed limits not confirmed on an official Brunei page.",
+    "EES vehicle charge not rechecked after 2022."
+   ]
+  },
+  "BW": {
+   "side": "L",
+   "emergency": {
+    "all": null,
+    "police": "999",
+    "ambulance": "997",
+    "fire": "998"
+   },
+   "alcohol": {
+    "limit": 0.05,
+    "novice": null,
+    "note": "營業客運駕駛為0.025"
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 60,
+    "road": 120,
+    "motorway": null,
+    "note": ""
+   },
+   "toll": {
+    "kinds": [
+     "some"
+    ],
+    "text": "境內道路不收費。外國登記車輛入境須辦臨時進口許可，並繳國家道路安全基金費40普拉，效期到當年12月底。往尚比亞走Kazungula大橋，小客車單程約150普拉。在當地租車不用繳。",
+    "url": "https://www.burs.org.bw/index.php/customsexcisemain/customs-clearance/clearance-of-motor-vehicles",
+    "site": "BURS"
+   },
+   "rules": [
+    {
+     "text": "開車須隨身帶駕照與車籍文件，租車公司可能要求國際駕照",
+     "url": "https://worldwide.alanrogers.com/planning/driving-tips/botswana"
+    },
+    {
+     "text": "城外柏油路最高120、市鎮與村落60，國家公園內尤其要守速限",
+     "url": "https://worldwide.alanrogers.com/planning/driving-tips/botswana"
+    },
+    {
+     "text": "城外常有野生動物與牲畜，夜間開車特別危險",
+     "url": "https://www.gov.uk/foreign-travel-advice/botswana/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "BURS: clearance of motor vehicles (road safety levy, permits)",
+     "url": "https://www.burs.org.bw/index.php/customsexcisemain/customs-clearance/clearance-of-motor-vehicles"
+    },
+    {
+     "title": "Road Traffic (Limit of Alcohol) Regulations, S.I. 95 of 2013",
+     "url": "https://testelaws.botswanalaws.com/PDF/StatutesActpdf/2013Subsidiarypdf/ROAD%20TRAFFIC%20(LIMIT%20OF%20ALCOHOL)%20REGULATIONS,%20S.%20I.%20NO.%2095%20OF%202013.pdf"
+    },
+    {
+     "title": "FCDO travel advice Botswana: safety and security",
+     "url": "https://www.gov.uk/foreign-travel-advice/botswana/safety-and-security"
+    },
+    {
+     "title": "Alan Rogers: driving tips Botswana",
+     "url": "https://worldwide.alanrogers.com/planning/driving-tips/botswana"
+    }
+   ],
+   "why": "Emergency: FCDO (6 Nov 2026) police 999, ambulance 997, fire 998. Alcohol: S.I. 95 of 2013 sets 50 mg/100 ml blood (0.22 mg/L breath) and 25 mg for public service vehicle drivers (WHO Africa also reports the cut from 0.08 to 0.05); travel guides still quoting 0.08 are outdated. Speed: 120 on tarred roads, 60 in towns and villages (Alan Rogers, Crown Relocations); one guide says 100/50. Border: BURS lists the National Road Safety Fund levy P40 (expires end of December) for foreign vehicles plus a temporary import permit; Kazungula Bridge car fare ~P150 is a 'proposed fee' figure.",
+   "unsure": [
+    "Total border cost for a foreign car (insurance, permits) not confirmed; a travel guide's ~P260 total is undated.",
+    "Kazungula Bridge toll amount taken from an older 'proposed fees' report."
+   ]
+  },
+  "CK": {
+   "side": "L",
+   "emergency": {
+    "all": "999",
+    "police": "999",
+    "ambulance": "999",
+    "fire": "999"
+   },
+   "alcohol": {
+    "limit": 0.05,
+    "novice": null,
+    "note": "法定標準為呼氣每公升250微克"
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 30,
+    "road": 50,
+    "motorway": null,
+    "note": "阿瓦魯阿、穆里海灘與學區30，其他50"
+   },
+   "toll": {
+    "kinds": [
+     "none"
+    ],
+    "text": "庫克群島沒有收費公路。",
+    "url": "https://www.autoeurope.co.uk/driving-information-cook-islands/",
+    "site": "Auto Europe"
+   },
+   "rules": [
+    {
+     "text": "英文或歐盟駕照可直接開車；非英文駕照或要騎機車但無該類別，須辦30天訪客駕照",
+     "url": "https://police.gov.ck/visitor-driving-license/"
+    },
+    {
+     "text": "遊客在拉羅湯加島騎機車或速克達一律要戴安全帽",
+     "url": "https://cookislands.travel/how-to-book/getting-around"
+    },
+    {
+     "text": "當地酒駕比紐西蘭常見，夜間路燈少，開車騎車都要小心",
+     "url": "https://www.safetravel.govt.nz/cook-islands"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cook Islands Police: Visitor Driver Licence",
+     "url": "https://police.gov.ck/visitor-driving-license/"
+    },
+    {
+     "title": "Cook Islands Tourism: getting around (speed limits, helmets)",
+     "url": "https://cookislands.travel/how-to-book/getting-around"
+    },
+    {
+     "title": "Transport Amendment Act 2020 (Cook Islands), via PacLII (250 micrograms per litre of breath)",
+     "url": "https://pacliirms.austlii.edu.au/ck/legis/num_act/taa2020233"
+    },
+    {
+     "title": "SafeTravel (New Zealand MFAT): Cook Islands",
+     "url": "https://www.safetravel.govt.nz/cook-islands"
+    },
+    {
+     "title": "FCDO travel advice Cook Islands, Tokelau and Niue: safety and security",
+     "url": "https://www.gov.uk/foreign-travel-advice/cook-islands-tokelau-and-niue/safety-and-security"
+    }
+   ],
+   "why": "Emergency: FCDO does have a combined 'Cook Islands, Tokelau and Niue' page (updated 10 Dec 2025): 999 for ambulance, fire and police; 998 (ambulance) and 996 (fire) appear only in non-official listings. Alcohol: the Transport Amendment Act 2020 cut the breath limit from 400 to 250 micrograms per litre (text seen in search results; a 2023 sentencing decision cites 250); blood figure not seen, 0.05 is my conversion at the New Zealand ratio. Speed: 30 km/h in Avarua, Muri Beach and school zones, 50 elsewhere (Cook Islands Tourism), so 'town' is 30. Licence: Cook Islands Police: under the Transport Act 1966, full licences from EU states or issued in English are valid; non-English licences and extra vehicle classes need the 30-day visitor licence (apply online at least 48 hours before arrival; new class needs theory and practical tests); hire firms may still demand it. Helmets compulsory for visitors on Rarotonga, not yet in the Pa Enua. SafeTravel (Feb 2026) warns drink-driving is more common than in NZ.",
+   "unsure": [
+    "Blood alcohol limit under the 2020 amendment not seen (assumed 50 mg like New Zealand).",
+    "Visitor licence fee not checked."
+   ]
+  },
+  "CO": {
+   "side": "R",
+   "warn": {
+    "level": "parts",
+    "updated": "2026-12-18",
+    "url": "https://www.gov.uk/foreign-travel-advice/colombia"
+   },
+   "emergency": {
+    "all": "123",
+    "police": "123",
+    "ambulance": "123",
+    "fire": "119"
+   },
+   "alcohol": {
+    "limit": 0.02,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 50,
+    "road": 90,
+    "motorway": null,
+    "note": "學區與住宅區30；部分分隔道路可達120"
+   },
+   "toll": {
+    "kinds": [
+     "booths"
+    ],
+    "text": "主要公路設有收費站（peaje），可付現金，多數也接受電子標籤；2026年小客車每站約5,800至29,400披索，例如波哥大到吉拉多特兩站共39,400披索。費率通常每年1月調整。",
+    "url": "https://www.noticiasrcn.com/colombia/precio-de-los-peajes-en-la-via-al-llano-2026-980635",
+    "site": "Noticias RCN"
+   },
+   "rules": [
+    {
+     "text": "波哥大等大城市平日依車牌尾數單雙日限行（pico y placa），違者罰款",
+     "url": "https://bogota.gov.co/mi-ciudad/movilidad/pico-y-placa-bogota-para-vehiculos-particulares-1-31-de-enero-2026"
+    },
+    {
+     "text": "血液酒精每100毫升達20毫克即吊照1年並罰款，拒絕酒測罰更重",
+     "url": "https://www.runt.gov.co/sites/default/files/normas/Ley%201696%20de%202013%20Disposiciones%20penales%20y%20administrativas%20para%20sancionar%20conducci%C3%B3n%20bajo%20alcohol%20o%20psicoactivas.pdf"
+    },
+    {
+     "text": "避免夜間在鄉間開車，部分地區有武裝團體設路障；須隨車帶實體行車文件",
+     "url": "https://www.gov.uk/foreign-travel-advice/colombia/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FCDO travel advice Colombia: safety and security (road travel, emergency numbers)",
+     "url": "https://www.gov.uk/foreign-travel-advice/colombia/safety-and-security"
+    },
+    {
+     "title": "Ley 1696 de 2013 (RUNT): grados de alcoholemia y sanciones",
+     "url": "https://www.runt.gov.co/sites/default/files/normas/Ley%201696%20de%202013%20Disposiciones%20penales%20y%20administrativas%20para%20sancionar%20conducci%C3%B3n%20bajo%20alcohol%20o%20psicoactivas.pdf"
+    },
+    {
+     "title": "Alcaldía de Bogotá: pico y placa para vehículos particulares, enero de 2026",
+     "url": "https://bogota.gov.co/mi-ciudad/movilidad/pico-y-placa-bogota-para-vehiculos-particulares-1-31-de-enero-2026"
+    },
+    {
+     "title": "Alcaldía de Bogotá: cómo funciona la Línea 123",
+     "url": "https://bogota.gov.co/mi-ciudad/seguridad/como-funciona-la-linea-123-y-para-que-sirve"
+    },
+    {
+     "title": "RCN Radio: límites de velocidad en Colombia (Ley 2251 de 2022)",
+     "url": "https://newsroom.rcnradio.com/colombia/limite-de-velocidad-en-colombia-estas-son-las-velocidades-maximas-permitidas-en-carreteras-y-ciudades"
+    }
+   ],
+   "why": "Emergency: FCDO (updated 18 Dec 2026) police 123, ambulance 123, fire 119; 'all' set to 123 because the telecoms regulator CRC designates 123 as the single national emergency number and Bogotá's Línea 123 dispatches to all its agencies; 119 still reaches the fire service directly. Alcohol: Ley 1696 de 2013: sanctions start at 'grado cero' (20-39 mg ethanol per 100 ml blood: first offence one-year licence suspension plus fine); refusing the test is punished more heavily. Speed: Ley 2251 de 2022 (Ley Julián Esteban): 50 urban, 30 in school and residential zones, 90 on national and departmental roads, up to 120 only on signposted dual carriageways without crossings (RCN Radio), so motorway is null. Pico y placa: Bogotá restricts private cars by last plate digit on weekdays 6:00-21:00 (alternate odd/even days), not on Saturdays or holidays, with a separate regional restriction for entering Bogotá at the end of holiday weekends (Alcaldía de Bogotá, 2026 scheme). Tolls: car tolls 5,800-29,400 COP per plaza in 2026; Chusacá and Chinauta 19,700 each since 1 Dec 2026. FCDO: carry original vehicle documents, avoid rural night driving, armed-group roadblocks in some areas; UK licence accepted, hire firms may ask for an IDP.",
+   "unsure": [
+    "Pico y placa calendar for 2027 and the rules in Medellín, Cali and other cities were not checked; whether rental cars are exempt was not found.",
+    "January 2027 toll increases not yet published.",
+    "Fine amounts for drink-driving in 2026 differ between sources (they are now set in UVB units)."
+   ]
+  },
+  "CY": {
+   "side": "L",
+   "emergency": {
+    "all": "112",
+    "police": "112",
+    "ambulance": "112",
+    "fire": "112"
+   },
+   "alcohol": {
+    "limit": 0.05,
+    "novice": 0.02,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 50,
+    "road": 80,
+    "motorway": 100,
+    "note": "高速公路最低速限65"
+   },
+   "toll": {
+    "kinds": [
+     "none"
+    ],
+    "text": "全島道路與高速公路都不收費，也不用買通行證。",
+    "url": "https://rac.co.uk/drive/travel/country/cyprus",
+    "site": "RAC"
+   },
+   "rules": [
+    {
+     "text": "從南部租的車在北部多半沒有保險，可在 Agios Dometios 等關口另買",
+     "url": "https://www.gov.uk/foreign-travel-advice/cyprus/safety-and-security"
+    },
+    {
+     "text": "駕駛與乘客都要繫安全帶，開車手持手機會重罰",
+     "url": "https://www.gov.uk/foreign-travel-advice/cyprus/safety-and-security"
+    },
+    {
+     "text": "有固定、移動與區間測速照相，罰單寄給車主",
+     "url": "https://cyprus-mail.com/2026/02/26/traffic-fines-and-speed-cameras-in-cyprus-what-drivers-need-to-know"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Your Europe: road rules and safety - Cyprus",
+     "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/cyprus/index_en.htm"
+    },
+    {
+     "title": "FCDO travel advice Cyprus: safety and security",
+     "url": "https://www.gov.uk/foreign-travel-advice/cyprus/safety-and-security"
+    },
+    {
+     "title": "Politis: House rejects zero-alcohol proposal for new drivers",
+     "url": "https://www.en.politis.com.cy/social-lens/988999/house-rejects-zero-alcohol-proposal-for-new-drivers"
+    },
+    {
+     "title": "Cyprus Mail, 26 Feb 2026: traffic fines and speed cameras",
+     "url": "https://cyprus-mail.com/2026/02/26/traffic-fines-and-speed-cameras-in-cyprus-what-drivers-need-to-know"
+    },
+    {
+     "title": "RAC: driving in Cyprus (no motorway tolls)",
+     "url": "https://rac.co.uk/drive/travel/country/cyprus"
+    }
+   ],
+   "why": "Emergency 112 for all services (FCDO, 1 Dec 2026). Alcohol: Your Europe gives 0.5 g/L (22 ug/100 ml breath) and 0.2 g/L for drivers with under 3 years, learners, motorcyclists and professionals; proposals for zero alcohol for new drivers were rejected by the House (Politis), so no change. Speed: Your Europe 50 / 80 / 100 with 65 minimum on motorways. No tolls (RAC; TollGuru claims a EUR 1.50 plaza on the A3, which no other source supports). Rules from FCDO (north insurance, seat belts, phones) and Cyprus Mail (camera fines).",
+   "unsure": [
+    "Your Europe Cyprus page last checked 2024; no 2026 change found but not re-verified on a Cypriot government site."
+   ]
+  },
+  "FJ": {
+   "side": "L",
+   "emergency": {
+    "all": "911",
+    "police": "911",
+    "ambulance": "911",
+    "fire": "910"
+   },
+   "alcohol": {
+    "limit": 0.08,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 50,
+    "road": 80,
+    "motorway": null,
+    "note": ""
+   },
+   "toll": {
+    "kinds": [
+     "none"
+    ],
+    "text": "斐濟沒有收費公路，也沒有過路費。",
+    "url": "https://www.autoeurope.co.uk/driving-information-fiji/",
+    "site": "Auto Europe"
+   },
+   "rules": [
+    {
+     "text": "2026年1月起超速罰款加倍：超速未滿15公里罰50斐濟元，30公里以上罰100元",
+     "url": "https://www.fijivillage.com/news/lta-increases-traffic-fines-to-curb-speeding-a9be16/"
+    },
+    {
+     "text": "8歲以上乘客都須繫安全帶；開車講手機只能用免持裝置",
+     "url": "https://fijipocketguide.com/how-to-drive-in-fiji/"
+    },
+    {
+     "text": "城外夜間沒有路燈，常有行人與流浪牲畜，盡量避免夜間開車",
+     "url": "https://www.gov.uk/foreign-travel-advice/fiji/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FCDO travel advice Fiji: safety and security (road travel, emergency numbers)",
+     "url": "https://www.gov.uk/foreign-travel-advice/fiji/safety-and-security"
+    },
+    {
+     "title": "Fijivillage, 24 Jan 2026: LTA increases traffic fines to curb speeding",
+     "url": "https://www.fijivillage.com/news/lta-increases-traffic-fines-to-curb-speeding-a9be16/"
+    },
+    {
+     "title": "Fiji Pocket Guide: how to drive in Fiji (50/80 km/h, 80 mg)",
+     "url": "https://fijipocketguide.com/how-to-drive-in-fiji/"
+    },
+    {
+     "title": "Fiji Magistrates Court 2019/61 (Land Transport (Breath Tests and Analyses) Regulations 2000, 80 mg)",
+     "url": "https://pacliirms.austlii.edu.au/fj/cases/FJMC/2019/61.pdf"
+    },
+    {
+     "title": "Auto Europe: driving information Fiji (no tolls)",
+     "url": "https://www.autoeurope.co.uk/driving-information-fiji/"
+    }
+   ],
+   "why": "Emergency: FCDO (updated 2 Dec 2026) 911 for ambulance, fire and police; fire also 910. Alcohol: 80 mg/100 ml under the Land Transport (Breath Tests and Analyses) Regulations 2000, as stated in a 2019 magistrates' court decision and by Fiji Pocket Guide; WHO 2018 (via Wikipedia) lists zero for novice and professional drivers, not confirmed in the regulations, so novice left null. Speed: 50 urban, 80 open road; seatbelts for everyone over 8; phone only hands-free (Fiji Pocket Guide). Fines: the LTA doubled some speeding fines in Jan 2026 (Fijivillage). Licence: FCDO says a UK licence is enough; Fiji Pocket Guide says a full overseas licence in English is legal, otherwise carry an IDP.",
+   "unsure": [
+    "Possible zero alcohol limit for provisional drivers not confirmed.",
+    "Speed limits come from a travel guide; the Tourism Fiji road-safety page refused automated access."
+   ]
+  },
+  "IL": {
+   "side": "R",
+   "warn": {
+    "level": "parts",
+    "updated": "2026-12-01",
+    "url": "https://www.gov.uk/foreign-travel-advice/israel"
+   },
+   "emergency": {
+    "all": null,
+    "police": "100",
+    "ambulance": "101",
+    "fire": "102"
+   },
+   "alcohol": {
+    "limit": 0.05,
+    "novice": 0.01,
+    "note": "未滿24歲、新手與職業駕駛為0.01"
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 50,
+    "road": 80,
+    "motorway": 110,
+    "note": "有中央分隔的城外道路90"
+   },
+   "toll": {
+    "kinds": [
+     "electronic",
+     "some"
+    ],
+    "text": "6號公路拍車牌收費，沒有收費站，中段小客車一趟最多34.94謝克爾；卡梅爾隧道每段12.08謝克爾，可現場付（皆2026年10月起）。租車由公司事後轉收並加手續費。",
+    "url": "https://www.kvish6.co.il/Taarif.aspx",
+    "site": "Kvish 6"
+   },
+   "rules": [
+    {
+     "text": "11月1日至3月31日在城際道路白天也要開頭燈，違者罰100謝克爾",
+     "url": "https://cars.walla.co.il/item/3701454"
+    },
+    {
+     "text": "車上要備反光背心，在城際道路下車時須穿上",
+     "url": "https://www.ynet.co.il/articles/0,7340,L-3189825,00.html"
+    },
+    {
+     "text": "西岸地區多數租車沒有保險，出發前先確認",
+     "url": "https://www.gov.uk/foreign-travel-advice/israel/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Route 6 (Kvish 6) official tariff from 1 Oct 2026",
+     "url": "https://www.kvish6.co.il/Taarif.aspx"
+    },
+    {
+     "title": "FCDO travel advice Israel: safety and security",
+     "url": "https://www.gov.uk/foreign-travel-advice/israel/safety-and-security"
+    },
+    {
+     "title": "ITF/OECD road safety country profile Israel",
+     "url": "https://www.itf-oecd.org/sites/default/files/israel-road-safety.pdf"
+    },
+    {
+     "title": "Walla Cars: headlights on interurban roads in winter (Ministry of Transport)",
+     "url": "https://cars.walla.co.il/item/3701454"
+    },
+    {
+     "title": "Times of Israel blog: Route 6 and the Carmel Tunnels toll surprises",
+     "url": "https://blogs.timesofisrael.com/route-6-and-the-carmel-tunnels-toll-surprises/"
+    }
+   ],
+   "why": "Emergency: FCDO (1 Dec 2026) police 100, ambulance 101, fire 102. Alcohol: 240 ug/L breath = 50 mg/100 ml blood; 50 ug/L / 10 mg/100 ml for new drivers, drivers under 24 and professional drivers. Speed (Traffic Regulation 54): 50 urban, 80 non-urban, 90 non-urban with a built divider, 110 on freeways. Tolls: Route 6 official tariff from 1 Oct 2026, occasional customer incl. VAT: 24.72 NIS for up to 3 sections, 34.94 for 5 or more in the central part (cap); Carmel Tunnels 12.08 NIS per section (bizportal via search, CPI-linked). Rentals pass tolls on later with a handling fee, VAT included even for tourists.",
+   "unsure": [
+    "Some freeway sections are signed 120 km/h; not confirmed as a national figure.",
+    "Rental companies differ on whether they bill the occasional or subscriber Route 6 rate and on the handling fee."
+   ]
+  },
+  "KE": {
+   "side": "L",
+   "warn": {
+    "level": "parts",
+    "updated": "2026-12-24",
+    "url": "https://www.gov.uk/foreign-travel-advice/kenya"
+   },
+   "emergency": {
+    "all": "999",
+    "police": "999",
+    "ambulance": "999",
+    "fire": "999"
+   },
+   "alcohol": {
+    "limit": 0.08,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 50,
+    "road": 100,
+    "motorway": 110,
+    "note": "雙向分隔公路110；內羅畢快速道路80"
+   },
+   "toll": {
+    "kinds": [
+     "booths",
+     "some"
+    ],
+    "text": "只有內羅畢快速道路（Nairobi Expressway）收費，小客車依進出口170至500肯亞先令，另加16%加值稅，可用電子標籤、刷卡、M-Pesa或現金付。其他道路免費。",
+    "url": "https://businessradar.co.ke/nairobi-expressway-toll-charges/",
+    "site": "Business Radar (Gazette Notice 17419)"
+   },
+   "rules": [
+    {
+     "text": "英國駕照可用3個月，之後要帶1968年版國際駕照",
+     "url": "https://www.gov.uk/foreign-travel-advice/kenya/safety-and-security"
+    },
+    {
+     "text": "交警當場收罰款不合法，應要求正式書面文件",
+     "url": "https://www.gov.uk/foreign-travel-advice/kenya/safety-and-security"
+    },
+    {
+     "text": "警方用酒測器路檢，酒駕最高罰10萬先令或監禁2年",
+     "url": "https://www.the-star.co.ke/news/realtime/2025-04-08-explainer-how-alcoblow-works"
+    }
+   ],
+   "sources": [
+    {
+     "title": "EPRA: fuel price index (Nairobi)",
+     "url": "https://www.epra.go.ke/"
+    },
+    {
+     "title": "FCDO travel advice Kenya: safety and security",
+     "url": "https://www.gov.uk/foreign-travel-advice/kenya/safety-and-security"
+    },
+    {
+     "title": "Business Radar: Nairobi Expressway toll charges (Gazette Notice 17419)",
+     "url": "https://businessradar.co.ke/nairobi-expressway-toll-charges/"
+    },
+    {
+     "title": "The Star: explainer, how Alcoblow works",
+     "url": "https://www.the-star.co.ke/news/realtime/2025-04-08-explainer-how-alcoblow-works"
+    },
+    {
+     "title": "GRSP: Kenya's speeding laws call for review",
+     "url": "https://www.grsproadsafety.org/wp-content/uploads/2023/03/Kenya-s-speeding-laws-call-for-review-.pdf"
+    }
+   ],
+   "why": "Emergency: FCDO (24 Dec 2026) 999 for ambulance, fire and police. Alcohol: 35 ug/100 ml breath, 80 mg/100 ml blood (Traffic Act as amended 2022, Drink-Driving Rules 2025), so 0.08. Speed: 50 in urban areas (Traffic Act s.42); private cars 100 on single-carriageway and 110 on dual-carriageway highways (GRSP 2023); one NTSA-based guide gives 80 on rural roads. Expressway: Class 3 car KSh 170-500 excl. VAT (Gazette Notice 17419, still current per Business Radar Nov 2026); classes 1-2 (motorcycles, tuk-tuks) barred.",
+   "unsure": [
+    "Highway speed limits only from GRSP analysis and secondary guides; Eighth Schedule not read.",
+    "Expressway rates can be CPI/FX-adjusted without a new gazette."
+   ]
+  },
+  "LK": {
+   "side": "L",
+   "emergency": {
+    "all": null,
+    "police": "119",
+    "ambulance": "1990",
+    "fire": "111"
+   },
+   "alcohol": {
+    "limit": 0.08,
+    "novice": null,
+    "note": "受酒精影響即可起訴，不以濃度為限"
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 50,
+    "road": 70,
+    "motorway": 100,
+    "note": ""
+   },
+   "toll": {
+    "kinds": [
+     "booths"
+    ],
+    "text": "只有高速公路收費：入口取票，出口收費站付現、刷卡或用LankaQR。小客車科塔瓦到加勒約475盧比（非官方資料，年份未明）；一般道路免費。",
+    "url": "https://exway.rda.gov.lk/",
+    "site": "RDA Expressway"
+   },
+   "rules": [
+    {
+     "text": "不能只憑外國駕照開車，須辦錫蘭汽車協會認可許可或機動車輛局臨時駕照",
+     "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka/safety-and-security"
+    },
+    {
+     "text": "機場設有機動車輛局櫃台可辦臨時駕照，但不核發嘟嘟車（三輪車）駕照",
+     "url": "https://www.adaderana.lk/news/111107/temporary-driving-licenses-for-tourists-to-be-issued-at-bia-from-today"
+    },
+    {
+     "text": "發生車禍時在安全前提下留在現場；遇到路上檢查站務必聽從警方指示",
+     "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FCDO travel advice Sri Lanka: safety and security (road travel, emergency numbers)",
+     "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka/safety-and-security"
+    },
+    {
+     "title": "RDA Expressway Operation, Maintenance & Management Division: toll payment options",
+     "url": "https://exway.rda.gov.lk/"
+    },
+    {
+     "title": "1990 Suwa Seriya Foundation: free island-wide ambulance service",
+     "url": "https://www.1990.lk/"
+    },
+    {
+     "title": "Daily FT: Govt updates driving licence levy for foreigners (Gazette 2463/04, 17 Nov 2025)",
+     "url": "https://www.ft.lk/news/Govt-updates-driving-licence-levy-for-foreigners-and-foreign-licence-holders/56-784585"
+    },
+    {
+     "title": "The Morning: drunk-driving detection under the Motor Traffic Act (80 mg/100 ml in case law)",
+     "url": "https://themorning.lk/better-drunk-driving-detection-with-new-motor-traffic-regulations"
+    }
+   ],
+   "why": "Emergency: FCDO (updated 23 Dec 2026) police 118/119, fire and rescue 111; ambulance 1990 added from the state 1990 Suwa Seriya service (island-wide, free). Alcohol: Motor Traffic Act s.151 bans driving under the influence regardless of concentration; 80 mg/100 ml is the threshold applied by the courts (Supreme Court, Nalinda Kumara case, as reported by The Morning). Speed: Motor Traffic (Speed Limit) Regulations 2012 (Gazette 1763/26), still in force per the DMT in Sept 2023 (News First): light vehicles 50 in built-up areas, 70 elsewhere; expressways 100 (ramps 60) per RDA. Licence: FCDO says AA Ceylon recognition permit (needs UK licence plus 1949 IDP) or DMT temporary licence; the DMT has issued temporary licences at Katunayake airport since July 2025, not for tuk-tuks (Ada Derana); Gazette 2463/04 (17 Nov 2025) set fees of Rs 15,000-45,000 for non-citizens' temporary licences (Daily FT). Tolls: entry ticket, pay at exit by cash, card or LankaQR (RDA); car fare from TollGuru (weak).",
+   "unsure": [
+    "Fire number: FCDO gives 111, several local listings give 110; no official Sri Lankan page confirmed either.",
+    "Expressway 100 km/h not seen in a gazette; new expressway rules announced in Jan 2024 (minimum speed) were not seen gazetted.",
+    "Car toll fare is not from the official table (the gazette site did not answer); Gazette 2467/49 of 17 Dec 2025 changed ticketing at Kerawalapitiya."
+   ]
+  },
+  "LS": {
+   "side": "L",
+   "emergency": {
+    "all": "112",
+    "police": "112",
+    "ambulance": "112",
+    "fire": "112"
+   },
+   "alcohol": {
+    "limit": 0.08,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 50,
+    "road": 80,
+    "motorway": null,
+    "note": ""
+   },
+   "toll": {
+    "kinds": [
+     "some"
+    ],
+    "text": "境內道路不收費。外國登記車輛每次入境須在邊境繳過路費，小客車2024年為90馬洛蒂，2025年4月再調漲，新價未查到。在當地租車不用繳。",
+    "url": "https://www.lena.gov.ls/road-fund-increases-toll-gate-fees/",
+    "site": "Lesotho News Agency"
+   },
+   "rules": [
+    {
+     "text": "英國駕照可用3個月，邊境與警察可能要求查看所有證件",
+     "url": "https://www.gov.uk/foreign-travel-advice/lesotho/safety-and-security"
+    },
+    {
+     "text": "路上常有牛羊馬亂竄，夜間更危險，避免天黑後開車",
+     "url": "https://www.gov.uk/foreign-travel-advice/lesotho/safety-and-security"
+    },
+    {
+     "text": "小巴常不守速限且多無保險，開車時要保持距離",
+     "url": "https://www.gov.uk/foreign-travel-advice/lesotho/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FCDO travel advice Lesotho: safety and security",
+     "url": "https://www.gov.uk/foreign-travel-advice/lesotho/safety-and-security"
+    },
+    {
+     "title": "Lesotho News Agency: Road Fund increases toll gate fees",
+     "url": "https://www.lena.gov.ls/road-fund-increases-toll-gate-fees/"
+    },
+    {
+     "title": "Petroleum Fund: press releases (fuel adjustments)",
+     "url": "https://petroleum.org.ls/press-releases/"
+    },
+    {
+     "title": "Rhino Car Hire: driving in Lesotho",
+     "url": "https://www.rhinocarhire.com/Drive-Smart-Blog/Drive-Smart-Lesotho.aspx"
+    }
+   ],
+   "why": "Emergency: FCDO lists 112 for ambulance, fire and police. Alcohol 80 mg/100 ml per WHO 2017 and a rental guide; another guide claims zero, not confirmed from the Road Traffic Act. Speed 50 urban / 80 rural from several guides; one says 100 outside towns. Border toll: Road Fund raised fees on 1 Apr 2024 (foreign light vehicles M80 to M90) and again on 1 Apr 2025 (amount not found); collection moved from Revenue Services Lesotho to the Road Fund from 1 Jul 2026.",
+   "unsure": [
+    "Alcohol limit (0.08 vs zero) not confirmed from an official source.",
+    "2025/2026 border toll amount for foreign light vehicles not found."
+   ]
+  },
+  "MT": {
+   "side": "L",
+   "emergency": {
+    "all": "112",
+    "police": "112",
+    "ambulance": "112",
+    "fire": "112"
+   },
+   "alcohol": {
+    "limit": 0.05,
+    "novice": 0.02,
+    "note": "公車、計程車等駕駛為0"
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 50,
+    "road": 80,
+    "motorway": null,
+    "note": "沒有高速公路，幹道最高80"
+   },
+   "toll": {
+    "kinds": [
+     "city"
+    ],
+    "text": "道路不收費。進入瓦勒他（Valletta）收費區由攝影機記錄，前30分鐘免費，之後每小時0.82歐元，平日14時後與週末免費。帳單寄給車主，租車請先問公司怎麼付。",
+    "url": "https://www.cva.gov.mt/Page/Tariffs",
+    "site": "Controlled Vehicular Access (CVA)"
+   },
+   "rules": [
+    {
+     "text": "租車須備滅火器、三角警示牌與急救包",
+     "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/malta/index_en.htm"
+    },
+    {
+     "text": "2026年3月起警方可在路邊驗毒，血中THC上限每公升2微克",
+     "url": "https://legislation.mt/eli/act/2026/2/eng"
+    },
+    {
+     "text": "靠左行駛，路面與駕駛水準都較差，要多留意",
+     "url": "https://www.gov.uk/foreign-travel-advice/malta/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Traffic Regulation Ordinance, Cap. 65 (consolidated, legislation.mt)",
+     "url": "https://legislation.mt/eli/cap/65/eng"
+    },
+    {
+     "title": "Act II of 2026 amending the Traffic Regulation Ordinance",
+     "url": "https://legislation.mt/eli/act/2026/2/eng"
+    },
+    {
+     "title": "Your Europe: road rules and safety - Malta",
+     "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/malta/index_en.htm"
+    },
+    {
+     "title": "FCDO travel advice Malta: safety and security",
+     "url": "https://www.gov.uk/foreign-travel-advice/malta/safety-and-security"
+    },
+    {
+     "title": "CVA Valletta tariffs (seen quoted in search results)",
+     "url": "https://www.cva.gov.mt/Page/Tariffs"
+    }
+   ],
+   "why": "Emergency 112 (FCDO, 18 Dec 2026). Alcohol from consolidated Cap. 65: 22 ug/100 ml breath = 50 mg/100 ml blood; probationary licences and commercial vehicles 9 ug / 20 mg; bus, coach, taxi and emergency drivers 0. Act II of 2026 (in force 10 Mar 2026) added a THC limit and roadside drug tests but did not change alcohol limits; a web claim of 0.03 from 2026 is false, and Your Europe's novice figure is outdated. Speed (Your Europe): 50 urban, 80 outside and on arterial roads; Malta has no motorways, so motorway is null. CVA: EUR 0.82/hour after 30 free minutes, as quoted from cva.gov.mt (site refused automated access).",
+   "unsure": [
+    "CVA charging hours and weekend exemption taken from a guide; the official tariff page could not be fetched.",
+    "Year the EUR 0.82 CVA rate was set not confirmed."
+   ]
+  },
+  "MU": {
+   "side": "L",
+   "emergency": {
+    "all": "999",
+    "police": "112",
+    "ambulance": "114",
+    "fire": "115"
+   },
+   "alcohol": {
+    "limit": 0.02,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": null,
+    "road": 80,
+    "motorway": 110,
+    "note": "市區多為40，依標誌"
+   },
+   "toll": {
+    "kinds": [
+     "none"
+    ],
+    "text": "全島公路與高速公路都不收費，也不用買通行證。",
+    "url": "https://asirt-member-rsrs.s3.amazonaws.com/ASIRT-Mauritius-RSR.pdf",
+    "site": "ASIRT"
+   },
+   "rules": [
+    {
+     "text": "車上須備黃色粉筆或記號筆，事故後先標記車位與車牌再移車",
+     "url": "https://www.gov.uk/foreign-travel-advice/mauritius/safety-and-security"
+    },
+    {
+     "text": "2026年1月起實施記點制，外國駕照也適用",
+     "url": "https://www.expat.com/en/guide/africa/mauritius/138-driving-in-mauritius.html"
+    },
+    {
+     "text": "停留超過4週須有國際駕照",
+     "url": "https://www.expat.com/en/guide/africa/mauritius/138-driving-in-mauritius.html"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FCDO travel advice Mauritius: safety and security",
+     "url": "https://www.gov.uk/foreign-travel-advice/mauritius/safety-and-security"
+    },
+    {
+     "title": "Expat.com: driving in Mauritius (points system 2026)",
+     "url": "https://www.expat.com/en/guide/africa/mauritius/138-driving-in-mauritius.html"
+    },
+    {
+     "title": "Expat.com: drug testing on Mauritian roads (alcohol limits quoted)",
+     "url": "https://www.expat.com/en/expat-mag/7128-drug-testing-on-mauritian-roads-soon-a-reality.html"
+    },
+    {
+     "title": "allAfrica / L'Express: points licence and tougher penalties from 2026",
+     "url": "https://fr.allafrica.com/stories/202512310429.html"
+    },
+    {
+     "title": "ASIRT road safety report Mauritius (no toll roads)",
+     "url": "https://asirt-member-rsrs.s3.amazonaws.com/ASIRT-Mauritius-RSR.pdf"
+    }
+   ],
+   "why": "Emergency: FCDO (26 Nov 2026) ambulance 999 or 114, fire 999 or 115, police 999 or 112, so 999 reaches all. Alcohol: FCDO says the limit is a quarter of England's, and Expat.com quotes 20 mg/100 ml blood / 9 ug/100 ml breath, so 0.02; WHO 2017 (0.05) and guides quoting 0.05 are outdated. Speed: 80 on main roads and 110 on motorway sections (WHO 2023 profile, Expat.com); urban figure given as 40 by Expat.com but varies, so town is null. Road Traffic (Amendment) Act 2025: points-based licence from Jan 2026, also for foreign licences. No tolls (ASIRT and guides).",
+   "unsure": [
+    "Date the alcohol limit was cut to 20 mg/100 ml not found; not checked against the Road Traffic Act text.",
+    "Urban speed limit (40 or 50) not confirmed from an official source."
+   ]
+  },
+  "NA": {
+   "side": "L",
+   "emergency": {
+    "all": "112",
+    "police": "10111",
+    "ambulance": "112",
+    "fire": "112"
+   },
+   "alcohol": {
+    "limit": 0.05,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 60,
+    "road": 120,
+    "motorway": null,
+    "note": "砂石路最高100，雨季建議不超過80"
+   },
+   "toll": {
+    "kinds": [
+     "some"
+    ],
+    "text": "境內道路不收費。外國登記車輛入境時在邊境繳跨境道路費，小客車每次534納米比亞元（2026年8月起），許可證須留在車上、出境時繳回，違者最高罰4,000元。在當地租車不用繳。",
+    "url": "https://www.rfanam.com.na/cbc-cross-border-charges/",
+    "site": "Road Fund Administration"
+   },
+   "rules": [
+    {
+     "text": "開車須隨身帶駕照，全車乘客都要繫安全帶",
+     "url": "https://worldwide.alanrogers.com/planning/driving-tips/namibia"
+    },
+    {
+     "text": "外國車須把跨境道路費許可證留在車上，查無可罰款",
+     "url": "https://www.rfanam.com.na/cbc-cross-border-charges/"
+    },
+    {
+     "text": "城外夜間常有野生動物與牲畜，盡量不要天黑後開車",
+     "url": "https://www.gov.uk/foreign-travel-advice/namibia/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Road Fund Administration: cross-border charges (CBC)",
+     "url": "https://www.rfanam.com.na/cbc-cross-border-charges/"
+    },
+    {
+     "title": "Road Fund Administration: fees and tariffs",
+     "url": "https://rfanam.com.na/fees-tariffs/"
+    },
+    {
+     "title": "FCDO travel advice Namibia: safety and security",
+     "url": "https://www.gov.uk/foreign-travel-advice/namibia/safety-and-security"
+    },
+    {
+     "title": "Wikipedia: speed limits in Namibia",
+     "url": "https://en.wikipedia.org/wiki/Speed_limits_in_Namibia"
+    },
+    {
+     "title": "Alan Rogers: driving tips Namibia",
+     "url": "https://worldwide.alanrogers.com/planning/driving-tips/namibia"
+    }
+   ],
+   "why": "Emergency: FCDO lists '10111, 999, 112 (ambulance, fire, police)'; 112 used as the all-services number, 10111 is the police line. Alcohol 0.05 g/100 ml as given by most current guides; WHO 2017 lists 0.079 and one guide 0.037, so the figure is not confirmed from the Act. Speed: 60 urban, 120 on tar, 100 on gravel (Wikipedia citing the Road Traffic regulations); many rental firms and FCDO advise 80 on gravel, especially in the rainy season. Border: Road Fund Administration CBC tariff effective 1 Aug 2026, N$534 per entry for cars, bakkies and minibuses, permit kept in the vehicle and handed in on exit, fines up to N$4,000.",
+   "unsure": [
+    "Blood alcohol limit (0.05) not confirmed from the Road Traffic and Transport Act text.",
+    "Daytime headlight and warning-triangle requirements claimed by guides but not confirmed from an official source."
+   ]
+  },
+  "NC": {
+   "side": "R",
+   "emergency": {
+    "all": null,
+    "police": "17",
+    "ambulance": "15",
+    "fire": "18"
+   },
+   "alcohol": {
+    "limit": 0.05,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 50,
+    "road": 110,
+    "motorway": null,
+    "note": "雨天110降為90；駕照未滿2年最高90"
+   },
+   "toll": {
+    "kinds": [
+     "booths"
+    ],
+    "text": "努美阿近郊快速道路Savexpress在Koutio（往帕伊塔、機場方向）與Tina（往Mont-Dore方向）設收費站，通過時付費；其他道路免費。",
+    "url": "https://www.lnc.nc/article/transports/savpass-une-carte-d-abonnement-pour-les-usagers-de-la-savexpress",
+    "site": "Les Nouvelles Calédoniennes"
+   },
+   "rules": [
+    {
+     "text": "須帶1968年版國際駕照與本國駕照",
+     "url": "https://www.gov.uk/foreign-travel-advice/new-caledonia/safety-and-security"
+    },
+    {
+     "text": "開車講手機罰15,000太平洋法郎；超速40公里以上吊扣駕照",
+     "url": "https://gouv.nc/sites/default/files/atoms/files/2017.03.23_dp_securite_routiere.pdf"
+    },
+    {
+     "text": "雨天速限自動調降：110降為90、90降為70，能見度很差時50",
+     "url": "https://gouv.nc/sites/default/files/atoms/files/2017.03.23_dp_securite_routiere.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "title": "DITTT (gouvernement de la Nouvelle-Calédonie): Guide de bonne conduite (0.5 g/L, 90 km/h for new drivers)",
+     "url": "https://dittt.gouv.nc/sites/default/files/documents/Guide_de_bonne_conduite.pdf"
+    },
+    {
+     "title": "Gouvernement de la Nouvelle-Calédonie, dossier de presse sécurité routière, 23 Mar 2017",
+     "url": "https://gouv.nc/sites/default/files/atoms/files/2017.03.23_dp_securite_routiere.pdf"
+    },
+    {
+     "title": "FCDO travel advice New Caledonia: safety and security (road travel, emergency numbers)",
+     "url": "https://www.gov.uk/foreign-travel-advice/new-caledonia/safety-and-security"
+    },
+    {
+     "title": "Expat.com: conduire en Nouvelle-Calédonie (50 in towns, 110 in the bush)",
+     "url": "https://www.expat.com/fr/guide/oceanie/nouvelle-caledonie/18594-conduire-en-nouvelle-caledonie.html"
+    },
+    {
+     "title": "Les Nouvelles Calédoniennes: Savpass subscription card for Savexpress users",
+     "url": "https://www.lnc.nc/article/transports/savpass-une-carte-d-abonnement-pour-les-usagers-de-la-savexpress"
+    }
+   ],
+   "why": "Emergency: FCDO (updated 10 Dec 2025) ambulance 15, fire 18, police 17. Alcohol: DITTT guide: 0.5 g/L blood or 0.25 mg/L breath (0.10 mg/L breath for bus drivers); FCDO says above two-thirds of the England and Wales limit, which matches. Speed: the 2016 amendment to the local road code lowered limits in rain from 110 to 90 and from 90 to 70 (government press kit 2017), confirming 110 as the open-road limit; 50 in towns and near villages per Expat.com; drivers with a licence under 2 years are capped at 90 (DITTT guide). Fines: phone at the wheel 15,000 F since 2016, licence suspended for 40 km/h or more over the limit. Licence: 1968 IDP plus home licence (FCDO). Tolls: the Savexpress has barriers at Koutio and Tina (LNC); price not found.",
+   "unsure": [
+    "Savexpress toll price not found.",
+    "Expat.com says 0.5 g/L applies to drivers licensed over 3 years, suggesting a lower novice limit; the DITTT guide does not show one.",
+    "Which roads count as 90 rather than 110 was not found."
+   ]
+  },
+  "NP": {
+   "side": "L",
+   "emergency": {
+    "all": null,
+    "police": "100",
+    "ambulance": "102",
+    "fire": "101"
+   },
+   "alcohol": {
+    "limit": 0,
+    "novice": null,
+    "note": "法律未訂濃度標準，警方採零容忍"
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 40,
+    "road": 80,
+    "motorway": null,
+    "note": "加德滿都谷地主要道路限速50"
+   },
+   "toll": {
+    "kinds": [
+     "some"
+    ],
+    "text": "尼泊爾沒有收費公路。唯一收費點是加德滿都西側的Nagdhunga隧道，2026年11月起小客車進谷地65盧比、出谷地60盧比，可付現或掃QR碼；機車禁行。",
+    "url": "https://kathmandupost.com/national/2026/11/20/nagdhunga-tunnelway-collects-rs16-4-million-in-tolls-in-first-15-days",
+    "site": "The Kathmandu Post"
+   },
+   "rules": [
+    {
+     "text": "須帶1968年版國際駕照與本國駕照，1949年版國際駕照已不被承認",
+     "url": "https://www.gov.uk/foreign-travel-advice/nepal/safety-and-security"
+    },
+    {
+     "text": "警方對酒駕採零容忍，測出酒精就罰；加德滿都晚間常有臨檢",
+     "url": "https://kathmandupost.com/valley/2021/12/31/traffic-police-increase-safety-checks-to-curb-drink-driving-on-new-year-s-eve"
+    },
+    {
+     "text": "雨季與山區道路常坍方、路況差，避免夜間開車與搭乘超載巴士",
+     "url": "https://www.gov.uk/foreign-travel-advice/nepal/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FCDO travel advice Nepal: safety and security (road travel, emergency numbers)",
+     "url": "https://www.gov.uk/foreign-travel-advice/nepal/safety-and-security"
+    },
+    {
+     "title": "The Rising Nepal, 1 Dec 2022: speed limits under the Motor Vehicles and Transport Management Rules 1997",
+     "url": "https://risingnepaldaily.com/news/19429"
+    },
+    {
+     "title": "OnlineKhabar, 24 Feb 2023: 50 km/h limit on major Kathmandu roads",
+     "url": "https://english.onlinekhabar.com/?p=520670"
+    },
+    {
+     "title": "The Kathmandu Post, 31 Dec 2021: zero tolerance on drink-driving",
+     "url": "https://kathmandupost.com/valley/2021/12/31/traffic-police-increase-safety-checks-to-curb-drink-driving-on-new-year-s-eve"
+    },
+    {
+     "title": "The Kathmandu Post, 20 Nov 2026: Nagdhunga tunnel tolls",
+     "url": "https://kathmandupost.com/national/2026/11/20/nagdhunga-tunnelway-collects-rs16-4-million-in-tolls-in-first-15-days"
+    }
+   ],
+   "why": "Emergency: FCDO (updated 1 Oct 2026) police 100, fire 101, ambulance 102; tourist police 1144 also listed. Alcohol: the law sets no BAC figure and the traffic police enforce zero tolerance (Kathmandu Post); the fine has long been Rs 1,000 plus a lecture, and a draft law proposes much higher penalties. Speed: Motor Vehicles and Transport Management Rules 1997 s.18(5): cars 80 km/h, any vehicle 40 in built-up areas (Rising Nepal); Kathmandu Valley traffic police cap major roads at 50 since Feb 2023 (OnlineKhabar). Licence: 1968 IDP plus home licence, 1949 IDP not accepted (FCDO). Tolls: Nagdhunga tunnel since 1 Nov 2026, cars Rs 65 into the valley, Rs 60 out (Kathmandu Post).",
+   "unsure": [
+    "The draft traffic law with higher drink-driving fines was still a proposal when checked.",
+    "Speed limits are rarely signed or enforced outside Kathmandu."
+   ]
+  },
+  "PF": {
+   "side": "R",
+   "emergency": {
+    "all": null,
+    "police": "17",
+    "ambulance": "15",
+    "fire": "18"
+   },
+   "alcohol": {
+    "limit": 0.08,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 60,
+    "road": null,
+    "motorway": null,
+    "note": "市區以外依路標速限"
+   },
+   "toll": {
+    "kinds": [
+     "none"
+    ],
+    "text": "法屬玻里尼西亞沒有收費公路。",
+    "url": "https://www.tolls.eu/overview/oceania",
+    "site": "tolls.eu"
+   },
+   "rules": [
+    {
+     "text": "須帶1968年版國際駕照與本國駕照",
+     "url": "https://www.gov.uk/foreign-travel-advice/french-polynesia/safety-and-security"
+    },
+    {
+     "text": "開車禁止手持手機；駕駛與所有乘客都須繫安全帶",
+     "url": "https://www.service-public.pf/dtt/wp-content/uploads/sites/47/2017/10/Code-de-la-Route-Polyn%C3%A9sien-du-09.01.17.pdf"
+    },
+    {
+     "text": "血液酒精每公升0.8克以上屬酒駕罪，吊照後須體檢才能領回",
+     "url": "https://www.service-public.pf/dtt/controle-medical-v2/controle-medical-suspension/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Direction des transports terrestres (DTT): contrôle médical après suspension (0.40 mg/L breath, 0.80 g/L blood)",
+     "url": "https://www.service-public.pf/dtt/controle-medical-v2/controle-medical-suspension/"
+    },
+    {
+     "title": "Code de la route de la Polynésie française, consolidated 9 Jan 2017 (art. 312-1, 312-6, 313-2)",
+     "url": "https://www.service-public.pf/dtt/wp-content/uploads/sites/47/2017/10/Code-de-la-Route-Polyn%C3%A9sien-du-09.01.17.pdf"
+    },
+    {
+     "title": "FCDO travel advice French Polynesia: safety and security (road travel, emergency numbers)",
+     "url": "https://www.gov.uk/foreign-travel-advice/french-polynesia/safety-and-security"
+    },
+    {
+     "title": "tolls.eu: toll overview Oceania",
+     "url": "https://www.tolls.eu/overview/oceania"
+    }
+   ],
+   "why": "Emergency: FCDO (updated 10 Dec 2025) ambulance 15, fire 18, police 17. Alcohol: the DTT page (updated Jan 2026) defines the drink-driving offence as 0.40 mg/L breath or 0.80 g/L blood; the Polynesian road code (2017 consolidation) refers only to the national offence (L.234-1) and I found no 0.5 g/L contravention as in mainland France, so 0.08 is used; Wikipedia's 0.05 is uncited. Speed: code art. 313-2: 60 km/h in built-up areas unless decided otherwise; other limits are set by the police authority and signposted, so road and motorway are null. Phone: art. 312-6 bans hand-held phones (4th-class fine); seatbelts in every equipped seat (art. 312-1). Licence: 1968 IDP plus home licence (FCDO).",
+   "unsure": [
+    "Whether a lower 0.5 g/L limit (as in France) applies in practice was not confirmed.",
+    "No territory-wide speed limit outside towns found.",
+    "No-toll status rests on tolls.eu, which also misses New Caledonia's Savexpress."
+   ]
+  },
+  "RE": {
+   "side": "R",
+   "emergency": {
+    "all": "112",
+    "police": "17",
+    "ambulance": "15",
+    "fire": "18"
+   },
+   "alcohol": {
+    "limit": 0.05,
+    "novice": 0.02,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 50,
+    "road": 80,
+    "motorway": null,
+    "note": "四線道快速路110，山路常降到30"
+   },
+   "toll": {
+    "kinds": [
+     "none"
+    ],
+    "text": "島上沒有收費道路，也不用買通行證。",
+    "url": "https://www.autoeurope.fr/guides-conduite-reunion/",
+    "site": "Auto Europe"
+   },
+   "rules": [
+    {
+     "text": "超速等違規警察可當場開罰",
+     "url": "https://www.gov.uk/foreign-travel-advice/france/safety-and-security"
+    },
+    {
+     "text": "常有路邊酒測與毒品檢測，新手駕照上限每公升血液0.2克",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2881?lang=fr"
+    },
+    {
+     "text": "山區速限可在短距離內從110降到30，要注意標誌",
+     "url": "https://en.wikivoyage.org/wiki/Driving_in_R%C3%A9union"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Préfet de La Réunion: communiqué 30 Nov 2026, prix des carburants en décembre 2026",
+     "url": "https://guide-reunion.fr/fileadmin/images/actus/gaz-carburant/2026-11-30-communique-prix-du-carburant-en-decembre-2026.pdf"
+    },
+    {
+     "title": "Service-Public.fr: alcool au volant",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2881?lang=fr"
+    },
+    {
+     "title": "FCDO travel advice France: safety and security",
+     "url": "https://www.gov.uk/foreign-travel-advice/france/safety-and-security"
+    },
+    {
+     "title": "Wikivoyage: Driving in Réunion",
+     "url": "https://en.wikivoyage.org/wiki/Driving_in_R%C3%A9union"
+    },
+    {
+     "title": "Auto Europe: guide de conduite à La Réunion (no tolls)",
+     "url": "https://www.autoeurope.fr/guides-conduite-reunion/"
+    }
+   ],
+   "why": "French rules apply. Emergency: FCDO France: 112, SAMU 15, police 17, fire 18. Alcohol 0.5 g/L, 0.2 g/L for probationary licences (Service-Public). Speed: French defaults 50 / 80; Réunion has no autoroute, but dual carriageways with a central reserve (RN1/RN2, Route des Tamarins) allow 110 (justice.fr rule, Wikivoyage, Avis), so motorway is null. Fuel prices are maximum prices set monthly by the prefect. No toll roads (Auto Europe, Avis).",
+   "unsure": [
+    "One Auto Europe page says a toll is planned on the Nouvelle Route du Littoral; no sign it is in force.",
+    "Whether any departmental roads in Réunion are signed 90 (Avis mentions 90 or 80) not confirmed."
+   ]
+  },
+  "SZ": {
+   "side": "L",
+   "emergency": {
+    "all": null,
+    "police": "999",
+    "ambulance": "977",
+    "fire": "933"
+   },
+   "alcohol": {
+    "limit": 0.05,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 60,
+    "road": 80,
+    "motorway": null,
+    "note": "快速道路依標誌，最高120"
+   },
+   "toll": {
+    "kinds": [
+     "some"
+    ],
+    "text": "境內道路不收費。外國登記車輛每次入境須在邊境繳道路通行費，小客車150里蘭吉尼、機車80里蘭吉尼（2025年10月起）。在當地租車不用繳。",
+    "url": "https://independentnews.co.sz/27184/news/new-toll-fees-take-effect-at-eswatini-borders/",
+    "site": "Independent News Eswatini"
+   },
+   "rules": [
+    {
+     "text": "開車須隨身帶駕照，非南非駕照須附國際駕照",
+     "url": "https://worldwide.alanrogers.com/planning/driving-tips/swaziland"
+    },
+    {
+     "text": "全車都要繫安全帶，開車不得手持手機",
+     "url": "https://worldwide.alanrogers.com/planning/driving-tips/swaziland"
+    },
+    {
+     "text": "常有隨機酒測，超過每100毫升50毫克可罰款或判刑",
+     "url": "https://www.gov.uk/foreign-travel-advice/eswatini/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FCDO travel advice Eswatini: safety and security",
+     "url": "https://www.gov.uk/foreign-travel-advice/eswatini/safety-and-security"
+    },
+    {
+     "title": "Independent News: new toll fees take effect at Eswatini borders",
+     "url": "https://independentnews.co.sz/27184/news/new-toll-fees-take-effect-at-eswatini-borders/"
+    },
+    {
+     "title": "Alan Rogers: driving tips Eswatini (Swaziland)",
+     "url": "https://worldwide.alanrogers.com/planning/driving-tips/swaziland"
+    }
+   ],
+   "why": "Emergency: FCDO (9 Nov 2026) police 999, ambulance 977, fire 933. Alcohol: FCDO states 50 mg/100 ml with random roadside checks. Speed: 60 towns, 80 open roads, 120 on highways (Alan Rogers, World Travel Guide); other guides say 50/80/100. Border road toll for foreign-registered vehicles from 1 Oct 2025: E150 light vehicles, E80 motorcycles (Independent News quoting Ministry of Finance / ERS); the Swedish embassy still lists E50 (outdated).",
+   "unsure": [
+    "Speed limits only from travel guides; no official Eswatini source found.",
+    "Whether the E150 border toll changed again in 2026 not checked."
+   ]
+  },
+  "TO": {
+   "side": "L",
+   "emergency": {
+    "all": "911",
+    "police": "922",
+    "ambulance": "933",
+    "fire": "999"
+   },
+   "alcohol": {
+    "limit": 0.03,
+    "novice": null,
+    "note": "法定標準為呼氣每公升150微克"
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 50,
+    "road": 70,
+    "motorway": null,
+    "note": "法律只設30、40、50、70四級速限"
+   },
+   "toll": {
+    "kinds": [
+     "none"
+    ],
+    "text": "東加沒有收費公路。",
+    "url": "https://carol-rent.pages.dev/driving/tonga/",
+    "site": "Carol Rent"
+   },
+   "rules": [
+    {
+     "text": "免簽國家的駕照可開12個月；其他國家須到陸運處辦訪客駕照，40潘加",
+     "url": "https://tongapocketguide.com/how-to-get-a-tonga-visitors-driving-licence"
+    },
+    {
+     "text": "呼氣酒精每公升150至250微克罰200潘加，超過250微克移送法辦",
+     "url": "https://tonga.tradeportal.org/media/TrafficAct_2.pdf"
+    },
+    {
+     "text": "駕駛與前座須繫安全帶，開車禁用手機，超速警察可當場開罰",
+     "url": "https://www.gov.uk/foreign-travel-advice/tonga/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Traffic Act Cap. 50.06, 2016 revised edition (speed zones s.22, alcohol s.26)",
+     "url": "https://tonga.tradeportal.org/media/TrafficAct_2.pdf"
+    },
+    {
+     "title": "FCDO travel advice Tonga: safety and security (road travel, emergency numbers)",
+     "url": "https://www.gov.uk/foreign-travel-advice/tonga/safety-and-security"
+    },
+    {
+     "title": "Tonga Pocket Guide: how to get a Tonga visitor's driving licence",
+     "url": "https://tongapocketguide.com/how-to-get-a-tonga-visitors-driving-licence"
+    },
+    {
+     "title": "Tonga Pocket Guide: how to drive in Tonga (50/70 km/h)",
+     "url": "https://tongapocketguide.com/how-to-drive-in-tonga"
+    },
+    {
+     "title": "Carol Rent: driving in Tonga (roads toll-free)",
+     "url": "https://carol-rent.pages.dev/driving/tonga/"
+    }
+   ],
+   "why": "Emergency: FCDO (updated 2 Dec 2026) 911 general, police 922, ambulance 933, fire 999. Alcohol: Traffic Act s.26 (2016 revised edition): offence at 150 micrograms per litre of breath (150-250: TOP$200 infringement fine; over 250: court, up to 2 years or TOP$5,000); the Act gives no blood figure, so 0.03 is my conversion at New Zealand's 2000:1 ratio; a travel guide's '0.015%' looks like a misreading. Speed: the Act allows zones of 30, 40, 50 or 70 km/h; 50 in towns and villages and 70 outside per Tonga Pocket Guide. Licence: FCDO says a UK licence is enough; Tonga Pocket Guide says licences from visa-exempt countries are valid for 12 months and others need a Visitor's Driving Licence (TOP$40, Land Transport Division in Nuku'alofa or Neiafu police), so the 'temporary licence' applies only to the latter.",
+   "unsure": [
+    "Which countries count as visa-exempt for the licence rule was not checked against an official list.",
+    "The 50/70 defaults come from a travel guide; the Act only lists the zone values 30, 40, 50 and 70."
+   ]
+  },
+  "UA": {
+   "side": "R",
+   "warn": {
+    "level": "essential",
+    "updated": "2026-12-03",
+    "url": "https://www.gov.uk/foreign-travel-advice/ukraine"
+   },
+   "emergency": {
+    "all": null,
+    "police": "102",
+    "ambulance": "103",
+    "fire": "101"
+   },
+   "alcohol": {
+    "limit": 0.02,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 50,
+    "road": 90,
+    "motorway": 130,
+    "note": "雙向分隔公路110；駕照未滿2年最高70"
+   },
+   "toll": {
+    "kinds": [
+     "none"
+    ],
+    "text": "全國道路小客車都不收費，也不用買通行證。政府計畫在2027年底前立法開徵道路費，目前尚未實施。",
+    "url": "https://www.tolls.eu/ukraine",
+    "site": "tolls.eu"
+   },
+   "rules": [
+    {
+     "text": "戒嚴期間各州實施宵禁，基輔為1時至5時，宵禁時開車須有通行證",
+     "url": "https://kyivcity.gov.ua/bezpeka_ta_pravoporiadok/komendantska_godina_v_kiyevi_trivaye_iz_2300_do_0500.html"
+    },
+    {
+     "text": "遇檢查哨須減速、開警示燈、關大燈、搖下車窗並備妥證件，未經許可勿下車",
+     "url": "https://suspilne.media/212025-ak-prohoditi-blokposti-pravila-vid-minoboroni/"
+    },
+    {
+     "text": "拍攝或公開軍隊、軍備與檢查哨位置屬刑事犯罪",
+     "url": "https://www.kmu.gov.ua/news/mvs-v-ukrayini-vvoditsya-kriminalna-vidpovidalnist-za-foto-ta-videozjomku-peremishchen-vijskovosluzhbovciv-zbroyi-i-tehniki"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FCDO travel advice Ukraine: safety and security (road travel)",
+     "url": "https://www.gov.uk/foreign-travel-advice/ukraine/safety-and-security"
+    },
+    {
+     "title": "Kyiv City State Administration: curfew in Kyiv",
+     "url": "https://kyivcity.gov.ua/bezpeka_ta_pravoporiadok/komendantska_godina_v_kiyevi_trivaye_iz_2300_do_0500.html"
+    },
+    {
+     "title": "Cabinet of Ministers: criminal liability for filming military movements (art. 114-2)",
+     "url": "https://www.kmu.gov.ua/news/mvs-v-ukrayini-vvoditsya-kriminalna-vidpovidalnist-za-foto-ta-videozjomku-peremishchen-vijskovosluzhbovciv-zbroyi-i-tehniki"
+    },
+    {
+     "title": "Fakty, 9 Dec 2026: speed limits in Ukraine (90, 110, 130 km/h)",
+     "url": "https://fakty.com.ua/ua/ukraine/20261209-obmezhennya-shvydkosti-ruhu-na-dorogah-v-ukrayini-de-mozhna-yihaty-90-110-ta-130-km-god/"
+    },
+    {
+     "title": "Vikna: how many per mille are allowed in Ukraine, 2026 norms",
+     "url": "https://vikna.tv/dlia-tebe/bezpeka/skilky-promile-dozvoleno-v-ukrayini-aktualni-normy-2026/"
+    }
+   ],
+   "why": "Emergency: FCDO (updated 3 Dec 2026) lists police 102, ambulance 103, fire 101; 112 is not a working all-services number everywhere, so 'all' is null. Alcohol: 0.2 per mille in blood (=0.02 g/100 ml) per 2026 Ukrainian summaries, same as WHO 2017. Speed: Traffic Rules 12.4/12.6 as summarised by Fakty (9 Dec 2026): 50 in settlements, 90 outside, 110 on dual carriageways, 130 on motorways, max 70 for drivers with under 2 years. Since 2022: martial law in force since 24 Feb 2022 and repeatedly extended; regional military administrations set curfews (Kyiv shortened to 01:00-05:00 from 10 Sep 2026; none in Zakarpattia per Visit Ukraine); driving during curfew needs a pass (CMU Res. 573/2020); military/police checkpoints with Ministry of Defence conduct rules; filming or publishing troop and checkpoint locations made a crime (Criminal Code art. 114-2, March 2022); FCDO now requires the 1968 IDP (1949 no longer accepted) and original vehicle documents, incl. for rentals; dipped headlights outside settlements now required all year (CMU Res. 1105 of 2023). No toll roads (tolls.eu); the Ministry of Infrastructure plans a toll-road law by end-2027 (UNN).",
+   "unsure": [
+    "Curfew hours differ by oblast and change often; only Kyiv's 01:00-05:00 was confirmed (official Kyiv page seen quoted; site refused automated access).",
+    "Fine for curfew violations: sources conflict (UAH 17,000-25,500 under art. 210-1 vs 'up to 8,500').",
+    "Start of the year-round headlight rule reported as May 2024 by some news and 2025 by others."
+   ]
+  },
+  "UY": {
+   "side": "R",
+   "emergency": {
+    "all": "911",
+    "police": "911",
+    "ambulance": "911",
+    "fire": "911"
+   },
+   "alcohol": {
+    "limit": 0,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 45,
+    "road": 90,
+    "motorway": null,
+    "note": "市區可訂60；部分道路經標示可達110"
+   },
+   "toll": {
+    "kinds": [
+     "booths",
+     "electronic"
+    ],
+    "text": "國道收費站不收現金，靠電子標籤或車牌辨識扣款，2026年12月起小客車每站181披索。租車已裝標籤，費用由租車公司代收；外國車可在收費站買15天通行證（2025年價1,141披索）或上網辦Pase Turista。",
+    "url": "https://www.gub.uy/ministerio-transporte-obras-publicas/comunicacion/noticias/informacion-para-turistas-extranjeros",
+    "site": "MTOP"
+   },
+   "rules": [
+    {
+     "text": "所有駕駛一律零酒精（tolerancia cero），警方可隨時攔車酒測",
+     "url": "https://www.impo.com.uy/transito/"
+    },
+    {
+     "text": "全天須開近光燈；前後座都要繫安全帶，12歲以下須坐兒童座椅",
+     "url": "https://www.gov.uk/foreign-travel-advice/uruguay/safety-and-security"
+    },
+    {
+     "text": "非居民的交通罰款須在離境前繳清，可上SUCIVE網站用車牌查詢",
+     "url": "https://www.gub.uy/ministerio-transporte-obras-publicas/comunicacion/noticias/informacion-para-turistas-extranjeros"
+    }
+   ],
+   "sources": [
+    {
+     "title": "IMPO: Tránsito, preguntas frecuentes (tolerancia cero de alcohol)",
+     "url": "https://www.impo.com.uy/transito/"
+    },
+    {
+     "title": "IMPO: Decreto 118/984, Reglamento Nacional de Circulación Vial, cap. XIII velocidades",
+     "url": "https://impo.com.uy/bases/decretos-reglamento/118-1984"
+    },
+    {
+     "title": "MTOP, 23 Dec 2025: información para turistas extranjeros (Decreto 176/024, Abono Extranjero, Pase Turista)",
+     "url": "https://www.gub.uy/ministerio-transporte-obras-publicas/comunicacion/noticias/informacion-para-turistas-extranjeros"
+    },
+    {
+     "title": "FCDO travel advice Uruguay: safety and security (road travel)",
+     "url": "https://www.gov.uk/foreign-travel-advice/uruguay/safety-and-security"
+    },
+    {
+     "title": "El Observador, 6 Dec 2026: peajes en Uruguay, la suba de diciembre",
+     "url": "https://www.elobservador.com.uy/peajes-uruguay-quienes-no-pagan-y-como-pedir-descuentos-80-la-suba-diciembre-n6066356"
+    }
+   ],
+   "why": "Emergency: FCDO (updated 10 Dec 2025) 911 for all services. Alcohol: IMPO: 'Rige tolerancia CERO para TODOS los conductores' of any vehicle; police may test any driver. Speed: Decreto 118/984 as consolidated by IMPO (numeral 13.2 modified by Decreto 173/013): light vehicles 90 km/h outside urban and suburban areas; 45 in urban and suburban areas, departments may sign 60 (exceptionally 75 on suitable avenues); the MTOP may authorise up to 110 on suitable signposted sections, so motorway is null. Equipment: dipped headlights at all times, seatbelts front and rear, child seats under 12 (FCDO). Tolls: no cash since tags became compulsory; 181 UYU per plaza with Telepeaje from 1 Dec 2026 (El Observador); rentals carry tags and recharge the cost; foreign-plated cars can buy the 15-day Abono Extranjero at plazas (1,141 UYU from 1 Dec 2025) or the online Pase Turista with plate reading (MTOP). Fines: Decreto 176/024 (June 2024) makes non-residents pay traffic fines before leaving. Licence: FCDO says a UK photocard licence is valid for the first 90 days.",
+   "unsure": [
+    "The Abono Extranjero price may have risen with the December 2026 toll increase.",
+    "The 45 and 90 km/h defaults date from the 1984 regulation; many roads are signposted differently."
+   ]
+  },
+  "VU": {
+   "side": "R",
+   "emergency": {
+    "all": null,
+    "police": "111",
+    "ambulance": "115",
+    "fire": "113"
+   },
+   "alcohol": {
+    "limit": null,
+    "novice": null,
+    "note": "法律未訂濃度，酒醉以致無法控車即違法"
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": null,
+    "road": null,
+    "motorway": null,
+    "note": "無全國速限；維拉港市中心限速40"
+   },
+   "toll": {
+    "kinds": [
+     "none"
+    ],
+    "text": "萬那杜沒有收費公路。",
+    "url": "https://www.autoeurope.co.uk/driving-information-vanuatu/",
+    "site": "Auto Europe"
+   },
+   "rules": [
+    {
+     "text": "停留3個月以內，可憑國際駕照或本國有效駕照開車",
+     "url": "https://vanuatucustoms.gov.vu/images/rates_taxes/Road_Traffic_Control_Act_Cap_29_Consolidated_to_2020.pdf"
+    },
+    {
+     "text": "酒後駕車以致無法安全控車屬違法，警察可不經令狀逮捕",
+     "url": "https://vanuatucustoms.gov.vu/images/rates_taxes/Road_Traffic_Control_Act_Cap_29_Consolidated_to_2020.pdf"
+    },
+    {
+     "text": "許多道路未鋪柏油、夜間沒有路燈，盡量避免夜間開車",
+     "url": "https://www.gov.uk/foreign-travel-advice/vanuatu/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Road Traffic (Control) Act Cap. 29, consolidated to 2020 (s.16 drink-driving, s.42 visitors' licences)",
+     "url": "https://vanuatucustoms.gov.vu/images/rates_taxes/Road_Traffic_Control_Act_Cap_29_Consolidated_to_2020.pdf"
+    },
+    {
+     "title": "Vanuatu Police Force: road rules reminders (40 km/h in Port Vila CBD; emergency numbers)",
+     "url": "https://police.gov.vu/what-we-do/safety-security/road-safety/90-road-rules-reminders"
+    },
+    {
+     "title": "FCDO travel advice Vanuatu: safety and security (road travel, emergency numbers)",
+     "url": "https://www.gov.uk/foreign-travel-advice/vanuatu/safety-and-security"
+    },
+    {
+     "title": "Auto Europe: driving information Vanuatu (no tolls)",
+     "url": "https://www.autoeurope.co.uk/driving-information-vanuatu/"
+    }
+   ],
+   "why": "Emergency: FCDO (updated 2 Dec 2026) police 111 or 22222, ambulance 115, fire 113. The Vanuatu Police site shows 'Police 1111' in its sidebar and, per a search-result excerpt of its emergency page, 111 on Digicel and 1111 on TVL; 115 is Promedical (Port Vila and Luganville only). Alcohol: Road Traffic (Control) Act Cap. 29 s.16 only bans driving under the influence 'to such an extent that the driver is incapable of properly controlling his vehicle', with arrest without warrant; no BAC figure, so null (the 0.08 on some travel sites has no legal basis I could find). Speed: the Act sets no national default; the police mention 40 km/h around the Port Vila CBD. Licence: s.42 proviso lets visitors staying up to 3 months drive on an international or foreign licence. Roads: FCDO warns of unsurfaced roads and night driving.",
+   "unsure": [
+    "A 2026 amendment bill to the Road Traffic Act exists, but its PDF did not load; it may add a BAC limit or speed limits.",
+    "Police number: 111 (FCDO, Digicel) versus 1111 (police site sidebar, TVL)."
+   ]
+  },
+  "WS": {
+   "side": "L",
+   "emergency": {
+    "all": "911",
+    "police": "911",
+    "ambulance": "911",
+    "fire": "911"
+   },
+   "alcohol": {
+    "limit": 0.08,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 40,
+    "road": 56,
+    "motorway": null,
+    "note": ""
+   },
+   "toll": {
+    "kinds": [
+     "none"
+    ],
+    "text": "薩摩亞沒有收費公路。",
+    "url": "https://carol-rent.pages.dev/driving/samoa/",
+    "site": "Carol Rent"
+   },
+   "rules": [
+    {
+     "text": "須先買臨時駕駛許可才能開車（租車公司可代辦），每年最多用90天",
+     "url": "https://www.gov.uk/foreign-travel-advice/samoa/safety-and-security"
+    },
+    {
+     "text": "市鎮與村落限速每小時40公里，其他道路56公里",
+     "url": "https://www.gov.uk/foreign-travel-advice/samoa/safety-and-security"
+    },
+    {
+     "text": "發生車禍須在24小時內向警方報案；夜間路暗，避免開車",
+     "url": "https://www.gov.uk/foreign-travel-advice/samoa/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "FCDO travel advice Samoa: safety and security (road travel, emergency numbers)",
+     "url": "https://www.gov.uk/foreign-travel-advice/samoa/safety-and-security"
+    },
+    {
+     "title": "PacLII: Road Traffic (Breathalyser) Amendment Act 2009 (80 mg/100 ml blood)",
+     "url": "https://paclii.org/ws/legis/num_act/rtaa2009313"
+    },
+    {
+     "title": "Carol Rent: driving in Samoa (no major toll roads)",
+     "url": "https://carol-rent.pages.dev/driving/samoa/"
+    }
+   ],
+   "why": "Emergency: FCDO (updated 2 Dec 2026) 911 for all. Alcohol: Road Traffic (Breathalyser) Amendment Act 2009: 80 mg/100 ml blood or 40 micrograms per 100 ml breath (PacLII text seen in search results). Speed, permit and accident reporting: FCDO (temporary driving permit needed, rental firms help, up to 90 days a year; 40 km/h in towns and villages, 56 outside; report accidents to police within 24 hours). Samoa has driven on the left since September 2009.",
+   "unsure": [
+    "Permit fee and validity: one guide says 21 WST and 30 days, FCDO says up to 90 days a year; the LTA licence page gives no visitor details.",
+    "The consolidated Road Traffic Ordinance on PacLII refused automated access, so the current s.40 wording was not read."
+   ]
+  },
+  "ZM": {
+   "side": "L",
+   "emergency": {
+    "all": null,
+    "police": "991",
+    "ambulance": "992",
+    "fire": "993"
+   },
+   "alcohol": {
+    "limit": 0.08,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": null,
+    "road": 120,
+    "motorway": null,
+    "note": "市區40至65依路段；未鋪面公路70"
+   },
+   "toll": {
+    "kinds": [
+     "booths"
+    ],
+    "text": "國道收費站小客車每站20克瓦查。外國車入境須辦臨時進口許可、買第三責任險，繳碳稅（依排氣量）與效期一年的道路使用費，地方稅入出境各繳一次。在當地租車不用繳邊境費。",
+    "url": "https://www.zambiatourism.com/self-drive/border-crossing/",
+    "site": "Zambia Tourism Agency"
+   },
+   "rules": [
+    {
+     "text": "車上須備兩個紅色三角警示牌，車頭貼白色、車尾貼紅色反光條",
+     "url": "https://www.zambiatourism.com/self-drive/border-crossing/"
+    },
+    {
+     "text": "開車須隨身帶國際駕照與本國駕照",
+     "url": "https://www.zambiatourism.com/self-drive/border-crossing/"
+    },
+    {
+     "text": "開車不得用手機，違規由道路安全局快速法庭審理",
+     "url": "https://www.gov.uk/foreign-travel-advice/zambia/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Zambia Tourism: self-drive border crossing",
+     "url": "https://www.zambiatourism.com/self-drive/border-crossing/"
+    },
+    {
+     "title": "FCDO travel advice Zambia: safety and security",
+     "url": "https://www.gov.uk/foreign-travel-advice/zambia/safety-and-security"
+    },
+    {
+     "title": "NRFA: update on revised tolls for selected vehicle classes (2026)",
+     "url": "https://nrfa.org.zm/wp-content/uploads/2026/02/UPDATE-ON-REVISED-TOLLS-FOR-SELECTED-VEHICLE-CLASSES.pdf"
+    },
+    {
+     "title": "Cross-Border Road Transport Agency: Zambia country handbook",
+     "url": "https://www.cbrta.co.za/uploads/files/Zambia-Country-Handbook.pdf"
+    },
+    {
+     "title": "Study guide: speed limits under S.I. 7 of 2020",
+     "url": "https://open-exam-prep.com/study-guides/zm-rtsa-driving-theory/rules-speed-stopping/speed-limits-si-7-2020"
+    }
+   ],
+   "why": "Emergency: FCDO (1 Jun 2026) police 991, ambulance 992, fire 993. Alcohol 80 mg/100 ml (CBRTA handbook; WHO 2017 'none' is wrong). Speed: S.I. 7 of 2020 sets limits by road type: paved highway 120 for cars, 80 in built-up areas along highways, 40-65 on urban roads, 70 on unpaved highways; RTSA quoted 'now 120'. Older sources still say 100, so town is null. Tolls: NRFA plazas charge small vehicles a flat K20 per plaza (2026 increases only for heavy classes). Border items and equipment (two triangles, white/red reflective tape, T-sign when towing, extinguisher if carrying fuel) from Zambia Tourism.",
+   "unsure": [
+    "Exact border fee amounts for a foreign car (carbon surcharge by engine size, road access fee ~US$20, council levy) not confirmed for 2026.",
+    "Urban speed limit varies by road; no single national figure."
+   ]
+  },
+  "ZW": {
+   "side": "L",
+   "emergency": {
+    "all": "999",
+    "police": "995",
+    "ambulance": "999",
+    "fire": "993"
+   },
+   "alcohol": {
+    "limit": 0.08,
+    "novice": null,
+    "note": ""
+   },
+   "speed": {
+    "unit": "km/h",
+    "town": 60,
+    "road": 80,
+    "motorway": null,
+    "note": "寬柏油國道小客車最高120"
+   },
+   "toll": {
+    "kinds": [
+     "booths"
+    ],
+    "text": "國道收費站小客車每站3美元，Harare至Beitbridge等幹道4美元（2024年起）。外國車須辦臨時進口許可（最長30天），繳碳稅10美元與第三責任險30美元，走Beitbridge另付37美元。",
+    "url": "https://www.zimra.co.zw/public-notices?download=4555:public-notice-60-of-2026-on-issuance-of-tips-21-october-2026",
+    "site": "ZIMRA"
+   },
+   "rules": [
+    {
+     "text": "車上須備兩個三角警示牌與反光貼條，路檢查無會被罰款",
+     "url": "https://www.pindula.co.zw/2017/06/06/mandatory-resquirements-to-avoid-getting-fined-on-zimbawes-roads/"
+    },
+    {
+     "text": "遇路檢與收費站須停車，繳罰款時一定要拿收據",
+     "url": "https://www.gov.uk/foreign-travel-advice/zimbabwe/safety-and-security"
+    },
+    {
+     "text": "總統車隊經過時不論在哪一側都須停車",
+     "url": "https://www.gov.uk/foreign-travel-advice/zimbabwe/safety-and-security"
+    }
+   ],
+   "sources": [
+    {
+     "title": "ZIMRA Public Notice 60 of 2026: TIPs for foreign-registered vehicles",
+     "url": "https://www.zimra.co.zw/public-notices?download=4555:public-notice-60-of-2026-on-issuance-of-tips-21-october-2026"
+    },
+    {
+     "title": "Government of Zimbabwe portal: emergency services",
+     "url": "http://www.zim.gov.zw/index.php/en/my-government/government-ministries/about-zimbabwe/466-emergency-services"
+    },
+    {
+     "title": "FCDO travel advice Zimbabwe: safety and security",
+     "url": "https://www.gov.uk/foreign-travel-advice/zimbabwe/safety-and-security"
+    },
+    {
+     "title": "NewsDay, 27 Jul 2026: Govt scraps road access fee after 17 years",
+     "url": "https://www.newsday.co.zw/local-news/article/200058779/govt-scraps-road-access-fee-after-17-years"
+    },
+    {
+     "title": "Pindula: ZINARA toll fee increase effective 5 January 2024",
+     "url": "https://pindula.co.zw/2024/01/04/zinara-has-announced-an-increase-in-toll-fees-effective-5-january-2024"
+    }
+   ],
+   "why": "Emergency: gov.json had no numbers; the FCDO getting-help page gives 112, but the official Zimbabwe portal (which FCDO links) lists 999 for all emergencies, 995 police, 993 fire, and 112 only for Econet subscribers, so 999 is used. Alcohol 0.08 (WHO 2017 '<0.08', travel guides). Speed: 60 urban; 120 for light vehicles on wide national tar roads, 80 on other roads (Wikipedia, guides). Border: ZIMRA PN 60 of 2026 (21 Oct 2026): carbon tax US$10, third-party insurance US$30, at Beitbridge +US$9 bridge toll +US$28 Zimborders fee; TIP max 30 days. Road Access Fee abolished by S.I. 113 of 2026. Tolls: ZINARA US$3 per plaza, US$4 on Harare-Beitbridge and Plumtree-Mutare (Jan 2024).",
+   "unsure": [
+    "Ambulance short number not confirmed (portal lists only EMRAS lines); 999 given.",
+    "ZINARA toll rates for 2026 not confirmed; 2024 USD rates assumed still valid (NewsDay Jul 2026 says toll fees remain).",
+    "Triangle/reflector rules come from police checklists reported by news (2017) and a 2026 fine report; reflective-jacket rule disputed."
    ]
   }
  }

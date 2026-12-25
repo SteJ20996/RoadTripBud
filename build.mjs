@@ -20,6 +20,7 @@ for (const [id, city] of Object.entries(more.cities)) {
 }
 addStops(data, JSON.parse(read('data/east_parks.json')));
 addStops(data, JSON.parse(read('data/world_stops.json')));
+addStops(data, JSON.parse(read('data/more_stops.json')));
 addSights(data, JSON.parse(read('data/city_sights.json')));
 
 // Two original texts name the project's internal code or a map standard; visitors get plain words.
