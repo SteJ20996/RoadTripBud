@@ -1,19 +1,58 @@
 # Large countries split into the regions travellers know, for the lists of places. code|zh-TW|zh-CN|en|ko|ja|fr|es|stops
-# China: the seven customary regions. Japan: the eight regions, with Shikoku and Chugoku together. A university takes the region of the nearest stop in its country.
-EA-CN-N|華北|华北|North China|화베이|華北|Chine du Nord|Norte de China|beijing,tianjin,chengde,shanhaiguan,datong,wutaishan,pingyao,hohhot,hulunbuir
-EA-CN-NE|東北三省|东北三省|Northeast China|둥베이|東北三省|Chine du Nord-Est|Noreste de China|shenyang,dalian,changbaishan,harbin
-EA-CN-E|華東|华东|East China|화둥|華東|Chine de l’Est|Este de China|shanghai,suzhou,wuxi,nanjing,yangzhou,hangzhou,shaoxing,ningbo,huangshan,jiuhuashan,jinan,taishan,qingdao,yantai,nanchang,lushan,sanqingshan,wuyuan,fuzhou,quanzhou,xiamen,wuyishan
-EA-CN-C|華中|华中|Central China|화중|華中|Chine centrale|Centro de China|zhengzhou,kaifeng,luoyang,songshan,yuntaishan,wuhan,yichang,enshi,shennongjia,wudangshan,changsha,fenghuang,zhangjiajie
-EA-CN-S|華南|华南|South China|화난|華南|Chine du Sud|Sur de China|guangzhou,shenzhen,kaiping,chaozhou,guilin,detian,beihai,haikou,sanya
-EA-CN-SW|西南|西南|Southwest China|시난|西南|Chine du Sud-Ouest|Suroeste de China|chengdu,jiuzhaigou,leshan,siguniang,daocheng,chongqing,huangguoshu,libo,xijiang,fanjingshan,kunming,yunnan,shangrila,luguhu,xishuangbanna,lhasa
-EA-CN-NW|西北|西北|Northwest China|시베이|西北|Chine du Nord-Ouest|Noroeste de China|xian,huashan,hukou,lanzhou,maijishan,zhangye,jiayuguan,dunhuang,qinghailake,yinchuan,urumqi,turpan,kanas,sayram,kashgar
-EA-JP-H|北海道|北海道|Hokkaido|홋카이도|北海道|Hokkaidō|Hokkaido|sapporo,otaru,toyako,hakodate,furano,akan,shiretoko
-EA-JP-T|日本東北|日本东北|Tohoku|도호쿠|東北地方|Tōhoku|Tohoku|hirosaki,towada,kakunodate,hiraizumi,sendai,ginzan,aizu
-EA-JP-K|關東|关东|Kanto|간토|関東|Kantō|Kanto|tokyo,yokohama,kamakura,nikko,kusatsu
-EA-JP-C|中部與富士山|中部与富士山|Chubu & Mt. Fuji|주부·후지산|中部・富士山|Chūbu et mont Fuji|Chubu y monte Fuji|mtfuji,izu,karuizawa,nagano,matsumoto,tateyama,takayama,kanazawa,nagoya
-EA-JP-W|關西|关西|Kansai|간사이|関西|Kansai|Kansai|kyoto,osaka,nara,himeji,amanohashidate,iseshima,koyasan,shirahama
-EA-JP-S|山陰山陽與四國|山阴山阳与四国|Chugoku & Shikoku|산인·산요·시코쿠|山陰・山陽・四国|Chūgoku et Shikoku|Chugoku y Shikoku|okayama,onomichi,hiroshima,yamaguchi,izumo,tottori,takamatsu,tokushima,kochi,matsuyama
-EA-JP-Q|九州與沖繩|九州与冲绳|Kyushu & Okinawa|규슈·오키나와|九州・沖縄|Kyūshū et Okinawa|Kyushu y Okinawa|fukuoka,nagasaki,kumamoto,aso,beppu,miyazaki,kagoshima,yakushima,okinawa,ishigaki
+# China: by province. Japan: the customary regions, Chubu in three and Okinawa apart from Kyushu. South Korea and Taiwan: the customary regions. A university takes the region of the nearest stop in its country.
+EA-CN-BJ|北京|北京|Beijing|베이징|北京|Pékin|Pekín|beijing
+EA-CN-TJ|天津|天津|Tianjin|톈진|天津|Tianjin|Tianjin|tianjin
+EA-CN-HE|河北|河北|Hebei|허베이성|河北省|Hebei|Hebei|chengde,shanhaiguan,saihanba,shijiazhuang,baiyangdian,zhangjiakou
+EA-CN-SX|山西|山西|Shanxi|산시성(山西)|山西省|Shanxi|Shanxi|datong,pingyao,wutaishan,taiyuan,qikou,yanmenguan,laoniuwan
+EA-CN-NM|內蒙古|内蒙古|Inner Mongolia|내몽골|内モンゴル|Mongolie-Intérieure|Mongolia Interior|hohhot,hulunbuir,ordos,xilinhot,arxan,badainjaran,ejina,baotou
+EA-CN-LN|遼寧|辽宁|Liaoning|랴오닝성|遼寧省|Liaoning|Liaoning|dalian,shenyang,dandong,panjin,benxi
+EA-CN-JL|吉林|吉林|Jilin|지린성|吉林省|Jilin|Jilin|changbaishan,jilincity,changchun
+EA-CN-HL|黑龍江|黑龙江|Heilongjiang|헤이룽장성|黒竜江省|Heilongjiang|Heilongjiang|harbin,jingpolake,xuexiang,wudalianchi,mohe,qiqihar
+EA-CN-SH|上海|上海|Shanghai|상하이|上海|Shanghai|Shanghái|shanghai
+EA-CN-JS|江蘇|江苏|Jiangsu|장쑤성|江蘇省|Jiangsu|Jiangsu|nanjing,suzhou,yangzhou,wuxi,lianyungang,xuzhou,huaian,yancheng
+EA-CN-ZJ|浙江|浙江|Zhejiang|저장성|浙江省|Zhejiang|Zhejiang|hangzhou,ningbo,shaoxing,xitang,moganshan,qiandaohu,yandangshan,xianju,lishui,hengdian,jianglangshan
+EA-CN-AH|安徽|安徽|Anhui|안후이성|安徽省|Anhui|Anhui|huangshan,jiuhuashan,tianzhushan,hefei,bozhou,tiantangzhai
+EA-CN-FJ|福建|福建|Fujian|푸젠성|福建省|Fujian|Fujian|xiamen,wuyishan,quanzhou,fuzhou,tulou,taining,pingtan,xiapu
+EA-CN-JX|江西|江西|Jiangxi|장시성|江西省|Jiangxi|Jiangxi|wuyuan,lushan,nanchang,sanqingshan,longhushan,wugongshan,jinggangshan,ganzhou
+EA-CN-SD|山東|山东|Shandong|산둥성|山東省|Shandong|Shandong|taishan,qingdao,jinan,yantai,weifang,dongying
+EA-CN-HA|河南|河南|Henan|허난성|河南省|Henan|Henan|luoyang,songshan,kaifeng,zhengzhou,yuntaishan,anyang,laojunshan,xinyang,nanyang
+EA-CN-HB|湖北|湖北|Hubei|후베이성|湖北省|Hubei|Hubei|wuhan,wudangshan,yichang,enshi,shennongjia,jingzhou,xiangyang
+EA-CN-HN|湖南|湖南|Hunan|후난성|湖南省|Hunan|Hunan|zhangjiajie,changsha,fenghuang,hengshan,yueyang,chenzhou,langshan,ziquejie
+EA-CN-GD|廣東|广东|Guangdong|광둥성|広東省|Guangdong|Guangdong|guangzhou,shenzhen,kaiping,chaozhou,zhuhai,danxiashan,zhaoqing,zhanjiang,yangjiang,huizhou
+EA-CN-GX|廣西|广西|Guangxi|광시|広西|Guangxi|Guangxi|guilin,detian,beihai,nanning,liuzhou,sanjiang,huangyao,bama
+EA-CN-HI|海南|海南|Hainan|하이난성|海南省|Hainan|Hainan|sanya,haikou,wanning,wuzhishan
+EA-CN-CQ|重慶|重庆|Chongqing|충칭|重慶|Chongqing|Chongqing|chongqing,wulong,wushan
+EA-CN-SC|四川|四川|Sichuan|쓰촨성|四川省|Sichuan|Sichuan|chengdu,jiuzhaigou,leshan,daocheng,siguniang,langzhong,kangding,danba,hailuogou,zigong,shunan,xichang,ruoergai,jianmenguan,guangwushan
+EA-CN-GZ|貴州|贵州|Guizhou|구이저우성|貴州省|Guizhou|Guizhou|huangguoshu,libo,xijiang,fanjingshan,guiyang,chishui,zhaoxing,zhijin,zunyi
+EA-CN-YN|雲南|云南|Yunnan|윈난성|雲南省|Yunnan|Yunnan|yunnan,kunming,shangrila,xishuangbanna,luguhu,dali,yuanyang,jianshui,tengchong,meili,puzhehei,luoping,dongchuan,jingmaishan,dashanbao
+EA-CN-XZ|西藏|西藏|Tibet|티베트|チベット|Tibet|Tíbet|lhasa,nyingchi,namtso,shigatse,everestbc
+EA-CN-SN|陝西|陕西|Shaanxi|산시성(陝西)|陝西省|Shaanxi|Shaanxi|xian,huashan,hukou,yanan,hanzhong,baoji,yulincity,hancheng
+EA-CN-GS|甘肅|甘肃|Gansu|간쑤성|甘粛省|Gansu|Gansu|dunhuang,zhangye,lanzhou,maijishan,jiayuguan,xiahe,zhagana,pingliang
+EA-CN-QH|青海|青海|Qinghai|칭하이성|青海省|Qinghai|Qinghai|qinghailake,xining,chaka,daqaidam
+EA-CN-NX|寧夏|宁夏|Ningxia|닝샤|寧夏|Ningxia|Ningxia|yinchuan,shapotou,guyuan
+EA-CN-XJ|新疆|新疆|Xinjiang|신장|新疆|Xinjiang|Xinjiang|urumqi,kanas,turpan,sayram,kashgar,narati,bayanbulak,kuqa,taxkorgan,koktokay
+EA-JP-H|北海道|北海道|Hokkaido|홋카이도|北海道|Hokkaidō|Hokkaido|sapporo,otaru,niseko,toyako,hakodate,furano,asahikawa,sounkyo,obihiro,erimo,akan,shiretoko,abashiri,monbetsu,wakkanai,rishiri
+EA-JP-T|日本東北|日本东北|Tohoku|도호쿠|東北地方|Tōhoku|Tohoku|aomori,osorezan,hirosaki,towada,oga,kakunodate,hachimantai,morioka,tono,sanriku,kesennuma,hiraizumi,sendai,ginzan,dewasanzan,aizu,iwaki
+EA-JP-K|關東|关东|Kanto|간토|関東|Kantō|Kanto|tokyo,yokohama,kamakura,kawagoe,chichibu,narita,choshi,boso,mito,nikko,nasu,oze,ikaho,kusatsu
+EA-JP-Y|富士山、長野與新潟|富士山、长野与新潟|Mt. Fuji, Nagano & Niigata|후지산·나가노·니가타|甲信越|Mont Fuji, Nagano, Niigata|Monte Fuji, Nagano y Niigata|mtfuji,kofu,kiyosato,suwa,komagane,matsumoto,karuizawa,nagano,hakuba,nozawa,joetsu,echigoyuzawa,niigata,sado
+EA-JP-C|名古屋、高山與靜岡|名古屋、高山与静冈|Nagoya, Takayama & Shizuoka|나고야·다카야마·시즈오카|東海・飛騨|Nagoya, Takayama, Shizuoka|Nagoya, Takayama y Shizuoka|izu,shizuoka,hamamatsu,nagoya,gujo,takayama
+EA-JP-N|北陸|北陆|Hokuriku|호쿠리쿠|北陸|Hokuriku|Hokuriku|tateyama,kanazawa,fukui,tsuruga
+EA-JP-W|關西|关西|Kansai|간사이|関西|Kansai|Kansai|kyoto,osaka,nara,himeji,kobe,awaji,kinosaki,amanohashidate,miyama,hikone,iseshima,koyasan,shirahama
+EA-JP-S|山陰山陽|山阴山阳|Chugoku (Hiroshima, Okayama, San’in)|주고쿠(히로시마·오카야마)|中国地方|Chūgoku (Hiroshima, Okayama)|Chugoku (Hiroshima, Okayama)|okayama,hiruzen,onomichi,kure,hiroshima,yamaguchi,tsuwano,iwamiginzan,izumo,tottori,oki
+EA-JP-SK|四國|四国|Shikoku|시코쿠|四国|Shikoku|Shikoku|takamatsu,shodoshima,tokushima,muroto,kochi,shimanto,uwajima,matsuyama
+EA-JP-Q|九州|九州|Kyushu|규슈|九州|Kyūshū|Kyushu|fukuoka,karatsu,arita,sasebo,hirado,tsushima,goto,nagasaki,kumamoto,amakusa,hitoyoshi,aso,beppu,kunisaki,miyazaki,kagoshima,tanegashima,yakushima,amami
+EA-JP-O|沖繩|冲绳|Okinawa|오키나와|沖縄|Okinawa|Okinawa|okinawa,zamami,miyakojima,ishigaki
+EA-KR-S|首爾與京畿|首尔与京畿|Seoul & Gyeonggi|서울·인천·경기|ソウル・仁川・京畿道|Séoul et Gyeonggi|Seúl y Gyeonggi|seoul,incheon,suwon,paju
+EA-KR-G|江原道|江原道|Gangwon|강원도|江原道|Gangwon|Gangwon|chuncheon,cheorwon,sokcho,gangneung,pyeongchang,samcheok
+EA-KR-C|忠清道|忠清道|Chungcheong|충청도|忠清道|Chungcheong|Chungcheong|danyang,cheongju,daejeon,buyeo,boryeong,taean
+EA-KR-J|全羅道|全罗道|Jeolla|전라도|全羅道|Jeolla|Jeolla|jeonju,byeonsan,gwangju,mokpo,haenam,boseong,suncheon
+EA-KR-Y|慶尚道|庆尚道|Gyeongsang|경상도|慶尚道|Gyeongsang|Gyeongsang|busan,ulsan,gyeongju,pohang,daegu,andong,yeongju,mungyeong,jirisan,namhae,tongyeong,ulleungdo
+EA-KR-J2|濟州|济州|Jeju|제주|済州|Jeju|Jeju|jeju
+EA-TW-N|北部|北部|North|북부|北部|Nord|Norte|taipei,yangmingshan,jiufen,yilan,daxi,hsinchu
+EA-TW-C|中部|中部|Central|중부|中部|Centre|Centro|miaoli,taichung,lukang,sunmoonlake,yushan,wulingfarm,beigang
+EA-TW-S|南部|南部|South|남부|南部|Sud|Sur|chiayi,alishan,tainan,kaohsiung,maolin,wutai,kenting,liuqiu
+EA-TW-E|東部|东部|East|동부|東部|Est|Este|taroko,eastrift,taitung
+EA-TW-I|離島|离岛|Outlying islands|외딴섬|離島|Îles|Islas|penghu,kinmen,matsu,greenisland,lanyu
 OC-AU-NSW|新南威爾斯與坎培拉|新南威尔士与堪培拉|New South Wales & Canberra|뉴사우스웨일스·캔버라|ニューサウスウェールズ・キャンベラ|Nouvelle-Galles du Sud et Canberra|Nueva Gales del Sur y Canberra|sydney,bluemountains,jervisbay,canberra,snowymountains,byronbay,huntervalley,portstephens,brokenhill
 OC-AU-VIC|維多利亞州|维多利亚州|Victoria|빅토리아주|ビクトリア州|Victoria|Victoria|melbourne,greatoceanroad,grampians,wilsonsprom,phillipisland,bright
 OC-AU-QLD|昆士蘭州|昆士兰州|Queensland|퀸즐랜드주|クイーンズランド州|Queensland|Queensland|goldcoast,brisbane,kgari,whitsundays,cairns,daintree,noosa,townsville,carnarvongorge,agnes

@@ -112,9 +112,9 @@ let order = new Map(); // station id -> position in the route
 
 // ===================================================================== language
 const t2s = new Map([...T2S.from].map((c, i) => [c, [...T2S.to][i]]));
-// 著 becomes 着 as a particle, but stays in words such as 著名.
+// 著 becomes 着 as a particle, but stays in words such as 著名. 乾 stays in names such as 乾隆, and 計畫 is written 计划.
 const toSimplified = s => Array.from(s, c => t2s.get(c) || c).join('')
-  .replace(/着(?=[名作称者])|(?<=[显原名巨编卓])着/g, '著');
+  .replace(/着(?=[名作称者])|(?<=[显原名巨编卓])着/g, '著').replace(/干(?=[坤隆陵州])/g, '乾').replace(/计画/g, '计划');
 // Station content exists only in Traditional Chinese, so other languages show it as is.
 const content = s => state.lang === 'zh-CN' ? toSimplified(s) : s;
 const noEmoji = s => s.replace(/^[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\s★]+/u, '');
@@ -380,10 +380,14 @@ function renderTools() {
     }
   }
   if (state.origin) html += `<p class="hint">${esc(t('clockNote', { t: timeText(state.departHour) }))} <button type="button" class="link" data-tool="clock">${esc(t('clockSet'))}</button></p>`;
+  if (onOsm()) html += `<p class="hint">${esc(t('roadData'))} ${OSM}</p>`;
   $('tripTools').innerHTML = html;
 }
 function nightRow() { return `<li class="stop night">${esc(t('overnight'))}</li>`; }
-const legRoad = l => l.sea ? t(l.sea === 'ferry' ? 'ferryLeg' : 'flightLeg') : l.hwy ? content(l.hwy) : t(l.estimated ? 'estimatedRoad' : 'mainRoads');
+// Taiwan's branch roads carry 甲, 乙 or 丙, on English signs A, B or C.
+const branchOf = n => state.lang.startsWith('zh') || state.lang === 'ja' ? n : n.replace(/[甲乙丙丁戊己]/g, x => 'ABCDEF'['甲乙丙丁戊己'.indexOf(x)]);
+const roadText = s => content(s).replace(/\b(JP|KR|TW):([EF]?)([\d甲乙丙丁戊己-]+)/g, (_, land, fast, n) => t(`road${land}${fast}`, { n: branchOf(n) }));
+const legRoad = l => l.sea ? t(l.sea === 'ferry' ? 'ferryLeg' : 'flightLeg') : l.hwy ? roadText(l.hwy) : t(l.estimated ? 'estimatedRoad' : 'mainRoads');
 const legPart = l => l.parts > 1 ? t('partOf', { part: l.part, parts: l.parts }) : '';
 function legRow(l) {
   const road = legRoad(l), part = legPart(l);
@@ -1001,7 +1005,7 @@ function factsHtml(x) {
   return `<h3>${esc(t('hours'))}</h3><p>${esc(content(x.hours))}</p>
     <div class="cut"><h3>${esc(t('cutoff'))}</h3><p>${esc(content(x.cutoff))}</p></div>
     <h3>${esc(t('booking'))}</h3><p>${esc(content(x.reserve))}</p>
-    <p><a href="${esc(x.resUrl)}" target="_blank" rel="noopener">${esc(t('officialSite'))}</a></p>`;
+    <p><a href="${esc(x.resUrl)}" target="_blank" rel="noopener">${esc(t(x.media ? 'mediaSite' : 'officialSite'))}</a></p>`;
 }
 // A foreign licence is worth something different in every country of East Asia.
 function licenceHtml(p) {
@@ -1050,6 +1054,7 @@ function landHtml(p) {
   const code = core.countryAt(p), c = RULES[code];
   return c ? `<div class="guide"><details><summary>${esc(t('drvIn', { name: landName(code) }))}<small>${dots(t(c.side === 'L' ? 'sideL' : 'sideR'), c.emergency.all || c.emergency.police)}</small></summary>${rulesHtml(code)}</details></div>` : '';
 }
+const onOsm = () => plan.days.some(d => d.legs.some(l => !l.sea && core.roadBetween(l.from, l.to)?.osm)); // the trip drives on roads whose data need a credit
 const OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
 // Added places were located with OpenStreetMap, whose licence asks for a credit.
 const noteHtml = added => `<p class="hint">${esc(`${t('contentNote')} ${t('refNote')}`.trim())}${added ? `<br>${esc(t('placeData'))} ${OSM}` : ''}</p>`;
@@ -1210,8 +1215,8 @@ function parkLines(parks) {
     return [...shut.filter(l => l.kind === 'limited'), ...drive, ...shut.filter(l => l.kind === 'shut')];
   });
 }
-// Seasonal park roads that also carry through traffic, and whether a drive between two stops follows them.
-const THROUGH = [...new Map(Object.values(ROADS.parks).flatMap(g => g.roads).filter(r => r.through).map(r => [r.name, r])).values()], followed = {}; // two parks may share a road
+// Seasonal roads that carry through traffic, in the parks and elsewhere, and whether a drive between two stops follows them.
+const THROUGH = [...new Map([...Object.values(ROADS.parks).flatMap(g => g.roads).filter(r => r.through), ...ROADS.winter].map(r => [r.name, r])).values()], followed = {}; // two parks may share a road
 const shutOnLeg = (l, day) => l.sea ? [] : THROUGH.filter(r => core.roadSpan(r, day).shut &&
   (followed[`${r.name}|${[l.from, l.to].sort()}`] ??= r.line.some(x => core.followsRoad(l.from, l.to, core.decodeLine(x)))));
 const listText = names => new Intl.ListFormat(state.lang, { type: 'conjunction' }).format(names);
@@ -1713,7 +1718,7 @@ function tripText(full = true) {
       if (CITY_MICRO[id]?.foods?.length) row(t('foods'), CITY_MICRO[id].foods.map(f => content(noEmoji(f.name))).join(zh ? '；' : '; '));
       if (c) { const m = new Date(day).getUTCMonth(); row(t('weather'), t('wxUsual', { m: new Intl.DateTimeFormat(state.lang, { month: 'long', timeZone: 'UTC' }).format(day), hi: degrees(c.hi[m], id), lo: degrees(c.lo[m], id), mm: `${c.rain[m]} mm` })); }
     }
-    row(t('officialSite'), p.resUrl || p.url);
+    row(t(p.media ? 'mediaSite' : 'officialSite'), p.resUrl || p.url);
     return rows;
   };
   const dayName = i => t('dayN', { n: i + 1 }) + (state.startDate ? ` ${dateText(plan.clock.days[i].day)}` : '');
@@ -1733,6 +1738,7 @@ function tripText(full = true) {
   put(`RoadTrip Butler | ${routeTitle(thisRoute())}`, and(distText(sum('miles')), `${Math.round(sum('driveHours'))} ${t('driveUnit')}`, sum('seaHours') && t('seaHours', { h: sum('seaHours').toFixed(1) }), plan.voyage && t('crInPlan', { name: content(voyageTrip(state.voyage).name), n: plan.voyage.nights }), t('leaveAt', { t: timeText(state.departHour) }), isRv() && pair(t('travelRv'), lengthText(state.rvFt))),
     t('xpMade', { d: new Intl.DateTimeFormat(state.lang, { dateStyle: 'medium' }).format(new Date()) }), t('xpOffline'), pair(t('xpOpen'), shareLink()), t('contentNote'));
   if (state.currency && rates) put(t('fxRate', { d: new Intl.DateTimeFormat(state.lang, { dateStyle: 'medium' }).format(rates.at) }) + ' Rates By Exchange Rate API https://www.exchangerate-api.com');
+  if (onOsm()) put(`${t('roadData')} © OpenStreetMap contributors https://www.openstreetmap.org/copyright`);
   put('', `== ${t('xpOverview')} ==`);
   plan.days.forEach((d, i) => put(`${dayName(i)}${zh ? '：' : ': '}${dayParts(d).join(' → ')}`));
   const ports = full ? portsBy(plan.route, NEAR_PORT) : [];
@@ -2139,8 +2145,14 @@ function sightCard(cityId, sightId) {
     `<div class="body"><p>${esc(content(a.review.replace(/^客觀真實評價：/, '')))}</p>${stayHtml(DATA.STAYS.sights[a.id])}${factsHtml(a)}${a.official === false ? `<p class="hint">${esc(t('unofficial'))}</p>` : ''}${sourceHtml(a)}${socialHtml(a.tags)}${noteHtml(a.sources)}</div>
      <footer><button type="button" data-card="back">${esc(t('back', { name: city }))}</button></footer>`;
 }
+// A stop too small for this zoom is on the map while its card is open.
+function markOpenStop() {
+  for (const d of document.querySelectorAll('.dot.here')) d.classList.remove('here');
+  if (state.card) for (const d of document.querySelectorAll(`.dot[data-stop="${CSS.escape(state.card.id)}"]`)) d.classList.add('here');
+}
 function renderCard() {
   const c = state.card, el = $('card');
+  markOpenStop();
   el.hidden = !c;
   if (!c) return;
   const top = el.querySelector('.body')?.scrollTop || 0;
@@ -2196,7 +2208,7 @@ function stationItems() {
     return {
       lat: p.lat, lon: p.lon, z: start ? 3000 : on ? 2000 : 0, title: state.labelMode === 'none' ? '' : mapName(p), open: () => openCard(p.id),
       html: on ? `<div class="item">${pinHtml(p.id, 'div')}</div>${label('poi', mapName(p), start ? 5 : CITY_MICRO[p.id] ? 20 : 30)}`
-        : `<div class="item dot ${p.type}"></div>`
+        : `<div class="item dot ${p.type}${p.zoom ? ` from${p.zoom}` : ''}${p.id === state.card?.id ? ' here' : ''}" data-stop="${p.id}"></div>`
     };
   });
 }
@@ -2232,6 +2244,14 @@ function microCities(center) {
     return Math.abs(lat - center[0]) < 2 && Math.abs(lon - center[1]) < 3;
   });
 }
+// Between a country and a city: the sights inside the map that stand clear of every stop and of each other (tools/zoom_from.mjs).
+const clearSights = Object.entries(CITY_ATTRACTIONS).flatMap(([id, list]) => list.filter(a => a.zoom).map(a => ({ id, a })));
+function sightsInView() {
+  const z = Math.round(state.zoom);
+  if (isMicro() || z < 7) return [];
+  const seen = engine().sees();
+  return clearSights.filter(({ a }) => a.zoom <= z && seen(a));
+}
 const parkIds = Object.keys(POIS).filter(hasPark);
 function microParks(center) {
   return parkIds.filter(id => Math.abs(POIS[id].lat - center[0]) < 1.5 && Math.abs(POIS[id].lon - center[1]) < 2);
@@ -2243,7 +2263,8 @@ function nearby(center) {
   const zones = cities.some(id => CITY_MICRO[id] && Math.abs(CITY_MICRO[id].center[0] - center[0]) < 0.5 && Math.abs(CITY_MICRO[id].center[1] - center[1]) < 0.8);
   const unis = center && isMicro() ? shownCampuses().filter(p => !order.has(p.id) && Math.abs(p.lat - center[0]) < 1 && Math.abs(p.lon - center[1]) < 1.5) : [];
   const ports = center && isMicro() ? PORTS.filter(p => isShown(p) && Math.abs(p.lat - center[0]) < 1 && Math.abs(p.lon - center[1]) < 1.5) : [];
-  return { cities, parks, zones, unis, ports, key: `${cities}|${parks}|${zones}|${unis.map(p => p.id)}|${ports.map(p => p.id)}|${parks.length && [state.camps, state.travel, state.rvType, state.rvFt, state.startDate, roadsVersion]}` };
+  const sights = sightsInView();
+  return { cities, parks, zones, unis, ports, sights, key: `${cities}|${parks}|${zones}|${unis.map(p => p.id)}|${ports.map(p => p.id)}|${sights.map(s => s.a.id)}|${parks.length && [state.camps, state.travel, state.rvType, state.rvFt, state.startDate, roadsVersion]}` };
 }
 function parkItems(parks) {
   const items = [], seen = new Set();
@@ -2283,8 +2304,10 @@ function microZones(cities) {
 function zonePopup(z) {
   return `<div class="zone-pop"><b>${esc(content(z.name))}</b>${score(`${z.score} ${z.grade}`, z.tier)}<br>${esc(content(z.note))}<br>${zoneTip(z)}</div>`;
 }
-function microItems(cities, unis, ports) {
-  const items = unis.map(p => ({ lat: p.lat, lon: p.lon, z: 310, title: mapName(p), open: () => openCard(p.id), html: `<div class="item dot campus"></div>${label('near', mapName(p), 9)}` }));
+const shortSight = a => state.lang.startsWith('zh') ? content(a.name.match(NAME_SPLIT)?.[1] || a.name) : sightName(a);
+function microItems({ cities, unis, ports, sights }) {
+  const items = sights.map(({ id, a }) => ({ lat: a.lat, lon: a.lon, z: 0, title: state.labelMode === 'none' ? '' : shortSight(a), open: () => openCard(id, a.id), html: '<div class="item spot sight clear"></div>' }));
+  for (const p of unis) items.push({ lat: p.lat, lon: p.lon, z: 310, title: mapName(p), open: () => openCard(p.id), html: `<div class="item dot campus"></div>${label('near', mapName(p), 9)}` });
   for (const p of ports) for (const x of CRUISE.ports[p.id].terminals) {
     const name = CRUISE.ports[p.id].terminals.length > 1 ? x.name : mapName(p);
     items.push({ lat: x.lat, lon: x.lon, z: 320, title: name, open: () => openCard(p.id), html: `<div class="item dot port"></div>${label('near', name, 9)}` });
@@ -2304,7 +2327,7 @@ function microItems(cities, unis, ports) {
       html: `<div class="item spot lot">P</div>${label('near', content(x.name), 7)}` }));
     (CITY_MICRO[id]?.foods || []).forEach(s => spot(s, 'food'));
     (CITY_ATTRACTIONS[id] || []).forEach(a => {
-      const name = state.lang.startsWith('zh') ? content(a.name.match(NAME_SPLIT)?.[1] || a.name) : sightName(a);
+      const name = shortSight(a);
       items.push({ lat: a.lat, lon: a.lon, z: 300, title: name, open: () => openCard(id, a.id), html: `<div class="item spot sight"></div>${label('near', name, a.brief ? 13 : 10)}` });
     });
   }
@@ -2376,8 +2399,9 @@ const leafletEngine = {
     this.micro = L.layerGroup();
     map.on('zoomend', () => zoomChanged(map.getZoom()));
     map.on('move', () => { if (Math.abs(map.getCenter().lng - this.placedAt) > 30) this.place(); });
-    map.on('moveend', () => { this.place(); this.drawMicro(); this.tidy(); });
+    map.on('moveend', () => { this.place(); this.drawMicro(); this.tidy(); renderHint(); });
   },
+  sees() { const b = this.map.getBounds(); return p => b.contains([p.lat, this.near(p.lon)]); },
   // The map repeats sideways without end: going west from America reaches a second Asia. So everything
   // is drawn on the copy of the world that is nearest to the middle of the screen.
   near(lon) { return lon + 360 * Math.round((this.map.getCenter().lng - lon) / 360); },
@@ -2446,9 +2470,9 @@ const leafletEngine = {
   },
   styleLines() { const s = lineStyle(); this.lines.forEach(l => l.layer.setStyle(s[l.kind])); },
   drawMicro() {
-    if (!isMicro()) { this.micro.remove(); return; }
+    const at = this.map.getCenter(), c = at.wrap(), by = Math.round(at.lng - c.lng), around = nearby([c.lat, c.lng]), { cities, parks } = around, key = `${around.key}|${by}`;
+    if (!isMicro() && !around.sights.length) { if (this.map.hasLayer(this.micro)) { this.micro.remove(); renderLegend(around); } return; }
     this.micro.addTo(this.map);
-    const at = this.map.getCenter(), c = at.wrap(), by = Math.round(at.lng - c.lng), around = nearby([c.lat, c.lng]), { cities, parks, unis, ports } = around, key = `${around.key}|${by}`;
     if (key === this.cityKey) return;
     this.cityKey = key;
     const moved = pts => pts.map(p => Array.isArray(p[0]) ? moved(p) : [p[0], p[1] + by]);
@@ -2456,7 +2480,7 @@ const leafletEngine = {
     microZones(cities).forEach(z => L.polygon(moved(z.coords), { pane: 'zones', color: TIER_COLOR[z.tier], weight: 2, fillOpacity: 0.28 }).bindPopup(zonePopup(z), { maxWidth: 290 }).addTo(this.micro));
     parkLines(parks).forEach(l => PARK_LINE[l.kind].forEach(({ dash, ...s }, i) =>
       L.polyline(moved(l.pts), { ...s, dashArray: dash?.join(' '), lineCap: dash ? 'butt' : 'round', interactive: !i }).bindPopup(() => pricedPopup(l.popup, ...l.pts[0]), { maxWidth: 290 }).addTo(this.micro)));
-    [...microItems(cities, unis, ports), ...parkItems(parks)].forEach(it => this.marker(it).addTo(this.micro));
+    [...microItems(around), ...parkItems(parks)].forEach(it => this.marker(it).addTo(this.micro));
     renderLegend(around);
   },
   refreshMicro() { if (this.map) { this.drawMicro(); this.tidy(); } },
@@ -2522,8 +2546,9 @@ const googleEngine = {
     this.stations.setMap(map);
     this.micro.setMap(map);
     map.addListener('zoom_changed', () => zoomChanged(map.getZoom()));
-    map.addListener('idle', () => { this.drawMicro(); this.tidy(); });
+    map.addListener('idle', () => { this.drawMicro(); this.tidy(); renderHint(); });
   },
+  sees() { const b = this.map.getBounds(); return p => !!b && b.contains(this.pos(p.lat, p.lon)); },
   popup(html, at) { // a plain place or one of Google's own
     const n = v => typeof v === 'function' ? v.call(at) : v;
     this.info.setContent(pricedPopup(html, n(at.lat), n(at.lng))); this.info.setPosition(at); this.info.open(this.map); },
@@ -2574,7 +2599,7 @@ const googleEngine = {
   },
   drawMicro() {
     const c = this.map.getCenter();
-    const around = nearby(c && [c.lat(), c.lng()]), { cities, parks, unis, ports, key } = around;
+    const around = nearby(c && [c.lat(), c.lng()]), { cities, parks, key } = around;
     if (key === this.cityKey) return;
     this.cityKey = key;
     this.polys.forEach(p => p.setMap(null));
@@ -2593,7 +2618,7 @@ const googleEngine = {
       if (!i) line.addListener('click', ev => this.popup(l.popup, ev.latLng));
       this.polys.push(line);
     }));
-    this.micro.set([...microItems(cities, unis, ports), ...parkItems(parks)]);
+    this.micro.set([...microItems(around), ...parkItems(parks)]);
     renderLegend(around);
   },
   refreshMicro() { if (this.map) this.drawMicro(); },
@@ -2677,20 +2702,27 @@ function goToPoint(lat, lon, zoom = 14) {
   engine().setView({ lat, lon, zoom }, true);
   if (isPhone()) { openSheet(false); closeCard(); }
 }
-function renderLegend({ zones, parks, cities, unis, ports }) {
-  const spots = [cities.some(id => CITY_ATTRACTIONS[id]) && ['spot sight', 'attractions'], isMicro() && cities.some(id => TRANSIT.cities[id]) && ['spot lot', 'ride', 'P'], (isMicro() ? unis.length : showsCampuses()) && ['dot campus', 'typeCampus'],
+// Small stops, and those that would crowd others, are left out until the map is near enough (tools/zoom_from.mjs).
+function hintText() {
+  const z = Math.round(state.zoom), seen = engine().sees(), n = Object.values(POIS).filter(p => p.zoom > z && !order.has(p.id) && isShown(p) && seen(p)).length;
+  return (n ? `<b>${esc(t('legMoreStops', { n }))}</b> ` : '') + `<span>${esc(t('legZoomHint'))}</span>`;
+}
+function renderHint() { const el = $('legHint'); if (el) el.innerHTML = hintText(); }
+function renderLegend({ zones, parks, cities, unis, ports, sights }) {
+  const spots = [sights.length && ['spot sight clear', 'legSights'], cities.some(id => CITY_ATTRACTIONS[id]) && ['spot sight', 'attractions'], isMicro() && cities.some(id => TRANSIT.cities[id]) && ['spot lot', 'ride', 'P'], (isMicro() ? unis.length : showsCampuses()) && ['dot campus', 'typeCampus'],
     (isMicro() ? ports.length : PORTS.some(isShown)) && ['dot port', 'typePort']].filter(Boolean)
     .map(([k, s, mark = '']) => `<li><i class="${k}">${mark}</i>${esc(t(s))}</li>`).join('');
-  $('legend').innerHTML = !isMicro() ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li>${plan.voyage ? `<li><i class="ln sea"></i>${esc(t('crLegend'))}</li>` : ''}${plan.days.some(d => d.legs.some(l => l.parts > 1)) ? `<li><i class="bed"></i>${esc(t('overnight'))}</li>` : ''}${spots}</ul><p>${esc(t('legZoomHint'))}</p>`
+  $('legend').innerHTML = !isMicro() ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li>${plan.voyage ? `<li><i class="ln sea"></i>${esc(t('crLegend'))}</li>` : ''}${plan.days.some(d => d.legs.some(l => l.parts > 1)) ? `<li><i class="bed"></i>${esc(t('overnight'))}</li>` : ''}${spots}</ul><p id="legHint">${hintText()}</p>`
     : (zones || !parks.length && !spots ? `<ul>${[['safe', 'legSafe'], ['warn', 'legWarn'], ['danger', 'legDanger']].map(([k, s]) => `<li class="t-${k}"><i class="box"></i>${esc(t(s))}</li>`).join('')}</ul><p>${esc(t('legApprox'))}</p>` : '') + (spots && `<ul>${spots}</ul>`)
     + (parks.length ? `<ul>${[['gate', 'entrances'], ['scenic', 'viewpoints']].map(([k, s]) => `<li><i class="spot ${k}"></i>${esc(t(s))}</li>`).join('')}
       ${parks.some(id => ROADS.parks[id]) ? `<li><i class="ln drive"></i>${esc(t('bestDrive'))}</li><li><i class="ln shut"></i>${esc(t('legShut'))}</li>` : ''}
       <li><label><input type="checkbox" id="campToggle"${state.camps ? ' checked' : ''}><i class="spot camp"></i>${esc(t('showCamps'))}</label></li></ul>` : '');
 }
 function renderMapUi() {
-  const micro = isMicro();
-  $('stage').classList.toggle('far', state.zoom < 6);
-  $('stage').classList.toggle('near', micro);
+  const micro = isMicro(), stage = $('stage');
+  stage.classList.toggle('far', state.zoom < 6);
+  for (let z = 3; z <= 9; z++) stage.classList.toggle(`below${z}`, Math.round(state.zoom) < z);
+  stage.classList.toggle('near', micro);
   $('zoomLevel').textContent = Math.round(state.zoom);
   if (!micro) $('flySelect').value = '';
   const { lat, lon } = engine().view();

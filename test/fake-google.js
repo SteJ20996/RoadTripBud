@@ -9,6 +9,7 @@
     setOptions(o) { Object.assign(this.opts, o); }
     getZoom() { return this.z; }
     getCenter() { return new LatLng(this.c); }
+    getBounds() { const s = 256 * 2 ** this.z / 360, { lat, lng } = this.c; return { contains: p => Math.abs((p.lng - lng + 540) % 360 - 180) * s <= 500 && Math.abs(p.lat - lat) * s <= 400 }; }
     moved() { this.overlays.forEach(o => o.draw()); this.fire('idle'); }
     setZoom(z) { this.z = z; this.fire('zoom_changed'); this.moved(); }
     setCenter(c) { this.c = c; this.moved(); }

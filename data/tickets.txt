@@ -6,6 +6,8 @@
 # "g=" is the price for everyone in one car when that is cheaper than one ticket each; "scan" marks the parks that the
 # Parks Canada Discovery Pass covers. Lines ending in a link have a price the notes do not mention; it was read there on 2026-12-24.
 # National parks that take the America the Beautiful pass keep their fees in passes.json and need no line here.
+# For the East Asian stops added in 2026-12 (saihanba to cheorwon): where the note gives a range or two sources disagree, the higher
+# amount is counted; where it gives only the price of the high season, that price is counted all year.
 greatbasin | 0
 northcascades | 0
 windcave | c=10 | 拉什莫爾山停車
@@ -261,6 +263,102 @@ lukang | p=130 | 民俗文物館
 chiayi | p=350 | 故宮南院
 kinmen | 0
 liuqiu | p=570 | 來回船票與景點套票
+saihanba | p=130 | 塞罕壩與御道口聯票
+shijiazhuang | p=50 | 隆興寺
+taiyuan | p=80 | 晉祠
+yanmenguan | p=90 | 旺季票價
+ordos | p=90 | 成吉思汗陵
+arxan | p=285 | 旺季門票與觀光車
+badainjaran | p=288 | 一票通
+dandong | p=30 | 鴨綠江斷橋
+changchun | p=70 | 偽滿皇宮
+jingpolake | p=128 | 門票與觀光車
+mohe | p=68 | 北極村
+qiqihar | p=73 | 扎龍門票與擺渡車
+lianyungang | p=90 | 花果山
+xitang | p=95
+moganshan | p=150 | 門票與景區交通車
+yandangshan | p=170 | 三個景區的聯票
+xianju | p=110 | 神仙居門票，不含索道
+lishui | p=80 | 雲和梯田
+hengdian | p=190 | 一個園區
+longhushan | p=135 | 門票與觀光車，不含竹筏
+wugongshan | p=70 | 門票，不含纜車
+jinggangshan | p=240 | 門票與觀光車
+ganzhou | p=60 | 通天岩
+tulou | p=98 | 洪坑與高北聯票
+anyang | p=150 | 殷墟與紅旗渠
+laojunshan | p=230 | 門票與索道
+hengshan | p=110 | 門票，不含觀光車
+yueyang | p=70 | 岳陽樓
+danxiashan | p=100
+zhanjiang | p=50 | 湖光岩
+yangjiang | p=63 | 海上絲綢之路博物館
+nanning | p=20 | 青秀山
+sanjiang | p=89.5 | 程陽八寨
+huangyao | p=88
+bama | p=175 | 百魔洞與水晶宮聯票
+dali | p=62 | 崇聖寺三塔
+yuanyang | p=70
+jianshui | p=75 | 文廟與朱家花園
+meili | p=55 | 明永冰川或雨崩，不含接駁車
+luoping | p=95 | 九龍瀑布與金雞峰叢
+guiyang | p=5 | 黔靈山公園
+zhijin | p=110 | 織金洞
+langzhong | p=110 | 古城景點一票通
+zigong | p=40 | 恐龍博物館
+shunan | p=1-11:110,12-12:60
+xichang | p=55 | 邛海瀘山景區
+ruoergai | p=105 | 花湖門票與觀光車
+wulong | p=70 | 天生三橋旺季票價，不含接駁車
+jianmenguan | p=100 | 門票，不含索道
+everestbc | p=280 | 門票與觀光車
+chaka | p=3-11:60,12-2:0 | 門票，不含小火車
+daqaidam | p=50 | 旺季門票，不含小火車
+xiahe | p=80
+zhagana | p=120 | 門票與觀光車
+baoji | p=100 | 法門寺
+yulincity | p=60 | 鎮北台與紅石峽
+narati | p=95 | 門票，不含區間車
+bayanbulak | p=140 | 門票與區間車
+koktokay | p=116 | 門票與區間車
+xinyang | p=99.9 | 門票與景區車
+bozhou | p=100 | 花戲樓與運兵道
+nanyang | p=46 | 武侯祠
+pingliang | p=107 | 旺季門票與保險
+guyuan | p=48 | 須彌山石窟
+dongying | p=65 | 門票與觀光車
+guangwushan | p=95.8 | 門票，不含索道
+ziquejie | p=63
+huaian | p=100 | 漕運博物館與府署
+yancheng | p=36 | 條子泥門票與觀光車
+tiantangzhai | p=118 | 門票與景區車，不含索道
+laoniuwan | p=64 | 偏關側門票
+baotou | p=70 | 五當召門票與觀光車
+hancheng | p=130 | 黨家村與司馬遷祠
+wushan | p=3-10:213,11-2:173 | 白帝城與小三峽
+sounkyo | p=3000 | 黑岳纜車來回
+abashiri | p=1500 | 網走監獄
+osorezan | p=700 | 恐山入山費
+sado | p=1500 | 佐渡金山兩條坑道
+mito | p=450 c=600 | 海濱公園與停車
+boso | p=3300 | 鴨川海洋世界
+oze | c=1000 | 戶倉停車場，不含接駁車
+ikaho | p=1000 | 富岡製絲場
+gujo | p=400 | 郡上八幡城
+fukui | p=1000 | 恐龍博物館
+hakuba | p=4000 | 栂池纜車與入園
+kinosaki | p=500 | 竹田城跡
+hikone | p=1000 | 彥根城與玄宮園
+uwajima | p=200 | 宇和島城天守
+sasebo | p=7600 | 豪斯登堡一日券
+iwaki | p=1850 | 水族館
+komagane | p=2290 | 纜車來回，不含公車
+tsuruga | p=1000 | 三方五湖山頂公園，不含停車
+mokpo | p=24000 | 海上纜車來回
+boseong | p=4000 | 大韓茶園
+samcheok | p=12000 | 大金窟
+cheorwon | p=10000 | 懸崖棧道
 okefenokee | c=5
 banff | p=12.25 g=24.50 day scan
 jasper | p=12.25 g=24.50 day scan

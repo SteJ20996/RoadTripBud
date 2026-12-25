@@ -3521,6 +3521,504 @@
    "note": "遊客每人每日環境保護費R$ 15（2025/12/20起，網上繳）；州審計院2026年7月起調查此費",
    "url": "https://correiodoestado.com.br/cidades/2026/07/27/tce-investiga-cobranca-da-taxa-de-turismo-em-bonito.html",
    "title": "TCE investiga cobrança da taxa de turismo em Bonito (Correio do Estado, 2026-07-27)"
+  },
+  "saihanba": {
+   "note": "塞罕壩與御道口聯票130元；烏蘭布統120元（攜程，出發前核對）",
+   "url": "https://gs.ctrip.com/html5/you/sight/120495/109983.html",
+   "title": "攜程：塞罕壩國家森林公園攻略"
+  },
+  "shijiazhuang": {
+   "note": "隆興寺成人票約50元（去哪兒票務頁，出發前核對）",
+   "url": "https://touch.piao.qunar.com/touch/detail.htm?id=15387",
+   "title": "去哪兒：隆興寺門票"
+  },
+  "taiyuan": {
+   "note": "晉祠門票約80元（攜程，出發前核對）",
+   "url": "https://gs.ctrip.com/html5/you/sight/heshun120422/50464.html",
+   "title": "攜程：晉祠博物館攻略"
+  },
+  "yanmenguan": {
+   "note": "2026年旺季全票90元、半價45元",
+   "url": "https://m.thepaper.cn/newsDetail_forward_32888743",
+   "title": "澎湃：山西景區旺季政策（2026）"
+  },
+  "ordos": {
+   "note": "成吉思汗陵成人票約90元；響沙灣套票另計（去哪兒）",
+   "url": "https://touch.piao.qunar.com/touch/detail.htm?id=543703",
+   "title": "去哪兒：成吉思汗陵門票"
+  },
+  "arxan": {
+   "note": "2026旺季門票180元+觀光車105元，48小時有效",
+   "url": "https://www.sina.cn/news/article/nikytnt6349443.html",
+   "title": "新浪：阿爾山森林公園門票攻略（2026）"
+  },
+  "badainjaran": {
+   "note": "一票通約288元起、巴丹湖約70元起（去哪兒，出發前核對）",
+   "url": "https://touch.piao.qunar.com/touch/detail_32542.html",
+   "title": "去哪兒：巴丹吉林門票"
+  },
+  "dandong": {
+   "note": "紀念館免費；斷橋成人票30元（去哪兒票價，2026年查閱）",
+   "url": "https://touch.piao.qunar.com/touch/detail.htm?id=11224",
+   "title": "去哪儿：鸭绿江断桥"
+  },
+  "changchun": {
+   "note": "偽滿皇宮成人票70元、學生20元（2026年公告）",
+   "url": "https://m.thepaper.cn/newsDetail_forward_32561643",
+   "title": "澎湃：伪满皇宫博物院开放公告（2026春节）"
+  },
+  "jingpolake": {
+   "note": "門票加觀光車成人約128元（攜程，2026年查閱）",
+   "url": "https://gs.ctrip.com/html5/you/sight/dunhua1388/17415.html",
+   "title": "携程：镜泊湖风景区"
+  },
+  "mohe": {
+   "note": "北極村門票68元（2026年3月攻略，以現場為準）",
+   "url": "https://travel.sina.cn/2026-03-03/detail-inhprmyh5125259.d.html",
+   "title": "新浪旅游：漠河北极村攻略（2026-03）"
+  },
+  "qiqihar": {
+   "note": "扎龍門票加擺渡車約53至73元（2025年票務資訊）",
+   "url": "https://www.dahepiao.com/lvyounews1/20250825527396.html",
+   "title": "大河票务网：扎龙景区开放时间与放飞时间（2025）"
+  },
+  "lianyungang": {
+   "note": "花果山門票約90元，不含靈猴祕境（攜程，2026年查閱）",
+   "url": "https://gs.ctrip.com/html5/you/sight/238/9832.html",
+   "title": "携程：连云港花果山风景区"
+  },
+  "xitang": {
+   "note": "景區門票95元（含古鎮內開放的小景點）",
+   "url": "https://www.sina.cn/media/1785911664",
+   "title": "西塘景區官方帳號（新浪）"
+  },
+  "moganshan": {
+   "note": "裸票約85元；含景區交通車約105至150元，各來源不一（2026）",
+   "url": "https://www.sina.cn/news/article/nikvamy8859574.html",
+   "title": "新浪：莫干山3條路線與票價"
+  },
+  "qiandaohu": {
+   "note": "2026/11/1至2027/3/31大門票全免、船票七折；其餘期間另收",
+   "url": "https://hznews.hangzhou.com.cn/chengshi/content/2026-10/27/content_9356490.htm",
+   "title": "杭州網：千島湖景區免門票公告（2026-10-27）"
+  },
+  "yandangshan": {
+   "note": "靈峰日夜景＋靈岩＋大龍湫聯票170元，3日有效（2025）",
+   "url": "https://www.dahepiao.com/lvyounews1/20251023534920.html",
+   "title": "大河票務網：雁蕩山開放時間與門票"
+  },
+  "xianju": {
+   "note": "神仙居門票約110元，索道上65元、下55元（遊客記錄）",
+   "url": "https://m.ctrip.com/webapp/you/sight/xianju691/16209.html",
+   "title": "攜程：仙居神仙居"
+  },
+  "lishui": {
+   "note": "雲和梯田門票約70至80元",
+   "url": "https://m.ctrip.com/webapp/you/sight/yunhe2251/135977.html",
+   "title": "攜程：雲和梯田景區"
+  },
+  "hengdian": {
+   "note": "單園門市價約190元起，另有多園套票，以官方售票為準",
+   "url": "https://m.ctrip.com/webapp/you/sight/hengdianworldstudios1096/74877.html",
+   "title": "攜程：橫店秦王宮園區"
+  },
+  "longhushan": {
+   "note": "門票含觀光車135元；加竹筏230元（2026售票頁）",
+   "url": "https://touch.piao.qunar.com/touch/detail.htm?id=31152",
+   "title": "去哪兒：龍虎山門票"
+  },
+  "wugongshan": {
+   "note": "門票70元起，中庵纜車50元起、金頂纜車35元起（攜程，2026年12月所列）",
+   "url": "https://gs.ctrip.com/html5/you/sight/guidong2819/141219.html",
+   "title": "攜程：萍鄉武功山風景區"
+  },
+  "jinggangshan": {
+   "note": "門票160元、門票含觀光車240元（2025）",
+   "url": "https://www.dahepiao.com/lvyounews1/20250909529496.html",
+   "title": "大河票務網：井岡山票價（2025）"
+  },
+  "ganzhou": {
+   "note": "通天岩門票各來源30至60元；古浮橋與宋城牆免費",
+   "url": "https://www.dahepiao.com/lvyounews1/20250528514773.html",
+   "title": "大河票務網：通天岩與贛州景點"
+  },
+  "tulou": {
+   "note": "2020年核定：田螺坑、雲水謠各90元；洪坑90元，洪坑加高北聯票98元（2天）",
+   "url": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202009/t20200914_5385805.htm",
+   "title": "福建省發改委：永定土樓景區門票與觀光車價格通知（2020）"
+  },
+  "anyang": {
+   "note": "殷墟約70元、紅旗渠約80元（Wikivoyage，年份未標）",
+   "url": "https://en.wikivoyage.org/wiki/Anyang",
+   "title": "Wikivoyage：Anyang"
+  },
+  "laojunshan": {
+   "note": "門票加一級往返索道約230元（大河票務，2025年11月）",
+   "url": "https://www.dahepiao.com/lvyounews1/20251104536300.html",
+   "title": "大河票務網：老君山門票索道價格（2025-11）"
+  },
+  "hengshan": {
+   "note": "門票約110元起（攜程標價，觀光車另計）",
+   "url": "https://gs.ctrip.com/html5/you/sight/277/66095.html",
+   "title": "攜程：南嶽衡山風景名勝區"
+  },
+  "yueyang": {
+   "note": "岳陽樓成人票70元、君山島78元（2025年頁面）",
+   "url": "https://www.dahepiao.com/lvyounews1/20250702519211.html",
+   "title": "大河票務網：岳陽樓開放時間與門票（2025）"
+  },
+  "danxiashan": {
+   "note": "大門票100元，48小時有效（2025年報導）",
+   "url": "https://m.thepaper.cn/baijiahao_29827722",
+   "title": "澎湃新聞：2025年丹霞山門票政策"
+  },
+  "zhanjiang": {
+   "note": "湖光岩成人票約50元（票務網站價格，未標年份）",
+   "url": "https://touch.piao.qunar.com/touch/detail.htm?id=376",
+   "title": "湖光岩門票（去哪兒）"
+  },
+  "yangjiang": {
+   "note": "海絲博物館成人票63元（票務網站價格，查詢於2026年）",
+   "url": "https://touch.piao.qunar.com/touch/detail.htm?id=38663",
+   "title": "廣東海上絲綢之路博物館（去哪兒）"
+  },
+  "nanning": {
+   "note": "青秀山門票約20元，觀光車另計；博物館免費",
+   "url": "https://gs.ctrip.com/html5/you/sight/166/8810.html",
+   "title": "南寧青秀山（攜程）"
+  },
+  "sanjiang": {
+   "note": "程陽八寨門票約89.5元（票務網站，2026年查詢）",
+   "url": "https://gs.ctrip.com/html5/you/sight/975/131755.html",
+   "title": "三江程陽八寨（攜程）"
+  },
+  "huangyao": {
+   "note": "門票原價88元（2026年公告）",
+   "url": "https://www.sohu.com/a/1069364366_121123828",
+   "title": "黃姚古鎮營業時間公告"
+  },
+  "bama": {
+   "note": "百魔洞加水晶宮聯票約175元起（票務網站，未標年份）",
+   "url": "https://gs.ctrip.com/html5/you/sight/838/131883.html",
+   "title": "巴馬百魔洞（攜程）"
+  },
+  "dali": {
+   "note": "崇聖寺三塔成人票約 ¥62（去哪兒頁面，2026 年查閱）",
+   "url": "https://touch.piao.qunar.com/touch/detail.htm?id=2421",
+   "title": "崇圣寺三塔文化旅游区 - 去哪儿"
+  },
+  "yuanyang": {
+   "note": "景區成人票約 ¥70（攜程、去哪兒頁面，2026 年查閱）",
+   "url": "https://gs.ctrip.com/html5/you/sight/2032/19733.html",
+   "title": "元阳哈尼梯田 - 携程"
+  },
+  "jianshui": {
+   "note": "古城免費；文廟約 ¥40、朱家花園門市價約 ¥35（攜程，2026 年查閱）",
+   "url": "https://gs.ctrip.com/html5/you/sight/2151/17549.html",
+   "title": "建水古城 - 携程"
+  },
+  "meili": {
+   "note": "明永冰川、雨崩各約 ¥55（攜程，2026 年查閱）；接駁車另計",
+   "url": "https://gs.ctrip.com/html5/you/sight/1143/75425.html",
+   "title": "德钦明永冰川 - 携程"
+  },
+  "luoping": {
+   "note": "九龍瀑布 ¥65、金雞峰叢 ¥30（2026 年 3 月）；索道、竹筏另計",
+   "url": "https://m.thepaper.cn/newsDetail_forward_32673918",
+   "title": "2026 罗平游玩 - 澎湃号"
+  },
+  "guiyang": {
+   "note": "黔靈山公園門票5元（攻略資料）；省博物館免費",
+   "url": "https://www.sina.cn/news/article/nikzeam4706543.html",
+   "title": "貴州3天行程攻略"
+  },
+  "zhijin": {
+   "note": "織金洞約110元；百里杜鵑金坡普底通票約130元（未標年份）",
+   "url": "https://gs.ctrip.com/html5/you/sight/521/17713.html",
+   "title": "織金洞（攜程）"
+  },
+  "langzhong": {
+   "note": "古城大門免費；景點一票通掛牌110元（閬中市政府頁面，2022）",
+   "url": "https://www.langzhong.gov.cn/lylz/zczx/202209/t20220927_1729979.html",
+   "title": "閬中市政府:古城景點時間與一票通"
+  },
+  "zigong": {
+   "note": "恐龍博物館成人 ¥40、優惠 ¥20（2026 年 7 月）",
+   "url": "https://cbgc.scol.com.cn/news/7783205",
+   "title": "自贡恐龙博物馆重新开放 - 川观新闻"
+  },
+  "shunan": {
+   "note": "旺季（1–11 月）約 ¥110、淡季約 ¥60（維基導遊，未標年份）",
+   "url": "https://en.wikivoyage.org/wiki/Yibin",
+   "title": "Yibin - Wikivoyage"
+  },
+  "xichang": {
+   "note": "濕地公園約 ¥50、邛海瀘山景區 ¥55（維基導遊，未標年份）",
+   "url": "https://en.wikivoyage.org/wiki/Xichang",
+   "title": "Xichang - Wikivoyage"
+  },
+  "ruoergai": {
+   "note": "花湖門票75元、觀光車30元（2024年頁面）",
+   "url": "https://www.dahepiao.com/lvyounews1/20240618471067.html",
+   "title": "大河票務:花湖門票與觀光車(2024)"
+  },
+  "wulong": {
+   "note": "天生三橋旺季70元、淡季40元，接駁另計（區政府名錄2026）",
+   "url": "http://cqwl.gov.cn/bmjz_sites/bm/wlw/zwgk_98942/zfxxgkml/jczwgkzl/ggwhfwly/ggfw/ggwljgmd/202601/t20260104_15286062.html",
+   "title": "武隆區政府:A級旅遊景區名錄(2026)"
+  },
+  "jianmenguan": {
+   "note": "門票約82至100元、索道另計，各頁面不一（2025）",
+   "url": "https://www.dahepiao.com/lvyounews1/20250723522416.html",
+   "title": "大河票務:劍門關門票與索道(2025)"
+  },
+  "namtso": {
+   "note": "2026/10/15–2027/3/15「冬遊西藏」非寺廟A級景區免門票，接駁車另計",
+   "url": "https://www.news.cn/fortune/20260511/9f9b2083045c40eba1972c7e0cc05da5/c.html",
+   "title": "新華網：冬遊西藏"
+  },
+  "everestbc": {
+   "note": "門票160元、觀光車120元（2024年資料），現價以景區公告為準",
+   "url": "https://www.dahepiao.com/lvyounews1/20240320452822.html",
+   "title": "大河票務網：珠峰景區票價（2024）"
+  },
+  "chaka": {
+   "note": "淡旺季門票約60元（2026）；12/1–2/28免大門票，小火車另計",
+   "url": "https://travel.sina.cn/2026-12-10/detail-inkcqeic0043363.d.html",
+   "title": "新浪旅遊：茶卡鹽湖冬季免票（2026/12/10）"
+  },
+  "daqaidam": {
+   "note": "門票旺季50元、淡季25元，小火車60元（旅遊攻略，未註年份）",
+   "url": "https://gs.ctrip.com/html5/you/sight/120012/4331367.html",
+   "title": "攜程：大柴旦翡翠湖景區"
+  },
+  "xiahe": {
+   "note": "門票約80元（攜程）；舊資料寫40元",
+   "url": "https://gs.ctrip.com/html5/you/sight/426/15540.html",
+   "title": "攜程:夏河拉卜楞寺"
+  },
+  "zhagana": {
+   "note": "門票80元，觀光車約30至40元（旅遊網站2026）",
+   "url": "https://www.sina.cn/news/article/nikqiyi1217869.html",
+   "title": "新浪:扎尕那入園與預約條件(2026)"
+  },
+  "baoji": {
+   "note": "青銅器博物院免費需預約；法門寺約100元（Wikivoyage，年份不詳）",
+   "url": "https://en.wikivoyage.org/wiki/Baoji",
+   "title": "Wikivoyage: Baoji"
+  },
+  "yulincity": {
+   "note": "鎮北台、紅石峽各30元（Wikivoyage，年份不詳）",
+   "url": "https://en.wikivoyage.org/wiki/Yulin_(Shaanxi)",
+   "title": "Wikivoyage: Yulin (Shaanxi)"
+  },
+  "narati": {
+   "note": "大門票95元、48小時有效（2026旺季），區間車另計",
+   "url": "https://www.sina.cn/news/article/nimcxxf5661054.html",
+   "title": "新浪：那拉提暑假門票（2026）"
+  },
+  "bayanbulak": {
+   "note": "門票65元＋區間車75元（旅遊文章所列，以景區公告為準）",
+   "url": "https://www.sina.cn/news/article/nikrvzr0982111.html",
+   "title": "新浪：巴音布魯克門票與自駕規則"
+  },
+  "koktokay": {
+   "note": "景區門票90元、區間車26元起（2026），礦山公園另計",
+   "url": "https://m.thepaper.cn/newsDetail_forward_32975702",
+   "title": "澎湃新聞：富蘊各大景區（2026）"
+  },
+  "sounkyo": {
+   "note": "黑岳纜車往返成人3000日圓、兒童1500；2027/6/1起調價",
+   "url": "https://www.rinyu.co.jp/kurodake/",
+   "title": "黒岳ロープウェイ公式（りんゆう観光）"
+  },
+  "abashiri": {
+   "note": "網走監獄成人1500日圓、高中1000、中小學750（2026年查）",
+   "url": "https://www.gltjp.com/zh-hant/directory/item/14241/",
+   "title": "博物館網走監獄（GLTJP）"
+  },
+  "osorezan": {
+   "note": "恐山入山料成人500日圓（旅遊網站刊載，另見700日圓）",
+   "url": "https://www.mapple.net/article/34600/",
+   "title": "恐山（mapple）"
+  },
+  "sado": {
+   "note": "佐渡金山坑道：單一路線約 1,000、兩路線 1,500 日圓（旅遊網站刊載）",
+   "url": "https://rurubu.jp/andmore/spot/80015354",
+   "title": "るるぶ 史跡佐渡金山"
+  },
+  "mito": {
+   "note": "海濱公園成人 450 日圓（2026），花季另加 350；停車 600 日圓",
+   "url": "https://www.hitachikaihin.jp/data/doc_library/1775033558_doc_0.pdf",
+   "title": "国営ひたち海浜公園 2026年春のイベント資料"
+  },
+  "boso": {
+   "note": "鴨川海洋世界大人約 3,300 日圓（2026 年旅遊網站刊載）",
+   "url": "https://www.walkerplus.com/spot/ar0312s06432/price.html",
+   "title": "ウォーカープラス 鴨川シーワールド 料金"
+  },
+  "oze": {
+   "note": "戶倉停車場自用車每日 1,000 日圓（2026），接駁車另計",
+   "url": "https://www.pref.gunma.jp/uploaded/attachment/697963.pdf",
+   "title": "群馬県 尾瀬交通対策資料（2026年）"
+  },
+  "ikaho": {
+   "note": "富岡製絲場大人 1,000、高大生 250、中小學生 150 日圓（2026）",
+   "url": "https://worldheritage.pref.gunma.jp/whc/wp-content/uploads/2026/04/0dc8cc6d56919c5f819227fea3486e92.pdf",
+   "title": "群馬県 世界遺産 富岡製糸場 利用案内（2026年）"
+  },
+  "gujo": {
+   "note": "城大人400日圓；與博覽館共通券750日圓（2025年刊載）",
+   "url": "https://rurubu.jp/andmore/spot/80021299/",
+   "title": "郡上八幡城（rurubu）"
+  },
+  "fukui": {
+   "note": "恐龍博物館常設展大人1,000日圓、中小學生500日圓（2026年）",
+   "url": "https://www.bepal.net/archives/716641",
+   "title": "恐龍博物館遊記（BE-PAL 2026）"
+  },
+  "hakuba": {
+   "note": "栂池纜車（含入園）大人 4,000、兒童 2,200 日圓（2026）",
+   "url": "https://summer.walkerplus.com/odekake/detail_e/ar0420e604698/data.html",
+   "title": "ウォーカープラス 栂池自然園 2026年スタンプラリー"
+  },
+  "kinosaki": {
+   "note": "竹田城跡大人500日圓，中學生以下免費（2026年刊載）",
+   "url": "https://watabi.org/articles/takeda-castle-guide",
+   "title": "竹田城跡攻略（含2026入城時間）"
+  },
+  "hikone": {
+   "note": "城＋玄宮園大人1,000日圓；加博物館1,500日圓（2026年刊載）",
+   "url": "https://l-tike.com/order/?gLcode=57311",
+   "title": "彥根城・玄宮園門票"
+  },
+  "uwajima": {
+   "note": "天守大人200日圓；與天赦園、伊達博物館共通券700日圓（2026年）",
+   "url": "https://www.walkerplus.com/event/ar0938e587490/data.html",
+   "title": "宇和島城 利用案内（ウォーカープラス）"
+  },
+  "sasebo": {
+   "note": "豪斯登堡1日券大人7,600日圓（2026年4月資訊）",
+   "url": "https://rurubu.jp/andmore/spot/80039443",
+   "title": "ハウステンボス（るるぶ）"
+  },
+  "mokpo": {
+   "note": "纜車成人往返24,000韓元（水晶車廂29,000），2026年",
+   "url": "https://news-wa.com/article/travel/tour-korea/2026/11/18/20261118500017",
+   "title": "목포해상케이블카 운행시간과 발권 마감"
+  },
+  "boseong": {
+   "note": "大韓茶園成人4,000韓元、青少年與65歲以上3,000（2026年）",
+   "url": "https://www.ktriptips.com/kor/tourspot/127869",
+   "title": "대한다원 관람시간·요금 (ktriptips)"
+  },
+  "samcheok": {
+   "note": "大金窟成人12,000韓元（含單軌車，2026年查詢）",
+   "url": "https://www.telltrip.com/domestic-travel/samcheok-daegeumgul-cave-monorail-tour/",
+   "title": "삼척 대금굴 사전 예약제 안내 (telltrip)"
+  },
+  "cheorwon": {
+   "note": "懸崖棧道成人10,000韓元，部分以地方商品券退還（2026年查詢）",
+   "url": "https://v.daum.net/v/U4TNYQztiV",
+   "title": "한탄강 주상절리길(잔도) 안내 (Daum)"
+  },
+  "xinyang": {
+   "note": "門票¥59.9起；含往返景區車約¥99.9（2025-26年）",
+   "url": "https://m.ctrip.com/webapp/you/sight/xinyang448/14407.html",
+   "title": "攜程：信陽雞公山景區"
+  },
+  "bozhou": {
+   "note": "花戲樓¥50、運兵道¥50起（2025-26年查得）",
+   "url": "https://gs.ctrip.com/html5/you/sight/404/17475.html",
+   "title": "攜程：亳州花戲樓"
+  },
+  "nanyang": {
+   "note": "武侯祠門票¥46起（2026年查得）",
+   "url": "https://m.ctrip.com/webapp/you/sight/nanyang591/61343.html",
+   "title": "攜程：南陽臥龍崗武侯祠"
+  },
+  "pingliang": {
+   "note": "旺季門票含保險¥107；淡季較低（2026年查得）",
+   "url": "https://m.ctrip.com/webapp/you/sight/pingliang424/56273.html",
+   "title": "攜程：平涼崆峒山"
+  },
+  "guyuan": {
+   "note": "須彌山門票¥48起（2026年查得）；固原博物館免費",
+   "url": "https://m.ctrip.com/webapp/you/sight/ningxia100063/50445.html",
+   "title": "攜程：固原須彌山石窟"
+  },
+  "dongying": {
+   "note": "門票加往返觀光車成人約65元起（票務平台，2026年查閱）",
+   "url": "https://touch.piao.qunar.com/touch/detail.htm?id=13807",
+   "title": "去哪儿：黄河口生态旅游区票务"
+  },
+  "guangwushan": {
+   "note": "門票類產品¥95.8起（2026年查得），索道另計",
+   "url": "https://m.ctrip.com/webapp/you/sight/nanjiang3109/22128.html",
+   "title": "攜程：南江光霧山旅遊景區"
+  },
+  "ziquejie": {
+   "note": "門票¥63起（2026年查得）",
+   "url": "https://m.ctrip.com/webapp/you/sight/xinhua2856/140720.html",
+   "title": "攜程：新化紫鵲界梯田"
+  },
+  "huaian": {
+   "note": "漕運博物館約¥40-50、府署約¥45-50（2026年查得）",
+   "url": "https://gs.ctrip.com/html5/you/sight/351/125601.html",
+   "title": "攜程：中國漕運博物館"
+  },
+  "yancheng": {
+   "passes": [
+    ""
+   ],
+   "note": "條子泥成人¥24，觀光車聯票¥36（2026年查得）",
+   "url": "https://touch.piao.qunar.com/touch/detail.htm?id=513938",
+   "title": "去哪兒：條子泥景區"
+  },
+  "tiantangzhai": {
+   "note": "門票¥90起，含景區車¥118；索道上¥70、下¥60",
+   "url": "https://touch.piao.qunar.com/touch/detail.htm?id=13927",
+   "title": "去哪兒：金寨天堂寨"
+  },
+  "laoniuwan": {
+   "note": "偏關側門票¥64起（2026年查得）；清水河側¥40起",
+   "url": "https://m.ctrip.com/webapp/you/sight/pianguan1446126/113565.html",
+   "title": "攜程：偏關老牛灣景區"
+  },
+  "baotou": {
+   "note": "五當召成人票¥55-60（各平台不一，2026年查得）；觀光車另計¥10",
+   "url": "https://gs.ctrip.com/html5/you/sight/347/16012.html",
+   "title": "攜程：包頭五當召"
+  },
+  "hancheng": {
+   "note": "黨家村¥50起；司馬遷祠約¥64-80（2025-26年各平台不一）",
+   "url": "https://www.dahepiao.com/lvyounews1/20251016533985.html",
+   "title": "大河票務網：韓城司馬遷祠"
+  },
+  "wushan": {
+   "note": "白帝城旺季¥100、11-2月¥60；小三峽約¥113起（2025-26年）",
+   "url": "https://m.sohu.com/a/1016377997_121864347/",
+   "title": "搜狐（重慶衛視）：奉節景區時間與票價"
+  },
+  "jianglangshan": {
+   "note": "景交車15元；門票與二日通票以售票頁為準",
+   "url": "https://gs.ctrip.com/html5/you/sight/1000/16223.html",
+   "title": "攜程：江郎山風景名勝區"
+  },
+  "iwaki": {
+   "note": "水族館成人1,850日圓、中小學生900日圓（2026年刊載）",
+   "url": "https://www.nap-camp.com/mag/?p=98255",
+   "title": "アクアマリンふくしま(なっぷ)"
+  },
+  "komagane": {
+   "note": "纜車往返成人2,290日圓起，依日期浮動；公車另計（2026年12月查）",
+   "url": "https://chuo-alps.com/fare/",
+   "title": "運賃・駐車料金（中央アルプス駒ヶ岳ロープウェイ）"
+  },
+  "tsuruga": {
+   "note": "三方五湖山頂公園中學生以上1,000日圓，停車另計",
+   "url": "https://www.gltjp.com/ja/directory/item/15839/",
+   "title": "レインボーライン山頂公園(GLTJP)"
   }
  }
 }

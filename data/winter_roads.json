@@ -1,0 +1,152 @@
+{
+ "checked": "2026-12-25",
+ "roads": [
+  {
+   "name": "國道 292 號志賀草津道路 Route 292, Shiga-Kusatsu Highway",
+   "stretch": "草津天狗山閘門到長野縣境澀峠，再下到熊之湯",
+   "from": "11-11",
+   "to": "04-21",
+   "url": "https://www.pref.gunma.jp/page/11074.html",
+   "title": "群馬縣：2026 年度冬季封閉道路一覽",
+   "ref": "292",
+   "via": [
+    [
+     36.6262,
+     138.585
+    ],
+    [
+     36.6669,
+     138.5349
+    ],
+    [
+     36.7055,
+     138.501
+    ]
+   ],
+   "line": [
+    "cpp~EsmzlY_UiQqXrW_@de@`R{XrKbp@wO~Jj^t{@cA`z@aWPm@a^sUxPfNhL}{@|oE_Iw^so@qAwi@mXgAa\\ad@yLeKxeAc\\td@hQl^md@fBxCr_@uVqH~ElL{eAnkAgaCbj@qWmj@wb@jO~_@ao@"
+   ],
+   "km": 32
+  },
+  {
+   "name": "國道 120 號金精峠 Route 120, Konsei Pass",
+   "stretch": "片品村丸沼滑雪場入口到金精隧道，再下到日光湯元",
+   "from": "12-25",
+   "to": "04-23",
+   "url": "https://www.pref.gunma.jp/page/11074.html",
+   "title": "群馬縣：2026 年度冬季封閉道路一覽",
+   "ref": "120",
+   "via": [
+    [
+     36.818,
+     139.337
+    ],
+    [
+     36.8106,
+     139.3936
+    ],
+    [
+     36.806,
+     139.424
+    ]
+   ],
+   "line": [
+    "sav_F}blqYcEsX}XgFvRmn@wNsR~b@p`@dYc]uNlGjHi_@}s@kRqMq[qC{mAvZas@m\\apAhoAim@}JuElCqQlAhMhGqAvNmuC~c@}H`L~AcXtV"
+   ],
+   "km": 18
+  },
+  {
+   "name": "八幡平 Aspite Line（岩手秋田縣道 23 號）Hachimantai Aspite Line",
+   "stretch": "八幡平市御在所到山頂見返峠，再到鹿角市蒸之湯",
+   "from": "11-04",
+   "to": "04-15",
+   "url": "https://www.pref.akita.lg.jp/pages/archive/97070",
+   "title": "秋田縣：2026 至 2027 年冬季封閉路段",
+   "via": [
+    [
+     39.919,
+     140.97
+    ],
+    [
+     39.9533,
+     140.8553
+    ],
+    [
+     39.979,
+     140.808
+    ]
+   ],
+   "line": [
+    "e}srF{~l{Yw^oSrI~u@ka@vrAaz@yNcYx^g]lvCr`@h_@mErd@lOfD|DqTdk@jp@}eA`Zwg@bhAoYlbAhUdE~FzlDcj@tbAuC`r@}b@sHbHvYc[|o@eQg@zN|p@ik@`EdPfX{DfhA}]|Ui^cO"
+   ],
+   "km": 30
+  },
+  {
+   "name": "國道 341 號玉川溫泉路段 Route 341 at Tamagawa Onsen",
+   "stretch": "鹿角市柳澤到新玉川溫泉整段封閉；新玉川溫泉到玉川水壩只准路線巴士與許可車",
+   "from": "11-30",
+   "to": "04-15",
+   "url": "https://www.pref.akita.lg.jp/pages/archive/68718",
+   "title": "秋田縣仙北地區：2026 年度冬季通行管制",
+   "ref": "341",
+   "via": [
+    [
+     40.005,
+     140.765
+    ],
+    [
+     39.963,
+     140.727
+    ],
+    [
+     39.87,
+     140.695
+    ]
+   ],
+   "line": [
+    "o_bsFysezY_J~gAfUngAvb@`VfGz`@nRB`G~c@nV}@rOdWn^wI|Et`B`aAffB~_B}Sbx@un@vv@tH|lA`vAfvCxaAhs@bsAtSrC"
+   ],
+   "km": 22
+  },
+  {
+   "name": "獨庫公路（國道 G217）Duku Highway (G217)",
+   "stretch": "獨山子經喬爾瑪、巴音布魯克、鐵力買提達坂到庫車，全線封閉；開通日每年另行公告",
+   "from": "10-08",
+   "to": "05-31",
+   "guess": true,
+   "url": "https://m.gmw.cn/2026-10/02/content_1304571033.htm",
+   "title": "光明網：獨庫公路 2026 年 10 月 8 日起冬季封閉",
+   "ref": "G217",
+   "via": [
+    [
+     44.23,
+     84.88
+    ],
+    [
+     43.65,
+     84.34
+    ],
+    [
+     43.23,
+     84.34
+    ],
+    [
+     43.03,
+     84.15
+    ],
+    [
+     42.47,
+     83.27
+    ],
+    [
+     41.82,
+     83.05
+    ]
+   ],
+   "line": [
+    "u~`mG}i~dOxuLv`FnfAxCfuBaa@jhBhaAt{ApJuMxa@jn@tAfh@rp@eKWgDnHls@zRra@`v@{G}ByDjHxEhTpi@oTf@v\\fPbCzCkZpKiKwGbrAuNtVgEiZsTpj@zSxa@ip@vsB}DdbE||@f`@|`@cKbl@nOfGaMhg@zt@|uBfx@dzA~vAzw@npE~x@bGx]nXbVz~@fZgEzK~c@h}@jg@zk@hjAf{@jCpPpXveAbTrmAl}BlZldDpuA|nAtv@z{CroA~~@tx@lCbd@ho@rmBddAk@~p@lg@dgAxuBqJx{@lY}EcFG}JdMdJ~cAky@`v@ra@|IaIpErR|kC|\\ny@llA|SpB_O{GuB_Izh@rNl[rgAvNoN~Zhb@xg@`@aPgW`i@nv@mDgWx@}@f^zcA_OyFc@nAjeA|gAa_@oXra@zaAbYgOqC{}@jGrRhZG~d@}sCtOgFdJ}WfJuEk\\z|@k@zQhm@qsA|g@m@zJkb@wD~e@{QtWvbB~lBdd@vsBaE|`@z@xTzJiqB|v@hp@pqBhUwt@bE|kAniA~`@bmCsRjgAzAnnBpZxcEfm@~^bvB_oB`hEghAl~@ui@~qBynBt[yz@v_CkuCbo@wmBjXccDhjAkmEoN|cD`bAlg@c]lPgJx]tO}XjdA{S`eGaUzLxoBxu@`j@|@z]t`@bJ[n`AxfAdaBtoBvt@rmB~LshA_t@_ZpEoAiX_s@_MftEzk@|w@y]xz@`~@pD|i@oYxKnYmDfLcMi@qY~K~Yo|@ht@dqAii@pm@s@jd@nc@vmBli@zxCbeCfnAjhCfo@vyDto@ik@zFu^bkBqhA|uBsoCjyBxiByH_d@c`Aoq@fuAsy@dl@fEeF{iB|d@rTxc@cFgBnw@b]|fBlHm^r]iCgG_i@la@qc@wBmg@d\\eBQ_`@jb@B}Yiz@pe@hQnBec@s[ek@b`Aiw@l^rc@zV_XlItp@iNjZtTxEbLtfAgGtn@~[lAbGny@h`D`m@vyGjTpcAt}FlR`eG`r@plFrcDjjLxx@t{@tbAyEf~@jzA`rPjwkAbo@jKrsJyg@~sBhb@byKnZrsFjnAbjCvpAlbE`K|g@aPl`Ez_CdlA`xBrsCxyCfc@hfBh~DpaGrb@~yAkBboCxq@`m@bj@z~AzpAvgApSds@aOt^pFztAr{@|iCkDwm@~s@ryAviB~^a@q]xb@fsBrTr\\aNuaAj^l|@lJn}@zBkq@pXfoEqNli@zxA|~GeXhqIhQxqArVkAzSfXuZwPoDjJ^jH~KgJxd@xt@`w@{JrZ{s@jg@gBqAgZxg@uWx`@~PptAwOzeAfTbm@qGxIfQlw@akAzv@xxAndBdFpCxj@r}@yr@vJpu@ra@bZ~Xc{@phAab@lc@|Hj^{u@~SqD|IhQpd@wZjfBtzApv@hHpNjb@vfCndB|p@dGxrA|r@jzB|cHfWfvCfr@blAtb@bdCby@zm@|jB~b@t_BaH~^alAqWsmCh[kx@~`D|sA~JrgBuy@pzB|`@dsCyOn_D~e@nbBhdBrNh|DisBbaCnU`qAgn@f_AqBfdCz_@fpClrAn\\|{@taBb~Z`uGpuMzrCvuAtaBmVzNe{A`t@azBtd@sGdn@yq@pxAypCbiD_rAvjA_z@taEsmAlnBkPtGodNgQsYyhPc_G"
+   ],
+   "km": 528
+  }
+ ]
+}

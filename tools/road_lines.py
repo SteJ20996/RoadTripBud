@@ -56,19 +56,24 @@ AVOID_REGIONS = {
 EXCEPT = [(34.90, 31.80, 35.06, 31.88)]  # west, south, east, north
 UKRAINE_WEST = ('UA-46', 'UA-21', 'UA-26', 'UA-61', 'UA-77')  # Lviv, Zakarpattia, Ivano-Frankivsk, Ternopil, Chernivtsi
 AVOID_BORDERS = [('IND', 'PAK', 10), ('THA', 'KHM', 20)]  # km either side
+# No route ever goes through the first four, and no car from China can cut through Mongolia. Left out here, the ways
+# round them are traced as well. Chinese roads along the border rivers stay: the outlines are a few miles off.
+AVOID_COUNTRIES, SLACK = ('RUS', 'BLR', 'PRK', 'IRN', 'MNG'), 0.06  # degrees
 
 
 def avoided():
     """The areas above as one shape, from Natural Earth's first-level regions (public domain) in admin1/."""
-    regions, lands = [], {}
+    regions, closed, lands = [], [], {}
     for item in shapefile.Reader(f'{FOLDER}/admin1/ne_10m_admin_1_states_provinces', encoding='utf-8', encodingErrors='replace').iterShapeRecords():
         r, shape = item.record, shapely.geometry.shape(item.shape.__geo_interface__)
         if r['iso_3166_2'] in AVOID_REGIONS or r['adm0_a3'] == 'UKR' and r['iso_3166_2'] not in UKRAINE_WEST:
             regions.append(shape)
+        if r['adm0_a3'] in AVOID_COUNTRIES:
+            closed.append(shape)
         lands.setdefault(r['adm0_a3'], []).append(shape)
     lands = {k: shapely.union_all(v) for k, v in lands.items()}
     strips = [shapely.intersection(lands[a].buffer(km / 111), lands[b].buffer(km / 111)) for a, b, km in AVOID_BORDERS]
-    shape = shapely.difference(shapely.union_all(regions + strips), shapely.union_all([shapely.box(*x) for x in EXCEPT]))
+    shape = shapely.difference(shapely.union_all([*regions, *strips, shapely.union_all(closed).buffer(-SLACK)]), shapely.union_all([shapely.box(*x) for x in EXCEPT]))
     shapely.prepare(shape)
     say('areas to avoid read')
     return shape

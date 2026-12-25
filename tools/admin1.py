@@ -10,7 +10,7 @@ sys.path.insert(0, sys.argv[1])
 import shapefile, shapely
 R = __file__.rsplit('/tools/', 1)[0] + '/'
 stops = {k: v for k, v in json.load(open(R + 'data/sjrt01_full_geo_data.json'))['POIS'].items()}
-for f in ('east_parks', 'world_stops', 'more_stops'):
+for f in ('east_parks', 'world_stops', 'more_stops', 'asia_stops'):
     stops.update(json.load(open(R + f'data/{f}.json'))['stops'])
 stops.update(json.load(open(R + 'data/universities.json'))['list'])  # campuses have cards too
 for k, v in json.load(open(R + 'data/cruise.json'))['ports'].items():  # and cruise ports, at their first terminal
@@ -23,9 +23,12 @@ for item in shapefile.Reader(f'{sys.argv[2]}/admin1/ne_10m_admin_1_states_provin
     wide = r['geonunit'] if r['adm0_a3'] == 'GBR' else r['region'] if r['adm0_a3'] in ('ESP', 'FRA', 'ITA') else ''
     info.append((r['iso_3166_2'], r['name_en'] or r['name'], (wide or '').strip()))
 tree = shapely.STRtree(shapes)
+BY_HAND = {'matsu': 'TW-LIE|Lienchiang|',  # islands the shapes leave out
+           'saihanba': 'CN-HE|Hebei|', 'xuexiang': 'CN-HL|Heilongjiang|', 'laoniuwan': 'CN-SX|Shanxi|'}  # on a border the shapes draw a little off
 out, loose = [], []
 for sid, s in stops.items():
     if 'lat' not in s: continue
+    if sid in BY_HAND: out.append(f'{sid}|{BY_HAND[sid]}'); continue
     pt = shapely.points(s['lon'], s['lat'])
     hit = tree.query(pt, predicate='within')
     if not len(hit):

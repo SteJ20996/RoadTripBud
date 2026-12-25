@@ -1126,14 +1126,13 @@
   "CN": {
    "cur": "CNY",
    "perKm": 0.5,
-   "share": 0.8,
+   "share": 0.95,
    "rv": 2.0,
-   "basis": "share 0.8 is an estimate for whole drives, not from a source; researched share of the motorways alone: 0.9. Official Guangdong tariff: 0.45 CNY/km on four-lane, 0.60 on six-lane and wider motorways. Shenzhen-Shantou G15 286.6 km = 128.95 CNY; Guangzhou-Shenzhen 122.8 km = 73.70 CNY; together 202.65/409.4 = 0.495. Other provinces: Zhejiang 0.40-0.45/km plus 5 CNY per trip, Jiangsu 0.55 on new six-lane roads. Share: 161,220 of 169,100 km of expressway were tolled in the 2021 national bulletin (last one found) = 0.95; an intercity drive also has some free road at both ends, so 0.9 (own estimate).",
+   "basis": "Official Guangdong tariff: 0.45 CNY/km on four-lane, 0.60 on six-lane and wider motorways. Shenzhen-Shantou G15 286.6 km = 128.95 CNY; Guangzhou-Shenzhen 122.8 km = 73.70 CNY; together 202.65/409.4 = 0.495. Other provinces: Zhejiang 0.40-0.45/km plus 5 CNY per trip, Jiangsu 0.55 on new six-lane roads. Share: 161,220 of 169,100 km of expressway were tolled in the 2021 national bulletin (last one found) = 0.95. It is the share of the expressway part of a drive, which the road numbers tell.",
    "title": "Shenzhen government: motorway toll standards (Guangdong)",
    "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/gsglsfbz/content/post_9464574.html",
    "year": 2026,
-   "unsure": "No national rate; each province sets its own, typically 0.40-0.60 CNY/km. The Guangdong page is dated Dec 2021 but still the tariff in use; Zhejiang and Jiangsu figures come from search extracts. rv 2.0 is for 6 m and longer (class 3 in Guangdong); a motorhome under 6 m with up to 9 seats pays the car toll (1.0). Cars with up to 7 seats are free on Spring Festival, Qingming, Labour Day and National Day holidays; ETC gives 5% off.",
-   "wide": true
+   "unsure": "No national rate; each province sets its own, typically 0.40-0.60 CNY/km. The Guangdong page is dated Dec 2021 but still the tariff in use; Zhejiang and Jiangsu figures come from search extracts. rv 2.0 is for 6 m and longer (class 3 in Guangdong); a motorhome under 6 m with up to 9 seats pays the car toll (1.0). Cars with up to 7 seats are free on Spring Festival, Qingming, Labour Day and National Day holidays; ETC gives 5% off."
   },
   "CZ": {
    "cur": "CZK",
@@ -1500,15 +1499,14 @@
   "TW": {
    "cur": "TWD",
    "perKm": 1.2,
-   "share": 0.6,
+   "share": 1.0,
    "freeKm": 20,
    "rv": 1.0,
-   "basis": "Official freeway tariff: first 20 km per day free, then 1.2 TWD/km, 0.9 TWD/km for the part above 200 km in a day. Example: 200 km in a day = 180 x 1.2 = 216; 350 km = 216 + 150 x 0.9 = 351. Share: own estimate; all national freeways are tolled, the provincial expressways (Tai 61 and others) are free.",
+   "basis": "Official freeway tariff: first 20 km per day free, then 1.2 TWD/km, 0.9 TWD/km for the part above 200 km in a day. Example: 200 km in a day = 180 x 1.2 = 216; 350 km = 216 + 150 x 0.9 = 351. Share: all national freeways are tolled, the provincial expressways (Tai 61 and others) are free; the road numbers tell them apart.",
    "title": "Freeway mileage toll rates (official annex)",
    "url": "https://www.rootlaw.com.tw/Attach/S-Doc/02011510020001-001.pdf",
    "year": 2026,
-   "unsure": "Above 200 km a day 1.2/km gives too much (about 13% at 350 km) because of the 0.9 rate. rv 1.0 is an inference (small vehicle up to 3.5 t); large vehicles pay 1.5/km = 1.25x. No change for 2027 found. Share not sourced.",
-   "wide": true
+   "unsure": "Above 200 km a day 1.2/km gives too much (about 13% at 350 km) because of the 0.9 rate. rv 1.0 is an inference (small vehicle up to 3.5 t); large vehicles pay 1.5/km = 1.25x. No change for 2027 found."
   },
   "US": {
    "unknown": true

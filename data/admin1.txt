@@ -1,4 +1,5 @@
 # stop|ISO 3166-2|region|wider region; from Natural Earth admin 1 (public domain), tools/admin1.py
+abashiri|JP-01|Hokkaidō|
 abeltasman|NZ-TAS|Tasman|
 abisko|SE-BD|Norrbotten|
 abq|US-NM|New Mexico|
@@ -20,7 +21,9 @@ algarve|PT-08|Faro|
 algonquin|CA-ON|Ontario|
 alicesprings|AU-NT|Northern Territory|
 alishan|TW-CYQ|Chiayi|
+amakusa|JP-43|Kumamoto Prefecture|
 amalfi|IT-SA|Salerno|Campania
+amami|JP-47|Okinawa Prefecture|
 amanohashidate|JP-26|Kyōto Prefecture|
 amman|JO-AM|Amman|
 amritsar|IN-PB|Punjab|
@@ -28,11 +31,16 @@ amsterdam|NL-NH|North Holland|
 anchorage|US-AK|Alaska|
 andong|KR-47|North Gyeongsang|
 annecy|FR-74|Haute-Savoie|Auvergne-Rhône-Alpes
+anyang|CN-HA|Henan|
+aomori|JP-02|Aomori Prefecture|
 apia|WS-TU|Tuamasaga|
 apostleislands|US-WI|Wisconsin|
 arches|US-UT|Utah|
 arequipa|PE-ARE|Arequipa|
+arita|JP-41|Saga Prefecture|
 arusha|TZ-01|Arusha|
+arxan|CN-NM|Inner Mongolia|
+asahikawa|JP-01|Hokkaidō|
 asheville|US-NC|North Carolina|
 aso|JP-43|Kumamoto Prefecture|
 aspen|US-CO|Colorado|
@@ -43,26 +51,35 @@ athens|GR-A1|Attica|
 atlanta|US-GA|Georgia|
 auckland|NZ-AUK|Auckland|
 austin|US-TX|Texas|
+awaji|JP-28|Hyōgo Prefecture|
 ayutthaya|TH-14|Phra Nakhon Si Ayutthaya|
 bacalar|MX-ROO|Quintana Roo|
+badainjaran|CN-NM|Inner Mongolia|
 badlands|US-SD|South Dakota|
+baiyangdian|CN-HE|Hebei|
 bali|ID-BA|Bali|
 baltimore|US-MD|Maryland|
+bama|CN-GX|Guangxi|
 banaue|PH-IFU|Ifugao|
 banff|CA-AB|Alberta|
 bangkok|TH-10|Bangkok|
 banos|EC-N|Napo|
+baoji|CN-SN|Shaanxi|
+baotou|CN-NM|Inner Mongolia|
 barcelona|ES-B|Barcelona|Cataluña
 bariloche|AR-R|Río Negro|
 barossa|AU-SA|South Australia|
 bath|GB-BAS|Bath and North East Somerset|England
 baxter|US-ME|Maine|
+bayanbulak|CN-XJ|Xinjiang|
 bayoffires|AU-TAS|Tasmania|
 bayofislands|NZ-NTL|Northland|
+beigang|TW-CYQ|Chiayi|
 beihai|CN-GX|Guangxi|
 beijing|CN-BJ|Beijing|
 belfast|GB-BFS|Belfast|Northern Ireland
 belgrade|RS-00|Belgrade|
+benxi|CN-LN|Liaoning|
 beppu|JP-44|Ōita Prefecture|
 berat|AL-01|Berat|
 berchtesgaden|DE-BY|Bavaria|
@@ -87,8 +104,12 @@ bonito|BR-MS|Mato Grosso do Sul|
 bonn|US-UT|Utah|
 borabora|PF-X02~|Leeward Islands|
 bordeaux|FR-33|Gironde|Nouvelle-Aquitaine
+boryeong|KR-44|South Chungcheong|
+boseong|KR-46|South Jeolla|
+boso|JP-12|Chiba Prefecture|
 boston|US-MA|Massachusetts|
 bozeman|US-MT|Montana|
+bozhou|CN-AH|Anhui|
 bright|AU-VIC|Victoria|
 brisbane|AU-QLD|Queensland|
 brokenhill|AU-NSW|New South Wales|
@@ -105,6 +126,7 @@ buenosaires|AR-C|Buenos Aires|
 buffalo|US-NY|New York|
 busan|KR-26|Busan|
 buyeo|KR-44|South Chungcheong|
+byeonsan|KR-45|North Jeolla|
 byronbay|AU-NSW|New South Wales|
 cairngorms|GB-HLD|Highland|Scotland
 cairns|AU-QLD|Queensland|
@@ -128,9 +150,11 @@ cartagena|CO-BOL|Bolívar|
 catlins|NZ-OTA|Otago|
 cdmx|MX-DIF|Mexico|
 ceskykrumlov|CZ-JC|South Bohemian|
+chaka|CN-QH|Qinghai|
 chamonix|FR-74|Haute-Savoie|Auvergne-Rhône-Alpes
 champagne|FR-51|Marne|Grand Est
 changbaishan|CN-JL|Jilin|
+changchun|CN-JL|Jilin|
 changsha|CN-HN|Hunan|
 chaozhou|CN-GD|Guangdong|
 charleston|US-SC|South Carolina|
@@ -139,15 +163,21 @@ charlotte|US-NC|North Carolina|
 chefchaouen|MA-01|Tangier-Tetouan|
 chengde|CN-HE|Hebei|
 chengdu|CN-SC|Sichuan|
+chenzhou|CN-HN|Hunan|
+cheongju|KR-43|North Chungcheong|
+cheorwon|KR-42|Gangwon|
 chernivtsi|UA-77|Chernivtsi|
 chiangmai|TH-50|Chiang Mai|
 chiangrai|TH-57|Chiang Rai|
 chiayi|TW-CYI|Chiayi|
 chicago|US-IL|Illinois|
 chichenitza|MX-YUC|Yucatán|
+chichibu|JP-11|Saitama Prefecture|
+chishui|CN-GZ|Guizhou|
 chitwan|NP-NA|Narayani Zone|
 chobe|BW-NW|North-West|
 chongqing|CN-CQ|Chongqing|
+choshi|JP-12|Chiba Prefecture|
 christchurch|NZ-CAN|Canterbury|
 chuncheon|KR-42|Gangwon|
 cinqueterre|IT-SP|La Spezia|Liguria
@@ -180,15 +210,23 @@ cumberlandgap|US-KY|Kentucky|
 cumberlandisland|US-GA|Georgia|
 cusco|PE-CUS|Cusco Departament|
 daegu|KR-27|Daegu|
+daejeon|KR-30|Daejeon|
 daintree|AU-QLD|Queensland|
 dalat|VN-35|Lâm Đồng|
 dalian|CN-LN|Liaoning|
+dali|CN-YN|Yunnan|
 dallas|US-TX|Texas|
 danang|VN-DN|Da Nang|
+danba|CN-SC|Sichuan|
+dandong|CN-LN|Liaoning|
+danxiashan|CN-GD|Guangdong|
 danyang|KR-43|North Chungcheong|
 daocheng|CN-SC|Sichuan|
+daqaidam|CN-QH|Qinghai|
 darwin|AU-NT|Northern Territory|
+dashanbao|CN-YN|Yunnan|
 datong|CN-SX|Shanxi|
+daxi|TW-TAO|Taoyuan|
 dc|US-DC|Washington|
 deadsea_il|IL-D|Southern|
 deadsea_jo|JO-MD|Madaba|
@@ -201,7 +239,10 @@ desmoines|US-IA|Iowa|
 detian|CN-GX|Guangxi|
 detroit|US-MI|Michigan|
 devilstower|US-WY|Wyoming|
+dewasanzan|JP-06|Yamagata Prefecture|
 dolomites|IT-BL|Belluno|Veneto
+dongchuan|CN-YN|Yunnan|
+dongying|CN-SD|Shandong|
 doorcounty|US-WI|Wisconsin|
 dordogne|FR-24|Dordogne|Nouvelle-Aquitaine
 douro|PT-17|Vila Real|
@@ -217,20 +258,25 @@ dunedin|NZ-OTA|Otago|
 dunhuang|CN-GS|Gansu|
 durmitor|ME-21|Žabljak|
 dv|US-CA|California|
+eastrift|TW-HUA|Hualien|
+echigoyuzawa|JP-15|Niigata Prefecture|
 edinburgh|GB-EDH|Edinburgh|Scotland
 eger|HU-EG|Eger|
 eilat|IL-D|Southern|
+ejina|CN-NM|Inner Mongolia|
 elcalafate|AR-Z|Santa Cruz|
 ella|LK-81|Badulla|
 elqui|CL-CO|Coquimbo|
 engadin|CH-GR|Grisons|
 ensenada|MX-BCN|Baja California|
 enshi|CN-HB|Hubei|
+erimo|JP-01|Hokkaidō|
 esperance|AU-WA|Western Australia|
 essaouira|MA-11|Marrakesh-Tensift-El Haouz|
 eswatini|SZ-MA|Manzini|
 etna|IT-CT|Catania|Sicily
 etosha|NA-ON|Oshana|
+everestbc|CN-XZ|Tibet|
 everglades|US-FL|Florida|
 evora|PT-07|Évora|
 fanjingshan|CN-GZ|Guizhou|
@@ -246,6 +292,7 @@ franconia|US-NH|New Hampshire|
 franzjosef|NZ-WTC|West Coast|
 fredericton|CA-NB|New Brunswick|
 freycinet|AU-TAS|Tasmania|
+fukui|JP-18|Fukui Prefecture|
 fukuoka|JP-40|Fukuoka Prefecture|
 fundy|CA-NB|New Brunswick|
 furano|JP-01|Hokkaidō|
@@ -255,6 +302,7 @@ galilee|IL-Z|Northern|
 galle|LK-31|Galle|
 galway|IE-G|Galway|
 gangneung|KR-42|Gangwon|
+ganzhou|CN-JX|Jiangxi|
 garda|IT-BS|Brescia|Lombardia
 gardengods|US-CO|Colorado|
 gardenroute|ZA-WC|Western Cape|
@@ -272,44 +320,64 @@ glacier|US-MT|Montana|
 glencoe|GB-HLD|Highland|Scotland
 goa|IN-GA|Goa|
 goldcoast|AU-QLD|Queensland|
+goto|JP-42|Nagasaki Prefecture|
 grampians|AU-VIC|Victoria|
 granada|ES-GR|Granada|Andalucía
 grandteton|US-WY|Wyoming|
 greatbasin|US-NV|Nevada|
 greatoceanroad|AU-VIC|Victoria|
 greatsanddunes|US-CO|Colorado|
+greenisland|TW-TTT|Taitung|
 grosmorne|CA-NL|Newfoundland and Labrador|
 grossglockner|AT-2|Carinthia|
 guadalajara|MX-JAL|Jalisco|
 guanajuato|MX-GUA|Guanajuato|
+guangwushan|CN-SC|Sichuan|
 guangzhou|CN-GD|Guangdong|
 guilin|CN-GX|Guangxi|
+guiyang|CN-GZ|Guizhou|
+gujo|JP-21|Gifu Prefecture|
 gulfislands|US-FL|Florida|
+guyuan|CN-NX|Ningxia|
 gwangju|KR-46|South Jeolla|
 gyeongju|KR-47|North Gyeongsang|
+hachimantai|JP-03|Iwate Prefecture|
+haenam|KR-46|South Jeolla|
 haifa|IL-HA|Haifa|
 haikou|CN-HI|Hainan|
+hailuogou|CN-SC|Sichuan|
 hakodate|JP-01|Hokkaidō|
+hakuba|JP-20|Nagano Prefecture|
 haleakala|US-HI|Hawaii|
 halifax|CA-NS|Nova Scotia|
 hallstatt|AT-4|Upper Austria|
+hamamatsu|JP-22|Shizuoka Prefecture|
 hamburg|DE-HH|Hamburg|
 hampi|IN-KA|Karnataka|
+hancheng|CN-SN|Shaanxi|
 hangzhou|CN-ZJ|Zhejiang|
 hanoi|VN-HN|Hanoi|
+hanzhong|CN-SN|Shaanxi|
 harbin|CN-HL|Heilongjiang|
 harpersferry|US-WV|West Virginia|
 hartford|US-CT|Connecticut|
 hawaiivolcanoes|US-HI|Hawaii|
 hb|US-AZ|Arizona|
 hcmc|VN-SG|Ho Chi Minh|
+hefei|CN-AH|Anhui|
 heidelberg|DE-BW|Baden-Württemberg|
 helena|US-MT|Montana|
 helsinki|FI-18|Uusimaa|
+hengdian|CN-ZJ|Zhejiang|
+hengshan|CN-HN|Hunan|
+hikone|JP-25|Shiga Prefecture|
 himeji|JP-28|Hyōgo Prefecture|
+hirado|JP-42|Nagasaki Prefecture|
 hiraizumi|JP-03|Iwate Prefecture|
 hirosaki|JP-02|Aomori Prefecture|
 hiroshima|JP-34|Hiroshima Prefecture|
+hiruzen|JP-33|Okayama Prefecture|
+hitoyoshi|JP-43|Kumamoto Prefecture|
 hobart|AU-TAS|Tasmania|
 hockinghills|US-OH|Ohio|
 hohhot|CN-NM|Inner Mongolia|
@@ -320,17 +388,21 @@ hoover|US-AZ|Arizona|
 hotsprings|US-AR|Arkansas|
 houston|US-TX|Texas|
 hsinchu|TW-HSZ|Hsinchu|
+huaian|CN-JS|Jiangsu|
 huangguoshu|CN-GZ|Guizhou|
 huangshan|CN-AH|Anhui|
+huangyao|CN-GX|Guangxi|
 huaraz|PE-ANC|Áncash|
 huashan|CN-SN|Shaanxi|
 hue|VN-26|Thừa Thiên Huế|
+huizhou|CN-GD|Guangdong|
 hukou|CN-SN|Shaanxi|
 hulunbuir|CN-NM|Inner Mongolia|
 humahuaca|AR-Y|Jujuy|
 huntervalley|AU-NSW|New South Wales|
 hvar|HR-17|Split-Dalmatia|
 iguazu|AR-N|Misiones|
+ikaho|JP-10|Gunma Prefecture|
 incheon|KR-28|Incheon|
 indianadunes|US-IN|Indiana|
 indianapolis|US-IN|Indiana|
@@ -341,6 +413,8 @@ iseshima|JP-24|Mie Prefecture|
 ishigaki|JP-47|Okinawa Prefecture|
 isleroyale|US-MI|Michigan|
 istanbul|TR-34|Istanbul|
+iwaki|JP-07|Fukushima Prefecture|
+iwamiginzan|JP-32|Shimane Prefecture|
 izumo|JP-32|Shimane Prefecture|
 izu|JP-22|Shizuoka Prefecture|
 jackson_ms|US-MS|Mississippi|
@@ -353,13 +427,22 @@ jeonju|KR-45|North Jeolla|
 jerseycity|US-NJ|New Jersey|
 jerusalem|IL-JM|Jerusalem|
 jervisbay|AU-NSW|New South Wales|
+jianglangshan|CN-ZJ|Zhejiang|
+jianmenguan|CN-SC|Sichuan|
+jianshui|CN-YN|Yunnan|
 jiayuguan|CN-GS|Gansu|
+jilincity|CN-JL|Jilin|
 jinan|CN-SD|Shandong|
+jinggangshan|CN-JX|Jiangxi|
+jingmaishan|CN-YN|Yunnan|
+jingpolake|CN-HL|Heilongjiang|
+jingzhou|CN-HB|Hubei|
 jirisan|KR-46|South Jeolla|
 jiufen|TW-TPQ|New Taipei|
 jiuhuashan|CN-AH|Anhui|
 jiuzhaigou|CN-SC|Sichuan|
 jodhpur|IN-RJ|Rajasthan|
+joetsu|JP-15|Niigata Prefecture|
 johannesburg|ZA-GT|Gauteng|
 jokulsarlon|IS-7|Austurland|
 jotunheimen|NO-05|Oppland|
@@ -378,19 +461,23 @@ kanazawa|JP-17|Ishikawa Prefecture|
 kanchanaburi|TH-71|Kanchanaburi|
 kandy|LK-21|Kandy|
 kangarooisland|AU-SA|South Australia|
+kangding|CN-SC|Sichuan|
 kansascity|US-MO|Missouri|
 kaohsiung|TW-KHH|Kaohsiung|
+karatsu|JP-41|Saga Prefecture|
 karijini|AU-WA|Western Australia|
 karuizawa|JP-20|Nagano Prefecture|
 kashgar|CN-XJ|Xinjiang|
 katherine|AU-NT|Northern Territory|
 kathmandu|NP-BA|Bagmati Zone|
 kauai|US-HI|Hawaii|
+kawagoe|JP-11|Saitama Prefecture|
 kejimkujik|CA-NS|Nova Scotia|
 kelowna|CA-BC|British Columbia|
 kenaifjords|US-AK|Alaska|
 kenting|TW-PIF|Pingtung|
 kerry|IE-KY|Kerry|
+kesennuma|JP-04|Miyagi Prefecture|
 keywest|US-FL|Florida|
 kgari|AU-QLD|Queensland|
 khaoyai|TH-26|Nakhon Nayok|
@@ -398,9 +485,15 @@ killarney|CA-ON|Ontario|
 kingscanyon|AU-NT|Northern Territory|
 kings|US-CA|California|
 kinmen|TW-KIN|Kinmen|
+kinosaki|JP-28|Hyōgo Prefecture|
+kiyosato|JP-19|Yamanashi Prefecture|
+kobe|JP-28|Hyōgo Prefecture|
 kochi_in|IN-KL|Kerala|
 kochi|JP-39|Kōchi Prefecture|
+kofu|JP-19|Yamanashi Prefecture|
 kohsamui|TH-84|Surat Thani|
+koktokay|CN-XJ|Xinjiang|
+komagane|JP-20|Nagano Prefecture|
 komodo|ID-NT|East Nusa Tenggara|
 kotakinabalu|MY-12|Sabah|
 kotor|ME-06|Cetinje|
@@ -413,8 +506,11 @@ ksamil|AL-12|Vlorë|
 kualalumpur|MY-14|Kuala Lumpur|
 kuching|MY-13|Sarawak|
 kumamoto|JP-43|Kumamoto Prefecture|
+kunisaki|JP-44|Ōita Prefecture|
 kunming|CN-YN|Yunnan|
 kununurra|AU-WA|Western Australia|
+kuqa|CN-XJ|Xinjiang|
+kure|JP-34|Hiroshima Prefecture|
 kusatsu|JP-10|Gunma Prefecture|
 kutnahora|CZ-ST|Central Bohemian|
 kyoto|JP-26|Kyōto Prefecture|
@@ -422,7 +518,12 @@ lahemaa|EE-59|Lääne-Viru|
 lakedistrict|GB-CMA|Cumbria|England
 laketoba|ID-SU|North Sumatra|
 langkawi|MY-02|Kedah|
+langshan|CN-HN|Hunan|
+langzhong|CN-SC|Sichuan|
+lanyu|TW-TTT|Taitung|
 lanzhou|CN-GS|Gansu|
+laojunshan|CN-HA|Henan|
+laoniuwan|CN-SX|Shanxi|
 lapaz_bo|BO-L|La Paz|
 lapaz|MX-BCS|Baja California Sur|
 lassen|US-CA|California|
@@ -433,17 +534,21 @@ leh|IN-LA|Ladakh|
 leshan|CN-SC|Sichuan|
 letchworth|US-NY|New York|
 lhasa|CN-XZ|Tibet|
+lianyungang|CN-JS|Jiangsu|
 libo|CN-GZ|Guizhou|
 lima|PE-LIM|Lima|
 lisbon|PT-11|Lisbon|
+lishui|CN-ZJ|Zhejiang|
 litchfield|AU-NT|Northern Territory|
 liuqiu|TW-PIF|Pingtung|
+liuzhou|CN-GX|Guangxi|
 livingstone|ZM-07|Southern|
 ljubljana|SI-061|Ljubljana|
 lofoten|NO-18|Nordland|
 loire|FR-41|Loir-et-Cher|Centre-Val de Loire
 lombok|ID-NB|West Nusa Tenggara|
 london|GB-WSM|Westminster|England
+longhushan|CN-JX|Jiangxi|
 loscabos|MX-BCS|Baja California Sur|
 louisville|US-KY|Kentucky|
 luangprabang|LA-LP|Luang Prabang|
@@ -452,6 +557,7 @@ lucerne|CH-LU|Lucerne|
 lugano|CH-TI|Ticino|
 luguhu|CN-YN|Yunnan|
 lukang|TW-CHA|Changhua|
+luoping|CN-YN|Yunnan|
 luoyang|CN-HA|Henan|
 lushan|CN-JX|Jiangxi|
 luxembourg|LU-L|Luxembourg|
@@ -471,16 +577,19 @@ mallorca|ES-PM|Balearic Islands|Islas Baleares
 mammothcave|US-KY|Kentucky|
 manali|IN-HP|Himachal Pradesh|
 manila|PH-MNL|Metro Manila|
+maolin|TW-KHH|Kaohsiung|
 margaretriver|AU-WA|Western Australia|
 marrakech|MA-11|Marrakesh-Tensift-El Haouz|
 marseille|FR-13|Bouches-du-Rhône|Provence-Alpes-Côte-d'Azur
 matera|IT-MT|Matera|Basilicata
 matsumoto|JP-20|Nagano Prefecture|
 matsuyama|JP-38|Ehime Prefecture|
+matsu|TW-LIE|Lienchiang|
 maui|US-HI|Hawaii|
 mauricie|CA-QC|Quebec|
 mauritius|MU-PL|Port Louis|
 medellin|CO-ANT|Antioquia|
+meili|CN-YN|Yunnan|
 mekong|VN-73|Hậu Giang|
 melbourne|AU-VIC|Victoria|
 mendoza|AR-M|Mendoza|
@@ -494,8 +603,15 @@ milan|IT-MI|Milan|Lombardia
 milfordsound|NZ-STL|Southland|
 milwaukee|US-WI|Wisconsin|
 minneapolis|US-MN|Minnesota|
+mito|JP-08|Ibaraki Prefecture|
 mitzperamon|IL-D|Southern|
+miyakojima|JP-47|Okinawa Prefecture|
+miyama|JP-26|Kyōto Prefecture|
 miyazaki|JP-45|Miyazaki Prefecture|
+moganshan|CN-ZJ|Zhejiang|
+mohe|CN-HL|Heilongjiang|
+mokpo|KR-46|South Jeolla|
+monbetsu|JP-01|Hokkaidō|
 monterey|US-CA|California|
 monterrey|MX-NLE|Nuevo León|
 montevideo|UY-MO|Montevideo|
@@ -505,13 +621,16 @@ montreal|CA-QC|Quebec|
 montstmichel|FR-50|Manche|Normandie
 monttremblant|CA-QC|Quebec|
 moorea|PF-X01~|Windward Islands|
+morioka|JP-03|Iwate Prefecture|
 mostar|BA-BIH|Herzegovina-Neretva Canton|
 mtcook|NZ-CAN|Canterbury|
 mtfuji|JP-19|Yamanashi Prefecture|
 multnomah|US-OR|Oregon|
 mumbai|IN-MH|Maharashtra|
+mungyeong|KR-47|North Gyeongsang|
 munich|DE-BY|Bavaria|
 munnar|IN-KL|Kerala|
+muroto|JP-39|Kōchi Prefecture|
 mv|US-AZ|Arizona|
 myvatn|IS-6|Northeastern|
 nadi|FJ-W|Western|
@@ -520,52 +639,70 @@ nagano|JP-20|Nagano Prefecture|
 nagasaki|JP-42|Nagasaki Prefecture|
 nagoya|JP-23|Aichi Prefecture|
 nambung|AU-WA|Western Australia|
+namhae|KR-48|South Gyeongsang|
+namtso|CN-XZ|Tibet|
 nanchang|CN-JX|Jiangxi|
 nanjing|CN-JS|Jiangsu|
+nanning|CN-GX|Guangxi|
+nanyang|CN-HA|Henan|
 napa|US-CA|California|
 napier|NZ-HKB|Hawke's Bay|
 naples|IT-NA|Naples|Campania
+narati|CN-XJ|Xinjiang|
 nara|JP-29|Nara Prefecture|
+narita|JP-12|Chiba Prefecture|
 nashville|US-TN|Tennessee|
+nasu|JP-09|Tochigi Prefecture|
 nazca|PE-ICA|Ica|
 neuschwanstein|DE-BY|Bavaria|
 neworleans|US-LA|Louisiana|
 newrivergorge|US-WV|West Virginia|
 niagara_ca|CA-ON|Ontario|
 nice|FR-06|Alpes-Maritimes|Provence-Alpes-Côte-d'Azur
+niigata|JP-15|Niigata Prefecture|
 nikko|JP-09|Tochigi Prefecture|
 ningaloo|AU-WA|Western Australia|
 ningbo|CN-ZJ|Zhejiang|
 ninhbinh|VN-18|Ninh Bình|
+niseko|JP-01|Hokkaidō|
 noosa|AU-QLD|Queensland|
 normandy|FR-76|Seine-Maritime|Normandie
 northcascades|US-WA|Washington|
 noumea|NC-X02~|South|
+nozawa|JP-20|Nagano Prefecture|
 nukualofa|TO-04|Tongatapu|
 nuremberg|DE-BY|Bavaria|
 nyc|US-NY|New York|
+nyingchi|CN-XZ|Tibet|
 oaxaca|MX-OAX|Oaxaca|
+obihiro|JP-01|Hokkaidō|
+oga|JP-05|Akita Prefecture|
 ohrid|MK-58|Ohrid|
 okavango|BW-NW|North-West|
 okayama|JP-33|Okayama Prefecture|
 okc|US-OK|Oklahoma|
 okefenokee|US-GA|Georgia|
 okinawa|JP-47|Okinawa Prefecture|
+oki|JP-32|Shimane Prefecture|
 olympic|US-WA|Washington|
 omaha|US-NE|Nebraska|
 onomichi|JP-34|Hiroshima Prefecture|
+ordos|CN-NM|Inner Mongolia|
 orlando|US-FL|Florida|
 osaka|JP-27|Ōsaka Prefecture|
 oslo|NO-03|Oslo|
+osorezan|JP-02|Aomori Prefecture|
 otaru|JP-01|Hokkaidō|
 ottawa|CA-ON|Ontario|
 ouropreto|BR-MG|Minas Gerais|
 outerbanks|US-NC|North Carolina|
+oze|JP-10|Gunma Prefecture|
 pai|TH-58|Mae Hong Son|
 paju|KR-41|Gyeonggi|
 palawan|PH-PLW|Palawan|
 palermo|IT-PA|Palermo|Sicily
 palmsprings|US-CA|California|
+panjin|CN-LN|Liaoning|
 panorama|ZA-MP|Mpumalanga|
 paphos|CY-05|Paphos|
 paracas|PE-ICA|Ica|
@@ -588,6 +725,8 @@ phuket|TH-83|Phuket|
 phx|US-AZ|Arizona|
 picosdeeuropa|ES-O|Asturias|Asturias
 picturedrocks|US-MI|Michigan|
+pingliang|CN-GS|Gansu|
+pingtan|CN-FJ|Fujian|
 pingyao|CN-SX|Shanxi|
 pinnacles|US-CA|California|
 piran|SI-090|Piran|
@@ -663,8 +802,13 @@ puertovaras|CL-LL|Los Lagos|
 punakaiki|NZ-WTC|West Coast|
 puno|PE-PUN|Puno|
 purnululu|AU-WA|Western Australia|
+puzhehei|CN-YN|Yunnan|
+pyeongchang|KR-42|Gangwon|
+qiandaohu|CN-ZJ|Zhejiang|
+qikou|CN-SX|Shanxi|
 qingdao|CN-SD|Shandong|
 qinghailake|CN-QH|Qinghai|
+qiqihar|CN-HL|Heilongjiang|
 quanzhou|CN-FJ|Fujian|
 quebec_city|CA-QC|Quebec|
 queenstown|NZ-OTA|Otago|
@@ -685,6 +829,7 @@ riga|LV-RIX|Riga|
 rila|BG-10|Kyustendil|
 rio|BR-RJ|Rio de Janeiro|
 rishikesh|IN-UT|Uttarakhand|
+rishiri|JP-01|Hokkaidō|
 rmnp|US-CO|Colorado|
 rome|IT-RM|Rome|Lazio
 ronda|ES-MA|Málaga|Andalucía
@@ -694,13 +839,19 @@ rotterdam|NL-ZH|South Holland|
 rovaniemi|FI-10|Lapland|
 rovinj|HR-18|Istria|
 rrc|US-NV|Nevada|
+ruoergai|CN-SC|Sichuan|
 sacredvalley|PE-CUS|Cusco Departament|
+sado|JP-15|Niigata Prefecture|
 saguaro|US-AZ|Arizona|
+saihanba|CN-HE|Hebei|
 salento|CO-QUI|Quindío|
 salta|AR-A|Salta|
 salzburg|AT-5|Salzburg|
+samcheok|KR-42|Gangwon|
+sanjiang|CN-GX|Guangxi|
 sanmiguel|MX-GUA|Guanajuato|
 sanqingshan|CN-JX|Jiangxi|
+sanriku|JP-03|Iwate Prefecture|
 sansebastian|ES-SS|Gipuzkoa|País Vasco
 santafe|US-NM|New Mexico|
 santiago_es|ES-C|A Coruña|Galicia
@@ -711,6 +862,7 @@ sapa|VN-02|Lào Cai|
 sapporo|JP-01|Hokkaidō|
 sarajevo|BA-BIH|Sarajevo Canton|
 sardinia|IT-OT|Olbia-Tempio|Sardegna
+sasebo|JP-42|Nagasaki Prefecture|
 saskatoon|CA-SK|Saskatchewan|
 savannah|US-GA|Georgia|
 sayram|CN-XJ|Xinjiang|
@@ -729,14 +881,21 @@ shanghai|CN-SH|Shanghai|
 shangrila|CN-YN|Yunnan|
 shanhaiguan|CN-HE|Hebei|
 shaoxing|CN-ZJ|Zhejiang|
+shapotou|CN-NX|Ningxia|
 sharkbay|AU-WA|Western Australia|
 shenandoah|US-VA|Virginia|
 shennongjia|CN-HB|Hubei|
 shenyang|CN-LN|Liaoning|
 shenzhen|CN-GD|Guangdong|
+shigatse|CN-XZ|Tibet|
+shijiazhuang|CN-HE|Hebei|
+shimanto|JP-39|Kōchi Prefecture|
 shirahama|JP-30|Wakayama Prefecture|
 shiretoko|JP-01|Hokkaidō|
+shizuoka|JP-22|Shizuoka Prefecture|
+shodoshima|JP-37|Kagawa Prefecture|
 shoshone|US-ID|Idaho|
+shunan|CN-SC|Sichuan|
 sibiu|RO-SB|Sibiu|
 siemreap|KH-17|Siem Reap|
 sighisoara|RO-MS|Mureș|
@@ -755,6 +914,7 @@ sofia|BG-22|Sofia|
 sokcho|KR-42|Gangwon|
 songshan|CN-HA|Henan|
 sossusvlei|NA-HA|Hardap|
+sounkyo|JP-01|Hokkaidō|
 split|HR-17|Split-Dalmatia|
 starvedrock|US-IL|Illinois|
 stellenbosch|ZA-WC|Western Cape|
@@ -768,37 +928,46 @@ sukhothai|TH-64|Sukhothai|
 suncheon|KR-46|South Jeolla|
 sunmoonlake|TW-NAN|Nantou|
 suva|FJ-C|Central|
+suwa|JP-20|Nagano Prefecture|
 suwon|KR-41|Gyeonggi|
 suzhou|CN-JS|Jiangsu|
 swakopmund|NA-ER|Erongo|
 sydney|AU-NSW|New South Wales|
+taean|KR-44|South Chungcheong|
 tahiti|PF-X01~|Windward Islands|
 tahoe|US-CA|California|
 taichung|TW-TXG|Taichung City|
 tainan|TW-TNN|Tainan|
+taining|CN-FJ|Fujian|
 taipei|TW-TPE|Taipei|
 taishan|CN-SD|Shandong|
 taitung|TW-TTT|Taitung|
+taiyuan|CN-SX|Shanxi|
 takamatsu|JP-37|Kagawa Prefecture|
 takayama|JP-21|Gifu Prefecture|
 tallinn|EE-37|Harju|
 tallulah|US-GA|Georgia|
+tanegashima|JP-46|Kagoshima Prefecture|
 tanna|VU-TAE|Tafea|
 taranaki|NZ-TKI|Taranaki|
 tarangire|TZ-26|Manyara|
 taroko|TW-HUA|Hualien|
 tateyama|JP-16|Toyama Prefecture|
 tatras|SK-PV|Prešov|
+taxkorgan|CN-XJ|Xinjiang|
 teanau|NZ-STL|Southland|
 tekapo|NZ-CAN|Canterbury|
 telaviv|IL-TA|Tel Aviv|
 tenerife|ES-TF|Santa Cruz de Tenerife|Canary Is.
+tengchong|CN-YN|Yunnan|
 teotihuacan|MX-MEX|State of Mexico|
 ternopil|UA-61|Ternopil|
 theodoreroosevelt|US-ND|North Dakota|
 thessaloniki|GR-B|Centre Macedonia|
 thousandislands|CA-ON|Ontario|
 tianjin|CN-TJ|Tianjin|
+tiantangzhai|CN-AH|Anhui|
+tianzhushan|CN-AH|Anhui|
 tijuana|MX-BCN|Baja California|
 tofino|CA-BC|British Columbia|
 tokushima|JP-36|Tokushima Prefecture|
@@ -806,6 +975,7 @@ tokyo|JP-13|Tokyo|
 toledo|ES-TO|Toledo|Castilla-La Mancha
 tongariro|NZ-MWT|Manawatū-Whanganui|
 tongyeong|KR-48|South Gyeongsang|
+tono|JP-03|Iwate Prefecture|
 toronto|CA-ON|Ontario|
 tottori|JP-31|Tottori Prefecture|
 towada|JP-05|Akita Prefecture|
@@ -815,7 +985,11 @@ transfagarasan|RO-SB|Sibiu|
 transylvania|RO-BV|Brașov|
 tromso|NO-19|Troms|
 trondheim|NO-16|Sør-Trøndelag|
+tsuruga|JP-18|Fukui Prefecture|
+tsushima|JP-42|Nagasaki Prefecture|
+tsuwano|JP-32|Shimane Prefecture|
 tucson|US-AZ|Arizona|
+tulou|CN-FJ|Fujian|
 tulum|MX-ROO|Quintana Roo|
 turpan|CN-XJ|Xinjiang|
 u_1035745|GB-CRF|Cardiff|Wales
@@ -1090,9 +1264,12 @@ u_967165|GB-YOR|York|England
 u_969850|US-NY|New York|
 u_992830|US-CA|California|
 udaipur|IN-RJ|Rajasthan|
+ulleungdo|KR-47|North Gyeongsang|
+ulsan|KR-31|Ulsan|
 uluru|AU-NT|Northern Territory|
 urumqi|CN-XJ|Xinjiang|
 ushuaia|AR-V|Tierra del Fuego|
+uwajima|JP-38|Ehime Prefecture|
 uyuni|BO-P|Potosí|
 uzhhorod|UA-21|Zakarpattia|
 valdorcia|IT-SI|Siena|Toscana
@@ -1116,9 +1293,12 @@ vof|US-NV|Nevada|
 voyageurs|US-MN|Minnesota|
 wachau|AT-3|Lower Austria|
 waitomo|NZ-WKO|Waikato|
+wakkanai|JP-01|Hokkaidō|
+wanning|CN-HI|Hainan|
 warsaw|PL-MZ|Masovian Voivodeship|
 waterton|CA-AB|Alberta|
 watkinsglen|US-NY|New York|
+weifang|CN-SD|Shandong|
 wellington|NZ-WGN|Wellington|
 whistler|CA-BC|British Columbia|
 whitesands|US-NM|New Mexico|
@@ -1129,24 +1309,48 @@ windcave|US-SD|South Dakota|
 windhoek|NA-KH|Khomas|
 winnipeg|CA-MB|Manitoba|
 wroclaw|PL-DS|Lower Silesian Voivodeship|
+wudalianchi|CN-HL|Heilongjiang|
 wudangshan|CN-HB|Hubei|
+wugongshan|CN-JX|Jiangxi|
 wuhan|CN-HB|Hubei|
+wulingfarm|TW-TXG|Taichung City|
+wulong|CN-CQ|Chongqing|
+wushan|CN-CQ|Chongqing|
 wutaishan|CN-SX|Shanxi|
+wutai|TW-PIF|Pingtung|
 wuxi|CN-JS|Jiangsu|
 wuyishan|CN-FJ|Fujian|
 wuyuan|CN-JX|Jiangxi|
+wuzhishan|CN-HI|Hainan|
+xiahe|CN-GS|Gansu|
 xiamen|CN-FJ|Fujian|
+xiangyang|CN-HB|Hubei|
+xianju|CN-ZJ|Zhejiang|
 xian|CN-SN|Shaanxi|
+xiapu|CN-FJ|Fujian|
+xichang|CN-SC|Sichuan|
 xijiang|CN-GZ|Guizhou|
+xilinhot|CN-NM|Inner Mongolia|
+xining|CN-QH|Qinghai|
+xinyang|CN-HA|Henan|
 xishuangbanna|CN-YN|Yunnan|
+xitang|CN-ZJ|Zhejiang|
+xuexiang|CN-HL|Heilongjiang|
+xuzhou|CN-JS|Jiangsu|
 yakushima|JP-46|Kagoshima Prefecture|
 yala|LK-33|Hambantota|
 yamaguchi|JP-35|Yamaguchi Prefecture|
+yanan|CN-SN|Shaanxi|
+yancheng|CN-JS|Jiangsu|
+yandangshan|CN-ZJ|Zhejiang|
+yangjiang|CN-GD|Guangdong|
 yangmingshan|TW-TPE|Taipei|
 yangzhou|CN-JS|Jiangsu|
+yanmenguan|CN-SX|Shanxi|
 yantai|CN-SD|Shandong|
 yaremche|UA-26|Ivano-Frankivsk|
 yellowstone|US-WY|Wyoming|
+yeongju|KR-47|North Gyeongsang|
 yichang|CN-HB|Hubei|
 yilan|TW-ILA|Yilan|
 yinchuan|CN-NX|Ningxia|
@@ -1155,16 +1359,31 @@ yoho|CA-BC|British Columbia|
 yokohama|JP-14|Kanagawa Prefecture|
 york|GB-YOR|York|England
 yose|US-CA|California|
+yuanyang|CN-YN|Yunnan|
+yueyang|CN-HN|Hunan|
+yulincity|CN-SN|Shaanxi|
 yunnan|CN-YN|Yunnan|
 yuntaishan|CN-HA|Henan|
+yushan|TW-NAN|Nantou|
 zadar|HR-13|Zadar|
 zagori|GR-D|Epirus|
 zagreb|HR-21|Zagreb|
 zakopane|PL-MA|Lesser Poland Voivodeship|
+zamami|JP-47|Okinawa Prefecture|
 zanzibar|TZ-15|Mjini Magharibi|
 zermatt|CH-VS|Valais|
+zhagana|CN-GS|Gansu|
 zhangjiajie|CN-HN|Hunan|
+zhangjiakou|CN-HE|Hebei|
 zhangye|CN-GS|Gansu|
+zhanjiang|CN-GD|Guangdong|
+zhaoqing|CN-GD|Guangdong|
+zhaoxing|CN-GZ|Guizhou|
 zhengzhou|CN-HA|Henan|
+zhijin|CN-GZ|Guizhou|
+zhuhai|CN-GD|Guangdong|
+zigong|CN-SC|Sichuan|
 zion|US-UT|Utah|
+ziquejie|CN-HN|Hunan|
+zunyi|CN-GZ|Guizhou|
 zurich|CH-ZH|Zürich|

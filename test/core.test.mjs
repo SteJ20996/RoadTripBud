@@ -1,20 +1,29 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { addStops, addAreas, addCampuses, addPorts, addSights } from '../tools/add_stops.mjs';
+import { addStops, addAreas, addCampuses, addPorts, addRoads, addSights, markMedia } from '../tools/add_stops.mjs';
 import { readTickets } from '../tools/costs.mjs';
+import { setZooms, setSightZooms, pixelsApart, gap, FIRST, SMALL_FROM, LAST, APART, CLOSE, WELL_KNOWN } from '../tools/zoom_from.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const EAST = JSON.parse(read('data/east_parks.json'));
 const WORLD = JSON.parse(read('data/world_stops.json'));
 const MORE = JSON.parse(read('data/more_stops.json'));
-const D = addStops(addStops(addStops(JSON.parse(read('data/sjrt01_full_geo_data.json')), EAST), WORLD), MORE);
+const ASIA = JSON.parse(read('data/asia_stops.json'));
+const D = [EAST, WORLD, MORE, ASIA].reduce(addStops, JSON.parse(read('data/sjrt01_full_geo_data.json')));
 D.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 D.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
+addRoads(D, JSON.parse(read('data/east_roads.json')));
 const DRIVING = JSON.parse(read('data/driving.json'));
 D.PASSES = JSON.parse(read('data/passes.json'));
 D.COSTS = JSON.parse(read('data/costs.json'));
 D.COSTS.tickets = readTickets(read('data/tickets.txt'));
+// both files of sights as one, the later one after the earlier
+const SEE = JSON.parse(read('data/city_sights.json')), SEE_ASIA = JSON.parse(read('data/asia_sights.json'));
+const FIRST_SIGHTS = structuredClone(SEE.cities);
+for (const [id, list] of Object.entries(SEE_ASIA.cities)) SEE.cities[id] = [...(SEE.cities[id] || []), ...list];
 const createCore = new Function(read('src/core.js') + ';return createCore')(), core = createCore(D);
+const FAME = Object.fromEntries(read('data/fame.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')).map(([id, , n]) => [id, +n]));
+setZooms(D, FAME);
 const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LICENCE_NOTES, LANG_COL }')();
 const P = Object.values(D.POIS);
 
@@ -28,7 +37,7 @@ test('nothing from the catalogue is missing', () => {
   const presets = JSON.parse(read('data/sjrt01_full_geo_data.json')).REGION_PRESETS.map(r => r.id);
   assert.equal(presets.length, 33);
   assert.deepEqual(D.REGION_PRESETS.map(r => r.id).filter(id => presets.includes(id)), presets);
-  assert.equal(D.REGION_PRESETS.length, 33 + MORE.presets.length);
+  assert.equal(D.REGION_PRESETS.length, 33 + MORE.presets.length + ASIA.presets.length);
   assert.equal(Object.keys(D.HWY_CORRIDORS).length, 186);
   for (const k of Object.keys(D.HWY_CORRIDORS)) assert.ok(k.split('|').every(id => D.POIS[id]), k);
   for (const id of Object.keys(D.CITY_MICRO)) assert.ok(D.POIS[id], id);
@@ -53,7 +62,7 @@ test('stops added later say where they come from and that their safety score is 
 
 test('stops added in Europe, East Asia and Oceania are complete, sourced and apart from each other', () => {
   const added = P.filter(p => WORLD.stops[p.id]), stays = JSON.parse(read('data/stays.json')).stops;
-  assert.equal(P.filter(p => p.estimated).length, added.length + Object.keys(EAST.stops).length + Object.keys(MORE.stops).length);
+  assert.equal(P.filter(p => p.estimated).length, [EAST, WORLD, MORE, ASIA].reduce((n, f) => n + Object.keys(f.stops).length, 0));
   // Ukraine and Israel stay out of the overviews
   const by = Object.fromEntries(['EU', 'EA', 'OC'].map(g => [g, P.filter(p => core.continentOf(p) === g && p.state !== 'EU-UA').length]));
   assert.ok(by.EU >= 120 && by.EA >= 180 && by.OC >= 50, JSON.stringify(by));
@@ -120,6 +129,100 @@ test('the third batch is complete and sourced, its safety no higher than its cou
   for (const [id, states] of Object.entries(MORE.overviews)) for (const st of states) assert.ok(of(id).some(x => D.POIS[x].state === st), `${id} ${st}`);
 });
 
+test('the East Asia batch fills the gaps, is complete and sourced, and its small stops never push a better-known one out of a trip', () => {
+  const added = P.filter(p => ASIA.stops[p.id]), stays = JSON.parse(read('data/stays.json')).stops, scored = P.filter(p => !p.estimated);
+  const count = Object.fromEntries(['EA-CN', 'EA-JP', 'EA-KR', 'EA-TW'].map(s => [s, P.filter(p => p.state === s).length]));
+  assert.ok(count['EA-CN'] >= 200 && count['EA-JP'] >= 120 && count['EA-KR'] >= 34 && count['EA-TW'] >= 28, JSON.stringify(count));
+  assert.ok(ASIA.capByCountry && /^\d{4}-\d\d-\d\d$/.test(ASIA.checked));
+  const script = { 'EA-CN': /\p{Script=Han}/u, 'EA-JP': /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, 'EA-KR': /\p{Script=Hangul}/u, 'EA-TW': /\p{Script=Han}/u };
+  for (const p of added) {
+    assert.ok(script[p.state] && ['city', 'park'].includes(p.type), p.id);
+    for (const k of ['name', 'summary', 'hours', 'cutoff', 'reserve']) assert.ok(p[k]?.length > 1, `${p.id} ${k}`);
+    assert.match(p.name, /^[^A-Za-z]*\p{Script=Han}\S* .*\p{Script=Latin}/u, p.id);
+    if (p.local) assert.match(p.local, script[p.state], p.id);
+    assert.match(p.resUrl, /^https?:/, p.id);
+    for (const l of ['ko', 'ja', 'fr', 'es']) assert.ok(p.i18n[l], `${p.id} ${l}`);
+    assert.ok(p.truth.badge && p.truth.fact, p.id);
+    assert.ok(p.sources.length >= 2 && p.sources.every(s => s.title && /^https?:/.test(s.url)), p.id);
+    assert.ok(SEE.cities[p.id]?.length >= 5, `${p.id} has ${SEE.cities[p.id]?.length || 0} sights`);
+    assert.ok(stays[p.id]?.min > 0, p.id);
+    for (const q of P) if (q !== p) assert.ok(core.straightMiles(p, q) > 4, `${p.id} sits on ${q.id}`);
+    const same = scored.filter(q => q.type === p.type && core.countryOf(q) === core.countryOf(p));
+    assert.ok(p.safety <= Math.min(...same.map(q => q.safety)), `${p.id} ${p.safety}`);
+  }
+  // whoever plans a trip gets the stops they got without the small places, and small places only besides
+  const big = structuredClone(D);
+  for (const p of added) if (p.minor) delete big.POIS[p.id];
+  const before = createCore(big), ask = { idealHours: 5, limitHours: 8, originPlay: true, safetyWeight: 75, mixPct: 50 };
+  let more = 0;
+  for (const [origin, days, radius, end] of [['tokyo', 5, 250], ['kyoto', 4, 150], ['fukuoka', 6, 200], ['shanghai', 5, 250], ['chengdu', 7, 300], ['seoul', 5, 200], ['taipei', 6, 250], ['beijing', 12, 200, 'guangzhou'], ['chengdu', 14, 200, 'lhasa']]) {
+    const [was, now] = [before, core].map(c => c.planTrip({ ...ask, origin, days, radius, ...(end && { end }) }).stops);
+    for (const id of was) assert.ok(now.includes(id), `${origin} ${days} days: ${id} is gone`);
+    assert.ok(now.every(id => was.includes(id) || D.POIS[id].minor), `${origin} ${days} days: ${now}`);
+    more += now.length - was.length;
+  }
+  assert.ok(more >= 5, `only ${more} small places joined`);
+  assert.ok(P.every(p => p.type === 'port' || !core.nearbyIds(p.id).some(id => D.POIS[id].minor)), 'nor does a new start begin with one');
+  // the regional trips stay in their region and need no ferry or flight
+  for (const r of ASIA.presets) {
+    assert.ok(r.ids.length >= 7 && r.ids[0] === r.origin && new Set(r.ids).size === r.ids.length, r.id);
+    for (const id of r.ids) assert.ok(D.POIS[id].state === D.POIS[r.origin].state && core.seaLegType(r.origin, id) === null, `${r.id} ${id}`);
+  }
+});
+
+test('sights added later go on counting, so a saved trip still names the ones it had', () => {
+  const data = structuredClone(D);
+  addSights(data, { checked: '-', cities: FIRST_SIGHTS });
+  const first = structuredClone(data.CITY_ATTRACTIONS);
+  addSights(data, SEE_ASIA);
+  for (const [id, list] of Object.entries(first)) assert.deepEqual(data.CITY_ATTRACTIONS[id].slice(0, list.length), list, id);
+  const ids = Object.values(data.CITY_ATTRACTIONS).flat().map(a => a.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('zoomed out, the map leaves out the stops that would crowd others, and the small ones until zoom 7', () => {
+  const later = P.filter(p => p.estimated), rows = read('data/fame.txt').split('\n').filter(l => l && l[0] !== '#');
+  assert.equal(rows.length, later.length);
+  for (const r of rows) assert.match(r, /^[a-z0-9_]+\|Q\d+\|[1-9]\d*$/);
+  assert.ok(P.every(p => p.estimated ? p.zoom >= FIRST && p.zoom <= LAST : p.zoom === undefined), 'the original catalogue is always there');
+  assert.ok(P.filter(p => p.minor).every(p => p.zoom >= SMALL_FROM));
+  const shown = z => P.filter(p => !(p.zoom > z)), known = p => FAME[p.id] || 0;
+  for (let z = FIRST; z < LAST; z++) {
+    const now = shown(z);
+    for (const p of now) if (p.zoom) for (const q of now) if (q !== p) assert.ok(pixelsApart(p, q, z) >= gap(Math.max(known(p), known(q))), `${p.id} crowds ${q.id} at zoom ${z}`);
+    // whatever is left out has a reason: it is small, or it would crowd one that is shown or that comes before it
+    const first = (q, p) => !q.estimated || !!q.minor < !!p.minor || !!q.minor === !!p.minor && known(q) >= known(p);
+    for (const p of later) if (p.zoom > z && !(p.minor && z < SMALL_FROM)) assert.ok(P.some(q => q !== p && pixelsApart(p, q, z) < gap(known(p)) && (!(q.zoom > z) || first(q, p))), `${p.id} could be shown at zoom ${z}`);
+  }
+  assert.equal(shown(LAST).length, P.length);
+  // of two stops that would crowd each other the better known comes first, even while it waits itself
+  const stop = (id, lat, lon, more) => ({ id, type: 'city', estimated: true, lat, lon, ...more }), zooms = (stops, fame) => { const POIS = structuredClone(stops); setZooms({ POIS }, fame); return POIS.map(p => p.zoom); };
+  const paris = stop('a', 48.86, 2.34), near = stop('b', 48.7, 2.5), small = stop('c', 10, 2.5, { minor: true });
+  assert.deepEqual(zooms([near, paris, small], { a: 300, b: 20, c: 500 }), [zooms([near, paris], { a: 300, b: 20 })[0], FIRST, SMALL_FROM]);
+  assert.ok(zooms([near, paris], { a: 300, b: 20 })[0] > 5);
+  assert.ok(D.POIS.kaohsiung.zoom < D.POIS.liuqiu.zoom, 'the island off Kaohsiung does not take its place');
+  const beside = pages => zooms([D.POIS.tainan, { ...D.POIS.kaohsiung, zoom: undefined }], { kaohsiung: pages })[1];
+  assert.ok(beside(WELL_KNOWN) < beside(WELL_KNOWN - 1) && CLOSE < APART, 'a well-known place needs less room');
+  // across the date line two stops are near each other as well
+  assert.ok(pixelsApart({ lat: -17, lon: 179.9 }, { lat: -17, lon: -179.9 }, 4) < 3);
+  assert.throws(() => zooms([paris], {}), /no line for a/);
+});
+
+test('from zoom 7 on, sights fill the gaps between the stops without touching one', () => {
+  const data = structuredClone(D);
+  addSights(data, SEE);
+  addPorts(Object.assign(data, { ZONES: {} }), CRUISE, JSON.parse(read('data/port_roads.json')), CALLS);
+  setSightZooms(data);
+  const all = Object.values(data.CITY_ATTRACTIONS).flat(), early = all.filter(a => a.zoom), dots = Object.values(data.POIS);
+  assert.ok(early.length > 1500 && early.every(a => a.zoom >= SMALL_FROM && a.zoom <= LAST) && early.length < all.length, `${early.length} of ${all.length}`);
+  for (const a of early) for (const p of dots) if (Math.abs(p.lat - a.lat) < 1) assert.ok(pixelsApart(a, p, a.zoom) >= APART, `${a.name} crowds ${p.id}`);
+  for (const [i, a] of early.entries()) for (const b of early.slice(i + 1)) if (Math.abs(b.lat - a.lat) < 1) assert.ok(pixelsApart(a, b, Math.max(a.zoom, b.zoom)) >= APART, `${a.name} crowds ${b.name}`);
+  // every region has some
+  const group = {};
+  for (const [id, list] of Object.entries(data.CITY_ATTRACTIONS)) for (const a of list) if (a.zoom) group[core.continentOf(D.POIS[id])] = (group[core.continentOf(D.POIS[id])] || 0) + 1;
+  for (const g of ['NA', 'EU', 'EA', 'OC', 'SEA', 'MEA', 'SA']) assert.ok(group[g] >= 40, `${g} ${group[g]}`);
+});
+
 test('the largest countries are split into regions, each with a name in every language', () => {
   const data = structuredClone(D);
   addCampuses(data, UNI);
@@ -127,8 +230,8 @@ test('the largest countries are split into regions, each with a name in every la
   const all = Object.values(data.POIS), list = all.filter(p => p.type !== 'campus'), count = f => list.reduce((m, p) => (m[f(p)] = (m[f(p)] || 0) + 1, m), {});
   for (const [code, n] of Object.entries(count(p => p.area || p.state))) assert.ok(n <= 24, `${code} lists ${n}`);
   for (const [code, { names: l }] of Object.entries(names)) assert.ok(l.length === 7 && l.every(x => x.length > 1), code);
-  assert.deepEqual([...new Set(all.filter(p => p.area).map(p => p.state))].sort(), ['EA-CN', 'EA-JP', 'OC-AU', 'OC-NZ']);
-  assert.ok(all.every(p => p.area || !['EA-CN', 'EA-JP', 'OC-AU', 'OC-NZ'].includes(p.state)));
+  assert.deepEqual([...new Set(all.filter(p => p.area).map(p => p.state))].sort(), ['EA-CN', 'EA-JP', 'EA-KR', 'EA-TW', 'OC-AU', 'OC-NZ']);
+  assert.ok(all.every(p => p.area || !['EA-CN', 'EA-JP', 'EA-KR', 'EA-TW', 'OC-AU', 'OC-NZ'].includes(p.state)));
   const split = createCore(data);
   assert.equal(split.poisInStates(['EA-JP']).length, count(p => p.state)['EA-JP']);
   assert.ok(split.poisInStates(['EA-JP-H']).every(p => p.state === 'EA-JP' && p.lat > 41));
@@ -223,9 +326,9 @@ test('the note on foreign licences covers East Asia in every language', () => {
 
 test('new countries and islands: where there is a road, and where there is not', () => {
   for (const [kind, pairs] of Object.entries({
-    null: 'rovaniemi|abisko rovaniemi|tromso tromso|lofoten helsinki|rovaniemi tallinn|vilnius stockholm|copenhagen copenhagen|hamburg dublin|giantscauseway skye|edinburgh palermo|naples hakodate|furano takamatsu|osaka kagoshima|fukuoka hobart|freycinet auckland|waitomo vik|reykjavik haikou|sanya kaohsiung|taipei incheon|seoul kotor|dubrovnik',
-    ferry: 'helsinki|tallinn helsinki|stockholm',
-    flight: 'abisko|stockholm helsinki|copenhagen riga|stockholm giantscauseway|edinburgh dublin|london crete|athens crete|santorini sanya|guangzhou hakodate|sendai yakushima|kagoshima ishigaki|okinawa freycinet|melbourne waitomo|christchurch vik|london penghu|tainan kinmen|taipei kinmen|xiamen jeju|suncheon'
+    null: 'rovaniemi|abisko rovaniemi|tromso tromso|lofoten helsinki|rovaniemi tallinn|vilnius stockholm|copenhagen copenhagen|hamburg dublin|giantscauseway skye|edinburgh palermo|naples hakodate|furano takamatsu|osaka kagoshima|fukuoka hobart|freycinet auckland|waitomo vik|reykjavik haikou|sanya kaohsiung|taipei incheon|seoul kotor|dubrovnik sapporo|wakkanai sanya|wuzhishan haikou|wanning osaka|awaji kumamoto|amakusa fuzhou|pingtan harbin|mohe',
+    ferry: 'helsinki|tallinn helsinki|stockholm wakkanai|rishiri niigata|sado izumo|oki takamatsu|shodoshima nagasaki|goto fukuoka|tsushima kagoshima|tanegashima okinawa|zamami pohang|ulleungdo taitung|greenisland taitung|lanyu zhanjiang|haikou',
+    flight: 'abisko|stockholm helsinki|copenhagen riga|stockholm giantscauseway|edinburgh dublin|london crete|athens crete|santorini sanya|guangzhou hakodate|sendai yakushima|kagoshima ishigaki|okinawa freycinet|melbourne waitomo|christchurch vik|london penghu|tainan kinmen|taipei kinmen|xiamen jeju|suncheon tokyo|rishiri okinawa|miyakojima kagoshima|amami taipei|matsu zhanjiang|taipei guangzhou|haikou'
   })) for (const pair of pairs.split(' ')) {
     const [a, b] = pair.split('|');
     assert.equal(String(core.seaLegType(a, b)), kind, pair);
@@ -266,14 +369,15 @@ test('every string, preset and station has a name in every language', () => {
 
 test('only mainland China is shifted to GCJ-02', () => {
   for (const p of P) assert.equal(core.isInMainlandChina(p.lat, p.lon), p.state === 'EA-CN', p.id);
-  const inside = { Dandong: [40.13, 124.37], Harbin: [45.8, 126.53], Urumqi: [43.82, 87.62], Kashgar: [39.47, 75.99], Sanya: [18.25, 109.51], Shenzhen: [22.54, 114.06], Zhuhai: [22.27, 113.57], Xiamen: [24.48, 118.09], Qingdao: [36.07, 120.38], Nanning: [22.82, 108.32] };
-  const outside = { Pyongyang: [39.02, 125.75], Ulaanbaatar: [47.89, 106.91], Vladivostok: [43.12, 131.89], Kathmandu: [27.71, 85.32], Kinmen: [24.44, 118.38], HongKongIsland: [22.28, 114.16], HKAirport: [22.31, 113.92], Macau: [22.19, 113.55], Taichung: [24.15, 120.67], Almaty: [43.24, 76.89] };
+  const inside = { Dandong: [40.13, 124.37], Huangqi: [26.33, 119.88], Pingtan: [25.5, 119.79], Mohe: [53.48, 122.35], Heixiazi: [48.3, 134.6], Taxkorgan: [37.77, 75.23], Harbin: [45.8, 126.53], Urumqi: [43.82, 87.62], Kashgar: [39.47, 75.99], Sanya: [18.25, 109.51], Shenzhen: [22.54, 114.06], Zhuhai: [22.27, 113.57], Xiamen: [24.48, 118.09], Qingdao: [36.07, 120.38], Nanning: [22.82, 108.32] };
+  const outside = { Pyongyang: [39.02, 125.75], Ulaanbaatar: [47.89, 106.91], Vladivostok: [43.12, 131.89], Kathmandu: [27.71, 85.32], Kinmen: [24.44, 118.38], Nangan: [26.15, 119.93], Beigan: [26.22, 119.99], Dongyin: [26.37, 120.49], HongKongIsland: [22.28, 114.16], HKAirport: [22.31, 113.92], Macau: [22.19, 113.55], Taichung: [24.15, 120.67], Almaty: [43.24, 76.89] };
   for (const [n, c] of Object.entries(inside)) assert.ok(core.isInMainlandChina(...c), n);
   for (const [n, c] of Object.entries(outside)) assert.ok(!core.isInMainlandChina(...c), n);
   for (const [id, m] of Object.entries(D.CITY_MICRO)) {
     const pts = [...m.zones.flatMap(z => z.coords), ...[...(m.viral || []), ...(m.foods || [])].map(s => [s.lat, s.lon])];
     assert.ok(pts.every(c => core.isInMainlandChina(...c) === (D.POIS[id].state === 'EA-CN')), id);
   }
+  for (const [id, l] of Object.entries(SEE.cities)) for (const q of l) assert.equal(core.isInMainlandChina(q.lat, q.lon), D.POIS[id].state === 'EA-CN', `${id} ${q.name}`);
   // Tiananmen, a published reference pair
   const g = core.wgs84ToGcj02(39.90734, 116.39089);
   assert.ok(Math.abs(g.lat - 39.90874) < 2e-4 && Math.abs(g.lng - 116.39713) < 2e-4, JSON.stringify(g));
@@ -486,7 +590,7 @@ test('planning by days keeps to the days, the radius and the border', () => {
 test('the days asked for are filled: first with a wider range, then with days at the stops', () => {
   const ask = { idealHours: 8.5, limitHours: 9, safetyWeight: 75, mixPct: 20 };
   // free days depend on how long the sources say to stay, and on the sights of each city
-  const all = addSights({ ...D, CITY_ATTRACTIONS: { ...D.CITY_ATTRACTIONS }, STAYS: JSON.parse(read('data/stays.json')) }, JSON.parse(read('data/city_sights.json')));
+  const all = addSights({ ...D, CITY_ATTRACTIONS: { ...D.CITY_ATTRACTIONS }, STAYS: JSON.parse(read('data/stays.json')) }, SEE);
   const core = new Function(read('src/core.js') + ';return createCore')()(all);
   const at = d => d.stay || d.legs.at(-1).to;
   for (const [origin, end, days, extra] of [['beijing', 'shanghai', 8], ['beijing', 'shanghai', 8, { originPlay: true }], ['seoul', 'busan', 7], ['paris', '', 9], ['la', 'sf', 12]]) {
@@ -583,7 +687,7 @@ test('fees and passes name a source for every stop', () => {
   assert.match(S.checked, /^\d{4}-\d\d-\d\d$/);
   for (const [id, p] of Object.entries(S.stops)) {
     assert.ok(D.POIS[id], id);
-    assert.match(p.url, /^https:\/\//, id);
+    assert.match(p.url, id === 'wulong' ? /^http:\/\/cqwl\.gov\.cn\// : /^https:\/\//, id); // the district government of Wulong has no secure address
     if (p.atb) assert.ok(['yes', 'no', 'part', 'free', 'unknown'].includes(p.atb), id);
     if (core.countryOf(D.POIS[id]) !== 'US') assert.ok(!p.atb, `${id} is not in the U.S.`);
     for (const k of p.passes || []) assert.ok(S.passes[k], `${id} ${k}`);
@@ -624,6 +728,55 @@ test('road lines: real roads between stops, and estimates only where the road ma
   }
 });
 
+test('roads in China, Japan, Korea and Taiwan carry the time they take, and stay in the country of the drive', () => {
+  const LANDS = ['CN', 'HK', 'MO', 'JP', 'KR', 'TW'], { roads, timed, corridors } = D.ROAD_LINES, east = JSON.parse(read('data/east_roads.json'));
+  assert.equal(roads.length - timed, east.roads.length);
+  assert.match(east.source, /OpenStreetMap.*ODbL/);
+  assert.match(east.checked, /^\d{4}-\d\d-\d\d$/);
+  // the quickest roads in the tool's table are driven at 100 km/h; both figures are rounded
+  const tooQuick = (miles, minutes) => (miles - 0.051) * 1.609344 * 0.6 > +minutes + (minutes < 10 ? 0.051 : 0.51);
+  for (const row of east.roads) {
+    const [a, b, miles, minutes, land, name, line, ...rest] = row.split(' '), where = row.slice(0, 60);
+    assert.ok(a !== b && line && !rest.length && LANDS.includes(land), where);
+    assert.match(name, /^(-|CA|[A-Z]{1,2}\d+[A-Z]?\d*|(JP|KR|TW):[A-Z]{0,2}\d+[甲乙丙丁線]*)$/u, where); // CA is the Tokyo Bay Aqua-Line
+    assert.ok(!tooQuick(miles, minutes), `${where} ${(miles / minutes * 60).toFixed(0)} mph`);
+  }
+  for (const v of Object.values(east.corridors)) { const [miles, line, minutes] = v.split(' '); assert.ok(line.length > 8 && !tooQuick(miles, minutes) && miles / minutes * 60 > 12, v.slice(0, 20)); }
+  // neighbours are joined by these roads, at a speed a car can do there, without leaving the country
+  const own = P.filter(p => LANDS.includes(core.countryOf(p)) && p.type !== 'port');
+  let legs = 0, wide = 0;
+  for (const a of own) {
+    const near = own.filter(b => b !== a && !core.seaLegType(a.id, b.id)).sort((x, y) => core.straightMiles(a, x) - core.straightMiles(a, y)).slice(0, 5);
+    for (const b of near) {
+      const road = core.roadBetween(a.id, b.id), leg = core.legInfo(a.id, b.id), both = [a, b].map(core.countryOf);
+      legs++;
+      assert.ok(road?.osm, `${a.id}-${b.id} has no road`);
+      assert.equal(leg.hours, road.hours);
+      assert.ok(leg.miles / leg.hours > 8, `${a.id}-${b.id} ${(leg.miles / leg.hours).toFixed(0)} mph`);
+      // before planWithin looks at the roads it takes a leg to last this long at least
+      assert.ok(leg.hours >= (0.9 * core.straightMiles(a, b) - 10) / 58, `${a.id}-${b.id} ${leg.hours} h`);
+      for (const c of core.landsBetween(a.id, b.id)) assert.ok(both.includes(c) || c === 'MO' && both.includes('HK'), `${a.id}-${b.id} goes through ${c}`);
+      if (leg.miles > 3 * core.straightMiles(a, b)) wide++;
+    }
+  }
+  assert.ok(legs > 1500 && wide / legs < 0.04, `${wide} of ${legs} ways are three times the straight line`);
+  // published times: Sapporo's tourist office (4 h 20), Xinhua on the Ya'an-Kangding motorway (3.5 h), Rome2rio (2 h 16), Tripool (2 to 2.5 h)
+  for (const [a, b, hours] of [['sapporo', 'hakodate', 4.33], ['chengdu', 'kangding', 3.5], ['seoul', 'sokcho', 2.27], ['chiayi', 'alishan', 2.25]]) {
+    const h = core.legInfo(a, b).hours;
+    assert.ok(Math.abs(h / hours - 1) < 0.25, `${a}-${b} ${h.toFixed(1)} h, published ${hours}`);
+  }
+  // no long way round for a few minutes: each of these once went 35 to 160 miles further, over roads that many drives share
+  for (const [a, b, most] of [['matsumoto', 'tateyama', 105], ['fukuoka', 'izumo', 235], ['iseshima', 'shirahama', 140], ['danba', 'jiuzhaigou', 360], ['beijing', 'xian', 675]]) {
+    assert.ok(core.legInfo(a, b).miles < most, `${a}-${b} ${core.legInfo(a, b).miles} mi`);
+  }
+  // but none through the gorge of Taroko, which opens five times a day only
+  for (const [a, b] of [['taroko', 'sunmoonlake'], ['taroko', 'wulingfarm'], ['taroko', 'taichung']]) {
+    assert.ok(!core.roadPath(a, b).some(([lat, lon]) => lat > 24.1 && lat < 24.25 && lon > 121.48 && lon < 121.58), `${a}-${b}`);
+  }
+  // where the car takes a ship instead of a very long way round
+  for (const [a, b] of [['dalian', 'yantai'], ['beppu', 'uwajima'], ['kunisaki', 'matsuyama'], ['zhanjiang', 'haikou']]) assert.equal(core.seaLegType(a, b), 'ferry', `${a}-${b}`);
+});
+
 test('park roads: dates, names and lines hold together', () => {
   const G = JSON.parse(read('data/parks.json')).parks, R = JSON.parse(read('data/park_roads.json'));
   assert.deepEqual(Object.keys(R.parks).sort(), Object.keys(G).sort());
@@ -659,7 +812,27 @@ test('park roads: dates, names and lines hold together', () => {
   assert.ok(!sun.line.some(l => core.followsRoad('la', 'lv', core.decodeLine(l))));
 });
 
-const UNI = JSON.parse(read('data/universities.json')), SEE = JSON.parse(read('data/city_sights.json'));
+test('mountain roads in Japan and China that are shut in winter are named on the drives that follow them', () => {
+  const W = JSON.parse(read('data/winter_roads.json')), day = s => Date.parse(s);
+  assert.match(W.checked, /^\d{4}-\d\d-\d\d$/);
+  for (const r of W.roads) {
+    assert.ok(/^\d\d-\d\d$/.test(r.from) && /^\d\d-\d\d$/.test(r.to) && !Number.isNaN(day(`2027-${r.from}`)) && !Number.isNaN(day(`2027-${r.to}`)), r.name);
+    assert.ok(r.stretch && r.title && /^https:/.test(r.url) && r.line.length, r.name);
+    assert.ok(core.roadSpan(r, day('2027-01-20')).shut && !core.roadSpan(r, day('2027-07-20')).shut, r.name);
+    // the lines pass the points they were drawn through; only the Duku's fifth, on the pass above its tunnel, lies off the road
+    const line = r.line.flatMap(l => core.decodeLine(l)).map(([lat, lon]) => ({ lat, lon }));
+    assert.ok(r.via.filter(([lat, lon]) => Math.min(...line.map(p => core.straightMiles({ lat, lon }, p))) > 3).length <= (r.ref === 'G217' ? 1 : 0), r.name);
+    assert.match(r.name, /^[\u2e80-\u9fff].*[A-Z][^\u2e80-\u9fff\uff00-\uffef]+$/); // a Chinese name, then one for the other languages
+  }
+  const on = (a, b) => W.roads.filter(r => r.line.some(l => core.followsRoad(a, b, core.decodeLine(l)))).map(r => r.ref || 'Aspite');
+  assert.deepEqual(on('kusatsu', 'nagano'), ['292']);
+  assert.deepEqual(on('nikko', 'oze'), ['120']);
+  assert.deepEqual(on('hachimantai', 'kakunodate'), ['Aspite', '341']);
+  assert.deepEqual(on('bayanbulak', 'kuqa'), ['G217']);
+  for (const [a, b] of [['tokyo', 'kyoto'], ['nikko', 'tokyo'], ['urumqi', 'turpan']]) assert.deepEqual(on(a, b), [], `${a} ${b}`);
+});
+
+const UNI = JSON.parse(read('data/universities.json'));
 const withUnis = addCampuses({ ...D, POIS: { ...D.POIS }, ZONES: {} }, UNI);
 const uni = new Function(read('src/core.js') + ';return createCore')()(withUnis);
 
@@ -913,6 +1086,12 @@ test('city sights: near their city, described, credited and not listed twice', (
   }
 });
 
+test('a news report or a ticket seller is not called an official page', () => {
+  const site = url => markMedia({ POIS: { x: { resUrl: url } } }).POIS.x.media === true;
+  for (const u of ['https://gs.ctrip.com/a', 'https://touch.piao.qunar.com/a', 'https://m.thepaper.cn/a', 'https://www.news.cn/a', 'https://news.sina.com.cn/a', 'https://cbgc.scol.com.cn/a', 'https://www.chinanews.com.cn/a', 'https://en.wikivoyage.org/wiki/Kuqa', 'https://rurubu.jp/a', 'https://www.ana.co.jp/a']) assert.ok(site(u), u);
+  for (const u of ['https://www.pref.gunma.jp/a', 'https://wlt.sc.gov.cn/a', 'https://www.knps.or.kr/a', 'https://roundtrip.com/a', 'https://www.nps.gov/yell/a', 'https://www.visit-hokkaido.jp/a', 'https://en.jiuzhai.com/a', 'https://goodnews.cn/a']) assert.ok(!site(u), u);
+});
+
 test('every stop and every sight has a time to allow, and an estimate never claims a page', () => {
   const T = JSON.parse(read('data/stays.json')), html = read('index.html');
   for (const id of Object.keys(D.POIS)) {
@@ -1078,6 +1257,15 @@ test('vignettes, bridges and tolls by distance', () => {
   // only the part on an expressway is charged: hardly any of the mountain road to Verdon, most of the way from Paris to Nice
   const share = (a, b, code) => { const c = costOf([a, b]); return c.tolls.find(x => x.code === code).km / (c.fuel.find(x => x.code === code).miles * 1.609344); };
   assert.ok(share('nice', 'verdon', 'FR') < 0.25 && share('paris', 'nice', 'FR') > 0.6);
+  // in East Asia the road numbers tell the expressways: a toll from Tokyo to Nagoya near the published 7,320 yen (four fifths
+  // of the expressways charge one), the freeway tariff from Taipei to Kaohsiung, and in Sichuan only the first part of the way
+  const toll = (a, b) => costOf([a, b, a]).tolls.reduce((s, x) => s + x.cost, 0) / 2, is = (v, lo, hi) => assert.ok(v > lo && v < hi, `${v} not in ${lo}-${hi}`);
+  is(toll('tokyo', 'nagoya'), 5500, 7500);
+  is(toll('seoul', 'busan'), 14000, 20000);
+  is(toll('taipei', 'kaohsiung'), 330, 430);
+  is(toll('shanghai', 'nanjing'), 110, 160);
+  assert.ok(share('chengdu', 'daocheng', 'CN') < 0.4 && share('beijing', 'xian', 'CN') > 0.85);
+  assert.ok(share('taichung', 'taroko', 'TW') < 0.75, 'the provincial roads of Taiwan are free');
 });
 
 test('tickets: seasons, passes, and one ticket for places that share it', () => {
@@ -1143,7 +1331,8 @@ test('no road is shorter than the straight line between its ends, so the planner
   const onRoads = new Set();
   for (const row of D.ROAD_LINES.roads) {
     const [a, b, miles] = row.split(' ', 3), pts = decode(row.slice(row.lastIndexOf(' ') + 1));
-    assert.ok(+miles >= core.straightMiles(pts[0], pts.at(-1)) - 0.06, row.slice(0, 40));
+    // the drive to Mt Fuji ends at Lake Kawaguchi, ten miles short of its pin on the summit, which the ten miles above allow for
+    assert.ok(+miles >= core.straightMiles(pts[0], pts.at(-1)) - (a === 'mtfuji' ? 11 : 0.06), row.slice(0, 40));
     for (const [id, q] of [[a, pts[0]], [b, pts.at(-1)]]) if (D.POIS[id]) { onRoads.add(id); assert.ok(core.straightMiles(D.POIS[id], q) < 0.05, id); }
   }
   assert.ok(onRoads.size > 700, `${onRoads.size} stops on the road map`);

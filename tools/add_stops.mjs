@@ -128,12 +128,33 @@ export function addPorts(data, cruise, roads = null, calls = null) {
   return data;
 }
 
+// Where no official page was found, the card links to a news report, a ticket seller or a travel guide, and must not call it official.
+const MEDIA = new RegExp(`(^|\\.)(${[
+  'ctrip|trip|qunar|sina|sohu|ifeng|qq|163|mafengwo|dahepiao|koreacharts|telltrip|ktriptips|l-tike|at-s|walkerplus|jalan|chinahighlights|travelchinaguide|thechinajourney|csair|scol'.replace(/[^|]+/g, '$&.com'),
+  '(sina|gmw|news|thepaper|chinabound|people|cnr|cctv).c(n|om|om.cn)|(chinadaily|chinanews|scol|voc).com.cn',
+  'tuoitre.vn|goasia.cc|chido.jp|rurubu.jp|ana.co.jp|wikivoyage.org|wikipedia.org'].join('|').replace(/\./g, '\\.')})$`);
+export function markMedia(data) {
+  for (const p of Object.values(data.POIS)) if (p.resUrl && MEDIA.test(new URL(p.resUrl).hostname)) p.media = true;
+  return data;
+}
+
+// The roads of China, Japan, Korea and Taiwan (data/east_roads.json, traced from OpenStreetMap) follow those traced from Natural Earth.
+// Their minutes are driving times; the minutes of the others only tell which way is quicker.
+export function addRoads(data, east) {
+  const { roads, corridors } = data.ROAD_LINES;
+  data.ROAD_LINES.timed = roads.length;
+  roads.push(...east.roads);
+  Object.assign(corridors, east.corridors);
+  data.ROAD_COUNTRIES.roads += ','.repeat(east.roads.length); // each row names its country itself
+  return data;
+}
+
 // More to see in each city, after the sights that were researched one by one.
 export function addSights(data, more) {
   for (const [id, list] of Object.entries(more.cities)) {
-    if (!data.POIS[id]) throw new Error(`city_sights.json: unknown stop ${id}`);
-    data.CITY_ATTRACTIONS[id] = [...(data.CITY_ATTRACTIONS[id] || []),
-      ...list.map((s, i) => ({ id: `see_${id}_${i + 1}`, brief: true, ...s, checked: more.checked }))];
+    if (!data.POIS[id]) throw new Error(`sights: unknown stop ${id}`);
+    const old = data.CITY_ATTRACTIONS[id] || [], from = old.filter(a => a.id.startsWith('see_')).length; // a later file goes on counting: trips people saved name sights by their id
+    data.CITY_ATTRACTIONS[id] = [...old, ...list.map((s, i) => ({ id: `see_${id}_${from + i + 1}`, brief: true, ...s, checked: more.checked }))];
   }
   // news about places the original data already lists
   for (const [id, n] of Object.entries(more.notices || {})) (data.NOTICES ||= {})[id] ||= { ...n, checked: more.checked };

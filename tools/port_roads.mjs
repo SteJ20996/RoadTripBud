@@ -8,6 +8,7 @@
 //
 // Each port is paired with its nearest stop and the next two within 150 miles in the same state. The rows that come back
 // are dead ends at the ports, so they change no road between two other stops (the planner never routes through a port).
+// Ports in China, Japan, Korea and Taiwan are not among them: tools/road_pairs.mjs gives them to tools/east_roads.py.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { addStops, addPorts } from './add_stops.mjs';
 
@@ -17,13 +18,14 @@ const miles = (p, q) => Math.hypot(p.lat - q.lat, (p.lon - q.lon) * Math.cos(p.l
 
 if (mode === 'pairs') {
   let D = JSON.parse(read('data/sjrt01_full_geo_data.json'));
-  for (const f of ['east_parks', 'world_stops', 'more_stops']) D = addStops(D, JSON.parse(read(`data/${f}.json`)));
+  for (const f of ['east_parks', 'world_stops', 'more_stops', 'asia_stops']) D = addStops(D, JSON.parse(read(`data/${f}.json`)));
   const cruise = JSON.parse(read('data/cruise.json'));
   const P = addPorts({ ...D, POIS: { ...D.POIS }, ZONES: {} }, cruise).POIS;
   const stops = {}, pairs = [];
   const roadside = Object.values(P).filter(q => q.type !== 'port' && q.type !== 'campus' && !q.byBoat);
   for (const p of Object.values(P).filter(p => p.type === 'port')) {
     const c = cruise.ports[p.id.slice(5)].country.split('-')[0];
+    if (['CN', 'HK', 'JP', 'KR', 'TW'].includes(c)) continue; // traced with the stops there, tools/road_pairs.mjs
     stops[p.id] = { lat: p.lat, lon: p.lon, c, n: p.latin };
     const next = roadside.filter(q => q.state === p.state && q.id !== p.near).map(q => [q, miles(p, q)])
       .filter(([, d]) => d < 150).sort((x, y) => x[1] - y[1]).slice(0, 2).map(([q]) => q);
