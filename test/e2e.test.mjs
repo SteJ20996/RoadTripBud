@@ -27,7 +27,7 @@ const FORECAST = { properties: { timeseries: Array.from({ length: 96 }, (_, i) =
 const BATCHES = ['world_stops', 'more_stops'].map(f => Object.values(JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8')).stops));
 const ADDED = BATCHES.flat().length, ADVISED = BATCHES.flat().filter(p => p.advisory?.level === 'essential').length; // in no preset
 // Most tests begin with a trip. `state: null` is a first visit, which has none.
-const TRIP = { rangeSet: false, origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'], states: ['CA', 'NV', 'UT', 'AZ'] };
+const TRIP = { hello: true, rangeSet: false, origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'], states: ['CA', 'NV', 'UT', 'AZ'] };
 async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CLOSED, weather = true, rates = true, tilesUpTo = 99, hash = '' } = {}) {
   const ctx = await browser.newContext({ locale, ...(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } }) });
   ctx.setDefaultTimeout(8000);
@@ -580,10 +580,16 @@ test('browser', opts, async s => {
       await q.waitForSelector('#dayList > *', { state: 'attached' });
       assert.ok(await q.locator('#helloDialog').isVisible());
       assert.equal(await text(q, '#helloLook'), 'Back to the map', 'whoever came by a link already has a trip');
-      // whoever used the site before the card existed is not shown it
-      const r = await open(t, { state: { lang: 'en', started: true } });
-      assert.ok(await r.locator('#helloDialog').isHidden());
+      // whoever used the site before the card existed sees it once too, worded for someone who has been here
+      const r = await open(t, { state: { lang: 'en', started: true, hello: undefined } });
+      assert.ok(await r.locator('#helloDialog').isVisible());
+      assert.equal(await text(r, '#helloLook'), 'Back to the map');
+      assert.equal(await text(r, '#originName'), 'Los Angeles', 'with the trip they had');
+      await r.click('#helloLook');
       assert.equal((await saved(r)).hello, true);
+      await r.reload();
+      await r.waitForSelector('#dayList > *', { state: 'attached' });
+      assert.ok(await r.locator('#helloDialog').isHidden(), 'and only once');
       // on a short phone screen the card scrolls, and starting stays in sight
       const m = await open(t, { state: null, phone: true });
       await m.setViewportSize({ width: 390, height: 560 });
@@ -1032,7 +1038,7 @@ test('browser', opts, async s => {
       assert.equal(await p.locator('#dayList [data-ship]').count(), 0);
       assert.equal(await days(), before);
       // a one-way cruise with no trip yet: from the city by the port to the one where the ship comes in
-      await p.evaluate(() => { localStorage.sjrt01_state = JSON.stringify({ lang: 'en', started: true }); });
+      await p.evaluate(() => { localStorage.sjrt01_state = JSON.stringify({ lang: 'en', started: true, hello: true }); });
       await p.reload();
       await p.waitForSelector('#dayList > *', { state: 'attached' });
       await p.click('#tab-places');
