@@ -4899,6 +4899,1552 @@
    "max": 12,
    "basis": "estimate",
    "note": "依列出的 8 個景點估算"
+  },
+  "lucca": {
+   "min": 16,
+   "basis": "official",
+   "note": "托斯卡尼官方的盧卡兩日行程，不含比薩",
+   "url": "https://www.visittuscany.com/en/itineraries/two-days-in-lucca/",
+   "title": "Two days in Lucca – Visit Tuscany",
+   "checked": "2026-12-24"
+  },
+  "lecce": {
+   "min": 16,
+   "basis": "official",
+   "note": "義大利官方旅遊網的萊切兩日行程",
+   "url": "https://www.italia.it/it/puglia/lecce/cosa-fare/weekend-lecce",
+   "title": "Weekend a Lecce: cosa fare e vedere – Italia.it",
+   "checked": "2026-12-24"
+  },
+  "snaefellsnes": {
+   "min": 8,
+   "max": 24,
+   "basis": "official",
+   "note": "一日可行但趕，冰島旅遊局建議2–3天",
+   "url": "https://visiticeland.com/article/snaefellsnes-peninsula",
+   "title": "Snæfellsnes Peninsula – Visit Iceland",
+   "checked": "2026-12-24"
+  },
+  "cotswolds": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "2天較理想，能排3天更好",
+   "url": "https://www.theworldwasherefirst.com/cotswolds-itinerary/",
+   "title": "The Ultimate 2 to 3 Days in The Cotswolds Itinerary",
+   "checked": "2026-12-24"
+  },
+  "peakdistrict": {
+   "min": 24,
+   "basis": "guide",
+   "note": "三晚行程：查茨沃斯、蒙薩爾步道、德溫特水壩",
+   "url": "https://www.sawdays.co.uk/detour/inspiration/three-days-in-the-peak-district/",
+   "title": "Three days in the Peak District – Sawday's",
+   "checked": "2026-12-24"
+  },
+  "belfast": {
+   "min": 16,
+   "basis": "official",
+   "note": "官方48小時行程，含聖喬治市集與植物園",
+   "url": "https://visitbelfast.com/article/visit-belfast-city-break-48-hours-visitor-attractions-and-nightlife/",
+   "title": "Visit Belfast City Break: 48 Hours",
+   "checked": "2026-12-24"
+  },
+  "galway": {
+   "min": 24,
+   "basis": "official",
+   "note": "官方72小時行程：市區、西班牙拱門與海岸",
+   "url": "https://www.ireland.com/plan-your-trip/trip-ideas/72-hours-galway",
+   "title": "3 days in Galway and beyond – Ireland.com",
+   "checked": "2026-12-24"
+  },
+  "kutnahora": {
+   "min": 8,
+   "basis": "guide",
+   "note": "一日行程：人骨教堂、聖芭芭拉教堂與舊城",
+   "url": "https://www.aswesawit.com/one-day-kutna-hora-czech-republic/",
+   "title": "How to Spend One Day in Kutna Hora, Czech Republic",
+   "checked": "2026-12-24"
+  },
+  "eger": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "城堡與市中心半天、美女谷一個晚上；建議住一到兩晚",
+   "url": "https://www.hostelworld.com/blog/?p=1303431",
+   "title": "Eger Travel Guide: The Castle and Szépasszony-völgy",
+   "checked": "2026-12-24"
+  },
+  "piran": {
+   "min": 8,
+   "basis": "official",
+   "note": "官方一日清單：城牆、塔替尼廣場、聖喬治教堂與鹽田",
+   "url": "https://www.portoroz.si/en/portoroz-piran-in-a-day/",
+   "title": "Portorož & Piran in a day",
+   "checked": "2026-12-24"
+  },
+  "zagreb": {
+   "min": 8,
+   "basis": "guide",
+   "note": "只有一天時集中看上城",
+   "url": "https://www.kimkim.com/c/how-many-days-should-you-spend-in-zagreb",
+   "title": "How Many Days to Spend in Zagreb",
+   "checked": "2026-12-24"
+  },
+  "rovinj": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "一天可看老城重點，兩天步調較從容",
+   "url": "https://www.absolute-croatia.com/rovinj",
+   "title": "Rovinj – Absolute Croatia",
+   "checked": "2026-12-24"
+  },
+  "zadar": {
+   "min": 8,
+   "basis": "guide",
+   "note": "一天走完老城重點並在海風琴看日落",
+   "url": "https://www.theworldwasherefirst.com/one-day-in-zadar/",
+   "title": "The Perfect One Day in Zadar Itinerary",
+   "checked": "2026-12-24"
+  },
+  "hvar": {
+   "min": 24,
+   "max": 40,
+   "basis": "guide",
+   "note": "至少三天、最好五天",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-hvar-croatia",
+   "title": "A first-time guide to Hvar, Croatia – Lonely Planet",
+   "checked": "2026-12-24"
+  },
+  "sarajevo": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "一到兩天：老城、希望隧道與特雷貝維奇山",
+   "url": "https://www.theworldwasherefirst.com/things-to-do-in-sarajevo/",
+   "title": "The Ultimate 1 to 2 Days in Sarajevo Itinerary",
+   "checked": "2026-12-24"
+  },
+  "durmitor": {
+   "min": 16,
+   "basis": "guide",
+   "note": "在扎布利亞克住至少三晚，才有兩整天健行",
+   "url": "https://www.moonhoneytravel.com/europe/montenegro/durmitor-national-park-hiking/",
+   "title": "Durmitor National Park hiking – Moon & Honey Travel",
+   "checked": "2026-12-24"
+  },
+  "lviv": {
+   "min": 16,
+   "basis": "official",
+   "note": "官方旅遊網的兩天行程：公墓、民俗博物館、高城堡等",
+   "url": "https://lviv.travel/en/news/vikend-u-lvovi",
+   "title": "Weekend in Lviv | Lviv.Travel",
+   "checked": "2026-12-24"
+  },
+  "sossusvlei": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "在附近住2–3晚，至少2晚",
+   "url": "https://www.viatu.com/en/blog/namibia/a-complete-guide-to-sossusvlei",
+   "title": "A Complete Guide to Sossusvlei (Viatu, updated Oct 2026)",
+   "checked": "2026-12-24"
+  },
+  "etosha": {
+   "min": 16,
+   "max": 32,
+   "basis": "guide",
+   "note": "一般住2–3晚；想跑不同區域3–4晚",
+   "url": "https://www.viatu.com/en/blog/namibia/a-complete-guide-to-etosha",
+   "title": "A Complete Guide to Etosha (Viatu, updated Oct 2026)",
+   "checked": "2026-12-24"
+  },
+  "luxor": {
+   "min": 16,
+   "basis": "guide",
+   "note": "東岸、西岸各安排一天",
+   "url": "https://www.pyramidsland.com/blog/2-days-in-luxor-itinerary",
+   "title": "2 Days in Luxor: A Realistic Itinerary for Both Banks",
+   "checked": "2026-12-24"
+  },
+  "aswan": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "含阿布辛貝一日遊至少兩天，三天較理想",
+   "url": "https://www.egypttoursplus.com/how-many-days-in-aswan/",
+   "title": "How Many Days Should You Spend in Aswan? A Practical Guide",
+   "checked": "2026-12-24"
+  },
+  "fes": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "兩到三天可從容走完舊城",
+   "url": "https://www.insightguides.com/destinations/africa-middle-east/morocco/fez/",
+   "title": "Fez Travel Guide - Insight Guides",
+   "checked": "2026-12-24"
+  },
+  "merzouga": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "駱駝行程常見沙漠營地一晚，也可兩三晚",
+   "url": "https://en.wikivoyage.org/wiki/Merzouga",
+   "title": "Merzouga - Wikivoyage",
+   "checked": "2026-12-24"
+  },
+  "tarangire": {
+   "min": 8,
+   "max": 24,
+   "basis": "official",
+   "note": "一日遊或在園內過夜皆可",
+   "url": "https://www.tanzaniaparks.go.tz/uploads/publications/en-1632297156-TA.pdf",
+   "title": "Welcome to Tarangire National Park - TANAPA",
+   "checked": "2026-12-24"
+  },
+  "delhi": {
+   "min": 16,
+   "basis": "official",
+   "note": "官方「德里48小時」行程：舊德里、新德里與南德里",
+   "url": "https://www.incredibleindia.gov.in/en/trips/trip-listing/48-hours-in-delhi",
+   "title": "48 hours in Delhi - Incredible India",
+   "checked": "2026-12-24"
+  },
+  "agra": {
+   "min": 16,
+   "basis": "official",
+   "note": "官方行程「Iconic Agra's heritage」兩天",
+   "url": "https://incredibleindia.gov.in/en/trips/trip-listing/iconic-agras-heritage",
+   "title": "Iconic Agra's heritage - Incredible India",
+   "checked": "2026-12-24"
+  },
+  "jaipur": {
+   "min": 16,
+   "basis": "official",
+   "note": "印度旅遊部官方齋浦爾兩日行程",
+   "url": "https://www.incredibleindia.gov.in/en/trips/trip-listing/majestic-moments-in-mesmerising-jaipur",
+   "title": "Majestic moments in mesmerising Jaipur - Incredible India",
+   "checked": "2026-12-24"
+  },
+  "udaipur": {
+   "min": 16,
+   "basis": "official",
+   "note": "官方行程「Udaipur whispers」週末兩天",
+   "url": "https://www.incredibleindia.gov.in/en/trips/trip-listing/udaipur-whispers-a-royal-weekend",
+   "title": "Udaipur whispers: A royal weekend - Incredible India",
+   "checked": "2026-12-24"
+  },
+  "jodhpur": {
+   "min": 8,
+   "basis": "official",
+   "note": "印度旅遊部官方焦特浦爾一日行程",
+   "url": "https://www.incredibleindia.gov.in/en/trips/trip-listing/jodhpur-journeys-beyond-the-blue",
+   "title": "Jodhpur journeys beyond the blue - Incredible India",
+   "checked": "2026-12-24"
+  },
+  "jaisalmer": {
+   "min": 16,
+   "basis": "guide",
+   "note": "至少兩天，沙漠行程與過夜另計",
+   "url": "https://en.wikivoyage.org/wiki/Jaisalmer",
+   "title": "Jaisalmer - Wikivoyage",
+   "checked": "2026-12-24"
+  },
+  "varanasi": {
+   "min": 32,
+   "basis": "official",
+   "note": "官方四天行程，含鹿野苑與周邊景點",
+   "url": "https://www.incredibleindia.gov.in/en/trips/trip-listing/the-legendary-marvels-of-varanasi",
+   "title": "The legendary marvels of Varanasi - Incredible India",
+   "checked": "2026-12-24"
+  },
+  "rishikesh": {
+   "min": 24,
+   "basis": "official",
+   "note": "官方行程「Rishikesh Rendezvous」三天",
+   "url": "https://www.incredibleindia.gov.in/en/trips/trip-listing/rishikesh-rendezvous",
+   "title": "Rishikesh Rendezvous - Incredible India",
+   "checked": "2026-12-24"
+  },
+  "leh": {
+   "min": 16,
+   "basis": "official",
+   "note": "官方要求先在列城適應48小時",
+   "url": "https://leh.nic.in/48-hours-acclimatization-for-tourists-arriving-in-leh/",
+   "title": "48 hours acclimatization for tourists arriving in Leh - District Leh",
+   "checked": "2026-12-24"
+  },
+  "mumbai": {
+   "min": 16,
+   "basis": "official",
+   "note": "兩天：南孟買古蹟、象島石窟、海濱大道與市場",
+   "url": "https://www.incredibleindia.gov.in/en/trips/trip-listing/48-hours-in-mumbai",
+   "title": "48 Hours in Mumbai – Incredible India",
+   "checked": "2026-12-24"
+  },
+  "hampi": {
+   "min": 24,
+   "basis": "guide",
+   "note": "看遍主要遺址至少3整天",
+   "url": "https://en.wikivoyage.org/wiki/Hampi",
+   "title": "Hampi – Wikivoyage",
+   "checked": "2026-12-24"
+  },
+  "kochi_in": {
+   "min": 16,
+   "basis": "guide",
+   "note": "兩天：科欽堡、馬坦切里與埃爾納庫拉姆",
+   "url": "https://www.outlooktraveller.com/destinations/india/ot-travel-itinerary-a-2-day-guide-to-kochi-kerala",
+   "title": "OT Travel Itinerary: Your 2-Day Guide To Kochi, Kerala – Outlook Traveller",
+   "checked": "2026-12-24"
+  },
+  "galle": {
+   "min": 3,
+   "max": 4,
+   "basis": "guide",
+   "note": "步行遊覽古堡，含吃飯與逛店",
+   "url": "https://www.lonelyplanet.com/articles/walking-tour-galle-fort-sri-lanka",
+   "title": "Walking tour of Galle Fort, Sri Lanka – Lonely Planet",
+   "checked": "2026-12-24"
+  },
+  "bromo": {
+   "min": 5.5,
+   "basis": "guide",
+   "note": "住附近一晚，03:30出發看日出，約09:00回旅館",
+   "url": "https://inbetweentravels.com/mount-bromo-guide/",
+   "title": "Mount Bromo guide – In Between Travels",
+   "checked": "2026-12-24"
+  },
+  "ayutthaya": {
+   "min": 8,
+   "basis": "guide",
+   "note": "歷史公園主要寺院至少一天",
+   "url": "https://www.voyagetips.com/en/ayutthaya/",
+   "title": "How to visit Ayutthaya Historical Park (Voyagetips)",
+   "checked": "2026-12-24"
+  },
+  "khaoyai": {
+   "min": 8,
+   "max": 16,
+   "basis": "official",
+   "note": "官方行程：一日遊或兩天一夜",
+   "url": "https://www.khaoyainationalpark.com/en/plan-your-visit/trip-idea",
+   "title": "Trip Idea – Khao Yai National Park",
+   "checked": "2026-12-24"
+  },
+  "sukhothai": {
+   "min": 4,
+   "max": 16,
+   "basis": "guide",
+   "note": "騎單車半天逛三區；加西沙差那萊需第二天",
+   "url": "https://www.thaiholidayguide.com/attraction/sukhothai-historical-park/",
+   "title": "Sukhothai Historical Park (Thai Holiday Guide, fact-checked Nov 2026)",
+   "checked": "2026-12-24"
+  },
+  "ninhbinh": {
+   "min": 3,
+   "max": 8,
+   "basis": "guide",
+   "note": "遊船2.5–3.5小時；加華閭、拜頂寺或三谷為一日",
+   "url": "https://www.vietnamtourism.com/en/trang-an-boat-tours-the-complete-guide-to-ninh-binh-s-karst-waterways",
+   "title": "Trang An Boat Tours: The Complete Guide to Ninh Binh's Karst Waterways",
+   "checked": "2026-12-24"
+  },
+  "hue": {
+   "min": 3,
+   "max": 8,
+   "basis": "guide",
+   "note": "皇城核心3–4小時；含城牆與城門約一整天",
+   "url": "https://www.vietnamtourism.com/en/hue-citadel-history-what-to-see-and-how-to-visit",
+   "title": "Hue Citadel: history, what to see and how to visit the Imperial City",
+   "checked": "2026-12-24"
+  },
+  "hoian": {
+   "min": 2,
+   "max": 3,
+   "basis": "guide",
+   "note": "持5張參觀券走完古城景點約2–3小時",
+   "url": "https://www.vietnamtourism.com/en/hoi-an-ancient-town-ticket-price-where-to-buy-it-what-it",
+   "title": "Hoi An ancient town ticket: price, where to buy it, what it includes and whether it is checked",
+   "checked": "2026-12-24"
+  },
+  "phongnha": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "一天環線兜風、一天主要洞穴，第三天奉萊谷或長程健行",
+   "url": "https://www.vietnamtourism.com/en/phong-nha-ke-bang-national-park-tickets-complete-2026-price-guide-and-cave-selection",
+   "title": "Phong Nha-Ke Bang National Park Tickets: Complete Price Guide and Cave Selection",
+   "checked": "2026-12-24"
+  },
+  "launceston": {
+   "min": 16,
+   "basis": "guide",
+   "note": "市區約2天；連同周邊可待到一週",
+   "url": "https://www.lonelyplanet.com/articles/guide-to-launceston",
+   "title": "Guide to Launceston – Lonely Planet",
+   "checked": "2026-12-24"
+  },
+  "portarthur": {
+   "min": 4,
+   "basis": "official",
+   "note": "官方建議至少半天；門票連續2天有效",
+   "url": "https://portarthur.org.au/faqs/",
+   "title": "FAQs – Port Arthur Historic Site",
+   "checked": "2026-12-24"
+  },
+  "carnarvongorge": {
+   "min": 8,
+   "basis": "guide",
+   "note": "主峽谷步道含各支線，來回超過20公里",
+   "url": "https://www.australiangeographic.com.au/australian-geographic-adventure/adventure/2015/05/carnavron-gorge-trail-guide/",
+   "title": "Carnarvon Gorge trail guide – Australian Geographic",
+   "checked": "2026-12-24"
+  },
+  "nambung": {
+   "min": 2,
+   "basis": "guide",
+   "note": "繞行環形車道與步道並登觀景台",
+   "url": "https://www.visitpinnaclescountry.com.au/about/the-pinnacles",
+   "title": "The Pinnacles – Visit Pinnacles Country",
+   "checked": "2026-12-24"
+  },
+  "kununurra": {
+   "min": 24,
+   "max": 32,
+   "basis": "guide",
+   "note": "區域旅遊局的庫努納拉行程為3–4天",
+   "url": "https://www.australiasnorthwest.com/explore/kimberley/kununurra/",
+   "title": "Kununurra – Australia's North West",
+   "checked": "2026-12-24"
+  },
+  "purnululu": {
+   "min": 16,
+   "basis": "official",
+   "note": "至少兩晚；南北兩區相距47公里",
+   "url": "https://exploreparks.dbca.wa.gov.au/park/purnululu-national-park",
+   "title": "Purnululu National Park – Explore Parks WA",
+   "checked": "2026-12-24"
+  },
+  "tanna": {
+   "min": 16,
+   "basis": "official",
+   "note": "旅遊局建議在坦納島至少住兩晚，才能在日落時上火山",
+   "url": "https://www.vanuatu.travel/things-to-do/volcanos",
+   "title": "Volcanos – Vanuatu Travel",
+   "checked": "2026-12-24"
+  },
+  "sacredvalley": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "皮薩克經烏魯班巴到奧揚泰坦博，一至三天路線",
+   "url": "https://howtoperu.com/answers/sacred-valley-explained-routes-prices-and-tips/",
+   "title": "Sacred Valley Explained: Routes, Prices, and Tips (2026) – How to Peru",
+   "checked": "2026-12-24"
+  },
+  "arequipa": {
+   "min": 8,
+   "max": 24,
+   "basis": "guide",
+   "note": "市區一天，再加科爾卡峽谷或鹽湖保護區",
+   "url": "https://destinationlesstravel.com/three-days-in-arequipa-peru-itinerary/",
+   "title": "How to Spend Three Days in Arequipa, Peru (Destinationless Travel, 2026)",
+   "checked": "2026-12-24"
+  },
+  "colca": {
+   "min": 8,
+   "max": 16,
+   "basis": "guide",
+   "note": "一日遊看神鷹；兩天一夜住奇瓦伊較從容",
+   "url": "https://howtoperu.com/answers/colca-canyon-one-day-vs-two-days/",
+   "title": "Colca Canyon: 1 Day vs 2 Days – How to Peru (2026)",
+   "checked": "2026-12-24"
+  },
+  "puno": {
+   "min": 16,
+   "max": 24,
+   "basis": "guide",
+   "note": "城區、湖上島嶼與西柳斯塔尼",
+   "url": "https://www.explorandes.com/es/blog/que-hacer-en-puno",
+   "title": "Qué hacer en Puno (Explorandes, 2026)",
+   "checked": "2026-12-24"
+  },
+  "paracas": {
+   "min": 4,
+   "max": 8,
+   "basis": "guide",
+   "note": "保護區陸上環線半天到一天",
+   "url": "https://tramitesperu.com/sernanp/reserva-paracas/",
+   "title": "Reserva Nacional de Paracas: entrada, precios, horarios – Trámites Perú",
+   "checked": "2026-12-24"
+  },
+  "huaraz": {
+   "min": 24,
+   "basis": "guide",
+   "note": "先在瓦拉斯適應高度至少兩天，再上高山湖",
+   "url": "https://tramitesperu.com/sernanp/parque-huascaran/",
+   "title": "Parque Nacional Huascarán: entrada, tarifas y cómo visitarlo – Trámites Perú",
+   "checked": "2026-12-24"
+  },
+  "valparaiso": {
+   "min": 16,
+   "basis": "official",
+   "note": "觀光局「升降機路線」2天行程",
+   "url": "https://chile.travel/itinerarios/ruta-de-los-ascensores-de-valparaiso-itinerario-de-2-dias/",
+   "title": "Ruta de los Ascensores de Valparaíso: Itinerario de 2 días (Chile Travel)",
+   "checked": "2026-12-24"
+  },
+  "puertovaras": {
+   "min": 16,
+   "basis": "official",
+   "note": "觀光局2天行程：逛市區加登歐索諾火山",
+   "url": "https://chile.travel/en/itineraries/the-heart-of-southern-chile-adventure-on-lake-llanquihue/",
+   "title": "Adventure on Lake Llanquihue: Puerto Varas and the Osorno Volcano – 2 days (Chile Travel)",
+   "checked": "2026-12-24"
+  },
+  "rapanui": {
+   "min": 16,
+   "max": 32,
+   "basis": "official",
+   "note": "觀光局行程2天看重點，4天含洞穴與浮潛",
+   "url": "https://www.chile.travel/en/itineraries/discover-the-magic-of-the-island-of-rapa-nui-its-beaches-volcanoes-and-hidden-attractions/",
+   "title": "Moai, volcanoes, and living culture in Chilean Polynesia – 4 days (Chile Travel)",
+   "checked": "2026-12-24"
+  },
+  "evora": {
+   "min": 4,
+   "max": 4,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "douro": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "madeira": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "toledo": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "segovia": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "sansebastian": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "malaga": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "mallorca": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "tenerife": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "biarritz": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "corsica": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "champagne": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "colmar": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "annecy": {
+   "min": 4,
+   "max": 4,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "lugano": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "como": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "sardinia": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "garda": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "heidelberg": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "nuremberg": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "cochem": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "wachau": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "ghent": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "trondheim": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "alesund": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "jotunheimen": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "sigulda": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "lahemaa": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "valletta": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "cairngorms": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "wroclaw": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "zakopane": {
+   "min": 8,
+   "max": 20,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "belgrade": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "berat": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "gjirokaster": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "ksamil": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "ohrid": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "plovdiv": {
+   "min": 4,
+   "max": 4,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "velikotarnovo": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "rila": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "sibiu": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "sighisoara": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "transfagarasan": {
+   "min": 4,
+   "max": 4,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "delphi": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "zagori": {
+   "min": 8,
+   "max": 20,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "corfu": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "rhodes": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "paphos": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "uzhhorod": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "yaremche": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "chernivtsi": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "ternopil": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "jerusalem": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "telaviv": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "haifa": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "galilee": {
+   "min": 4,
+   "max": 4,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "deadsea_il": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "mitzperamon": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "eilat": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "amman": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "deadsea_jo": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "johannesburg": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "kruger": {
+   "min": 4,
+   "max": 4,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "panorama": {
+   "min": 4,
+   "max": 4,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "drakensberg": {
+   "min": 16,
+   "max": 28,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "gardenroute": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "addo": {
+   "min": 4,
+   "max": 4,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "stellenbosch": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "eswatini": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "windhoek": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "swakopmund": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "okavango": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "chobe": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "livingstone": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "essaouira": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "aitbenhaddou": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "arusha": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "zanzibar": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "maasaimara": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "mauritius": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "reunion": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "ranthambore": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "amritsar": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "manali": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "kathmandu": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "pokhara": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "chitwan": {
+   "min": 4,
+   "max": 4,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "goa": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "munnar": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "sigiriya": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "kandy": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "ella": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "yala": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "yogyakarta": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "lombok": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "laketoba": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "kanchanaburi": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "chiangrai": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "pai": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "krabi": {
+   "min": 12,
+   "max": 24,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "kohsamui": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "phnompenh": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "kampot": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "luangprabang": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "vangvieng": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "vientiane": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "sapa": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "dalat": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "mekong": {
+   "min": 4,
+   "max": 4,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "penang": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "malacca": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "cameron": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "langkawi": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "kotakinabalu": {
+   "min": 16,
+   "max": 32,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "kuching": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "brunei": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "manila": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "banaue": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "bohol": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "strahan": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "bayoffires": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "phillipisland": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "bright": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "byronbay": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "huntervalley": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "portstephens": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "brokenhill": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "noosa": {
+   "min": 8,
+   "max": 20,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "townsville": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "agnes": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "kangarooisland": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "barossa": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "portlincoln": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "pemberton": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "litchfield": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "katherine": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "nadi": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "suva": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "apia": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "nukualofa": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "portvila": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "noumea": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "tahiti": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "moorea": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "borabora": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "rarotonga": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "nazca": {
+   "min": 4,
+   "max": 4,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "lapaz_bo": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "sucre": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "quito": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "cotopaxi": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "banos": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "cuenca": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "bogota": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "medellin": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "salento": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "cartagena": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "pucon": {
+   "min": 12,
+   "max": 24,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "coyhaique": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "elqui": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
+  },
+  "mendoza": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "bariloche": {
+   "min": 12,
+   "max": 24,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "salta": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "humahuaca": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "ushuaia": {
+   "min": 8,
+   "max": 20,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "puertomadryn": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 5 個景點估算"
+  },
+  "montevideo": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "colonia": {
+   "min": 4,
+   "max": 4,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "paraty": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 7 個景點估算"
+  },
+  "ouropreto": {
+   "min": 4,
+   "max": 8,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "florianopolis": {
+   "min": 8,
+   "max": 12,
+   "basis": "estimate",
+   "note": "依列出的 8 個景點估算"
+  },
+  "bonito": {
+   "min": 8,
+   "max": 16,
+   "basis": "estimate",
+   "note": "依列出的 6 個景點估算"
   }
  },
  "sights": {

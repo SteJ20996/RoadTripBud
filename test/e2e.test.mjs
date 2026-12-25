@@ -24,7 +24,8 @@ const RATES = { result: 'success', time_last_update_unix: Math.floor(Date.now() 
 const FORECAST = { properties: { timeseries: Array.from({ length: 96 }, (_, i) => ({ time: new Date(Math.floor(Date.now() / 864e5) * 864e5 + i * 36e5).toISOString(),
   data: { instant: { details: { air_temperature: i % 24 - 5, wind_speed: 14 } }, next_1_hours: { summary: { symbol_code: 'lightsnow' }, details: { precipitation_amount: 0.2 } } } })) } };
 
-const ADDED = Object.keys(JSON.parse(readFileSync(new URL('../data/world_stops.json', import.meta.url), 'utf8')).stops).length;
+const BATCHES = ['world_stops', 'more_stops'].map(f => Object.values(JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8')).stops));
+const ADDED = BATCHES.flat().length, ADVISED = BATCHES.flat().filter(p => p.advisory?.level === 'essential').length; // in no preset
 // Most tests begin with a trip. `state: null` is a first visit, which has none.
 const TRIP = { rangeSet: false, origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'], states: ['CA', 'NV', 'UT', 'AZ'] };
 async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CLOSED, weather = true, rates = true, tilesUpTo = 99 } = {}) {
@@ -104,8 +105,8 @@ test('browser', opts, async s => {
         }
         return out;
       });
-      assert.equal(Object.keys(res).length, 33);
-      assert.equal(res.all_global, 317 + 39 + ADDED);
+      assert.equal(Object.keys(res).length, 37);
+      assert.equal(res.all_global, 317 + 39 + ADDED - ADVISED);
       assert.equal(res.ea_jp, 13, 'a classic loop stays one that can be driven');
       assert.equal(res.all_na, 181 + 39);
       assert.equal(res.sa_patagonia, 5);
@@ -319,7 +320,9 @@ test('browser', opts, async s => {
       await p.click('#originBtn');
       assert.match(await text(p, '#originBody'), /最近用過\s*洛杉磯/);
       await p.fill('#originSearch', '德國');
-      assert.equal(await p.locator('#originBody [data-origin]').count(), 10);
+      // every stop in Germany, and the odd one that names Germany in its own text
+      const germany = [...Object.values(D.POIS), ...BATCHES.flat()].filter(x => x.state === 'EU-DE').length, found = await p.locator('#originBody [data-origin]').count();
+      assert.ok(found >= germany && found <= germany + 3, `${found} for ${germany} in Germany`);
       await p.click('#originDialog [data-close]');
       assert.ok(await p.locator('#originDialog').isHidden());
       assert.equal(await text(p, '#originName'), '首爾');
@@ -532,7 +535,8 @@ test('browser', opts, async s => {
     }),
 
     s.test('where there is little to add, a planned trip gives whole days to its stops', async t => {
-      const p = await open(t, { state: { origin: 'cairo', selected: ['cairo'], started: true, group: 'MEA', states: [] } });
+      // Uluru: Kings Canyon, Alice Springs and Coober Pedy are all that is in reach, so a five-day loop has days to spare.
+      const p = await open(t, { state: { origin: 'uluru', selected: ['uluru'], started: true, group: 'OC', states: [] } });
       await p.click('[data-tool=plan]');
       await p.$eval('#planDaysSlider', el => { el.value = 5; el.dispatchEvent(new Event('input', { bubbles: true })); });
       await p.click('#planApply');
@@ -777,9 +781,9 @@ test('browser', opts, async s => {
       await p.click('#tab-prefs');
       assert.ok(!await p.isChecked('#uniQs') && !await p.isChecked('#uniUs'));
       await p.check('#uniQs');
-      assert.equal(await pins(), 200);
+      assert.equal(await pins(), 199, 'the QS 200 but Moscow: no route goes to Russia');
       await p.check('#uniUs');
-      assert.equal(await pins(), 271);
+      assert.equal(await pins(), 270);
       await p.click('#tab-places');
       const before = await stops();
       await p.locator('#placeList [data-open]', { hasText: 'Stanford University' }).click();

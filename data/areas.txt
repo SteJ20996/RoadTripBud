@@ -14,12 +14,12 @@ EA-JP-C|中部與富士山|中部与富士山|Chubu & Mt. Fuji|주부·후지산
 EA-JP-W|關西|关西|Kansai|간사이|関西|Kansai|Kansai|kyoto,osaka,nara,himeji,amanohashidate,iseshima,koyasan,shirahama
 EA-JP-S|山陰山陽與四國|山阴山阳与四国|Chugoku & Shikoku|산인·산요·시코쿠|山陰・山陽・四国|Chūgoku et Shikoku|Chugoku y Shikoku|okayama,onomichi,hiroshima,yamaguchi,izumo,tottori,takamatsu,tokushima,kochi,matsuyama
 EA-JP-Q|九州與沖繩|九州与冲绳|Kyushu & Okinawa|규슈·오키나와|九州・沖縄|Kyūshū et Okinawa|Kyushu y Okinawa|fukuoka,nagasaki,kumamoto,aso,beppu,miyazaki,kagoshima,yakushima,okinawa,ishigaki
-OC-AU-NSW|新南威爾斯與坎培拉|新南威尔士与堪培拉|New South Wales & Canberra|뉴사우스웨일스·캔버라|ニューサウスウェールズ・キャンベラ|Nouvelle-Galles du Sud et Canberra|Nueva Gales del Sur y Canberra|sydney,bluemountains,jervisbay,canberra,snowymountains
-OC-AU-VIC|維多利亞州|维多利亚州|Victoria|빅토리아주|ビクトリア州|Victoria|Victoria|melbourne,greatoceanroad,grampians,wilsonsprom
-OC-AU-QLD|昆士蘭州|昆士兰州|Queensland|퀸즐랜드주|クイーンズランド州|Queensland|Queensland|goldcoast,brisbane,kgari,whitsundays,cairns,daintree
-OC-AU-SA|南澳州|南澳大利亚州|South Australia|사우스오스트레일리아주|南オーストラリア州|Australie-Méridionale|Australia Meridional|adelaide,flinders,cooberpedy
-OC-AU-NT|北領地|北领地|Northern Territory|노던 준주|ノーザンテリトリー|Territoire du Nord|Territorio del Norte|uluru,kingscanyon,alicesprings,kakadu,darwin
-OC-AU-WA|西澳州|西澳大利亚州|Western Australia|웨스턴오스트레일리아주|西オーストラリア州|Australie-Occidentale|Australia Occidental|perth,margaretriver,albany_au,esperance,kalbarri,sharkbay,ningaloo,karijini,broome
-OC-AU-TAS|塔斯馬尼亞|塔斯马尼亚|Tasmania|태즈메이니아주|タスマニア州|Tasmanie|Tasmania|hobart,freycinet,cradlemountain
+OC-AU-NSW|新南威爾斯與坎培拉|新南威尔士与堪培拉|New South Wales & Canberra|뉴사우스웨일스·캔버라|ニューサウスウェールズ・キャンベラ|Nouvelle-Galles du Sud et Canberra|Nueva Gales del Sur y Canberra|sydney,bluemountains,jervisbay,canberra,snowymountains,byronbay,huntervalley,portstephens,brokenhill
+OC-AU-VIC|維多利亞州|维多利亚州|Victoria|빅토리아주|ビクトリア州|Victoria|Victoria|melbourne,greatoceanroad,grampians,wilsonsprom,phillipisland,bright
+OC-AU-QLD|昆士蘭州|昆士兰州|Queensland|퀸즐랜드주|クイーンズランド州|Queensland|Queensland|goldcoast,brisbane,kgari,whitsundays,cairns,daintree,noosa,townsville,carnarvongorge,agnes
+OC-AU-SA|南澳州|南澳大利亚州|South Australia|사우스오스트레일리아주|南オーストラリア州|Australie-Méridionale|Australia Meridional|adelaide,flinders,cooberpedy,kangarooisland,barossa,portlincoln
+OC-AU-NT|北領地|北领地|Northern Territory|노던 준주|ノーザンテリトリー|Territoire du Nord|Territorio del Norte|uluru,kingscanyon,alicesprings,kakadu,darwin,litchfield,katherine
+OC-AU-WA|西澳州|西澳大利亚州|Western Australia|웨스턴오스트레일리아주|西オーストラリア州|Australie-Occidentale|Australia Occidental|perth,margaretriver,albany_au,esperance,kalbarri,sharkbay,ningaloo,karijini,broome,nambung,kununurra,purnululu,pemberton
+OC-AU-TAS|塔斯馬尼亞|塔斯马尼亚|Tasmania|태즈메이니아주|タスマニア州|Tasmanie|Tasmania|hobart,freycinet,cradlemountain,launceston,strahan,portarthur,bayoffires
 OC-NZ-N|北島|北岛|North Island|북섬|北島|Île du Nord|Isla Norte|bayofislands,auckland,waitomo,rotorua,tongariro,taranaki,napier,wellington
 OC-NZ-S|南島|南岛|South Island|남섬|南島|Île du Sud|Isla Sur|abeltasman,kaikoura,christchurch,punakaiki,franzjosef,tekapo,mtcook,queenstown,milfordsound,teanau,dunedin,catlins

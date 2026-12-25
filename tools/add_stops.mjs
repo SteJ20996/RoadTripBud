@@ -2,6 +2,8 @@
 const RAD = Math.PI / 180;
 const apart = (a, b) => Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos((a.lat + b.lat) / 2 * RAD));
 const NEIGHBOURS = 5;
+const landOf = state => !state.includes('-') ? 'US' : /^(CA|MX)-/.test(state) ? state.slice(0, 2) : state.split('-')[1];
+const ADVISED = { all: 10, essential: 25, parts: 60 }; // red for a warning on the area itself, yellow when it is near
 
 // The original safety scores come without a method, so a new stop cannot be scored the same way. It takes the middle
 // score of the five nearest original stops of its kind and is marked as an estimate wherever the score is explained.
@@ -10,20 +12,37 @@ const NEIGHBOURS = 5;
 export function addStops(data, more) {
   const existing = Object.values(data.POIS), scored = existing.filter(p => !p.estimated);
   const world = r => r.id === 'all_global';
-  const members = r => world(r) ? existing : r.ids ? r.ids : existing.filter(p => r.states.includes(p.state));
+  // as core.presetStops: no preset takes a stop where the UK Foreign Office advises against all but essential travel
+  const shown = p => !['all', 'essential'].includes(p.advisory?.level);
+  const members = r => r.ids ? r.ids : existing.filter(p => shown(p) && (world(r) || r.states.includes(p.state)));
   const before = new Map(data.REGION_PRESETS.map(r => [r, members(r).length]));
   if (more.overviews) {
     for (const r of data.REGION_PRESETS) {
-      if (more.overviews[r.id]) r.states = [...new Set([...r.states, ...more.overviews[r.id]])];
-      else if (!world(r) && !r.ids) r.ids = members(r).map(p => p.id);
+      if (more.overviews[r.id]) {
+        r.states = [...new Set([...r.states, ...more.overviews[r.id]])];
+        delete r.ids; // an overview frozen by an earlier batch takes every stop in its countries again
+      } else if (!world(r) && !r.ids) r.ids = members(r).map(p => p.id);
     }
   }
+  // New presets go after the one they name; their label says how many stops they have once all are in.
+  const fresh = (more.presets || []).map(({ after, ...r }) => {
+    data.REGION_PRESETS.splice(data.REGION_PRESETS.findIndex(x => x.id === after) + 1, 0, r);
+    return r;
+  });
   for (const [id, s] of Object.entries(more.stops)) {
     if (data.POIS[id]) throw new Error(`${id} already exists`);
     const type = s.type || 'park';
     const near = scored.filter(p => p.type === type).sort((a, b) => apart(a, s) - apart(b, s)).slice(0, NEIGHBOURS);
-    const safety = near.map(p => p.safety).sort((a, b) => a - b)[NEIGHBOURS >> 1];
-    data.POIS[id] = { id, type, ...s, safety, estimated: true };
+    let safety = near.map(p => p.safety).sort((a, b) => a - b)[NEIGHBOURS >> 1];
+    // From the third batch on, no higher than the lowest original score of its kind in the same country,
+    // and never above what a UK Foreign Office warning for its own area allows.
+    let safetyCap;
+    if (more.capByCountry) {
+      const same = scored.filter(p => p.type === type && landOf(p.state) === landOf(s.state)), low = Math.min(...same.map(p => p.safety));
+      if (low < safety) [safety, safetyCap] = [low, 'country'];
+    }
+    if (s.advisory && ADVISED[s.advisory.level] < safety) [safety, safetyCap] = [ADVISED[s.advisory.level], 'advisory'];
+    data.POIS[id] = { id, type, ...s, safety, estimated: true, ...(safetyCap && { safetyCap }) };
   }
   existing.push(...Object.keys(more.stops).map(id => data.POIS[id]));
   // some presets say how many stops they have, and one how many countries
@@ -31,6 +50,7 @@ export function addStops(data, more) {
     r.label = r.label.replace(new RegExp(`(?<=[( ])${n} 站\\)`), `${members(r).length} 站)`);
     if (more.overviews?.[r.id]) r.label = r.label.replace(/\d+ 國/, `${r.states.length} 國`);
   }
+  for (const r of fresh) r.label = r.label.replace('{n}', members(r).length);
   return data;
 }
 
@@ -56,6 +76,7 @@ export function addAreas(data, lines) {
 
 export function addCampuses(data, uni) {
   for (const [id, u] of Object.entries(uni.list)) {
+    if (u.skip) continue; // kept for the ranking, never shown: a country no route goes to
     if (data.POIS[id]) throw new Error(`${id} already exists`);
     const { zone, ...rest } = u;
     data.POIS[id] = { id, type: 'campus', ...rest, checked: uni.checked };

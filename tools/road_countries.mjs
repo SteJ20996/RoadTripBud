@@ -8,7 +8,7 @@ const root = new URL('../', import.meta.url), read = p => JSON.parse(readFileSyn
 const topo = JSON.parse(readFileSync(process.argv[2], 'utf8')), { scale, translate } = topo.transform;
 const arcs = topo.arcs.map(arc => { let x = 0, y = 0; return arc.map(([dx, dy]) => [(x += dx) * scale[0] + translate[0], (y += dy) * scale[1] + translate[1]]); });
 const ring = ids => ids.flatMap((i, n) => { const a = i < 0 ? [...arcs[~i]].reverse() : arcs[i]; return n ? a.slice(1) : a; });
-const alpha2 = Object.fromEntries('AF004 AL008 DZ012 AD020 AO024 AR032 AU036 AT040 AZ031 BD050 BY112 BE056 BO068 BA070 BW072 BR076 BG100 KH116 CM120 CA124 CL152 CN156 CO170 HR191 CZ203 DK208 EC218 EG818 EE233 FI246 FR250 GE268 DE276 GR300 GT320 HK344 HU348 IS352 IN356 ID360 IR364 IQ368 IE372 IL376 IT380 JP392 JO400 KZ398 KE404 KP408 KR410 KW414 KG417 LA418 LV428 LS426 LI438 LT440 LU442 MO446 MY458 MX484 MC492 MN496 ME499 MA504 MZ508 MM104 NA516 NP524 NL528 NZ554 MK807 NO578 OM512 PK586 PY600 PE604 PH608 PL616 PT620 QA634 RO642 RU643 SM674 SA682 RS688 SG702 SK703 SI705 ZA710 ES724 SZ748 SE752 CH756 SY760 TW158 TJ762 TZ834 TH764 TR792 UA804 AE784 GB826 US840 UY858 UZ860 VA336 VN704 ZW716 YE887 MD498 CY196 PS275 LB422'.split(' ').map(x => [x.slice(2), x.slice(0, 2)]));
+const alpha2 = Object.fromEntries('AF004 AL008 DZ012 AD020 AO024 AR032 AU036 AT040 AZ031 BD050 BY112 BE056 BO068 BA070 BW072 BR076 BG100 KH116 CM120 CA124 CL152 CN156 CO170 HR191 CZ203 DK208 EC218 EG818 EE233 FI246 FR250 GE268 DE276 GR300 GT320 HK344 HU348 IS352 IN356 ID360 IR364 IQ368 IE372 IL376 IT380 JP392 JO400 KZ398 KE404 KP408 KR410 KW414 KG417 LA418 LV428 LS426 LI438 LT440 LU442 MO446 MY458 MX484 MC492 MN496 ME499 MA504 MZ508 MM104 NA516 NP524 NL528 NZ554 MK807 NO578 OM512 PK586 PY600 PE604 PH608 PL616 PT620 QA634 RO642 RU643 SM674 SA682 RS688 SG702 SK703 SI705 ZA710 ES724 SZ748 SE752 CH756 SY760 TW158 TJ762 TZ834 TH764 TR792 UA804 AE784 GB826 US840 UY858 UZ860 VA336 VN704 ZW716 YE887 MD498 CY196 PS275 LB422 LK144 BT064 BN096 ZM894 UG800 RW646 MW454 TN788 VE862 GY328 SR740 FJ242 WS882 TO776 VU548 NC540 PF258 CK184 MT470 MU480'.split(' ').map(x => [x.slice(2), x.slice(0, 2)]));
 // Outlines that wrap round the world at the date line (Fiji, the far end of Russia) would claim points everywhere.
 const lands = topo.objects.countries.geometries.filter(g => alpha2[g.id] || g.properties.name === 'Kosovo').flatMap(g => (g.type === 'Polygon' ? [g.arcs] : g.arcs || []).map(poly => {
   const rings = poly.map(ring), xs = rings[0].map(p => p[0]), ys = rings[0].map(p => p[1]);
@@ -24,7 +24,11 @@ const inside = (rings, x, y) => {
 };
 let last = null; // the next point is nearly always in the same country
 const has = (c, x, y) => x >= c.box[0] && x <= c.box[2] && y >= c.box[1] && y <= c.box[3] && inside(c.rings, x, y);
-const landAt = (lat, lon) => { if (!last || !has(last, lon, lat)) last = lands.find(c => has(c, lon, lat)) || last; return last?.code; };
+// Natural Earth draws Réunion as part of France; the map keeps it apart, as its prices and rules differ. Highway 1 from
+// Tel Aviv to Jerusalem crosses the Latrun salient, which the outlines give to Palestine: an Israeli road under Israeli
+// rules, which the UK advice on the West Bank leaves out (tools/road_lines.py lets only that corner back in).
+const relabel = (code, lat, lon) => code === 'FR' && lon > 50 ? 'RE' : code === 'PS' && lon < 35.06 && lat > 31.8 && lat < 31.88 ? 'IL' : code;
+const landAt = (lat, lon) => { if (!last || !has(last, lon, lat)) last = lands.find(c => has(c, lon, lat)) || last; return relabel(last?.code, lat, lon); };
 // How far a point lies from the nearest edge of a country, in miles.
 function awayFrom(code, lat, lon) {
   const k = Math.cos(lat * Math.PI / 180);

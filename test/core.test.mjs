@@ -6,7 +6,8 @@ import { readTickets } from '../tools/costs.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const EAST = JSON.parse(read('data/east_parks.json'));
 const WORLD = JSON.parse(read('data/world_stops.json'));
-const D = addStops(addStops(JSON.parse(read('data/sjrt01_full_geo_data.json')), EAST), WORLD);
+const MORE = JSON.parse(read('data/more_stops.json'));
+const D = addStops(addStops(addStops(JSON.parse(read('data/sjrt01_full_geo_data.json')), EAST), WORLD), MORE);
 D.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 D.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
 const DRIVING = JSON.parse(read('data/driving.json'));
@@ -24,7 +25,10 @@ test('nothing from the catalogue is missing', () => {
   original.forEach(p => { by[core.continentOf(p)] = (by[core.continentOf(p)] || 0) + 1; });
   assert.deepEqual(by, { NA: 181, EU: 39, EA: 40, OC: 24, SEA: 12, MEA: 10, SA: 11 });
   assert.equal(Object.keys(D.CITY_MICRO).length, 48);
-  assert.equal(D.REGION_PRESETS.length, 33);
+  const presets = JSON.parse(read('data/sjrt01_full_geo_data.json')).REGION_PRESETS.map(r => r.id);
+  assert.equal(presets.length, 33);
+  assert.deepEqual(D.REGION_PRESETS.map(r => r.id).filter(id => presets.includes(id)), presets);
+  assert.equal(D.REGION_PRESETS.length, 33 + MORE.presets.length);
   assert.equal(Object.keys(D.HWY_CORRIDORS).length, 186);
   for (const k of Object.keys(D.HWY_CORRIDORS)) assert.ok(k.split('|').every(id => D.POIS[id]), k);
   for (const id of Object.keys(D.CITY_MICRO)) assert.ok(D.POIS[id], id);
@@ -49,8 +53,9 @@ test('stops added later say where they come from and that their safety score is 
 
 test('stops added in Europe, East Asia and Oceania are complete, sourced and apart from each other', () => {
   const added = P.filter(p => WORLD.stops[p.id]), stays = JSON.parse(read('data/stays.json')).stops;
-  assert.equal(P.filter(p => p.estimated).length, added.length + Object.keys(EAST.stops).length);
-  const by = Object.fromEntries(['EU', 'EA', 'OC'].map(g => [g, P.filter(p => core.continentOf(p) === g).length]));
+  assert.equal(P.filter(p => p.estimated).length, added.length + Object.keys(EAST.stops).length + Object.keys(MORE.stops).length);
+  // Ukraine and Israel stay out of the overviews
+  const by = Object.fromEntries(['EU', 'EA', 'OC'].map(g => [g, P.filter(p => core.continentOf(p) === g && p.state !== 'EU-UA').length]));
   assert.ok(by.EU >= 120 && by.EA >= 180 && by.OC >= 50, JSON.stringify(by));
   for (const type of ['city', 'park']) {
     const known = P.filter(p => !p.estimated && p.type === type).map(p => p.safety);
@@ -70,9 +75,49 @@ test('stops added in Europe, East Asia and Oceania are complete, sourced and apa
   }
   // the overviews take them all; the classic loops stay as they were
   const of = id => core.presetStops(D.REGION_PRESETS.find(r => r.id === id)).length;
-  assert.deepEqual([of('eu_all'), of('ea_all'), of('oc_all'), of('all_global')], [by.EU, by.EA, by.OC, P.length]);
+  assert.deepEqual([of('eu_all'), of('ea_all'), of('oc_all'), of('all_global')], [by.EU, by.EA, by.OC, P.filter(p => p.state !== 'EU-UA').length]);
   assert.deepEqual(['eu_west', 'eu_north', 'ea_jp', 'ea_tw', 'oc_nz'].map(of), [18, 7, 13, 7, 10]);
   for (const r of D.REGION_PRESETS) for (const [, n] of r.label.matchAll(/(\d+) 站/g)) assert.equal(+n, of(r.id), r.label);
+});
+
+test('the third batch is complete and sourced, its safety no higher than its country and the UK Foreign Office allow', () => {
+  const added = P.filter(p => MORE.stops[p.id]), stays = JSON.parse(read('data/stays.json')).stops, scored = P.filter(p => !p.estimated);
+  assert.ok(added.length >= 200, added.length);
+  assert.ok(MORE.capByCountry && /^\d{4}-\d\d-\d\d$/.test(MORE.checked));
+  for (const p of added) {
+    assert.ok(['city', 'park'].includes(p.type), p.id);
+    for (const k of ['name', 'summary', 'hours', 'cutoff', 'reserve']) assert.ok(p[k]?.length > 1, `${p.id} ${k}`);
+    assert.match(p.name, /^[^A-Za-z]*\p{Script=Han}\S* .*\p{Script=Latin}/u, p.id);
+    assert.match(p.resUrl, /^https:/, p.id);
+    for (const l of ['ko', 'ja', 'fr', 'es']) assert.ok(p.i18n[l], `${p.id} ${l}`);
+    assert.ok(p.truth.badge && p.truth.fact, p.id);
+    assert.ok(p.sources.length >= 2 && p.sources.every(s => s.title && /^https?:/.test(s.url)), p.id);
+    assert.ok(SEE.cities[p.id]?.length >= 5, `${p.id} has ${SEE.cities[p.id]?.length || 0} sights`);
+    assert.ok(!stays[p.id] || stays[p.id].min > 0, p.id);
+    for (const q of P) if (q !== p) assert.ok(core.straightMiles(p, q) > 4, `${p.id} sits on ${q.id}`);
+    assert.ok(!['RU', 'BY', 'KP', 'IR'].includes(core.countryOf(p)), p.id);
+    const same = scored.filter(q => q.type === p.type && core.countryOf(q) === core.countryOf(p));
+    if (same.length) assert.ok(p.safety <= Math.min(...same.map(q => q.safety)), `${p.id} ${p.safety}`);
+    if (p.advisory) {
+      const { level, text, url, updated } = p.advisory;
+      assert.ok(['essential', 'parts'].includes(level) && text.length <= 80 && /^https:\/\/www\.gov\.uk\/foreign-travel-advice\//.test(url) && /^\d{4}-\d\d-\d\d$/.test(updated), p.id);
+      assert.ok(p.safety <= { essential: 25, parts: 60 }[level], `${p.id} ${p.safety}`);
+    }
+  }
+  // Ukraine: the western regions only, red, and never picked for a trip that does not already go there
+  const ua = added.filter(p => p.state === 'EU-UA'), il = added.filter(p => p.state === 'MEA-IL');
+  assert.ok(ua.length >= 3 && ua.every(p => p.advisory?.level === 'essential' && p.lon < 27 && p.safety < 40), ua.map(p => p.id).join());
+  assert.ok(il.length >= 3 && il.every(p => p.advisory), il.map(p => p.id).join());
+  for (const r of D.REGION_PRESETS) for (const id of core.presetStops(r)) assert.ok(!['EU-UA', 'MEA-IL'].includes(D.POIS[id].state) || r.id === 'all_global' && D.POIS[id].state === 'MEA-IL', `${r.id} ${id}`);
+  for (const p of P.filter(p => ['EU-PL', 'EU-SK', 'EU-HU', 'EU-RO'].includes(p.state))) {
+    assert.ok(!core.nearbyIds(p.id).some(id => D.POIS[id].state === 'EU-UA'), p.id);
+    assert.ok(!core.autoSelect({ origin: p.id, activeStates: ['EU-PL', 'EU-UA'], safetyWeight: 50, mixPct: 50, flexPct: 300 }).some(id => D.POIS[id].state === 'EU-UA'), p.id);
+  }
+  assert.ok(core.nearbyIds(ua[0].id).some(id => D.POIS[id].state === 'EU-UA'));
+  // the new presets and the overviews that grew
+  const of = id => core.presetStops(D.REGION_PRESETS.find(r => r.id === id));
+  for (const r of MORE.presets) assert.ok(of(r.id).length >= 5 && of(r.id).includes(r.origin), r.id);
+  for (const [id, states] of Object.entries(MORE.overviews)) for (const st of states) assert.ok(of(id).some(x => D.POIS[x].state === st), `${id} ${st}`);
 });
 
 test('the largest countries are split into regions, each with a name in every language', () => {
@@ -177,7 +222,8 @@ test('legs over water are never drawn as roads', () => {
   const road = [['maui', 'haleakala'], ['victoria_bc', 'tofino'], ['la', 'lv'], ['singapore', 'kualalumpur'], ['stjohns', 'grosmorne'], ['cancun', 'cdmx'], ['auckland', 'rotorua'], ['tijuana', 'lapaz'], ['hongkong', 'macau'], ['london', 'edinburgh']];
   for (const l of sea) assert.ok(core.seaLegType(...l), l.join());
   for (const l of road) assert.equal(core.seaLegType(...l), null, l.join());
-  for (const k of Object.keys(D.HWY_CORRIDORS)) assert.equal(core.seaLegType(...k.split('|')), null, k);
+  // The Thai-Cambodian land border is shut, so that one corridor is flown until it opens again.
+  for (const k of Object.keys(D.HWY_CORRIDORS)) assert.equal(core.seaLegType(...k.split('|')), k === 'bangkok|siemreap' ? 'flight' : null, k);
 });
 
 test('later research only adds to the catalogue, and every entry has a source', () => {
@@ -638,7 +684,8 @@ test('every stop and every sight has a time to allow, and an estimate never clai
     const [stop, name, min, max, url, title] = line.split('|'), key = `${stop} ${name}`;
     assert.ok(all[stop].some(a => a.name === name) && !seen.has(key), key);
     seen.add(key);
-    assert.ok(+min > 0 && +min <= 24 && (!max || (+max >= +min && +max <= 24)), `${key} ${min} ${max}`);
+    // A trip that takes days (the Son Doong expedition, four days) counts 8 hours a day and is shown in days.
+    assert.ok(+min > 0 && +min <= 40 && (!max || (+max >= +min && +max <= 40)), `${key} ${min} ${max}`);
     assert.ok(url ? /^https?:/.test(url) && title : max, `${key}: an estimate is a range`);
   }
   assert.equal(seen.size + Object.keys(T.sights).length, Object.values(all).flat().length);
@@ -696,7 +743,8 @@ test('a drive names the countries it only passes, and keeps out of closed ones',
   const near = P.filter(p => ['EU', 'EA'].includes(core.continentOf(p)));
   for (const a of near) for (const b of near) {
     if (a.id >= b.id || core.straightMiles(a, b) > 500 || core.seaLegType(a.id, b.id)) continue;
-    for (const c of core.landsBetween(a.id, b.id)) assert.ok(!['BY', 'UA', 'RU'].includes(c), `${a.id} ${b.id} ${c}`);
+    const shut = [a, b].some(p => core.countryOf(p) === 'UA') ? ['BY', 'RU', 'KP', 'IR'] : ['BY', 'UA', 'RU', 'KP', 'IR'];
+    for (const c of core.landsBetween(a.id, b.id)) assert.ok(!shut.includes(c), `${a.id} ${b.id} ${c}`);
   }
   // Without the country data the road map still works.
   const plain = createCore({ ...D, ROAD_COUNTRIES: undefined });
@@ -705,10 +753,10 @@ test('a drive names the countries it only passes, and keeps out of closed ones',
 
 test('driving rules cover every country a trip can reach', () => {
   const { countries } = DRIVING, needed = new Set(P.map(core.countryAt));
-  for (const p of Object.values(JSON.parse(read('data/universities.json')).list)) if (p.state) needed.add(core.countryOf(p));
+  for (const p of Object.values(JSON.parse(read('data/universities.json')).list)) if (p.state && !p.skip) needed.add(core.countryOf(p));
   const passed = new Set(D.ROAD_COUNTRIES.roads.split(/[, ]/).map(x => x.slice(0, 2)).filter(Boolean));
   for (const c of [...needed, ...['LI', 'RS', 'MK', 'AL', 'XK'].filter(x => passed.has(x))]) assert.ok(countries[c], c);
-  const KINDS = ['vignette', 'booths', 'electronic', 'some', 'city', 'none'], LEFT = 'GB IE JP AU NZ HK MO SG MY TH ID IN ZA TZ'.split(' ');
+  const KINDS = ['vignette', 'booths', 'electronic', 'some', 'city', 'none'], LEFT = 'GB IE JP AU NZ HK MO SG MY TH ID IN ZA TZ CY MT KE MU NA BW ZM ZW SZ LS LK NP BN FJ WS TO CK'.split(' ');
   for (const [code, c] of Object.entries(countries)) {
     assert.equal(c.side, LEFT.includes(code) ? 'L' : 'R', code);
     const e = c.emergency;

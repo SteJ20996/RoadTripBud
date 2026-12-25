@@ -604,16 +604,6 @@
    "url": "https://srpske.rs/vesti/ekonomija/2026/12/18/gorivo-do-25-decembra-benzin-190-dizel-227-dinara",
    "unsure": "Regulated maximum, reset every Friday; new prices are due on 25 Dec at 15:00. LIKELY TO CHANGE around 1 January 2027: the 25% excise cut runs to 27 Dec and the price cap itself to 31 Dec 2026, and no extension had been announced by 24 Dec."
   },
-  "RU": {
-   "cur": "RUB",
-   "petrol": 78.93,
-   "diesel": 89.86,
-   "asOf": "2026-12-21",
-   "raw": "АИ-95 78,93, АИ-92 72,55, дизтопливо 89,86 рубля за литр, средняя по России",
-   "title": "Rosstat, release of 23 Dec 2026, via Reuters / The Moscow Times",
-   "url": "https://ru.themoscowtimes.com/2026/12/23/rost-roznichnyh-cen-na-benzin-v-rf-zamedlilsya-do-0-4-za-15-21-dek-rosstat-a814910",
-   "unsure": "Petrol is 95 octane; 92 is 72.55. Fuel excise rises on 1 Jan 2027; Reuters puts the whole tax effect at about 3.6 RUB/l on petrol and 3.4 on diesel, probably passed on gradually."
-  },
   "SA": {
    "cur": "SAR",
    "petrol": 2.18,
@@ -780,6 +770,239 @@
    "title": "Official December prices (DMPR), via Stuff South Africa",
    "url": "https://stuff.co.za/2026/12/01/december-fuel-prices-massive-r3-l-petrol-price-cut/",
    "unsure": "Petrol is the regulated inland pump price. Diesel has no regulated pump price: the figure is wholesale, so stations usually charge somewhat more. New prices apply from 6 Jan 2027: the temporary levy relief ends (petrol +1.00, diesel +1.50 ZAR/l), yet the forecast of 18 Dec is still a net fall to about 26.44 for 95 inland and 29.13 for diesel."
+  },
+  "BN": {
+   "cur": "BND",
+   "title": "The Scoop: Foreign vehicles must have tank three-quarters full to enter Brunei from April 1 (31 Mar 2026)",
+   "url": "https://thescoop.co/2026/03/31/foreign-vehicles-must-have-3-4-tank-to-enter-brunei-from-april-1-doe/",
+   "weak": true,
+   "unsure": "No price list from Oct-Dec 2026 found, so null. Subsidised prices for Brunei-registered cars (rentals) were not reported as changed in 2026; a July 2026 Indonesian car site (refused automated reading) gives RON97 about B$0.53 and diesel about B$0.31 per litre, the long-standing controlled prices. Since 1 Apr 2026 foreign-registered cars may buy only unsubsidised Shell V-Power at 16 stations at market price (raised on 1 Apr and again 21 Apr 2026; amount not found) and must enter with at least 3/4 of a tank. BSM's price page blocks automated reading."
+  },
+  "BW": {
+   "cur": "BWP",
+   "petrol": 19.75,
+   "diesel": 23.76,
+   "asOf": "2026-10-23",
+   "raw": "ULP 95: 1975 thebe/l; Diesel 50ppm: 2376 thebe/l (effective 00:01, Friday 23 October 2026)",
+   "title": "BERA press release, 22 Oct 2026: adjustment of fuel prices",
+   "url": "https://www.bera.co.bw/downloads/Petroleum/SIGNED%20Press%20Release%2022%20October%202026%20Adjustment%20of%20fuel%20prices%20(part%201)%20-%20signed.pdf",
+   "unsure": "No later BERA adjustment found up to 24 Dec 2026, so the October price is assumed still in force."
+  },
+  "CK": {
+   "cur": "NZD",
+   "petrol": 3.68,
+   "diesel": 4.12,
+   "asOf": "2026-12-23",
+   "raw": "Price Order 10/2026, effective 23 Dec 2026, maximum allowable retail price incl. VAT and levies: Rarotonga petrol 3.68, diesel 4.12 per litre; Aitutaki 3.86 / 4.31; Southern Group 4.50 / 4.75; Northern Group 4.65 / 4.85 (Order 09/2026 of 20 Nov 2026: Rarotonga 3.69 / 4.12)",
+   "title": "Cook Islands Price Tribunal, Price Order 10/2026 (MFEM)",
+   "url": "https://www.mfem.gov.ck/price-tribunal",
+   "unsure": "Maximum prices; stations on Rarotonga usually charge the maximum. Currency is the New Zealand dollar."
+  },
+  "CO": {
+   "cur": "COP",
+   "petrol": 4314.2,
+   "diesel": 3068.6,
+   "asOf": "2026-12-01",
+   "raw": "Precios vigentes a partir del 1 de diciembre de 2026, Bogotá: Gasolina motor corriente $16.331 por galón, ACPM $11.616 por galón (promedio 13 ciudades: 15.886 / 11.320); converted at 3.785411784 litres per US gallon",
+   "title": "CREG: Precios de combustibles líquidos (precios vigentes desde el 1 de diciembre de 2026)",
+   "url": "https://creg.gov.co/publicaciones/15565/precios-de-combustibles-liquidos/",
+   "unsure": "Bogotá reference price; stations may differ slightly. Pasto and Cúcuta (border areas) are much cheaper, Villavicencio slightly dearer. The ministry said prices stay unchanged until 31 Dec 2026 and January 2027 will be reviewed."
+  },
+  "CY": {
+   "cur": "EUR",
+   "petrol": 1.459,
+   "diesel": 1.818,
+   "asOf": "2026-12-21",
+   "raw": "Euro-super 95: 1,459.15 EUR/1000 l; Gas oil automobile: 1,818.46 EUR/1000 l (prices with taxes, 21/12/2026)",
+   "title": "European Commission Weekly Oil Bulletin, prices with taxes, 2026-12-21",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "unsure": "Cyprus Mail (8 Dec 2026, Consumer Protection Service) gave higher averages 1.506 / 1.912 earlier in the month."
+  },
+  "FJ": {
+   "cur": "FJD",
+   "petrol": 3.78,
+   "diesel": 3.87,
+   "asOf": "2026-12-01",
+   "raw": "Schedule 1 (Viti Levu within 3 km of a public road), maximum retail price per litre incl. VAT: motor spirit (unleaded) $3.78, gasoil (diesoline) $3.87; Vanua Levu and Ovalau within 3 km: $3.81 / $3.90; other areas and maritime: $4.14 / $4.22",
+   "title": "FCCC (Price Control) (Petroleum Prices) (No. 11) Order 2026, Legal Notice 148, in force 1 Dec 2026",
+   "url": "https://fccc.gov.fj/wp-content/uploads/2026/11/LN-148-FCCC-Price-Control-Petroleum-Prices-No.11-Order-2026.pdf",
+   "unsure": "These are maximum prices; stations may sell slightly below. Prices change on the 1st of each month."
+  },
+  "IL": {
+   "cur": "ILS",
+   "petrol": 7.61,
+   "asOf": "2026-12-01",
+   "raw": "Benzine 95 octane, self-service: max 7.61 NIS/l incl. VAT from 1.12.2026 (full service 7.87; Eilat 6.45 excl. VAT)",
+   "title": "Ministry of Energy: fuel prices for December 2026 (notice of 29 Nov 2026)",
+   "url": "https://www.gov.il/BlobFolder/news/fuel-december-2026/he/fuel-december-2026.pdf",
+   "unsure": "Diesel pump prices are not regulated in Israel and no national average was found, so diesel is null."
+  },
+  "KE": {
+   "cur": "KES",
+   "petrol": 223.96,
+   "diesel": 224.76,
+   "asOf": "2026-12-15",
+   "raw": "Nairobi: Super Petrol KSh223.96/l; Diesel KSh224.76/l; Kerosene KSh195.24/l (15 Dec 2026 - 14 Jan 2027, incl. 8% VAT)",
+   "title": "EPRA fuel price index, Nairobi (press release 14 Dec 2026)",
+   "url": "https://www.epra.go.ke/"
+  },
+  "LK": {
+   "cur": "LKR",
+   "petrol": 394,
+   "diesel": 397,
+   "asOf": "2026-11-30",
+   "raw": "Lanka Petrol 92 Octane Rs. 394 (from 30 Nov 2026, cut by Rs. 30), Lanka Petrol 95 Octane Euro 4 Rs. 490, Lanka Auto Diesel Rs. 397, Lanka Super Diesel 4 Star Euro 4 Rs. 543 per litre, island-wide",
+   "title": "Ceylon Petroleum Corporation, active fuel prices (website data); Ada Derana, 29 Nov 2026",
+   "url": "https://ceypetco.gov.lk/",
+   "unsure": "CPC revises prices at the end of each month; the next revision (end of December 2026) was not yet out. Lanka IOC and Sinopec stations normally match CPC for Petrol 92 but have sometimes charged more for 95 and Super Diesel."
+  },
+  "LS": {
+   "cur": "LSL",
+   "petrol": 25.2,
+   "diesel": 33.4,
+   "asOf": "2026-12-02",
+   "raw": "Petrol 95 M25.20/l; Petrol 93 M24.90/l; Diesel 50ppm M33.40/l; illuminating paraffin M24.60/l (all districts, from Wednesday 2 Dec 2026)",
+   "title": "Petroleum Fund press release, 1 December 2026: fuel adjustments",
+   "url": "https://petroleum.org.ls/press-releases/"
+  },
+  "MT": {
+   "cur": "EUR",
+   "petrol": 1.34,
+   "diesel": 1.21,
+   "asOf": "2026-12-21",
+   "raw": "Euro-super 95: 1,340.00 EUR/1000 l; Gas oil automobile: 1,210.00 EUR/1000 l (prices with taxes, 21/12/2026)",
+   "title": "European Commission Weekly Oil Bulletin, prices with taxes, 2026-12-21",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+  },
+  "MU": {
+   "cur": "MUR",
+   "title": "allAfrica / L'Express, 29 Sep 2026: L'essence à Rs 77,70 et le diesel à Rs 78,35",
+   "url": "https://fr.allafrica.com/stories/202609290441.html",
+   "unsure": "Newest price decision found is the Petroleum Pricing Committee rise in force from 29 Sep 2026 (petrol Rs 77.70, diesel Rs 78.35 per litre); no later revision found, so left null as the brief requires."
+  },
+  "NA": {
+   "cur": "NAD",
+   "petrol": 26.08,
+   "diesel": 29.46,
+   "asOf": "2026-12-02",
+   "raw": "Walvis Bay: Petrol 95 N$26.08/l; Diesel 50ppm N$29.46/l; Diesel 10ppm N$29.56/l (from 2 Dec 2026)",
+   "title": "AllAfrica, 2 Dec 2026: Namibia fuel price cut (Ministry of Industries, Mines and Energy)",
+   "url": "https://allafrica.com/stories/202612020388.html",
+   "unsure": "Only Walvis Bay reference prices were published; Windhoek pump prices are somewhat higher (inland transport) and were not found."
+  },
+  "NC": {
+   "cur": "XPF",
+   "petrol": 204,
+   "diesel": 206,
+   "asOf": "2026-12-01",
+   "raw": "Maximum pump prices from 1 Dec 2026 (published in the Journal officiel on 30 Nov): essence 204 F/litre (200.60 in November), gazole 206 F/litre (204 in November)",
+   "title": "Les Nouvelles Calédoniennes: Carburants, l'essence atteint un prix record en décembre (30 Nov 2026)",
+   "url": "https://www.lnc.nc/article/carburants-l-essence-atteint-un-prix-record-en-decembre",
+   "unsure": "The government announced on 10 Dec 2026 a cut of 10 F per litre from 15 Dec 2026 to 1 Jan 2027 (about 194 and 206-10=196), to be decreed on 14 Dec; the decree itself was not seen. These are maximum prices, which the companies normally charge. The January 2027 price is expected to be lower (government forecast)."
+  },
+  "NP": {
+   "cur": "NPR",
+   "petrol": 200,
+   "diesel": 200,
+   "asOf": "2026-12-15",
+   "raw": "Petrol, diesel and kerosene Rs 200 per litre in Kathmandu, Pokhara and Dipayal; Rs 199 in Surkhet and Dang; Rs 197.50 at the other depots (NOC board, Mangsir 29, 2083, unchanged since 3 Aug 2026)",
+   "title": "ShareSansar: Nepal's fuel prices stay at Rs 200 (17 Dec 2026), quoting Nepal Oil Corporation",
+   "url": "https://www.sharesansar.com/newsdetail/global-crude-oil-hits-a-four-month-low-but-nepals-fuel-prices-stay-at-rs-200-2026-12-17",
+   "unsure": "NOC's own site (noc.org.np) refused automated reading, so the figure comes from the press. NOC reviews prices about every 15 days; a cut was expected at the next review around the end of December 2026 because crude fell."
+  },
+  "PF": {
+   "cur": "XPF",
+   "petrol": 175,
+   "diesel": 175,
+   "asOf": "2026-12-23",
+   "raw": "Maximum prices for all of French Polynesia, December 2026 and kept for 1 Jan 2027: essence sans plomb and gazole 175 F/litre, pétrole lampant 147 F/litre, butane 273 F/kg (+15 F in June, +10 F on 2 Nov 2026)",
+   "title": "Radio 1 Tahiti: Au 1er janvier, les prix à la pompe maintenus (23 Dec 2026), on the Council of Ministers decision",
+   "url": "https://www.radio1.pf/au-1er-janvier-les-prix-a-la-pompe-maintenus-et-les-pensions-relevees/",
+   "unsure": "Same maximum price on every island according to the report; prix-carburant.eu also gives 175 F for 1 Dec 2026. The government decree itself was not read."
+  },
+  "RE": {
+   "cur": "EUR",
+   "petrol": 1.82,
+   "diesel": 1.62,
+   "asOf": "2026-12-01",
+   "raw": "Sans-plomb: prix maximum 1,82 EUR/l; gazole: 1,62 EUR/l (au 1er décembre 2026)",
+   "title": "Préfet de La Réunion, communiqué 30 Nov 2026: prix des carburants en décembre 2026",
+   "url": "https://guide-reunion.fr/fileadmin/images/actus/gaz-carburant/2026-11-30-communique-prix-du-carburant-en-decembre-2026.pdf",
+   "unsure": "Prefecture communiqué read from a copy hosted on guide-reunion.fr; the original on reunion.gouv.fr was not located."
+  },
+  "SZ": {
+   "cur": "SZL",
+   "title": "Eswatini Observer: fuel price decrease (mid-2026, newest found)",
+   "url": "https://www.eswatiniobserver.com/?p=12327",
+   "unsure": "No Eswatini price notice newer than September 2026 found. Newest seen (Ministry of Natural Resources and Energy, about July 2026): ULP95 E24.67/l, diesel E26.20/l. South Africa cut petrol by R3.52/l on 2 Dec 2026, so Eswatini prices have probably changed."
+  },
+  "TO": {
+   "cur": "TOP",
+   "petrol": 4.6,
+   "diesel": 5.05,
+   "asOf": "2026-12-01",
+   "raw": "Tongatapu retail from 1 Dec 2026: petrol +10 seniti to $4.60/litre, kerosene +15 seniti to $4.30, diesel +5 seniti to $5.05 (Ministry of Commerce, Consumer, Trade, Innovation & Labour)",
+   "title": "Matangi Tonga: Petroleum prices increase for Christmas season (30 Nov 2026), quoting MCCTIL",
+   "url": "https://matangitonga.to/2026/11/30/petroleum-prices-increase-christmas-season",
+   "unsure": "Tongatapu prices; outer islands (Vava'u, Ha'apai, 'Eua, Niuas) are higher. The ministry's own table was only seen as reported by Matangi Tonga."
+  },
+  "UA": {
+   "cur": "UAH",
+   "petrol": 77.71,
+   "diesel": 90.23,
+   "asOf": "2026-12-17",
+   "raw": "A-95: 77.71 UAH/l; diesel (DP): 90.23 UAH/l; LPG: 57.61 UAH/l (national average at filling stations, 17 Dec 2026)",
+   "title": "UAPress, 19 Dec 2026: fuel prices (monitoring by A-95 Consulting Group)",
+   "url": "https://uapress.info/2026/12/19/tsiny-na-palne-19-hrudnia-2026/",
+   "unsure": "Industry monitoring (A-95 Consulting Group) quoted by news, not a state statistic; 9-10 Dec averages were A-95 ~80.0 and diesel ~92.9, prices falling through December."
+  },
+  "UY": {
+   "cur": "UYU",
+   "petrol": 87.01,
+   "diesel": 62.79,
+   "asOf": "2026-12-01",
+   "raw": "Decreto 297/026, PVP from 00:00 on 1 Dec 2026, per litre: Gasolina Super 95 87,01; Gasolina Premium 97 89,49; Gas Oil 50S 62,79; Gas Oil 10S 72,05 (November: Super 90,45, Gas Oil 50S 62,79)",
+   "title": "IMPO: Decreto N° 297/026, precios de combustibles ANCAP desde el 1 de diciembre de 2026",
+   "url": "https://www.impo.com.uy/bases/decretos/297-2026",
+   "unsure": "Maximum prices, the same at all ANCAP, Axion and Disa stations in practice. Some newer diesel cars are filled with Gas Oil 10S (72,05). The government sets prices monthly and has been holding them below the import-parity reference since April 2026, so January 2027 may change."
+  },
+  "VU": {
+   "cur": "VUV",
+   "raw": "Latest official notice: as of 1 Sep 2026 retail diesel 195 VT/L, retail petrol 222 VT/L at stations supplied by Pacific Islands Energy",
+   "title": "Vanuatu Department of Energy: Petroleum price",
+   "url": "https://doe.gov.vu/index.php/energy-security/petroleum/petroleum-price",
+   "weak": true,
+   "unsure": "Nothing newer than September 2026 found, so null as the brief asks. The Department of Energy page, read on 24 Dec 2026, still shows the 1 Sep 2026 figures (petrol 222, diesel 195 VT/L) as the latest; a commercial tracker repeated them on 31 Oct 2026. Prices in Vanuatu change irregularly, not monthly."
+  },
+  "WS": {
+   "cur": "WST",
+   "petrol": 4.09,
+   "diesel": 4.75,
+   "asOf": "2026-12-01",
+   "raw": "Retail prices December 1st-31st 2026, inclusive of VAGST: Petrol $4.09 per liter (+5.0 sene), Diesel $4.75 (-9.2 sene), Kerosene $4.39",
+   "title": "Samoa Ministry of Finance, December 2026 Retail Fuel Prices (press release, 1 Dec 2026)",
+   "url": "https://www.mof.gov.ws/press-releases/december-2026-fuel-prices",
+   "unsure": "Maximum retail prices set monthly for the whole country; Savai'i stations may differ slightly."
+  },
+  "ZM": {
+   "cur": "ZMW",
+   "petrol": 34.63,
+   "diesel": 38.18,
+   "asOf": "2026-12-01",
+   "raw": "Petrol K34.63/l; Diesel K38.18/l (effective midnight 30 Nov 2026; previously K33.06 / K34.45)",
+   "title": "Energy Regulation Board: current fuel pump prices, December 2026",
+   "url": "https://www.erb.org.zm/wp-content/uploads/PressStatements/CurrentFuelPumpPricesDecember2026.pdf",
+   "unsure": "Rise reflects reinstated 16% VAT from 1 Dec 2026."
+  },
+  "ZW": {
+   "cur": "USD",
+   "petrol": 1.98,
+   "diesel": 2.01,
+   "asOf": "2026-12-07",
+   "raw": "Petrol blend (E20) US$1.98/l (ZiG52.63); diesel US$2.01/l (ZiG53.31), from 7 Dec 2026",
+   "title": "Voice of Nigeria: Zimbabwe cuts petrol, diesel prices (quoting ZERA)",
+   "url": "https://von.gov.ng/zimbabwe-cuts-petrol-diesel-prices/",
+   "unsure": "Petrol is the E20 ethanol blend (the only regular petrol); ZERA's own notice not opened (Herald refused automated access, figures match its search snippet)."
   }
  },
  "tolls": {
@@ -1219,18 +1442,6 @@
    "unsure": "The station price list for 2027 was not out yet; only the rate per km is fixed. rv: ADAC puts two-axle vehicles up to 3.5 t and over 1.9 m in category II (1.5 times), but the operator's own text puts only vans there and other vehicles over 1.9 m in category III, which costs 3 times. A coach-built motorhome may be charged 3.0. The share is an estimate.",
    "wide": true
   },
-  "RU": {
-   "cur": "RUB",
-   "perKm": 5.8,
-   "share": 0.4,
-   "rv": 1.7,
-   "basis": "Weekday tolls 2026 without transponder: M-4 Moscow-Krasnodar 5,040 / 1,105 tolled km = 4.6; M-12 Moscow-Kazan 5,250 / ~806 km = 6.5; M-11 Moscow-St Petersburg 4,580 / 666 km = 6.9. Sum 14,870 / 2,577 km = 5.8. Share: about 3,680 km tolled by Avtodor against roughly 9,000 km of expressways = 0.4. rv = category III / I on M-4 (8,400 / 5,040); category III is two axles and over 2.6 m high.",
-   "title": "T-J, platnye dorogi",
-   "url": "https://t-j.ru/platnie-dorogi/",
-   "year": 2026,
-   "unsure": "Friday to Sunday and holidays cost about 15-20% more (M-4 6,090, M-12 up to 5,909, M-11 more in summer). Avtodor's own tariff page refuses automated reading; it indexes prices around March, and no 2027 tariff was found. The 9,000 km of expressways is from an encyclopedia; most of the federal network of 66,000 km is ordinary free road. Moscow's MSD and St Petersburg's ZSD are extra.",
-   "wide": true
-  },
   "SE": {
    "unknown": true
   },
@@ -1319,6 +1530,117 @@
    "year": 2026,
    "unsure": "Very uneven: Johannesburg-Durban is tolled almost all the way (347.50 for 571 km), Johannesburg-Cape Town only 252 for 1,397 km, and the N2 Garden Route has one plaza (73). The next change is due in March 2027. rv 1.0 is for single rear wheels; an axle with more than two wheels counts as heavy, and class 2 costs about 1.6 to 2.8 times class 1. The gazette definition does not name motorhomes.",
    "wide": true
+  },
+  "BW": {
+   "unknown": true,
+   "unsure": "No toll roads; foreign cars pay a flat road safety levy (P40) at the border; Kazungula Bridge toll",
+   "title": "BURS: clearance of motor vehicles",
+   "url": "https://www.burs.org.bw/index.php/customsexcisemain/customs-clearance/clearance-of-motor-vehicles"
+  },
+  "CO": {
+   "cur": "COP",
+   "perKm": 440,
+   "share": 0.8,
+   "wide": true,
+   "title": "Noticias RCN, 15 Jan 2026: precio de los peajes en la vía al Llano 2026; RCN Radio, Dec 2026: Chusacá y Chinauta",
+   "url": "https://www.noticiasrcn.com/colombia/precio-de-los-peajes-en-la-via-al-llano-2026-980635",
+   "year": 2026,
+   "unsure": "Both routes are steep corridors out of Bogotá; long routes elsewhere cost much less per km (an older Portafolio list gives roughly 55-130 COP/km to Cúcuta and Bucaramanga). Car tolls run from 5,800 (Turbaco) to 29,400 (Cisneros). ANI tolls normally rise with inflation around 16 January; the 2027 rise was not yet published. rv null: twin-rear-wheel motorhomes pay category II, 1.15x at Chusacá but 2.4x on the vía al Llano.",
+   "basis": "share 0.8 is my estimate (the main roads between the stops are concessions with plazas every 50 to 100 km; the price by the km was worked out over two of them), not from a source. Bogotá-Girardot, about 131 km: Chusacá + Chinauta 2 x 19,700 = 39,400 COP since 1 Dec 2026 (300/km). Bogotá-Villavicencio, about 115 km: Boquerón I-II 20,800 + Naranjal 17,800 + Pipiral 29,100 = 67,700 COP, tariff valid 16 Jan 2026 to 15 Jan 2027 (590/km). Together 107,100/246 km = 436, rounded to 440. Distances from Portafolio's route list."
+  },
+  "IL": {
+   "cur": "ILS",
+   "perKm": 0.54,
+   "share": 0.1,
+   "wide": true,
+   "title": "Route 6 (Kvish 6) tariff",
+   "url": "https://www.kvish6.co.il/Taarif.aspx",
+   "year": 2026,
+   "unsure": "Km markers from Wikipedia; rental companies may bill a different customer rate plus a handling fee.",
+   "basis": "share 0.1 is my estimate (only Route 6 and two short tunnels charge; the coastal Route 2 and most roads to the sights are free, so a tour uses Route 6 for about a tenth of its distance), not from a source. Route 6 official tariff from 1 Oct 2026, incl. VAT, occasional (non-subscriber) customer. Km markers from the Highway 6 exit list: Sorek (km 100) to Iron (km 186) = 86 km, 5+ sections = 34.94 NIS; Kessem (km 142) to Iron = 44 km, 5 sections = 34.94 NIS. Total 69.88 NIS / 130 km = 0.54 NIS/km. Charges are capped by section count (min 3, max 5 in the central part); section 18 (Iron-Ein Tut) and the Carmel Tunnels (12.08 NIS per section) are extra."
+  },
+  "KE": {
+   "cur": "KES",
+   "perKm": 26.7,
+   "share": 0.02,
+   "wide": true,
+   "title": "Business Radar: Nairobi Expressway toll charges (Gazette Notice 17419)",
+   "url": "https://businessradar.co.ke/nairobi-expressway-toll-charges/",
+   "year": 2026,
+   "unsure": "Westlands exit chainage not found (full length used); rates may be CPI/FX-adjusted; whether VAT is shown in the posted rates not confirmed.",
+   "basis": "share 0.02 is my estimate (only the 27 km Nairobi Expressway charges and it is optional, so a tour uses it once or twice), not from a source. Gazette Notice 17419 (7 Dec 2023, still the operator's current schedule per Business Radar, Nov 2026), Class 3 base rates plus 16% VAT: Mlolongo to Westlands, about 27 km (KeNHA total length 27.1 km), KSh 500 -> 580; Southern Bypass to Westlands, the 8.9 km elevated section, KSh 330 -> 382.80. Total 962.80 / 36 km = 26.7 KSh/km. Stepped tariff (KSh 170-500), so short trips cost more per km."
+  },
+  "LK": {
+   "cur": "LKR",
+   "perKm": 5.0,
+   "share": 0.15,
+   "wide": true,
+   "title": "TollGuru, Sri Lanka toll guide (figures seen in search results); Ada Derana, 27 Apr 2023 and 20 Dec 2025",
+   "url": "https://tollguru.com/toll-wiki/sri-lanka-toll",
+   "year": 2026,
+   "weak": true,
+   "unsure": "Official rate table not read: documents.gov.lk did not answer through the proxy and the RDA expressway site links a file that is missing. A gazette of 17 Dec 2025 (2467/49) replaced Part A of the fee schedule; I could not see whether car fares changed. Pay at the booth in cash, by card (Visa, Mastercard, Amex) or LankaQR; ETC tags only on the Katunayake expressway. rv null: 2 axles with 6 wheels paid about 1.8x in the 2020 table.",
+   "basis": "share 0.15 is my estimate (only the expressways charge (Colombo to Galle and Matara, the airport road and the outer ring); a tour of the island uses them for about a seventh of its distance), not from a source. Fares are set per entry-exit pair. Kottawa-Pinnaduwa (Galle) 475 LKR / about 95 km = 5.0; Kottawa-Godagama (Matara) 625 LKR / about 126 km = 5.0. Both are the fares after the April 2023 rise as TollGuru gives them in search results (another TollGuru page shows 700 for Matara = 5.6). For comparison, the 2020 gazette had Kottawa-Hambantota 800 LKR / about 222 km = 3.6, before the 2023 rise."
+  },
+  "LS": {
+   "unknown": true,
+   "unsure": "No toll roads; flat border toll per entry for foreign cars (M90 in 2024, raised 2025)",
+   "title": "Lesotho News Agency: Road Fund increases toll gate fees",
+   "url": "https://www.lena.gov.ls/road-fund-increases-toll-gate-fees/"
+  },
+  "MT": {
+   "unknown": true,
+   "unsure": "No road tolls; only Valletta CVA time-based city charge (EUR 0.82/hour after 30 free minutes)",
+   "title": "CVA Valletta tariffs",
+   "url": "https://www.cva.gov.mt/Page/Tariffs"
+  },
+  "NA": {
+   "unknown": true,
+   "unsure": "No toll roads; foreign-registered cars pay a flat cross-border charge of N$534 per entry",
+   "title": "Road Fund Administration: cross-border charges",
+   "url": "https://www.rfanam.com.na/cbc-cross-border-charges/"
+  },
+  "NC": {
+   "unknown": true,
+   "unsure": "Savexpress toll barriers at Koutio (express road north of Nouméa towards Païta and the airport) and Tina (towards Mont-Dore); price per pass not found",
+   "title": "Les Nouvelles Calédoniennes: Savpass, une carte d'abonnement pour les usagers de la Savexpress",
+   "url": "https://www.lnc.nc/article/transports/savpass-une-carte-d-abonnement-pour-les-usagers-de-la-savexpress"
+  },
+  "NP": {
+   "unknown": true,
+   "unsure": "No toll roads; the only toll is the Nagdhunga tunnel west of Kathmandu, since 1 Nov 2026: cars Rs 65 into the valley, Rs 60 out, cash or QR",
+   "title": "The Kathmandu Post, 20 Nov 2026: Nagdhunga tunnelway collects Rs16.4 million in tolls in first 15 days",
+   "url": "https://kathmandupost.com/national/2026/11/20/nagdhunga-tunnelway-collects-rs16-4-million-in-tolls-in-first-15-days"
+  },
+  "SZ": {
+   "unknown": true,
+   "unsure": "No toll roads; flat border road toll E150 per entry for foreign cars",
+   "title": "Independent News: new toll fees take effect at Eswatini borders",
+   "url": "https://independentnews.co.sz/27184/news/new-toll-fees-take-effect-at-eswatini-borders/"
+  },
+  "UY": {
+   "cur": "UYU",
+   "perKm": 2.3,
+   "share": 0.85,
+   "wide": true,
+   "rv": 1.0,
+   "title": "El Observador, 6 Dec 2026: peajes en Uruguay, la suba de diciembre",
+   "url": "https://www.elobservador.com.uy/peajes-uruguay-quienes-no-pagan-y-como-pedir-descuentos-80-la-suba-diciembre-n6066356",
+   "year": 2026,
+   "unsure": "Distances are my own approximations. On long interior routes the figure is far lower (Montevideo-Rivera: 3 plazas, about 500 km = about 1.1 UYU/km). Tolls rose twice in 2026 (June, Decreto 121/026, and 1 Dec). No cash: foreign-plated cars need a tag, a registered Pase Turista or the Abono Extranjero (15 days unlimited, 1,141 UYU in Feb 2026; December price not found). rv 1.0 assumes single rear wheels; a motorhome with twin rear wheels probably pays category 3 (about 1.3x).",
+   "basis": "share 0.85 is my estimate (every national route between the stops has plazas (Ruta 1 to Colonia two, the Interbalnearia two), and the price by the km was worked out over those routes; only town streets are free), not from a source. Telepeaje price per plaza since 1 Dec 2026: 181 UYU (basic tariff 212.84, SUCIVE 232). Montevideo-Colonia on Ruta 1, about 177 km: La Barra de Santa Lucía + Cufré = 362 (2.05/km). Montevideo-Punta del Este on the Interbalnearia, about 135 km: Pando + Solís = 362 (2.68/km). Together 724/312 km = 2.32. Plaza list from MTOP."
+  },
+  "ZM": {
+   "unknown": true,
+   "unsure": "Flat K20 per toll plaza for light vehicles, not distance-based",
+   "title": "NRFA: update on revised tolls for selected vehicle classes",
+   "url": "https://nrfa.org.zm/wp-content/uploads/2026/02/UPDATE-ON-REVISED-TOLLS-FOR-SELECTED-VEHICLE-CLASSES.pdf"
+  },
+  "ZW": {
+   "unknown": true,
+   "unsure": "Flat ZINARA toll per plaza for light vehicles (US$3, US$4 on premium roads), not distance-based",
+   "title": "Pindula: ZINARA toll fee increase effective 5 January 2024",
+   "url": "https://pindula.co.zw/2024/01/04/zinara-has-announced-an-increase-in-toll-fees-effective-5-january-2024"
   }
  },
  "areas": {
