@@ -112,9 +112,9 @@ let order = new Map(); // station id -> position in the route
 
 // ===================================================================== language
 const t2s = new Map([...T2S.from].map((c, i) => [c, [...T2S.to][i]]));
-// 著 becomes 着 as a particle, but stays in words such as 著名.
+// 著 becomes 着 as a particle, but stays in words such as 著名. 乾 stays in names such as 乾隆, and 計畫 is written 计划.
 const toSimplified = s => Array.from(s, c => t2s.get(c) || c).join('')
-  .replace(/着(?=[名作称者])|(?<=[显原名巨编卓])着/g, '著');
+  .replace(/着(?=[名作称者])|(?<=[显原名巨编卓])着/g, '著').replace(/干(?=[坤隆陵州])/g, '乾').replace(/计画/g, '计划');
 // Station content exists only in Traditional Chinese, so other languages show it as is.
 const content = s => state.lang === 'zh-CN' ? toSimplified(s) : s;
 const noEmoji = s => s.replace(/^[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\s★]+/u, '');
@@ -380,10 +380,14 @@ function renderTools() {
     }
   }
   if (state.origin) html += `<p class="hint">${esc(t('clockNote', { t: timeText(state.departHour) }))} <button type="button" class="link" data-tool="clock">${esc(t('clockSet'))}</button></p>`;
+  if (onOsm()) html += `<p class="hint">${esc(t('roadData'))} ${OSM}</p>`;
   $('tripTools').innerHTML = html;
 }
 function nightRow() { return `<li class="stop night">${esc(t('overnight'))}</li>`; }
-const legRoad = l => l.sea ? t(l.sea === 'ferry' ? 'ferryLeg' : 'flightLeg') : l.hwy ? content(l.hwy) : t(l.estimated ? 'estimatedRoad' : 'mainRoads');
+// Taiwan's branch roads carry 甲, 乙 or 丙, on English signs A, B or C.
+const branchOf = n => state.lang.startsWith('zh') || state.lang === 'ja' ? n : n.replace(/[甲乙丙丁戊己]/g, x => 'ABCDEF'['甲乙丙丁戊己'.indexOf(x)]);
+const roadText = s => content(s).replace(/\b(JP|KR|TW):([EF]?)([\d甲乙丙丁戊己-]+)/g, (_, land, fast, n) => t(`road${land}${fast}`, { n: branchOf(n) }));
+const legRoad = l => l.sea ? t(l.sea === 'ferry' ? 'ferryLeg' : 'flightLeg') : l.hwy ? roadText(l.hwy) : t(l.estimated ? 'estimatedRoad' : 'mainRoads');
 const legPart = l => l.parts > 1 ? t('partOf', { part: l.part, parts: l.parts }) : '';
 function legRow(l) {
   const road = legRoad(l), part = legPart(l);
@@ -1001,7 +1005,7 @@ function factsHtml(x) {
   return `<h3>${esc(t('hours'))}</h3><p>${esc(content(x.hours))}</p>
     <div class="cut"><h3>${esc(t('cutoff'))}</h3><p>${esc(content(x.cutoff))}</p></div>
     <h3>${esc(t('booking'))}</h3><p>${esc(content(x.reserve))}</p>
-    <p><a href="${esc(x.resUrl)}" target="_blank" rel="noopener">${esc(t('officialSite'))}</a></p>`;
+    <p><a href="${esc(x.resUrl)}" target="_blank" rel="noopener">${esc(t(x.media ? 'mediaSite' : 'officialSite'))}</a></p>`;
 }
 // A foreign licence is worth something different in every country of East Asia.
 function licenceHtml(p) {
@@ -1050,6 +1054,7 @@ function landHtml(p) {
   const code = core.countryAt(p), c = RULES[code];
   return c ? `<div class="guide"><details><summary>${esc(t('drvIn', { name: landName(code) }))}<small>${dots(t(c.side === 'L' ? 'sideL' : 'sideR'), c.emergency.all || c.emergency.police)}</small></summary>${rulesHtml(code)}</details></div>` : '';
 }
+const onOsm = () => plan.days.some(d => d.legs.some(l => !l.sea && core.roadBetween(l.from, l.to)?.osm)); // the trip drives on roads whose data need a credit
 const OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
 // Added places were located with OpenStreetMap, whose licence asks for a credit.
 const noteHtml = added => `<p class="hint">${esc(`${t('contentNote')} ${t('refNote')}`.trim())}${added ? `<br>${esc(t('placeData'))} ${OSM}` : ''}</p>`;
@@ -1210,8 +1215,8 @@ function parkLines(parks) {
     return [...shut.filter(l => l.kind === 'limited'), ...drive, ...shut.filter(l => l.kind === 'shut')];
   });
 }
-// Seasonal park roads that also carry through traffic, and whether a drive between two stops follows them.
-const THROUGH = [...new Map(Object.values(ROADS.parks).flatMap(g => g.roads).filter(r => r.through).map(r => [r.name, r])).values()], followed = {}; // two parks may share a road
+// Seasonal roads that carry through traffic, in the parks and elsewhere, and whether a drive between two stops follows them.
+const THROUGH = [...new Map([...Object.values(ROADS.parks).flatMap(g => g.roads).filter(r => r.through), ...ROADS.winter].map(r => [r.name, r])).values()], followed = {}; // two parks may share a road
 const shutOnLeg = (l, day) => l.sea ? [] : THROUGH.filter(r => core.roadSpan(r, day).shut &&
   (followed[`${r.name}|${[l.from, l.to].sort()}`] ??= r.line.some(x => core.followsRoad(l.from, l.to, core.decodeLine(x)))));
 const listText = names => new Intl.ListFormat(state.lang, { type: 'conjunction' }).format(names);
@@ -1713,7 +1718,7 @@ function tripText(full = true) {
       if (CITY_MICRO[id]?.foods?.length) row(t('foods'), CITY_MICRO[id].foods.map(f => content(noEmoji(f.name))).join(zh ? '；' : '; '));
       if (c) { const m = new Date(day).getUTCMonth(); row(t('weather'), t('wxUsual', { m: new Intl.DateTimeFormat(state.lang, { month: 'long', timeZone: 'UTC' }).format(day), hi: degrees(c.hi[m], id), lo: degrees(c.lo[m], id), mm: `${c.rain[m]} mm` })); }
     }
-    row(t('officialSite'), p.resUrl || p.url);
+    row(t(p.media ? 'mediaSite' : 'officialSite'), p.resUrl || p.url);
     return rows;
   };
   const dayName = i => t('dayN', { n: i + 1 }) + (state.startDate ? ` ${dateText(plan.clock.days[i].day)}` : '');
@@ -1733,6 +1738,7 @@ function tripText(full = true) {
   put(`RoadTrip Butler | ${routeTitle(thisRoute())}`, and(distText(sum('miles')), `${Math.round(sum('driveHours'))} ${t('driveUnit')}`, sum('seaHours') && t('seaHours', { h: sum('seaHours').toFixed(1) }), plan.voyage && t('crInPlan', { name: content(voyageTrip(state.voyage).name), n: plan.voyage.nights }), t('leaveAt', { t: timeText(state.departHour) }), isRv() && pair(t('travelRv'), lengthText(state.rvFt))),
     t('xpMade', { d: new Intl.DateTimeFormat(state.lang, { dateStyle: 'medium' }).format(new Date()) }), t('xpOffline'), pair(t('xpOpen'), shareLink()), t('contentNote'));
   if (state.currency && rates) put(t('fxRate', { d: new Intl.DateTimeFormat(state.lang, { dateStyle: 'medium' }).format(rates.at) }) + ' Rates By Exchange Rate API https://www.exchangerate-api.com');
+  if (onOsm()) put(`${t('roadData')} © OpenStreetMap contributors https://www.openstreetmap.org/copyright`);
   put('', `== ${t('xpOverview')} ==`);
   plan.days.forEach((d, i) => put(`${dayName(i)}${zh ? '：' : ': '}${dayParts(d).join(' → ')}`));
   const ports = full ? portsBy(plan.route, NEAR_PORT) : [];
@@ -2699,7 +2705,7 @@ function goToPoint(lat, lon, zoom = 14) {
 // Small stops, and those that would crowd others, are left out until the map is near enough (tools/zoom_from.mjs).
 function hintText() {
   const z = Math.round(state.zoom), seen = engine().sees(), n = Object.values(POIS).filter(p => p.zoom > z && !order.has(p.id) && isShown(p) && seen(p)).length;
-  return (n ? `<b>${esc(t('legMoreStops', { n }))}</b> ` : '') + esc(t('legZoomHint'));
+  return (n ? `<b>${esc(t('legMoreStops', { n }))}</b> ` : '') + `<span>${esc(t('legZoomHint'))}</span>`;
 }
 function renderHint() { const el = $('legHint'); if (el) el.innerHTML = hintText(); }
 function renderLegend({ zones, parks, cities, unis, ports, sights }) {

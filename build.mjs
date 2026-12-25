@@ -1,6 +1,6 @@
 // Assembles src/, data/ and vendor/ into one self-contained HTML file: node build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
-import { addStops, addAreas, addCampuses, addPorts, addSights } from './tools/add_stops.mjs';
+import { addStops, addAreas, addCampuses, addPorts, addRoads, addSights, markMedia } from './tools/add_stops.mjs';
 import { readTickets } from './tools/costs.mjs';
 import { setSightZooms, setZooms } from './tools/zoom_from.mjs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
@@ -22,7 +22,10 @@ for (const [id, city] of Object.entries(more.cities)) {
 addStops(data, JSON.parse(read('data/east_parks.json')));
 addStops(data, JSON.parse(read('data/world_stops.json')));
 addStops(data, JSON.parse(read('data/more_stops.json')));
+addStops(data, JSON.parse(read('data/asia_stops.json')));
 addSights(data, JSON.parse(read('data/city_sights.json')));
+addSights(data, JSON.parse(read('data/asia_sights.json')));
+markMedia(data);
 // Which stops the map leaves out when it is zoomed out, and from which zoom each comes in.
 setZooms(data, Object.fromEntries(read('data/fame.txt').split('\n').filter(l => l && l[0] !== '#').map(l => [l.split('|')[0], +l.split('|')[2]])));
 // Food beyond the Asian places the catalogue lists, for its cities elsewhere: what to eat, and the page that says so.
@@ -59,17 +62,19 @@ for (const [id, c] of Object.entries(checks.stops)) {
 // Park guides and campgrounds. Stations with neither simply show no park section.
 data.GUIDES = JSON.parse(read('data/parks.json')).parks;
 data.PARK_ROADS = JSON.parse(read('data/park_roads.json'));
+data.PARK_ROADS.winter = JSON.parse(read('data/winter_roads.json')).roads.map(({ name, from, to, line }) => ({ name, from, to, line }));
 data.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 data.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
 if (data.ROAD_COUNTRIES.roads.split(',').length !== data.ROAD_LINES.roads.length) throw new Error('road_countries.json is out of step with road_lines.json: run tools/road_countries.mjs');
+addRoads(data, JSON.parse(read('data/east_roads.json')));
 data.STAYS = JSON.parse(read('data/stays.json'));
 // Every sight needs a time: from a page that says so (it has an address), or our estimate.
 for (const line of read('data/sight_times.txt').split('\n')) {
   if (!line || line[0] === '#') continue;
-  const [stop, name, min, max, url, title, note] = line.split('|');
+  const [stop, name, min, max, url, title, note, day] = line.split('|');
   const a = data.CITY_ATTRACTIONS[stop]?.find(x => x.name === name);
   if (!a) throw new Error(`sight_times.txt: no sight ${stop} ${name}`);
-  data.STAYS.sights[a.id] ||= { min: +min, ...(max && { max: +max }), ...(url && { url, title, checked: '2026-12-24' }), ...(note && { note }) };
+  data.STAYS.sights[a.id] ||= { min: +min, ...(max && { max: +max }), ...(url && { url, title, checked: day || '2026-12-24' }), ...(note && { note }) };
 }
 for (const [stop, list] of Object.entries(data.CITY_ATTRACTIONS)) for (const a of list) if (!data.STAYS.sights[a.id]) throw new Error(`sight_times.txt: no time for ${stop} ${a.name}`);
 data.PASSES = JSON.parse(read('data/passes.json'));

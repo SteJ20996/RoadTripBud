@@ -2,7 +2,7 @@
 // the ones it only passes (Munich to Venice needs an Austrian vignette though nobody stops there).
 //   node tools/road_countries.mjs <countries-10m.json from the npm package world-atlas (Natural Earth, public domain)>
 // Writes data/road_countries.json: for each row of road_lines.json without a country of its own, either one
-// code, or miles per country in driving order; the same for the corridors that cross a border.
+// code, or miles per country in driving order; the same for the corridors that cross a border, those of east_roads.json too.
 import { readFileSync, writeFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url), read = p => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
 const topo = JSON.parse(readFileSync(process.argv[2], 'utf8')), { scale, translate } = topo.transform;
@@ -72,9 +72,9 @@ function through(line, length) {
   const kept = [...sum].filter(([, d]) => d >= 1 || d > all / 2);
   return !runs.length ? '' : kept.length > 1 ? kept.map(([c, d]) => `${c}${Math.round(d / all * length * 10) / 10}`).join(' ') : kept[0]?.[0] || runs[0].code;
 }
-const LINES = read('data/road_lines.json');
+const LINES = read('data/road_lines.json'), EAST = read('data/east_roads.json'); // the rows of the second name their country themselves
 const roads = LINES.roads.map(row => { const c = row.split(' '); return c[4] === '-' ? through(c.at(-1), +c[2]) : ''; });
-const corridors = Object.fromEntries(Object.entries(LINES.corridors).map(([k, v]) => [k, through(v.split(' ')[1], +v.split(' ')[0])]).filter(([, v]) => v.includes(' ')));
+const corridors = Object.fromEntries(Object.entries({ ...LINES.corridors, ...EAST.corridors }).map(([k, v]) => [k, through(v.split(' ')[1], +v.split(' ')[0])]).filter(([, v]) => v.includes(' ')));
 if (process.argv[3] !== '--dry') writeFileSync(new URL('data/road_countries.json', root), JSON.stringify({ source: 'Natural Earth 1:10m via world-atlas 2.0.2', roads: roads.join(','), corridors }) + '\n');
 const count = {};
 for (const r of [...roads, ...Object.values(corridors)]) for (const c of r.split(' ')) { const k = c.replace(/[\d.]+$/, ''); if (k) count[k] = (count[k] || 0) + 1; }

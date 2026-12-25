@@ -1,5 +1,5 @@
 # When a stop can be visited. Read from the hours and cutoff texts of the original catalogue (sjrt01_full_geo_data.json)
-# and of the stops added later (east_parks.json, world_stops.json, more_stops.json).
+# and of the stops added later (east_parks.json, world_stops.json, more_stops.json, asia_stops.json).
 # Corrected with card_checks.json on 2026-12-24.
 # Only stops that shut as a whole, or whose main sight (kind starts with m) does. A stop that is not listed is open all
 # day or its text gives no usable time, and then nothing is checked. Months the text does not cover are left out,
@@ -168,3 +168,13 @@ ninhbinh|07:00|16:00|e|
 portarthur|09:00|17:00|c|
 cotopaxi|08:00|16:00|e|
 pucon|07:00|10:00|e|
+yanmenguan|08:00|18:00|c|4-10
+yanmenguan|08:30|17:00|c|11-3
+panjin|08:30|16:30|e|
+benxi|08:00|16:00|e|
+tianzhushan|07:00|15:00|e|
+yueyang|07:00|18:30|c|5-9
+yueyang|07:30|18:00|c|10-4
+osorezan|06:00|18:00|c|5-10
+pingliang|07:30|16:00|c|12-2
+laoniuwan|08:00|16:30|e|

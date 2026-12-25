@@ -29,29 +29,17 @@ function createCore(DATA) {
   const countryAt = p => p.id === 'macau' ? 'MO' : countryOf(p); // Macau shares Hong Kong's region but not its rules
 
   // ---------------------------------------------------------------- WGS-84 -> GCJ-02
-  // Coarse outline of mainland China as [lat, lon]. A bounding box is not enough: it also
-  // swallows Korea, western Japan, northern Vietnam and northern Thailand.
-  const MAINLAND = [
-    [53.5,121.5],[53.3,125.0],[51.4,126.9],[49.6,127.9],[49.0,130.2],[47.7,131.0],[48.4,134.8],
-    [46.5,133.9],[45.0,132.0],[43.0,131.2],[42.4,130.6],[42.9,129.9],[42.0,128.2],[41.5,127.0],
-    [41.7,126.6],[40.9,125.8],[40.05,124.4],[39.4,123.4],[38.5,121.2],[37.5,122.9],[36.0,121.3],
-    [34.5,120.6],[31.8,122.2],[29.9,122.7],[27.5,121.4],[26.2,119.95],[25.3,119.9],[24.55,118.35],
-    [24.3,118.15],[23.2,117.2],[22.4,115.2],[21.6,113.9],[21.2,111.0],[20.0,111.2],[18.0,109.9],
-    [18.2,108.5],[19.8,108.4],[21.4,108.1],[21.6,107.5],[22.0,106.7],[22.9,106.6],[23.3,105.4],
-    [22.7,104.0],[22.5,103.0],[22.5,102.3],[21.2,101.7],[21.6,100.2],[22.1,99.2],[24.0,97.6],
-    [25.4,98.1],[27.6,98.5],[28.3,97.4],[29.0,96.1],[27.9,93.0],[27.9,91.6],[27.3,89.0],
-    [28.1,88.2],[27.9,86.5],[28.6,84.2],[30.3,81.2],[31.4,78.8],[32.6,79.0],[34.4,78.2],
-    [35.6,76.2],[37.2,74.9],[39.5,73.7],[40.4,75.6],[42.0,80.1],[45.0,80.0],[45.3,82.5],
-    [47.1,83.0],[49.1,87.4],[46.5,90.9],[45.1,90.9],[42.7,96.4],[41.7,105.0],[42.4,107.5],
-    [42.5,110.0],[43.7,111.9],[45.0,112.0],[46.4,117.4],[46.8,119.9],[47.8,118.4],[47.9,115.6],
-    [49.8,116.7],[49.6,117.8],[50.3,119.3],[52.0,120.7]
-  ];
+  // Mainland China from Natural Earth's borders, true to about 2 km on land and wider over the sea; made by tools/china_outline.py.
+  // Hong Kong, Macau, Kinmen and Matsu are outside. Edges are kept by degree of latitude, as every point of a route is looked up.
+  const MAINLAND = 'urh@quqE_CeH_BMq@lA_AcAvAbCkBu@qH|He@lDvCfNkCtChBzCmFtCDhE_EpIgFKRpDeBlBoAnGlAvCwFe@cE~@_Am@kDx@gAvDyD\\yHcB^mEsL{EAvBkC|B\\pBsAv@{@zDfAz@bAtKwDhBw@jC?hGtAjAt@tEuGfI_@rG_En@cLrM~ExDj@vGzCzFS`CvAPbA|BbIs@rEtFT`Fy@bAjHjLoBlEcDG~@rHpC|BfL~BgQpR|@pBtJjDiAnBoFzAcBvDlF`CzBlEhC?fBbEnB\\}AzFuFlCgFhNf@dBqCfCdE~EpAw@jGdGfDdA]hBv@rB}@h@c@tD`@lEdBn@iF`F`@bCrKnD~@hDhC{AjDLrFgBhAeCdFyCbEj@hCu@l@_BjAR`@rBrNh@lDyEjA~BhBFNfBkB`BXpC_BCe@bCdC`Ma@`BiBdA{Fo@}@zBuMBsFbBMfAxEnNxJhLZhI_CrBUpBzDfJeFvCoEqBcC`KwE~@kG_BeDn@QzDhAt@iB`E~@nA{AbBk@|DFzPeBxE]}@_MgCkEeFsNbB_FsEsC@HyFeGxAUrD{BhCpChFmAl@[tGcBx@e@lImFgBu@rBcDiA{FxEyCuCgH|BmA`GgIHuFiK{BSjCpPkBjH|@nEEbM|ClL~IpO_ExEwKwKeGBo@pCs@Lc@gBkDtAMjGwPg@uEeGIiEwDpBsGNaBkBwF}Ao@m@jBkDoEmGgDeCoEVeAcAwCKjBwIcPsJz@_FaC_DoE`CWtAwFfAoAqC~Aq@yC{B_D~BkGmCwMuAqDn@{Cc@kCdAuJm@uA|AgDb@aIeAcBbA{JIeA~@f@hC_CnBw@~E~Ft@`AjB[bA{JtD_ELoBpBcAiAwBjCoIWqC~FmBCkD|DDhG}H|Dx@nB_BjDdHdDhDEX~BfCxB{HhNxA~EuEpNStHhC~JuAfC}LoKwA@k@aE_BHyMlGsAtDvDjFFjBoIf@}ByGiDcBm@x@lAjEyAtBcDbAPvJdAtD_@jFrFv@w@pHhA`BvGt@`ApFm@zGeAp@wBdLYfLkFpC_AnE~DhDZlFpBvBB~AbB`@rCwCtD`EDvChDjJbI~Bk@`C`A`YhC`GbDz@pDhEhA_AjBRtBpMbEvGWnB|BfEvCnAPcBzB}AvCfBzBxEt@dHeAdAfBp@y@lA|Ap@}C~BlE|IMvCvAhAIlD{CjAF`EaBjEmDSmBtL_E`Gf@|DdEjEHfDcCdEqBdNb@~JiBUuC_FaARcCpKjA~DaE`CfApCm@bDx@tHfG~HlA`J`EnFdJtFxB|E`KfEAxBjDjD`Et@jE{A\\pEyDjFuF~@oR_FgDtAeCM}E~KtFlMfAlOjDC}ApPfEzEDrH_ApA`AdIyA_@Kh@lApCSlGyFjHJtDkCtCKfEoBNy@fBr@fCo@rBnHvArAhDyDzLiC|@{B[m@z@~ClDjHwAjAdBFbDcOhF}C`GaFpAfD`D{AfJhAhCwAfPgGPqDwCkCMwArEhE|FGfF{BjG}AIuAdCoAhIeFrCeBzGqAv@iDo@}@nBmDtAaB{@_@bB_Bj@_A~I|BtLlCnBy@dFyCh@}DzEqEjAo@t@V~BiCD}ClDJ`DfAv@iDpDo@vCv@|BqFbH}ABWjCeDxCyE|Ls@hIcCr@qBw@cBlCsEVi@jQuBhIjAxCdBv@{ApFpLjA~@dDxAInClBQlF{MrFcCbKmCtBgC|FCnDmE|NJpC}Am@gCfAeB_CgCrCNzDaJhMa@|DpA`IwCjESrCoDdAiGbFiD\\wEtEm@xB|JhHkA~IqGc@aC|BaEmFcC|DcEhBaKsCgNnMk@lBuJJeGdC{@iNgBuEnIcAfFwIq@gGiEkAyB{IuBaA^uBzAw@IgAcKcJeN|Kk@~CaAaCiDr@sGeDq@fAi@pT_BzEkHfIsRZsJbCiDQsGkNiCQkD|BuAnF}EpGiBzP{AdD{RfH_Fb@kL`G}LuACrB|BlE_CdDhAtG[hPoBlEDvGwBjEBvFsBnCK~CoE~JoHbAnCjGp@xMwIvCy@pGoBhBeBAqAmC}ABw@wAoCxAaIOkJ|FyEnKY|CzAzCCxBuIjBeA`CaChLl@|I~BhBwE|CmAdG~@nF{F~Iy@uDmBuA@uFeCcEfDqCa@cEcBwB}@gFcCo@m@oCkK~OkBJcF}C_C|CcBw@yGbAuBpDeLf@sEqCoCb@cBbCeHrYCdLlCjDdBk@f@z@E~DqD~GmEhB{C?qClB{AgA[yDwA_@oDhFuItEeFsAaETw@yKiFqDiF`AqBrCqBWyMwIyAgIVkIyMgVHwH}DtCuD_B`CmIa@oGl@oB_K{UtGsBvAaB~Bx@zDwAMwLuDkHj@eEqCyDbEkCyDcIcG_D}@iBoImAcDcFcEIgC{D}@eH|B_^_@cHcCiJl@gNkMcPwEUgEeOkBmAuN_f@RyE}DwLWqGsF}D_AgWcBs@sE|A_BsBmXvFuIoE{ByQmAJsBpIiBJsEsN`AcF_ByB{FxAeBpEiGkC{c@hRoC`C{EcA{LtAkHkBcBv@aBoGs@?oDlNj@xNmBtFo@r@}@]_GiN[}PsBmBoAwNb@yHmI_j@mBuFnAgE~Ey@fBwHoDmQfFmMO_CyFuCmIa@cBlF]jHgBnCqKaDoIiFmQ}CkGsEaXiIeLeHmOeAKaG`HkVxDyVRiIgAgK^{WbCoDdDfAf@o@gA_J}JkRSaP}FsBw@mEgCe@yEPyEhDeGSoQ~CyLmCsLiGaBaCSoXaCeFwAcOwJuJiCXmBcBsClCyCSeFeGXgFkAyGtBwPcBsEyAkRpGKp@cBfAA~AfFdBd@`DeD~C{MdAFrC~E|AoAdDcStC_F@kDbB{B`H}@vDaL?_F`FaG^yI{BmGNwJ|KaL?sGuBsBDcEvFkA`EkOfAb@bGcFpDMr@mAhCb@jQeNjCyI`DeBdBTpC_D`HPx@eBnOlHvJgEvDKzOdQdOvBnCkE~FwAlAkCfCK_AoJnD_K^kF_AmCtC_EGy^`C_JX_OsAiV`AaECyLpBmUvCyJrKiLV}NhHwHvCsNxD{EnDeTs@qUtFtCxGFtBoLha@sQbIqA`TyZrJmA}Bes@|LqmCaF}`@dHcjACs@{Cf@}@uBrAgBxB`@@{KvCcLlJmHxDgHfJ}_AjNse@_Fsq@jLGVeWtBcDyHeM_a@}`BmIawAnBwe@cBgIj@gQm@oMgEkJ_DkNQeHeGuTea@kb@_IwYu@mI_IsJcAeJqDUqHpE}FxKuFdF{Dv@_C|DiEw@mGcF{EYaPwJsCoE}AcGh@oZzGyItBcIxFqt@oIwPkBoK}MsSoJeFsAqIhBwMi@{WuBsS{L}SaAoI{DcDqElAkK_HqJeLkAsHsByDz@s_@oIwC{Ad@aA{InDqEGyFoDmEeF_VzAe[oD}FdBwAs@wClCkCpBoP_@oJfAeJaDaKyAcAeAn@cHY{DzFiE^cCjB}NbYyBw@gB~IkGdB{DvRcL`M{BnUdA|XjTjX}HdQcCnNnAbSu@~NnB~HtFpIcMdT{LzB{E{P_Q?yMgMmESqz@kg@jHkVdBeKNwLpEwUwI}TuG{K_@eDsBwAyBuF_A_[w@iF{CuEoNqA]jJiAhAiBsEqHcBsGuKoIi@mI}LgEwAuAl@AiBuBIoB_EiBh@[sBqDo@aCwCwE}AQcC}KmSeAuHyC}ByBZiCcDmFh@{EfGeKcEaEzO`BlVeAxAoG@qEmNmXkb@GiUsH{i@@aKkD{O`CcBm@s[mAkQoBuFdByKwA_A~Aw@aBoChBoDh@}InGiNm@eGvGuHt@gNvBgCKaD|AiCSs@mB^i@mAY_LtF{TrAwAg@gE~CaF`EnDk@}JzGwGS}Eh@_@t@hC|AcAt@jDdCOf@iAu@mBvBaGbCVFwCjDuCxBdApAuF|A|Fv@IhC}MnDrAxAtC`OaL~@{CpCBtB|AtAcGr@m@`BhAnAMv@yEfBbDbBb@hAyBaCy@MqCfFdC~Gu@pReUvCC`E{C~EzCdBkClDv@lFgO|Ch@nEdDnE}AzCt@jB_Al@qErEwBvCmHc@aFnBeENeGQeH}@mAFiNgAuAzAcGzDrAQmFlAmFvDiFsAmEbBuFgDkAFkEfA}A|Do@^}HzC}@x@gErB?t@}CnBI|GgPb@}A}@}JtAiEc@iG|N~GnBsDzCKGiGrC^zC}CnACzHhHnC?fJoMfJuBt@sG_CaT|CcIcAgEv@eL{@}ENqG}AsIx@aKyI}GkCM\\eGiIyOq@iH|@wQwHkLcGog@pAiDa@oCfAm@a@{AxBi@ZkD|FfAzFvFfDy@lAkC~IeF~MnLpAnCRvIxD`GhCz@vGqC|AlErDlBbIfB|Aw@tEz@tD`FlEnB~CoDfBlCr@iBjBZhFlLzCaA`GzBAnAvB~@EnCtBhApAcAhCfCl@yAjA|@h@g@X`BrA\\|CpM|KzCfGq@|Av@~CbJ{Knz@oEfF`AfCrDzB`@|DvEd@`G|IMpE`CnHKxF|At@f@vD~HiGff@kK|CpBdCS|F|A~Jk@nB|@bDaFlCMbFtA~BhC`D]pDrErFq@Z|C|A~@a@zLrAdALhHbDdJjAt@d@o@?gEnBgChBYlAjBaDz@r@zAfABcBp@{EhIaKn@g@vGwBk@h@`F}ArCVjBf@u@ZlBdM|DrB}@~AzAl@i@fIvBK|EzCpBmChEGzDn@W|AfFbB?JrAf@cAlB|Al@{@dGlNjBn@YtLfBtLiA~MlAdMbGYj@uAbGgCfBwDxCgB|KxHiAdGsBZRnFz@~@@dLyB|DGzMSfAs@W]rCn@nC]z@_BuCsBpFeAREw@gBbAaA`EeA^pExGoAzEdAaBdAzEfBdBfBS~FvCbDi@F`DdKjIxClHdCf@|DtF\\u@XlNtCfFrAkA_@|EtBr@XxC`DnBa@nFdFvOpC_@HrEw@lApDrAp@`FvBx@rBxGfGxIxAIf@rAjDl@fBnB~EqDHNbLf}@|MpS}BbMxJ_DjHjEeAjNbWlp@rGrg@mWhHkNw]iCtQcRpBev@{{@{LfQqBza@`i@lh@d[nbAhTlCjQzWBbLjMrQmQr`@rRlM`PqE|IyQ~Dsx@zZ{TtKdBbBjN~EPzEwLIgVmJmCkH}ReJuAcEuTk]gL}HeMtIkI~ShL`J}MzMy\\qD_b@zOsj@nh@vMpEzOiEvVhNvl@rQzVtKtArd@p`Aj]jWh`@w~@frAgh@nTInM_[hNeD~JgUvNoGhSsChPrH`YoEhQvs@xCuOnNuLw[ob@_NwBZqM`HyDbIzH~n@[zOtYv\\^bFfMxRlIrXwA`OrYvNnCkAbSfv@dYxBrLjOlChC|SlD?QkCpBjCtH?~@|D|RZbKcNbNxApTzUdBdZ|KlDdXb`@mJ??rX|AaBnC`BlC??wG@CVNtJhAzi@zj@|AhNtIhF[zL~[fW|Pv{@iF|Y`MpKpDh`@OVyFi@eG`I|CtL]zCzDdF|D}Ap@tBIZrIfGrCqKjLnAoDzO|KpQ_DdKpVtNoHzj@nIpNfJ`cAnVvAhGzIjGaB?iUl~@yI~UzWv`@pGpg@l}@sU``Aik@hGoWuFkOwY_P{HsFsYyo@pDgZqEtCvRlZ??vQ{Z?iJdGbJ~{@ _cj@{||EwG?[hCtCrCbCyBf@p@MoC'.split(' ').map(line => decodeAt(line, 1e3));
+  const EDGES = {};
+  for (const ring of MAINLAND) ring.forEach((p, i) => {
+    const q = ring.at(i - 1);
+    for (let d = Math.floor(Math.min(p[0], q[0])); d <= Math.max(p[0], q[0]); d++) (EDGES[d] ||= []).push([p, q]);
+  });
   function isInMainlandChina(lat, lon) {
-    if (lat >= 22.13 && lat <= 22.52 && lon >= 113.82 && lon <= 114.45) return false; // Hong Kong
-    if (lat >= 22.08 && lat <= 22.22 && lon >= 113.52 && lon <= 113.61) return false; // Macau
     let inside = false;
-    for (let i = 0, j = MAINLAND.length - 1; i < MAINLAND.length; j = i++) {
-      const [yi, xi] = MAINLAND[i], [yj, xj] = MAINLAND[j];
+    for (const [[yi, xi], [yj, xj]] of EDGES[Math.floor(lat)] || []) {
       if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
     }
     return inside;
@@ -94,6 +82,9 @@ function createCore(DATA) {
     oneOf('mallorca'), oneOf('corsica'), oneOf('sardinia'), oneOf('hvar'), oneOf('corfu'), oneOf('valletta'), // car ferries in the Mediterranean
     oneOf('bali'), oneOf('lombok'),                             // Java-Bali-Lombok, an hour or so each
     oneOf('kohsamui'), oneOf('langkawi'), oneOf('kangarooisland'), oneOf('moorea'),
+    // Japan's, South Korea's and Taiwan's smaller islands; Rishiri also lies off Hokkaido and Zamami off Okinawa, see `isle`
+    oneOf('rishiri'), oneOf('sado'), oneOf('oki'), oneOf('shodoshima'), oneOf('goto'), oneOf('tsushima'), oneOf('tanegashima'), oneOf('zamami'),
+    oneOf('ulleungdo'), oneOf('greenisland'), oneOf('lanyu'),
     oneOf('ushuaia')                                            // Tierra del Fuego: the Primera Angostura ferry across the Strait of Magellan
   ];
   const FLIGHT_LANDMASS = [
@@ -115,10 +106,18 @@ function createCore(DATA) {
     oneOf('hobart', 'cradlemountain'),                          // Bass Strait
     oneOf('auckland', 'rotorua', 'tongariro', 'wellington'),    // Cook Strait
     oneOf('maui', 'haleakala'),                                 // the only two stops sharing a Hawaiian island
-    oneOf('okinawa'), oneOf('yakushima'), oneOf('ishigaki'), oneOf('sapporo'), oneOf('jeju'), oneOf('penghu'), oneOf('kinmen'), oneOf('liuqiu'), oneOf('santorini'), oneOf('crete'), oneOf('sanya'), oneOf('glacierbay'),
+    oneOf('okinawa'), oneOf('yakushima'), oneOf('ishigaki'), oneOf('sapporo'), oneOf('jeju'), oneOf('penghu'), oneOf('kinmen'), oneOf('liuqiu'),
+    oneOf('amami'), oneOf('miyakojima'), oneOf('matsu'), oneOf('santorini'), oneOf('crete'), oneOf('sanya'), oneOf('glacierbay'),
     oneOf('komodo'), oneOf('palawan'), oneOf('galapagos'), oneOf('laketoba'), oneOf('bohol'), oneOf('kotakinabalu'), oneOf('kuching'), oneOf('brunei'), // Sumatra, Borneo: Malaysian rental cars may not enter Brunei, which lies between Sabah and Sarawak
     oneOf('madeira'), oneOf('tenerife'), oneOf('rhodes'), oneOf('zanzibar'), oneOf('tanna'), oneOf('borabora'), oneOf('rapanui'),
     oneOf('honolulu'), oneOf('kauai'), oneOf('hawaiivolcanoes')
+  ];
+  // Car ferries between two places only: elsewhere people drive round, or fly.
+  const CAR_FERRIES = [
+    [oneOf('zhanjiang'), oneOf('sanya')],                       // Xuwen to Haikou; Hainan is reached by air from everywhere else
+    [oneOf('dalian'), oneOf('yantai')],                         // the Bohai Strait
+    [oneOf('beppu', 'kunisaki'), oneOf('matsuyama', 'uwajima')], // Kyushu to Shikoku: Saganoseki to Misaki, Beppu to Yawatahama
+    [oneOf('nagasaki'), oneOf('amakusa')]                       // Kuchinotsu to Oniike
   ];
   // Across the Baltic: Finland and the Baltic states are a long way round by land from Sweden, Norway and Denmark.
   const isFinland = inState('EU-FI'), isBaltic = p => ['EU-EE', 'EU-LV', 'EU-LT'].includes(p.state);
@@ -148,6 +147,7 @@ function createCore(DATA) {
     const a = POIS[aId], b = POIS[bId];
     if (!a || !b || aId === bId) return null;
     if (continentOf(a) !== continentOf(b)) return 'flight';
+    if (CAR_FERRIES.some(([from, to]) => from(a) && to(b) || from(b) && to(a))) return 'ferry';
     if (FLIGHT_LANDMASS.some(t => only(t, a, b))) return 'flight';
     if (FERRY_LANDMASS.some(t => only(t, a, b))) return 'ferry';
     if (only(inState('EU-GR'), a, b) && (a.lon < 15 || b.lon < 15)) return 'flight';
@@ -179,7 +179,7 @@ function createCore(DATA) {
     if (sea === 'ferry') return { sea, miles: Math.round(straight), hours: straight / FERRY_MPH + FERRY_OVERHEAD_H };
     const road = roadBetween(aId, bId);
     const miles = road ? road.miles : straight * ROAD_FACTOR;
-    return { sea: null, miles: Math.round(miles), hours: miles / ROAD_MPH };
+    return { sea: null, miles: Math.round(miles), hours: road ? road.hours : miles / ROAD_MPH };
   }
 
   // ---------------------------------------------------------------- geometry
@@ -211,20 +211,26 @@ function createCore(DATA) {
   // Land borders shut between two countries that are otherwise open (Thailand and Cambodia, UK Foreign Office, December 2026).
   const SHUT = [['TH', 'KH']];
   const DETOUR = 20;
-  const network = new Map(); // junction or stop -> [{ to, miles, minutes, land, name, row, back, through }]
+  // From this row on the roads are those of OpenStreetMap, whose minutes are driving times. They cover these countries, where
+  // Natural Earth's few roads serve only drives that leave them. Elsewhere the minutes only tell which way is quicker.
+  const TIMED = LINES.timed ?? Infinity, TIMED_LANDS = ['CN', 'HK', 'MO', 'JP', 'KR', 'TW'];
+  const network = new Map(); // junction or stop -> [{ to, miles, minutes, hours, timed, land, name, row, back, through }]
   // Miles per country in driving order. A stretch with one code lies in that country all the way.
   const THROUGH = DATA.ROAD_COUNTRIES || { roads: '', corridors: {} };
   const milesIn = (text, miles) => text ? text.split(' ').map(x => { const [, code, d] = x.match(/^(\w\w)([\d.]*)$/); return [code, d ? +d : miles]; }) : [];
   const roadLands = THROUGH.roads.split(',');
   const barred = through => { const codes = through.map(([code]) => code); return codes.some(code => NEVER.includes(code)) || SHUT.some(pair => pair.every(code => codes.includes(code))); };
-  // The countries a road runs through, as codes, and whether one of them is closed: read once, used in every search.
-  const withCodes = edge => Object.assign(edge, { codes: edge.through.map(([code]) => code), closed: edge.through.some(([code]) => CLOSED.includes(code)) });
+  // The countries a road runs through, as codes, and whether one of them is closed: read once, used in every search. So is its cost in
+  // minutes: where they are driving times a mile counts six seconds on top, or a way 50 miles longer would win by a minute.
+  const withCodes = edge => Object.assign(edge, { codes: edge.through.map(([code]) => code), closed: edge.through.some(([code]) => CLOSED.includes(code)),
+    cost: edge.minutes + (edge.timed ? edge.miles / 10 : 0) });
   // The roads traced from a cruise port to its nearest stops (portOnly) meet near the port, so a leg between two other stops never uses them.
   [...LINES.roads, ...(DATA.PORT_ROADS?.roads || []).map((row, j) => [row, DATA.PORT_ROADS.ports[j].split(' ')])].forEach((row, i) => {
     const portOnly = Array.isArray(row) ? row[1] : null;
     if (portOnly) row = row[0];
     const [a, b, miles, minutes, land, name] = row.split(' ', 6);
-    const edge = withCodes({ miles: +miles, minutes: +minutes, land, name: name === '-' ? '' : name.replace('_', ' '), row, portOnly, through: milesIn(land === '-' ? roadLands[i] : land, +miles) });
+    const timed = !portOnly && i >= TIMED;
+    const edge = withCodes({ miles: +miles, minutes: +minutes, hours: timed ? minutes / 60 : miles / ROAD_MPH, timed, land, name: name === '-' ? '' : name.replace('_', ' '), row, portOnly, through: milesIn(land === '-' ? roadLands[i] : land, +miles) });
     if (barred(edge.through)) return;
     for (const [from, to, back] of [[a, b, false], [b, a, true]]) {
       if (!network.has(from)) network.set(from, []);
@@ -263,16 +269,16 @@ function createCore(DATA) {
       return top;
     };
     // A car from the mainland cannot cut through Mongolia or Kyrgyzstan between two places in China either.
-    const china = lands.includes('CN'), barredFor = code => !lands.includes(code) && (CLOSED.includes(code) || china && code !== 'HK' && code !== 'MO');
+    const china = lands.includes('CN'), timedOnly = TIMED < Infinity && lands.every(code => TIMED_LANDS.includes(code)), barredFor = code => !lands.includes(code) && (CLOSED.includes(code) || china && code !== 'HK' && code !== 'MO');
     for (let goal = best.get(to); keys.length && !goal?.done; goal ||= best.get(to)) {
       const minutes = keys[0], at = pop(), here = best.get(at);
       if (minutes > here.minutes) continue;
       here.done = true;
       if (at !== from && POIS[at] && isExtra(POIS[at])) continue; // a road may end at a port or a university, never pass through one
       for (const e of network.get(at) || []) {
-        if (e.portOnly && !e.portOnly.some(id => ends.includes(id))) continue;
+        if (e.portOnly && !e.portOnly.some(id => ends.includes(id)) || timedOnly && !e.timed) continue;
         const shut = (e.closed || china) && e.codes.some(barredFor);
-        const m = minutes + e.minutes * (shut ? DETOUR : e.land === '-' || lands.includes(e.land) ? 1 : ABROAD);
+        const m = minutes + e.cost * (shut ? DETOUR : e.land === '-' || lands.includes(e.land) || e.land === 'MO' && lands.includes('HK') ? 1 : ABROAD);
         const known = best.get(e.to);
         if (known) {
           if (known.minutes <= m) continue;
@@ -295,18 +301,20 @@ function createCore(DATA) {
     if (!isExtra(POIS[id]) || joined.has(id)) return;
     roadLines ||= LINES.roads.map((row, i) => {
       const [a, b, miles, minutes, land, name] = row.split(' ', 6);
-      return { a, b, miles: +miles, minutes: +minutes, land, through: milesIn(land === '-' ? roadLands[i] : land, +miles), name: name === '-' ? '' : name.replace('_', ' '), pts: decodeAt(row.slice(row.lastIndexOf(' ') + 1), 1e4) };
+      return { a, b, miles: +miles, minutes: +minutes, timed: i >= TIMED, land, through: milesIn(land === '-' ? roadLands[i] : land, +miles), name: name === '-' ? '' : name.replace('_', ' '), pts: decodeAt(row.slice(row.lastIndexOf(' ') + 1), 1e4) };
     }).filter(road => !barred(road.through));
     const { lat, lon } = POIS[id], k = Math.cos(lat * Math.PI / 180), gap = q => Math.hypot(q[0] - lat, (q[1] - lon) * k) * 69;
     let best = { spur: JOIN_MILES };
-    for (const road of roadLines) road.pts.forEach((q, i) => { const spur = gap(q); if (spur < best.spur) best = { spur, road, i }; });
+    const timedOnly = TIMED < Infinity && TIMED_LANDS.includes(countryAt(POIS[id]));
+    for (const road of roadLines) if (road.timed || !timedOnly) road.pts.forEach((q, i) => { const spur = gap(q); if (spur < best.spur) best = { spur, road, i }; });
     joined.set(id, best.road ? best : null);
     if (!best.road) return;
     const { road, i } = best, spur = Math.max(0.3, best.spur * ROAD_FACTOR);
     const len = road.pts.map((q, j) => j ? straightMiles({ lat: q[0], lon: q[1] }, { lat: road.pts[j - 1][0], lon: road.pts[j - 1][1] }) : 0);
     const upTo = n => len.slice(0, n + 1).reduce((x, y) => x + y, 0) / (len.reduce((x, y) => x + y, 0) || 1);
     const link = (to, part, extra, pts) => {
-      const edge = withCodes({ miles: road.miles * part + extra, minutes: road.minutes * part + extra / SPUR_MPH * 60, land: road.land, through: road.through, name: road.name, line: pts });
+      const miles = road.miles * part + extra, minutes = road.minutes * part + extra / SPUR_MPH * 60;
+      const edge = withCodes({ miles, minutes, hours: road.timed ? minutes / 60 : miles / ROAD_MPH, timed: road.timed, land: road.land, through: road.through, name: road.name, line: pts });
       for (const [from, end, back] of [[id, to, false], [to, id, true]]) {
         if (!network.has(from)) network.set(from, []);
         network.get(from).push({ ...edge, to: end, back });
@@ -324,13 +332,13 @@ function createCore(DATA) {
   // A property worked out the first time it is read, then kept: planning wants only the miles of most roads it looks at.
   const later = (obj, key, make) => Object.defineProperty(obj, key, { configurable: true, enumerable: true,
     get() { const value = make(); Object.defineProperty(obj, key, { value, enumerable: true }); return value; } });
-  // { miles, names, lands, pts() } along real roads, or null when the road map has no sensible way.
+  // { miles, hours, osm, names, lands, pts() } along real roads (osm: from OpenStreetMap, which asks for a credit), or null when the road map has no sensible way.
   const roadsKnown = new Map();
   function roadBetween(aId, bId) {
     if (aId > bId) {
       const r = roadBetween(bId, aId);
       if (!r) return r;
-      const back = { miles: r.miles, pts: () => r.pts().reverse() };
+      const back = { miles: r.miles, hours: r.hours, osm: r.osm, pts: () => r.pts().reverse() };
       later(back, 'names', () => [...r.names].reverse());
       return later(back, 'lands', () => [...r.lands].reverse());
     }
@@ -342,8 +350,8 @@ function createCore(DATA) {
     if (seaLegType(aId, bId)) return null;
     const known = LINES.corridors[`${aId}|${bId}`], turned = LINES.corridors[`${bId}|${aId}`];
     if (known || turned) {
-      const [miles, line] = (known || turned).split(' ');
-      return later({ miles: +miles, names: [], pts: () => known ? decodeAt(line, 1e4) : decodeAt(line, 1e4).reverse() }, 'lands', () => {
+      const [miles, line, minutes] = (known || turned).split(' ');
+      return later({ miles: +miles, hours: minutes ? minutes / 60 : miles / ROAD_MPH, osm: !!minutes, names: [], pts: () => known ? decodeAt(line, 1e4) : decodeAt(line, 1e4).reverse() }, 'lands', () => {
         const lands = milesIn(THROUGH.corridors[`${aId}|${bId}`] || THROUGH.corridors[`${bId}|${aId}`], 0);
         return known ? lands : lands.reverse();
       });
@@ -359,10 +367,11 @@ function createCore(DATA) {
     edges.reverse();
     const miles = edges.reduce((s, e) => s + e.miles, 0);
     // Grand Canyon to Zion really is 250 miles round for 99 across; much more than that is a gap in the road map.
-    if (miles > straightMiles(a, b) * 5 + 40) return null;
+    // OpenStreetMap's has no such gaps: Taiwan's two sides really are that far apart by road.
+    if (miles > straightMiles(a, b) * 5 + 40 && !edges.every(e => e.timed)) return null;
     // The map was not drawn for universities and ports, so a long way round to one mostly means its own road is missing.
     if ([a, b].some(isExtra) && miles > straightMiles(a, b) * 1.8 + 10) return null;
-    const road = { miles, pts: () => edges.flatMap((e, i) => {
+    const road = { miles, hours: edges.reduce((s, e) => s + e.hours, 0), osm: edges.some(e => e.timed), pts: () => edges.flatMap((e, i) => {
       const pts = e.line ? [...e.line] : decodeAt(e.row.slice(e.row.lastIndexOf(' ') + 1), 1e4);
       return (e.back ? pts.reverse() : pts).slice(i ? 1 : 0);
     }) };
@@ -965,8 +974,9 @@ function createCore(DATA) {
 
   // Places for a trip that starts somewhere new, nearest first. Those across the water count
   // only when too few can be reached by road.
+  // The small places added to fill the map are left to whoever looks around; the list keeps to the better-known ones.
   function nearbyIds(originId) {
-    const near = Object.values(POIS).filter(p => p.id !== originId && chosenFor(p) && (!advisedAgainst(p) || countryOf(p) === countryOf(POIS[originId])))
+    const near = Object.values(POIS).filter(p => p.id !== originId && chosenFor(p) && !p.minor && (!advisedAgainst(p) || countryOf(p) === countryOf(POIS[originId])))
       .map(p => ({ id: p.id, d: straightMiles(POIS[originId], p) })).filter(x => x.d < 700).sort((a, b) => a.d - b.d);
     const byRoad = near.filter(x => !seaLegType(originId, x.id));
     return (byRoad.length >= 4 ? byRoad : near).slice(0, 40).map(x => x.id);
@@ -977,7 +987,7 @@ function createCore(DATA) {
     const origin = POIS[opts.origin];
     const rank = p => straightMiles(origin, p) * ROAD_FACTOR
       - (opts.safetyWeight / 100) * (p.safety - 60) * 18
-      - (CITY_MICRO[p.id] ? 180 : 0);
+      - (CITY_MICRO[p.id] ? 180 : 0) + (p.minor ? 150 : 0);
     const pool = (opts.pool ? opts.pool.map(id => POIS[id])
       : poisInStates(opts.activeStates).filter(p => !advisedAgainst(p) || countryOf(p) === countryOf(origin)))
       .filter(p => p.id !== opts.origin)
@@ -1043,7 +1053,10 @@ function createCore(DATA) {
       // North American borders need papers and often other insurance, so crossing one is the traveller's call
       (continentOf(p) !== 'NA' || countries.has(countryOf(p))) && (!advisedAgainst(p) || countries.has(countryOf(p))));
     const byRoad = near.filter(p => !seaLegType(origin, p.id) || !seaLegType(end, p.id));
-    let pool = opts.roadOnly || byRoad.length >= 4 ? byRoad : near;
+    // The small places added to fill the map come second: they join once no better-known one fits any more.
+    const all = opts.roadOnly || byRoad.length >= 4 ? byRoad : near;
+    const rounds = [all.filter(p => !p.minor), all.filter(p => p.minor)].filter(round => round.length);
+    let pool = rounds[0] || [];
 
     const weight = opts.safetyWeight / 100, stops = [...fixed];
     const worth = p => {
@@ -1061,7 +1074,7 @@ function createCore(DATA) {
           .sort((a, b) => (via ? worth(b) / round(b) - worth(a) / round(a) : 0) || worth(b) - worth(a) || away(b) - away(a))[0];
         if (!far) continue;
         stops.push(far.id);
-        pool = pool.filter(p => p !== far);
+        rounds[0] = pool.filter(p => p !== far);
         break;
       }
     }
@@ -1078,7 +1091,7 @@ function createCore(DATA) {
       if (hours === undefined) row.set(b, hours = seaLegType(a, b) ? hop(a, b) : Math.max(0, 0.9 * straightMiles(POIS[a], POIS[b]) - 10) / ROAD_MPH);
       return hours;
     };
-    while (pool.length) {
+    for (pool of rounds) while (pool.length) {
       const route = optimizeRoute(stops, origin, end), legs = route.slice(1).map((b, i) => hop(route[i], b));
       // The extra hours of fitting p into the leg where it costs least. A long trip has a hundred legs and most lie far
       // from p: a leg that even at the least cannot beat the best one found is not worked out on the road map.
@@ -1095,10 +1108,10 @@ function createCore(DATA) {
         return best;
       };
       const ranked = pool.map(p => ({ p, v: worth(p) / (1 + detour(p)) })).sort((a, b) => b.v - a.v).map(x => x.p);
-      const next = ranked.findIndex(p => fits(build([...stops, p.id])));
-      if (next < 0) break;
-      stops.push(ranked[next].id);
-      pool = ranked.slice(next + 1); // what does not fit now never will
+      const at = ranked.findIndex(p => fits(build([...stops, p.id])));
+      if (at < 0) break;
+      stops.push(ranked[at].id);
+      pool = ranked.slice(at + 1); // what does not fit now never will
     }
     // Of the two ways round a loop, take the one that meets fewer closed gates and rush hours.
     const plan = build(stops, days, true), back = !opts.voyage && end === origin && stops.length > 1 && buildItinerary({ ...opts, days, dayStops: DAY_STOPS, route: [...plan.route].reverse() });
@@ -1200,14 +1213,18 @@ function createCore(DATA) {
     }
     return out;
   }
-  // How much of a drive in each country is on expressways. The road map keeps no road classes, only minutes, and those
-  // came from 65 mph on expressways and about 45 elsewhere (68 and 55 in North America), so the split can be read back from them.
+  // How much of a drive in each country is on expressways. The roads of East Asia tell it by their number: E and C in Japan,
+  // KR:E in South Korea, TW:F in Taiwan, G and S with one, two or four digits in China (three are ordinary roads). Those
+  // without a number are expressways where they are as fast as one. The other road map keeps no road classes, only minutes, and
+  // those came from 65 mph on expressways and about 45 elsewhere (68 and 55 in North America), so the split can be read back from them.
+  const EXPRESSWAY = /^(E\d|C\d|CA$|KR:E|TW:F|[GS](\d{1,2}|\d{4})$)/;
   function expressways(aId, bId) {
     const best = ways(aId, [countryOf(POIS[aId]), countryOf(POIS[bId])], bId), all = {}, fast = {};
     for (let at = bId; at !== aId && best.has(at); at = best.get(at).from) {
-      const { miles, minutes, through, land } = best.get(at).edge, [slow, top] = land === '-' ? [45, 65] : [55, 68];
+      const { miles, minutes, through, land, name, timed } = best.get(at).edge, [slow, top] = land === '-' ? [45, 65] : [55, 68];
       if (!miles) continue;
-      const part = Math.max(0, Math.min(1, (1 / slow - minutes / 60 / miles) / (1 / slow - 1 / top)));
+      const part = timed ? +(name ? EXPRESSWAY.test(name) : miles * 60 > minutes * (land === 'JP' ? 43 : 53))
+        : Math.max(0, Math.min(1, (1 / slow - minutes / 60 / miles) / (1 / slow - 1 / top)));
       for (const [code, d] of through) { all[code] = (all[code] || 0) + d; fast[code] = (fast[code] || 0) + d * part; }
     }
     return code => all[code] ? fast[code] / all[code] : 1;

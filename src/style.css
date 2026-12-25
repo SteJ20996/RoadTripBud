@@ -423,6 +423,7 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
   .map-bottom { left: 10px; right: 10px; bottom: 34px; flex-wrap: nowrap; }
   .map-bottom #legend { padding: 7px 10px; font-size: 13px; flex: 0 1 auto; }
   #legend ul { flex-direction: column; gap: 1px; }
+  #legHint b + span { display: none; } /* one line at a time: the legend covers part of the map here */
   .base { flex-direction: column; flex: none; }
   .base .segmented { flex-direction: row; }
   .base .segmented button { padding: 9px 8px; font-size: 13px; }

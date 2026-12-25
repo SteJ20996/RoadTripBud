@@ -24,7 +24,8 @@ const RATES = { result: 'success', time_last_update_unix: Math.floor(Date.now() 
 const FORECAST = { properties: { timeseries: Array.from({ length: 96 }, (_, i) => ({ time: new Date(Math.floor(Date.now() / 864e5) * 864e5 + i * 36e5).toISOString(),
   data: { instant: { details: { air_temperature: i % 24 - 5, wind_speed: 14 } }, next_1_hours: { summary: { symbol_code: 'lightsnow' }, details: { precipitation_amount: 0.2 } } } })) } };
 
-const BATCHES = ['world_stops', 'more_stops'].map(f => Object.values(JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8')).stops));
+const BATCHES = ['world_stops', 'more_stops', 'asia_stops'].map(f => Object.values(JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8')).stops));
+const NAMES = Object.fromEntries(['asia_stops', 'world_stops'].flatMap(f => Object.entries(JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8')).stops)).map(([id, s]) => [id, s.name.split(' ')[0]]));
 const ADDED = BATCHES.flat().length, ADVISED = BATCHES.flat().filter(p => p.advisory?.level === 'essential').length; // in no preset
 // Most tests begin with a trip. `state: null` is a first visit, which has none.
 const TRIP = { hello: true, rangeSet: false, origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'], states: ['CA', 'NV', 'UT', 'AZ'] };
@@ -105,7 +106,7 @@ test('browser', opts, async s => {
         }
         return out;
       });
-      assert.equal(Object.keys(res).length, 37);
+      assert.equal(Object.keys(res).length, 52);
       assert.equal(res.all_global, 317 + 39 + ADDED - ADVISED);
       assert.equal(res.ea_jp, 13, 'a classic loop stays one that can be driven');
       assert.equal(res.all_na, 181 + 39);
@@ -134,6 +135,8 @@ test('browser', opts, async s => {
     s.test('Simplified Chinese leaves no Traditional characters', async t => {
       const p = await open(t, { state: { lang: 'zh-CN' } });
       await p.click('#tab-places');
+      await p.fill('#placeSearch', '乾坤');
+      assert.match(await text(p, '#placeList'), /乾坤湾/); // 乾 is written 干 in other words
       for (const id of ['la', 'nyc']) {
         await p.fill('#placeSearch', D.POIS[id].name.split(' ').slice(1).join(' '));
         await p.click(`#placeList [data-open=${id}]`);
@@ -311,7 +314,7 @@ test('browser', opts, async s => {
       assert.match(await text(p, '#originBody'), /郵輪港口[\s\S]*Port of Los Angeles|郵輪港口[\s\S]*洛杉磯/);
       await p.click('#originBack');
       await p.click('#originRegions [data-region=EA]');
-      await go('[data-area=EA-KR]');
+      await go('[data-area=EA-KR-S]');
       await go('[data-origin=seoul]');
       assert.match(await text(p, '#originBody'), /公里|英里/);
       await p.click('[data-far=near]');
@@ -366,22 +369,23 @@ test('browser', opts, async s => {
     s.test('China and Japan are listed by region, and a country saved earlier still shows its places', async t => {
       const p = await open(t, { state: { origin: 'shanghai', selected: ['shanghai', 'hangzhou'], states: ['EA-JP'], group: 'EA' } });
       await p.click('#originBtn');
-      assert.match(await text(p, '#originBody'), /南韓[\s\S]*中國\s*華北[\s\S]*華東[\s\S]*西北[\s\S]*日本\s*北海道[\s\S]*關西/);
-      assert.equal(await p.locator('#originBody [data-area][aria-current=true]').getAttribute('data-area'), 'EA-CN-E');
-      await p.click('#originBody [data-area=EA-CN-SW]');
-      assert.equal(await text(p, '#originTitle'), '西南');
+      assert.match(await text(p, '#originBody'), /中國\s*北京[\s\S]*上海[\s\S]*雲南[\s\S]*日本\s*北海道[\s\S]*關西/);
+      // a province with one stop leads straight to it, the others open their list
+      assert.match(await text(p, '#originBody [data-origin=shanghai][aria-current=true]'), /上海/);
+      await p.click('#originBody [data-area=EA-CN-YN]');
+      assert.equal(await text(p, '#originTitle'), '雲南');
       assert.ok(await p.locator('#originBody [data-origin=kunming]').isVisible());
       assert.equal(await p.locator('#originBody [data-origin=guangzhou]').count(), 0);
       await p.click('#originDialog [data-close]');
       await p.click('[data-tab=places]');
       const on = await p.locator('#stateList [aria-pressed=true]').evaluateAll(l => l.map(b => b.dataset.state));
-      assert.ok(on.length === 7 && on.every(s => s.startsWith('EA-JP-')), on.join());
+      assert.ok(on.length === 11 && on.every(s => s.startsWith('EA-JP-')), on.join());
       assert.match(await text(p, '#stateList [data-state=EA-JP-H]'), /日本 北海道/);
       await p.click('#clearFilter');
-      const north = readFileSync(new URL('../data/areas.txt', import.meta.url), 'utf8').match(/^EA-CN-NE\|.*\|(.+)$/m)[1].split(',');
-      await p.click('#stateList [data-state=EA-CN-NE]');
+      const north = readFileSync(new URL('../data/areas.txt', import.meta.url), 'utf8').match(/^EA-CN-HL\|.*\|(.+)$/m)[1].split(',');
+      await p.click('#stateList [data-state=EA-CN-HL]');
       assert.equal(await p.locator('#placeList [data-open]').count(), north.length);
-      assert.match(await text(p, '#placeList'), /哈爾濱\s*中國 東北三省/);
+      assert.match(await text(p, '#placeList'), /哈爾濱\s*中國 黑龍江/);
       await p.click('#placeList [data-open=harbin]');
       assert.match(await text(p, '#card .body'), /外國駕照\s*中國大陸不能直接用境外駕照開車/);
       await p.click('#card [data-card=close]');
@@ -744,6 +748,38 @@ test('browser', opts, async s => {
       assert.equal(await summer.locator('#leafletMap path[stroke="#15181d"]').count(), 0);
     }),
 
+    s.test('East Asia: road numbers in the words of each language, the source of the roads, and mountain roads shut in winter', async t => {
+      const state = { origin: 'kusatsu', selected: ['kusatsu', 'nagano'], startDate: '2027-01-20', states: ['EA-JP-K'] }, days = p => p.locator('#dayList').textContent();
+      const p = await open(t, { state });
+      assert.match(await days(p), /國道 292 號志賀草津道路.*這天通常封閉，要繞路/);
+      assert.match(await text(p, '#tripTools'), /東亞的道路與行車時間取自.*OpenStreetMap/);
+      await p.click('#tripTools [data-tool=export]');
+      const out = await p.inputValue('#exportText');
+      assert.match(out, /東亞的道路與行車時間取自 © OpenStreetMap contributors https/);
+      assert.match(out, /↓ 國道 292 號，.*\n.*這天通常封閉，要繞路/);
+      const en = await open(t, { state: { ...state, lang: 'en' } });
+      assert.match(await days(en), /Route 292, Shiga-Kusatsu Highway is usually closed that day/);
+      assert.match(await days(en), /Route \d+/);
+      assert.doesNotMatch(await days(en), /JP:/);
+      const summer = await open(t, { state: { ...state, startDate: '2027-07-20' } });
+      assert.doesNotMatch(await days(summer), /這天通常封閉/);
+      const us = await open(t);
+      assert.doesNotMatch(await text(us, '#tripTools'), /OpenStreetMap/);
+    }),
+    s.test('a link to a news report or a ticket seller is not called the official site', async t => {
+      const p = await open(t, { state: { lang: 'zh-TW' } });
+      await p.click('#tab-places');
+      const linkOf = async id => {
+        await p.fill('#placeSearch', NAMES[id]);
+        await p.click(`#placeList [data-open=${id}]`);
+        return p.locator('#card').innerText();
+      };
+      const media = await linkOf('wugongshan'), own = await linkOf('kusatsu');
+      assert.match(media, /參考網頁（非官方）/);
+      assert.doesNotMatch(media, /官方網站/);
+      assert.match(own, /官方網站/);
+      assert.doesNotMatch(own, /非官方/);
+    }),
     s.test('the park’s own road status replaces the usual dates', async t => {
       const p = await open(t, { state: { selected: ['la', 'yose'] } });
       await p.click('#tab-places');
