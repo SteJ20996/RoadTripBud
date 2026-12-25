@@ -982,6 +982,39 @@ test('browser', opts, async s => {
         assert.ok(middle > 0.34 && middle < 0.39, `${middle}`);
       }
     }),
+    s.test('left and right margins are the same width on every screen', async t => {
+      // each box, and what must stand as far from its left edge as from its right; a cross is 13 px inside its button
+      const even = (p, box, inner) => p.evaluate(([box, inner]) => {
+        const b = document.querySelector(box).getBoundingClientRect(), bad = [];
+        const insets = inner.map(s => { const e = document.querySelector(s), r = e.getBoundingClientRect(), c = getComputedStyle(e), pad = e.matches('ul, .hello-sign') ? [parseFloat(c.paddingLeft), parseFloat(c.paddingRight)] : [0, 0]; return { s, l: r.left + pad[0] - b.left, r: b.right - r.right + pad[1] }; });
+        for (const x of insets) if (Math.abs(x.l - x.r) > 1 || Math.abs(x.l - insets[0].l) > 1) bad.push(x);
+        const cross = document.querySelector(`${box} .x`)?.getBoundingClientRect();
+        if (cross && Math.abs(b.right - cross.right + 13 - insets[0].l) > 1) bad.push({ s: 'cross', r: b.right - cross.right + 13 });
+        for (const e of document.querySelectorAll('.panes, #card .body, .hello, #originBody, #planDialog .scroll')) if (e.scrollWidth > e.clientWidth) bad.push({ s: e.id || e.className, wide: e.scrollWidth - e.clientWidth });
+        return bad;
+      }, [box, inner]);
+      for (const phone of [false, true]) {
+        const n = await open(t, { phone, state: null });
+        assert.deepEqual(await even(n, '#helloDialog', ['.hello-sign', '.hello-list', '#helloFree', '#helloStart']), []);
+        await n.click('#helloStart');
+        await n.waitForSelector('#originDialog .tiles');
+        assert.deepEqual(await even(n, '#originDialog', ['#originRegions', '#originDialog .tiles', '#originSearch']), []);
+        await n.keyboard.press('Escape');
+        await n.waitForSelector('#planShape', { state: 'visible' });
+        assert.deepEqual(await even(n, '#planDialog', ['#planShape', '#planPlaces', '#planMoreBtn', '#planApply']), []);
+        const p = await open(t, { phone, state: { lang: 'zh-TW' } });
+        await p.click('#tab-trip');
+        await p.waitForTimeout(350);
+        assert.deepEqual(await even(p, '#panel', ['#tripTools', '#dayList .day']), []);
+        await p.click('#tab-prefs');
+        assert.deepEqual(await even(p, '#panel', ['#pane-prefs fieldset']), []);
+        await p.click('#tab-places');
+        assert.deepEqual(await even(p, '#panel', ['#placeSearch', '#regionTabs', '#presetList', '#typeFilter']), []);
+        await p.locator('#placeList [data-open=lv]').click();
+        await p.waitForSelector('#card footer button');
+        assert.deepEqual(await even(p, '#card', ['#card .body > p', '#card .body > h3', '#card footer button']), []);
+      }
+    }),
     s.test('phone: nothing overflows, sheet opens, controls do not overlap', async t => {
       const p = await open(t, { phone: true });
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
