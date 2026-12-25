@@ -519,6 +519,7 @@ function createCore(DATA) {
   // days spreads a short trip over that many days; it never squeezes a long one. Days that are still left are spent
   // at the stops with the most to see, unless rest is false. `driving` counts the days before those.
   function buildItinerary(opts) {
+    if (opts.voyage) return cruiseTrip(opts, false);
     const ideal = opts.idealHours, limit = Math.max(opts.idealHours, opts.limitHours);
     const route = opts.route || optimizeRoute(opts.selectedIds, opts.origin, opts.end || opts.origin);
     if (opts.reverse && !opts.route && route[0] === route[route.length - 1]) route.reverse();
@@ -556,6 +557,78 @@ function createCore(DATA) {
     });
     return { route, days, driving };
   }
+  // ---------------------------------------------------------------- a cruise inside the trip
+  // opts.voyage: { port, to, nights, at }: the port the ship sails from, the stop or port where a one-way cruise ends
+  // (empty for a round trip), the nights on board, and where its calls are, [lat, lon] each.
+  // The drive is cut at the port. A round trip takes the port into the route where it costs least, and the drive goes on
+  // from there once the ship is back. A one-way cruise leaves the car behind: the drive before it ends at the first port
+  // and the drive after it starts at the second, each stop going with the half it adds the least to.
+  // The day that reaches the port ends there, so the night before boarding is spent in the port city and a slow road
+  // cannot make anyone miss the ship; only a short drive straight to the port is left for the morning of boarding. Then a day for each night on
+  // board. The morning after the last night the ship is in, and that day's drive starts from there, or, with nothing
+  // left to drive, it is a day of its own.
+  const BLANK = () => ({ legs: [], miles: 0, driveHours: 0, seaHours: 0 }), BOARD_HOURS = 2;
+  function cruiseTrip(opts, timed) {
+    const v = opts.voyage, from = v.port, to = v.to || v.port, nights = v.nights;
+    const origin = opts.origin, end = opts.end || origin;
+    const ids = [...new Set(opts.selectedIds || [])].filter(id => POIS[id] && ![origin, end, from, to].includes(id));
+    let first, second;
+    if (to === from) {
+      const route = optimizeRoute(from === origin || from === end ? ids : [...ids, from], origin, end);
+      const at = from === origin ? 0 : route.lastIndexOf(from);
+      [first, second] = [route.slice(0, at + 1), route.slice(at)];
+    } else {
+      const detour = (a, b, id) => straightMiles(POIS[a], POIS[id]) + straightMiles(POIS[id], POIS[b]) - straightMiles(POIS[a], POIS[b]);
+      const before = from === origin ? [] : to === end ? ids : ids.filter(id => detour(origin, from, id) <= detour(to, end, id));
+      first = from === origin ? [origin] : optimizeRoute(before, origin, from);
+      second = optimizeRoute(ids.filter(id => !before.includes(id)), to, end);
+    }
+    const base = { ...opts, voyage: null, reverse: false, rest: false, days: 0 }, later = n => iso => iso && new Date(utcDay(iso) + n * DAY_MS).toISOString().slice(0, 10);
+    const short = (route, more) => route.length > 1 ? buildItinerary({ ...base, ...more, route }) : null;
+    const drive = p => p ? p.days.reduce((s, d) => s + d.driveHours, 0) : 0;
+    // As short as each half goes, to share out the days the trip has to spare by the hours each half drives.
+    const after = { originPlay: false, dayStops: opts.dayStops };
+    // A short drive straight to the ship is left for the morning of boarding, the night before at the stop ahead of it:
+    // only on a road we know, in one country, as a border queue or a guessed road could make anyone miss the ship.
+    const onto = first.length > 1 ? short(first.slice(-2), { originPlay: false }) : null, go = onto?.days[0], leg = go?.legs[0];
+    const board = go && onto.days.length === 1 && go.legs.length === 1 && leg.parts === 1 && !leg.sea && !leg.estimated &&
+      countryOf(POIS[leg.from]) === countryOf(POIS[leg.to]) && go.driveHours <= BOARD_HOURS ? go : null;
+    const ahead = board ? first.slice(0, -1) : first;
+    let a = short(ahead, {}), b = short(second, after);
+    const head = a ? a.days.length : opts.originPlay ? 1 : 0, spare = Math.max(0, (opts.days || 0) - head - nights - (b ? b.days.length : 1));
+    const toA = a && b ? Math.round(spare * drive(a) / (drive(a) + drive(b) || 1)) : a ? spare : 0;
+    const make = (route, more) => (timed ? retime : buildItinerary)({ ...base, ...more, route, rest: opts.rest });
+    if (a && (timed || toA)) a = make(ahead, { days: a.days.length + toA });
+    const lenA = a ? a.days.length : head, shift = later(lenA + nights);
+    if (b && (timed || spare - toA)) b = make(second, { ...after, days: b.days.length + spare - toA, startDate: shift(opts.startDate), today: shift(opts.today) });
+    else if (b) b = short(second, { ...after, startDate: shift(opts.startDate), today: shift(opts.today) });
+
+    const ship = { port: from, to, nights }, days = a ? [...a.days] : opts.originPlay ? [{ ...BLANK(), stay: origin }] : [];
+    const firstNight = days.length;
+    for (let night = 1; night <= nights; night++) {
+      const drive = night === 1 && board ? { legs: board.legs, miles: board.miles, driveHours: board.driveHours, seaHours: board.seaHours } : {};
+      days.push({ ...BLANK(), ...drive, cruise: { ...ship, night } });
+    }
+    if (b) days.push({ ...b.days[0], ashore: to }, ...b.days.slice(1));
+    else days.push({ ...BLANK(), cruise: { ...ship, ashore: true } });
+    const palette = opts.colorMode === 'week' ? WEEK_COLORS : DAY_COLORS;
+    days.forEach((d, i) => {
+      d.color = palette[(opts.colorMode === 'week' ? Math.floor(i / 7) : i) % palette.length];
+      d.overIdeal = d.driveHours > opts.idealHours + 0.05;
+    });
+    const driving = (a ? a.driving : head) + nights + (b ? b.driving : 1);
+    return { route: [...first, ...second], days, driving, voyage: { ...v, firstNight }, ...(timed && { extraHours: (a?.extraHours || 0) + (b?.extraHours || 0) }) };
+  }
+  // The dashed line of a cruise: from the port through its calls in the order they are listed to where it ends. Only a
+  // sketch of the order, not of the sea route. Each step goes the short way round; a line over the antimeridian comes
+  // twice, as seaPaths does.
+  function cruisePaths(v) {
+    const at = id => [POIS[id].lat, POIS[id].lon], pts = [at(v.port), ...v.at, at(v.to || v.port)], line = [pts[0]];
+    for (const [lat, lon] of pts.slice(1)) line.push([lat, lon + 360 * Math.round((line.at(-1)[1] - lon) / 360)]);
+    const lons = line.map(p => p[1]), over = Math.max(...lons) > 180 ? -360 : Math.min(...lons) < -180 ? 360 : 0;
+    return over ? [line, line.map(([lat, lon]) => [lat, lon + over])] : [line];
+  }
+
   // Whole days a stop is worth beyond the hours a driving day leaves for it: what its sources suggest, or for a city
   // one day for every five sights we list.
   const SIGHTS = DATA.CITY_ATTRACTIONS || {}, REST_MOST = 2;
@@ -761,7 +834,7 @@ function createCore(DATA) {
         const id = l.to, at = local(id, t), lastOfDay = k === d.legs.length - 1, tripOver = lastOfDay && i === plan.days.length - 1;
         rec.stops.push(at);
         const w = loop && tripOver ? null : visitHours(id, day), wait = lastOfDay && !tripOver && (w && at > w.last ? 'shut' : plan.days[i + 1].morning === id || plan.days[i + 1].owed ? 'late' : '');
-        rec.stays.push(tripOver || wait ? 0 : planStay(id));
+        rec.stays.push(tripOver || wait || POIS[id].type === 'port' ? 0 : planStay(id)); // a port is no sight: its city is a stop of its own
         if (wait) {
           rec.tomorrow = wait;
           nextMorning = id;
@@ -784,6 +857,7 @@ function createCore(DATA) {
 
   // Moves the stops that cause trouble a few places earlier or later when that helps more than the extra driving costs.
   function retime(opts) {
+    if (opts.voyage) return cruiseTrip(opts, true);
     const plan = r => buildItinerary({ ...opts, route: r });
     const drive = p => p.days.reduce((s, d) => s + d.driveHours + d.seaHours, 0);
     let best = buildItinerary(opts), time = clock(best, opts);
@@ -1027,7 +1101,7 @@ function createCore(DATA) {
       pool = ranked.slice(next + 1); // what does not fit now never will
     }
     // Of the two ways round a loop, take the one that meets fewer closed gates and rush hours.
-    const plan = build(stops, days, true), back = end === origin && stops.length > 1 && buildItinerary({ ...opts, days, dayStops: DAY_STOPS, route: [...plan.route].reverse() });
+    const plan = build(stops, days, true), back = !opts.voyage && end === origin && stops.length > 1 && buildItinerary({ ...opts, days, dayStops: DAY_STOPS, route: [...plan.route].reverse() });
     const reverse = !!back && fits(back) && clock(back, opts).score < clock(plan, opts).score;
     return { stops, minDays, reverse, radius, ...(reverse ? back : plan) };
   }
@@ -1217,7 +1291,7 @@ function createCore(DATA) {
     plan.days.forEach((d, i) => {
       const at = id => { const v = visits.get(id) || { day: opts.dated ? opts.clock.days[i].day : null, on: [] }; v.on.push(i); visits.set(id, v); };
       if (d.stay) at(d.stay);
-      for (const l of d.legs) if (l.part === l.parts && l.to !== plan.route[0]) at(l.to);
+      for (const l of d.legs) if (l.part === l.parts && l.to !== plan.route[0] && POIS[l.to].type !== 'port') at(l.to);
     });
     for (const [id, { day, on }] of visits) {
       const x = COSTS.tickets[id], fee = FEES.stops[id];
@@ -1251,7 +1325,7 @@ function createCore(DATA) {
 
   return {
     REGION_PRESETS, continentOf, countryOf, countryAt, landsBetween, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
-    legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, optimizeRoute, buildItinerary, planTrip, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
+    legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, cruisePaths, optimizeRoute, buildItinerary, planTrip, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
     presetStops, nearbyIds, autoSelect, scoreTier, currencyOf, findPrices, tripCosts, priceOn, cheapestPasses, milesByLand
   };
 }

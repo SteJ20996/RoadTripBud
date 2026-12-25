@@ -1,0 +1,510 @@
+{
+ "checked": "2026-12-25",
+ "sources": {"geonames.org": "GeoNames cities500, CC BY 4.0", "wikidata.org": "Wikidata, CC0", "stop:/port:": "our own stops and ports"},
+ "places": {
+  "https://www.geonames.org/11001656": [26.659, 127.9067],
+  "https://www.geonames.org/1151254": [7.8906, 98.3981],
+  "https://www.geonames.org/11612334": [32.5572, 130.6529],
+  "https://www.geonames.org/1570357": [10.6333, 107.0667],
+  "https://www.geonames.org/1580410": [20.9505, 107.0734],
+  "https://www.geonames.org/1638059": [-8.7264, 116.0744],
+  "https://www.geonames.org/1649125": [-8.7548, 115.2184],
+  "https://www.geonames.org/1701668": [14.6042, 120.9822],
+  "https://www.geonames.org/1734769": [2.9996, 101.3929],
+  "https://www.geonames.org/1735106": [5.4112, 100.3354],
+  "https://www.geonames.org/1819729": [22.2783, 114.1747],
+  "https://www.geonames.org/1843564": [37.4565, 126.7052],
+  "https://www.geonames.org/1846266": [33.5097, 126.5219],
+  "https://www.geonames.org/1847947": [33.7333, 135.9833],
+  "https://www.geonames.org/1848266": [24.4667, 123.0],
+  "https://www.geonames.org/1850345": [34.4833, 136.8419],
+  "https://www.geonames.org/1852899": [33.1683, 129.725],
+  "https://www.geonames.org/1853909": [34.6938, 135.5011],
+  "https://www.geonames.org/1856035": [26.213, 127.6785],
+  "https://www.geonames.org/1856177": [32.75, 129.8833],
+  "https://www.geonames.org/1856798": [34.2991, 132.3219],
+  "https://www.geonames.org/1862415": [34.4, 132.45],
+  "https://www.geonames.org/1863967": [33.6, 130.4167],
+  "https://www.geonames.org/1864750": [33.2794, 131.4975],
+  "https://www.geonames.org/1897926": [13.0877, 100.8843],
+  "https://www.geonames.org/1926004": [34.2333, 135.1667],
+  "https://www.geonames.org/2078025": [-34.9287, 138.5986],
+  "https://www.geonames.org/2130658": [40.8167, 140.7333],
+  "https://www.geonames.org/2155472": [-32.9295, 151.7801],
+  "https://www.geonames.org/2163355": [-42.8794, 147.3294],
+  "https://www.geonames.org/2167799": [-37.0667, 149.9003],
+  "https://www.geonames.org/2173125": [-41.0558, 145.9038],
+  "https://www.geonames.org/2176639": [-35.7066, 150.1754],
+  "https://www.geonames.org/2179537": [-41.2866, 174.7756],
+  "https://www.geonames.org/2204506": [-17.6169, 177.4505],
+  "https://www.geonames.org/2208032": [-37.6861, 176.1667],
+  "https://www.geonames.org/2208238": [-45.8166, 170.6204],
+  "https://www.geonames.org/2267827": [32.6657, -16.9255],
+  "https://www.geonames.org/2411585": [36.1447, -5.3526],
+  "https://www.geonames.org/2511174": [28.4682, -16.2546],
+  "https://www.geonames.org/2511180": [28.6835, -17.7642],
+  "https://www.geonames.org/251297": [36.755, 22.5642],
+  "https://www.geonames.org/2512989": [39.5694, 2.6502],
+  "https://www.geonames.org/2520058": [37.602, -0.984],
+  "https://www.geonames.org/2520600": [36.5267, -6.2891],
+  "https://www.geonames.org/2524170": [38.1939, 15.5526],
+  "https://www.geonames.org/2525068": [37.4922, 15.0704],
+  "https://www.geonames.org/2525473": [39.2305, 9.1192],
+  "https://www.geonames.org/2530335": [35.7673, -5.7998],
+  "https://www.geonames.org/255688": [37.309, 26.5472],
+  "https://www.geonames.org/2562305": [35.8997, 14.5148],
+  "https://www.geonames.org/256637": [37.5686, 22.8069],
+  "https://www.geonames.org/257056": [37.4453, 25.3287],
+  "https://www.geonames.org/260698": [37.656, 21.3174],
+  "https://www.geonames.org/2613939": [57.7209, 10.5839],
+  "https://www.geonames.org/2644210": [53.4106, -2.9779],
+  "https://www.geonames.org/2644605": [60.1534, -1.1443],
+  "https://www.geonames.org/2646088": [57.4791, -4.224],
+  "https://www.geonames.org/2647948": [55.9484, -4.7612],
+  "https://www.geonames.org/2662689": [57.6409, 18.296],
+  "https://www.geonames.org/2673730": [59.3294, 18.0687],
+  "https://www.geonames.org/2747891": [51.9225, 4.4792],
+  "https://www.geonames.org/2783307": [51.329, 3.1819],
+  "https://www.geonames.org/2965260": [51.8505, -8.2948],
+  "https://www.geonames.org/2968749": [43.7039, 7.3109],
+  "https://www.geonames.org/2972328": [43.1244, 5.9284],
+  "https://www.geonames.org/3003796": [49.4935, 0.1079],
+  "https://www.geonames.org/3025466": [49.6398, -1.6164],
+  "https://www.geonames.org/3038334": [41.9189, 8.7381],
+  "https://www.geonames.org/305359": [37.8601, 27.2571],
+  "https://www.geonames.org/3099424": [54.5189, 18.5319],
+  "https://www.geonames.org/3108288": [41.1191, 1.2454],
+  "https://www.geonames.org/3135020": [68.2342, 14.5683],
+  "https://www.geonames.org/3137115": [58.9701, 5.7333],
+  "https://www.geonames.org/3143244": [59.9127, 10.7461],
+  "https://www.geonames.org/3149318": [58.1467, 7.9956],
+  "https://www.geonames.org/3153623": [59.4138, 5.268],
+  "https://www.geonames.org/3158668": [60.4675, 7.0719],
+  "https://www.geonames.org/3160881": [67.2827, 14.3751],
+  "https://www.geonames.org/3166350": [40.6268, 14.3777],
+  "https://www.geonames.org/3168673": [40.6754, 14.7933],
+  "https://www.geonames.org/3174659": [43.5443, 10.3262],
+  "https://www.geonames.org/3182351": [41.1207, 16.8698],
+  "https://www.geonames.org/3183412": [40.3492, 14.9907],
+  "https://www.geonames.org/3201047": [42.6412, 18.1091],
+  "https://www.geonames.org/3204509": [42.0937, 19.0984],
+  "https://www.geonames.org/320995": [37.0383, 27.4292],
+  "https://www.geonames.org/3372760": [38.7333, -27.0667],
+  "https://www.geonames.org/3372988": [38.5374, -28.6261],
+  "https://www.geonames.org/3374036": [13.1073, -59.6202],
+  "https://www.geonames.org/3374462": [16.8901, -24.9804],
+  "https://www.geonames.org/3420846": [60.7184, -46.0356],
+  "https://www.geonames.org/3421765": [60.1417, -45.2407],
+  "https://www.geonames.org/3489460": [18.4712, -77.9188],
+  "https://www.geonames.org/3490520": [18.4936, -77.6559],
+  "https://www.geonames.org/3521108": [21.2822, -89.6629],
+  "https://www.geonames.org/3530103": [20.5004, -86.9427],
+  "https://www.geonames.org/3571824": [25.0582, -77.3431],
+  "https://www.geonames.org/3580661": [19.2866, -81.3744],
+  "https://www.geonames.org/3582677": [17.4995, -88.1976],
+  "https://www.geonames.org/363243": [39.8753, 20.0048],
+  "https://www.geonames.org/3712076": [9.3603, -79.9002],
+  "https://www.geonames.org/3985710": [22.8909, -109.9124],
+  "https://www.geonames.org/3996322": [23.2216, -106.4189],
+  "https://www.geonames.org/3996663": [19.1169, -104.3421],
+  "https://www.geonames.org/4000900": [24.1423, -110.3132],
+  "https://www.geonames.org/4006702": [31.8715, -116.6007],
+  "https://www.geonames.org/4568127": [18.4663, -66.1057],
+  "https://www.geonames.org/4930956": [42.3584, -71.0598],
+  "https://www.geonames.org/4963486": [44.9045, -66.9844],
+  "https://www.geonames.org/4975802": [43.6574, -70.2589],
+  "https://www.geonames.org/5223593": [41.4901, -71.3128],
+  "https://www.geonames.org/5368361": [34.0522, -118.2437],
+  "https://www.geonames.org/5391811": [32.7157, -117.1647],
+  "https://www.geonames.org/5554072": [58.3019, -134.4197],
+  "https://www.geonames.org/5554428": [55.3418, -131.6476],
+  "https://www.geonames.org/5557293": [57.0532, -135.3309],
+  "https://www.geonames.org/5557317": [59.4583, -135.3139],
+  "https://www.geonames.org/5711847": [46.1879, -123.8312],
+  "https://www.geonames.org/5847411": [20.8893, -156.4729],
+  "https://www.geonames.org/5855927": [19.7299, -155.0907],
+  "https://www.geonames.org/5866583": [57.7885, -152.4053],
+  "https://www.geonames.org/5877389": [61.1308, -146.3483],
+  "https://www.geonames.org/5920288": [46.2346, -63.1256],
+  "https://www.geonames.org/5927969": [48.95, -57.952],
+  "https://www.geonames.org/598098": [55.7068, 21.1391],
+  "https://www.geonames.org/6077243": [45.5088, -73.5878],
+  "https://www.geonames.org/6113406": [54.3151, -130.321],
+  "https://www.geonames.org/6138517": [45.2708, -66.0562],
+  "https://www.geonames.org/6155302": [51.3704, -55.5974],
+  "https://www.geonames.org/6220981": [-43.6031, 172.7176],
+  "https://www.geonames.org/6243776": [-41.2907, 174.008],
+  "https://www.geonames.org/6324729": [44.6427, -63.5769],
+  "https://www.geonames.org/6354908": [46.1351, -60.1831],
+  "https://www.geonames.org/6354936": [-20.2675, 148.7147],
+  "https://www.geonames.org/6822158": [24.7902, 125.3111],
+  "https://www.geonames.org/6941014": [37.7395, -25.6687],
+  "https://www.geonames.org/7303145": [28.3769, 129.4938],
+  "https://www.geonames.org/745044": [41.0138, 28.9497],
+  "https://www.geonames.org/779303": [69.7271, 30.0458],
+  "https://www.geonames.org/779554": [70.9821, 25.9704],
+  "https://www.geonames.org/847633": [69.9689, 23.2717],
+  "https://www.geonames.org/9957533": [-27.2198, 153.3884],
+  "https://www.wikidata.org/entity/Q1045113": [33.9411, 130.9597],
+  "https://www.wikidata.org/entity/Q10645506": [25.8167, -77.9333],
+  "https://www.wikidata.org/entity/Q1072125": [27.0667, 142.2083],
+  "https://www.wikidata.org/entity/Q111386474": [14.0167, -61.0],
+  "https://www.wikidata.org/entity/Q111387307": [20.45, 121.9667],
+  "https://www.wikidata.org/entity/Q115475900": [24.6231, -76.146],
+  "https://www.wikidata.org/entity/Q11561045": [35.0092, 138.4961],
+  "https://www.wikidata.org/entity/Q123624734": [-20.2926, 148.7855],
+  "https://www.wikidata.org/entity/Q123662729": [-16.2878, 149.9652],
+  "https://www.wikidata.org/entity/Q130800": [-17.5397, -149.5689],
+  "https://www.wikidata.org/entity/Q131243": [12.5186, -70.0358],
+  "https://www.wikidata.org/entity/Q132679": [12.108, -68.935],
+  "https://www.wikidata.org/entity/Q133933809": [18.35, -64.95],
+  "https://www.wikidata.org/entity/Q1394271": [-27.1767, 153.376],
+  "https://www.wikidata.org/entity/Q1419813": [16.3834, -86.4178],
+  "https://www.wikidata.org/entity/Q15526552": [58.1293, -135.463],
+  "https://www.wikidata.org/entity/Q18094": [21.3047, -157.8572],
+  "https://www.wikidata.org/entity/Q21790512": [32.32, -64.8417],
+  "https://www.wikidata.org/entity/Q2186055": [18.725, -87.7083],
+  "https://www.wikidata.org/entity/Q23984578": [28.0997, -15.4133],
+  "https://www.wikidata.org/entity/Q23987592": [28.963, -13.5477],
+  "https://www.wikidata.org/entity/Q30958": [18.0242, -63.0433],
+  "https://www.wikidata.org/entity/Q3109320": [-8.9097, -140.1014],
+  "https://www.wikidata.org/entity/Q3125943": [24.574, -75.952],
+  "https://www.wikidata.org/entity/Q31964864": [-20.2483, 169.7728],
+  "https://www.wikidata.org/entity/Q34205": [21.4603, -71.1414],
+  "https://www.wikidata.org/entity/Q41295": [17.2983, -62.7342],
+  "https://www.wikidata.org/entity/Q48309": [-18.7667, 178.5333],
+  "https://www.wikidata.org/entity/Q500009": [61.8366, 6.8065],
+  "https://www.wikidata.org/entity/Q5600038": [25.8333, -77.9],
+  "https://www.wikidata.org/entity/Q62620342": [19.8326, -70.7739],
+  "https://www.wikidata.org/entity/Q627970": [19.65, -155.9942],
+  "https://www.wikidata.org/entity/Q63872042": [45.4183, 12.2587],
+  "https://www.wikidata.org/entity/Q6711613": [16.2136, 108.0589],
+  "https://www.wikidata.org/entity/Q695715": [33.3408, -118.3278],
+  "https://www.wikidata.org/entity/Q696228": [30.5739, 130.9811],
+  "https://www.wikidata.org/entity/Q7244572": [24.637, -76.1751],
+  "https://www.wikidata.org/entity/Q8437343": [-29.0333, 167.95],
+  "https://www.wikidata.org/entity/Q863476": [25.7333, -79.25],
+  "https://www.wikidata.org/entity/Q866345": [26.65, -78.3167],
+  "https://www.wikidata.org/entity/Q9728": [-20.9, 167.2667],
+  "https://www.wikidata.org/entity/Q995666": [60.86, 7.1119],
+  "https://www.wikidata.org/entity/Q999988": [26.0833, -77.5333],
+  "port:amsterdam": [52.3778, 4.9153],
+  "port:barcelona": [41.3623, 2.1815],
+  "port:bergen": [60.392, 5.3116],
+  "port:busan": [35.1174, 129.049],
+  "port:canaveral": [28.4076, -80.6126],
+  "port:civitavecchia": [42.0953, 11.778],
+  "port:copenhagen": [55.7134, 12.6194],
+  "port:genoa": [44.414, 8.9192],
+  "port:hamburg": [53.5294, 9.9613],
+  "port:kaohsiung": [22.6113, 120.2936],
+  "port:keelung": [25.1349, 121.7412],
+  "port:kiel": [54.3257, 10.1465],
+  "port:kobe": [34.6804, 135.2029],
+  "port:lisbon": [38.7102, -9.1264],
+  "port:marseille": [43.3447, 5.3298],
+  "port:melbourne": [-37.8461, 144.9306],
+  "port:miami": [25.7724, -80.1594],
+  "port:newyork": [40.7684, -73.9968],
+  "port:piraeus": [37.9353, 23.6251],
+  "port:seattle": [47.6117, -122.3503],
+  "port:shanghai": [31.4113, 121.5044],
+  "port:singapore": [1.2708, 103.8622],
+  "port:southampton": [50.8846, -1.3956],
+  "port:tokyo": [35.6177, 139.7707],
+  "port:trieste": [45.65, 13.7637],
+  "port:vancouver": [49.2884, -123.1121],
+  "stop:alesund": [62.4723, 6.1549],
+  "stop:bayofislands": [-35.2822, 174.0911],
+  "stop:belfast": [54.5967, -5.93],
+  "stop:cairns": [-16.9186, 145.7781],
+  "stop:cartagena": [10.4231, -75.5494],
+  "stop:corfu": [39.6239, 19.9214],
+  "stop:dunedin": [-45.8742, 170.5036],
+  "stop:hakodate": [41.7687, 140.7289],
+  "stop:helsinki": [60.1708, 24.9375],
+  "stop:honolulu": [21.32, -157.8],
+  "stop:ishigaki": [24.3371, 124.1556],
+  "stop:kagoshima": [31.5968, 130.5571],
+  "stop:kangarooisland": [-35.6525, 137.6368],
+  "stop:kauai": [22.0964, -159.5261],
+  "stop:keywest": [24.5551, -81.78],
+  "stop:kgari": [-25.4134, 152.9135],
+  "stop:kochi": [33.5588, 133.5312],
+  "stop:kohsamui": [9.5365, 99.936],
+  "stop:kotor": [42.4254, 18.7712],
+  "stop:kumamoto": [32.803, 130.7079],
+  "stop:langkawi": [6.3225, 99.8475],
+  "stop:madeira": [32.65, -16.9167],
+  "stop:malaga": [36.7167, -4.4167],
+  "stop:mallorca": [39.567, 2.65],
+  "stop:napier": [-39.4904, 176.9196],
+  "stop:noumea": [-22.2711, 166.4417],
+  "stop:penghu": [23.5675, 119.5775],
+  "stop:piran": [45.5271, 13.5685],
+  "stop:portlincoln": [-34.7322, 135.8608],
+  "stop:portvila": [-17.7333, 168.3167],
+  "stop:puertovallarta": [20.6534, -105.2253],
+  "stop:quebec_city": [46.81, -71.21],
+  "stop:rhodes": [36.4333, 28.2167],
+  "stop:riga": [56.9475, 24.1069],
+  "stop:rovinj": [45.0833, 13.6333],
+  "stop:santorini": [36.3932, 25.4615],
+  "stop:sb": [34.4208, -119.6982],
+  "stop:sf": [37.7749, -122.4194],
+  "stop:split": [43.51, 16.44],
+  "stop:suva": [-18.136, 178.4248],
+  "stop:tallinn": [59.4372, 24.745],
+  "stop:tenerife": [28.2546, -16.626],
+  "stop:townsville": [-19.2622, 146.8158],
+  "stop:tromso": [69.6517, 18.9556],
+  "stop:trondheim": [63.44, 10.4],
+  "stop:valencia": [39.47, -0.3764],
+  "stop:victoria_bc": [48.4284, -123.3656],
+  "stop:yakushima": [30.4313, 130.5689],
+  "stop:zadar": [44.1142, 15.2275]
+ },
+ "trips": {
+  "seattle": {
+   "阿拉斯加內灣航線（來回）": ["https://www.geonames.org/5554072", "https://www.geonames.org/5557317", "https://www.geonames.org/5557293", "https://www.geonames.org/5554428", "stop:victoria_bc"],
+   "阿拉斯加長程航線（來回）": ["https://www.geonames.org/5866583", "https://www.geonames.org/5877389", "https://www.geonames.org/6113406"],
+   "夏威夷（來回）": ["stop:honolulu", "https://www.geonames.org/5855927", "stop:kauai", "https://www.geonames.org/5847411", "stop:victoria_bc"]
+  },
+  "vancouver": {
+   "阿拉斯加內灣航線（來回）": ["https://www.geonames.org/5554072", "https://www.geonames.org/5557317", "https://www.geonames.org/5554428", "https://www.geonames.org/6113406"],
+   "阿拉斯加灣單程（往北）": ["https://www.geonames.org/5554428", "https://www.geonames.org/5557293", "https://www.geonames.org/5554072", "https://www.geonames.org/5557317"],
+   "太平洋沿岸與墨西哥（往聖地牙哥）": ["stop:victoria_bc", "https://www.geonames.org/3985710", "https://www.geonames.org/3996322", "stop:puertovallarta"]
+  },
+  "sanfrancisco": {
+   "阿拉斯加內灣航線（來回）": ["https://www.geonames.org/5554072", "https://www.geonames.org/5557317", "https://www.geonames.org/5554428", "https://www.geonames.org/5557293", "https://www.geonames.org/6113406"],
+   "夏威夷（來回）": ["https://www.geonames.org/5855927", "stop:honolulu", "stop:kauai", "https://www.geonames.org/5847411", "https://www.geonames.org/4006702"],
+   "墨西哥下加州短程": ["https://www.wikidata.org/entity/Q695715", "https://www.geonames.org/4006702"],
+   "墨西哥里維耶拉": ["https://www.geonames.org/3996663", "stop:puertovallarta", "https://www.geonames.org/3996322", "https://www.geonames.org/3985710"],
+   "加州沿岸（來回）": ["https://www.geonames.org/5368361", "https://www.geonames.org/5391811", "https://www.wikidata.org/entity/Q695715", "https://www.geonames.org/4006702"],
+   "太平洋西北岸（來回）": ["stop:victoria_bc", "port:seattle"]
+  },
+  "losangeles": {
+   "墨西哥下加州短程": ["https://www.wikidata.org/entity/Q695715", "https://www.geonames.org/4006702"],
+   "墨西哥里維耶拉": ["https://www.geonames.org/3985710", "stop:puertovallarta", "https://www.geonames.org/3996322", "https://www.geonames.org/4006702"]
+  },
+  "longbeach": {
+   "墨西哥下加州短程": ["https://www.wikidata.org/entity/Q695715", "https://www.geonames.org/4006702"],
+   "墨西哥里維耶拉": ["https://www.geonames.org/3985710", "https://www.geonames.org/4000900", "https://www.geonames.org/3996322", "stop:puertovallarta", "https://www.geonames.org/4006702"],
+   "夏威夷（來回）": ["https://www.geonames.org/5847411", "stop:honolulu", "stop:kauai", "https://www.geonames.org/5855927", "https://www.wikidata.org/entity/Q627970", "https://www.geonames.org/4006702"]
+  },
+  "sandiego": {
+   "墨西哥下加州短程": ["https://www.wikidata.org/entity/Q695715", "https://www.geonames.org/4006702"],
+   "墨西哥里維耶拉": ["https://www.geonames.org/3985710", "stop:puertovallarta", "https://www.geonames.org/3996322", "https://www.geonames.org/4000900", "https://www.geonames.org/4006702"],
+   "夏威夷環島（來回）": ["stop:kauai", "stop:honolulu", "https://www.geonames.org/5847411", "https://www.wikidata.org/entity/Q627970", "https://www.geonames.org/5855927", "https://www.geonames.org/4006702"],
+   "夏威夷、大溪地與馬克薩斯": ["https://www.wikidata.org/entity/Q18094", "https://www.wikidata.org/entity/Q130800", "https://www.wikidata.org/entity/Q3109320"],
+   "加州沿岸（來回）": ["stop:sb", "stop:sf", "https://www.geonames.org/4006702"],
+   "太平洋沿岸北上（往溫哥華）": ["stop:sb", "stop:sf", "https://www.geonames.org/5711847", "stop:victoria_bc", "port:vancouver"]
+  },
+  "seward": {
+   "阿拉斯加灣單程（至溫哥華）": ["https://www.geonames.org/5554072", "https://www.geonames.org/5557317", "https://www.wikidata.org/entity/Q15526552", "https://www.geonames.org/5557293", "https://www.geonames.org/5554428", "port:vancouver"]
+  },
+  "whittier": {
+   "阿拉斯加灣單程（往南）": ["https://www.geonames.org/5557317", "https://www.geonames.org/5554072", "https://www.geonames.org/5554428", "port:vancouver"]
+  },
+  "galveston": {
+   "西加勒比海（6–8 晚）": ["https://www.wikidata.org/entity/Q1419813", "https://www.wikidata.org/entity/Q2186055", "https://www.geonames.org/3530103", "https://www.geonames.org/3582677"],
+   "墨西哥短程（4–5 晚）": ["https://www.geonames.org/3530103", "https://www.geonames.org/3521108", "https://www.wikidata.org/entity/Q2186055"]
+  },
+  "neworleans": {
+   "西加勒比海（6–9 晚）": ["https://www.geonames.org/3530103", "https://www.geonames.org/3580661", "https://www.geonames.org/3490520", "https://www.wikidata.org/entity/Q1419813", "https://www.geonames.org/3582677"],
+   "墨西哥短程（4–5 晚）": ["https://www.geonames.org/3530103", "https://www.geonames.org/3521108"]
+  },
+  "mobile": {
+   "巴哈馬（6–8 晚）": ["https://www.wikidata.org/entity/Q866345", "https://www.geonames.org/3571824", "https://www.wikidata.org/entity/Q3125943"],
+   "西加勒比海（6–9 晚）": ["https://www.geonames.org/3530103", "https://www.geonames.org/3582677", "https://www.wikidata.org/entity/Q1419813", "https://www.geonames.org/3580661", "https://www.geonames.org/3489460"]
+  },
+  "tampa": {
+   "西加勒比海（6–8 晚）": ["https://www.geonames.org/3530103", "https://www.wikidata.org/entity/Q1419813", "https://www.geonames.org/3582677", "https://www.wikidata.org/entity/Q2186055", "https://www.geonames.org/3580661"],
+   "西加勒比海短程（4–5 晚）": ["https://www.geonames.org/3530103", "https://www.geonames.org/3580661", "https://www.wikidata.org/entity/Q2186055"]
+  },
+  "canaveral": {
+   "巴哈馬短程（3–5 晚）": ["https://www.geonames.org/3571824", "https://www.wikidata.org/entity/Q10645506", "https://www.wikidata.org/entity/Q999988", "https://www.wikidata.org/entity/Q863476", "https://www.wikidata.org/entity/Q5600038", "https://www.wikidata.org/entity/Q866345"],
+   "東加勒比海（6–8 晚）": ["https://www.wikidata.org/entity/Q133933809", "https://www.wikidata.org/entity/Q30958", "https://www.geonames.org/4568127", "https://www.wikidata.org/entity/Q10645506"],
+   "西加勒比海＋私人島（7 晚）": ["https://www.wikidata.org/entity/Q10645506", "https://www.geonames.org/3530103", "https://www.wikidata.org/entity/Q1419813", "https://www.wikidata.org/entity/Q2186055"]
+  },
+  "miami": {
+   "巴哈馬短程（3–5 晚）": ["https://www.wikidata.org/entity/Q10645506", "https://www.geonames.org/3571824", "https://www.wikidata.org/entity/Q866345", "https://www.wikidata.org/entity/Q3125943", "https://www.wikidata.org/entity/Q5600038"],
+   "東加勒比海（6–8 晚）": ["https://www.wikidata.org/entity/Q30958", "https://www.wikidata.org/entity/Q133933809", "https://www.geonames.org/4568127", "https://www.wikidata.org/entity/Q10645506", "https://www.wikidata.org/entity/Q866345"],
+   "西加勒比海（6–7 晚）": ["https://www.wikidata.org/entity/Q1419813", "https://www.geonames.org/3530103", "https://www.wikidata.org/entity/Q2186055", "https://www.wikidata.org/entity/Q866345"]
+  },
+  "ftlauderdale": {
+   "東加勒比海（7–8 晚）": ["https://www.wikidata.org/entity/Q3125943", "https://www.wikidata.org/entity/Q34205", "https://www.geonames.org/4568127", "https://www.wikidata.org/entity/Q133933809", "https://www.wikidata.org/entity/Q30958"],
+   "西加勒比海（6–7 晚）": ["https://www.geonames.org/3571824", "https://www.geonames.org/3530103", "https://www.geonames.org/3580661"],
+   "巴哈馬（3–5 晚）": ["https://www.geonames.org/3571824", "https://www.wikidata.org/entity/Q999988", "https://www.wikidata.org/entity/Q115475900", "https://www.wikidata.org/entity/Q3125943"],
+   "南加勒比海與巴拿馬運河": ["https://www.wikidata.org/entity/Q3125943", "https://www.wikidata.org/entity/Q131243", "https://www.wikidata.org/entity/Q132679", "stop:cartagena", "https://www.geonames.org/3712076"]
+  },
+  "jacksonville": {
+   "巴哈馬（4–5 晚）": ["https://www.wikidata.org/entity/Q866345", "https://www.geonames.org/3571824", "https://www.wikidata.org/entity/Q3125943", "stop:keywest", "https://www.wikidata.org/entity/Q5600038"]
+  },
+  "baltimore": {
+   "巴哈馬（來回）": ["https://www.wikidata.org/entity/Q3125943", "https://www.geonames.org/3571824", "https://www.wikidata.org/entity/Q866345", "https://www.wikidata.org/entity/Q7244572", "https://www.wikidata.org/entity/Q863476"],
+   "百慕達（來回）": ["https://www.wikidata.org/entity/Q21790512"],
+   "百慕達與巴哈馬": ["https://www.wikidata.org/entity/Q21790512", "https://www.geonames.org/3571824", "https://www.wikidata.org/entity/Q863476"],
+   "加拿大與新英格蘭": ["https://www.geonames.org/4930956", "https://www.geonames.org/4975802", "https://www.geonames.org/6138517", "https://www.geonames.org/6324729", "https://www.geonames.org/6354908"],
+   "東加勒比海": ["https://www.wikidata.org/entity/Q133933809", "https://www.geonames.org/4568127", "https://www.wikidata.org/entity/Q62620342", "https://www.wikidata.org/entity/Q34205"],
+   "南加勒比海（長航程）": ["https://www.wikidata.org/entity/Q133933809", "https://www.wikidata.org/entity/Q30958", "https://www.wikidata.org/entity/Q41295", "https://www.wikidata.org/entity/Q131243", "https://www.wikidata.org/entity/Q132679", "https://www.wikidata.org/entity/Q34205"],
+   "格陵蘭與加拿大": ["https://www.geonames.org/3421765", "https://www.geonames.org/3420846", "https://www.geonames.org/6155302", "https://www.geonames.org/5927969", "https://www.geonames.org/6354908"]
+  },
+  "newyork": {
+   "百慕達（來回）": ["https://www.wikidata.org/entity/Q21790512"],
+   "加拿大與新英格蘭（來回）": ["https://www.geonames.org/5223593", "https://www.geonames.org/4930956", "https://www.geonames.org/4975802", "https://www.geonames.org/6138517", "https://www.geonames.org/6324729"],
+   "東加勒比海與巴哈馬": ["https://www.wikidata.org/entity/Q866345", "https://www.wikidata.org/entity/Q3125943", "https://www.wikidata.org/entity/Q34205"],
+   "跨大西洋（紐約→南安普敦）": ["port:southampton"]
+  },
+  "capeliberty": {
+   "巴哈馬與完美可可島": ["port:canaveral", "https://www.wikidata.org/entity/Q10645506", "https://www.geonames.org/3571824"],
+   "百慕達（來回）": ["https://www.wikidata.org/entity/Q21790512"],
+   "加拿大與新英格蘭": ["https://www.geonames.org/4930956", "https://www.geonames.org/4975802", "https://www.geonames.org/6138517", "https://www.geonames.org/6324729", "https://www.geonames.org/6354908"],
+   "南加勒比海": ["https://www.wikidata.org/entity/Q30958", "https://www.wikidata.org/entity/Q111386474", "https://www.geonames.org/3374036", "https://www.wikidata.org/entity/Q41295"]
+  },
+  "boston": {
+   "百慕達（來回）": ["https://www.wikidata.org/entity/Q21790512"],
+   "加拿大與新英格蘭（來回）": ["https://www.geonames.org/4975802", "https://www.geonames.org/6324729", "https://www.geonames.org/6354908", "https://www.geonames.org/5920288", "stop:quebec_city"],
+   "波士頓→魁北克／蒙特婁（單程）": ["https://www.geonames.org/4963486", "https://www.geonames.org/6324729", "https://www.geonames.org/6354908", "https://www.geonames.org/5920288", "stop:quebec_city", "https://www.geonames.org/6077243"]
+  },
+  "quebec": {
+   "魁北克→波士頓（單程）": ["https://www.geonames.org/5920288", "https://www.geonames.org/6354908", "https://www.geonames.org/6324729", "https://www.geonames.org/4975802"]
+  },
+  "sydney": {
+   "新喀里多尼亞與萬那杜": ["stop:noumea", "stop:portvila", "https://www.wikidata.org/entity/Q31964864", "https://www.wikidata.org/entity/Q9728"],
+   "紐西蘭南島與峽灣（來回）": ["https://www.geonames.org/6243776", "https://www.geonames.org/6220981", "stop:dunedin"],
+   "紐西蘭北島（來回）": ["https://www.geonames.org/2179537", "stop:napier", "https://www.geonames.org/2208032", "stop:bayofislands"],
+   "塔斯馬尼亞與南澳（來回）": ["https://www.geonames.org/2163355", "stop:kangarooisland", "https://www.geonames.org/2078025", "port:melbourne"],
+   "短程假期航線（摩頓島）": ["https://www.wikidata.org/entity/Q1394271"],
+   "雪梨→新加坡（單程）": ["https://www.geonames.org/9957533", "https://www.geonames.org/6354936", "stop:cairns", "https://www.geonames.org/1638059", "https://www.geonames.org/1649125"]
+  },
+  "brisbane": {
+   "新喀里多尼亞與萬那杜": ["stop:noumea", "https://www.wikidata.org/entity/Q31964864", "stop:portvila", "https://www.wikidata.org/entity/Q9728"],
+   "昆士蘭與大堡礁（來回）": ["https://www.geonames.org/6354936", "stop:cairns", "https://www.wikidata.org/entity/Q123662729"]
+  },
+  "melbourne": {
+   "南澳與袋鼠島（來回）": ["stop:portlincoln", "stop:kangarooisland", "https://www.geonames.org/2078025"],
+   "墨爾本→雪梨（塔斯馬尼亞）": ["https://www.geonames.org/2078025", "stop:kangarooisland", "https://www.geonames.org/2173125", "https://www.geonames.org/2163355", "https://www.geonames.org/2167799", "https://www.geonames.org/2176639"],
+   "墨爾本→雪梨（昆士蘭大堡礁）": ["https://www.geonames.org/2167799", "https://www.geonames.org/2155472", "stop:kgari", "stop:townsville", "https://www.wikidata.org/entity/Q123662729", "stop:cairns", "https://www.wikidata.org/entity/Q123624734"]
+  },
+  "auckland": {
+   "奧克蘭→雪梨（紐澳單程）": ["https://www.geonames.org/2208032", "stop:napier", "https://www.geonames.org/2179537", "https://www.geonames.org/6243776", "https://www.geonames.org/6220981", "https://www.geonames.org/2208238", "https://www.geonames.org/2163355", "port:melbourne"],
+   "斐濟（來回）": ["stop:suva", "https://www.geonames.org/2204506", "https://www.wikidata.org/entity/Q48309"],
+   "萬那杜與新喀里多尼亞（來回）": ["https://www.wikidata.org/entity/Q9728", "stop:portvila", "https://www.wikidata.org/entity/Q31964864", "stop:noumea", "https://www.wikidata.org/entity/Q8437343"],
+   "諾福克島（來回）": ["https://www.wikidata.org/entity/Q8437343"]
+  },
+  "southampton": {
+   "挪威峽灣（來回）": ["https://www.geonames.org/3137115", "https://www.wikidata.org/entity/Q500009", "stop:alesund", "https://www.wikidata.org/entity/Q995666", "https://www.geonames.org/3153623"],
+   "加那利群島與馬德拉（來回）": ["stop:madeira", "https://www.geonames.org/2511180", "stop:tenerife", "https://www.wikidata.org/entity/Q23984578", "https://www.wikidata.org/entity/Q23987592", "https://www.geonames.org/2520600", "port:lisbon"],
+   "北歐城市短程遊（來回）": ["port:amsterdam", "https://www.geonames.org/2783307", "https://www.geonames.org/2747891", "https://www.geonames.org/3003796", "port:hamburg"],
+   "地中海（來回）": ["stop:malaga", "https://www.geonames.org/2525473", "port:piraeus", "https://www.geonames.org/2562305", "stop:mallorca", "https://www.geonames.org/2520600"],
+   "跨大西洋至紐約（單程）": ["port:newyork"],
+   "北歐與波羅的海首都（來回）": ["port:copenhagen", "stop:helsinki", "stop:tallinn", "https://www.geonames.org/2673730", "https://www.geonames.org/3143244"]
+  },
+  "amsterdam": {
+   "挪威峽灣（來回）": ["https://www.geonames.org/3137115", "port:bergen", "https://www.wikidata.org/entity/Q500009", "stop:alesund", "https://www.geonames.org/3153623"],
+   "斯堪地那維亞與波羅的海（來回）": ["https://www.geonames.org/3143244", "https://www.geonames.org/2613939", "https://www.geonames.org/2673730", "stop:tallinn", "stop:helsinki", "port:copenhagen"],
+   "不列顛群島（來回）": ["https://www.geonames.org/2965260", "https://www.geonames.org/2644210", "stop:belfast", "https://www.geonames.org/2647948", "https://www.geonames.org/2644605", "https://www.geonames.org/2646088"]
+  },
+  "hamburg": {
+   "北角航線（漢堡來回）": ["https://www.geonames.org/3137115", "stop:alesund", "https://www.geonames.org/3135020", "stop:tromso", "https://www.geonames.org/779554", "https://www.geonames.org/847633", "port:bergen"],
+   "跨大西洋至紐約（單程）": ["https://www.geonames.org/3025466", "port:southampton", "port:newyork"]
+  },
+  "kiel": {
+   "挪威峽灣（來回）": ["port:copenhagen", "port:bergen", "https://www.wikidata.org/entity/Q995666", "https://www.geonames.org/3137115"],
+   "波羅的海與斯堪地那維亞（來回）": ["port:copenhagen", "https://www.geonames.org/3143244", "https://www.geonames.org/2673730", "stop:tallinn", "https://www.geonames.org/3099424"]
+  },
+  "warnemunde": {
+   "波羅的海（來回）": ["https://www.geonames.org/2673730", "https://www.geonames.org/2662689", "https://www.geonames.org/3099424", "port:copenhagen"],
+   "挪威峽灣（來回）": ["https://www.geonames.org/3149318", "port:bergen", "https://www.geonames.org/3158668", "port:copenhagen"]
+  },
+  "copenhagen": {
+   "挪威峽灣（來回）": ["port:bergen", "https://www.wikidata.org/entity/Q995666", "https://www.geonames.org/3137115", "port:kiel"],
+   "波羅的海首都（來回）": ["https://www.geonames.org/2662689", "https://www.geonames.org/2673730", "stop:helsinki", "stop:tallinn", "stop:riga", "https://www.geonames.org/3099424", "https://www.geonames.org/3143244"],
+   "波羅的海至赫爾辛基（單程）": ["https://www.geonames.org/3099424", "https://www.geonames.org/598098", "stop:riga", "stop:helsinki"]
+  },
+  "bergen": {
+   "挪威海岸航線（卑爾根—希爾克內斯）": ["stop:alesund", "stop:trondheim", "https://www.geonames.org/3160881", "https://www.geonames.org/3135020", "stop:tromso", "https://www.geonames.org/779554", "https://www.geonames.org/779303"]
+  },
+  "lisbon": {
+   "跨大西洋至加勒比海（單程）": ["https://www.geonames.org/2267827", "https://www.geonames.org/2511180", "stop:tenerife", "https://www.geonames.org/3374462", "https://www.geonames.org/3374036", "https://www.geonames.org/4568127"],
+   "伊比利半島與摩洛哥至巴塞隆納（單程）": ["https://www.geonames.org/2530335", "https://www.geonames.org/2520600", "stop:malaga", "https://www.geonames.org/2520058", "stop:valencia", "https://www.geonames.org/2512989", "port:barcelona"],
+   "跨大西洋經亞速爾至紐約（單程）": ["https://www.geonames.org/6941014", "https://www.geonames.org/3372760", "https://www.geonames.org/3372988", "port:newyork"]
+  },
+  "barcelona": {
+   "西地中海（7晚）": ["port:marseille", "port:genoa", "port:civitavecchia", "https://www.geonames.org/2524170", "https://www.geonames.org/2562305"],
+   "義大利與蔚藍海岸（來回）": ["https://www.geonames.org/2968749", "port:civitavecchia", "https://www.geonames.org/3168673", "https://www.geonames.org/2525068", "https://www.geonames.org/2512989"],
+   "巴塞隆納至雅典（單程）": ["https://www.geonames.org/3038334", "port:civitavecchia", "https://www.geonames.org/3168673", "https://www.geonames.org/2525068", "https://www.geonames.org/257056", "port:piraeus"],
+   "跨大西洋至邁阿密（單程）": ["https://www.geonames.org/2512989", "https://www.geonames.org/2267827", "https://www.geonames.org/2511174", "port:miami"]
+  },
+  "marseille": {
+   "西地中海（來回）": ["port:genoa", "port:civitavecchia", "https://www.geonames.org/2524170", "https://www.geonames.org/2562305", "port:barcelona"]
+  },
+  "genoa": {
+   "西地中海（來回）": ["port:civitavecchia", "https://www.geonames.org/2524170", "https://www.geonames.org/2562305", "port:barcelona", "port:marseille"]
+  },
+  "civitavecchia": {
+   "西地中海（7晚）": ["https://www.geonames.org/2524170", "https://www.geonames.org/2562305", "port:barcelona", "port:marseille", "port:genoa"],
+   "羅馬至威尼斯（單程）": ["https://www.geonames.org/3166350", "https://www.geonames.org/3183412", "https://www.geonames.org/3201047", "stop:split", "stop:piran", "https://www.wikidata.org/entity/Q63872042"],
+   "跨大西洋至邁阿密（單程）": ["https://www.geonames.org/3174659", "https://www.geonames.org/2972328", "https://www.geonames.org/2512989", "stop:valencia", "stop:malaga", "https://www.geonames.org/2520600", "port:lisbon", "https://www.geonames.org/2411585", "https://www.geonames.org/4568127", "port:miami"]
+  },
+  "venice": {
+   "亞得里亞海（來回）": ["stop:piran", "stop:rovinj", "https://www.geonames.org/3182351", "stop:kotor", "https://www.geonames.org/3201047", "stop:split", "stop:zadar"],
+   "威尼斯至雅典（單程）": ["stop:piran", "stop:zadar", "stop:split", "https://www.geonames.org/3201047", "https://www.geonames.org/3182351", "stop:kotor", "https://www.geonames.org/260698", "https://www.geonames.org/251297", "port:piraeus"]
+  },
+  "trieste": {
+   "東地中海（來回）": ["https://www.geonames.org/260698", "port:piraeus", "https://www.geonames.org/305359", "https://www.geonames.org/745044", "stop:corfu"],
+   "的里雅斯特至雅典（單程）": ["https://www.geonames.org/3201047", "stop:split", "https://www.geonames.org/3204509", "stop:corfu", "stop:santorini", "https://www.geonames.org/257056", "port:piraeus"],
+   "的里雅斯特至巴塞隆納（單程）": ["https://www.geonames.org/2562305", "https://www.geonames.org/3168673", "port:civitavecchia", "https://www.geonames.org/3108288"]
+  },
+  "piraeus": {
+   "希臘群島與土耳其（來回）": ["stop:santorini", "stop:rhodes", "https://www.geonames.org/320995", "https://www.geonames.org/256637", "https://www.geonames.org/255688"],
+   "希臘群島與亞得里亞海（來回）": ["https://www.geonames.org/3201047", "https://www.geonames.org/363243", "stop:corfu", "https://www.geonames.org/257056"],
+   "雅典至的里雅斯特（單程）": ["stop:rhodes", "https://www.geonames.org/257056", "stop:santorini", "stop:corfu", "https://www.geonames.org/3204509", "stop:split", "stop:zadar", "port:trieste"]
+  },
+  "singapore": {
+   "馬來西亞檳城、泰國普吉島": ["https://www.geonames.org/1735106", "https://www.geonames.org/1151254"],
+   "新加坡來回短程（部分停蘭卡威）": ["stop:langkawi"],
+   "泰國、馬來西亞（新加坡來回）": ["https://www.geonames.org/1897926", "stop:kohsamui", "https://www.geonames.org/1151254", "stop:langkawi", "https://www.geonames.org/1735106", "https://www.geonames.org/1734769"],
+   "泰國、越南（新加坡出發至香港）": ["stop:kohsamui", "https://www.geonames.org/1897926", "https://www.geonames.org/1570357", "https://www.wikidata.org/entity/Q6711613", "https://www.geonames.org/1580410", "https://www.geonames.org/1819729"]
+  },
+  "hongkong": {
+   "沖繩、日本九州航線（來回）": ["https://www.geonames.org/1856035", "https://www.geonames.org/1856177", "https://www.geonames.org/1863967"],
+   "越南真美港（順化、峴港）來回": ["https://www.wikidata.org/entity/Q6711613"],
+   "越南、泰國（香港出發至新加坡）": ["https://www.geonames.org/1580410", "https://www.wikidata.org/entity/Q6711613", "https://www.geonames.org/1570357", "https://www.geonames.org/1897926", "stop:kohsamui", "port:singapore"]
+  },
+  "keelung": {
+   "沖繩離島短程（來回）": ["https://www.geonames.org/1856035", "stop:ishigaki", "https://www.geonames.org/6822158", "https://www.geonames.org/1848266"],
+   "日韓航線（釜山、濟州、九州）": ["port:busan", "https://www.geonames.org/1846266", "https://www.geonames.org/1863967", "stop:kumamoto", "https://www.geonames.org/1856035"],
+   "宮古島、石垣島、那霸（來回）": ["https://www.geonames.org/6822158", "stop:ishigaki", "https://www.geonames.org/1856035"],
+   "日本九州與韓國（來回）": ["stop:kagoshima", "https://www.geonames.org/1852899", "https://www.geonames.org/1863967", "port:busan", "https://www.geonames.org/1843564"],
+   "沖繩、九州、四國（基隆出發至大阪）": ["stop:ishigaki", "https://www.geonames.org/6822158", "https://www.geonames.org/1856035", "https://www.geonames.org/11001656", "stop:yakushima", "stop:kagoshima", "stop:kochi", "https://www.geonames.org/1847947", "https://www.geonames.org/1853909"]
+  },
+  "kaohsiung": {
+   "石垣島、那霸短程（來回）": ["stop:ishigaki", "https://www.geonames.org/1856035"],
+   "香港航線（來回）": ["https://www.geonames.org/1819729"]
+  },
+  "shanghai": {
+   "九州、沖繩、釜山短程（上海來回）": ["https://www.geonames.org/1863967", "https://www.geonames.org/1856177", "port:busan", "https://www.geonames.org/1856035"],
+   "大阪、東京（上海來回）": ["https://www.geonames.org/1853909", "port:tokyo"]
+  },
+  "busan": {
+   "日本九州與瀨戶內海（釜山出發單程）": ["https://www.geonames.org/1856177", "stop:kagoshima", "https://www.geonames.org/1864750", "https://www.geonames.org/1856798", "https://www.geonames.org/1862415", "stop:kochi", "port:kobe"],
+   "沖繩、台灣至馬尼拉（釜山出發）": ["port:shanghai", "https://www.geonames.org/1856035", "https://www.geonames.org/11001656", "https://www.geonames.org/6822158", "port:keelung", "port:kaohsiung", "https://www.wikidata.org/entity/Q111387307", "https://www.geonames.org/1701668"],
+   "釜山至基隆海上航行（不靠港）": ["port:keelung"]
+  },
+  "yokohama": {
+   "日本周遊、韓國釜山（橫濱來回）": ["port:busan", "https://www.geonames.org/1856177", "stop:kagoshima", "stop:kochi", "https://www.geonames.org/1853909", "stop:hakodate", "https://www.geonames.org/2130658"],
+   "日本國內短程（橫濱出發）": ["https://www.geonames.org/1864750", "https://www.wikidata.org/entity/Q696228", "https://www.geonames.org/1850345"],
+   "黃金週台灣周遊（橫濱來回）": ["stop:penghu", "port:kaohsiung", "port:keelung"],
+   "日本周遊、釜山（橫濱出發至東京）": ["port:kobe", "https://www.geonames.org/1853909", "stop:kochi", "port:busan", "https://www.geonames.org/1856177", "stop:kagoshima", "https://www.wikidata.org/entity/Q11561045", "port:tokyo"]
+  },
+  "tokyo": {
+   "日本西部、韓國釜山（東京來回）": ["port:busan", "https://www.geonames.org/1862415", "stop:kochi", "stop:kagoshima", "https://www.geonames.org/11612334", "https://www.geonames.org/1926004", "https://www.geonames.org/1850345"],
+   "日本周遊、釜山（東京來回）": ["port:kobe", "https://www.geonames.org/1853909", "stop:kochi", "port:busan", "https://www.geonames.org/1856177", "stop:kagoshima", "https://www.wikidata.org/entity/Q11561045"]
+  },
+  "kobe": {
+   "日本國內航線（神戶來回）": ["stop:kochi", "https://www.geonames.org/1864750", "https://www.wikidata.org/entity/Q1045113", "https://www.wikidata.org/entity/Q696228", "https://www.geonames.org/7303145", "https://www.wikidata.org/entity/Q1072125", "https://www.geonames.org/1856177"]
+  }
+ }
+}

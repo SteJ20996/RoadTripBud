@@ -556,3 +556,13 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 .year th:first-child { text-align: left; }
 .year thead th { color: var(--muted); font-size: 13px; }
 .year .on > * { font-weight: 700; color: var(--act); }
+/* a cruise in the trip */
+.cruises .add { margin-top: 8px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 8px; font-weight: 650; }
+.cruises .add:hover { border-color: var(--muted); }
+.cruises > li.mine { border-color: var(--ink); }
+.cruises .planned b { font-weight: 650; }
+.cruise-box { margin: 8px 0 0 38px; padding: 9px 12px; background: var(--sunk); border-radius: 9px; font-size: 14px; line-height: 1.45; }
+.cruise-box p { margin: 0 0 6px; }
+.cruise-box select { margin-left: 6px; font: inherit; }
+.cruise-box .link { padding: 3px 0; text-align: left; }
+.strip .leg.sea span + span { margin-top: 3px; white-space: normal; }
