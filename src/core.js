@@ -7,7 +7,7 @@ function createCore(DATA) {
   const ROAD_FACTOR = 1.24;   // straight line -> road distance
   const ROAD_MPH = 58;
   const FLIGHT_MPH = 480;
-  const FLIGHT_OVERHEAD_H = 1.5;
+  const FLIGHT_OVERHEAD_H = 2.5; // to the airport and checked in, then the bags and the way out
   const FERRY_MPH = 20;
   const FERRY_OVERHEAD_H = 1;
   const BY_ROAD = 60; // stops up to which the order is settled by driving time
@@ -108,7 +108,7 @@ function createCore(DATA) {
     oneOf('hobart', 'cradlemountain'),                          // Bass Strait
     oneOf('auckland', 'rotorua', 'tongariro', 'wellington'),    // Cook Strait
     oneOf('maui', 'haleakala'),                                 // the only two stops sharing a Hawaiian island
-    oneOf('okinawa'), oneOf('yakushima'), oneOf('ishigaki'), oneOf('sapporo'), oneOf('jeju'), oneOf('penghu'), oneOf('kinmen'), oneOf('liuqiu'),
+    oneOf('okinawa'), oneOf('yakushima'), oneOf('ishigaki'), oneOf('sapporo'), oneOf('jeju'), oneOf('penghu'), oneOf('kinmen'),
     oneOf('amami'), oneOf('miyakojima'), oneOf('matsu'), oneOf('santorini'), oneOf('crete'), oneOf('sanya'), oneOf('glacierbay'),
     oneOf('komodo'), oneOf('palawan'), oneOf('galapagos'), oneOf('laketoba'), oneOf('bohol'), oneOf('kotakinabalu'), oneOf('kuching'), oneOf('brunei'), // Sumatra, Borneo: Malaysian rental cars may not enter Brunei, which lies between Sabah and Sarawak
     oneOf('madeira'), oneOf('tenerife'), oneOf('rhodes'), oneOf('zanzibar'), oneOf('tanna'), oneOf('borabora'), oneOf('rapanui'),
@@ -120,7 +120,13 @@ function createCore(DATA) {
     [oneOf('dalian'), oneOf('yantai')],                         // the Bohai Strait
     [oneOf('beppu', 'kunisaki'), oneOf('matsuyama', 'uwajima')], // Kyushu to Shikoku: Saganoseki to Misaki, Beppu to Yawatahama
     [oneOf('nagasaki'), oneOf('amakusa')],                      // Kuchinotsu to Oniike
-    [oneOf('wellington'), oneOf('abeltasman', 'kaikoura')]      // Cook Strait, Wellington to Picton
+    [oneOf('wellington'), oneOf('abeltasman', 'kaikoura')],     // Cook Strait, Wellington to Picton
+    [oneOf('aomori', 'osorezan'), oneOf('hakodate')]            // Tsugaru Strait: Aomori or Oma to Hakodate
+  ];
+  // Boats for people without a car, where nobody flies: the hop between these places alone.
+  const FOOT_FERRIES = [
+    [oneOf('xiamen', 'quanzhou'), oneOf('kinmen')], [oneOf('fuzhou'), oneOf('matsu')],
+    [oneOf('tanegashima'), oneOf('yakushima')], [oneOf('busan'), oneOf('tsushima')]
   ];
   // Across the Baltic: Finland and the Baltic states are a long way round by land from Sweden, Norway and Denmark.
   const isFinland = inState('EU-FI'), isBaltic = p => ['EU-EE', 'EU-LV', 'EU-LT'].includes(p.state);
@@ -150,7 +156,7 @@ function createCore(DATA) {
     const a = POIS[aId], b = POIS[bId];
     if (!a || !b || aId === bId) return null;
     if (continentOf(a) !== continentOf(b)) return 'flight';
-    if (CAR_FERRIES.some(([from, to]) => from(a) && to(b) || from(b) && to(a))) return 'ferry';
+    if ([...CAR_FERRIES, ...FOOT_FERRIES].some(([from, to]) => from(a) && to(b) || from(b) && to(a))) return 'ferry';
     if (FLIGHT_LANDMASS.some(t => only(t, a, b))) return 'flight';
     if (FERRY_LANDMASS.some(t => only(t, a, b))) return 'ferry';
     if (only(inState('EU-GR'), a, b) && (a.lon < 15 || b.lon < 15)) return 'flight';
@@ -174,10 +180,58 @@ function createCore(DATA) {
     return null;
   }
 
+  // ---------------------------------------------------------------- the flights we know
+  // HOPS.airports: { CODE: { lat, lon, near: a stop on the same land } }; HOPS.routes: { 'AAA-BBB': { airlines: [{ min }] } }.
+  const HOPS = DATA.HOPS || { airports: {}, airlines: {}, routes: {}, boats: [] };
+  const AIRPORT_MI = 100, AIRPORT_MPH = 40, CHECK_IN_H = 1.5, BAGS_H = 0.5, CHANGE_H = 1.5; // how far we send people to an airport, and what it takes there
+  const routesAt = {};
+  for (const key of Object.keys(HOPS.routes)) for (const code of key.split('-')) (routesAt[code] ||= []).push(key);
+  const airportsKnown = new Map();
+  // The airports a stop can use, by road: [{ code, miles }], nearest first.
+  function airportsOf(id) {
+    let list = airportsKnown.get(id);
+    if (!list) {
+      const p = POIS[id];
+      list = Object.entries(HOPS.airports).map(([code, x]) => ({ code, near: x.near, miles: straightMiles(p, x) }))
+        .filter(x => x.miles <= AIRPORT_MI && routesAt[x.code] && (x.near === id || !seaLegType(id, x.near))).sort((a, b) => a.miles - b.miles)
+        .map(({ code, miles }) => ({ code, miles: miles * ROAD_FACTOR }));
+      airportsKnown.set(id, list);
+    }
+    return list;
+  }
+  const airMinutes = key => {
+    const known = HOPS.routes[key].airlines.map(x => x.min).filter(Boolean), [a, b] = key.split('-').map(c => HOPS.airports[c]);
+    return known.length ? Math.min(...known) : 30 + straightMiles(a, b) / FLIGHT_MPH * 60;
+  };
+  const routeOf = (x, y) => [`${x}-${y}`, `${y}-${x}`].find(k => HOPS.routes[k]?.airlines.length);
+  // The flight that takes the least time from stop to stop, with the drives at both ends, or null: { legs: [{ key, from, to }], hours }.
+  // Non-stop where there is one; otherwise one change, between two flights we know.
+  const hopsKnown = new Map();
+  function hopBetween(aId, bId) {
+    let row = hopsKnown.get(aId);
+    if (!row) hopsKnown.set(aId, row = new Map());
+    if (row.has(bId)) return row.get(bId);
+    let best = null;
+    if (seaLegType(aId, bId)) {
+      for (const x of airportsOf(aId)) for (const y of airportsOf(bId)) {
+        const key = routeOf(x.code, y.code), ground = (x.miles + y.miles) / AIRPORT_MPH + CHECK_IN_H + BAGS_H;
+        const take = (legs, hours) => { if (!best || legs.length < best.legs.length || legs.length === best.legs.length && hours < best.hours) best = { legs, hours }; };
+        if (key) take([{ key, from: x.code, to: y.code }], ground + airMinutes(key) / 60);
+        else if (best?.legs.length !== 1) for (const first of routesAt[x.code]) {
+          const via = first.split('-').find(c => c !== x.code), second = routeOf(via, y.code);
+          if (second && HOPS.routes[first].airlines.length) take([{ key: first, from: x.code, to: via }, { key: second, from: via, to: y.code }], ground + (airMinutes(first) + airMinutes(second)) / 60 + CHANGE_H);
+        }
+      }
+    }
+    row.set(bId, best);
+    return best;
+  }
+
   function legInfo(aId, bId) {
     const a = POIS[aId], b = POIS[bId];
     const sea = seaLegType(aId, bId);
-    const straight = straightMiles(a, b);
+    const straight = straightMiles(a, b), hop = sea === 'flight' && hopBetween(aId, bId);
+    if (hop) return { sea, miles: Math.round(straight), hours: hop.hours };
     if (sea === 'flight') return { sea, miles: Math.round(straight), hours: straight / FLIGHT_MPH + FLIGHT_OVERHEAD_H };
     if (sea === 'ferry') return { sea, miles: Math.round(straight), hours: straight / FERRY_MPH + FERRY_OVERHEAD_H };
     const road = roadBetween(aId, bId);
@@ -1403,6 +1457,6 @@ function createCore(DATA) {
   return {
     REGION_PRESETS, continentOf, countryOf, countryAt, landsBetween, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
     legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, cruisePaths, optimizeRoute, buildItinerary, planTrip, wholeTrip, TOURS, tour, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
-    presetStops, nearbyIds, autoSelect, scoreTier, currencyOf, findPrices, tripCosts, priceOn, cheapestPasses, milesByLand
+    presetStops, nearbyIds, autoSelect, scoreTier, currencyOf, findPrices, tripCosts, priceOn, cheapestPasses, milesByLand, airportsOf, hopBetween
   };
 }

@@ -25,6 +25,7 @@ const FIRST_SIGHTS = structuredClone(SEE.cities);
 for (const [id, list] of Object.entries(SEE_ASIA.cities)) SEE.cities[id] = [...(SEE.cities[id] || []), ...list];
 D.TOURS = JSON.parse(read('data/tours.json'));
 D.AIR = JSON.parse(read('data/air_tours.json'));
+D.HOPS = JSON.parse(read('data/island_flights.json'));
 const createCore = new Function(read('src/core.js') + ';return createCore')(), core = createCore(D);
 const FAME = Object.fromEntries(read('data/fame.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')).map(([id, , n]) => [id, +n]));
 setZooms(D, FAME);
@@ -338,9 +339,9 @@ test('the note on foreign licences covers East Asia in every language', () => {
 
 test('new countries and islands: where there is a road, and where there is not', () => {
   for (const [kind, pairs] of Object.entries({
-    null: 'rovaniemi|abisko rovaniemi|tromso tromso|lofoten helsinki|rovaniemi tallinn|vilnius stockholm|copenhagen copenhagen|hamburg dublin|giantscauseway skye|edinburgh palermo|naples hakodate|furano takamatsu|osaka kagoshima|fukuoka hobart|freycinet auckland|waitomo vik|reykjavik haikou|sanya kaohsiung|taipei incheon|seoul kotor|dubrovnik sapporo|wakkanai sanya|wuzhishan haikou|wanning osaka|awaji kumamoto|amakusa fuzhou|pingtan harbin|mohe',
-    ferry: 'helsinki|tallinn helsinki|stockholm wakkanai|rishiri niigata|sado izumo|oki takamatsu|shodoshima nagasaki|goto fukuoka|tsushima kagoshima|tanegashima okinawa|zamami pohang|ulleungdo taitung|greenisland taitung|lanyu zhanjiang|haikou',
-    flight: 'abisko|stockholm helsinki|copenhagen riga|stockholm giantscauseway|edinburgh dublin|london crete|athens crete|santorini sanya|guangzhou hakodate|sendai yakushima|kagoshima ishigaki|okinawa freycinet|melbourne waitomo|christchurch vik|london penghu|tainan kinmen|taipei kinmen|xiamen jeju|suncheon tokyo|rishiri okinawa|miyakojima kagoshima|amami taipei|matsu zhanjiang|taipei guangzhou|haikou'
+    null: 'rovaniemi|abisko rovaniemi|tromso tromso|lofoten helsinki|rovaniemi tallinn|vilnius stockholm|copenhagen copenhagen|hamburg dublin|giantscauseway skye|edinburgh palermo|naples hakodate|furano takamatsu|osaka kagoshima|fukuoka hobart|freycinet auckland|waitomo vik|reykjavik haikou|sanya kaohsiung|taipei incheon|seoul kotor|dubrovnik sapporo|wakkanai sanya|wuzhishan haikou|wanning osaka|awaji kumamoto|amakusa fuzhou|pingtan harbin|mohe kaohsiung|liuqiu tainan|liuqiu',
+    ferry: 'helsinki|tallinn helsinki|stockholm wakkanai|rishiri niigata|sado izumo|oki takamatsu|shodoshima nagasaki|goto fukuoka|tsushima kagoshima|tanegashima okinawa|zamami pohang|ulleungdo taitung|greenisland taitung|lanyu zhanjiang|haikou aomori|hakodate osorezan|hakodate xiamen|kinmen fuzhou|matsu tanegashima|yakushima busan|tsushima',
+    flight: 'abisko|stockholm helsinki|copenhagen riga|stockholm giantscauseway|edinburgh dublin|london crete|athens crete|santorini sanya|guangzhou hakodate|sendai yakushima|kagoshima ishigaki|okinawa freycinet|melbourne waitomo|christchurch vik|london penghu|tainan kinmen|taipei jeju|suncheon tokyo|rishiri okinawa|miyakojima kagoshima|amami taipei|matsu zhanjiang|taipei guangzhou|haikou'
   })) for (const pair of pairs.split(' ')) {
     const [a, b] = pair.split('|');
     assert.equal(String(core.seaLegType(a, b)), kind, pair);
@@ -597,6 +598,54 @@ test('sightseeing flights: every one has a source, a take-off point near its sto
   assert.ok(!/，air_min|留空|座標|自動讀取|待查/.test(JSON.stringify(D.AIR)), 'written for travellers, not for whoever collected it');
   for (const id of ['hanoi', 'dc', 'yellowstone']) assert.ok(places[id].note && !rides[id], `${id}: says why there is nothing to book`);
   for (const [stop, x] of Object.entries(places)) assert.ok(D.POIS[stop] && x.rules.every(r => r.what && link.test(r.url)), stop);
+});
+test('flights between islands: every fact has a page, and the trip uses the airports', () => {
+  const { airports, airlines, routes, boats, eu } = D.HOPS, link = /^https?:\/\/[^\s]+$/, day = /^20\d\d-\d\d-\d\d$/;
+  assert.ok(Object.keys(routes).length >= 140 && Object.keys(airlines).length >= 80, `${Object.keys(routes).length} routes, ${Object.keys(airlines).length} airlines`);
+  assert.match(eu.date, day);
+  for (const [code, a] of Object.entries(airports)) {
+    assert.ok(/^[A-Z]{3}$/.test(code) && a.city[0] && a.city[1] && D.POIS[a.near], code);
+    assert.ok(core.straightMiles(a, D.POIS[a.near]) < 450, `${code} is far from ${a.near}`);
+    for (const x of [a.rental, a.town]) if (x) assert.ok(x.what && link.test(x.url), code);
+  }
+  for (const [key, r] of Object.entries(routes)) {
+    const [a, b] = key.split('-');
+    assert.ok(airports[a] && airports[b] && r.airlines.length && day.test(r.checked) && !routes[`${b}-${a}`], key);
+    for (const x of r.airlines) {
+      assert.ok(airlines[x.code] && link.test(x.url), `${key} ${x.code}`);
+      if (x.min) assert.ok(x.min >= 5 && x.min <= 780, `${key} ${x.code} ${x.min} min`);
+      if (x.days) assert.ok(x.days.every(d => d >= 1 && d <= 7), key);
+      if (x.months) assert.ok(x.months.every(m => m >= 1 && m <= 12), key);
+      if (x.price) assert.ok(x.price.amount > 0 && /^[A-Z]{3}$/.test(x.price.cur) && day.test(x.price.asOf), `${key} ${x.code}`);
+    }
+    if (r.alt) assert.ok(r.alt.url ? r.alt.what && link.test(r.alt.url) : r.alt.kind === 'none' && r.alt.what.startsWith('沒有查到'), `${key}: the way by sea has a source, or says that we found none`);
+    assert.ok((r.note_urls || []).every(u => link.test(u)), key);
+    // a figure in the note comes with a page, unless it only says how far apart the clocks are
+    if (/\d/.test((r.note || '').replace(/[快慢晚早]\s?\d+(\.\d+)? 小時/g, ''))) assert.ok(r.note_urls?.length, `${key}: ${r.note}`);
+    for (const x of r.airlines) if (x.price?.url) assert.match(x.price.url, link, key);
+  }
+  for (const [code, o] of Object.entries(airlines)) {
+    assert.ok(o.name && o.latin && link.test(o.url) && !['RU', 'BY', 'KP', 'IR'].includes(o.country), code);
+    if (o.phone) assert.match(o.phone.tel, /^[+\d]\d{2,}$/, code);
+    for (const x of [o.bags, o.help]) if (x) assert.ok(x.what && link.test(x.url), code);
+    for (const x of o.accidents) assert.ok(day.test(x.date) && x.what && x.title && link.test(x.url) && x.date >= '2006-12', `${code} ${x.date}`);
+    assert.ok(o.accidents.length || o.safety_note, `${code}: no accident found, so it says where we looked`);
+    assert.equal(!!o.banned, o.country === 'TZ', `${code}: the EU bans every airline of Tanzania`);
+  }
+  for (const b of boats) assert.ok([...b.a, ...b.b].every(id => D.POIS[id]) && b.name && link.test(b.url) && day.test(b.checked) && core.seaLegType(b.a[0], b.b[0]) === 'ferry', b.name);
+  assert.ok(!/留空(?!檔)|座標|自動讀取|待查|null|quote/.test(JSON.stringify(D.HOPS)), 'written for travellers, not for whoever collected it');
+
+  // The time from stop to stop covers the airport as well, not only the flight.
+  const hop = core.hopBetween('honolulu', 'maui'), leg = core.legInfo('honolulu', 'maui');
+  assert.deepEqual(hop.legs, [{ key: 'HNL-OGG', from: 'HNL', to: 'OGG' }]);
+  assert.ok(leg.sea === 'flight' && leg.hours === hop.hours && leg.hours > 2.5 && leg.hours < 4, String(leg.hours));
+  assert.deepEqual([core.hopBetween('maui', 'honolulu').legs[0].from, core.legInfo('maui', 'honolulu').hours], ['OGG', leg.hours]);
+  assert.equal(core.hopBetween('osaka', 'okinawa').legs[0].key, 'KIX-OKA');
+  assert.equal(core.hopBetween('paris', 'nyc'), null); // not a hop between islands: the general estimate stays
+  assert.equal(core.hopBetween('la', 'lv'), null); // a road
+  const ferry = core.legInfo('vancouver', 'victoria_bc');
+  assert.ok(ferry.sea === 'ferry' && core.hopBetween('vancouver', 'victoria_bc')?.legs[0].key === 'YVR-YYJ', 'by ferry with the car; the flight is only named');
+  for (const id of ['liuqiu', 'kaohsiung']) assert.ok(core.airportsOf(id).some(x => x.code === 'KHH'), id);
 });
 test('New Zealand: the car goes from one island to the other by ferry', () => {
   assert.equal(core.seaLegType('wellington', 'abeltasman'), 'ferry');
