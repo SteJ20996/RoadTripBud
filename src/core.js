@@ -10,6 +10,8 @@ function createCore(DATA) {
   const FLIGHT_OVERHEAD_H = 1.5;
   const FERRY_MPH = 20;
   const FERRY_OVERHEAD_H = 1;
+  const BY_ROAD = 60; // stops up to which the order is settled by driving time
+  const FLIGHT_WEIGHT_H = 40, FERRY_WEIGHT_H = 6; // what a crossing counts for in that order, in hours of driving
   const SEA_PENALTY_MI = 400; // keeps an island's stops together instead of hopping back and forth
 
   // ---------------------------------------------------------------- regions
@@ -213,8 +215,9 @@ function createCore(DATA) {
   const SHUT = [['TH', 'KH']];
   const DETOUR = 20;
   // From this row on the roads are those of OpenStreetMap, whose minutes are driving times. They cover these countries, where
-  // Natural Earth's few roads serve only drives that leave them. Elsewhere the minutes only tell which way is quicker.
-  const TIMED = LINES.timed ?? Infinity, TIMED_LANDS = ['CN', 'HK', 'MO', 'JP', 'KR', 'TW'];
+  // Natural Earth's few roads serve only drives that leave them. Elsewhere the minutes only tell which way is quicker, but for
+  // the last rows, from GAPS on: each is the road between two stops where Natural Earth has none, or one far too long.
+  const TIMED = LINES.timed ?? Infinity, GAPS = LINES.gaps ?? Infinity, TIMED_LANDS = ['CN', 'HK', 'MO', 'JP', 'KR', 'TW'];
   const network = new Map(); // junction or stop -> [{ to, miles, minutes, hours, timed, land, name, row, back, through }]
   // Miles per country in driving order. A stretch with one code lies in that country all the way.
   const THROUGH = DATA.ROAD_COUNTRIES || { roads: '', corridors: {} };
@@ -231,7 +234,7 @@ function createCore(DATA) {
     if (portOnly) row = row[0];
     const [a, b, miles, minutes, land, name] = row.split(' ', 6);
     const timed = !portOnly && i >= TIMED;
-    const edge = withCodes({ miles: +miles, minutes: +minutes, hours: timed ? minutes / 60 : miles / ROAD_MPH, timed, land, name: name === '-' ? '' : name.replace('_', ' '), row, portOnly, through: milesIn(land === '-' ? roadLands[i] : land, +miles) });
+    const edge = withCodes({ miles: +miles, minutes: +minutes, hours: timed ? minutes / 60 : miles / ROAD_MPH, timed, whole: !portOnly && i >= GAPS, land, name: name === '-' ? '' : name.replace('_', ' '), row, portOnly, through: milesIn(land === '-' ? roadLands[i] : land, +miles) });
     if (barred(edge.through)) return;
     for (const [from, to, back] of [[a, b, false], [b, a, true]]) {
       if (!network.has(from)) network.set(from, []);
@@ -361,15 +364,18 @@ function createCore(DATA) {
     const a = POIS[aId], b = POIS[bId];
     joinRoad(aId);
     joinRoad(bId);
-    const best = ways(aId, [countryOf(a), countryOf(b)], bId);
-    if (!best.has(bId)) return null;
-    const edges = [];
-    for (let at = bId; at !== aId; at = best.get(at).from) edges.push(best.get(at).edge);
-    edges.reverse();
+    // A road traced between these very stops is the way, though Natural Earth's minutes may promise a quicker one further round.
+    const whole = network.get(aId)?.find(e => e.whole && e.to === bId), edges = whole ? [whole] : [];
+    if (!whole) {
+      const best = ways(aId, [countryOf(a), countryOf(b)], bId);
+      if (!best.has(bId)) return null;
+      for (let at = bId; at !== aId; at = best.get(at).from) edges.push(best.get(at).edge);
+      edges.reverse();
+    }
     const miles = edges.reduce((s, e) => s + e.miles, 0);
     // Grand Canyon to Zion really is 250 miles round for 99 across; much more than that is a gap in the road map.
     // OpenStreetMap's has no such gaps: Taiwan's two sides really are that far apart by road.
-    if (miles > straightMiles(a, b) * 5 + 40 && !edges.every(e => e.timed)) return null;
+    if (miles > straightMiles(a, b) * 5 + 40 && !edges.every(e => e.timed) && !LINES.round?.includes(aId < bId ? `${aId}|${bId}` : `${bId}|${aId}`)) return null;
     // The map was not drawn for universities and ports, so a long way round to one mostly means its own road is missing.
     if ([a, b].some(isExtra) && miles > straightMiles(a, b) * 1.8 + 10) return null;
     const road = { miles, hours: edges.reduce((s, e) => s + e.hours, 0), osm: edges.some(e => e.timed), pts: () => edges.flatMap((e, i) => {
@@ -500,17 +506,54 @@ function createCore(DATA) {
       const back = twoOpt(nearestFirst(last, 0).reverse(), cost);
       if (length(back) < length(tour)) tour = back;
     }
+    if (n > 3 && n <= BY_ROAD) tour = byRoad(tour, nodes);
     return tour.map(i => nodes[i]);
   }
+  // The straight line misleads where a range or a bay lies between two stops, so a trip of ordinary size is put in order
+  // once more by driving time. A crossing weighs far more than the drive it saves: the car stays behind on a flight.
+  function byRoad(tour, nodes) {
+    const n = nodes.length, cost = Array.from({ length: n }, () => new Float64Array(n));
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const [a, b] = [nodes[i], nodes[j]], { sea, hours } = legInfo(a, b);
+        cost[i][j] = cost[j][i] = hours * (sea || corridor(a, b) || roadBetween(a, b) ? 1 : 1.5) + ({ flight: FLIGHT_WEIGHT_H, ferry: FERRY_WEIGHT_H }[sea] || 0);
+      }
+    }
+    const length = t => t.reduce((s, x, i) => i ? s + cost[t[i - 1]][x] : 0, 0);
+    let best = tour;
+    for (let guard = 0; guard < 40; guard++) {
+      const next = moveStops(twoOpt([...best], cost, 0.05), cost);
+      if (length(next) > length(best) - 0.05) break;
+      best = next;
+    }
+    return best;
+  }
+  // Takes one, two or three stops in a row out of the tour and puts them where they cost least, either way round.
+  function moveStops(tour, cost) {
+    for (let size = 1; size <= 3; size++) {
+      for (let i = 1; i + size < tour.length; i++) {
+        const seg = tour.slice(i, i + size), rest = [...tour.slice(0, i), ...tour.slice(i + size)], [first, last] = [seg[0], seg[size - 1]];
+        const saved = cost[tour[i - 1]][first] + cost[last][tour[i + size]] - cost[tour[i - 1]][tour[i + size]];
+        let gain = 0.05, at = 0, turned = false;
+        for (let j = 1; j < rest.length; j++) {
+          const [a, b] = [rest[j - 1], rest[j]], stay = saved + cost[a][b];
+          if (stay - cost[a][first] - cost[last][b] > gain) { gain = stay - cost[a][first] - cost[last][b]; at = j; turned = false; }
+          if (stay - cost[a][last] - cost[first][b] > gain) { gain = stay - cost[a][last] - cost[first][b]; at = j; turned = true; }
+        }
+        if (at) tour = [...rest.slice(0, at), ...(turned ? seg.reverse() : seg), ...rest.slice(at)];
+      }
+    }
+    return tour;
+  }
   // The first and last places never move.
-  function twoOpt(tour, cost) {
+  function twoOpt(tour, cost, least = 0.5) {
     for (let improved = true, guard = 0; improved && guard < 120; guard++) {
       improved = false;
       for (let i = 1; i < tour.length - 2; i++) {
         for (let k = i + 1; k < tour.length - 1; k++) {
           const before = cost[tour[i - 1]][tour[i]] + cost[tour[k]][tour[k + 1]];
           const after = cost[tour[i - 1]][tour[k]] + cost[tour[i]][tour[k + 1]];
-          if (after + 0.5 < before) {
+          if (after + least < before) {
             for (let l = i, r = k; l < r; l++, r--) [tour[l], tour[r]] = [tour[r], tour[l]];
             improved = true;
           }
@@ -973,10 +1016,11 @@ function createCore(DATA) {
     return preset.ids ? [...preset.ids] : poisInStates(preset.states).filter(p => !advisedAgainst(p)).map(p => p.id);
   }
 
-  // Ready-made trips to begin a plan with: the presets that make one journey, some of them one way instead of round.
+  // Ready-made trips to begin a plan with: the presets that make one journey, and routes of one country, state or region
+  // with stops of their own. Those with an end go one way instead of round.
   const TOURS = Object.entries(DATA.TOURS?.trips || {}).map(([id, x]) => {
     const preset = REGION_PRESETS.find(r => r.id === id);
-    return { id, preset, origin: x.origin || preset.origin, end: x.end || '', see: x.see, stops: presetStops(preset), top: DATA.TOURS.top.indexOf(id) + 1 };
+    return { ...x, id, preset, origin: x.origin || preset.origin, end: x.end || '', stops: x.stops || presetStops(preset), top: DATA.TOURS.top.indexOf(id) + 1 };
   });
   const tour = id => TOURS.find(x => x.id === id);
 
@@ -1028,7 +1072,7 @@ function createCore(DATA) {
   // With `widest`, the radius grows up to that when the places inside it do not fill the days, but never across water.
   const DAY_STOPS = 4; // most stops in a day
   // The days a set of stops takes at this pace, none of them free.
-  const wholeTrip = (opts, ids) => buildItinerary({ ...opts, end: opts.end || opts.origin, selectedIds: ids, days: 0, rest: false, dayStops: DAY_STOPS });
+  const wholeTrip = (opts, ids, dayStops = DAY_STOPS) => buildItinerary({ ...opts, end: opts.end || opts.origin, selectedIds: ids, days: 0, rest: false, dayStops });
   function planTrip(opts) {
     if (opts.only) return planWithin({ ...opts, radius: Math.max(50, ...opts.only.map(id => straightMiles(POIS[opts.origin], POIS[id]))) });
     let best = planWithin(opts);
