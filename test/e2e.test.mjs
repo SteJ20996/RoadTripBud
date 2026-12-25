@@ -965,6 +965,23 @@ test('browser', opts, async s => {
       assert.ok(await p.locator('#googleMap .spot.clear').count() > 20);
       assert.ok(await waiting() < far);
     }),
+    s.test('every arrow is ours, as far from the edge as the words, and words stand in the middle of a button', async t => {
+      for (const phone of [false, true]) {
+        const p = await open(t, { phone, state: { lang: 'zh-CN' } });
+        const bar = await p.$$eval('.map-top button, .map-top select', all => all.map(e => e.getBoundingClientRect().height));
+        assert.deepEqual([...new Set(bar)], [44]);
+        await p.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));
+        await p.waitForSelector('.cost-form select', { state: 'attached' });
+        const menus = await p.$$eval('select', all => all.map(e => { const c = getComputedStyle(e); return { id: e.id || e.closest('[id]').id, own: c.appearance === 'none' && c.backgroundImage.includes('svg'), left: parseFloat(c.paddingLeft), right: Math.abs(parseFloat(c.backgroundPositionX.split('-').pop())), room: parseFloat(c.paddingRight) }; }));
+        assert.ok(menus.length >= 7);
+        for (const m of menus) assert.ok(m.own && m.left > 0 && m.right === m.left && m.room >= m.right + 16, JSON.stringify(m));
+        assert.deepEqual(await p.$$eval('summary', all => all.filter(e => getComputedStyle(e).listStyleType !== 'none' || getComputedStyle(e, '::after').borderBottomWidth !== '2px').map(e => e.textContent)), []);
+        assert.deepEqual(await p.$$eval('input[type=number]', all => all.filter(e => getComputedStyle(e).appearance !== 'textfield').length), 0);
+        // the middle of the line is the middle of a character, 0.35 to 0.38 em above the baseline
+        const middle = await p.evaluate(() => { const c = document.createElement('canvas').getContext('2d'); c.font = '600 100px Overpass'; const m = c.measureText('A'); return (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 200; });
+        assert.ok(middle > 0.34 && middle < 0.39, `${middle}`);
+      }
+    }),
     s.test('phone: nothing overflows, sheet opens, controls do not overlap', async t => {
       const p = await open(t, { phone: true });
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
