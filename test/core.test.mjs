@@ -173,6 +173,45 @@ test('food beyond Asia: local and world cuisines for the cities outside Asia, ea
   }
 });
 
+test('emergency numbers: every country, the states, provinces and cities whose motorway rules differ, and consular lines', () => {
+  const sos = JSON.parse(read('data/emergency.json'));
+  assert.match(sos.checked, /^20\d\d-\d\d-\d\d$/);
+  assert.deepEqual(Object.keys(sos.countries).sort(), Object.keys(DRIVING.countries).sort(), 'one entry for every country with driving rules');
+  const kinds = Object.keys(text.STRINGS).filter(k => k.startsWith('sosKind_')).map(k => k.slice(8));
+  const line = (where, x) => {
+    assert.match(x.tel, /^\+?[0-9#*]+$/, `${where}: ${x.tel} must dial as written`);
+    assert.ok(x.show && /\p{Script=Han}/u.test(x.name), `${where}: ${x.name}`);
+    assert.ok(/^https?:\/\//.test(x.url) && x.title, `${where}: ${x.name} needs its page`);
+    if (where !== 'consular') assert.ok(kinds.includes(x.kind), `${where}: ${x.kind} has no label`);
+  };
+  const road = (where, h) => assert.ok(h.how && h.cost && /^https:\/\//.test(h.url) && h.title, `${where}: what to do on a motorway, what it costs, and the page`);
+  for (const [code, c] of Object.entries(sos.countries)) {
+    road(code, c.highway);
+    (c.lines || []).forEach(x => line(code, x));
+  }
+  // Every region reaches a stop: US states and Canadian provinces by the catalogue's state, the others by where the pin lies.
+  const admin = Object.fromEntries(read('data/admin1.txt').trim().split('\n').filter(l => l[0] !== '#').map(l => l.split('|')).map(([id, code, , wide]) => [id, [code, wide]]));
+  const regionAt = p => !p.state.includes('-') ? `US-${p.state}` : p.state.startsWith('CA-') ? p.state : null;
+  const reached = new Set(P.flatMap(p => { const [code, wide] = admin[p.id]; return [regionAt(p) || code, wide && `${code.slice(0, 2)}:${wide}`]; }));
+  for (const [key, r] of Object.entries(sos.regions)) {
+    assert.ok(reached.has(key), `${key} reaches no stop`);
+    assert.ok(r.highway || r.lines?.length, key);
+    if (r.highway) road(key, r.highway);
+    (r.lines || []).forEach(x => line(key, x));
+    if (!/^(US|CA)-/.test(key)) assert.ok(/\p{Script=Han}/u.test(r.name.zh) && /^[\p{Script=Latin} .'-]+$/u.test(r.name.latin), `${key} needs a name`);
+  }
+  for (const p of P.filter(regionAt)) assert.ok(sos.regions[regionAt(p)], `${p.id}: no entry for ${regionAt(p)}`);
+  for (const [id, c] of Object.entries(sos.cities)) {
+    assert.ok(D.POIS[id] && (c.highway || c.lines?.length), id);
+    if (c.highway) road(id, c.highway);
+    (c.lines || []).forEach(x => line(id, x));
+  }
+  sos.consular.forEach(x => { line('consular', x); assert.match(x.for, /^[A-Z]{2}$/); });
+  // An official source that differs from the general numbers replaces them: Zimbabwe's ambulance is 994, Sri Lanka's fire 110.
+  assert.deepEqual([sos.countries.ZW.core.ambulance, sos.countries.ZW.core.all, sos.countries.LK.core.fire], ['994', '112', '110']);
+  for (const c of Object.values(sos.countries).filter(c => c.core)) assert.ok(c.core.police && /^https:/.test(c.core.url) && c.core.title);
+});
+
 test('the note on foreign licences covers East Asia in every language', () => {
   assert.deepEqual(Object.keys(text.LICENCE_NOTES).sort(), ['CN', 'JP', 'KR', 'TW']);
   for (const [iso, n] of Object.entries(text.LICENCE_NOTES)) {

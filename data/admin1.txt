@@ -1,0 +1,1121 @@
+# stop|ISO 3166-2|region|wider region; from Natural Earth admin 1 (public domain), tools/admin1.py
+abeltasman|NZ-TAS|Tasman|
+abisko|SE-BD|Norrbotten|
+abq|US-NM|New Mexico|
+abudhabi|AE-AZ|Emirate of Abu Dhabi|
+acadia|US-ME|Maine|
+ac|US-AZ|Arizona|
+addo|ZA-EC|Eastern Cape|
+adelaide|AU-SA|South Australia|
+adirondacks|US-NY|New York|
+agnes|AU-QLD|Queensland|
+agra|IN-UP|Uttar Pradesh|
+aitbenhaddou|MA-13|Suss-Massa-Draa|
+aizu|JP-07|Fukushima Prefecture|
+akan|JP-01|Hokkaidō|
+albany_au|AU-WA|Western Australia|
+alberobello|IT-BA|Bari|Apulia
+alesund|NO-15|Møre og Romsdal|
+algarve|PT-08|Faro|
+algonquin|CA-ON|Ontario|
+alicesprings|AU-NT|Northern Territory|
+alishan|TW-CYQ|Chiayi|
+amalfi|IT-SA|Salerno|Campania
+amanohashidate|JP-26|Kyōto Prefecture|
+amman|JO-AM|Amman|
+amritsar|IN-PB|Punjab|
+amsterdam|NL-NH|North Holland|
+anchorage|US-AK|Alaska|
+andong|KR-47|North Gyeongsang|
+annecy|FR-74|Haute-Savoie|Auvergne-Rhône-Alpes
+apia|WS-TU|Tuamasaga|
+apostleislands|US-WI|Wisconsin|
+arches|US-UT|Utah|
+arequipa|PE-ARE|Arequipa|
+arusha|TZ-01|Arusha|
+asheville|US-NC|North Carolina|
+aso|JP-43|Kumamoto Prefecture|
+aspen|US-CO|Colorado|
+assateague|US-MD|Maryland|
+aswan|EG-ASN|Aswan|
+atacama|CL-AN|Antofagasta|
+athens|GR-A1|Attica|
+atlanta|US-GA|Georgia|
+auckland|NZ-AUK|Auckland|
+austin|US-TX|Texas|
+ayutthaya|TH-14|Phra Nakhon Si Ayutthaya|
+bacalar|MX-ROO|Quintana Roo|
+badlands|US-SD|South Dakota|
+bali|ID-BA|Bali|
+baltimore|US-MD|Maryland|
+banaue|PH-IFU|Ifugao|
+banff|CA-AB|Alberta|
+bangkok|TH-10|Bangkok|
+banos|EC-N|Napo|
+barcelona|ES-B|Barcelona|Cataluña
+bariloche|AR-R|Río Negro|
+barossa|AU-SA|South Australia|
+bath|GB-BAS|Bath and North East Somerset|England
+baxter|US-ME|Maine|
+bayoffires|AU-TAS|Tasmania|
+bayofislands|NZ-NTL|Northland|
+beihai|CN-GX|Guangxi|
+beijing|CN-BJ|Beijing|
+belfast|GB-BFS|Belfast|Northern Ireland
+belgrade|RS-00|Belgrade|
+beppu|JP-44|Ōita Prefecture|
+berat|AL-01|Berat|
+berchtesgaden|DE-BY|Bavaria|
+bergen|NO-12|Hordaland|
+berlin|DE-BE|Berlin|
+biarritz|FR-64|Pyrenees-Atlantics|Nouvelle-Aquitaine
+bigbend|US-TX|Texas|
+bigsouthfork|US-TN|Tennessee|
+bigsur|US-CA|California|
+bilbao|ES-BI|Biscay|País Vasco
+biscayne|US-FL|Florida|
+blackcanyon|US-CO|Colorado|
+blackforest|DE-BW|Baden-Württemberg|
+blackwater|US-WV|West Virginia|
+bled|SI-003|Bled|
+bluemountains|AU-NSW|New South Wales|
+bogota|CO-CUN|Bogotá|
+bohol|PH-BOH|Bohol|
+boise|US-ID|Idaho|
+bologna|IT-BO|Bologna|Emilia-Romagna
+bonito|BR-MS|Mato Grosso do Sul|
+bonn|US-UT|Utah|
+borabora|PF-X02~|Leeward Islands|
+bordeaux|FR-33|Gironde|Nouvelle-Aquitaine
+boston|US-MA|Massachusetts|
+bozeman|US-MT|Montana|
+bright|AU-VIC|Victoria|
+brisbane|AU-QLD|Queensland|
+brokenhill|AU-NSW|New South Wales|
+bromo|ID-JI|East Java|
+broome|AU-WA|Western Australia|
+bruce|CA-ON|Ontario|
+bruges|BE-VWV|West Flanders|
+brunei|BN-BM|Brunei-Muara|
+brussels|BE-BRU|Brussels Capital|
+bryce|US-UT|Utah|
+bucharest|RO-B|Bucharest|
+budapest|HU-BU|Budapest|
+buenosaires|AR-C|Buenos Aires|
+buffalo|US-NY|New York|
+busan|KR-26|Busan|
+buyeo|KR-44|South Chungcheong|
+byronbay|AU-NSW|New South Wales|
+cairngorms|GB-HLD|Highland|Scotland
+cairns|AU-QLD|Queensland|
+cairo|EG-GZ|Giza|
+calgary|CA-AB|Alberta|
+cameron|MY-06|Pahang|
+canaveral|US-FL|Florida|
+canberra|AU-ACT|Australian Capital Territory|
+cancun|MX-ROO|Quintana Roo|
+cannonbeach|US-OR|Oregon|
+canyonlands|US-UT|Utah|
+capebreton|CA-NS|Nova Scotia|
+capecod|US-MA|Massachusetts|
+capetown|ZA-WC|Western Cape|
+capitolreef|US-UT|Utah|
+cappadocia|TR-50|Nevşehir|
+carcassonne|FR-11|Aude|Occitanie
+carlsbad|US-NM|New Mexico|
+carnarvongorge|AU-QLD|Queensland|
+cartagena|CO-BOL|Bolívar|
+catlins|NZ-OTA|Otago|
+cdmx|MX-DIF|Mexico|
+ceskykrumlov|CZ-JC|South Bohemian|
+chamonix|FR-74|Haute-Savoie|Auvergne-Rhône-Alpes
+champagne|FR-51|Marne|Grand Est
+changbaishan|CN-JL|Jilin|
+changsha|CN-HN|Hunan|
+chaozhou|CN-GD|Guangdong|
+charleston|US-SC|South Carolina|
+charlottetown|CA-PE|Prince Edward Island|
+charlotte|US-NC|North Carolina|
+chefchaouen|MA-01|Tangier-Tetouan|
+chengde|CN-HE|Hebei|
+chengdu|CN-SC|Sichuan|
+chernivtsi|UA-77|Chernivtsi|
+chiangmai|TH-50|Chiang Mai|
+chiangrai|TH-57|Chiang Rai|
+chiayi|TW-CYI|Chiayi|
+chicago|US-IL|Illinois|
+chichenitza|MX-YUC|Yucatán|
+chitwan|NP-NA|Narayani Zone|
+chobe|BW-NW|North-West|
+chongqing|CN-CQ|Chongqing|
+christchurch|NZ-CAN|Canterbury|
+chuncheon|KR-42|Gangwon|
+cinqueterre|IT-SP|La Spezia|Liguria
+cleveland|US-OH|Ohio|
+cliffsofmoher|IE-CE|Clare|
+cochem|DE-RP|Rhineland-Palatinate|
+colca|PE-ARE|Arequipa|
+colmar|FR-68|Haut-Rhin|Grand Est
+cologne|DE-NW|North Rhine-Westphalia|
+colonia|UY-CO|Colonia|
+columbus|US-OH|Ohio|
+como|IT-CO|Como|Lombardia
+concord|US-NH|New Hampshire|
+congaree|US-SC|South Carolina|
+cooberpedy|AU-SA|South Australia|
+copenhagen|DK-84|Denmark|
+cordoba_es|ES-CO|Córdoba|Andalucía
+corfu|GR-F|Ionian Islands|
+cornwall|GB-CON|Cornwall|England
+corsica|FR-2A|Corse-du-Sud|Corse
+cotopaxi|EC-X|Cotopaxi|
+cotswolds|GB-GLS|Gloucestershire|England
+coyhaique|CL-AI|Aysén|
+cradlemountain|AU-TAS|Tasmania|
+craterlake|US-OR|Oregon|
+cratersmoon|US-ID|Idaho|
+crete|GR-M|Crete|
+cuenca|EC-A|Azuay|
+cumberlandgap|US-KY|Kentucky|
+cumberlandisland|US-GA|Georgia|
+cusco|PE-CUS|Cusco Departament|
+daegu|KR-27|Daegu|
+daintree|AU-QLD|Queensland|
+dalat|VN-35|Lâm Đồng|
+dalian|CN-LN|Liaoning|
+dallas|US-TX|Texas|
+danang|VN-DN|Da Nang|
+danyang|KR-43|North Chungcheong|
+daocheng|CN-SC|Sichuan|
+darwin|AU-NT|Northern Territory|
+datong|CN-SX|Shanxi|
+dc|US-DC|Washington|
+deadsea_il|IL-D|Southern|
+deadsea_jo|JO-MD|Madaba|
+delawaregap|US-NJ|New Jersey|
+delhi|IN-DL|Delhi|
+delphi|GR-H|Central Greece|
+denali|US-AK|Alaska|
+denver|US-CO|Colorado|
+desmoines|US-IA|Iowa|
+detian|CN-GX|Guangxi|
+detroit|US-MI|Michigan|
+devilstower|US-WY|Wyoming|
+dolomites|IT-BL|Belluno|Veneto
+doorcounty|US-WI|Wisconsin|
+dordogne|FR-24|Dordogne|Nouvelle-Aquitaine
+douro|PT-17|Vila Real|
+dover|US-DE|Delaware|
+drakensberg|ZA-NL|KwaZulu-Natal|
+dresden|DE-SN|Saxony|
+drumheller|CA-AB|Alberta|
+drytortugas|US-FL|Florida|
+dubai|AE-DU|Emirate of Dubai|
+dublin|IE-D|Dublin|
+dubrovnik|HR-19|Dubrovnik-Neretva|
+dunedin|NZ-OTA|Otago|
+dunhuang|CN-GS|Gansu|
+durmitor|ME-21|Žabljak|
+dv|US-CA|California|
+edinburgh|GB-EDH|Edinburgh|Scotland
+eger|HU-EG|Eger|
+eilat|IL-D|Southern|
+elcalafate|AR-Z|Santa Cruz|
+ella|LK-81|Badulla|
+elqui|CL-CO|Coquimbo|
+engadin|CH-GR|Grisons|
+ensenada|MX-BCN|Baja California|
+enshi|CN-HB|Hubei|
+esperance|AU-WA|Western Australia|
+essaouira|MA-11|Marrakesh-Tensift-El Haouz|
+eswatini|SZ-MA|Manzini|
+etna|IT-CT|Catania|Sicily
+etosha|NA-ON|Oshana|
+everglades|US-FL|Florida|
+evora|PT-07|Évora|
+fanjingshan|CN-GZ|Guizhou|
+fenghuang|CN-HN|Hunan|
+fes|MA-05|Fès-méknas-boulmane|
+flag|US-AZ|Arizona|
+flinders|AU-SA|South Australia|
+florence|IT-FI|Florence|Toscana
+florianopolis|BR-SC|Santa Catarina|
+forillon|CA-QC|Quebec|
+fourcorners|US-NM|New Mexico|
+franconia|US-NH|New Hampshire|
+franzjosef|NZ-WTC|West Coast|
+fredericton|CA-NB|New Brunswick|
+freycinet|AU-TAS|Tasmania|
+fukuoka|JP-40|Fukuoka Prefecture|
+fundy|CA-NB|New Brunswick|
+furano|JP-01|Hokkaidō|
+fuzhou|CN-FJ|Fujian|
+galapagos|EC-W|Galápagos|
+galilee|IL-Z|Northern|
+galle|LK-31|Galle|
+galway|IE-G|Galway|
+gangneung|KR-42|Gangwon|
+garda|IT-BS|Brescia|Lombardia
+gardengods|US-CO|Colorado|
+gardenroute|ZA-WC|Western Cape|
+gc|US-AZ|Arizona|
+gdansk|PL-PM|Pomeranian Voivodeship|
+geiranger|NO-15|Møre og Romsdal|
+geneva|CH-GE|Geneva|
+gettysburg|US-PA|Pennsylvania|
+ghent|BE-VOV|East Flanders|
+giantscauseway|GB-MYL|Moyle|Northern Ireland
+ginzan|JP-06|Yamagata Prefecture|
+gjirokaster|AL-05|Gjirokastër|
+glacierbay|US-AK|Alaska|
+glacier|US-MT|Montana|
+glencoe|GB-HLD|Highland|Scotland
+goa|IN-GA|Goa|
+goldcoast|AU-QLD|Queensland|
+grampians|AU-VIC|Victoria|
+granada|ES-GR|Granada|Andalucía
+grandteton|US-WY|Wyoming|
+greatbasin|US-NV|Nevada|
+greatoceanroad|AU-VIC|Victoria|
+greatsanddunes|US-CO|Colorado|
+grosmorne|CA-NL|Newfoundland and Labrador|
+grossglockner|AT-2|Carinthia|
+guadalajara|MX-JAL|Jalisco|
+guanajuato|MX-GUA|Guanajuato|
+guangzhou|CN-GD|Guangdong|
+guilin|CN-GX|Guangxi|
+gulfislands|US-FL|Florida|
+gwangju|KR-46|South Jeolla|
+gyeongju|KR-47|North Gyeongsang|
+haifa|IL-HA|Haifa|
+haikou|CN-HI|Hainan|
+hakodate|JP-01|Hokkaidō|
+haleakala|US-HI|Hawaii|
+halifax|CA-NS|Nova Scotia|
+hallstatt|AT-4|Upper Austria|
+hamburg|DE-HH|Hamburg|
+hampi|IN-KA|Karnataka|
+hangzhou|CN-ZJ|Zhejiang|
+hanoi|VN-HN|Hanoi|
+harbin|CN-HL|Heilongjiang|
+harpersferry|US-WV|West Virginia|
+hartford|US-CT|Connecticut|
+hawaiivolcanoes|US-HI|Hawaii|
+hb|US-AZ|Arizona|
+hcmc|VN-SG|Ho Chi Minh|
+heidelberg|DE-BW|Baden-Württemberg|
+helena|US-MT|Montana|
+helsinki|FI-18|Uusimaa|
+himeji|JP-28|Hyōgo Prefecture|
+hiraizumi|JP-03|Iwate Prefecture|
+hirosaki|JP-02|Aomori Prefecture|
+hiroshima|JP-34|Hiroshima Prefecture|
+hobart|AU-TAS|Tasmania|
+hockinghills|US-OH|Ohio|
+hohhot|CN-NM|Inner Mongolia|
+hoian|VN-27|Quảng Nam|
+hongkong|HK-X05~|Yau Tsim Mong|
+honolulu|US-HI|Hawaii|
+hoover|US-AZ|Arizona|
+hotsprings|US-AR|Arkansas|
+houston|US-TX|Texas|
+hsinchu|TW-HSZ|Hsinchu|
+huangguoshu|CN-GZ|Guizhou|
+huangshan|CN-AH|Anhui|
+huaraz|PE-ANC|Áncash|
+huashan|CN-SN|Shaanxi|
+hue|VN-26|Thừa Thiên Huế|
+hukou|CN-SN|Shaanxi|
+hulunbuir|CN-NM|Inner Mongolia|
+humahuaca|AR-Y|Jujuy|
+huntervalley|AU-NSW|New South Wales|
+hvar|HR-17|Split-Dalmatia|
+iguazu|AR-N|Misiones|
+incheon|KR-28|Incheon|
+indianadunes|US-IN|Indiana|
+indianapolis|US-IN|Indiana|
+innsbruck|AT-7|Tyrol|
+interlaken|CH-BE|Bern|
+inverness|GB-HLD|Highland|Scotland
+iseshima|JP-24|Mie Prefecture|
+ishigaki|JP-47|Okinawa Prefecture|
+isleroyale|US-MI|Michigan|
+istanbul|TR-34|Istanbul|
+izumo|JP-32|Shimane Prefecture|
+izu|JP-22|Shizuoka Prefecture|
+jackson_ms|US-MS|Mississippi|
+jacksonhole|US-WY|Wyoming|
+jaipur|IN-RJ|Rajasthan|
+jaisalmer|IN-RJ|Rajasthan|
+jasper|CA-AB|Alberta|
+jeju|KR-49|Jeju|
+jeonju|KR-45|North Jeolla|
+jerseycity|US-NJ|New Jersey|
+jerusalem|IL-JM|Jerusalem|
+jervisbay|AU-NSW|New South Wales|
+jiayuguan|CN-GS|Gansu|
+jinan|CN-SD|Shandong|
+jirisan|KR-46|South Jeolla|
+jiufen|TW-TPQ|New Taipei|
+jiuhuashan|CN-AH|Anhui|
+jiuzhaigou|CN-SC|Sichuan|
+jodhpur|IN-RJ|Rajasthan|
+johannesburg|ZA-GT|Gauteng|
+jokulsarlon|IS-7|Austurland|
+jotunheimen|NO-05|Oppland|
+jt|US-CA|California|
+kagoshima|JP-46|Kagoshima Prefecture|
+kaifeng|CN-HA|Henan|
+kaikoura|NZ-CAN|Canterbury|
+kaiping|CN-GD|Guangdong|
+kakadu|AU-NT|Northern Territory|
+kakunodate|JP-05|Akita Prefecture|
+kalbarri|AU-WA|Western Australia|
+kamakura|JP-14|Kanagawa Prefecture|
+kampot|KH-7|Kampot|
+kanas|CN-XJ|Xinjiang|
+kanazawa|JP-17|Ishikawa Prefecture|
+kanchanaburi|TH-71|Kanchanaburi|
+kandy|LK-21|Kandy|
+kangarooisland|AU-SA|South Australia|
+kansascity|US-MO|Missouri|
+kaohsiung|TW-KHH|Kaohsiung|
+karijini|AU-WA|Western Australia|
+karuizawa|JP-20|Nagano Prefecture|
+kashgar|CN-XJ|Xinjiang|
+katherine|AU-NT|Northern Territory|
+kathmandu|NP-BA|Bagmati Zone|
+kauai|US-HI|Hawaii|
+kejimkujik|CA-NS|Nova Scotia|
+kelowna|CA-BC|British Columbia|
+kenaifjords|US-AK|Alaska|
+kenting|TW-PIF|Pingtung|
+kerry|IE-KY|Kerry|
+keywest|US-FL|Florida|
+kgari|AU-QLD|Queensland|
+khaoyai|TH-26|Nakhon Nayok|
+killarney|CA-ON|Ontario|
+kingscanyon|AU-NT|Northern Territory|
+kings|US-CA|California|
+kinmen|TW-KIN|Kinmen|
+kochi_in|IN-KL|Kerala|
+kochi|JP-39|Kōchi Prefecture|
+kohsamui|TH-84|Surat Thani|
+komodo|ID-NT|East Nusa Tenggara|
+kotakinabalu|MY-12|Sabah|
+kotor|ME-06|Cetinje|
+kouchibouguac|CA-NB|New Brunswick|
+koyasan|JP-30|Wakayama Prefecture|
+krabi|TH-81|Krabi|
+krakow|PL-MA|Lesser Poland Voivodeship|
+kruger|ZA-MP|Mpumalanga|
+ksamil|AL-12|Vlorë|
+kualalumpur|MY-14|Kuala Lumpur|
+kuching|MY-13|Sarawak|
+kumamoto|JP-43|Kumamoto Prefecture|
+kunming|CN-YN|Yunnan|
+kununurra|AU-WA|Western Australia|
+kusatsu|JP-10|Gunma Prefecture|
+kutnahora|CZ-ST|Central Bohemian|
+kyoto|JP-26|Kyōto Prefecture|
+lahemaa|EE-59|Lääne-Viru|
+lakedistrict|GB-CMA|Cumbria|England
+laketoba|ID-SU|North Sumatra|
+langkawi|MY-02|Kedah|
+lanzhou|CN-GS|Gansu|
+lapaz_bo|BO-L|La Paz|
+lapaz|MX-BCS|Baja California Sur|
+lassen|US-CA|California|
+launceston|AU-TAS|Tasmania|
+la|US-CA|California|
+lecce|IT-LE|Lecce|Apulia
+leh|IN-LA|Ladakh|
+leshan|CN-SC|Sichuan|
+letchworth|US-NY|New York|
+lhasa|CN-XZ|Tibet|
+libo|CN-GZ|Guizhou|
+lima|PE-LIM|Lima|
+lisbon|PT-11|Lisbon|
+litchfield|AU-NT|Northern Territory|
+liuqiu|TW-PIF|Pingtung|
+livingstone|ZM-07|Southern|
+ljubljana|SI-061|Ljubljana|
+lofoten|NO-18|Nordland|
+loire|FR-41|Loir-et-Cher|Centre-Val de Loire
+lombok|ID-NB|West Nusa Tenggara|
+london|GB-WSM|Westminster|England
+loscabos|MX-BCS|Baja California Sur|
+louisville|US-KY|Kentucky|
+luangprabang|LA-LP|Luang Prabang|
+lucca|IT-LU|Lucca|Toscana
+lucerne|CH-LU|Lucerne|
+lugano|CH-TI|Ticino|
+luguhu|CN-YN|Yunnan|
+lukang|TW-CHA|Changhua|
+luoyang|CN-HA|Henan|
+lushan|CN-JX|Jiangxi|
+luxembourg|LU-L|Luxembourg|
+luxor|EG-LX|Luxor|
+lviv|UA-46|Lviv|
+lv|US-NV|Nevada|
+lyon|FR-69|Rhône|Auvergne-Rhône-Alpes
+maasaimara|KE-700|Rift Valley|
+macau|MO-M|Macau|
+mackinac|US-MI|Michigan|
+madeira|PT-30|Madeira|
+madrid|ES-M|Community of Madrid|Madrid
+maijishan|CN-GS|Gansu|
+malacca|MY-04|Melaka|
+malaga|ES-MA|Málaga|Andalucía
+mallorca|ES-PM|Balearic Islands|Islas Baleares
+mammothcave|US-KY|Kentucky|
+manali|IN-HP|Himachal Pradesh|
+manila|PH-MNL|Metro Manila|
+margaretriver|AU-WA|Western Australia|
+marrakech|MA-11|Marrakesh-Tensift-El Haouz|
+marseille|FR-13|Bouches-du-Rhône|Provence-Alpes-Côte-d'Azur
+matera|IT-MT|Matera|Basilicata
+matsumoto|JP-20|Nagano Prefecture|
+matsuyama|JP-38|Ehime Prefecture|
+maui|US-HI|Hawaii|
+mauricie|CA-QC|Quebec|
+mauritius|MU-PL|Port Louis|
+medellin|CO-ANT|Antioquia|
+mekong|VN-73|Hậu Giang|
+melbourne|AU-VIC|Victoria|
+mendoza|AR-M|Mendoza|
+merida|MX-YUC|Yucatán|
+merzouga|MA-06|Meknès-Tafilalet|
+mesaverde|US-CO|Colorado|
+meteora|GR-E|Thessalia|
+miami|US-FL|Florida|
+miaoli|TW-MIA|Miaoli|
+milan|IT-MI|Milan|Lombardia
+milfordsound|NZ-STL|Southland|
+milwaukee|US-WI|Wisconsin|
+minneapolis|US-MN|Minnesota|
+mitzperamon|IL-D|Southern|
+miyazaki|JP-45|Miyazaki Prefecture|
+monterey|US-CA|California|
+monterrey|MX-NLE|Nuevo León|
+montevideo|UY-MO|Montevideo|
+montgomery|US-AL|Alabama|
+montpelier|US-VT|Vermont|
+montreal|CA-QC|Quebec|
+montstmichel|FR-50|Manche|Normandie
+monttremblant|CA-QC|Quebec|
+moorea|PF-X01~|Windward Islands|
+mostar|BA-BIH|Herzegovina-Neretva Canton|
+mtcook|NZ-CAN|Canterbury|
+mtfuji|JP-19|Yamanashi Prefecture|
+multnomah|US-OR|Oregon|
+mumbai|IN-MH|Maharashtra|
+munich|DE-BY|Bavaria|
+munnar|IN-KL|Kerala|
+mv|US-AZ|Arizona|
+myvatn|IS-6|Northeastern|
+nadi|FJ-W|Western|
+nafplio|GR-J|Peloponnese|
+nagano|JP-20|Nagano Prefecture|
+nagasaki|JP-42|Nagasaki Prefecture|
+nagoya|JP-23|Aichi Prefecture|
+nambung|AU-WA|Western Australia|
+nanchang|CN-JX|Jiangxi|
+nanjing|CN-JS|Jiangsu|
+napa|US-CA|California|
+napier|NZ-HKB|Hawke's Bay|
+naples|IT-NA|Naples|Campania
+nara|JP-29|Nara Prefecture|
+nashville|US-TN|Tennessee|
+nazca|PE-ICA|Ica|
+neuschwanstein|DE-BY|Bavaria|
+neworleans|US-LA|Louisiana|
+newrivergorge|US-WV|West Virginia|
+niagara_ca|CA-ON|Ontario|
+nice|FR-06|Alpes-Maritimes|Provence-Alpes-Côte-d'Azur
+nikko|JP-09|Tochigi Prefecture|
+ningaloo|AU-WA|Western Australia|
+ningbo|CN-ZJ|Zhejiang|
+ninhbinh|VN-18|Ninh Bình|
+noosa|AU-QLD|Queensland|
+normandy|FR-76|Seine-Maritime|Normandie
+northcascades|US-WA|Washington|
+noumea|NC-X02~|South|
+nukualofa|TO-04|Tongatapu|
+nuremberg|DE-BY|Bavaria|
+nyc|US-NY|New York|
+oaxaca|MX-OAX|Oaxaca|
+ohrid|MK-58|Ohrid|
+okavango|BW-NW|North-West|
+okayama|JP-33|Okayama Prefecture|
+okc|US-OK|Oklahoma|
+okefenokee|US-GA|Georgia|
+okinawa|JP-47|Okinawa Prefecture|
+olympic|US-WA|Washington|
+omaha|US-NE|Nebraska|
+onomichi|JP-34|Hiroshima Prefecture|
+orlando|US-FL|Florida|
+osaka|JP-27|Ōsaka Prefecture|
+oslo|NO-03|Oslo|
+otaru|JP-01|Hokkaidō|
+ottawa|CA-ON|Ontario|
+ouropreto|BR-MG|Minas Gerais|
+outerbanks|US-NC|North Carolina|
+pai|TH-58|Mae Hong Son|
+paju|KR-41|Gyeonggi|
+palawan|PH-PLW|Palawan|
+palermo|IT-PA|Palermo|Sicily
+palmsprings|US-CA|California|
+panorama|ZA-MP|Mpumalanga|
+paphos|CY-05|Paphos|
+paracas|PE-ICA|Ica|
+paraty|BR-RJ|Rio de Janeiro|
+paris|FR-75|Paris|Île-de-France
+parkcity|US-UT|Utah|
+patagonia_cl|CL-MA|Magellan and the Chilean Antarctic|
+peakdistrict|GB-DBY|Derbyshire|England
+pemberton|AU-WA|Western Australia|
+penang|MY-07|Penang|
+penghu|TW-PEN|Penghu|
+perth|AU-WA|Western Australia|
+petra|JO-MN|Ma'an|
+petrified|US-AZ|Arizona|
+philadelphia|US-PA|Pennsylvania|
+phillipisland|AU-VIC|Victoria|
+phnompenh|KH-12|Phnom Penh|
+phongnha|VN-24|Quảng Bình|
+phuket|TH-83|Phuket|
+phx|US-AZ|Arizona|
+picosdeeuropa|ES-O|Asturias|Asturias
+picturedrocks|US-MI|Michigan|
+pingyao|CN-SX|Shanxi|
+pinnacles|US-CA|California|
+piran|SI-090|Piran|
+pittsburgh|US-PA|Pennsylvania|
+plitvice|HR-13|Zadar|
+plovdiv|BG-16|Plovdiv|
+pohang|KR-47|North Gyeongsang|
+pokhara|NP-GA|Gandaki Zone|
+portarthur|AU-TAS|Tasmania|
+portland|US-OR|Oregon|
+portlincoln|AU-SA|South Australia|
+porto|PT-13|Porto|
+portstephens|AU-NSW|New South Wales|
+portvila|VU-SEE|Shefa|
+prague|CZ-PR|Prague|
+preikestolen|NO-11|Rogaland|
+provence|FR-84|Vaucluse|Provence-Alpes-Côte-d'Azur
+providence|US-RI|Rhode Island|
+pucon|CL-AR|Araucanía|
+puertoescondido|MX-OAX|Oaxaca|
+puertomadryn|AR-U|Chubut|
+puertovallarta|MX-JAL|Jalisco|
+puertovaras|CL-LL|Los Lagos|
+punakaiki|NZ-WTC|West Coast|
+puno|PE-PUN|Puno|
+purnululu|AU-WA|Western Australia|
+qingdao|CN-SD|Shandong|
+qinghailake|CN-QH|Qinghai|
+quanzhou|CN-FJ|Fujian|
+quebec_city|CA-QC|Quebec|
+queenstown|NZ-OTA|Otago|
+quito|EC-P|Pichincha|
+rainier|US-WA|Washington|
+ranthambore|IN-RJ|Rajasthan|
+rapanui|CL-VS|Valparaíso|
+rarotonga|CK-X04~|Rarotonga|
+redriver|US-KY|Kentucky|
+redwood|US-CA|California|
+regina|CA-SK|Saskatchewan|
+reno|US-NV|Nevada|
+reunion|FR-RE|Réunion|Réunion
+reykjavik|IS-0|Reykjavík|
+rhinevalley|DE-RP|Rhineland-Palatinate|
+rhodes|GR-L|South Aegean|
+riga|LV-RIX|Riga|
+rila|BG-10|Kyustendil|
+rio|BR-RJ|Rio de Janeiro|
+rishikesh|IN-UT|Uttarakhand|
+rmnp|US-CO|Colorado|
+rome|IT-RM|Rome|Lazio
+ronda|ES-MA|Málaga|Andalucía
+rothenburg|DE-BY|Bavaria|
+rotorua|NZ-BOP|Bay of Plenty|
+rotterdam|NL-ZH|South Holland|
+rovaniemi|FI-10|Lapland|
+rovinj|HR-18|Istria|
+rrc|US-NV|Nevada|
+sacredvalley|PE-CUS|Cusco Departament|
+saguaro|US-AZ|Arizona|
+salento|CO-QUI|Quindío|
+salta|AR-A|Salta|
+salzburg|AT-5|Salzburg|
+sanmiguel|MX-GUA|Guanajuato|
+sanqingshan|CN-JX|Jiangxi|
+sansebastian|ES-SS|Gipuzkoa|País Vasco
+santafe|US-NM|New Mexico|
+santiago_es|ES-C|A Coruña|Galicia
+santiago|CL-RM|Santiago|
+santorini|GR-L|South Aegean|
+sanya|CN-HI|Hainan|
+sapa|VN-02|Lào Cai|
+sapporo|JP-01|Hokkaidō|
+sarajevo|BA-BIH|Sarajevo Canton|
+sardinia|IT-OT|Olbia-Tempio|Sardegna
+saskatoon|CA-SK|Saskatchewan|
+savannah|US-GA|Georgia|
+sayram|CN-XJ|Xinjiang|
+sb|US-CA|California|
+sd|US-CA|California|
+seattle|US-WA|Washington|
+sedona|US-AZ|Arizona|
+segovia|ES-SG|Segovia|Castilla y León
+sendai|JP-04|Miyagi Prefecture|
+seoul|KR-11|Seoul|
+seq|US-CA|California|
+serengeti|TZ-13|Mara|
+seville|ES-SE|Seville|Andalucía
+sf|US-CA|California|
+shanghai|CN-SH|Shanghai|
+shangrila|CN-YN|Yunnan|
+shanhaiguan|CN-HE|Hebei|
+shaoxing|CN-ZJ|Zhejiang|
+sharkbay|AU-WA|Western Australia|
+shenandoah|US-VA|Virginia|
+shennongjia|CN-HB|Hubei|
+shenyang|CN-LN|Liaoning|
+shenzhen|CN-GD|Guangdong|
+shirahama|JP-30|Wakayama Prefecture|
+shiretoko|JP-01|Hokkaidō|
+shoshone|US-ID|Idaho|
+sibiu|RO-SB|Sibiu|
+siemreap|KH-17|Siem Reap|
+sighisoara|RO-MS|Mureș|
+sigiriya|LK-22|Matale|
+sigulda|LV-091|Sigulda|
+siguniang|CN-SC|Sichuan|
+singapore|SG-03|North West|
+skye|GB-HLD|Highland|Scotland
+slc|US-UT|Utah|
+sleepingbear|US-MI|Michigan|
+smokies|US-TN|Tennessee|
+snaefellsnes|IS-3|Western|
+snowdonia|GB-CWY|Conwy|Wales
+snowymountains|AU-NSW|New South Wales|
+sofia|BG-22|Sofia|
+sokcho|KR-42|Gangwon|
+songshan|CN-HA|Henan|
+sossusvlei|NA-HA|Hardap|
+split|HR-17|Split-Dalmatia|
+starvedrock|US-IL|Illinois|
+stellenbosch|ZA-WC|Western Cape|
+stjohns|CA-NL|Newfoundland and Labrador|
+stlouis|US-IL|Illinois|
+stockholm|SE-AB|Stockholm|
+strahan|AU-TAS|Tasmania|
+strasbourg|FR-67|Bas-Rhin|Grand Est
+sucre|BO-H|Chuquisaca|
+sukhothai|TH-64|Sukhothai|
+suncheon|KR-46|South Jeolla|
+sunmoonlake|TW-NAN|Nantou|
+suva|FJ-C|Central|
+suwon|KR-41|Gyeonggi|
+suzhou|CN-JS|Jiangsu|
+swakopmund|NA-ER|Erongo|
+sydney|AU-NSW|New South Wales|
+tahiti|PF-X01~|Windward Islands|
+tahoe|US-CA|California|
+taichung|TW-TXG|Taichung City|
+tainan|TW-TNN|Tainan|
+taipei|TW-TPE|Taipei|
+taishan|CN-SD|Shandong|
+taitung|TW-TTT|Taitung|
+takamatsu|JP-37|Kagawa Prefecture|
+takayama|JP-21|Gifu Prefecture|
+tallinn|EE-37|Harju|
+tallulah|US-GA|Georgia|
+tanna|VU-TAE|Tafea|
+taranaki|NZ-TKI|Taranaki|
+tarangire|TZ-26|Manyara|
+taroko|TW-HUA|Hualien|
+tateyama|JP-16|Toyama Prefecture|
+tatras|SK-PV|Prešov|
+teanau|NZ-STL|Southland|
+tekapo|NZ-CAN|Canterbury|
+telaviv|IL-TA|Tel Aviv|
+tenerife|ES-TF|Santa Cruz de Tenerife|Canary Is.
+teotihuacan|MX-MEX|State of Mexico|
+ternopil|UA-61|Ternopil|
+theodoreroosevelt|US-ND|North Dakota|
+thessaloniki|GR-B|Centre Macedonia|
+thousandislands|CA-ON|Ontario|
+tianjin|CN-TJ|Tianjin|
+tijuana|MX-BCN|Baja California|
+tofino|CA-BC|British Columbia|
+tokushima|JP-36|Tokushima Prefecture|
+tokyo|JP-13|Tokyo|
+toledo|ES-TO|Toledo|Castilla-La Mancha
+tongariro|NZ-MWT|Manawatū-Whanganui|
+tongyeong|KR-48|South Gyeongsang|
+toronto|CA-ON|Ontario|
+tottori|JP-31|Tottori Prefecture|
+towada|JP-05|Akita Prefecture|
+townsville|AU-QLD|Queensland|
+toyako|JP-01|Hokkaidō|
+transfagarasan|RO-SB|Sibiu|
+transylvania|RO-BV|Brașov|
+tromso|NO-19|Troms|
+trondheim|NO-16|Sør-Trøndelag|
+tucson|US-AZ|Arizona|
+tulum|MX-ROO|Quintana Roo|
+turpan|CN-XJ|Xinjiang|
+u_1035745|GB-CRF|Cardiff|Wales
+u_1047060|US-OH|Ohio|
+u_1048851|US-NY|New York|
+u_1049470|CA-ON|Ontario|
+u_1057199|JP-01|Hokkaidō|
+u_1057890|AU-VIC|Victoria|
+u_1062129|JP-04|Miyagi Prefecture|
+u_1065414|NL-NH|North Holland|
+u_1065809|US-FL|Florida|
+u_1068072|US-DE|Delaware|
+u_1068258|IE-D|Dún Laoghaire–Rathdown|
+u_1068752|US-DC|Washington|
+u_1074103|CN-AH|Anhui|
+u_1075148|US-CA|California|
+u_1079140|US-IN|Indiana|
+u_109409389|FR-91|Essonne|Île-de-France
+u_1108197|CN-HB|Hubei|
+u_1111367|US-CO|Colorado|
+u_1129925|CL-RM|Santiago|
+u_1132346|US-NC|North Carolina|
+u_1137665|BE-VOV|East Flanders|
+u_1142924|MY-14|Kuala Lumpur|
+u_1145497|AU-WA|Western Australia|
+u_1145731|AU-NSW|New South Wales|
+u_116264906|JP-13|Tokyo|
+u_1163431|FR-75|Paris|Île-de-France
+u_117876|US-CA|California|
+u_1187271|HK-X06~|Kowloon City|
+u_1188786|JP-40|Fukuoka Prefecture|
+u_1191132|JP-23|Aichi Prefecture|
+u_1193547|US-LA|Louisiana|
+u_11942|CH-ZH|Zürich|
+u_1194650|IN-DL|Delhi|
+u_1201513|NZ-OTA|Otago|
+u_123125135|AU-SA|South Australia|
+u_1269766|DK-84|Denmark|
+u_127990|AU-ACT|Australian Capital Territory|
+u_129421|US-CA|California|
+u_130965|US-NY|New York|
+u_131252|US-IL|Illinois|
+u_131262|IT-BO|Bologna|Emilia-Romagna
+u_13164|RU-MOS|Moscow|
+u_1333303|HK-X10~|Sai Kung|
+u_13371|US-MA|Massachusetts|
+u_1343885|MX-NLE|Nuevo León|
+u_1350021|AU-NSW|New South Wales|
+u_1414861|GB-DEV|Devon|England
+u_1420038|CA-ON|Ontario|
+u_1422458|GB-BAS|Bath and North East Somerset|England
+u_1432632|GB-WOK|Wokingham|England
+u_1444125|MY-10|Selangor|
+u_1458579|MY-10|Selangor|
+u_1466001|US-PA|Pennsylvania|
+u_149990|US-NY|New York|
+u_15142|US-MA|Massachusetts|
+u_151510|DE-BW|Baden-Württemberg|
+u_1517021|AU-WA|Western Australia|
+u_152087|DE-BE|Berlin|
+u_153006|DE-BE|Berlin|
+u_1536258|US-TX|Texas|
+u_1537303|US-WA|Washington|
+u_15568|HK-X01~|Central and Western District|
+u_15570|HK-X11~|Sha Tin|
+u_156598|NL-ZH|South Holland|
+u_1574578|QA-ZA|Al Daayen|
+u_157808|DE-BY|Bavaria|
+u_158158|DE-SN|Saxony|
+u_160302|GB-EDH|Edinburgh|Scotland
+u_161562|US-CA|California|
+u_165980|AT-9|Vienna|
+u_1661242|IN-MH|Maharashtra|
+u_168000|US-DC|Washington|
+u_168751|US-NC|North Carolina|
+u_168756|US-CA|California|
+u_16947|CN-SH|Shanghai|
+u_16952|CN-BJ|Beijing|
+u_16955|CN-BJ|Beijing|
+u_1728622|US-CA|California|
+u_174570|GB-CMD|Camden|England
+u_174710|US-CA|California|
+u_1752043|SA-01|Riyadh|
+u_178848|US-IN|Indiana|
+u_1795928|SA-02|Makkah|
+u_1805085|US-CA|California|
+u_180865|CA-ON|Ontario|
+u_182973|US-IA|Iowa|
+u_185246|SE-C|Uppsala|
+u_186285|DK-84|Denmark|
+u_188370|US-WI|Wisconsin|
+u_189022|GB-KEC|Kensington and Chelsea|England
+u_190080|US-PA|Pennsylvania|
+u_192334|US-NC|North Carolina|
+u_192775|GB-GLG|Glasgow|Scotland
+u_193727|US-MD|Maryland|
+u_194223|AR-C|Buenos Aires|
+u_195046|US-MA|Massachusetts|
+u_195668|GB-TWH|Tower Hamlets|England
+u_1973130|MY-07|Penang|
+u_197543|CN-ZJ|Zhejiang|
+u_201492|CA-QC|Quebec|
+u_206702|CH-ZH|Zürich|
+u_209344|IT-RM|Rome|Lazio
+u_213439|US-VA|Virginia|
+u_2140778|US-NY|New York|
+u_214341|NL-NH|North Holland|
+u_21578|US-NJ|New Jersey|
+u_216273|GB-FIF|Fife|Scotland
+u_217741|US-IN|Indiana|
+u_218506|SE-M|Skåne|
+u_219563|US-WA|Washington|
+u_219615|ES-B|Barcelona|Cataluña
+u_219694|ES-M|Community of Madrid|Madrid
+u_221645|SE-AB|Stockholm|
+u_221653|NL-UT|Utrecht|
+u_222738|MX-DIF|Mexico|
+u_223429|GB-BIR|Birmingham|England
+u_2302280|US-TX|Texas|
+u_230492|US-MI|Michigan|
+u_230899|GB-MAN|Manchester|England
+u_232141|CL-RM|Santiago|
+u_235034|US-PA|Pennsylvania|
+u_238101|US-MN|Minnesota|
+u_24401|MY-01|Johor|
+u_245247|GB-CMD|Camden|England
+u_250211|GB-CMD|Camden|England
+u_258464|IE-D|Dublin|
+u_262663|US-CA|California|
+u_262760|CH-VD|Vaud|
+u_262854|GB-LAN|Lancashire|England
+u_263064|US-CA|California|
+u_270222|US-MI|Michigan|
+u_273263|DE-NW|North Rhine-Westphalia|
+u_280824|NL-NB|North Brabant|
+u_28695|FI-18|Uusimaa|
+u_29052|US-TN|Tennessee|
+u_300980|FI-18|Uusimaa|
+u_309331|US-OH|Ohio|
+u_309350|US-IL|Illinois|
+u_309988|DE-BW|Baden-Württemberg|
+u_319078|AU-VIC|Victoria|
+u_3272013|US-NJ|New Jersey|
+u_32746|TW-TPE|Taipei|
+u_333886|US-DC|Washington|
+u_336264|JP-26|Kyōto Prefecture|
+u_34433|GB-OXF|Oxfordshire|England
+u_35794|GB-CAM|Cambridgeshire|England
+u_372608|CH-BS|Basel-Stadt|
+u_37548|US-MA|Massachusetts|
+u_378134|BE-WBR|Walloon Brabant|
+u_391028|CA-BC|British Columbia|
+u_392189|CA-QC|Quebec|
+u_392667|US-NC|North Carolina|
+u_392904|IT-MI|Milan|Lombardia
+u_39913|KR-11|Seoul|
+u_39949|KR-30|Daejeon|
+u_39988|KR-11|Seoul|
+u_39997|KR-11|Seoul|
+u_40006|KR-11|Seoul|
+u_40018|KR-47|North Gyeongsang|
+u_41085|KR-11|Seoul|
+u_4116241|SA-04|Eastern|
+u_41497113|FR-75|Paris|Île-de-France
+u_41506|US-CA|California|
+u_422208|NL-GE|Gelderland|
+u_427677|KZ-ALA|Almaty|
+u_432637|US-DC|Washington|
+u_43406|TW-HSZ|Hsinchu|
+u_4568893|US-NC|North Carolina|
+u_457281|US-IL|Illinois|
+u_458393|GB-DUR|Durham|England
+u_459506|GB-BST|Bristol|England
+u_4614|US-CA|California|
+u_472316|GB-NGM|Nottingham|England
+u_486156|NO-03|Oslo|
+u_487556|AU-NSW|New South Wales|
+u_48759778|FR-91|Essonne|Île-de-France
+u_49088|US-NY|New York|
+u_49108|US-MA|Massachusetts|
+u_49110|US-MA|Massachusetts|
+u_49112|US-CT|Connecticut|
+u_49114|US-RI|Rhode Island|
+u_49115|US-NY|New York|
+u_49116|US-NH|New Hampshire|
+u_49117|US-PA|Pennsylvania|
+u_49118|US-MA|Massachusetts|
+u_49119|US-MA|Massachusetts|
+u_49120|US-MA|Massachusetts|
+u_49206|US-CT|Connecticut|
+u_49210|US-NY|New York|
+u_49211|US-NY|New York|
+u_49212|US-TX|Texas|
+u_49213|US-TX|Texas|
+u_492467|NZ-AUK|Auckland|
+u_495015|CN-SH|Shanghai|
+u_499510|GB-LIV|Liverpool|England
+u_500606|US-FL|Florida|
+u_501758|US-FL|Florida|
+u_503415|US-MD|Maryland|
+u_503424|GB-LDS|Leeds|England
+u_503473|CH-GE|Geneva|
+u_51985|DE-BE|Berlin|
+u_525169|CN-SH|Shanghai|
+u_534515|ID-JB|West Java|
+u_540672|US-AL|Alabama|
+u_55044|DE-BY|Bavaria|
+u_579968|US-MO|Missouri|
+u_598841|AU-VIC|Victoria|
+u_603034|US-PA|Pennsylvania|
+u_617433|US-NY|New York|
+u_621043|US-GA|Georgia|
+u_622137|US-PA|Pennsylvania|
+u_622664|US-CA|California|
+u_631066|US-SC|South Carolina|
+u_632558|CN-HL|Heilongjiang|
+u_632891|CA-ON|Ontario|
+u_633529|NL-ZH|South Holland|
+u_6399651|AE-AZ|Emirate of Abu Dhabi|
+u_640694|CA-AB|Alberta|
+u_651233|JP-27|Ōsaka Prefecture|
+u_65379|US-VA|Virginia|
+u_657222|US-NJ|New Jersey|
+u_659080|CH-BE|Bern|
+u_670897|US-AZ|Arizona|
+u_681025|US-NY|New York|
+u_683580|CN-JS|Jiangsu|
+u_689400|AT-9|Vienna|
+u_706708|TW-TNN|Tainan|
+u_721064|SG-05|South West Community Development Council|
+u_734764|AU-NSW|New South Wales|
+u_734774|US-MO|Missouri|
+u_738236|SG-05|South West Community Development Council|
+u_738258|US-FL|Florida|
+u_7382780|US-NJ|New Jersey|
+u_7382823|US-NJ|New Jersey|
+u_7382826|US-NJ|New Jersey|
+u_739627|US-PA|Pennsylvania|
+u_741082|AU-NSW|New South Wales|
+u_752663|NL-ZH|South Holland|
+u_761534|US-GA|Georgia|
+u_76473|GB-STH|Southampton|England
+u_770544|US-NE|Nebraska|
+u_777403|US-MO|Missouri|
+u_7842|JP-13|Tokyo|
+u_787360|HK-X07~|Sham Shui Po|
+u_7988411|CA-ON|Ontario|
+u_812573|US-TX|Texas|
+u_823917|GB-SHF|Sheffield|England
+u_833670|BE-VBR|Flemish Brabant|
+u_835960|BR-SP|São Paulo|
+u_836805|SE-O|Västra Götaland|
+u_837164|GB-NET|Newcastle upon Tyne|England
+u_838330|US-WI|Wisconsin|
+u_842909|US-TX|Texas|
+u_850730|NL-GR|Groningen|
+u_854280|SE-AB|Stockholm|
+u_858662|IN-TN|Tamil Nadu|
+u_85877927|TW-HSZ|Hsinchu|
+u_861548|US-FL|Florida|
+u_863813|US-NY|New York|
+u_864855|US-GA|Georgia|
+u_865528|GB-COV|Coventry|England
+u_866012|AU-QLD|Queensland|
+u_868421|US-CA|California|
+u_875637|US-VA|Virginia|
+u_877925|GB-BFS|Belfast|Northern Ireland
+u_924265|DK-82|Central Denmark|
+u_951305|ZA-WC|Western Cape|
+u_955764|US-IL|Illinois|
+u_967165|GB-YOR|York|England
+u_969850|US-NY|New York|
+u_992830|US-CA|California|
+udaipur|IN-RJ|Rajasthan|
+uluru|AU-NT|Northern Territory|
+urumqi|CN-XJ|Xinjiang|
+ushuaia|AR-V|Tierra del Fuego|
+uyuni|BO-P|Potosí|
+uzhhorod|UA-21|Zakarpattia|
+valdorcia|IT-SI|Siena|Toscana
+valencia|ES-V|Valencia|Valenciana
+valledeguadalupe|MX-BCN|Baja California|
+valletta|MT-60|Valletta|
+valparaiso|CL-VS|Valparaíso|
+vancouver|CA-BC|British Columbia|
+vangvieng|LA-VI|Vientiane|
+varanasi|IN-UP|Uttar Pradesh|
+velikotarnovo|BG-04|Veliko Tarnovo|
+venice|IT-VE|Venice|Veneto
+verdon|FR-04|Alpes-de-Haute-Provence|Provence-Alpes-Côte-d'Azur
+verona|IT-VR|Verona|Veneto
+victoria_bc|CA-BC|British Columbia|
+vienna|AT-9|Vienna|
+vientiane|LA-VI|Vientiane Prefecture|
+vik|IS-8|Southern|
+vilnius|LT-VL|Vilnius|
+vof|US-NV|Nevada|
+voyageurs|US-MN|Minnesota|
+wachau|AT-3|Lower Austria|
+waitomo|NZ-WKO|Waikato|
+warsaw|PL-MZ|Masovian Voivodeship|
+waterton|CA-AB|Alberta|
+watkinsglen|US-NY|New York|
+wellington|NZ-WGN|Wellington|
+whistler|CA-BC|British Columbia|
+whitesands|US-NM|New Mexico|
+whitsundays|AU-QLD|Queensland|
+wichita|US-KS|Kansas|
+wilsonsprom|AU-VIC|Victoria|
+windcave|US-SD|South Dakota|
+windhoek|NA-KH|Khomas|
+winnipeg|CA-MB|Manitoba|
+wroclaw|PL-DS|Lower Silesian Voivodeship|
+wudangshan|CN-HB|Hubei|
+wuhan|CN-HB|Hubei|
+wutaishan|CN-SX|Shanxi|
+wuxi|CN-JS|Jiangsu|
+wuyishan|CN-FJ|Fujian|
+wuyuan|CN-JX|Jiangxi|
+xiamen|CN-FJ|Fujian|
+xian|CN-SN|Shaanxi|
+xijiang|CN-GZ|Guizhou|
+xishuangbanna|CN-YN|Yunnan|
+yakushima|JP-46|Kagoshima Prefecture|
+yala|LK-33|Hambantota|
+yamaguchi|JP-35|Yamaguchi Prefecture|
+yangmingshan|TW-TPE|Taipei|
+yangzhou|CN-JS|Jiangsu|
+yantai|CN-SD|Shandong|
+yaremche|UA-26|Ivano-Frankivsk|
+yellowstone|US-WY|Wyoming|
+yichang|CN-HB|Hubei|
+yilan|TW-ILA|Yilan|
+yinchuan|CN-NX|Ningxia|
+yogyakarta|ID-YO|Yogyakarta|
+yoho|CA-BC|British Columbia|
+yokohama|JP-14|Kanagawa Prefecture|
+york|GB-YOR|York|England
+yose|US-CA|California|
+yunnan|CN-YN|Yunnan|
+yuntaishan|CN-HA|Henan|
+zadar|HR-13|Zadar|
+zagori|GR-D|Epirus|
+zagreb|HR-21|Zagreb|
+zakopane|PL-MA|Lesser Poland Voivodeship|
+zanzibar|TZ-15|Mjini Magharibi|
+zermatt|CH-VS|Valais|
+zhangjiajie|CN-HN|Hunan|
+zhangye|CN-GS|Gansu|
+zhengzhou|CN-HA|Henan|
+zion|US-UT|Utah|
+zurich|CH-ZH|Zürich|
