@@ -888,6 +888,47 @@ test('browser', opts, async s => {
       assert.ok(xs.length > 380, `${xs.length} pins`);
       for (let x = 400; x < 1900; x += 375) assert.ok(xs.some(v => v >= x && v < x + 375), `pins from ${x}`);
     }),
+    s.test('small and crowded stops wait until the map is zoomed in; a card or the trip brings one out', async t => {
+      const p = await open(t, { google: true, state: { lang: 'en', origin: 'tokyo', selected: ['tokyo'], states: [] } });
+      const to = async z => { for (let now; (now = +await text(p, '#zoomLevel')) !== z;) { await p.click(now > z ? '#zoomOut' : '#zoomIn'); await p.waitForTimeout(350); } };
+      const out = map => p.evaluate(map => [4, 5, 6, 7, 8].map(z => { const l = [...document.querySelectorAll(`${map} .dot.from${z}`)].map(d => getComputedStyle(d).display !== 'none'); return l.length && (l.every(x => x) || l.some(x => x) && 'some'); }), map);
+      const waiting = async () => +((await text(p, '#legHint')).match(/^Zoom in to see (\d+) more stops here\. Zoom in on a city/)?.[1] || 0);
+      await to(5);
+      assert.deepEqual(await out('#leafletMap'), [true, true, false, false, false]);
+      const far = await waiting();
+      assert.ok(far > 20, `${far} more around Japan`);
+      const otaru = p.locator('#leafletMap .dot[data-stop=otaru]');
+      assert.equal(await otaru.isVisible(), false);
+      await p.click('#tab-places');
+      await p.fill('#placeSearch', 'Otaru');
+      await p.click('#placeList [data-open=otaru]');
+      assert.equal(await otaru.isVisible(), true, 'on the map while its card is open');
+      await p.click('#card [data-card=close]');
+      assert.equal(await otaru.isVisible(), false);
+      await p.click('#placeList [data-open=otaru]');
+      await p.click('#card [data-card=toggle]');
+      assert.equal(await otaru.count(), 0, 'a stop of the trip is a pin, whatever the zoom');
+      // sights that stand clear of every stop fill the gaps on the way in, and open their card
+      const sights = p.locator('#leafletMap .spot.clear');
+      assert.equal(await sights.count(), 0, 'none yet at zoom 5');
+      await to(7);
+      const some = await sights.count();
+      assert.ok(some > 20, `${some} sights`);
+      assert.match(await text(p, '#legend'), /Sights/);
+      await p.locator('#card [data-card=close]').click();
+      await p.evaluate(() => [...document.querySelectorAll('#leafletMap .spot.clear')].find(e => { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, hit = document.elementFromPoint(x, y); return hit && e.contains(hit); }).click());
+      assert.match(await text(p, '#card'), /City sight in /);
+      await p.click('#card [data-card=close]');
+      await to(5);
+      assert.equal(await sights.count(), 0);
+      await useGoogle(p);
+      assert.deepEqual(await out('#googleMap'), [true, true, false, false, false]);
+      assert.ok(await waiting() > 20);
+      await to(7);
+      assert.deepEqual(await out('#googleMap'), [true, true, true, true, false]);
+      assert.ok(await p.locator('#googleMap .spot.clear').count() > 20);
+      assert.ok(await waiting() < far);
+    }),
     s.test('phone: nothing overflows, sheet opens, controls do not overlap', async t => {
       const p = await open(t, { phone: true });
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);

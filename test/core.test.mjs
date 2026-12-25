@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { addStops, addAreas, addCampuses, addPorts, addSights } from '../tools/add_stops.mjs';
 import { readTickets } from '../tools/costs.mjs';
+import { setZooms, setSightZooms, pixelsApart, gap, FIRST, SMALL_FROM, LAST, APART, CLOSE, WELL_KNOWN } from '../tools/zoom_from.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const EAST = JSON.parse(read('data/east_parks.json'));
 const WORLD = JSON.parse(read('data/world_stops.json'));
@@ -15,6 +16,8 @@ D.PASSES = JSON.parse(read('data/passes.json'));
 D.COSTS = JSON.parse(read('data/costs.json'));
 D.COSTS.tickets = readTickets(read('data/tickets.txt'));
 const createCore = new Function(read('src/core.js') + ';return createCore')(), core = createCore(D);
+const FAME = Object.fromEntries(read('data/fame.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')).map(([id, , n]) => [id, +n]));
+setZooms(D, FAME);
 const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LICENCE_NOTES, LANG_COL }')();
 const P = Object.values(D.POIS);
 
@@ -118,6 +121,49 @@ test('the third batch is complete and sourced, its safety no higher than its cou
   const of = id => core.presetStops(D.REGION_PRESETS.find(r => r.id === id));
   for (const r of MORE.presets) assert.ok(of(r.id).length >= 5 && of(r.id).includes(r.origin), r.id);
   for (const [id, states] of Object.entries(MORE.overviews)) for (const st of states) assert.ok(of(id).some(x => D.POIS[x].state === st), `${id} ${st}`);
+});
+
+test('zoomed out, the map leaves out the stops that would crowd others, and the small ones until zoom 7', () => {
+  const later = P.filter(p => p.estimated), rows = read('data/fame.txt').split('\n').filter(l => l && l[0] !== '#');
+  assert.equal(rows.length, later.length);
+  for (const r of rows) assert.match(r, /^[a-z0-9_]+\|Q\d+\|[1-9]\d*$/);
+  assert.ok(P.every(p => p.estimated ? p.zoom >= FIRST && p.zoom <= LAST : p.zoom === undefined), 'the original catalogue is always there');
+  assert.ok(P.filter(p => p.minor).every(p => p.zoom >= SMALL_FROM));
+  const shown = z => P.filter(p => !(p.zoom > z)), known = p => FAME[p.id] || 0;
+  for (let z = FIRST; z < LAST; z++) {
+    const now = shown(z);
+    for (const p of now) if (p.zoom) for (const q of now) if (q !== p) assert.ok(pixelsApart(p, q, z) >= gap(Math.max(known(p), known(q))), `${p.id} crowds ${q.id} at zoom ${z}`);
+    // whatever is left out has a reason: it is small, or it would crowd one that is shown or that comes before it
+    const first = (q, p) => !q.estimated || !!q.minor < !!p.minor || !!q.minor === !!p.minor && known(q) >= known(p);
+    for (const p of later) if (p.zoom > z && !(p.minor && z < SMALL_FROM)) assert.ok(P.some(q => q !== p && pixelsApart(p, q, z) < gap(known(p)) && (!(q.zoom > z) || first(q, p))), `${p.id} could be shown at zoom ${z}`);
+  }
+  assert.equal(shown(LAST).length, P.length);
+  // of two stops that would crowd each other the better known comes first, even while it waits itself
+  const stop = (id, lat, lon, more) => ({ id, type: 'city', estimated: true, lat, lon, ...more }), zooms = (stops, fame) => { const POIS = structuredClone(stops); setZooms({ POIS }, fame); return POIS.map(p => p.zoom); };
+  const paris = stop('a', 48.86, 2.34), near = stop('b', 48.7, 2.5), small = stop('c', 10, 2.5, { minor: true });
+  assert.deepEqual(zooms([near, paris, small], { a: 300, b: 20, c: 500 }), [zooms([near, paris], { a: 300, b: 20 })[0], FIRST, SMALL_FROM]);
+  assert.ok(zooms([near, paris], { a: 300, b: 20 })[0] > 5);
+  assert.ok(D.POIS.kaohsiung.zoom < D.POIS.liuqiu.zoom, 'the island off Kaohsiung does not take its place');
+  const beside = pages => zooms([D.POIS.tainan, { ...D.POIS.kaohsiung, zoom: undefined }], { kaohsiung: pages })[1];
+  assert.ok(beside(WELL_KNOWN) < beside(WELL_KNOWN - 1) && CLOSE < APART, 'a well-known place needs less room');
+  // across the date line two stops are near each other as well
+  assert.ok(pixelsApart({ lat: -17, lon: 179.9 }, { lat: -17, lon: -179.9 }, 4) < 3);
+  assert.throws(() => zooms([paris], {}), /no line for a/);
+});
+
+test('from zoom 7 on, sights fill the gaps between the stops without touching one', () => {
+  const data = structuredClone(D);
+  addSights(data, SEE);
+  addPorts(Object.assign(data, { ZONES: {} }), CRUISE, JSON.parse(read('data/port_roads.json')), CALLS);
+  setSightZooms(data);
+  const all = Object.values(data.CITY_ATTRACTIONS).flat(), early = all.filter(a => a.zoom), dots = Object.values(data.POIS);
+  assert.ok(early.length > 1500 && early.every(a => a.zoom >= SMALL_FROM && a.zoom <= LAST) && early.length < all.length, `${early.length} of ${all.length}`);
+  for (const a of early) for (const p of dots) if (Math.abs(p.lat - a.lat) < 1) assert.ok(pixelsApart(a, p, a.zoom) >= APART, `${a.name} crowds ${p.id}`);
+  for (const [i, a] of early.entries()) for (const b of early.slice(i + 1)) if (Math.abs(b.lat - a.lat) < 1) assert.ok(pixelsApart(a, b, Math.max(a.zoom, b.zoom)) >= APART, `${a.name} crowds ${b.name}`);
+  // every region has some
+  const group = {};
+  for (const [id, list] of Object.entries(data.CITY_ATTRACTIONS)) for (const a of list) if (a.zoom) group[core.continentOf(D.POIS[id])] = (group[core.continentOf(D.POIS[id])] || 0) + 1;
+  for (const g of ['NA', 'EU', 'EA', 'OC', 'SEA', 'MEA', 'SA']) assert.ok(group[g] >= 40, `${g} ${group[g]}`);
 });
 
 test('the largest countries are split into regions, each with a name in every language', () => {

@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { addStops, addAreas, addCampuses, addPorts, addSights } from './tools/add_stops.mjs';
 import { readTickets } from './tools/costs.mjs';
+import { setSightZooms, setZooms } from './tools/zoom_from.mjs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const b64 = p => readFileSync(new URL(p, import.meta.url)).toString('base64');
 
@@ -22,6 +23,8 @@ addStops(data, JSON.parse(read('data/east_parks.json')));
 addStops(data, JSON.parse(read('data/world_stops.json')));
 addStops(data, JSON.parse(read('data/more_stops.json')));
 addSights(data, JSON.parse(read('data/city_sights.json')));
+// Which stops the map leaves out when it is zoomed out, and from which zoom each comes in.
+setZooms(data, Object.fromEntries(read('data/fame.txt').split('\n').filter(l => l && l[0] !== '#').map(l => [l.split('|')[0], +l.split('|')[2]])));
 // Food beyond the Asian places the catalogue lists, for its cities elsewhere: what to eat, and the page that says so.
 const foods = JSON.parse(read('data/foods.json'));
 for (const [id, list] of Object.entries(foods.cities)) {
@@ -110,6 +113,7 @@ data.CLIMATE = Object.fromEntries(rows('data/climate.txt').map(([id, at, place, 
 data.ZONES = Object.fromEntries(rows('data/timezones.txt').flatMap(([zone, ids]) => ids.split(',').map(id => [id, zone])));
 addCampuses(data, JSON.parse(read('data/universities.json')));
 addPorts(data, JSON.parse(read('data/cruise.json')), JSON.parse(read('data/port_roads.json')), JSON.parse(read('data/cruise_calls.json')));
+setSightZooms(data);
 // Emergency numbers and what to do after a breakdown on a motorway: by country, then by the state, province or city a stop is in
 // where its rules differ (admin1.txt names each stop's region), and the lines travellers' own countries keep open for them.
 const sos = JSON.parse(read('data/emergency.json'));

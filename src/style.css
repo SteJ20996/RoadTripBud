@@ -262,6 +262,9 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 .dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #6b7480; border: 2px solid #fff; box-shadow: 0 0 2px rgb(0 0 0 / .5); }
 .dot.park::before { border-radius: 3px; }
 .dot:hover::before { background: var(--sign); }
+.below3 .from3, .below4 .from4, .below5 .from5, .below6 .from6, .below7 .from7, .below8 .from8, .below9 .from9 { display: none; }
+#stage .dot.here { display: grid; }
+.dot.here::before { width: 12px; height: 12px; background: var(--sign); }
 .dot.campus::before { width: 18px; height: 18px; border-radius: 5px; background: #15181d center / 13px no-repeat var(--cap); }
 .dot.campus:hover::before { background-color: var(--sign); }
 .pin.campus { border-radius: 7px 7px 50% 50%; }
@@ -287,6 +290,7 @@ table.vsp em { font-style: normal; font-weight: 650; }
 .spot::before { content: ""; width: 10px; height: 10px; rotate: 45deg; background: #fff; border: 3px solid #15181d; box-shadow: 0 0 3px rgb(0 0 0 / .5); }
 .spot.food::before { rotate: 0deg; border-radius: 50%; }
 .spot.sight::before { background: var(--sign); border-color: #fff; border-width: 2px; }
+.spot.clear::before { width: 9px; height: 9px; border-width: 1.5px; }
 .leaflet-container { font: inherit; background: light-dark(#dfe6ea, #20262c); }
 .leaflet-container .leaflet-control-attribution { font-size: 11px; background: rgb(255 255 255 / .8); color: #333; }
 .leaflet-container .leaflet-control-attribution a { color: #1c4fa8; }

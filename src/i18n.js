@@ -419,6 +419,8 @@ const STRINGS = {
 
   legRoute: ['每日路線', 'Daily route', '일별 경로', '日ごとのルート', 'Trajet du jour', 'Ruta diaria'],
   legSea: ['搭機或渡輪', 'Flight or ferry', '항공·페리', '空路・フェリー', 'Vol ou ferry', 'Vuelo o ferry'],
+  legSights: ['景點', 'Sights', '명소', '見どころ', 'Sites à voir', 'Lugares de interés'],
+  legMoreStops: ['放大地圖，這裡還會出現 {n} 站。', 'Zoom in to see {n} more stops here.', '확대하면 이 화면에 {n}곳이 더 나타납니다.', '拡大すると、この範囲にあと{n}か所が表示されます。', 'Zoomez pour voir {n} étapes de plus ici.', 'Acércate y verás {n} paradas más aquí.'],
   legZoomHint: ['放大到城市或公園，會出現景點、治安分區、觀景點和園內道路', 'Zoom in on a city or park for its sights, safety zones, viewpoints and roads', '도시나 공원을 확대하면 명소, 안전 구역, 전망 포인트, 공원 도로가 나타납니다', '都市や公園を拡大すると、見どころ・安全ゾーン・展望スポット・園内道路が表示されます', 'Zoomez sur une ville ou un parc pour voir ses sites, zones de sécurité, points de vue et routes', 'Acércate a una ciudad o parque para ver sus lugares, zonas de seguridad, miradores y caminos'],
   legSafe: ['80–100 安心過夜', '80–100 Fine to stay', '80–100 숙박 적합', '80–100 宿泊に安心', '80–100 Nuit sereine', '80–100 Apto para dormir'],
   legWarn: ['45–69 僅限白天', '45–69 Daytime only', '45–69 낮에만', '45–69 日中のみ', '45–69 Jour seulement', '45–69 Solo de día'],
