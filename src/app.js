@@ -660,10 +660,22 @@ const daysText = n => new Intl.NumberFormat(state.lang, { style: 'unit', unit: '
 const WIDEST_LOOP = 1000, WIDEST_LINE = 400; // miles: as far as the planner looks by itself
 const MOST_LOOP = 3000, MOST_LINE = 2000; // miles: as far as the range slider goes
 const roundUp = mi => Math.ceil(mi / 25) * 25;
+// Days a trip may last: a month for any trip, and more once its drive is long enough to fill them (total miles -> most days).
+const DAY_TIERS = [[7000, 90], [5000, 60], [3000, 45], [0, 30]];
+const MOST_DAYS = DAY_TIERS[0][1], BASE_DAYS = DAY_TIERS[DAY_TIERS.length - 1][1];
+const mostDays = mi => DAY_TIERS.find(([least]) => mi >= least)[1];
+const rangeText = (loop, mi, id) => loop ? t('planDrive', { d: distText(mi, id), h: hoursText(mi * 1.24 / 58) }) : t('planLine', { d: distText(mi, id) });
+// The numbers beside the sliders, which follow a finger at once even while the plan waits.
+function prefLabels(prefs) {
+  const mix = t('mixValue', { p: 100 - prefs.mixPct, c: prefs.mixPct });
+  for (const el of $('planMore').querySelectorAll('[data-pref]')) el[el.type === 'checkbox' ? 'checked' : 'value'] = prefs[el.dataset.pref];
+  for (const [id, text] of [['planIdealOut', hoursText(prefs.idealHours)], ['planLimitOut', hoursText(prefs.limitHours)], ['planMixOut', mix], ['planSafetyOut', `${prefs.safetyWeight}%`], ['planDepartOut', timeText(prefs.departHour)]]) $(id).textContent = text;
+  return mix;
+}
 const PLAN_PREFS = ['idealHours', 'limitHours', 'mixPct', 'safetyWeight', 'travel', 'startDate', 'departHour', 'originPlay'];
 // The first visit starts here with three questions; everything else waits behind the advanced button.
 function openPlan(change = {}) {
-  Object.assign(draft, { origin: state.origin, end: state.end, loop: !state.end, via: '', days: Math.min(21, state.tripDays || (plan.route.length > 1 ? plan.days.length : 5)), radius: state.radius, detour: state.detour, rangeSet: state.rangeSet, more: false,
+  Object.assign(draft, { origin: state.origin, end: state.end, loop: !state.end, via: '', days: Math.min(MOST_DAYS, state.tripDays || (plan.route.length > 1 ? plan.days.length : 5)), radius: state.radius, detour: state.detour, rangeSet: state.rangeSet, more: false,
     prefs: Object.fromEntries(PLAN_PREFS.map(k => [k, state[k]])) }, change);
   renderPlan();
   $('planDialog').showModal();
@@ -687,11 +699,19 @@ function renderPlan() {
   $('planTitle').textContent = t(first ? 'planWelcome' : 'planOpen');
   $('planHello').hidden = $('planLook').hidden = $('planLang').hidden = !first;
   $('planLang').value = state.lang;
-  $('planDaysSlider').value = days;
-  $('planDaysOut').textContent = daysText(days);
 
   const start = loop ? draft.radius : draft.detour, ready = origin && (loop || end);
   const r = draft.result = !ready ? null : core.planTrip({ ...tripOpts(), ...prefs, origin, end: loop ? '' : end, via, days, radius: start, widest: draft.rangeSet ? 0 : loop ? WIDEST_LOOP : WIDEST_LINE });
+  // More than a month only once the drive is long enough. A change that shortens it brings the days down with it.
+  const total = r ? r.days.reduce((s, x) => s + x.miles, 0) : 0, fitted = !!r && r.route.length > 1 && r.minDays <= days;
+  let cap = fitted ? mostDays(total) : Math.max(BASE_DAYS, days);
+  if (r && r.minDays > days) cap = Math.min(MOST_DAYS, Math.max(cap, mostDays(total), r.minDays));
+  if (fitted && days > cap) { draft.days = cap; return renderPlan(); }
+  Object.assign($('planDaysSlider'), { max: cap, value: days });
+  $('planDaysOut').textContent = daysText(days);
+  const tiers = DAY_TIERS.slice(0, -1).reverse(), up = tiers.find(([, most]) => most > cap);
+  $('planDaysCap').textContent = !fitted ? t('planCapRule', { base: daysText(BASE_DAYS), ...Object.fromEntries(tiers.flatMap(([mi, most], i) => [['abc'[i], d(mi)], ['xyz'[i], daysText(most)]])) })
+    : up ? t('planCapNext', { d: d(total), days: daysText(cap), next: d(up[0]), more: daysText(up[1]) }) : t('planCapTop', { d: d(total), days: daysText(cap) });
   // The slider moves in round numbers of the unit the traveller reads.
   const range = $('planRadiusSlider'), unit = miles ? 1 : 1.609344, step = miles ? 25 : 50, value = r ? r.radius : start;
   const least = loop ? via && origin ? roundUp(core.straightMiles(POIS[origin], POIS[via])) : 50 : 25, most = loop ? Math.max(MOST_LOOP, least + 500) : MOST_LINE;
@@ -699,16 +719,14 @@ function renderPlan() {
   Object.assign(range, { step, min: snap(least), max: snap(most) });
   range.value = snap(value);
   $('planRadiusLabel').textContent = t(loop ? 'planRadius' : 'planDetour');
-  $('planRadiusOut').textContent = loop ? t('planDrive', { d: d(value), h: hoursText(value * 1.24 / 58) }) : t('planLine', { d: d(value) });
+  $('planRadiusOut').textContent = rangeText(loop, value, origin);
 
-  const mix = t('mixValue', { p: 100 - prefs.mixPct, c: prefs.mixPct });
+  const mix = prefLabels(prefs);
   $('planMoreBtn').setAttribute('aria-expanded', draft.more);
   $('planMore').hidden = !draft.more;
   $('planMoreNow').textContent = t('planMoreNow', { h: hoursText(prefs.idealHours), mix, r: t(loop ? 'planWithin' : 'planOffLine', { d: d(value) }) });
-  for (const el of $('planMore').querySelectorAll('[data-pref]')) el[el.type === 'checkbox' ? 'checked' : 'value'] = prefs[el.dataset.pref];
   $('planMore').querySelector('[type=date]').min = today();
   press('#planTravel button', 'travel', prefs.travel);
-  for (const [id, text] of [['planIdealOut', hoursText(prefs.idealHours)], ['planLimitOut', hoursText(prefs.limitHours)], ['planMixOut', mix], ['planSafetyOut', `${prefs.safetyWeight}%`], ['planDepartOut', timeText(prefs.departHour)]]) $(id).textContent = text;
 
   const say = html => { $('planSummary').innerHTML = html; };
   const use = !!r && r.route.length > 1 && r.minDays <= days;
@@ -719,7 +737,7 @@ function renderPlan() {
   $('planPreview').innerHTML = '';
   if (!r) return say(esc(t(origin ? 'planPickEnd' : 'planPickStart')));
   if (r.minDays > days) {
-    return say(`${esc(t('planLong', { days: daysText(r.minDays) }))} ${r.minDays <= 21 ? `<button type="button" class="link" data-days="${r.minDays}">${esc(t('planUseDays', { days: daysText(r.minDays) }))}</button>` : ''}`);
+    return say(`${esc(t('planLong', { days: daysText(r.minDays) }))} ${r.minDays <= MOST_DAYS ? `<button type="button" class="link" data-days="${r.minDays}">${esc(t('planUseDays', { days: daysText(r.minDays) }))}</button>` : ''}`);
   }
   if (!use) return say(esc(t('planNone')));
   const sum = k => r.days.reduce((s, x) => s + x[k], 0), ids = new Set(r.route);
@@ -736,6 +754,8 @@ function renderPlan() {
     }).join('')}</ol>${core.continentOf(POIS[origin]) === 'NA' ? `<p class="hint">${esc(t('planBorder'))}</p>` : ''}`;
 }
 function applyPlan() {
+  if (planTimer) planNow(); // a slider let go of this instant
+  if ($('planApply').disabled) return;
   const { origin, end, via, loop, days, radius, detour, rangeSet, result } = draft, before = `${plan.route} ${plan.days.length}`;
   keepRoute();
   if (origin !== state.origin) rememberStart(origin);
@@ -1526,7 +1546,7 @@ function shareLink() {
   return `${/^https?:$/.test(location.protocol) ? location.origin + location.pathname : SITE}#trip?${q}`;
 }
 // Limits of the sliders: a link is written by anyone.
-const SHARED_LIMITS = { tripDays: [0, 21], radius: [50, 3000], detour: [25, 2000], idealHours: [3, 10], limitHours: [4, 14], mixPct: [0, 100], safetyWeight: [0, 100], departHour: [5, 12] };
+const SHARED_LIMITS = { tripDays: [0, MOST_DAYS], radius: [50, 3000], detour: [25, 2000], idealHours: [3, 10], limitHours: [4, 14], mixPct: [0, 100], safetyWeight: [0, 100], departHour: [5, 12] };
 function readShared(hash) {
   if (!hash.startsWith('#trip?')) return null;
   const q = new URLSearchParams(hash.slice(6)), known = id => Object.hasOwn(POIS, id || ''), r = {};
@@ -2487,7 +2507,7 @@ on('originDialog', 'click', e => {
   else if (far) {
     const { far: id, kind } = picker;
     $('originDialog').close();
-    if (kind === 'end') far === 'near' ? openPlan({ end: id, loop: false, days: Math.max(4, Math.min(21, plan.days.length)) }) : setEnd(id);
+    if (kind === 'end') far === 'near' ? openPlan({ end: id, loop: false, days: Math.max(4, Math.min(MOST_DAYS, plan.days.length)) }) : setEnd(id);
     else far === 'near' ? startNear(id) : setOrigin(id);
   }
 });
@@ -2514,12 +2534,25 @@ on('planMore', 'input', e => {
   p[key] = e.target.type === 'checkbox' ? e.target.checked : e.target.type === 'range' ? +e.target.value : e.target.value < today() ? '' : e.target.value;
   if (key === 'idealHours') p.limitHours = Math.max(p.limitHours, p.idealHours);
   if (key === 'limitHours') p.idealHours = Math.min(p.idealHours, p.limitHours);
-  if (key !== 'startDate') renderPlan();
+  prefLabels(p);
+  if (key !== 'startDate') planLater();
 });
 on('planLang', 'change', e => { $('langSelect').value = e.target.value; $('langSelect').dispatchEvent(new Event('change')); renderPlan(); });
-on('planDialog', 'close', () => { state.started = true; save(); });
-on('planDaysSlider', 'input', e => { draft.days = +e.target.value; renderPlan(); });
-on('planRadiusSlider', 'input', e => { draft.rangeSet = true; draft[draft.loop ? 'radius' : 'detour'] = e.target.value / (usesMiles(draft.origin) ? 1 : 1.609344); renderPlan(); });
+on('planDialog', 'close', () => { clearTimeout(planTimer); planTimer = 0; state.started = true; save(); });
+// While a finger or the mouse holds a slider its number follows at once, and the plan waits until the hand rests:
+// a long trip takes a moment to plan. Letting go plans straight away, and so does every key press.
+let planTimer = 0, holding = false;
+function planNow() { clearTimeout(planTimer); planTimer = 0; renderPlan(); }
+function planLater() { clearTimeout(planTimer); if (holding) planTimer = setTimeout(planNow, 250); else planNow(); }
+on('planDialog', 'pointerdown', e => { holding = e.target.type === 'range'; });
+for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { if (!holding) return; holding = false; if (planTimer) planNow(); });
+on('planDaysSlider', 'input', e => { draft.days = +e.target.value; $('planDaysOut').textContent = daysText(draft.days); planLater(); });
+on('planRadiusSlider', 'input', e => {
+  const mi = e.target.value / (usesMiles(draft.origin) ? 1 : 1.609344);
+  Object.assign(draft, { rangeSet: true, [draft.loop ? 'radius' : 'detour']: mi });
+  $('planRadiusOut').textContent = rangeText(draft.loop, mi, draft.origin);
+  planLater();
+});
 pickFrom('tripTools', 'dir', v => { state.reverse = v === '1'; tripChanged(); $('tripTools').querySelector(`[data-dir="${v}"]`)?.focus(); });
 pickFrom('tripTools', 'tool', v => ({
   plan: () => openPlan(), swap: swapEnds, timed: () => { state.timed = !state.timed; tripChanged(); },

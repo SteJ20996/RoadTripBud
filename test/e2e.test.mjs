@@ -474,6 +474,47 @@ test('browser', opts, async s => {
       assert.equal(await text(p, '#endName'), '舊金山');
     }),
 
+    s.test('more than a month opens up once the drive is long enough, and the days come down with it', async t => {
+      const p = await open(t);
+      await p.click('[data-tool=plan]');
+      await p.click('#planMoreBtn');
+      const slide = (id, v) => p.$eval(id, (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+      const days = () => p.$eval('#planDaysSlider', el => [+el.value, +el.max]);
+      const cap = async () => { const [, mi, most] = (await text(p, '#planDaysCap')).match(/^總里程 ([\d,]+) 英里，最多可排 (\d+) 天/); return [+mi.replace(/,/g, ''), +most]; };
+      const tier = mi => mi >= 7000 ? 90 : mi >= 5000 ? 60 : mi >= 3000 ? 45 : 30;
+      await slide('#planDaysSlider', 5);
+      assert.deepEqual(await days(), [5, 30], 'five days cannot drive 3,000 miles');
+      assert.match(await text(p, '#planDaysCap'), /最多可排 30 天；總里程滿 3,000 英里可排到 45 天$/);
+      await slide('#planRadiusSlider', 3000);
+      // while a hand holds the slider only its number follows; letting go plans
+      const held = await p.$eval('#planDaysSlider', el => {
+        el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        el.value = 12;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        return [document.querySelector('#planDaysOut').textContent, document.querySelector('#planSummary').textContent];
+      });
+      assert.equal(held[0], '12 天');
+      assert.match(held[1], /^5 天/);
+      assert.match(await p.$eval('#planDaysSlider', el => { dispatchEvent(new PointerEvent('pointerup')); return document.querySelector('#planSummary').textContent; }), /^12 天/);
+      await slide('#planDaysSlider', 30);
+      let [mi, most] = await cap();
+      assert.ok(mi >= 3000, 'a month across the West is a long drive');
+      assert.equal(most, tier(mi));
+      assert.deepEqual(await days(), [30, most]);
+      assert.match(await text(p, '#planSummary'), new RegExp(`^30 天.*，${mi.toLocaleString('en')} 英里$`), 'the total is the one in the summary');
+      await slide('#planDaysSlider', most);
+      assert.equal((await days())[0], most);
+      [mi] = await cap();
+      assert.ok(tier(mi) >= most);
+      // a small range cannot fill those days with driving, so they come down to what its miles allow
+      await slide('#planRadiusSlider', 150);
+      [mi, most] = await cap();
+      assert.ok(mi < 3000);
+      assert.deepEqual(await days(), [30, 30]);
+      await p.click('#planApply');
+      assert.ok(await p.locator('.day').count() <= 30);
+    }),
+
     s.test('the first visit asks for start, end and days, with the rest behind one button', async t => {
       const p = await open(t, { state: null });
       assert.ok(await p.locator('#planDialog').isVisible());
