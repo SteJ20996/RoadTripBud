@@ -28,7 +28,7 @@ const BATCHES = ['world_stops', 'more_stops'].map(f => Object.values(JSON.parse(
 const ADDED = BATCHES.flat().length, ADVISED = BATCHES.flat().filter(p => p.advisory?.level === 'essential').length; // in no preset
 // Most tests begin with a trip. `state: null` is a first visit, which has none.
 const TRIP = { rangeSet: false, origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'], states: ['CA', 'NV', 'UT', 'AZ'] };
-async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CLOSED, weather = true, rates = true, tilesUpTo = 99 } = {}) {
+async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CLOSED, weather = true, rates = true, tilesUpTo = 99, hash = '' } = {}) {
   const ctx = await browser.newContext({ locale, ...(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } }) });
   ctx.setDefaultTimeout(8000);
   const page = await ctx.newPage(), errors = [], urls = [];
@@ -36,7 +36,7 @@ async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CL
   page.on('console', m => { if (m.type() === 'error' && !(tilesUpTo < 99 && /404/.test(m.text())) && !(!rates && /ERR_FAILED/.test(m.text()))) errors.push(m.text()); });
   await ctx.route(/^https?:/, r => {
     const u = r.request().url();
-    if (u === PAGE) return r.fulfill({ contentType: 'text/html; charset=utf-8', body: HTML });
+    if (u.split('#')[0] === PAGE) return r.fulfill({ contentType: 'text/html; charset=utf-8', body: HTML });
     urls.push(u);
     if (+u.match(/arcgisonline.*\/tile\/(\d+)/)?.[1] > tilesUpTo) return r.fulfill({ status: 404 });
     if (u.includes('arcgisonline')) return r.fulfill({ contentType: 'image/png', body: PNG });
@@ -48,7 +48,7 @@ async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CL
     return r.abort();
   });
   if (state) await page.addInitScript(s => { if (!localStorage.sjrt01_state) localStorage.sjrt01_state = JSON.stringify(s); }, { ...TRIP, ...state });
-  await page.goto(PAGE);
+  await page.goto(PAGE + hash);
   await page.waitForSelector('#dayList > *', { state: 'attached' });
   t.after(async () => { await ctx.close(); assert.deepEqual(errors, []); });
   page.urls = urls;
@@ -172,7 +172,7 @@ test('browser', opts, async s => {
       const figures = async p => [+await text(p, '#figDays'), +await text(p, '#figStops')];
       // a trip the planner picked: same days, other stops
       const p = await open(t, { state: null, locale: 'zh-TW' });
-      await p.click('[data-field=planOrigin]');
+      await p.click('#helloStart'); // straight to choosing a start
       await p.fill('#originSearch', '洛杉磯');
       await p.keyboard.press('Enter');
       await p.click('#planApply');
@@ -517,15 +517,91 @@ test('browser', opts, async s => {
       assert.ok(await p.locator('.day').count() <= 30);
     }),
 
+    s.test('a first visit opens on a card that says what the site does, once, and the question mark brings it back', async t => {
+      const p = await open(t, { state: null }), saved = q => q.evaluate(() => JSON.parse(localStorage.sjrt01_state));
+      assert.ok(await p.locator('#helloDialog').isVisible());
+      assert.ok(await p.locator('#planDialog').isHidden(), 'the questions wait behind the card');
+      assert.equal(await p.locator('#helloDialog .hello-list li').count(), 4);
+      assert.match(await text(p, '#helloPrefs'), /“Advanced preferences”/, 'the button is named as the planner labels it');
+      assert.match(await text(p, '#helloFree'), /no sign-up.*“Export the trip as text”/);
+      assert.equal(await text(p, '#helloLook'), 'Look at the map first');
+      // its own language switch changes the whole page
+      await p.selectOption('#helloLang', 'ja');
+      assert.equal(await text(p, '#helloStart'), '計画を始める');
+      assert.match(await text(p, '#helloPrefs'), /「詳しい条件」/);
+      assert.deepEqual([await p.evaluate(() => document.documentElement.lang), await p.inputValue('#langSelect')], ['ja', 'ja']);
+      await p.selectOption('#helloLang', 'en');
+      // starting goes straight on to choosing a start, with the questions behind
+      await p.click('#helloStart');
+      assert.ok(await p.locator('#helloDialog').isHidden());
+      assert.ok(await p.locator('#originDialog').isVisible());
+      assert.equal(await text(p, '#planTitle'), 'Set up your trip');
+      assert.ok(await p.locator('#planMoreTip').isHidden(), 'no hint before there is a route');
+      await p.fill('#originSearch', 'los angeles');
+      await p.keyboard.press('Enter');
+      // once a route shows, a hint points at the advanced preferences, and opens them
+      assert.match(await text(p, '#planMoreTip'), /^Your route is ready\..*“Advanced preferences”/);
+      await p.click('#planMoreTip');
+      assert.ok(await p.locator('#planMore').isVisible());
+      assert.ok(await p.locator('#planMoreTip').isHidden());
+      assert.equal(await p.evaluate(() => document.activeElement.id), 'planMoreBtn', 'the focus is not lost with the hint');
+      await p.click('#planApply');
+      const s = await saved(p);
+      assert.deepEqual([s.hello, s.moreTip, s.started], [true, true, true]);
+      // a returning visitor sees neither again
+      await p.reload();
+      await p.waitForSelector('#dayList > *', { state: 'attached' });
+      assert.ok(await p.locator('#helloDialog').isHidden());
+      assert.ok(await p.locator('#planDialog').isHidden());
+      await p.click('[data-tool=plan]');
+      assert.ok(await p.locator('#planMoreTip').isHidden(), 'the hint is shown once');
+      await p.click('#planDialog [data-close]');
+      // the question mark on the sign brings the card back, worded for someone who has been here
+      assert.equal(await p.getAttribute('#helloBtn', 'aria-label'), 'What this site is and how to use it');
+      await p.click('#helloBtn');
+      assert.ok(await p.locator('#helloDialog').isVisible());
+      assert.equal(await text(p, '#helloLook'), 'Back to the map');
+      await p.click('#helloStart');
+      assert.ok(await p.locator('#planDialog').isVisible(), 'with a start already, it opens the questions');
+      assert.ok(await p.locator('#originDialog').isHidden());
+      assert.equal(await text(p, '#planTitle'), 'Plan a new trip');
+      await p.keyboard.press('Escape');
+      await p.click('#helloBtn');
+      await p.keyboard.press('Escape');
+      assert.ok(await p.locator('#helloDialog').isHidden());
+      assert.equal(await text(p, '#originName'), 'Los Angeles', 'looking at the card changed nothing');
+
+      // a shared trip opens without it; the card waits for the next visit
+      const q = await open(t, { state: null, hash: '#trip?o=la&s=la.lv' });
+      await q.waitForFunction(() => /Los Angeles/.test(document.getElementById('originName').textContent));
+      assert.ok(await q.locator('#helloDialog').isHidden());
+      assert.ok(await q.locator('#planDialog').isHidden());
+      await q.reload();
+      await q.waitForSelector('#dayList > *', { state: 'attached' });
+      assert.ok(await q.locator('#helloDialog').isVisible());
+      assert.equal(await text(q, '#helloLook'), 'Back to the map', 'whoever came by a link already has a trip');
+      // whoever used the site before the card existed is not shown it
+      const r = await open(t, { state: { lang: 'en', started: true } });
+      assert.ok(await r.locator('#helloDialog').isHidden());
+      assert.equal((await saved(r)).hello, true);
+      // on a short phone screen the card scrolls, and starting stays in sight
+      const m = await open(t, { state: null, phone: true });
+      await m.setViewportSize({ width: 390, height: 560 });
+      const card = await m.locator('#helloDialog').boundingBox(), start = await m.locator('#helloStart').boundingBox();
+      assert.ok(card.y >= 0 && card.y + card.height <= 560 && start.y + start.height <= card.y + card.height, JSON.stringify({ card, start }));
+      assert.ok(await m.$eval('.hello', el => el.scrollHeight > el.clientHeight), 'the words scroll above the button');
+    }),
     s.test('the first visit asks for start, end and days, with the rest behind one button', async t => {
       const p = await open(t, { state: null });
+      await p.click('#helloStart');
+      await p.click('#originDialog [data-close]'); // a look at the questions before choosing
       assert.ok(await p.locator('#planDialog').isVisible());
       assert.ok(await p.locator('#planMore').isHidden());
       assert.equal(await p.locator('#planDialog .field:visible').count(), 2);
       assert.equal(await p.locator('#planDialog .field.unset').count(), 1, 'no city is suggested as the start');
       assert.ok(await p.isDisabled('#planApply'));
       assert.equal(await p.locator('#leafletMap .pin').count() + await p.locator('.day').count(), 0, 'and no route is shown behind the questions');
-      for (const [locale, lang] of [['zh-CN', 'zh-CN'], ['zh-HK', 'zh-TW'], ['es-ES', 'es-MX'], ['de-DE', 'en']]) assert.equal(await (await open(t, { state: null, locale })).inputValue('#planLang'), lang);
+      for (const [locale, lang] of [['zh-CN', 'zh-CN'], ['zh-HK', 'zh-TW'], ['es-ES', 'es-MX'], ['de-DE', 'en']]) assert.equal(await (await open(t, { state: null, locale })).inputValue('#helloLang'), lang);
       assert.equal(await text(p, '#planTitle'), 'Set up your trip');
       await p.reload();
       assert.ok(await p.locator('#planDialog').isVisible(), 'nothing chosen yet, so it asks again');
@@ -556,7 +632,7 @@ test('browser', opts, async s => {
 
     s.test('a map without a start: look around, then begin from any place', async t => {
       const p = await open(t, { state: null });
-      await p.click('#planLook');
+      await p.click('#helloLook');
       assert.ok(await p.locator('#planDialog').isHidden());
       assert.equal(await text(p, '#originName'), 'Choose');
       assert.match(await text(p, '#dayList'), /No start yet/);

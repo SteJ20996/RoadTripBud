@@ -1248,6 +1248,40 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 .cruise-box select { margin-left: 6px; font: inherit; }
 .cruise-box .link { padding: 3px 0; text-align: left; }
 .strip .leg.sea span + span { margin-top: 3px; white-space: normal; }
+/* the welcome card, and the question mark on the sign that brings it back */
+.lang { margin-left: auto; }
+.help { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin: -7px -9px -7px -8px; border-radius: 50%; }
+.help span { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid #fff; border-radius: 50%; color: #fff; font: 800 14px/1 Overpass, sans-serif; }
+.help:hover span { background: #fff; color: var(--sign); }
+#helloDialog { width: min(460px, calc(100% - 24px)); padding: 0; overflow: hidden; }
+#helloDialog[open] { display: flex; flex-direction: column; }
+.hello { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 14px; }
+.hello-sign { margin: 10px; padding: 14px 16px 16px; background: var(--sign); color: #fff; border-radius: 12px; box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 5px #fff; }
+.hello-sign header { gap: 2px; margin: -6px -8px 6px 0; }
+.hello-sign h2 { flex: 1; font-size: 22px; font-weight: 800; outline: 0; }
+#helloLang { max-width: 9em; padding: 6px 4px; border: 0; border-radius: 6px; background: transparent; color: #fff; font-size: 13px; text-align: right; text-overflow: ellipsis; cursor: pointer; }
+#helloLang option { color: #15181d; background: #fff; }
+.hello-sign .x, .hello-sign .x:hover { color: #fff; }
+.hello-sign .x:hover { background: rgb(255 255 255 / .16); }
+.hello-list { list-style: none; display: grid; gap: 14px; padding: 8px 22px 0; }
+.hello-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; }
+.hello-list svg { grid-row: span 2; width: 40px; height: 40px; padding: 9px; border-radius: 11px; background: light-dark(#e6edfb, #1c2a48); fill: none; stroke: var(--act); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hello-list b { font-weight: 700; line-height: 1.4; }
+.hello-list span { color: var(--muted); font-size: 14px; }
+.hello p, .hello-list span, #planMoreTip { text-wrap: pretty; }
+.hello-free { margin: 16px 22px 0; color: var(--muted); font-size: 13px; }
+/* starting stays in sight on a short screen, where the card scrolls above it */
+.hello-foot { flex: none; display: grid; justify-items: center; gap: 2px; padding: 12px 22px 12px; border-top: 1px solid var(--line); }
+@media (min-width: 861px) and (max-width: 1180px) { .brand span { display: none; } } /* room for the question mark */
+@media (max-width: 860px) {
+  .hello-sign { padding: 12px 14px 14px; }
+  .hello-sign h2 { font-size: 20px; }
+  .hello-list { gap: 12px; padding: 6px 18px 0; }
+  .hello-free { margin-inline: 18px; }
+  .hello-foot { padding: 10px 18px max(10px, env(safe-area-inset-bottom)); }
+}
+#planMoreTip { position: relative; display: block; width: 100%; margin-top: 12px; padding: 9px 12px; border-radius: 10px; background: var(--act); color: var(--act-ink); font-size: 13px; font-weight: 600; line-height: 1.45; text-align: left; }
+#planMoreTip::before { content: ""; position: absolute; top: -5px; left: 26px; width: 11px; height: 11px; border-radius: 2px; background: inherit; rotate: 45deg; }
 </style>
 </head>
 <body>
@@ -1260,6 +1294,7 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
       <div class="sign-top">
         <strong class="brand"><b>RoadTrip Butler</b> <span data-t="appName"></span></strong>
         <label class="lang"><span class="sr" data-t="langLabel"></span><select id="langSelect"></select></label>
+        <button type="button" class="help" id="helloBtn" data-aria="helloOpen" aria-haspopup="dialog"><span aria-hidden="true">?</span></button>
       </div>
       <div class="ends">
         <button type="button" class="origin" id="originBtn" aria-haspopup="dialog"><small><span data-t="originLabel"></span> <span id="originPlace"></span></small><b id="originName"></b></button>
@@ -1448,6 +1483,23 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
   <footer><button type="button" class="wide primary" id="exportCopy" data-t="xpCopy"></button><button type="button" class="wide" id="exportShare" data-t="xpShare" hidden></button><button type="button" class="wide" id="exportSave" data-t="xpSave"></button></footer>
 </dialog>
 
+<!-- what the site is: once for a first visitor, then behind the question mark -->
+<dialog id="helloDialog" aria-labelledby="helloTitle" aria-describedby="helloLead"><div class="hello">
+  <div class="hello-sign">
+    <header><h2 id="helloTitle" tabindex="-1">RoadTrip Butler</h2><select id="helloLang" data-aria="langLabel"></select><button type="button" class="x" data-close data-aria="close">×</button></header>
+    <p id="helloLead" data-t="helloLead"></p>
+  </div>
+  <ul class="hello-list">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.8"/></svg><b data-t="helloRouteT"></b><span data-t="helloRoute"></span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><b data-t="helloPrefsT"></b><span id="helloPrefs"></span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg><b data-t="helloMapT"></b><span data-t="helloMap"></span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6"/></svg><b data-t="helloGoT"></b><span data-t="helloGo"></span></li>
+  </ul>
+  <p class="hello-free" id="helloFree"></p>
+</div>
+<footer class="hello-foot"><button type="button" class="wide primary" id="helloStart" data-t="helloStart"></button><button type="button" class="link" id="helloLook" data-close></button></footer>
+</dialog>
+
 <dialog id="planDialog" class="picker" aria-labelledby="planTitle">
   <header><h2 id="planTitle" tabindex="-1"></h2><select id="planLang" data-aria="langLabel" hidden></select><button type="button" class="x" data-close data-aria="close">×</button></header>
   <div class="scroll">
@@ -1460,6 +1512,7 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
     <label class="slider"><span data-t="planDays"></span><output id="planDaysOut"></output><input type="range" id="planDaysSlider" min="1" max="30" step="1"></label>
     <p id="planDaysCap" class="hint slider-note"></p>
     <button type="button" class="wide" id="planMoreBtn" aria-controls="planMore"><b data-t="planMore"></b><small id="planMoreNow"></small></button>
+    <button type="button" id="planMoreTip" aria-controls="planMore" hidden></button>
     <div id="planMore" hidden>
       <label class="slider"><span id="planRadiusLabel"></span><output id="planRadiusOut"></output><input type="range" id="planRadiusSlider"></label>
       <div id="planMust"></div>
@@ -2915,6 +2968,21 @@ const STRINGS = {
   planWithin: ['離起點 {d}內', 'within {d} of the start', '출발지에서 {d} 이내', '出発地から {d} 以内', 'à moins de {d} du départ', 'a menos de {d} de la salida'],
   planOffLine: ['偏離路徑 {d}內', 'within {d} of the direct line', '직선 경로에서 {d} 이내', '経路から {d} 以内', 'à moins de {d} du trajet direct', 'a menos de {d} de la línea directa'],
   planLook: ['先看地圖', 'Look at the map first', '지도 먼저 보기', '先に地図を見る', 'Voir d’abord la carte', 'Ver primero el mapa'],
+  // the welcome card
+  helloOpen: ['這是什麼網站、怎麼用', 'What this site is and how to use it', '이 사이트 소개와 사용법', 'このサイトについてと使い方', 'Présentation du site et mode d’emploi', 'Qué es este sitio y cómo usarlo'],
+  helloLead: ['免費的全球自駕規劃地圖：幫你排好每天開多久、在哪裡過夜。', 'A free map for planning road trips around the world: it works out how long you drive each day and where you spend each night.', '전 세계 자동차 여행을 계획하는 무료 지도입니다. 하루에 얼마나 운전하고 밤마다 어디서 묵을지 정해 줍니다.', '世界中のドライブ旅行を計画できる無料の地図です。毎日の運転時間と、毎晩どこに泊まるかを組み立てます。', 'Une carte gratuite pour préparer un road trip partout dans le monde : elle calcule le temps de route de chaque jour et où passer chaque nuit.', 'Un mapa gratuito para planear viajes por carretera en todo el mundo: calcula cuánto manejas cada día y dónde pasas cada noche.'],
+  helloRouteT: ['排行程', 'Plan the days', '일정 짜기', '日程を組む', 'Organiser les journées', 'Arma los días'],
+  helloRoute: ['選好起點、終點和天數，就排出每天的路線和開車時間。可以繞一圈回到起點，也可以在別處結束，還能把郵輪排進去。', 'Choose a start, an end and how many days to get each day’s route and driving time. Loop back or end somewhere else, with a cruise if you like.', '출발지, 도착지, 일수를 고르면 날마다의 경로와 운전 시간이 나옵니다. 출발지로 돌아오는 순환 일정도, 다른 곳에서 끝나는 일정도 되고, 크루즈를 넣을 수도 있습니다.', '出発地・到着地・日数を選ぶと、毎日のルートと運転時間が出ます。出発地に戻る周遊も、別の場所で終わる旅も組め、クルーズを入れることもできます。', 'Choisissez un départ, une arrivée et une durée pour obtenir l’itinéraire et le temps de route de chaque jour. En boucle ou ailleurs, avec une croisière si vous voulez.', 'Elige un inicio, un final y cuántos días para ver la ruta y el tiempo de manejo de cada día. De vuelta al inicio o a otro lugar, y con crucero si quieres.'],
+  helloPrefsT: ['照你的習慣', 'Your way', '내 방식대로', '好みに合わせて', 'À votre façon', 'A tu manera'],
+  helloPrefs: ['在「{more}」裡設定每天開幾小時、開車住旅館還是開露營車住營地，以及多看城市還是自然公園。', 'In “{more}”, set your hours at the wheel, car and hotels or RV and campgrounds, and more cities or more parks.', '‘{more}’에서 하루 운전 시간, 자동차와 숙소 또는 캠핑카와 캠핑장, 도시와 공원 중 어디를 더 볼지 정합니다.', '「{more}」で、1 日の運転時間、車とホテルかキャンピングカーとキャンプ場か、都市と自然のどちらを多く回るかを決められます。', 'Dans « {more} », réglez les heures de route par jour, voiture et hôtels ou camping-car et campings, et plus de villes ou plus de parcs.', 'En “{more}” eliges cuántas horas manejar al día, auto y hoteles o RV y campamentos, y más ciudades o más parques.'],
+  helloMapT: ['看清楚再出發', 'Know before you go', '미리 알고 출발', '出発前に確かめる', 'Savoir avant de partir', 'Infórmate antes de salir'],
+  helloMap: ['點地圖上的小點看介紹、加進行程。放大到城市或公園，會出現景點、治安分區和觀景點；公園卡片還有入口、露營地和野生動物提醒。', 'Select a dot on the map to read about it and add it to the trip. Zoom in on a city or park for sights, safety zones and viewpoints; park cards add entrances, campgrounds and wildlife warnings.', '지도의 점을 누르면 소개를 보고 일정에 넣을 수 있습니다. 도시나 공원을 확대하면 명소, 안전 구역, 전망 포인트가 나오고, 공원 카드에는 입구, 캠핑장, 야생동물 주의도 있습니다.', '地図上の点を選ぶと紹介が見られ、旅程に加えられます。都市や公園を拡大すると見どころ・安全ゾーン・展望スポットが表示され、公園のカードには入口・キャンプ場・野生動物の注意もあります。', 'Sélectionnez un point sur la carte pour le découvrir et l’ajouter au trajet. Zoomez sur une ville ou un parc pour ses sites, zones de sécurité et points de vue ; les fiches des parcs ajoutent entrées, campings et animaux sauvages.', 'Selecciona un punto del mapa para conocerlo y agregarlo al viaje. Acércate a una ciudad o parque para ver lugares, zonas de seguridad y miradores; las fichas de los parques suman entradas, campamentos y avisos de fauna.'],
+  helloGoT: ['帶著走', 'Take it along', '가지고 떠나기', '持って出かける', 'À emporter', 'Llévalo contigo'],
+  helloGo: ['匯出文字行程，沒訊號也能看，也能傳給同伴或貼給 AI；還有旅費估算和貨幣換算。', 'Export the trip as text to read without a signal, send it, or paste it into an AI. There is also a cost estimate and currency conversion.', '일정을 텍스트로 내보내면 신호가 없어도 볼 수 있고, 일행에게 보내거나 AI에 붙여넣을 수 있습니다. 여행 경비 계산과 환율 환산도 있습니다.', '旅程をテキストで書き出せば、電波がなくても読め、同行者に送ったり AI に貼り付けたりできます。旅費の見積もりと通貨換算もあります。', 'Exportez le trajet en texte pour le lire sans réseau, l’envoyer ou le coller dans une IA. Budget estimé et conversion des devises inclus.', 'Exporta el viaje como texto para leerlo sin señal, enviarlo o pegarlo en una IA. También calcula los gastos y convierte monedas.'],
+  helloFree: ['免費、不用註冊。行程只存在這個瀏覽器裡；換裝置時，打開「{xp}」裡的連結就能接著用。', 'Free, with no sign-up. Your trip is kept only in this browser; to pick it up on another device, open the link inside “{xp}”.', '무료이며 가입이 필요 없습니다. 일정은 이 브라우저에만 저장됩니다. 다른 기기에서 이어 보려면 ‘{xp}’ 안의 링크를 여세요.', '無料で、登録も不要です。旅程はこのブラウザにだけ保存されます。別の端末で続けるときは、「{xp}」の中のリンクを開いてください。', 'Gratuit, sans inscription. Votre trajet reste uniquement dans ce navigateur ; sur un autre appareil, ouvrez le lien contenu dans « {xp} ».', 'Gratis y sin registro. Tu viaje se guarda solo en este navegador; en otro dispositivo, abre el enlace que viene en “{xp}”.'],
+  helloStart: ['開始規劃', 'Start planning', '계획 시작하기', '計画を始める', 'Commencer', 'Empezar a planear'],
+  helloBack: ['回到地圖', 'Back to the map', '지도로 돌아가기', '地図に戻る', 'Retour à la carte', 'Volver al mapa'],
+  planMoreTip: ['路線排好了。每天開幾小時、住旅館還是露營車、多看城市還是公園，都在「{more}」裡調。', 'Your route is ready. Hours at the wheel, hotels or an RV, cities or parks: change them in “{more}”.', '경로가 나왔습니다. 하루 운전 시간, 숙소 또는 캠핑카, 도시와 공원 비중은 ‘{more}’에서 바꿀 수 있습니다.', 'ルートができました。1 日の運転時間、ホテルかキャンピングカーか、都市と自然の割合は「{more}」で変えられます。', 'Votre itinéraire est prêt. Heures de route, hôtels ou camping-car, villes ou parcs : réglez-les dans « {more} ».', 'Tu ruta está lista. Horas al volante, hoteles o RV, ciudades o parques: cámbialos en “{more}”.'],
   planIdeal: ['每天理想開車時數', 'Ideal driving a day', '하루 권장 운전 시간', '1 日の理想の運転時間', 'Conduite idéale par jour', 'Manejo ideal por día'],
   planLimit: ['每天最多開車時數', 'Most driving a day', '하루 최대 운전 시간', '1 日の運転時間の上限', 'Conduite maximale par jour', 'Manejo máximo por día'],
   planLoop: ['環線，回到起點', 'Loop back to start', '순환, 출발지 복귀', '周遊して出発地へ', 'Boucle, retour au départ', 'Circuito, volver al inicio'],
@@ -3671,6 +3739,8 @@ const DEFAULTS = {
   distUnit: '', useUnit: '', // 'km' or 'mi', and 'kml', 'l100' or 'mpg'; empty for what is usual at the start and in the language
   costs: {}, // what the cost estimate reckons with, see cleanCosts
   trips: [], // earlier routes, newest first
+  hello: false, // whether the card that says what the site is has been seen
+  moreTip: false, // whether the hint at the advanced preferences has been shown
   started: false // true once the first questions have been answered or put aside
 };
 // Settings that belong to one particular set of stops; a new set starts without them.
@@ -3722,6 +3792,7 @@ try {
   for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === typeof DEFAULTS[k] && Array.isArray(saved[k]) === Array.isArray(DEFAULTS[k])) state[k] = saved[k];
   if (!store.get(STORE)) Object.assign(state, { lang: browserLang(), group: homeGroup() });
   else if (saved.started === undefined) state.started = true; // visitors from before the questions existed
+  if (store.get(STORE) && saved.hello === undefined) state.hello = true; // and from before the card, who know the site
   // Until now everyone began with an example from Los Angeles. Whoever never changed it did not choose it.
   const example = ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'];
   if (saved.lang && saved.rangeSet === undefined && state.origin === 'la' && !state.end && !state.planned && String(state.selected) === String(example)) {
@@ -3843,6 +3914,8 @@ function applyLanguage() {
   }).join('');
   $('flySelect').innerHTML = `<option value="">${esc(t('flyTo'))} (${Object.keys(CITY_MICRO).length})</option>` + options(p => CITY_MICRO[p.id]);
   $('langSelect').value = state.lang;
+  $('helloBtn').title = t('helloOpen');
+  renderHello();
 }
 
 // ===================================================================== toast
@@ -4251,7 +4324,7 @@ function useListed() {
 // Region, then state or country, then place; a search skips all three.
 const FAR_MILES = 600;
 const picker = { kind: 'start', group: 'NA', area: '', q: '', far: '' };
-const draft = { origin: '', end: '', via: '', loop: true, days: 4, radius: 300, detour: 150, result: null };
+const draft = { origin: '', end: '', via: '', loop: true, days: 4, radius: 300, detour: 150, result: null, tipped: false };
 const PICKS = {
   start: { title: 'originTitle', now: 'currentStart', keep: 'farKeep', value: () => state.origin, choose: id => chooseOrigin(id) },
   end: { title: 'endTitle', now: 'currentEnd', keep: 'farKeepEnd', none: 'endLoop', value: () => state.end, choose: id => chooseEnd(id) },
@@ -4385,7 +4458,7 @@ const PLAN_PREFS = ['idealHours', 'limitHours', 'mixPct', 'safetyWeight', 'trave
 // The first visit starts here with three questions; everything else waits behind the advanced button.
 function openPlan(change = {}) {
   Object.assign(draft, { origin: state.origin, end: state.end, loop: !state.end, via: '', days: Math.min(MOST_DAYS, state.tripDays || (plan.route.length > 1 ? plan.days.length : 5)), radius: state.radius, detour: state.detour, rangeSet: state.rangeSet, more: false,
-    prefs: Object.fromEntries(PLAN_PREFS.map(k => [k, state[k]])) }, change);
+    prefs: Object.fromEntries(PLAN_PREFS.map(k => [k, state[k]])), tipped: false }, change);
   renderPlan();
   $('planDialog').showModal();
   $('planTitle').focus();
@@ -4431,6 +4504,10 @@ function renderPlan() {
   $('planRadiusOut').textContent = rangeText(loop, value, origin);
 
   const mix = prefLabels(prefs);
+  // Once, when a first route shows: the hours at the wheel, hotels or an RV, and cities or parks are behind this button.
+  const tip = !!r && r.route.length > 1 && !state.moreTip && !draft.more;
+  $('planMoreTip').hidden = !tip;
+  if (tip) { $('planMoreTip').textContent = t('planMoreTip', { more: t('planMore') }); draft.tipped = true; }
   $('planMoreBtn').setAttribute('aria-expanded', draft.more);
   $('planMore').hidden = !draft.more;
   $('planMoreNow').textContent = t('planMoreNow', { h: hoursText(prefs.idealHours), mix, r: t(loop ? 'planWithin' : 'planOffLine', { d: d(value) }) });
@@ -6416,7 +6493,12 @@ on('planDialog', 'click', e => {
   if (e.target === e.currentTarget || e.target.closest('[data-close]')) return $('planDialog').close();
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.id === 'planMoreBtn') { draft.more = !draft.more; renderPlan(); }
+  if (b.id === 'planMoreBtn' || b.id === 'planMoreTip') {
+    draft.more = !draft.more;
+    state.moreTip ||= draft.tipped;
+    renderPlan();
+    if (b.id === 'planMoreTip') $('planMoreBtn').focus(); // the hint has gone
+  }
   else if (b.dataset.travel) { draft.prefs.travel = b.dataset.travel; renderPlan(); }
   else if (b.dataset.shape) { draft.loop = b.dataset.shape === 'loop'; renderPlan(); }
   else if (b.dataset.field) openPicker(b.dataset.field);
@@ -6434,7 +6516,7 @@ on('planMore', 'input', e => {
   if (key !== 'startDate') planLater();
 });
 on('planLang', 'change', e => { $('langSelect').value = e.target.value; $('langSelect').dispatchEvent(new Event('change')); renderPlan(); });
-on('planDialog', 'close', () => { clearTimeout(planTimer); planTimer = 0; state.started = true; save(); });
+on('planDialog', 'close', () => { clearTimeout(planTimer); planTimer = 0; state.started = true; state.moreTip ||= draft.tipped; save(); });
 // While a finger or the mouse holds a slider its number follows at once, and the plan waits until the hand rests:
 // a long trip takes a moment to plan. Letting go plans straight away, and so does every key press.
 let planTimer = 0, holding = false;
@@ -6625,14 +6707,47 @@ on('keyForm', 'submit', e => { e.preventDefault(); loadGoogle($('keyInput').valu
 on('engineDialog', 'click', e => { if (e.target === e.currentTarget || e.target.closest('[data-close]')) $('engineDialog').close(); });
 addEventListener('resize', () => { if (state.engine === 'leaflet') leafletEngine.map.invalidateSize(); });
 
+// ===================================================================== welcome card
+// What the site is and what it can do: once for a first visitor, and again from the question mark on the sign.
+// A shared trip opens without it, since whoever sent the link has said what it is; the card waits for the next visit.
+function renderHello() {
+  $('helloPrefs').textContent = t('helloPrefs', { more: t('planMore') });
+  $('helloFree').textContent = t('helloFree', { xp: t('xpButton') });
+  $('helloLook').textContent = t(state.started ? 'helloBack' : 'planLook');
+  $('helloLang').value = state.lang;
+}
+function openHello() {
+  renderHello();
+  $('helloDialog').showModal();
+  $('helloTitle').focus();
+}
+// Starting plans a trip. The first time, and whenever there is no start yet, it goes straight on to choosing one.
+function startFromHello() {
+  const first = !state.started;
+  $('helloDialog').close();
+  openPlan(first ? { first: true } : {});
+  if (!draft.origin) openPicker('planOrigin');
+}
+on('helloBtn', 'click', openHello);
+on('helloDialog', 'click', e => {
+  if (e.target === e.currentTarget || e.target.closest('[data-close]')) return $('helloDialog').close();
+  if (e.target.closest('#helloStart')) startFromHello();
+});
+on('helloLang', 'change', e => { $('langSelect').value = e.target.value; $('langSelect').dispatchEvent(new Event('change')); });
+// Put aside, it is not shown again and nor are the questions after it; starting leaves those to the plan.
+on('helloDialog', 'close', () => { state.hello = true; if (!$('planDialog').open) state.started = true; save(); });
+
 // ===================================================================== start
-$('langSelect').innerHTML = $('planLang').innerHTML = LANGS.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+$('langSelect').innerHTML = $('planLang').innerHTML = $('helloLang').innerHTML = LANGS.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
 applyLanguage();
 showTab('trip');
 leafletEngine.show(true);
 leafletEngine.setBase();
 tripChanged({ fit: true });
-if (!openShared() && !state.started) openPlan({ first: true });
+if (!openShared()) {
+  if (!state.hello) openHello();
+  else if (!state.started) openPlan({ first: true });
+}
 loadRates();
 document.fonts?.ready.then(() => engine().tidy());
 
