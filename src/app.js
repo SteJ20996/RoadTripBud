@@ -3009,6 +3009,11 @@ on('flySelect', 'change', e => { if (e.target.value) flyToCity(e.target.value); 
 on('overviewBtn', 'click', fitRoute);
 on('recentSelect', 'change', e => { if (e.target.value) reopenRoute(+e.target.value); });
 on('resetBtn', 'click', resetMap);
+// how wide a scrollbar is on this computer, so that the right margin can hold it; it changes with the zoom and with a mouse plugged in
+const probe = document.body.appendChild(document.createElement('div'));
+probe.className = 'probe';
+probe.append(document.createElement('i'));
+new ResizeObserver(() => document.documentElement.style.setProperty('--sb', `${probe.offsetWidth - probe.firstChild.offsetWidth}px`)).observe(probe.firstChild);
 // the card stops above the legend, however many lines that takes
 new ResizeObserver(([e]) => $('stage').style.setProperty('--foot', `${e.target.offsetHeight}px`)).observe($('legend').parentElement);
 // and starts below the buttons, which take two rows on a narrow map
