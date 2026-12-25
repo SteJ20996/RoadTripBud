@@ -1,0 +1,1536 @@
+{
+ "checked": "2026-12-24",
+ "note": "Food beyond the Asian places the original catalogue lists, for its 39 cities outside Asia: local dishes and the cuisines of the people who settled there. Chosen from tourism boards, food guides and newspapers, and open when checked. Chains, places inside the catalogue's red zones and places that have closed are left out. `note` is the checker's record and is not put on the page.",
+ "cities": {
+  "abq": [
+   {
+    "name": "🌶 Duran Central Pharmacy 藥局裡的新墨西哥餐館",
+    "cuisine": "new_mexican",
+    "kind": "restaurant",
+    "why": "1942年開業的藥局附設餐館，以紅綠辣椒醬、墨西哥粽與捲餅聞名。",
+    "lat": 35.0925,
+    "lon": -106.6671,
+    "url": "https://www.visitalbuquerque.org/abq365/blog/post/the-quest-for-green-chile-cheeseburgers/",
+    "title": "Green Chile Cheeseburgers on Route 66 | Visit Albuquerque",
+    "note": "On Route 66 (Central Ave NW) near Old Town; the pharmacy moved here in 1975 and its lunch counter began as a soda fountain. Visit Albuquerque featured it in May 2026 and in Nov 2025. Breakfast and lunch; it also does a green chile cheeseburger."
+   },
+   {
+    "name": "🍔 Frontier Restaurant 大學對街的老牌平價餐館",
+    "cuisine": "american",
+    "kind": "restaurant",
+    "why": "1971年起在新墨西哥大學對街，招牌肉桂甜麵包、綠辣椒漢堡與早餐捲餅。",
+    "lat": 35.0808,
+    "lon": -106.6192,
+    "url": "https://www.abqjournal.com/lifestyle/frontier-remains-one-of-the-most-reliable-dining-experiences-in-the-city/608665",
+    "title": "Frontier remains one of the most reliable dining experiences | Lifestyle | abqjournal.com",
+    "note": "Counter service on Route 66 across from UNM, 5am to midnight daily, no alcohol. The backing review is from Apr 2025; its own site (which refuses our fetch tool) shows the same hours and marks 55 years in 2026, and diners reviewed it through Aug 2026."
+   },
+   {
+    "name": "🧺 Sawmill Market 鋸木廠區美食大廳",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "老城北邊的大型美食廳，集合在地小吃攤、餐廳與酒吧，冬季有節慶活動。",
+    "lat": 35.1015,
+    "lon": -106.6674,
+    "url": "https://www.visitalbuquerque.org/listing/sawmill-market/9488/",
+    "title": "Sawmill Market",
+    "note": "Food hall at 1909 Bellamah Ave NW, opened 2020; stalls change (Little Europe opened inside in April 2026 per the Albuquerque Journal). Visit Albuquerque lists a Sawmill Winter Experience Dec 24-31 and a New Year's Eve party; check its site for hours."
+   }
+  ],
+  "anchorage": [
+   {
+    "name": "🥩 Club Paris 1957年老派牛排館",
+    "cuisine": "steak",
+    "kind": "restaurant",
+    "why": "1957年開業的市中心牛排館，牛排店內切割熟成，整磅烤牛肋排常賣完。",
+    "lat": 61.2178,
+    "lon": -149.8902,
+    "url": "https://www.chowhound.com/2097073/club-paris-prime-rib-anchorage/",
+    "title": "When In Anchorage, Locals Point Visitors To This 16-Ounce Prime Rib Spot",
+    "note": "417 W 5th Ave, under the neon sign. Own site (clubparisrestaurant.net; the old .com domain now points elsewhere): lunch Mon-Fri 11:30-2:30, dinner from 5pm weekdays and 4pm weekends. Known for a thick 4-inch filet; also halibut and king crab. Book ahead."
+   },
+   {
+    "name": "🍕 Moose's Tooth 自釀啤酒披薩館",
+    "cuisine": "pizza",
+    "kind": "restaurant",
+    "why": "1996年開業的披薩酒館，配自家Broken Tooth啤酒，不收訂位。",
+    "lat": 61.1905,
+    "lon": -149.8691,
+    "url": "https://www.moosestoothak.com/",
+    "title": "Moose's Tooth Pub & Pizzeria",
+    "note": "3300 Old Seward Hwy, midtown. Mon-Fri 10:30am-11pm, Sat-Sun 11am-11pm; no reservations, so expect a wait at peak times; to-go orders by phone. No holiday hours posted."
+   },
+   {
+    "name": "🍔 Lucky Wishbone 1955年平底鍋炸雞老店",
+    "cuisine": "american",
+    "kind": "restaurant",
+    "why": "建州前開業的家族老店，招牌平底鍋炸雞、手捏漢堡與奶昔，獲比爾德獎。",
+    "lat": 61.2178,
+    "lon": -149.8635,
+    "url": "https://luckywishbonealaska.com/",
+    "title": "Home - Lucky Wishbone | #1 Pan-Fried Chicken, Anchorage, AK",
+    "note": "1033 E 5th Ave, east edge of downtown. Opened 1955 by George and Peggy Brown; James Beard America's Classics award in 2025 (Anchorage Daily News, Feb 2025). Its site was updated Dec 2026 but shows no hours or holiday notice, so call ahead."
+   }
+  ],
+  "denver": [
+   {
+    "name": "🌮 El Taco de Mexico 科羅拉多綠辣椒醬名店",
+    "cuisine": "mexican",
+    "kind": "restaurant",
+    "why": "1985年起的家族小店，獲比爾德美國經典獎，捲餅淋滿綠辣椒醬吃。",
+    "lat": 39.7276,
+    "lon": -104.9983,
+    "url": "https://www.tastingtable.com/2122919/best-green-chile-denver-colorado/",
+    "title": "Denver's 6 Best Spots For Green Chile",
+    "note": "714 Santa Fe Dr in the Art District. Founded by Felipe Juarez and MaLuisa Zanabria; James Beard America's Classics award 2020. Get the green chile, with or without meat, smothered over a burrito. Backing article dated Mar 17, 2026."
+   },
+   {
+    "name": "🥩 Buckhorn Exchange 丹佛最老西部野味牛排館",
+    "cuisine": "steak",
+    "kind": "restaurant",
+    "why": "1893年開業，牆上滿是西部文物，招牌炸洛磯山蠔與野牛、麋鹿排。",
+    "lat": 39.7323,
+    "lon": -105.0051,
+    "url": "https://www.denver7.com/news/colorado-150/denvers-oldest-restaurant-is-still-serving-up-fan-favorite-dishes-as-part-of-colorados-150th-birthday",
+    "title": "Colorado 150: Denver's oldest restaurant is still serving up fan favorite dishes",
+    "note": "Rocky Mountain oysters are fried bull testicles. Bison and elk are on the menu per its own site (buckhorn.com); reservations recommended. The 'oldest restaurant' title is its own claim, which some dispute."
+   },
+   {
+    "name": "🍔 Sam's No. 3 1927年希臘移民老餐館",
+    "cuisine": "american",
+    "kind": "restaurant",
+    "why": "希臘移民創立的老餐館，大菜單從早餐到墨式捲餅，2026年獲選科州最佳簡餐店。",
+    "lat": 39.7462,
+    "lon": -104.9957,
+    "url": "https://www.denvergazette.com/2026/02/05/colorados-best-diner-started-in-1927-and-serves-close-to-8000-patrons-each-weekend/",
+    "title": "Colorado's 'best diner' started in 1927 and serves close to 8,000 patrons each weekend - Denver Gazette",
+    "note": "Downtown at 1500 Curtis St, across from the 1927 original site (a second branch is in Glendale). Business Insider named it Colorado's best diner in Feb 2026. Busy on weekends."
+   }
+  ],
+  "honolulu": [
+   {
+    "name": "🌺 Rainbow Drive-In 卡帕胡盧老牌盤餐店",
+    "cuisine": "hawaiian",
+    "kind": "restaurant",
+    "why": "1961年開業的老字號，盤餐配兩球白飯與通心粉沙拉，招牌綜合盤與辣肉醬飯。",
+    "lat": 21.2759,
+    "lon": -157.8146,
+    "url": "https://www.rainbowdrivein.com/",
+    "title": "Rainbow Drive-In | Plate Lunch in Honolulu & Aiea, Hawaii",
+    "note": "Original walk-up counter at 3308 Kanaina Ave, Kapahulu (second shop at Pearlridge). Marked its 65th year in Oct 2026; its site posts 2026 notices and holiday closures (closed Thanksgiving). Mix plate is BBQ beef, boneless chicken and mahi mahi; loco moco too."
+   },
+   {
+    "name": "🐟 Leonard's Bakery 葡式馬拉薩達甜甜圈",
+    "cuisine": "portuguese",
+    "kind": "restaurant",
+    "why": "1952年起的葡萄牙裔家族麵包店，現炸裹糖馬拉薩達，另有內餡泡芙款。",
+    "lat": 21.2849,
+    "lon": -157.8133,
+    "url": "https://www.hawaiimagazine.com/leonards-bakery-oahu-and-its-famous-malasadas/",
+    "title": "For the Family Behind Leonard’s Bakery, Making Malasadas is a Sweet Labor of Love - HAWAIʻI Magazine",
+    "note": "933 Kapahulu Ave, takeout only with no seating. Feb 2026 prices: original malasada $2, filled malasada puff $2.45; also pao doce sweet bread. Run by the founders' grandson; its Malasadamobile trucks serve other parts of Oahu."
+   },
+   {
+    "name": "🦞 Nico's Pier 38 魚貨拍賣場旁海鮮餐館",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "緊鄰檀香山魚貨拍賣場，以拍賣來的鮮魚入菜，另設魚舖。",
+    "lat": 21.3176,
+    "lon": -157.8775,
+    "url": "https://nicospier38.com/",
+    "title": "Nico’s Pier 38 | Auction-Fresh Seafood & Local Favorites",
+    "note": "Pier 38 on N Nimitz Hwy (Iwilei harbor). Mon-Sat 6:30am-9pm, Sun 10am-9pm; fish market Mon-Sat 6:30-5, Sun 10-4. Closed all day Dec 25, 2026, reopening Dec 26."
+   },
+   {
+    "name": "🌺 Helena's Hawaiian Food 卡利希傳統夏威夷菜",
+    "cuisine": "hawaiian",
+    "kind": "restaurant",
+    "why": "1946年創立的比爾德經典獎老店，招牌風乾牛小排與芋葉蒸肉laulau。",
+    "lat": 21.3309,
+    "lon": -157.8652,
+    "url": "https://www.helenashawaiianfood.com/",
+    "title": "Helena's Hawaiian Food | Serving great Hawaiian food since 1946!",
+    "note": "1240 N School St (Kalihi/Liliha), open Tue-Fri 10am-7:30pm only. Its last notice closed it Dec 20-Jan 5 for the holidays, so expect a similar winter break. Pipikaula is dried, fried short rib; laulau is pork steamed in taro and ti leaves. James Beard America's Classic 2000."
+   }
+  ],
+  "la": [
+   {
+    "name": "🌮 Boyle Heights 墨西哥塔可與海鮮",
+    "cuisine": "mexican",
+    "kind": "area",
+    "why": "東區墨裔老社區，Mariachi Plaza一帶吃手工玉米餅燉肉塔可與炸蝦塔可。",
+    "lat": 34.0475,
+    "lon": -118.2196,
+    "url": "https://www.discoverlosangeles.com/visit/must-sees-and-hidden-gems-of-boyle-heights-and-east-la",
+    "title": "Must Sees and Hidden Gems of Boyle Heights and East LA | Discover Los Angeles",
+    "note": "Pin is Mariachi Plaza (Guisados is on Cesar Chavez Ave nearby); the Mariscos Jalisco shrimp-taco truck is about 2.5 km south at 3040 E Olympic Blvd."
+   },
+   {
+    "name": "🍔 Philippe the Original 百年法式沾醬三明治老店",
+    "cuisine": "american",
+    "kind": "restaurant",
+    "why": "1908年創立，自稱法式沾醬三明治發明者，木屑地板長桌配辣芥末吃。",
+    "lat": 34.0597,
+    "lon": -118.2369,
+    "url": "https://www.philippes.com/",
+    "title": "French Dip Sandwiches - Philippe The Original - Los Angeles",
+    "note": "Open daily 6am-10pm per its site. The French dip origin is disputed: the City recognized rival Cole's, which closed in August 2025."
+   },
+   {
+    "name": "🥯 Langer's Delicatessen 19號煙燻牛肉三明治",
+    "cuisine": "jewish",
+    "kind": "restaurant",
+    "why": "1947年開業的猶太熟食店，19號是煙燻牛肉夾瑞士起司與涼拌捲心菜裸麥麵包。",
+    "lat": 34.0563,
+    "lon": -118.2768,
+    "url": "https://www.langersdeli.com/",
+    "title": "Langer's Delicatessen-Restaurant",
+    "note": "Usually Mon-Sat 8am-4pm, closed Sundays (third-party listings; the site's hours page did not load). Across from MacArthur Park; posted Hanukkah dinners on Nov 30, 2026."
+   },
+   {
+    "name": "🧆 Carousel 格倫代爾亞美尼亞黎巴嫩菜",
+    "cuisine": "middle_eastern",
+    "kind": "restaurant",
+    "why": "格倫代爾是西半球最大亞美尼亞社區，點Carousel Feast一次吃遍招牌菜。",
+    "lat": 34.1502,
+    "lon": -118.2548,
+    "url": "https://www.theinfatuation.com/los-angeles/guides/the-best-armenian-restaurants-in-los-angeles",
+    "title": "The 15 Best Armenian Restaurants In Los Angeles - Los Angeles - The Infatuation",
+    "note": "Glendale branch at 304 N Brand Blvd; the original is in East Hollywood. Guide dated Nov 6, 2026."
+   }
+  ],
+  "lv": [
+   {
+    "name": "🥩 Golden Steer Steakhouse 賭城最老牛排館",
+    "cuisine": "steak",
+    "kind": "restaurant",
+    "why": "1958年開業，鼠黨常客的紅皮包廂，桌邊凱撒沙拉與火焰香蕉甜點是招牌。",
+    "lat": 36.1439,
+    "lon": -115.1611,
+    "url": "https://goldensteer.com/pages/las-vegas",
+    "title": "The Golden Steer - Las Vegas",
+    "note": "Opens 4:30pm daily, last seating 9:45pm; closed Christmas Day and the day after (Dec 25-26). Its site calls it the city's oldest steakhouse. Opened a New York branch in 2025, but the Sahara Ave original is the classic."
+   },
+   {
+    "name": "🍔 Peppermill 大道霓虹復古餐館與壁爐酒廊",
+    "cuisine": "american",
+    "kind": "restaurant",
+    "why": "1972年開業的大道老餐館，超大份量早餐與霓虹燈下的壁爐酒廊最有名。",
+    "lat": 36.1337,
+    "lon": -115.1631,
+    "url": "https://www.peppermilllasvegas.com/",
+    "title": "Peppermill Las Vegas",
+    "note": "Site lists Mon-Wed 7am-2am and Thu-Sun 24 hours; third-party listings show shorter hours, so check before a late visit."
+   },
+   {
+    "name": "🍝 Piero's Italian Cuisine 老派義大利菜名店",
+    "cuisine": "italian",
+    "kind": "restaurant",
+    "why": "1982年開業的老派義式餐廳，招牌燉小牛膝osso buco，政商名流常客。",
+    "lat": 36.1322,
+    "lon": -115.1563,
+    "url": "https://www.pieroscuisine.com/",
+    "title": "Piero's – Legendary Italian Cuisine",
+    "note": "Dinner only (from 5pm). Osso buco is sometimes served as a special rather than on the printed menu, per Fodor's and Las Vegas Magazine."
+   }
+  ],
+  "phx": [
+   {
+    "name": "🌮 The Original Carolina's 手工麵粉餅墨西哥菜",
+    "cuisine": "mexican",
+    "kind": "restaurant",
+    "why": "1968年創立的老店，薄如紙的手工麵粉餅捲machaca牛肉乾早餐捲最有名。",
+    "lat": 33.4315,
+    "lon": -112.056,
+    "url": "https://www.theinfatuation.com/phoenix/reviews/the-original-carolinas-mexican-food",
+    "title": "The Original Carolina's Mexican Food - Review - South Phoenix - Phoenix - The Infatuation",
+    "note": "Founded 1968 on W Hilton Ave, at 12th St & Mohave since 1986; the family now also runs branches in North Phoenix, Mesa and Peoria, but this is the original. Review dated Sep 30, 2026."
+   },
+   {
+    "name": "🍕 Pizzeria Bianco 比爾德獎柴窯披薩",
+    "cuisine": "pizza",
+    "kind": "restaurant",
+    "why": "Chris Bianco首位以披薩獲比爾德最佳主廚獎，歷史磚房裡吃柴窯披薩。",
+    "lat": 33.4492,
+    "lon": -112.0657,
+    "url": "https://www.pizzeriabianco.com/pizzeria-bianco-heritage-square",
+    "title": "Pizzeria Bianco Heritage Square — Pizzeria Bianco",
+    "note": "Heritage Square original (since 1997). Mon-Sat 11am-9pm, closed Sundays; no reservations, no take-out. Closed Dec 24-25; New Year's Eve 11am-8pm."
+   },
+   {
+    "name": "🥩 Durant's 1950年老派牛排館",
+    "cuisine": "steak",
+    "kind": "restaurant",
+    "why": "1950年開業的中央大道老牛排館，2025年底換新東家整修後重開。",
+    "lat": 33.4772,
+    "lon": -112.0735,
+    "url": "https://www.durantsaz.com/",
+    "title": "Durant's Steakhouse | Legendary Fine Dining in Phoenix, AZ",
+    "note": "Closed Feb-Dec 2025 after the founding family sold it to the Mastro family; reopened Dec 17, 2025 with a refreshed room and updated menu. Dinner nightly, lunch Fridays."
+   },
+   {
+    "name": "🍖 Little Miss BBQ 德州中部式煙燻牛胸",
+    "cuisine": "bbq",
+    "kind": "restaurant",
+    "why": "2026年Yelp票選全美第一燒烤，秤重點德州中部式煙燻牛胸，常大排長龍。",
+    "lat": 33.4218,
+    "lon": -111.9877,
+    "url": "https://www.azfamily.com/2026/05/18/yelp-reviewers-name-arizona-barbecue-spot-no-1-us/",
+    "title": "Yelp reviewers name Arizona barbecue spot No. 1 in the U.S.",
+    "note": "Pin is the original on E University Dr; a second shop is in Sunnyslope. Lunch only (about 11am-4pm, Tue-Sat per guides) or until sold out; arrive early."
+   }
+  ],
+  "portland": [
+   {
+    "name": "🧺 Cartopia 霍桑大道餐車聚落",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "2008年起的老牌餐車廣場，多國小吃餐車聚集，是夜貓族的宵夜據點。",
+    "lat": 45.5125,
+    "lon": -122.6534,
+    "url": "https://portlandtribune.com/2025/02/04/portlands-food-cart-pods-explore-the-citys-best-street-eats-in-every-neighborhood/",
+    "title": "Portland’s food cart pods: Explore the city’s best street eats in every neighborhood | The Portland Tribune",
+    "note": "Pod at SE 12th Ave & Hawthorne Blvd, open late; individual carts change. The backing article is from Feb 2025; Travel Portland's pod guide (updated Oct 2026, but it refuses our fetch tool) still lists Cartopia."
+   },
+   {
+    "name": "🦞 Jake's Famous Crawfish 1892年海鮮老店",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "1892年創立的市中心海鮮老店，每日空運鮮魚與西北太平洋海產。",
+    "lat": 45.5225,
+    "lon": -122.6833,
+    "url": "https://www.jakesfamous.com/",
+    "title": "Jake's Famous Crawfish in Portland Since 1892",
+    "note": "401 SW 12th Ave at Stark St; owned by Landry's but a single historic room. Its site lists current holiday events and a January wine dinner; reservations online or by phone."
+   },
+   {
+    "name": "🍕 Apizza Scholls 美東風格薄脆大披薩",
+    "cuisine": "pizza",
+    "kind": "restaurant",
+    "why": "2005年開業、帶動波特蘭披薩熱潮的老店，大尺寸薄脆披薩常賣完。",
+    "lat": 45.5122,
+    "lon": -122.6131,
+    "url": "https://www.apizzascholls.com/",
+    "title": "Apizza Scholls Pizza",
+    "note": "4741 SE Hawthorne Blvd. Dinner and takeout daily 5-9pm (last seating 8:45), or until sold out, usually on Fridays and Saturdays; closed July 4, Thanksgiving and Christmas Day. Reservations through its site."
+   }
+  ],
+  "santafe": [
+   {
+    "name": "🌶 La Choza 鐵道區新墨西哥紅綠辣椒菜",
+    "cuisine": "new_mexican",
+    "kind": "restaurant",
+    "why": "The Shed姊妹店，1983年起在老牧場土坯屋賣紅綠辣椒醬料理。",
+    "lat": 35.6792,
+    "lon": -105.9528,
+    "url": "https://www.lachozasf.com/",
+    "title": "La Choza Restaurant | New Mexican Cuisine in Santa Fe, NM",
+    "note": "Off the Plaza near the Railyard, at 905 Alarid St. Mon-Sat 11-2:30 and 4:30-9, closed Sunday; no small-party reservations, join the online walk-in list. The site posts separate winter and holiday hours. Order 'Christmas' for both red and green chile."
+   },
+   {
+    "name": "🍔 Shake Foundation 新墨綠辣椒起司漢堡",
+    "cuisine": "american",
+    "kind": "restaurant",
+    "why": "櫃檯點餐的漢堡小店，招牌是夾傑克起司與綠辣椒的漢堡，另有奶昔。",
+    "lat": 35.6806,
+    "lon": -105.9468,
+    "url": "https://shakefoundation.com/",
+    "title": "Shake Foundation – Santa Fe, New Mexico",
+    "note": "631 Cerrillos Rd. Its site lists Mon-Thu 11-7, Fri-Sat 11-8, Sun 11-6 and gives no holiday closures, so check before Christmas Day. Mostly patio seating."
+   },
+   {
+    "name": "🌮 Sazón 墨西哥莫雷醬名店",
+    "cuisine": "mexican",
+    "kind": "restaurant",
+    "why": "2022年比爾德西南最佳主廚Olea的墨西哥菜，以多種莫雷醬聞名。",
+    "lat": 35.6853,
+    "lon": -105.9385,
+    "url": "https://sazonsantafe.com/",
+    "title": "Sazon | An adventure in flavors.",
+    "note": "Opened 2015 by Mexico City-born chef Fernando Olea, cooking in Santa Fe since 1991. Dinner Mon-Sat 5-8pm, closed Sunday; business casual, no children under 10, reservations advised. Two blocks from the Plaza on Shelby St; site updated Nov 2026."
+   }
+  ],
+  "sb": [
+   {
+    "name": "🌮 La Super-Rica Taqueria 茱莉亞柴爾德愛店",
+    "cuisine": "mexican",
+    "kind": "restaurant",
+    "why": "1980年開的家族塔可店，Julia Child生前愛店，烤豬肉與辣椒絲塔可。",
+    "lat": 34.4281,
+    "lon": -119.6871,
+    "url": "https://www.tastingtable.com/2178118/julia-child-favorite-la-super-rica-taqueria-santa-barbara-california/",
+    "title": "One Of Julia Child's All-Time Favorite Spots To Eat Was This Famed Taqueria In Santa Barbara",
+    "note": "Cash only, counter service, lines at mealtimes. Closed Wednesdays (some listings say Tuesdays too). Article dated May 25, 2026."
+   },
+   {
+    "name": "🍖 Barbareño 中央海岸料理聖塔瑪麗亞烤牛",
+    "cuisine": "bbq",
+    "kind": "restaurant",
+    "why": "主打聖塔芭芭拉中央海岸料理，招牌是聖塔瑪麗亞式三角牛排配在地小豆。",
+    "lat": 34.4181,
+    "lon": -119.7029,
+    "url": "https://www.barbareno.com/menu",
+    "title": "DINE IN MENU | Barbareño | Santa Barbara, CA",
+    "note": "Sit-down dinner, daily 5-9pm; its site lists Christmas Eve 2026 and NYE menus. Stands in for Santa Maria-style tri-tip because Cold Spring Tavern, the classic stop in the San Marcos Pass, closed abruptly in early Dec 2026."
+   }
+  ],
+  "sd": [
+   {
+    "name": "🌮 Old Town San Diego 老城墨西哥餐館區",
+    "cuisine": "mexican",
+    "kind": "area",
+    "why": "被視為加州發源地的歷史老城，以道地墨西哥菜聞名，老牌餐館與龍舌蘭酒吧林立。",
+    "lat": 32.7549,
+    "lon": -117.1975,
+    "url": "https://www.sandiego.org/beaches-neighborhoods/old-town",
+    "title": "Old Town San Diego | San Diego Tourism Authority",
+    "note": "Pin is Plaza de las Armas in Old Town State Historic Park; Old Town Mexican Cafe, Cafe Coyote and El Agave are on the streets around it. Touristy but the city's classic Mexican quarter."
+   },
+   {
+    "name": "🍝 Little Italy 小義大利餐館街",
+    "cuisine": "italian",
+    "kind": "area",
+    "why": "India街滿是南北義大利餐館，老店Filippi's，週六有農夫市集。",
+    "lat": 32.7231,
+    "lon": -117.1679,
+    "url": "https://www.sandiego.org/beaches-neighborhoods/downtown-san-diego/little-italy",
+    "title": "Little Italy San Diego Guide | Dining, Shops & Culture",
+    "note": "Pin is Piazza della Famiglia on W Date St. Mercato farmers market Saturdays 8am-2pm (some sources also list Wednesdays). Page dated Jun 17, 2026."
+   },
+   {
+    "name": "🦞 Point Loma Seafoods 漁港魚市與海鮮餐館",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "1963年起在漁港碼頭營業的魚市兼餐館，炸魚盤、巧達湯配港灣景色。",
+    "lat": 32.7232,
+    "lon": -117.2278,
+    "url": "https://www.sandiego.org/media/press-release/from-tide-to-table-experience-san-diegos-premier-sustainable-seafood",
+    "title": "From Tide to Table: Experience San Diego's Premier Sustainable Seafood Destinations",
+    "note": "At Driscoll's Wharf (2805 Emerson St), counter service with a retail fish market. San Diego Tourism Authority release dated Apr 16, 2026."
+   },
+   {
+    "name": "🍔 Hodad's 海灘老字號大漢堡",
+    "cuisine": "american",
+    "kind": "restaurant",
+    "why": "衝浪小鎮Ocean Beach的漢堡老店，招牌培根起司堡份量大，牆上貼滿車牌。",
+    "lat": 32.7471,
+    "lon": -117.2512,
+    "url": "https://hodadsoceanbeach.com/",
+    "title": "Best American Restaurant in San Diego | Hodad's Ocean Beach",
+    "note": "Open daily 11am-9pm; closed Christmas, Easter, Thanksgiving and Sept 30. Founding year is given as 1969 by the family but 1973 by Wikipedia. A second branch is downtown; pin is the Ocean Beach original."
+   }
+  ],
+  "seattle": [
+   {
+    "name": "🧺 Pike Place Market 派克市場海鮮與小吃",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "1907年開市的公有市場，魚攤、生蠔吧與各國小吃攤，邊逛邊吃最方便。",
+    "lat": 47.6094,
+    "lon": -122.3414,
+    "url": "https://www.pikeplacemarket.org/",
+    "title": "Pike Place Market",
+    "note": "Pin is the Public Market sign at Pike St & 1st Ave. The Market is closed Dec 25 and reopens Dec 26; some shops close early on last-minute shopping days."
+   },
+   {
+    "name": "🦞 Ray's Boathouse 海灣景觀海鮮老店",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "1973年開在Shilshole灣畔，看普吉特灣夕陽吃鮭魚、生蠔與巧達湯。",
+    "lat": 47.6734,
+    "lon": -122.4076,
+    "url": "https://www.rays.com/",
+    "title": "Seattle Seafood Restaurant & Bar in Ballard, WA | Ray's Boathouse",
+    "note": "Boathouse (1st floor) dinner 5-9pm; Cafe (2nd floor) 11:30am-9pm with fish and chips and chowder. Dec 24 11:30am-8pm, Dec 25 12:30-8pm; book ahead."
+   },
+   {
+    "name": "🍲 E Cherry St 衣索比亞餐館聚落",
+    "cuisine": "african",
+    "kind": "area",
+    "why": "Cherry街衣索比亞餐館成群，在Meskel等店吃英吉拉配燉菜與煎肉。",
+    "lat": 47.6079,
+    "lon": -122.2978,
+    "url": "https://www.seattlemet.com/eat-and-drink/dining-guides/black-owned-restaurants-seattle/",
+    "title": "A Guide to Seattle’s Black-Owned Restaurants - Seattle Met",
+    "note": "Pin is E Cherry St at 27th Ave: Meskel (2605), Cafe Selam (2715) and Agelgil (2800) are within a block or two. Seattle Met guide dated Feb 2, 2026."
+   }
+  ],
+  "sedona": [
+   {
+    "name": "🌮 Elote Cafe 墨西哥南部與內陸風味",
+    "cuisine": "mexican",
+    "kind": "restaurant",
+    "why": "主廚Smedstad做墨西哥南部與內陸菜，招牌是同名烤玉米elote。",
+    "lat": 34.872,
+    "lon": -111.7609,
+    "url": "https://elotecafe.com/contact-1",
+    "title": "Visit Elote — Elote",
+    "note": "Dinner Tue-Sat from 5pm; reservations required (taken up to 60 days ahead), no walk-ins. Closed Dec 24, Dec 25 and Jan 1. Moved from Hwy 179 to Uptown (350 Jordan Rd); older guides show the old address."
+   },
+   {
+    "name": "🥩 Cowboy Club 西部牛仔風野味牛排館",
+    "cuisine": "steak",
+    "kind": "restaurant",
+    "why": "1993年起的家族餐館，招牌炸仙人掌條、響尾蛇香腸與野牛肉串。",
+    "lat": 34.8738,
+    "lon": -111.7561,
+    "url": "https://www.cowboyclub.com/",
+    "title": "Must-Visit Steakhouse in Sedona | Cowboy Club",
+    "note": "Uptown on Hwy 89A. Open daily 11am-9pm, closed Christmas Day; reservations by phone only."
+   }
+  ],
+  "sf": [
+   {
+    "name": "🌮 Mission District 教會區墨西哥捲餅",
+    "cuisine": "mexican",
+    "kind": "area",
+    "why": "24街口一帶，吃La Taqueria等名店的大份量Mission式捲餅。",
+    "lat": 37.7523,
+    "lon": -122.4185,
+    "url": "https://www.sftravel.com/article/how-to-eat-your-way-through-san-franciscos-mission-district",
+    "title": "How to Eat Your Way Through San Francisco's Mission District | San Francisco Travel",
+    "note": "Pin is the 24th St Mission BART station. La Taqueria is cash only and closed Mon-Tue per Michelin listings."
+   },
+   {
+    "name": "🦞 Tadich Grill 1849年創立的海鮮老餐館",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "舊金山最老餐廳之一，招牌番茄海鮮湯cioppino與炭烤魚，白袍侍者老派服務。",
+    "lat": 37.7934,
+    "lon": -122.3995,
+    "url": "https://www.tadichgrillsf.com/",
+    "title": "Home - Tadich Grill",
+    "note": "Mon-Fri 11am-9pm, Sat 4-9pm, closed Sundays per its site. No 2026 coverage found for Swan Oyster Depot, so it was left out."
+   },
+   {
+    "name": "🍝 North Beach 小義大利咖啡館與老餐館",
+    "cuisine": "italian",
+    "kind": "area",
+    "why": "義裔老社區，華盛頓廣場周邊有拿坡里披薩與百年老店Original Joe's。",
+    "lat": 37.8009,
+    "lon": -122.4101,
+    "url": "https://www.sftravel.com/neighborhoods/north-beach",
+    "title": "North Beach | San Francisco Travel",
+    "note": "Pin is Washington Square Park."
+   },
+   {
+    "name": "🧺 Ferry Building Marketplace 渡輪大廈美食市集",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "碼頭美食市集，Hog Island生蠔吧與Acme酸種麵包，週二四六有農夫市集。",
+    "lat": 37.7956,
+    "lon": -122.3935,
+    "url": "https://www.sftravel.com/article/san-francisco-ferry-building-everything-to-know-before-you-go",
+    "title": "San Francisco Ferry Building: Everything to Know Before You Go | San Francisco Travel",
+    "note": "Shops roughly 10am-7pm weekdays, 9am-6pm Sat, 11am-5pm Sun; farmers market Tue, Thu, Sat mornings."
+   }
+  ],
+  "slc": [
+   {
+    "name": "🌮 Red Iguana 墨西哥莫雷醬名店",
+    "cuisine": "mexican",
+    "kind": "restaurant",
+    "why": "卡德納斯家族1985年開的墨西哥菜館，可一次試多種莫雷醬，常要排隊。",
+    "lat": 40.7719,
+    "lon": -111.9125,
+    "url": "https://www.rediguana.com/",
+    "title": "Red Iguana – Killer Mexican Food That's Worth The Wait",
+    "note": "Pin is the original at 736 W North Temple (Sun-Thu 11am-9pm, Fri-Sat to 10pm per its site). Red Iguana 2 at 866 W South Temple lies inside the Rio Grande red-zone box, so it is not pinned."
+   },
+   {
+    "name": "🍔 Ruth's Diner 峽谷電車車廂老餐館",
+    "cuisine": "american",
+    "kind": "restaurant",
+    "why": "1930年創業的猶他第二老餐廳，舊電車車廂裡吃超大比斯吉配果醬。",
+    "lat": 40.7617,
+    "lon": -111.7806,
+    "url": "https://www.visitsaltlake.com/blog/stories/post/where-to-eat-in-salt-lake-city-15-iconic-restaurants-that-define-the-city/",
+    "title": "Where to Eat in Salt Lake City: 15 Best Restaurants | Visit Salt Lake",
+    "note": "In Emigration Canyon, about 15 minutes east of downtown; expect a wait at weekend brunch. Visit Salt Lake list dated June 9, 2026."
+   },
+   {
+    "name": "🥯 Feldman's Deli 紐約風猶太熟食店",
+    "cuisine": "jewish",
+    "kind": "restaurant",
+    "why": "2026年獲米其林必比登，招牌半磅魯本三明治，燻牛肉自紐約進貨。",
+    "lat": 40.7129,
+    "lon": -111.8337,
+    "url": "https://www.sltrib.com/artsliving/food/2026/09/17/michelin-guide-feldmans-deli-utah/",
+    "title": "Michelin Guide: Feldman's Deli in Utah is booming after Bib Gourmand",
+    "note": "Bib Gourmand since Aug 2026 and busy since; it closed for a weekend in Oct 2026 after selling out when its New York meat delivery ran late. Check its social media before going."
+   }
+  ],
+  "nyc": [
+   {
+    "name": "🥯 Katz's Delicatessen 煙燻牛肉三明治老店",
+    "cuisine": "jewish",
+    "kind": "restaurant",
+    "why": "1888年創立的猶太熟食店，招牌是手切煙燻牛肉三明治。",
+    "lat": 40.7223,
+    "lon": -73.9874,
+    "url": "https://katzsdelicatessen.com/location",
+    "title": "Hours and Location for Katz's Delicatessen - NYC's oldest deli",
+    "note": "Site lists 8am-11pm daily, but a banner also says open 24 hours on weekends; Christmas Eve closes 10:30pm. Expect a line at peak times."
+   },
+   {
+    "name": "🍕 John's of Bleecker Street 燒煤磚窯紐約披薩老店",
+    "cuisine": "pizza",
+    "kind": "restaurant",
+    "why": "1929年起用燒煤磚窯烤紐約薄脆披薩，只賣整張不賣單片。",
+    "lat": 40.7316,
+    "lon": -74.0033,
+    "url": "https://johnsofbleecker.com/",
+    "title": "Best Pizza in Greenwich Village | John's of Bleecker St.",
+    "note": "Whole pies only, no slices. Closed Christmas Day, Christmas Eve 11:30am-4pm. The site also says it was founded 'at the turn of the 20th century' on Sullivan Street."
+   },
+   {
+    "name": "🍝 Arthur Avenue 布朗克斯真正的小義大利",
+    "cuisine": "italian",
+    "kind": "area",
+    "why": "義大利移民老街，紅醬餐館、現做莫札瑞拉起司與卡諾里捲。",
+    "lat": 40.8543,
+    "lon": -73.8885,
+    "url": "https://www.nyctourism.com/articles/must-see-belmont-arthur-avenue/",
+    "title": "Guide to Arthur Avenue in The Bronx",
+    "note": "NYC Tourism article is from 2015 (updated 2019), but the street is long established. Pin is the Arthur Avenue Retail Market (open since 1940). Close to the Bronx Zoo."
+   },
+   {
+    "name": "🥙 Astoria Ditmars Boulevard 希臘小館聚集街",
+    "cuisine": "greek",
+    "kind": "area",
+    "why": "1960年代希臘移民聚居地，迪特馬斯大道一帶吃希臘海鮮與烤肉。",
+    "lat": 40.7747,
+    "lon": -73.91,
+    "url": "https://www.nyctourism.com/itineraries/12-places-to-visit-in-astoria-right-now/",
+    "title": "What’s Open in Astoria, Queens – Outdoor Dining, Shops, Things to Do",
+    "note": "NYC Tourism page updated Sept 2026; it names Taverna Kyclades (36-01 Ditmars Blvd) and the Greek grocery Titan Foods. Next to Astoria-Ditmars Blvd station (N/W)."
+   }
+  ],
+  "chicago": [
+   {
+    "name": "🍕 Pequod's Pizza 焦糖起司邊芝加哥深盤披薩",
+    "cuisine": "pizza",
+    "kind": "restaurant",
+    "why": "芝加哥深盤披薩名店，起司在鍋邊烤成焦香的焦糖脆邊。",
+    "lat": 41.922,
+    "lon": -87.6643,
+    "url": "https://pequodspizza.com/",
+    "title": "Best Deep Dish Pizza in Chicago (#1 by Yelp) | Reserve a Table",
+    "note": "Lincoln Park branch (2207 N Clybourn Ave) is open late, 11am-2am Mon-Sat; the original is in suburban Morton Grove. The site gives both 1970 and 1971 as the founding year."
+   },
+   {
+    "name": "🍔 Superdawg Drive-In 1948年汽車餐廳熱狗老店",
+    "cuisine": "american",
+    "kind": "restaurant",
+    "why": "1948年開業的家族汽車餐廳，招牌是盒裝芝加哥式全牛肉熱狗。",
+    "lat": 41.9968,
+    "lon": -87.787,
+    "url": "https://www.superdawg.com/",
+    "title": "Superdawg® Drive-In - Hiya! Thanks for stopping®!",
+    "note": "Original Milwaukee Ave drive-in, food brought to your car; open 11am-1am (2am Fri-Sat). A second branch is in suburban Wheeling."
+   },
+   {
+    "name": "🌮 Pilsen 18th Street 皮爾森墨西哥社區",
+    "cuisine": "mexican",
+    "kind": "area",
+    "why": "墨西哥裔社區，十八街一帶有慢燉豬肉塔可、墨西哥麵包店與壁畫。",
+    "lat": 41.857,
+    "lon": -87.6619,
+    "url": "https://www.choosechicago.com/neighborhoods/pilsen/",
+    "title": "Pilsen | Chicago Neighborhoods | Choose Chicago",
+    "note": "Choose Chicago names Carnitas Uruapan for slow-cooked carnitas and 5 Rabanitos for Mexican staples."
+   },
+   {
+    "name": "🥙 Greektown 霍斯特德街希臘城",
+    "cuisine": "greek",
+    "kind": "area",
+    "why": "火焰起司薩加納基的發源地，霍斯特德街上有多家希臘老餐館。",
+    "lat": 41.8784,
+    "lon": -87.6476,
+    "url": "https://www.choosechicago.com/articles/restaurants-in-chicagos-west-loop/",
+    "title": "Chicago West Loop Restaurants | Where to Eat & More",
+    "note": "Choose Chicago (2026) calls Greektown the birthplace of saganaki and names Greek Islands, Zeus, Athena and 9 Muses on Halsted St."
+   }
+  ],
+  "miami": [
+   {
+    "name": "🦞 Joe's Stone Crab 1913年石蟹鉗老店",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "1913年開業的邁阿密海灘老店，冬季產季吃招牌石蟹鉗。",
+    "lat": 25.7684,
+    "lon": -80.1352,
+    "url": "https://www.joesstonecrab.com/location/joes-stone-crab/",
+    "title": "Hours & Location | Joe's Stone Crab in Miami Beach, FL",
+    "note": "Stone crab season runs Oct 15 to May 1, so December is in season; in recent years the restaurant has also stayed open in summer on a reduced schedule. Lunch Wed-Sun, dinner nightly."
+   },
+   {
+    "name": "🥥 Little Haiti 小海地海地家常菜",
+    "cuisine": "caribbean",
+    "kind": "area",
+    "why": "海地移民社區，吃炸豬肉塊配辣醃菜、燉牛尾與海地蔬菜燉菜。",
+    "lat": 25.8304,
+    "lon": -80.1928,
+    "url": "https://www.miamiandbeaches.com/restaurants/where-to-dine-in-little-haiti",
+    "title": "Where to Eat in Little Haiti | Miami & Miami Beach",
+    "note": "Tourism guide (Sept 2026) names Chef Creole and TeeZee Tasty Cuisine for griot and legim. Pin on NE 2nd Ave is about 200 m east of the Overtown/Liberty City red-zone box, and Chef Creole's NW 54th St branch is inside it; go by day."
+   },
+   {
+    "name": "🫓 Sweetwater 小馬拿瓜尼加拉瓜小吃",
+    "cuisine": "latin",
+    "kind": "area",
+    "why": "人稱小馬拿瓜，西弗拉格勒街吃尼加拉瓜炸起司、烤肉與手工玉米餅。",
+    "lat": 25.7681,
+    "lon": -80.3651,
+    "url": "https://www.theinfatuation.com/miami/guides/best-restaurants-sweetwater",
+    "title": "The Best Restaurants In Sweetwater - Miami - The Infatuation",
+    "note": "Infatuation (Sept 2026) calls Sweetwater Miami's best neighborhood for Nicaraguan food. Pin is the Centro Comercial Managua plaza, 10404 W Flagler St (Fritanga La Chavala, Carne Asada Tortilleria Nica, Raspados Loly's)."
+   }
+  ],
+  "dc": [
+   {
+    "name": "🍔 Ben's Chili Bowl U街半燻腸辣醬老店",
+    "cuisine": "american",
+    "kind": "restaurant",
+    "why": "1958年開業的U街地標，招牌是華府半燻香腸淋辣肉醬。",
+    "lat": 38.9172,
+    "lon": -77.0288,
+    "url": "https://benschilibowl.com/locations",
+    "title": "Locations | Visit Today – Find Your Location — Ben's Chili Bowl",
+    "note": "Original U Street shop (1213 U St NW) open 11am-11pm, to 4am Fri-Sat. Other Ben's outlets exist; this is the 1958 original."
+   },
+   {
+    "name": "🍲 Little Ethiopia 第九街小衣索比亞",
+    "cuisine": "african",
+    "kind": "area",
+    "why": "全美最大衣索比亞社群之一，第九街與U街吃英傑拉酸餅配燉菜。",
+    "lat": 38.9163,
+    "lon": -77.0238,
+    "url": "https://washington.org/visit-dc/explore-ethiopian-culture-washington-dc",
+    "title": "Explore Ethiopian Culture in Washington, DC | Washington DC",
+    "note": "DC Council honored the 9th Street NW corridor as Little Ethiopia in 2020; the tourism page also lists Ethiopian places on U Street (Ghion, Habesha Market) and in Adams Morgan. About 450 m from Ben's Chili Bowl."
+   },
+   {
+    "name": "🦞 Maine Avenue Fish Market 1805年露天魚市",
+    "cuisine": "seafood",
+    "kind": "market",
+    "why": "全美最老仍營業的露天魚市，買現蒸藍蟹、生蠔與鮮魚。",
+    "lat": 38.881,
+    "lon": -77.0283,
+    "url": "https://www.wharfdc.com/fish-market/",
+    "title": "Municipal Fish Market | The Wharf DC",
+    "note": "Now officially the Municipal Fish Market at The Wharf (1100 Maine Ave SW); vendors include Jessie Taylor Seafood."
+   },
+   {
+    "name": "🧺 Eastern Market 國會山紅磚公有市場",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "1873年起營業的公有市場，室內攤商賣熟食海鮮，週末有戶外市集。",
+    "lat": 38.8866,
+    "lon": -76.9965,
+    "url": "https://easternmarket-dc.org/",
+    "title": "Home | Eastern Market DC",
+    "note": "Indoor market Tue-Sat 8am-6pm, Sun 8am-5pm, closed Mondays; outdoor market Sat-Sun 9am-4pm. Check holiday hours in late December."
+   }
+  ],
+  "boston": [
+   {
+    "name": "🦞 Union Oyster House 1826年全美最老餐廳",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "1826年開業、全美最老仍營業餐廳，生蠔吧吃生蠔與蛤蜊巧達湯。",
+    "lat": 42.3613,
+    "lon": -71.057,
+    "url": "https://www.boston.com/food/restaurants/2026/07/03/union-oyster-house-americas-oldest-restaurant/",
+    "title": "Union Oyster House: Inside Boston's 200-year-old restaurant",
+    "note": "The Boston Globe reported that its sale to the Fertitta family (Landry's) closed in Oct 2026. Its own site lists Christmas Day closed. On the Freedom Trail by Faneuil Hall."
+   },
+   {
+    "name": "🍝 North End 北角小義大利",
+    "cuisine": "italian",
+    "kind": "area",
+    "why": "波士頓的小義大利，漢諾威街一帶上百家義式餐館與糕餅店。",
+    "lat": 42.3633,
+    "lon": -71.0548,
+    "url": "https://www.meetboston.com/explore/neighborhoods/north-end/",
+    "title": "North End | Boston Neighborhoods | Restaurants, Hotels",
+    "note": "Meet Boston counts over 100 restaurants; Cantina Italiana (1931) is the oldest. Pin on Hanover St, about 300 m from Union Oyster House."
+   },
+   {
+    "name": "🍕 Santarpio's Pizza 東波士頓老字號披薩店",
+    "cuisine": "pizza",
+    "kind": "restaurant",
+    "why": "東波士頓家族老店，薄脆披薩配燒烤羊肉串，離羅根機場很近。",
+    "lat": 42.3727,
+    "lon": -71.0353,
+    "url": "https://santarpiospizza.com/",
+    "title": "Santarpio's Pizza",
+    "note": "East Boston original open daily 11:30am-10pm; branches in Peabody and at Logan Airport. Began as a bakery in 1903, pizza from the 1930s. Older guides say cash only."
+   },
+   {
+    "name": "🍔 Mr. Bartley's Burger Cottage 哈佛廣場漢堡老店",
+    "cuisine": "american",
+    "kind": "restaurant",
+    "why": "1960年起的哈佛廣場漢堡店，厚實漢堡配奶昔與萊姆氣泡飲。",
+    "lat": 42.3725,
+    "lon": -71.1162,
+    "url": "https://cambridgeusa.org/listings/mr-bartleys-burger-cottage/",
+    "title": "Mr. Bartley's Burger Cottage - Cambridge Office for Tourism",
+    "note": "Own site blocks automated access. The Cambridge tourism listing (2026) says over 50 years, and a Boston University guide updated Oct 2026 calls it 'a Harvard Square institution since 1960'."
+   }
+  ],
+  "neworleans": [
+   {
+    "name": "🦐 Commander's Palace 花園區克里奧爾名店",
+    "cuisine": "cajun",
+    "kind": "restaurant",
+    "why": "花園區維多利亞式老宅裡的高級克里奧爾料理名店。",
+    "lat": 29.9288,
+    "lon": -90.0842,
+    "url": "https://www.commanderspalace.com/",
+    "title": "Commander's Palace",
+    "note": "Has a dress code; book ahead. Its Réveillon holiday menu ran through Dec 23. About 1 km south of the Central City red-zone box."
+   },
+   {
+    "name": "🦐 Parkway Bakery & Tavern 百年窮小子三明治",
+    "cuisine": "cajun",
+    "kind": "restaurant",
+    "why": "1911年開業的中城老店，招牌炸蝦與烤牛肉窮小子三明治。",
+    "lat": 29.9733,
+    "lon": -90.0906,
+    "url": "https://www.parkwaypoorboys.com/",
+    "title": "Poorboy Sandwich Shop, New Orleans, LA | Parkway Bakery and Tavern",
+    "note": "Open 10am-6pm, closed Mon-Tue. By Bayou St. John in Mid-City."
+   },
+   {
+    "name": "🍗 Dooky Chase's Restaurant 克里奧爾靈魂料理老店",
+    "cuisine": "southern",
+    "kind": "restaurant",
+    "why": "1941年起的家族老店，已故名廚莉亞·蔡斯的炸雞與秋葵濃湯。",
+    "lat": 29.9681,
+    "lon": -90.0785,
+    "url": "https://www.dookychaserestaurants.com/",
+    "title": "Dooky Chase—Nationwide Shipping | Dooky Chase's Restaurant Since 1941 | New Orleans",
+    "note": "Lunch Tue-Fri 11am-3pm, dinner Fri-Sat only. A civil-rights-era landmark near Tremé; it calls its food Creole, filed here as soul food."
+   },
+   {
+    "name": "🥐 Café du Monde 1862年法式甜甜圈老攤",
+    "cuisine": "french",
+    "kind": "restaurant",
+    "why": "1862年起的法國市場咖啡攤，糖粉貝涅餅配菊苣咖啡歐蕾。",
+    "lat": 29.9576,
+    "lon": -90.0619,
+    "url": "https://shop.cafedumonde.com/locations/",
+    "title": "Find a Location • Cafe Du Monde New Orleans",
+    "note": "Original stand at 800 Decatur St, 7am-11pm (midnight Fri-Sat). The company has other stands around town; this is the original. Near the existing French Quarter entry."
+   }
+  ],
+  "vancouver": [
+   {
+    "name": "🧺 Granville Island Public Market 格蘭維爾島公眾市場",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "福溪畔的室內市場，海鮮、燻鮭魚、麵包與熟食攤一次逛完。",
+    "lat": 49.2722,
+    "lon": -123.1351,
+    "url": "https://granvilleisland.com/public-market",
+    "title": "Explore the Public Market - Granville Island - Vancouver, BC",
+    "note": "Open daily 9am-6pm; closed Dec 25-26 and Jan 1, and on Mondays in January for maintenance."
+   },
+   {
+    "name": "🍝 Commercial Drive 商業大道小義大利",
+    "cuisine": "italian",
+    "kind": "area",
+    "why": "官方認定的小義大利，八個街區有義式咖啡館、麵包店與熟食店。",
+    "lat": 49.2696,
+    "lon": -123.0696,
+    "url": "https://www.destinationvancouver.com/neighbourhoods/commercial-drive",
+    "title": "Commerical Drive in Vancouver | Destination Vancouver",
+    "note": "Classic stop: Caffè Calabria. Italian Day street festival is in June. Pin at the Little Italy blocks near 1st Ave."
+   },
+   {
+    "name": "🦞 Joe Fortes Seafood & Chop House 生蠔吧海鮮老館",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "1985年開業的市中心海鮮館，馬蹄形生蠔吧吃卑詩省生蠔。",
+    "lat": 49.2849,
+    "lon": -123.1246,
+    "url": "https://www.joefortes.ca/about-us/",
+    "title": "About Us | Joe Fortes Restaurant Joe Fortes",
+    "note": "Site says open 11am-11pm daily (footer still dated 2015) and posted a May 2026 menu, so it is operating. Founded 1985 per press."
+   }
+  ],
+  "calgary": [
+   {
+    "name": "🥩 Caesar's Steak House 1972年亞伯達牛排館",
+    "cuisine": "steak",
+    "kind": "restaurant",
+    "why": "1972年起的市中心老牌牛排館，現切亞伯達牛排與復古裝潢。",
+    "lat": 51.05,
+    "lon": -114.0724,
+    "url": "https://www.visitcalgary.com/plan-and-stay/itineraries-and-travel-inspiration/best-steakhouses-in-calgary",
+    "title": "Best Steakhouses in Calgary | Tourism Calgary",
+    "note": "Downtown original at 512 4 Ave SW; a second location is in Willow Park. Avenue Calgary's 2026 readers' poll named it a runner-up."
+   },
+   {
+    "name": "🍔 Peters' Drive-In 得來速漢堡奶昔老店",
+    "cuisine": "american",
+    "kind": "restaurant",
+    "why": "1960年代開業的得來速老店，漢堡配可混搭口味的濃厚奶昔。",
+    "lat": 51.0666,
+    "lon": -114.0582,
+    "url": "https://www.petersdrivein.com/",
+    "title": "Peters' Drive-In : Website by RAMP InterActive",
+    "note": "Open 10am-midnight daily; closed Dec 25-26 and Jan 1, closes 4pm Dec 24 and 31. Most sources say opened 1964 (Avenue Calgary says 1962). Newer branches in Edmonton and Red Deer."
+   },
+   {
+    "name": "🧺 Calgary Farmers' Market 卡加利農夫市集",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "室內常設農夫市集，亞伯達在地肉品、烘焙與熟食攤。",
+    "lat": 50.9851,
+    "lon": -114.0516,
+    "url": "https://calgaryfarmersmarket.ca/",
+    "title": "Welcome to the Calgary Farmers' Market Website",
+    "note": "South market (510 77 Ave SE) open Thu-Sun 9am-5pm; both the South and West locations close Dec 24-Jan 1."
+   }
+  ],
+  "toronto": [
+   {
+    "name": "🧺 St. Lawrence Market 聖勞倫斯市場",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "1803年起的公有市場，南館可吃多倫多名物豬背培根三明治。",
+    "lat": 43.6487,
+    "lon": -79.3716,
+    "url": "https://www.stlawrencemarket.com/",
+    "title": "St. Lawrence Market : Home",
+    "note": "South Market Tue-Fri 9am-7pm, Sat 7am-5pm, Sun 10am-5pm, closed Mon. The peameal bacon sandwich is at Carousel Bakery (new owners since 2025, same recipe). Pin is about 150 m south of the Moss Park red-zone box."
+   },
+   {
+    "name": "🥙 Danforth Greektown 丹福斯希臘城",
+    "cuisine": "greek",
+    "kind": "area",
+    "why": "北美大型希臘社區之一，丹福斯大道有1970年代起的希臘老館。",
+    "lat": 43.6786,
+    "lon": -79.348,
+    "url": "https://streetsoftoronto.com/uncategorized/danforth-greek-institutions/",
+    "title": "The ultimate guide to eating your way through the Danforth’s best Greek institutions",
+    "note": "Streets of Toronto (Aug 2026) names Pantheon and Athens (both 1977), Soulas (1978), Messini and Mezes. Main stretch between Chester and Pape stations."
+   },
+   {
+    "name": "🐟 Little Portugal 多倫多葡萄牙社區",
+    "cuisine": "portuguese",
+    "kind": "area",
+    "why": "登打士西街的葡萄牙社區，葡式蛋塔麵包店與炭烤辣雞餐館。",
+    "lat": 43.6501,
+    "lon": -79.4336,
+    "url": "https://streetsoftoronto.com/city/how-to-experience-fifa-world-cup-2026-in-torontos-little-portugal/",
+    "title": "How to experience FIFA World Cup 2026 in Toronto’s Little Portugal - Streets Of Toronto",
+    "note": "Streets of Toronto (June 2026) names Nova Era and Caldense bakeries for pastéis de nata and Bairrada Churrasqueira (1560 Dundas St W) for piri-piri chicken."
+   }
+  ],
+  "montreal": [
+   {
+    "name": "🥯 Fairmount Bagel 百年傳承手工柴燒貝果",
+    "cuisine": "jewish",
+    "kind": "restaurant",
+    "why": "傳承1919年蒙特婁第一家貝果店，手工搓製、柴燒窯烤。",
+    "lat": 45.5229,
+    "lon": -73.5952,
+    "url": "https://fairmountbagel.com/",
+    "title": "Fairmount Bagel | Montreal Bakery | Hand made bagels",
+    "note": "Takeout only. Open 24/7 per listings and 2026 reviews (its site gives no hours). St-Viateur Bagel, the other classic, is a few blocks away but now has several branches."
+   },
+   {
+    "name": "🧺 Marché Jean-Talon 尚塔隆市場",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "1933年啟用的小義大利公有市場，魁北克農產、起司與熟食攤。",
+    "lat": 45.5359,
+    "lon": -73.6151,
+    "url": "https://www.marchespublics-mtl.com/en/markets/jean-talon-market",
+    "title": "Jean-Talon Market | Marchés publics de Montréal",
+    "note": "Mon-Sat 8am-6pm, Sun 8am-5pm; hours can change around Christmas and New Year."
+   },
+   {
+    "name": "🍔 La Banquise 24小時肉汁起司薯條",
+    "cuisine": "american",
+    "kind": "restaurant",
+    "why": "1968年開業的24小時老店，至少三十種口味的魁北克肉汁起司薯條。",
+    "lat": 45.5253,
+    "lon": -73.5748,
+    "url": "https://labanquise.com/",
+    "title": "Poutine La Banquise",
+    "note": "No Québécois code in the list, so this poutine diner is filed as american. Open 24 hours; its site says no less than 30 types of poutine. Ownership changed in Nov 2023."
+   },
+   {
+    "name": "🐟 Ferreira Café 市中心葡萄牙海鮮餐廳",
+    "cuisine": "portuguese",
+    "kind": "restaurant",
+    "why": "米其林指南收錄的葡萄牙館，烤沙丁魚、海鮮飯與葡萄牙酒。",
+    "lat": 45.5004,
+    "lon": -73.5741,
+    "url": "https://guide.michelin.com/en/quebec/montreal_2433514/restaurant/ferreira-cafe",
+    "title": "Ferreira Café – Montréal - a MICHELIN Guide Restaurant",
+    "note": "Michelin lists lunch Mon-Fri, dinner Mon-Sat, closed Sunday. Run by the same family since 1996."
+   }
+  ],
+  "cdmx": [
+   {
+    "name": "🌮 Café de Tacuba 1912年傳統墨西哥菜館",
+    "cuisine": "mexican",
+    "kind": "restaurant",
+    "why": "1912年開業的歷史中心老餐廳，招牌塔庫巴綠醬焗烤捲餅與墨雷雞。",
+    "lat": 19.4357,
+    "lon": -99.1376,
+    "url": "https://cafedetacuba.mx/",
+    "title": "'Restaurante Café de Tacuba' – Restaurante de auténtica comida mexicana",
+    "note": "Open daily 8am-10:30pm per its site (the CDMX tourism page says 8am-11pm). The old domain cafedetacuba.info is now an unrelated spam site; use the .mx one."
+   },
+   {
+    "name": "🧺 Mercado de Coyoacán 科約阿坎傳統市場",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "科約阿坎老城區的傳統市場，招牌是海鮮等各式配料的托斯塔達脆餅。",
+    "lat": 19.3528,
+    "lon": -99.1615,
+    "url": "https://mexicocity.cdmx.gob.mx/venues/coyoacan-market/?lang=en",
+    "title": "Coyoacán Market – Mexico City",
+    "note": "Best-known stall is Tostadas Coyoacán. Market open about 8am-7pm daily (Mexico News Daily, 2019). A few blocks from the Frida Kahlo Museum."
+   },
+   {
+    "name": "🦞 Contramar 羅馬區海鮮名店",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "1998年開業的海鮮名店，招牌鮪魚脆餅與紅綠雙醬烤全魚。",
+    "lat": 19.4196,
+    "lon": -99.1672,
+    "url": "https://guide.michelin.com/us/en/ciudad-de-mexico/cuauhtemoc_1995126/restaurant/contramar",
+    "title": "Contramar – Cuauhtémoc - a MICHELIN Guide Restaurant",
+    "note": "Lunch-to-early-evening only: noon-8pm weekdays, 11am-8pm weekends; book ahead. In Roma Norte, near the existing taco entry."
+   }
+  ],
+  "cancun": [
+   {
+    "name": "🦞 La Habichuela 1977年瑪雅庭園海鮮館",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "1977年開業的瑪雅風庭園餐廳，加勒比海鮮與猶加敦料理。",
+    "lat": 21.1621,
+    "lon": -86.8281,
+    "url": "https://www.lahabichuela.com/",
+    "title": "▷ La Habichuela / El Restaurante más Icónico de Cancún desde 1977",
+    "note": "Site says open daily 12:30-23:00 (its English footer says noon-midnight). Known for the cocobichuela seafood curry; Kayak suggests its Yucatecan dishes such as cochinita pibil. Beside Parque de las Palapas."
+   }
+  ],
+  "paris": [
+   {
+    "name": "🥐 Bouillon Chartier 1896年平價法式大眾食堂",
+    "cuisine": "french",
+    "kind": "restaurant",
+    "why": "吃蝸牛、美乃滋水煮蛋與胡椒牛排薯條，1896年開業的平價老食堂。",
+    "lat": 48.8719,
+    "lon": 2.343,
+    "url": "https://fr.gaultmillau.com/en/restaurants/le-bouillon-chartier",
+    "title": "Restaurant Le Bouillon Chartier | Gault&Millau",
+    "note": "Founded 1896, listed Belle Epoque dining room. No reservations, so expect a queue. Paris Region tourism board gives daily 11:30-midnight; the Gault&Millau 2026 page shows lunch hours only."
+   },
+   {
+    "name": "🥐 Du Pain et des Idées 聖馬丁運河旁老派麵包坊",
+    "cuisine": "french",
+    "kind": "restaurant",
+    "why": "招牌朋友麵包與開心果巧克力蝸牛捲，店址自1875年起就是麵包店。",
+    "lat": 48.8712,
+    "lon": 2.3629,
+    "url": "https://dupainetdesidees.com/en/boulangerie",
+    "title": "Du Pain et Des Idées - La Boulangerie - Paris 10th",
+    "note": "Open Monday-Friday 7:00-19:30 only; closed weekends (official site)."
+   },
+   {
+    "name": "🥯 Rue des Rosiers 瑪黑區猶太老街",
+    "cuisine": "jewish",
+    "kind": "area",
+    "why": "排隊吃 L'As du Fallafel 炸豆丸皮塔餅，再買猶太糕點。",
+    "lat": 48.8572,
+    "lon": 2.3594,
+    "url": "https://www.timeout.fr/paris/restaurants/las-du-fallafel",
+    "title": "L'As du Fallafel | Restaurants à Le Marais, Paris",
+    "note": "Source is Time Out's 2019 review of L'As du Fallafel (34 rue des Rosiers, since 1979), the street's best-known stop. L'As closes Friday evening and Saturday; queues of 10-30 min."
+   },
+   {
+    "name": "🧺 Marché d'Aligre 阿里格市集與博沃室內市場",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "室內博沃市場加露天菜攤，買乳酪、熟食與當季蔬果的在地市集。",
+    "lat": 48.849,
+    "lon": 2.3778,
+    "url": "https://www.paris.fr/lieux/marche-couvert-beauvau-5480",
+    "title": "Marché couvert Beauvau - Ville de Paris",
+    "note": "Covered Marché Beauvau closed Mondays; Tue-Sat 8:00-13:00 and 16:00-19:30 (Sat non-stop), Sun 8:00-13:30. paris.fr lists 24-25 Dec 2026 hours and a 1 Jan 2027 closure. Outdoor stalls are mornings only."
+   }
+  ],
+  "rome": [
+   {
+    "name": "🧺 Mercato di Testaccio 泰斯塔喬菜市場",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "百個攤位的羅馬菜市場，吃燉肉三明治與方形披薩，地下有古羅馬遺址。",
+    "lat": 41.8772,
+    "lon": 12.4736,
+    "url": "https://www.mercatoditestaccio.it/",
+    "title": "Mercato Testaccio — Un mercato che è più di un mercato",
+    "note": "Official site gives no hours; guides list Monday-Saturday about 7:00-15:30, closed Sunday. Mordi e Vai (box 15) is the known stall for Roman beef and offal sandwiches."
+   },
+   {
+    "name": "🍝 Armando al Pantheon 萬神殿旁羅馬家常菜",
+    "cuisine": "italian",
+    "kind": "restaurant",
+    "why": "1961年起家族經營，吃羅馬內臟料理、春季羔羊與酸櫻桃塔。",
+    "lat": 41.8991,
+    "lon": 12.4762,
+    "url": "https://guide.michelin.com/en/lazio/roma/restaurant/da-armando-al-pantheon",
+    "title": "Armando al Pantheon – Rome - a MICHELIN Guide Restaurant",
+    "note": "Michelin-listed; closed Sunday, Saturday lunch only per Michelin. Small room, book ahead. Own website blocks automated access."
+   },
+   {
+    "name": "🥯 Via del Portico d'Ottavia 羅馬舊猶太區",
+    "cuisine": "jewish",
+    "kind": "area",
+    "why": "吃猶太式炸朝鮮薊、炸鱈魚與瑞可塔酸櫻桃塔的羅馬猶太老街區。",
+    "lat": 41.8927,
+    "lon": 12.4777,
+    "url": "https://turismoroma.it/en/places/old-jewish-quarter",
+    "title": "The old Jewish Quarter | Turismo Roma",
+    "note": "Roman artichokes are in season about February-May. Kosher restaurants and bakeries close for Shabbat (Friday evening to Saturday)."
+   },
+   {
+    "name": "🍕 Pizzarium Bonci 方形秤重切片披薩",
+    "cuisine": "pizza",
+    "kind": "restaurant",
+    "why": "Gabriele Bonci 的羅馬秤重切片披薩店，烤盤配料隨季節更換。",
+    "lat": 41.9067,
+    "lon": 12.4467,
+    "url": "https://www.turismoroma.it/en/hospitality/pizzarium",
+    "title": "Pizzarium | Turismo Roma",
+    "note": "Near Cipro metro, a short walk from the Vatican Museums. Turismo Roma says closed Mondays; Time Out lists daily hours. Reopened enlarged on 30 Sep 2025 after a renovation. Mostly takeaway. The Bonci brand has other outlets; this is the original shop."
+   }
+  ],
+  "london": [
+   {
+    "name": "🧺 Borough Market 南岸老牌食材市場",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "英國乳酪、生蠔、肉派與各國街頭小吃齊聚，倫敦最知名的食材市場之一。",
+    "lat": 51.5056,
+    "lon": -0.0902,
+    "url": "https://boroughmarket.org.uk/events/bank-holiday-opening-times",
+    "title": "Bank Holiday opening times 2026 | Borough Market",
+    "note": "December 2026 per official site: Mon-Fri 10-17, Sat 9-17, Sun 10-16; 24 Dec 8-15; closed 25-27 Dec and 1 Jan 2027; 31 Dec 10-15."
+   },
+   {
+    "name": "🥥 Brixton Village & Market Row 布里克斯頓加勒比美食市場",
+    "cuisine": "caribbean",
+    "kind": "market",
+    "why": "倫敦加勒比社區的有頂市場，加勒比小館與外帶店林立。",
+    "lat": 51.4624,
+    "lon": -0.1118,
+    "url": "https://www.timeout.com/london/shopping/brixton-village-and-market-row",
+    "title": "Brixton Village and Market Row | Shopping in Brixton, London",
+    "note": "Time Out (May 2025): daily 8:00-23:30, Mondays to 18:00; each restaurant keeps its own hours. Mixed market with other cuisines too."
+   },
+   {
+    "name": "🥯 Beigel Bake 紅磚巷24小時猶太貝果店",
+    "cuisine": "jewish",
+    "kind": "restaurant",
+    "why": "24小時不打烊，點抹芥末、夾酸黃瓜的鹹牛肉貝果，每天烤約三千個。",
+    "lat": 51.5245,
+    "lon": -0.0718,
+    "url": "https://timeout.com/london/restaurants/brick-lane-beigel-bake",
+    "title": "Beigal Bake, Brick Lane: Time Out London",
+    "note": "159 Brick Lane, open 24/7; founded 1974. Not to be confused with the yellow-fronted Beigel Shop next door. Long queues on weekend nights."
+   },
+   {
+    "name": "🍺 Ye Olde Cheshire Cheese 艦隊街大火後重建老酒館",
+    "cuisine": "british",
+    "kind": "restaurant",
+    "why": "倫敦大火後重建的迷宮式老酒館，Dickens 曾是常客，在老餐室吃英式酒館菜。",
+    "lat": 51.5143,
+    "lon": -0.1072,
+    "url": "https://camra.org.uk/pubs/olde-cheshire-cheese-london-156637",
+    "title": "CAMRA | Olde Cheshire Cheese, London - Three-Level Pub",
+    "note": "Samuel Smith's pub, so only its own beers. CAMRA listing (updated July 2026): Mon-Sat 12-23, Sun 12-22:30; food 12-14:30 and 18-21. Grade II listed, entrance in an alley off 145 Fleet Street."
+   }
+  ],
+  "barcelona": [
+   {
+    "name": "🥘 El Xampanyet 博恩區家族氣泡酒小酒館",
+    "cuisine": "spanish",
+    "kind": "restaurant",
+    "why": "1929年開業的家族酒館，配自家氣泡酒吃鯷魚、馬鈴薯蛋餅與伊比利火腿。",
+    "lat": 41.3845,
+    "lon": 2.1817,
+    "url": "https://es.ara.cat/comer/hermanas-han-heredado-bodega-popular-born-barcelona_1_5231533.html",
+    "title": "Las hermanas que han heredado la bodega más popular del Born de Barcelona",
+    "note": "Carrer de Montcada 22, opposite the Museu Picasso. Opens at noon; closed Saturday night and all Sunday (Ara, Dec 2024). Usually packed; mostly standing at the bar."
+   },
+   {
+    "name": "🥘 Can Culleretes 1786年開業的加泰隆尼亞老餐館",
+    "cuisine": "spanish",
+    "kind": "restaurant",
+    "why": "巴塞隆納最老的餐廳，吃焗烤麵捲、白豆香腸、醃野豬與加泰隆尼亞焦糖布丁。",
+    "lat": 41.3812,
+    "lon": 2.1744,
+    "url": "https://guia.barcelona.cat/en/detall/restaurant-can-culleretes_75990105381.html",
+    "title": "Restaurant Can Culleretes | Barcelona Guide | Barcelona City Council",
+    "note": "City guide: Tue-Sat 13:30-16:00 and 20:00-22:45, Sun lunch only, closed Monday. The city council's iconic-shops page (ajuntament.barcelona.cat/comerc/en/can-culleretes) dates it to 1786 and lists the dishes."
+   },
+   {
+    "name": "🦞 Can Solé 巴塞羅內塔1903年海鮮飯館",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "1903年起為港口漁民開伙，四代經營，招牌是海鮮、貝類與米飯料理。",
+    "lat": 41.379,
+    "lon": 2.1884,
+    "url": "https://www.restaurantcansole.com/",
+    "title": "Bienvenidos - Can Solé",
+    "note": "Official site: Tue-Sat 13:00-15:45 and 20:00-22:45, Sun lunch only, closed Monday. Book ahead."
+   },
+   {
+    "name": "🧺 Mercat de la Llibertat 格拉西亞區1888年鐵架市場",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "高第好友 Berenguer 裝飾的現代主義市場，格拉西亞居民的日常菜市場。",
+    "lat": 41.3999,
+    "lon": 2.1535,
+    "url": "https://ajuntament.barcelona.cat/mercats/en/mercat-de-la-llibertat",
+    "title": "Mercat de la Llibertat | Mercats de Barcelona | Ajuntament de Barcelona",
+    "note": "Official page gives no hours; guides list Mon-Fri about 8:00-20:30, Sat to 15:00, closed Sunday."
+   }
+  ],
+  "munich": [
+   {
+    "name": "🥨 Augustiner-Keller 木桶生啤與巴伐利亞菜啤酒窖",
+    "cuisine": "german",
+    "kind": "restaurant",
+    "why": "木桶直出的 Edelstoff 生啤配巴伐利亞菜，夏季有大型啤酒花園。",
+    "lat": 48.1435,
+    "lon": 11.552,
+    "url": "https://www.augustinerkeller.de/",
+    "title": "Augustiner Keller",
+    "note": "The restaurant is open year-round (official site: open 25 Dec 2026, beer garden closed); the big beer garden is a warm-weather affair."
+   },
+   {
+    "name": "🧺 Viktualienmarkt 老城區百攤食材市集",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "1807年遷到現址的市集，百餘攤賣肉品、乳酪與巴伐利亞小吃，中間有啤酒花園。",
+    "lat": 48.1353,
+    "lon": 11.5762,
+    "url": "https://www.muenchen.de/en/sights/viktualienmarkt",
+    "title": "Viktualienmarkt in Munich: Stalls, Beer Garden, and Opening Hours - muenchen.de",
+    "note": "Mon-Fri 8-20, Sat 8-15, closed Sunday; stalls set their own hours (muenchen.de 2026)."
+   },
+   {
+    "name": "🥨 Gaststätte Großmarkthalle 批發市場旁白香腸早餐館",
+    "cuisine": "german",
+    "kind": "restaurant",
+    "why": "早上7點起供應自家肉鋪現做白香腸，配椒鹽捲餅、甜芥末與啤酒。",
+    "lat": 48.1186,
+    "lon": 11.5534,
+    "url": "https://muenchen.mitvergnuegen.com/2026/weisswurst-essen-muenchen/",
+    "title": "11 Restaurants, in denen ihr bayerische Weißwürste essen könnt",
+    "note": "Mon-Fri 7-16, Sat 7-13, closed Sunday (Mit Vergnügen 2026). In Sendling by the wholesale market, a short U-Bahn ride from the centre. Weisswurst is a morning dish."
+   },
+   {
+    "name": "🍝 Osteria Italiana 1890年老派義大利餐館",
+    "cuisine": "italian",
+    "kind": "restaurant",
+    "why": "1890年開業、餐室保留原貌，吃小牛肉鮪魚醬、羅馬式肉卷與桌邊沙巴雍。",
+    "lat": 48.1515,
+    "lon": 11.5722,
+    "url": "https://www.in-muenchen.de/gastro/italiener-pizza/osteria-italiana",
+    "title": "Osteria Italiana – der Traditionsitaliener in der Schellingstraße",
+    "note": "IN München (Oct 2026): Mon-Sat 12:00-14:30 and 18:30-23:00, closed Sunday; bookings by phone only. Munich is often called Italy's northernmost city; no beer served here."
+   }
+  ],
+  "sydney": [
+   {
+    "name": "🦞 Doyles on the Beach 華森灣海灘炸魚薯條老店",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "Doyle 家族自1885年起在此賣海鮮，坐看港灣吃炸魚薯條。",
+    "lat": -33.8429,
+    "lon": 151.2819,
+    "url": "https://www.sydney.com/destinations/sydney/sydney-east/watsons-bay/food-and-drink/doyles-the-beach",
+    "title": "Doyle's on the Beach | Sydney, Australia - Official Travel & Accommodation Website",
+    "note": "On the sand at Watsons Bay; ferry from Circular Quay. The Doyle family has served seafood here since 1885. Own site (doyles.com.au): restaurant lunch from 11:45, dinner from 17:30; closed Christmas Day."
+   },
+   {
+    "name": "🧆 Haldon Street 拉肯巴黎巴嫩美食街",
+    "cuisine": "middle_eastern",
+    "kind": "area",
+    "why": "拉肯巴黎巴嫩社區主街，El Manara 炸鷹嘴豆餅自1989年開賣至今。",
+    "lat": -33.9221,
+    "lon": 151.0785,
+    "url": "https://www.sbs.com.au/food/article/el-manaras-falafel-is-still-drawing-diners-to-lakemba-after-34-years/5dd1c2p39",
+    "title": "El Manara's falafel is still drawing diners to Lakemba after 34 years",
+    "note": "Lakemba's main street, running south from the station, about 14 km south-west of the CBD; a hub of Sydney's Lebanese and Muslim communities. El Manara (143 Haldon St) has made falafel since 1989 (SBS, 2023)."
+   },
+   {
+    "name": "🍝 Bar Italia 萊卡特小義大利1952年老店",
+    "cuisine": "italian",
+    "kind": "restaurant",
+    "why": "萊卡特義大利社區的老咖啡館，義大利麵、義式冰淇淋自1952年供應至今。",
+    "lat": -33.8811,
+    "lon": 151.1569,
+    "url": "https://www.timeout.com/sydney/restaurants/bar-italia",
+    "title": "Sydney's Bar Italia has been serving up Italian hits since 1952",
+    "note": "Norton Street, Leichhardt (Sydney's Little Italy). Time Out (Apr 2025): cash only with an ATM inside, BYO, open roughly 8am-10:30pm; known for gelato and spaghetti vesuvio."
+   },
+   {
+    "name": "🍺 Lord Nelson Brewery Hotel 岩石區自釀老酒館",
+    "cuisine": "british",
+    "kind": "restaurant",
+    "why": "岩石區砂岩老酒館，1841年起領有執照，自釀麥酒配週日烤肉。",
+    "lat": -33.8582,
+    "lon": 151.2033,
+    "url": "https://www.lordnelsonbrewery.com/",
+    "title": "The Lord Nelson Brewery Hotel",
+    "note": "Corner of Kent and Argyle Streets, Millers Point, at the western edge of The Rocks. Own site calls it Sydney's oldest continually licensed hotel and Australia's oldest pub brewery; other Rocks pubs make rival 'oldest' claims. Sunday roast can be booked."
+   }
+  ],
+  "melbourne": [
+   {
+    "name": "🧺 Queen Victoria Market 維多利亞女王市場",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "南半球最大露天市場，乳品館、德式香腸與熱果醬甜甜圈。",
+    "lat": -37.8074,
+    "lon": 144.9574,
+    "url": "https://whatson.melbourne.vic.gov.au/article/visitors-guide-to-queen-victoria-market",
+    "title": "A visitor's guide to Queen Victoria Market - What's On Melbourne",
+    "note": "Trading since 1878. Closed Mondays and Wednesdays; the official site (qvm.com.au) lists closures on 25-26 Dec 2026. Dairy Produce Hall, bratwurst and borek stalls, American Doughnut Kitchen van."
+   },
+   {
+    "name": "🍝 Lygon Street 卡爾頓小義大利街",
+    "cuisine": "italian",
+    "kind": "area",
+    "why": "墨爾本咖啡文化發源地，義式冰淇淋、老派咖啡館與餐館林立。",
+    "lat": -37.7992,
+    "lon": 144.9671,
+    "url": "https://whatson.melbourne.vic.gov.au/things-to-do/lygon-street",
+    "title": "Lygon Street Italian precinct - What's On Melbourne",
+    "note": "Carlton, just north of the CBD: Pidapipo gelato, Brunetti Classico, Jimmy Watson's wine bar (1935). Time Out and Broadsheet warn that some restaurants with touts out front are tourist traps."
+   },
+   {
+    "name": "🥙 Lonsdale Street Greek Precinct 朗斯代爾街希臘區",
+    "cuisine": "greek",
+    "kind": "area",
+    "why": "墨爾本希臘社群的老街區，Stalactites 等店賣烤肉捲與希臘菜。",
+    "lat": -37.8111,
+    "lon": 144.9669,
+    "url": "https://whatson.melbourne.vic.gov.au/things-to-do/greek-precinct",
+    "title": "Greek Precinct - What's On Melbourne",
+    "note": "Lonsdale Street between Swanston and Russell Streets. Neos Kosmos reports only six or seven Greek shopfronts remain, so it is smaller than its reputation; Stalactites is the long-running souvlaki house."
+   },
+   {
+    "name": "🧆 A1 Bakery 布朗斯維克黎巴嫩烘焙店",
+    "cuisine": "middle_eastern",
+    "kind": "restaurant",
+    "why": "1992年起的家族黎巴嫩烘焙店，平價捲餅、黎巴嫩披薩與餡餅。",
+    "lat": -37.762,
+    "lon": 144.9628,
+    "url": "https://www.timeout.com/melbourne/restaurants/a1-lebanese-bakery-brunswick",
+    "title": "A1 is one of Melbourne's best loved bakery legends",
+    "note": "Sydney Road, Brunswick; bakery, eatery and Middle Eastern grocer. Time Out gives Mon-Wed and Sun 7am-7pm, Thu-Sat 7am-9pm. Za'atar pizza, chicken tawouk wrap, shanklish pie."
+   }
+  ],
+  "auckland": [
+   {
+    "name": "🦞 Depot 名廚炭烤海鮮生蠔吧",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "名廚 Al Brown 的炭火小館，生蠔與魚肉小漢堡是招牌。",
+    "lat": -36.8489,
+    "lon": 174.7625,
+    "url": "https://heartofthecity.co.nz/node/47103",
+    "title": "Depot - Auckland Restaurants | Heart of the City",
+    "note": "86 Federal Street in the city centre. Heart of the City (updated May 2026): Tue-Fri 8am-9pm, Sat 11am-9:30pm, closed Sun-Mon. Fish sliders were named in Iconic Auckland Eats 2025 and 2026."
+   },
+   {
+    "name": "🧺 Ōtara Flea Market 南奧克蘭太平洋島民週六市集",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "1970年代起的週六早市，芋頭、土窯烤肉與庫克群島甜甜圈。",
+    "lat": -36.9613,
+    "lon": 174.8722,
+    "url": "https://www.aucklandnz.com/explore/otara-flea-market",
+    "title": "Ōtara Flea Market",
+    "note": "Saturday mornings in the Newbury Street car park beside Ōtara town centre, about 16 km south-east of the city centre. Auckland's tourism site gives 6am-noon; 1News (Aug 2025) reports a new five-year licence allowing 5am-2pm."
+   },
+   {
+    "name": "🍝 Prego 龐森比路1986年義大利餐館",
+    "cuisine": "italian",
+    "kind": "restaurant",
+    "why": "1986年開業的龐森比路義大利餐館，招牌鴨肉燉飯。",
+    "lat": -36.8527,
+    "lon": 174.7449,
+    "url": "https://www.cuisine.co.nz/awards/long-term-player-2024/",
+    "title": "Long-term player",
+    "note": "226 Ponsonby Road. Cuisine's 2024 Long-term Player award: open since 1986, known for duck risotto and duck-liver parfait. Its own site blocks automated checks; a June 2026 Urban List Ponsonby guide still lists it."
+   }
+  ],
+  "queenstown": [
+   {
+    "name": "🍕 The Cow 牛巷1977年披薩義大利麵老店",
+    "cuisine": "pizza",
+    "kind": "restaurant",
+    "why": "Cow Lane 巷內的老字號，1977年開業至今菜單不變。",
+    "lat": -45.0323,
+    "lon": 168.6604,
+    "url": "https://www.queenstownnz.co.nz/listing/the-cow-pizza-and-spaghetti-house/1811/",
+    "title": "The Cow - Pizza and Spaghetti House | Queenstown NZ",
+    "note": "Cow Lane, off Beach Street. Tourism listing: the menu has stayed the same since it opened in 1977 (40th birthday in 2017). Own site (thecowpizza.co.nz): daily 12pm-11pm."
+   },
+   {
+    "name": "🥩 Botswana Butchery 湖畔老屋牛排館",
+    "cuisine": "steak",
+    "kind": "restaurant",
+    "why": "2008年開業的人氣牛排館，柴火壁爐旁用餐，可訂包廂。",
+    "lat": -45.0334,
+    "lon": 168.6617,
+    "url": "https://www.queenstownnz.co.nz/listing/botswana-butchery/3172/",
+    "title": "Botswana Butchery | Queenstown NZ",
+    "note": "Archer's Cottage, 17 Marine Parade, on the lakefront. Opened August 2008 (tourism listing). Own site (botswanabutchery.nz): daily 11am-11pm; online bookings were temporarily down, so phone. Run by Good Group, which also has a Botswana Butchery in Auckland."
+   },
+   {
+    "name": "🍺 The Fork and Tap 箭鎮150年老屋酒館",
+    "cuisine": "british",
+    "kind": "restaurant",
+    "why": "箭鎮150年老屋改成的酒館，19個酒頭配炸魚薯條。",
+    "lat": -44.9387,
+    "lon": 168.8339,
+    "url": "https://www.arrowtown.com/directory/food-and-drink/the-fork-and-tap-alehouse-and-restaurant/",
+    "title": "The Fork and Tap | Arrowtown Classic Pub Fare & Craft Beers",
+    "note": "51 Buckingham Street, Arrowtown, about 20 km from Queenstown. Listing: daily from 12pm, 19 taps, classic pub food; Irish music on Wednesdays per the tourism listing."
+   }
+  ],
+  "dubai": [
+   {
+    "name": "🧆 Al Khayma Heritage Restaurant 法希迪老城阿聯酋菜",
+    "cuisine": "middle_eastern",
+    "kind": "restaurant",
+    "why": "米其林必比登推薦的阿聯酋菜，羊肉香料飯與椰棗糖漿炸球。",
+    "lat": 25.2638,
+    "lon": 55.3007,
+    "url": "https://guide.michelin.com/en/dubai-emirate/dubai/restaurant/al-khayma",
+    "title": "Al Khayma Heritage Restaurant – Dubai - a MICHELIN Guide Restaurant",
+    "note": "Villa 54-55, Al Fahidi Historical Neighbourhood, Bur Dubai. Michelin Bib Gourmand; daily 8am-11pm per Michelin. Lamb machboos, luqaimat, sticky date pudding; bread baked in view."
+   },
+   {
+    "name": "🧆 Al Ustad Special Kabab 1978年伊朗烤肉老店",
+    "cuisine": "middle_eastern",
+    "kind": "restaurant",
+    "why": "1978年開業的杜拜最老伊朗餐館，招牌優格醃羊肉串。",
+    "lat": 25.2598,
+    "lon": 55.2988,
+    "url": "https://gulfnews.com/lifestyle/dubais-oldest-iranian-restaurant-at-47-how-a-1940s-arrival-built-a-family-legacy-beyond-kebabs-1.500297856",
+    "title": "Dubai's oldest Iranian restaurant at 47: How one man's 1940s dream became a family legacy beyond kebabs",
+    "note": "Al Musalla Road area, Bur Dubai, a short walk from Al Fahidi. Founded 1978 by Mohammad Ali Ansari and still family-run (Gulf News, updated Oct 2025)."
+   },
+   {
+    "name": "🦞 Bu Qtair 漁港邊無菜單炸魚小館",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "1980年代起的漁港小館，現挑漁獲以秘製香料炸或烤。",
+    "lat": 25.1515,
+    "lon": 55.1972,
+    "url": "https://secretdubai.co/seafood-restaurant-in-dubai/",
+    "title": "10 Best Seafood Restaurants In Dubai That Will Wow You",
+    "note": "Beside Umm Suqeim Fishing Harbour 2, Jumeirah. No menu, cash only, no reservations; pick fish or prawns from the day's catch, cooked in a masala marinade. HiDubai (2023): Sat-Thu 11:30am-11:30pm, Fri from 1:30pm."
+   }
+  ],
+  "capetown": [
+   {
+    "name": "🍲 Bo-Kaap 開普馬來彩色老街區",
+    "cuisine": "african",
+    "kind": "area",
+    "why": "彩色房屋的開普馬來社區，咖哩、燉羊肉與椰絲甜甜圈。",
+    "lat": -33.9209,
+    "lon": 18.4145,
+    "url": "https://www.southafrica.net/us/en/travel/article/cape-malay-cuisine-food-that-feeds-the-soul",
+    "title": "Cape Malay cuisine: food that feeds the soul (US)",
+    "note": "Around Wale Street above the city centre. South African Tourism points to Biesmiellah (bredie) and Bo-Kaap Kombuis (run by Yusuf and Nazli Larney) in Bo-Kaap, and the halaal Mariam's Kitchen in the CBD for gatsby and roti rolls."
+   },
+   {
+    "name": "🧺 Neighbourgoods Market 舊餅乾廠週末市集",
+    "cuisine": "market",
+    "kind": "market",
+    "why": "伍德斯托克舊餅乾廠的週末市集，清真、素食等各式小吃齊全。",
+    "lat": -33.9275,
+    "lon": 18.4576,
+    "url": "https://www.neighbourgoodsmarket.co.za/visitor-info",
+    "title": "Visitor Info",
+    "note": "Old Biscuit Mill, 373-375 Albert Road, Woodstock. Own site: Saturdays 9am-6pm and Sundays 10am-4pm, rain or shine; older guides give Saturday only. No parking inside the Mill on Saturdays; MyCiTi route 261 stops outside."
+   },
+   {
+    "name": "🦞 Kalky's 卡克灣漁港炸魚薯條",
+    "cuisine": "seafood",
+    "kind": "restaurant",
+    "why": "卡克灣漁港邊的炸魚薯條小館，現炸鱈魚、蛇鯖，只收現金。",
+    "lat": -34.1291,
+    "lon": 18.4488,
+    "url": "https://www.theinfatuation.com/cape-town/reviews/kalkys",
+    "title": "Kalky's - Review - Kalk Bay - Cape Town - The Infatuation",
+    "note": "On the quay at Kalk Bay harbour on False Bay, about 25 km south of the centre; Southern Line trains stop at Kalk Bay. Infatuation (Nov 2026): cash only, no bookings, picnic tables. Running since 1996 per other guides; a 2025 listing gives daily 10am-6pm (Thu to 7pm)."
+   }
+  ],
+  "buenosaires": [
+   {
+    "name": "🍕 Güerrín 科連特斯大道1932年披薩老店",
+    "cuisine": "pizza",
+    "kind": "restaurant",
+    "why": "1932年開業的科連特斯大道老店，厚底莫札瑞拉起司披薩。",
+    "lat": -34.6041,
+    "lon": -58.386,
+    "url": "https://www.iprofesional.com/actualidad/471841-cuanto-sale-comer-pizza-en-guerrin-con-bebida-incluida-en-diciembre-2026",
+    "title": "Cuánto sale comer una pizza en Güerrin con bebida incluida en diciembre",
+    "note": "Av. Corrientes 1368 on the theatre strip near the Obelisco, on the same site since 1932. iProfesional (12 Dec 2026) lists December prices; guides give daily 11am-1am, later on weekends. Thick 'al molde' pizza; no reservations."
+   },
+   {
+    "name": "🫓 La Cocina 卡塔馬卡風味烤餡餅老店",
+    "cuisine": "latin",
+    "kind": "restaurant",
+    "why": "1977年開業的卡塔馬卡式餡餅店，奶油厚皮、內餡多汁。",
+    "lat": -34.5931,
+    "lon": -58.4019,
+    "url": "https://www.timeout.com/buenos-aires/best-empanadas-in-buenos-aires",
+    "title": "The most delicious empanadas in Buenos Aires",
+    "note": "Two small counters: Av. Pueyrredón 1508 in Barrio Norte (pinned) and Florida 142 in Galería Boston downtown. Founded 1977 per Time Out (Apr 2026) and El Cronista. Try the spicy 'pikachu' (sources differ on its filling) and locro."
+   },
+   {
+    "name": "🥩 Cabaña Las Lilas 馬德羅港1995年炭烤牛排館",
+    "cuisine": "steak",
+    "kind": "restaurant",
+    "why": "1995年開在馬德羅港運河邊，牧場直送安格斯牛炭烤。",
+    "lat": -34.6041,
+    "lon": -58.3667,
+    "url": "https://guide.michelin.com/es/es/articulo/travel/los-mejores-restaurantes-de-carne-en-buenos-aires-argentina",
+    "title": "Los mejores restaurantes de carne en Buenos Aires",
+    "note": "Av. Alicia Moreau de Justo 516, on the Puerto Madero docks. Michelin (Jan 2026) lists it among the city's best meat restaurants: opened 1995, Angus beef from the Las Lilas estancias, grill visible from the dining room. Upscale and popular with visitors."
+   },
+   {
+    "name": "🥐 Café Tortoni 五月大道1858年老咖啡館",
+    "cuisine": "french",
+    "kind": "restaurant",
+    "why": "1858年創立的城中最老咖啡館，波赫士、加德爾都曾在此出入。",
+    "lat": -34.6087,
+    "lon": -58.3781,
+    "url": "https://turismo.buenosaires.gob.ar/es/gastronomico/cafe-tortoni",
+    "title": "Café Tortoni | Sitio oficial de turismo de la Ciudad de Buenos Aires",
+    "note": "Av. de Mayo 825, three blocks from Plaza de Mayo. Founded by a French immigrant and named after the Paris café. City tourism site: daily 8am-9pm; tango shows in the basement. Reason (Nov 2026) describes daily queues."
+   }
+  ]
+ }
+}

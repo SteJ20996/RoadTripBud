@@ -1555,6 +1555,7 @@ function tripText(full = true) {
       if (p.tour) row(t('uniEnter'), say(p.tour, id));
       const sights = (CITY_ATTRACTIONS[id] || []).slice(0, FIRST_SIGHTS);
       if (sights.length) row(t('attractions'), sights.map(a => `${sightName(a)} (${stayText(DATA.STAYS.sights[a.id])})`).join(zh ? '；' : '; '));
+      if (CITY_MICRO[id]?.foods?.length) row(t('foods'), CITY_MICRO[id].foods.map(f => content(noEmoji(f.name))).join(zh ? '；' : '; '));
       if (c) { const m = new Date(day).getUTCMonth(); row(t('weather'), t('wxUsual', { m: new Intl.DateTimeFormat(state.lang, { month: 'long', timeZone: 'UTC' }).format(day), hi: degrees(c.hi[m], id), lo: degrees(c.lo[m], id), mm: `${c.rain[m]} mm` })); }
     }
     row(t('officialSite'), p.resUrl || p.url);
@@ -1753,7 +1754,11 @@ function poiCard(id) {
     body += `<div class="row-between"><h3>${esc(t('zonesTitle'))}</h3><button type="button" class="link" data-card="fly">${esc(t('viewZones'))}</button></div>
       <ul class="zones">${micro.zones.map(z => `<li class="t-${z.tier}"><div><span>${esc(content(z.name))}</span><span>${z.score} ${esc(z.grade)}</span></div>${esc(content(z.note))}<small>${zoneTip(z)}</small>${sourceHtml(z)}</li>`).join('')}</ul>
       <p class="hint">${esc(t('legApprox'))}${micro.zones[0].sources ? `<br>${esc(t('scoreRule'))}` : ''}</p>`;
-    if (micro.foods?.length) body += `<h3>${esc(t('foods'))}</h3><p>${micro.foods.map(f => esc(content(noEmoji(f.name)))).join('<br>')}</p>`;
+    if (micro.foods?.length) {
+      const seen = micro.foods.filter(f => f.url);
+      body += `<h3>${esc(t('foods'))}</h3><ul class="foods">${micro.foods.map(f => `<li><b>${esc(content(noEmoji(f.name)))}</b>${f.why ? `<small>${esc(content(f.why))}</small>` : ''}</li>`).join('')}</ul>`
+        + (seen.length ? sourceHtml({ checked: seen[0].checked, sources: seen.map(f => ({ title: f.title, url: f.url })) }) : '');
+    }
   }
   const unis = campusesBy([id], NEAR_CAMPUS);
   if (unis.length) body += `<h3>${esc(t('uniNear'))}</h3>${campusRows(unis)}`;
@@ -1965,7 +1970,7 @@ function microItems(cities, unis) {
     }
     const spot = (s, kind) => {
       const name = content(noEmoji(s.name));
-      items.push({ lat: s.lat, lon: s.lon, z: 200, title: name, popup: `<div class="zone-pop"><b>${esc(name)}</b></div>`, html: `<div class="item spot ${kind}"></div>${label('near', name, kind === 'food' ? 12 : 11)}` });
+      items.push({ lat: s.lat, lon: s.lon, z: 200, title: name, popup: `<div class="zone-pop"><b>${esc(name)}</b>${s.why ? `<br>${esc(content(s.why))}` : ''}</div>`, html: `<div class="item spot ${kind}"></div>${label('near', name, kind === 'food' ? 12 : 11)}` });
     };
     (CITY_MICRO[id]?.viral || []).forEach(s => spot(s, 'view'));
     (TRANSIT.cities[id]?.park || []).forEach(x => items.push({ lat: x.lat, lon: x.lon, z: 270, title: content(x.name), popup: `<div class="zone-pop"><b>${esc(content(x.name))}</b>${lotFacts(x, id)}</div>`,

@@ -392,7 +392,7 @@ const STRINGS = {
   zonesTitle: ['城市治安分區', 'Safety zones', '도시 안전 구역', '都市の安全ゾーン', 'Zones de sécurité', 'Zonas de seguridad'],
   viewZones: ['在地圖上看分區', 'See zones on the map', '지도에서 구역 보기', '地図でゾーンを見る', 'Voir les zones sur la carte', 'Ver zonas en el mapa'],
   hotels: ['住宿參考', 'Places to stay', '숙소 참고', '宿の目安', 'Où dormir', 'Dónde dormir'],
-  foods: ['亞洲與在地美食', 'Asian and local food', '아시아·현지 음식', 'アジア・地元グルメ', 'Cuisine asiatique et locale', 'Comida asiática y local'],
+  foods: ['美食：在地與各國菜系', 'Food: local and world cuisines', '음식: 현지 요리와 세계 요리', 'グルメ：地元と各国の料理', 'Cuisine : locale et du monde', 'Comida: local y del mundo'],
   attractions: ['市區景點', 'City sights', '도심 명소', '市内の見どころ', 'À voir en ville', 'Lugares en la ciudad'],
   attractionIn: ['{city} 市區景點', 'City sight in {city}', '{city} 도심 명소', '{city} の見どころ', 'À voir à {city}', 'Lugar en {city}'],
   truth: ['去濾鏡實評', 'Without the filter', '필터 없는 후기', '加工なしの評価', 'Sans filtre', 'Sin filtros'],

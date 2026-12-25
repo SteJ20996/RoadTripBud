@@ -150,6 +150,29 @@ test('park and ride: a place to leave the car near each city, with its sources',
   }
 });
 
+test('food beyond Asia: local and world cuisines for the cities outside Asia, each with what to eat and a page', () => {
+  const { cities, checked } = JSON.parse(read('data/foods.json'));
+  assert.match(checked, /^20\d\d-\d\d-\d\d$/);
+  assert.ok(Object.keys(cities).length >= 39, `only ${Object.keys(cities).length} cities`);
+  for (const [id, list] of Object.entries(cities)) {
+    const m = D.CITY_MICRO[id], [lat, lon] = m?.center || [];
+    assert.ok(m && list.length >= 1 && list.length <= 5, id);
+    const red = m.zones.filter(z => z.tier === 'danger').map(z => [Math.min(...z.coords.map(c => c[0])), Math.max(...z.coords.map(c => c[0])), Math.min(...z.coords.map(c => c[1])), Math.max(...z.coords.map(c => c[1]))]);
+    const names = new Set((m.foods || []).map(f => f.name));
+    for (const f of list) {
+      assert.match(f.name, /^\p{Extended_Pictographic}.*\p{Script=Han}/u, `${id}: ${f.name}`);
+      assert.match(f.name, /[A-Za-zÀ-ž]/, `${id}: ${f.name} needs its local name`);
+      assert.ok(!names.has(f.name), `${id}: ${f.name} twice`);
+      names.add(f.name);
+      assert.ok(/\p{Script=Han}/u.test(f.why) && f.why.length <= 40, `${id}: ${f.why}`);
+      assert.ok(/^https:\/\//.test(f.url) && f.title, `${id}: ${f.name}`);
+      assert.ok(['area', 'market', 'restaurant'].includes(f.kind) && f.cuisine, `${id}: ${f.name}`);
+      assert.ok(core.straightMiles({ lat, lon }, f) < 28, `${id}: ${f.name} is far from the city`);
+      assert.ok(!red.some(([s, n, w, e]) => f.lat >= s && f.lat <= n && f.lon >= w && f.lon <= e), `${id}: ${f.name} is in a red zone`);
+    }
+  }
+});
+
 test('the note on foreign licences covers East Asia in every language', () => {
   assert.deepEqual(Object.keys(text.LICENCE_NOTES).sort(), ['CN', 'JP', 'KR', 'TW']);
   for (const [iso, n] of Object.entries(text.LICENCE_NOTES)) {
