@@ -117,7 +117,8 @@ function createCore(DATA) {
     [oneOf('zhanjiang'), oneOf('sanya')],                       // Xuwen to Haikou; Hainan is reached by air from everywhere else
     [oneOf('dalian'), oneOf('yantai')],                         // the Bohai Strait
     [oneOf('beppu', 'kunisaki'), oneOf('matsuyama', 'uwajima')], // Kyushu to Shikoku: Saganoseki to Misaki, Beppu to Yawatahama
-    [oneOf('nagasaki'), oneOf('amakusa')]                       // Kuchinotsu to Oniike
+    [oneOf('nagasaki'), oneOf('amakusa')],                      // Kuchinotsu to Oniike
+    [oneOf('wellington'), oneOf('abeltasman', 'kaikoura')]      // Cook Strait, Wellington to Picton
   ];
   // Across the Baltic: Finland and the Baltic states are a long way round by land from Sweden, Norway and Denmark.
   const isFinland = inState('EU-FI'), isBaltic = p => ['EU-EE', 'EU-LV', 'EU-LT'].includes(p.state);
@@ -972,6 +973,13 @@ function createCore(DATA) {
     return preset.ids ? [...preset.ids] : poisInStates(preset.states).filter(p => !advisedAgainst(p)).map(p => p.id);
   }
 
+  // Ready-made trips to begin a plan with: the presets that make one journey, some of them one way instead of round.
+  const TOURS = Object.entries(DATA.TOURS?.trips || {}).map(([id, x]) => {
+    const preset = REGION_PRESETS.find(r => r.id === id);
+    return { id, preset, origin: x.origin || preset.origin, end: x.end || '', see: x.see, stops: presetStops(preset), top: DATA.TOURS.top.indexOf(id) + 1 };
+  });
+  const tour = id => TOURS.find(x => x.id === id);
+
   // Places for a trip that starts somewhere new, nearest first. Those across the water count
   // only when too few can be reached by road.
   // The small places added to fill the map are left to whoever looks around; the list keeps to the better-known ones.
@@ -1014,11 +1022,15 @@ function createCore(DATA) {
   }
 
   // Picks stops for a trip of a given length.
-  // opts: { origin, end, via, days, radius, idealHours, limitHours, originPlay, safetyWeight, mixPct }
+  // opts: { origin, end, via, days, radius, idealHours, limitHours, originPlay, safetyWeight, mixPct, only }
+  // `only` lists the stops of a ready-made trip: all of them when the days allow, otherwise the best that fit, and no others.
   // A loop stays within `radius` miles of the start; a one-way trip within `radius` of the line to its end.
   // With `widest`, the radius grows up to that when the places inside it do not fill the days, but never across water.
   const DAY_STOPS = 4; // most stops in a day
+  // The days a set of stops takes at this pace, none of them free.
+  const wholeTrip = (opts, ids) => buildItinerary({ ...opts, end: opts.end || opts.origin, selectedIds: ids, days: 0, rest: false, dayStops: DAY_STOPS });
   function planTrip(opts) {
+    if (opts.only) return planWithin({ ...opts, radius: Math.max(50, ...opts.only.map(id => straightMiles(POIS[opts.origin], POIS[id]))) });
     let best = planWithin(opts);
     for (const step of [1.35, 1.8, 2.4, 3.2]) {
       if (!opts.widest || best.minDays > opts.days || best.driving >= opts.days || opts.radius * step / 1.35 >= opts.widest) break;
@@ -1048,14 +1060,14 @@ function createCore(DATA) {
     const inReach = end === origin ? p => straightMiles(POIS[origin], p) <= opts.radius
       : p => given.slice(1).some((b, i) => nearLine(POIS[given[i]], POIS[b], p, opts.radius));
     // An island that takes the whole day by boat, on the boat's own timetable, is only visited when asked for.
-    const near = Object.values(POIS).filter(p => !given.includes(p.id) && chosenFor(p) && inReach(p) &&
+    const near = opts.only ? opts.only.filter(id => !given.includes(id)).map(id => POIS[id]) : Object.values(POIS).filter(p => !given.includes(p.id) && chosenFor(p) && inReach(p) &&
       (p.type === 'city' ? opts.mixPct > 0 : opts.mixPct < 100) &&
       // North American borders need papers and often other insurance, so crossing one is the traveller's call
       (continentOf(p) !== 'NA' || countries.has(countryOf(p))) && (!advisedAgainst(p) || countries.has(countryOf(p))));
     const byRoad = near.filter(p => !seaLegType(origin, p.id) || !seaLegType(end, p.id));
     // The small places added to fill the map come second: they join once no better-known one fits any more.
-    const all = opts.roadOnly || byRoad.length >= 4 ? byRoad : near;
-    const rounds = [all.filter(p => !p.minor), all.filter(p => p.minor)].filter(round => round.length);
+    const all = opts.only ? near : opts.roadOnly || byRoad.length >= 4 ? byRoad : near;
+    const rounds = opts.only ? [all] : [all.filter(p => !p.minor), all.filter(p => p.minor)].filter(round => round.length);
     let pool = rounds[0] || [];
 
     const weight = opts.safetyWeight / 100, stops = [...fixed];
@@ -1064,6 +1076,10 @@ function createCore(DATA) {
       return (1 - weight + weight * Math.max(0.1, (p.safety - 40) / 50) + (CITY_MICRO[p.id] ? 0.15 : 0)) * ((p.type === 'city') === short ? 1.4 : 1);
     };
     const fits = plan => plan.days.length <= days;
+    if (opts.only && fits(build([...stops, ...pool.map(p => p.id)]))) {
+      stops.push(...pool.map(p => p.id));
+      rounds[0] = pool = [];
+    }
     // A loop first picks its far point, so a wider radius is a longer trip. With a must-visit place, the far point lies beyond it.
     if (end === origin) {
       const away = p => straightMiles(POIS[origin], p), via = stops.length ? POIS[stops[0]] : null;
@@ -1342,7 +1358,7 @@ function createCore(DATA) {
 
   return {
     REGION_PRESETS, continentOf, countryOf, countryAt, landsBetween, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
-    legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, cruisePaths, optimizeRoute, buildItinerary, planTrip, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
+    legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, cruisePaths, optimizeRoute, buildItinerary, planTrip, wholeTrip, TOURS, tour, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
     presetStops, nearbyIds, autoSelect, scoreTier, currencyOf, findPrices, tripCosts, priceOn, cheapestPasses, milesByLand
   };
 }

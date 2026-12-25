@@ -480,6 +480,87 @@ test('browser', opts, async s => {
       assert.equal(await text(p, '#endName'), '舊金山');
     }),
 
+    s.test('ready-made trips: the best first, then by continent, country and state; one fills in the plan, which can still be changed', async t => {
+      const p = await open(t, { state: { hello: true, started: false, lang: 'zh-TW', origin: '', selected: [], states: [] } });
+      const rows = () => p.$$eval('#originBody [data-tour]:not(.none)', l => l.map(b => b.dataset.tour)), value = f => text(p, `[data-field=${f}] b`), saved = () => p.evaluate(() => JSON.parse(localStorage.sjrt01_state));
+      const days = n => p.$eval('#planDaysSlider', (el, n) => { el.value = n; el.dispatchEvent(new Event('input', { bubbles: true })); }, n);
+      const { top, trips } = JSON.parse(readFileSync(new URL('../data/tours.json', import.meta.url), 'utf8'));
+      // someone without an idea finds them from the start picker too
+      await p.click('[data-field=planOrigin]');
+      await p.click('[data-ideas]');
+      assert.deepEqual(await rows(), top);
+      assert.match(await text(p, '#originBody'), /頂尖推薦[\s\S]*加西與洛磯山[\s\S]*約 \d+ 天[\s\S]*班夫[\s\S]*11 站[\s\S]*公里[\s\S]*開車約 \d+ 小時[\s\S]*渡輪 2 段/);
+      // every route is on exactly one continent, and only countries and states with a route are offered
+      let all = [];
+      for (const g of ['NA', 'EU', 'EA', 'OC', 'SEA', 'MEA', 'SA']) { await p.click(`#originRegions [data-region=${g}]`); const list = await rows(); assert.ok(list.length, g); all = all.concat(list); }
+      assert.deepEqual([...all].sort(), Object.keys(trips).sort());
+      await p.click('#originRegions [data-region=NA]');
+      assert.deepEqual(await p.$$eval('#originBody h3', l => l.map(h => h.textContent)), ['美國', '加拿大', '墨西哥']);
+      assert.equal(await p.locator('#tourArea').count(), 0);
+      await p.selectOption('#tourLand', 'US');
+      await p.selectOption('#tourArea', 'UT');
+      assert.deepEqual(await rows(), ['sw4', 'rockies']);
+      assert.ok(await p.$eval('#tourArea', el => el === document.activeElement));
+      await p.click('#originRegions [data-region=EU]');
+      assert.match(await text(p, '#originBody h3'), /跨國路線/);
+      await p.selectOption('#tourLand', 'FR');
+      assert.deepEqual(await rows(), ['eu_west']);
+      await p.fill('#originSearch', '青海湖');
+      assert.deepEqual(await rows(), ['cn_qinggan']);
+      await p.fill('#originSearch', '紐西蘭');
+      await p.keyboard.press('Enter');
+      // one way, with its own start, end and days
+      assert.deepEqual([await value('planTour'), await value('planOrigin'), await value('planEnd')], ['紐西蘭南北島自駕', '奧克蘭', '皇后鎮與瓦納卡']);
+      assert.equal(await p.getAttribute('[data-shape=oneway]', 'aria-pressed'), 'true');
+      assert.match(await text(p, '#planSummary'), /^\d+ 天，10 站/);
+      // a start already chosen brings the routes near it to the top, and stays when the route calls there
+      await p.click('[data-shape=loop]');
+      await p.click('[data-field=planOrigin]');
+      await p.fill('#originSearch', '大同');
+      await p.keyboard.press('Enter');
+      assert.equal(await value('planTour'), '挑一條', 'a start on another continent drops the route');
+      await p.click('[data-field=planTour]');
+      assert.match(await text(p, '#originBody'), /^大同雲岡石窟附近[\s\S]*山西與陝北古蹟[\s\S]*頂尖推薦/);
+      await p.click('[data-tour=cn_shanxi]');
+      assert.equal(await value('planOrigin'), '大同雲岡石窟');
+      const whole = +(await text(p, '#planSummary')).match(/^(\d+) 天，10 站/)[1];
+      await p.click('#planMoreBtn');
+      assert.ok(await p.locator('#planRadiusSlider').isHidden(), 'no range to set: the stops are the route’s');
+      await days(whole - 3);
+      assert.match(await text(p, '#planPreview'), new RegExp(`${whole - 3} 天排得下其中 \\d 站。全部 10 站約要 ${whole} 天。`));
+      await p.click(`#planPreview [data-days="${whole}"]`);
+      assert.match(await text(p, '#planSummary'), new RegExp(`^${whole} 天，10 站`));
+      // a start near the route keeps it
+      await p.click('[data-field=planOrigin]');
+      await p.fill('#originSearch', '北京');
+      await p.locator('#originBody [data-origin=beijing]').click();
+      assert.equal(await value('planTour'), '山西與陝北古蹟');
+      await days(9); // enough at 6.5 hours a day, not at 3
+      await p.click('#planApply');
+      let s = await saved();
+      assert.deepEqual([s.origin, s.tour, s.planned, s.tripDays, s.selected.length], ['beijing', 'cn_shanxi', true, 9, 11]);
+      // fewer hours a day pick again from the route alone; the link and a new plan still know it
+      await p.click('#tab-prefs');
+      await p.$eval('#idealSlider', el => { el.value = 3; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+      const stops = ['taiyuan', 'yanmenguan', 'wutaishan', 'datong', 'laoniuwan', 'qikou', 'yanan', 'hukou', 'hancheng', 'pingyao', 'beijing'];
+      s = await saved();
+      assert.ok(s.selected.length < 11 && s.selected.every(id => stops.includes(id)), s.selected.join());
+      await p.click('#tab-trip');
+      await p.click('[data-tool=plan]');
+      assert.equal(await value('planTour'), '山西與陝北古蹟');
+      await p.click('[data-field=planTour]');
+      await p.click('#originBody [data-tour=""]');
+      assert.equal(await value('planTour'), '挑一條');
+      assert.equal(await value('planOrigin'), '北京');
+      await p.click('[data-field=planTour]');
+      const near = await rows();
+      assert.ok(near.includes('cn_shanxi') && !near.includes('kr_loop') && !near.includes('ea_kr'), `only what can be driven to: ${near}`);
+      await p.click('#originDialog [data-close]');
+      const q = await open(t, { state: {}, hash: '#trip?o=taiyuan&s=taiyuan.pingyao&planned=true&tripDays=4&tour=cn_shanxi' });
+      assert.equal(await q.evaluate(() => JSON.parse(localStorage.sjrt01_state).tour), 'cn_shanxi');
+      const bad = await open(t, { state: {}, hash: '#trip?o=taiyuan&s=taiyuan.pingyao&planned=true&tour=constructor' });
+      assert.equal(await bad.evaluate(() => JSON.parse(localStorage.sjrt01_state).tour), '');
+    }),
     s.test('more than a month opens up once the drive is long enough, and the days come down with it', async t => {
       const p = await open(t);
       await p.click('[data-tool=plan]');
@@ -607,7 +688,7 @@ test('browser', opts, async s => {
       await p.click('#originDialog [data-close]'); // a look at the questions before choosing
       assert.ok(await p.locator('#planDialog').isVisible());
       assert.ok(await p.locator('#planMore').isHidden());
-      assert.equal(await p.locator('#planDialog .field:visible').count(), 2);
+      assert.equal(await p.locator('#planDialog .field:visible').count(), 3, 'a ready-made route, the start and the end');
       assert.equal(await p.locator('#planDialog .field.unset').count(), 1, 'no city is suggested as the start');
       assert.ok(await p.isDisabled('#planApply'));
       assert.equal(await p.locator('#leafletMap .pin').count() + await p.locator('.day').count(), 0, 'and no route is shown behind the questions');
@@ -1001,7 +1082,11 @@ test('browser', opts, async s => {
         assert.deepEqual(await even(n, '#originDialog', ['#originRegions', '#originDialog .tiles', '#originSearch']), []);
         await n.keyboard.press('Escape');
         await n.waitForSelector('#planShape', { state: 'visible' });
-        assert.deepEqual(await even(n, '#planDialog', ['#planShape', '#planPlaces', '#planMoreBtn', '#planApply']), []);
+        await n.click('[data-field=planTour]');
+        await n.click('[data-region=NA]');
+        assert.deepEqual(await even(n, '#originDialog', ['#originSearch', '#originRegions', '.tour-by', '.tours', '.tours button']), []);
+        await n.keyboard.press('Escape');
+        assert.deepEqual(await even(n, '#planDialog', ['#planTour', '#planShape', '#planPlaces', '#planMoreBtn', '#planApply']), []);
         const p = await open(t, { phone, state: { lang: 'zh-TW' } });
         await p.click('#tab-trip');
         await p.waitForTimeout(350);
