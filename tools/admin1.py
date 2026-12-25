@@ -1,7 +1,7 @@
 """Which state, province or other first-level region each stop lies in, for contacts that differ by region.
 
 python3 -I tools/admin1.py <folder with pyshp and shapely> <folder with admin1/ne_10m_admin_1_states_provinces>
-Reads the stops and campuses in data/ and Natural Earth's first-level regions (public domain); writes data/admin1.txt:
+Reads the stops, campuses and cruise ports in data/ and Natural Earth's first-level regions (public domain); writes data/admin1.txt:
 stop|ISO 3166-2 code|region name|wider region (England, Catalonia, Occitanie, Lombardia; only in the UK, Spain, France and Italy)
 A stop on the coast that falls just outside every shape takes the nearest region within 15 km.
 """
@@ -13,6 +13,8 @@ stops = {k: v for k, v in json.load(open(R + 'data/sjrt01_full_geo_data.json'))[
 for f in ('east_parks', 'world_stops', 'more_stops'):
     stops.update(json.load(open(R + f'data/{f}.json'))['stops'])
 stops.update(json.load(open(R + 'data/universities.json'))['list'])  # campuses have cards too
+for k, v in json.load(open(R + 'data/cruise.json'))['ports'].items():  # and cruise ports, at their first terminal
+    stops[f'port_{k}'] = v['terminals'][0]
 shapes, info = [], []
 for item in shapefile.Reader(f'{sys.argv[2]}/admin1/ne_10m_admin_1_states_provinces', encoding='utf-8', encodingErrors='replace').iterShapeRecords():
     r = item.record

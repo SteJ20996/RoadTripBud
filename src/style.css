@@ -265,6 +265,23 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 .dot.campus::before { width: 18px; height: 18px; border-radius: 5px; background: #15181d center / 13px no-repeat var(--cap); }
 .dot.campus:hover::before { background-color: var(--sign); }
 .pin.campus { border-radius: 7px 7px 50% 50%; }
+.dot.port::before { width: 18px; height: 18px; border-radius: 50%; background: #15181d center / 13px no-repeat var(--anchor); }
+.dot.port:hover::before { background-color: var(--sign); }
+.pin.port { border-radius: 50% 50% 7px 7px; }
+.cruises { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+.cruises > li { border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; }
+.cruises p { margin: 5px 0 0; }
+.cruises .row-between small { white-space: nowrap; }
+.fare { font-size: 13.5px; }
+.help-for { margin: 10px 0 2px; }
+table.vsp { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 4px 0 6px; }
+table.vsp th { text-align: left; font-weight: 500; }
+table.vsp :is(th, td) { padding: 3px 4px; border-bottom: 1px solid var(--line); }
+table.vsp td { white-space: nowrap; text-align: right; }
+table.vsp em { font-style: normal; font-weight: 650; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: none; color: inherit; font: inherit; font-size: 13.5px; cursor: pointer; }
+.chips button:hover { border-color: var(--sign); }
 .rank { flex: none; font-weight: 650; font-size: 13px; white-space: nowrap; }
 .spot { width: 22px; height: 22px; display: grid; place-items: center; }
 .spot::before { content: ""; width: 10px; height: 10px; rotate: 45deg; background: #fff; border: 3px solid #15181d; box-shadow: 0 0 3px rgb(0 0 0 / .5); }
@@ -422,6 +439,7 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 /* park guide */
 :root {
   --park: #7a4a1e;
+  --anchor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='5' r='2.2'/%3E%3Cpath d='M12 7.2V21M7.5 11h9M4.5 14.5c.6 3.6 3.8 6.5 7.5 6.5s6.9-2.9 7.5-6.5'/%3E%3C/svg%3E");
   --cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M12 4 1 9.5 12 15l8-4v5.5h2V10L12 4Z'/%3E%3Cpath d='M5.5 13.4v3.4C7 18.6 9.4 19.5 12 19.5s5-.9 6.500-2.700v-3.400L12 16.700Z'/%3E%3C/svg%3E");
 }
 .spot.gate::before { rotate: 0deg; border-radius: 2px; background: var(--park); border: 2px solid #fff; }
@@ -430,6 +448,7 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 .spot.camp::before { rotate: 0deg; width: 15px; height: 13px; border: 0; box-shadow: none; background: var(--park); clip-path: polygon(50% 0, 100% 100%, 62% 100%, 50% 62%, 38% 100%, 0 100%); }
 #legend i:is(.spot, .dot) { width: 16px; height: 16px; }
 #legend i.dot.campus::before { width: 15px; height: 15px; background-size: 11px; }
+#legend i.dot.port::before { width: 15px; height: 15px; background-size: 11px; }
 #legend label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
 #legend ul + ul, #legend p + ul { margin-top: 5px; }
 .guide { border: 1px solid var(--line); border-radius: 9px; margin-top: 8px; }

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { addStops, addAreas, addCampuses, addSights } from '../tools/add_stops.mjs';
+import { addStops, addAreas, addCampuses, addPorts, addSights } from '../tools/add_stops.mjs';
 import { readTickets } from '../tools/costs.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const EAST = JSON.parse(read('data/east_parks.json'));
@@ -710,6 +710,93 @@ test('a university is reached by road from the cities around it', () => {
   assert.ok(!leg(id("Queen's University Belfast"), id('Trinity College Dublin')), 'one island');
   assert.ok(leg('london', id('Trinity College Dublin')), 'across the Irish Sea');
   assert.ok(!leg('auckland', id('University of Auckland')), 'same city');
+});
+
+const CRUISE = JSON.parse(read('data/cruise.json'));
+const withPorts = addPorts({ ...D, POIS: { ...D.POIS }, ZONES: {} }, CRUISE, JSON.parse(read('data/port_roads.json')));
+const sea = new Function(read('src/core.js') + ';return createCore')()(withPorts);
+const SAY = text.STRINGS, isDay = s => /^20\d\d-\d\d-\d\d$/.test(s) && s <= CRUISE.checked, isLink = x => /^https:\/\/\S+$/.test(x.url) && x.title;
+
+test('cruise ports: every cruise names where it goes, when, for how long and who sails it, with a page', () => {
+  const ports = Object.entries(CRUISE.ports);
+  assert.ok(ports.length >= 45, `only ${ports.length} ports`);
+  assert.ok(isDay(CRUISE.checked));
+  for (const [key, port] of ports) {
+    const id = `port_${key}`, p = withPorts.POIS[id], near = withPorts.POIS[p.near];
+    assert.equal(p.type, 'port', id);
+    assert.match(p.name, /^[^A-Za-z]*\p{Script=Han}/u, id);
+    assert.ok(p.name.endsWith(port.latin) && isLink({ url: port.url, title: port.latin }), id);
+    assert.ok(near && near.type !== 'port' && near.type !== 'campus' && sea.straightMiles(p, near) < 100, `${id} is ${sea.straightMiles(p, near)} miles from ${p.near}`);
+    assert.ok(!('safety' in p), `${id} must not carry a made-up safety score`);
+    assert.ok(port.terminals.length && port.terminals.every(x => x.name && sea.straightMiles(p, x) < 15), `${id}: terminals`);
+    assert.ok(port.season.length && port.season.every(m => m >= 1 && m <= 12), `${id}: season`);
+    assert.ok(port.schedule ? isLink(port.schedule) : port.schedule_none, `${id}: schedule`);
+    assert.ok(port.parking ? isLink(port.parking) && port.parking.text : port.parking_none, `${id}: parking`);
+    assert.ok(port.sources.length && port.sources.every(isLink), `${id}: sources`);
+    assert.ok(port.trips.length >= 1 && port.trips.length <= 8, `${id}: trips`);
+    for (const x of port.trips) {
+      const where = `${id} ${x.name}`;
+      assert.ok(SAY[`cr_${x.region}`] && x.name && x.calls.length && isLink(x), where);
+      assert.ok(x.nights[0] >= 1 && x.nights[0] <= x.nights[1] && x.months.every(m => m >= 1 && m <= 12), where);
+      assert.ok(x.lines.length || x.others?.length, `${where}: who sails it`);
+      for (const k of x.lines) assert.ok(CRUISE.lines[k], `${where}: ${k}`);
+      if (x.price) assert.ok(x.price.from > 0 && /^[A-Z]{3}$/.test(x.price.cur) && SAY[`cabin_${x.price.cabin}`] && isDay(x.price.seen) && isLink(x.price), `${where}: price`);
+    }
+  }
+});
+
+test('cruise lines: emergency numbers to dial, and each safety record with an official source', () => {
+  const lines = Object.entries(CRUISE.lines);
+  assert.ok(lines.length >= 22, `only ${lines.length} lines`);
+  // every line opens from any port card; most also sail from one of the ports
+  const sailed = new Set(Object.values(CRUISE.ports).flatMap(p => p.trips.flatMap(x => x.lines)));
+  assert.ok(sailed.size >= 16, `only ${sailed.size} lines sail from the ports`);
+  for (const [id, l] of lines) {
+    assert.match(l.name.slice(0, -l.latin.length), /\p{Script=Han}/u, id);
+    assert.ok(l.name.endsWith(l.latin) && l.group && SAY[`tier_${l.tier}`] && /^https:\/\//.test(l.url), id);
+    assert.ok(l.regions.length && l.regions.every(r => SAY[`cr_${r}`]), `${id}: regions`);
+    assert.ok(Array.isArray(l.emergency), `${id}: emergency`);
+    for (const e of l.emergency) assert.ok(SAY[`crFor_${e.for}`] && /^\+?\d{3,16}$/.test(e.tel) && e.show && e.note && isLink(e), `${id}: ${e.show}`);
+    for (const x of [...l.incidents, ...l.actions]) assert.ok(x.year >= 1990 && x.what && isLink(x), `${id}: ${x.what}`);
+    for (const x of l.incidents) assert.ok(Number.isInteger(x.deaths) && x.ship, `${id}: ${x.what}`);
+    for (const x of l.vsp || []) assert.ok(Number.isInteger(x.score) && x.score <= 100 && isDay(x.date), `${id}: ${x.ship}`);
+    assert.ok(l.sources.length && l.sources.every(isLink), `${id}: sources`);
+    assert.ok(!('score' in l) && !('safety' in l), `${id} must not be given one safety score`);
+  }
+  assert.ok(isLink(CRUISE.vsp) && isDay(CRUISE.vsp.seen));
+  assert.ok(lines.reduce((n, [, l]) => n + (l.vsp || []).length, 0) >= 100, 'sanitation scores');
+  assert.equal(CRUISE.cvssa.quarters.length, 4);
+  assert.ok(CRUISE.cvssa.quarters.every(q => /^20\d\dQ[1-4]$/.test(q.q) && isLink(q)));
+});
+
+test('cruise ports change nothing for those who did not ask for them', () => {
+  const opts = { days: 5, radius: 400, idealHours: 6, limitHours: 9, safetyWeight: 60, mixPct: 50 };
+  for (const states of [[], ['WA'], ['FL', 'GA'], ['EU-UK'], ['EA-JP']]) assert.deepEqual(sea.poisInStates(states).map(p => p.id), core.poisInStates(states).map(p => p.id));
+  for (const origin of ['seattle', 'miami', 'london', 'sydney']) {
+    const ids = c => JSON.stringify(c.planTrip({ ...opts, origin }));
+    assert.equal(ids(sea), ids(core));
+  }
+});
+
+test('a cruise port is reached by road, and a trip can start or end there', () => {
+  // every port is on its nearest stop's side of the water; where the road map misses its road (Shanghai) the leg is estimated from the straight line
+  const ports = Object.values(withPorts.POIS).filter(p => p.type === 'port');
+  for (const p of ports) assert.ok(!sea.seaLegType(p.id, p.near), `${p.id} to ${p.near} by road`);
+  const off = ports.filter(p => !sea.roadBetween(p.id, p.near)).map(p => p.id);
+  assert.ok(off.length <= 2, `no road from ${off}`);
+  for (const [a, b, lo, hi] of [['seattle', 'port_seattle', 0.3, 12], ['miami', 'port_miami', 0.3, 15], ['port_vancouver', 'seattle', 110, 170], ['houston', 'port_galveston', 45, 70], ['orlando', 'port_tampa', 70, 100], ['auckland', 'port_auckland', 0.3, 8], ['london', 'port_southampton', 60, 100], ['port_barcelona', 'barcelona', 0.3, 10]]) {
+    const road = sea.roadBetween(a, b);
+    assert.ok(road && road.miles > lo && road.miles < hi, `${a} to ${b}: ${road?.miles}`);
+  }
+  assert.equal(sea.roadBetween('seattle', 'sf').miles, core.roadBetween('seattle', 'sf').miles);
+  const opts = { days: 4, radius: 300, idealHours: 6, limitHours: 9, safetyWeight: 60, mixPct: 50 };
+  const from = sea.planTrip({ ...opts, origin: 'port_seattle' });
+  assert.equal(from.route[0], 'port_seattle');
+  // a loop comes back to the ship's port; no port is a stop on the way
+  assert.ok(from.route.length > 2 && from.route.slice(1, -1).every(id => withPorts.POIS[id].type !== 'port') && from.route.at(-1) === 'port_seattle', JSON.stringify(from.route));
+  const to = sea.buildItinerary({ ...opts, origin: 'seattle', end: 'port_vancouver', selectedIds: ['seattle', 'olympic', 'port_vancouver'], colorMode: 'day' });
+  assert.equal(to.route.at(-1), 'port_vancouver');
+  assert.ok(!sea.seaLegType('port_vancouver', 'seattle') && sea.seaLegType('port_sydney', 'auckland'));
 });
 
 test('city sights: near their city, described, credited and not listed twice', () => {

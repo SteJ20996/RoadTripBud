@@ -66,10 +66,10 @@ export function addAreas(data, lines) {
       p.area = code;
     }
   }
-  const split = new Set(all.filter(p => p.area).map(p => p.state));
-  for (const p of all.filter(p => split.has(p.state) && !p.area)) {
-    if (p.type !== 'campus') throw new Error(`areas.txt: no region for ${p.id}`);
-    p.area = all.filter(q => q.state === p.state && q.type !== 'campus').sort((a, b) => apart(p, a) - apart(p, b))[0].area;
+  const split = new Set(all.filter(p => p.area).map(p => p.state)), extra = p => p.type === 'campus' || p.type === 'port';
+  for (const p of all.filter(p => split.has(p.state) && !p.area)) { // universities and ports take the region of the nearest stop
+    if (!extra(p)) throw new Error(`areas.txt: no region for ${p.id}`);
+    p.area = all.filter(q => q.state === p.state && !extra(q)).sort((a, b) => apart(p, a) - apart(p, b))[0].area;
   }
   return names;
 }
@@ -83,6 +83,36 @@ export function addCampuses(data, uni) {
     if (data.ZONES) data.ZONES[id] = zone;
   }
   data.UNI_LISTS = uni.lists;
+  return data;
+}
+
+// Cruise ports: a stop at each home port's first passenger terminal, in the time zone of the nearest stop of its state or country.
+// What the port's card shows, and the cruise lines, go to CRUISE.
+const PORT_STATES = { AU: 'OC-AU', NZ: 'OC-NZ', SG: 'SEA-SG', GB: 'EU-UK', CN: 'EA-CN', HK: 'EA-HK', JP: 'EA-JP', KR: 'EA-KR', TW: 'EA-TW' };
+const portState = c => c.startsWith('US-') ? c.slice(3) : c.startsWith('CA-') ? c : PORT_STATES[c.split('-')[0]] || `EU-${c}`;
+const countryOf = state => !state.includes('-') ? 'US' : state;
+export function addPorts(data, cruise, roads = null) {
+  const stops = Object.values(data.POIS).filter(p => p.type !== 'campus' && p.type !== 'port');
+  const { ports, ...rest } = cruise;
+  data.CRUISE = { ...rest, ports: {} };
+  // Roads traced from each port to its nearest stops (tools/port_roads.mjs): every row is in one country, so none needs road_countries.json.
+  if (roads) {
+    if (roads.roads.some(r => r.split(' ')[4] === '-')) throw new Error('port_roads.json: every road needs its country');
+    data.PORT_ROADS = { roads: roads.roads, ports: roads.ports };
+  }
+  for (const [key, port] of Object.entries(ports)) {
+    const id = `port_${key}`, state = portState(port.country), at = port.terminals[0];
+    if (data.POIS[id]) throw new Error(`${id} already exists`);
+    const nearIn = (list => list.map(p => ({ p, d: apart(p, at) })).sort((a, b) => a.d - b.d)[0])(stops.some(p => p.state === state) ? stops.filter(p => p.state === state) : stops.filter(p => countryOf(p.state) === countryOf(state)));
+    // a port far from any stop in its state (Mobile, Alabama) takes the nearest one across the state line
+    const across = nearIn.d * 69 > 90 && (list => list.map(p => ({ p, d: apart(p, at) })).sort((a, b) => a.d - b.d)[0])(stops.filter(p => countryOf(p.state) === countryOf(state)));
+    const near = across && across.d < nearIn.d ? across : nearIn;
+    if (!near) throw new Error(`${id}: no stop in ${state}`);
+    const { name, latin, country, sources, ...card } = port;
+    data.POIS[id] = { id, type: 'port', name: `${name} ${latin}`, latin, state, lat: at.lat, lon: at.lon, near: near.p.id, isle: near.p.id, checked: cruise.checked, sources }; // a terminal stands on the island of its nearest stop
+    if (data.ZONES) data.ZONES[id] = data.ZONES[near.p.id];
+    data.CRUISE.ports[id] = card;
+  }
   return data;
 }
 

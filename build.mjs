@@ -1,6 +1,6 @@
 // Assembles src/, data/ and vendor/ into one self-contained HTML file: node build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
-import { addStops, addAreas, addCampuses, addSights } from './tools/add_stops.mjs';
+import { addStops, addAreas, addCampuses, addPorts, addSights } from './tools/add_stops.mjs';
 import { readTickets } from './tools/costs.mjs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const b64 = p => readFileSync(new URL(p, import.meta.url)).toString('base64');
@@ -109,6 +109,7 @@ data.CLIMATE = Object.fromEntries(rows('data/climate.txt').map(([id, at, place, 
 }));
 data.ZONES = Object.fromEntries(rows('data/timezones.txt').flatMap(([zone, ids]) => ids.split(',').map(id => [id, zone])));
 addCampuses(data, JSON.parse(read('data/universities.json')));
+addPorts(data, JSON.parse(read('data/cruise.json')), JSON.parse(read('data/port_roads.json')));
 // Emergency numbers and what to do after a breakdown on a motorway: by country, then by the state, province or city a stop is in
 // where its rules differ (admin1.txt names each stop's region), and the lines travellers' own countries keep open for them.
 const sos = JSON.parse(read('data/emergency.json'));
