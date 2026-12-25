@@ -109,7 +109,7 @@ data.CLIMATE = Object.fromEntries(rows('data/climate.txt').map(([id, at, place, 
 }));
 data.ZONES = Object.fromEntries(rows('data/timezones.txt').flatMap(([zone, ids]) => ids.split(',').map(id => [id, zone])));
 addCampuses(data, JSON.parse(read('data/universities.json')));
-addPorts(data, JSON.parse(read('data/cruise.json')), JSON.parse(read('data/port_roads.json')));
+addPorts(data, JSON.parse(read('data/cruise.json')), JSON.parse(read('data/port_roads.json')), JSON.parse(read('data/cruise_calls.json')));
 // Emergency numbers and what to do after a breakdown on a motorway: by country, then by the state, province or city a stop is in
 // where its rules differ (admin1.txt names each stop's region), and the lines travellers' own countries keep open for them.
 const sos = JSON.parse(read('data/emergency.json'));

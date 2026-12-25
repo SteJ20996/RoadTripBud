@@ -910,6 +910,66 @@ test('browser', opts, async s => {
       await p.click('#tripTools [data-tool=export]');
       assert.match(await p.inputValue('#exportText'), /Departure months: .*\n.*Typical cruises: /);
     }),
+    s.test('a cruise in the trip: added from its port, its nights in one block, a dashed line, and kept by links and recent routes', async t => {
+      const p = await open(t, { state: { lang: 'en', started: true, origin: 'la', selected: ['la', 'sd'] } });
+      const days = async () => +await p.textContent('#figDays'), saved = () => p.evaluate(() => JSON.parse(localStorage.sjrt01_state));
+      const before = await days();
+      await p.click('#tab-places');
+      await p.fill('#placeSearch', 'Long Beach');
+      await p.locator('#placeList [data-open=port_longbeach]').first().click();
+      await p.locator('#card [data-card=voyage]').first().click();
+      await p.waitForSelector('#dayList [data-ship]');
+      assert.match(await p.locator('#toast').textContent(), /3 nights on board/);
+      assert.match(await text(p, '#card .cruises li.mine'), /In your trip/);
+      // the nights are one block of days; the morning after, the drive goes on from the port
+      const block = await text(p, '#dayList .day:has([data-ship])');
+      assert.match(block, /^Days 1–3/);
+      assert.match(block, /Possible calls \(they vary by line and sailing\)/);
+      assert.match(block, /not the course the ship sails/);
+      assert.equal(await days(), before + 3);
+      assert.match(await text(p, '#dayList .day:has([data-ship]) + .day'), /^Day 4[\s\S]*You leave after getting off in the morning/);
+      assert.match(await text(p, '#figDistance'), /3 nights on board/);
+      assert.equal(await p.locator('#tripTools [data-dir], #tripTools [data-tool=swap]').count(), 0, 'no other way round for a trip with a cruise');
+      // the map: a dashed line through the calls, named by its nights
+      assert.ok(await p.locator('#leafletMap path[stroke-dasharray]').count() >= 2);
+      assert.equal(await p.locator('#leafletMap .lbl.day', { hasText: 'Cruise · 3 nights' }).count(), 1);
+      assert.match(await text(p, '#legend'), /Cruise \(sketch\)/);
+      await p.selectOption('#dayList [data-voyage-nights]', '4');
+      assert.equal(await days(), before + 4);
+      assert.equal((await saved()).voyage.nights, 4);
+      // the text to take along, and the link to share
+      await p.click('#tripTools [data-tool=export]');
+      const out = await p.inputValue('#exportText');
+      assert.match(out, /Cruise: .*\(4 nights on board\)/);
+      assert.match(out, /On board \(night 2\)/);
+      assert.match(out, /the cruise fare and port parking/);
+      assert.match(new URLSearchParams(out.match(/#trip\?(\S+)/)[1]).get('cruise'), /^port_longbeach~4~/);
+      await p.click('#exportDialog [data-close]');
+      await p.reload();
+      await p.waitForSelector('#dayList [data-ship]');
+      assert.equal(await days(), before + 4, 'kept on this device');
+      await p.click('#resetBtn');
+      assert.equal(await p.locator('#dayList [data-ship]').count(), 0);
+      await p.selectOption('#recentSelect', { index: 1 });
+      await p.waitForSelector('#dayList [data-ship]');
+      await p.click('#dayList [data-voyage=remove]');
+      assert.equal(await p.locator('#dayList [data-ship]').count(), 0);
+      assert.equal(await days(), before);
+      // a one-way cruise with no trip yet: from the city by the port to the one where the ship comes in
+      await p.evaluate(() => { localStorage.sjrt01_state = JSON.stringify({ lang: 'en', started: true }); });
+      await p.reload();
+      await p.waitForSelector('#dayList > *', { state: 'attached' });
+      await p.click('#tab-places');
+      await p.fill('#placeSearch', 'Canada Place');
+      await p.locator('#placeList [data-open=port_vancouver]').first().click();
+      await p.locator('#card .cruises li', { hasText: 'One way: ends at' }).locator('[data-card=voyage]').first().click();
+      await p.waitForSelector('#dayList [data-ship]');
+      const now = await saved();
+      assert.equal(now.voyage.port, 'port_vancouver');
+      assert.equal(now.origin, 'vancouver');
+      assert.equal(now.end, 'kenaifjords');
+      assert.match(await text(p, '#dayList .day:has([data-ship])'), /The car cannot sail with you/);
+    }),
     s.test('city sights: found by name, listed in the city and marked on the map', async t => {
       const p = await open(t, { state: { lang: 'en', started: true } });
       await p.click('#tab-places');

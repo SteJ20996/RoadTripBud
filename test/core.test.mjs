@@ -713,7 +713,8 @@ test('a university is reached by road from the cities around it', () => {
 });
 
 const CRUISE = JSON.parse(read('data/cruise.json'));
-const withPorts = addPorts({ ...D, POIS: { ...D.POIS }, ZONES: {} }, CRUISE, JSON.parse(read('data/port_roads.json')));
+const CALLS = JSON.parse(read('data/cruise_calls.json'));
+const withPorts = addPorts({ ...D, POIS: { ...D.POIS }, ZONES: {} }, CRUISE, JSON.parse(read('data/port_roads.json')), CALLS);
 const sea = new Function(read('src/core.js') + ';return createCore')()(withPorts);
 const SAY = text.STRINGS, isDay = s => /^20\d\d-\d\d-\d\d$/.test(s) && s <= CRUISE.checked, isLink = x => /^https:\/\/\S+$/.test(x.url) && x.title;
 
@@ -797,6 +798,100 @@ test('a cruise port is reached by road, and a trip can start or end there', () =
   const to = sea.buildItinerary({ ...opts, origin: 'seattle', end: 'port_vancouver', selectedIds: ['seattle', 'olympic', 'port_vancouver'], colorMode: 'day' });
   assert.equal(to.route.at(-1), 'port_vancouver');
   assert.ok(!sea.seaLegType('port_vancouver', 'seattle') && sea.seaLegType('port_sydney', 'auckland'));
+});
+
+test('where each cruise calls and ends: a place for every call, with its source', () => {
+  assert.deepEqual(Object.keys(CALLS.sources).sort(), ['geonames.org', 'stop:/port:', 'wikidata.org']);
+  const ours = src => withPorts.POIS[src.startsWith('stop:') ? src.slice(5) : `port_${src.slice(5)}`];
+  for (const [src, [lat, lon]] of Object.entries(CALLS.places)) {
+    assert.ok(/^https:\/\/www\.geonames\.org\/\d+$/.test(src) || /^https:\/\/www\.wikidata\.org\/entity\/Q\d+$/.test(src) || /^(stop|port):/.test(src) && ours(src), `${src}: no source`);
+    assert.ok(Math.abs(lat) <= 90 && Math.abs(lon) <= 180, src);
+    if (/^(stop|port):/.test(src)) assert.ok(Math.abs(lat - ours(src).lat) < 1e-3 && Math.abs(lon - ours(src).lon) < 1e-3, src);
+  }
+  for (const [key, port] of Object.entries(CRUISE.ports)) for (const x of port.trips) {
+    const id = `port_${key}`, trip = withPorts.CRUISE.ports[id].trips.find(y => y.name === x.name), where = `${id} ${x.name}`;
+    assert.equal(trip.at.length, x.calls.length, where);
+    // the next call is never more than half the world away: a name matched to a place of the same name elsewhere would be
+    trip.at.reduce((prev, at) => { assert.ok(sea.straightMiles({ lat: prev[0], lon: prev[1] }, { lat: at[0], lon: at[1] }) < 6500, `${where}: ${at}`); return at; }, [withPorts.POIS[id].lat, withPorts.POIS[id].lon]);
+    if (x.to) assert.ok(withPorts.POIS[x.to] && x.to !== id && withPorts.POIS[x.to].type !== 'campus' && !x.ends_at, `${where} ends at ${x.to}`);
+    if (x.plan_nights) assert.ok(x.plan_nights[0] >= x.nights[0] && x.plan_nights[1] <= Math.max(x.nights[1], x.plan_nights[0]) && x.plan_note, where);
+  }
+  const oneWay = Object.values(CRUISE.ports).flatMap(p => p.trips).filter(x => /單程|→|至|往/.test(x.name));
+  assert.ok(oneWay.every(x => x.to || x.ends_at || x.plan_nights || /來回/.test(x.name)), oneWay.filter(x => !x.to && !x.ends_at && !x.plan_nights && !/來回/.test(x.name)).map(x => x.name).join(', '));
+});
+
+test('a cruise in the trip: the drive stops at the port, a day for each night on board, and goes on where the ship comes in', () => {
+  const trip = (id, name) => withPorts.CRUISE.ports[id].trips.find(x => x.name === name);
+  const voyage = (id, name, nights) => { const x = trip(id, name); return { port: id, to: x.to || '', nights, at: x.at }; };
+  const base = { idealHours: 6.5, limitHours: 9, colorMode: 'day', today: '2027-03-01', departHour: 9 };
+  const nightsOf = p => p.days.filter(d => d.cruise?.night).length;
+  const check = (p, v, where) => {
+    const first = p.days.findIndex(d => d.cruise);
+    assert.equal(first, p.voyage.firstNight, where);
+    assert.equal(nightsOf(p), v.nights, where);
+    assert.deepEqual(p.days.slice(first, first + v.nights).map(d => d.cruise.night), Array.from({ length: v.nights }, (_, i) => i + 1), where);
+    const legs = p.days.flatMap(d => d.legs);
+    // the car does not sail: no leg joins the two ports, and no port is passed on the way
+    assert.ok(!legs.some(l => l.from === v.port && l.to === (v.to || v.port)), where);
+    assert.ok(legs.every(l => withPorts.POIS[l.from].type !== 'port' || [v.port, v.to].includes(l.from)), where);
+    // before the ship: every leg ends by the morning of boarding, at the port
+    const before = p.days.slice(0, first + 1).flatMap(d => d.legs);
+    if (before.length) assert.equal(before.at(-1).to, v.port, where);
+    assert.ok(p.days[first].driveHours <= 2, `${where}: boarding day drives ${p.days[first].driveHours} h`);
+    for (const d of p.days.slice(first + 1, first + v.nights)) assert.equal(d.legs.length, 0, where);
+    const ashore = p.days[first + v.nights];
+    if (ashore.legs.length) assert.ok(ashore.ashore === (v.to || v.port) && ashore.legs[0].from === (v.to || v.port), where);
+    else assert.ok(ashore.cruise?.ashore && first + v.nights === p.days.length - 1, where);
+    return p;
+  };
+  // a round trip: the port goes into the loop where it costs least, and the loop goes on from there
+  const lb = voyage('port_longbeach', '墨西哥下加州短程', 4);
+  const loop = check(sea.buildItinerary({ ...base, origin: 'la', selectedIds: ['sd', 'lv'], voyage: lb }), lb, 'loop');
+  assert.deepEqual(loop.route.filter(id => id === 'port_longbeach').length, 2);
+  assert.deepEqual([...new Set(loop.route)].sort(), ['la', 'lv', 'port_longbeach', 'sd']);
+  assert.ok(loop.days[0].cruise && loop.days[0].legs.length === 1 && loop.days[0].legs[0].from === 'la', 'Long Beach is close: driven to on the morning of boarding');
+  // one way: the drive before it ends at the first port and the drive after it starts at the second
+  const north = voyage('port_vancouver', '阿拉斯加灣單程（往北）', 7);
+  assert.equal(north.to, 'port_seward');
+  const away = check(sea.buildItinerary({ ...base, origin: 'seattle', end: 'anchorage', selectedIds: ['olympic', 'denali'], voyage: north }), north, 'one way');
+  assert.deepEqual(away.route, ['seattle', 'olympic', 'port_vancouver', 'port_seward', 'denali', 'anchorage']);
+  // a drive over a border, or on a road we can only guess, is not left for the morning of boarding
+  for (const d of [loop, away].map(p => p.days[p.voyage.firstNight])) for (const l of d.legs) assert.ok(!l.estimated && sea.countryOf(withPorts.POIS[l.from]) === sea.countryOf(withPorts.POIS[l.to]), JSON.stringify(l));
+  assert.equal(away.days[away.voyage.firstNight].legs.length, 0, 'Olympic to Vancouver crosses into Canada');
+  // the cruise first, or last
+  const start = check(sea.buildItinerary({ ...base, origin: 'port_longbeach', selectedIds: ['sd', 'lv'], voyage: lb }), lb, 'first');
+  assert.equal(start.days[0].cruise.night, 1);
+  assert.equal(start.days[0].legs.length, 0);
+  const last = check(sea.buildItinerary({ ...base, origin: 'lv', end: 'port_longbeach', selectedIds: ['sd'], voyage: lb }), lb, 'last');
+  assert.ok(last.days.at(-1).cruise.ashore);
+  // the days asked for are filled around the cruise, and every stop is still visited once
+  const want = sea.planTrip({ ...base, origin: 'la', via: '', days: 12, radius: 300, safetyWeight: 75, mixPct: 30, widest: 0, voyage: lb });
+  check(want, lb, 'planned');
+  assert.equal(want.days.length, 12);
+  const stops = want.route.filter(id => withPorts.POIS[id].type !== 'port' && id !== 'la');
+  assert.equal(new Set(stops).size, stops.length, 'no stop twice');
+  assert.equal(sea.retime({ ...base, origin: 'la', selectedIds: want.route, days: 12, startDate: '2027-03-10', voyage: lb }).days.length, 12);
+  // the clock walks over the nights on board; the port is no sight to stay at; costs count no ticket for it
+  const clock = sea.clock(want, { ...base, origin: 'la', startDate: '2027-03-10' });
+  assert.equal(clock.days.length, want.days.length);
+  want.days.forEach((d, i) => d.legs.forEach((l, k) => { if (withPorts.POIS[l.to].type === 'port') assert.equal(clock.days[i].stays[k], 0); }));
+  const cost = sea.tripCosts(want, { people: 2, usHome: false, litres: 8, diesel: false, own: {}, tollRoads: true, rv: false, dated: true, clock });
+  assert.ok(!cost.tickets.some(x => withPorts.POIS[x.id]?.type === 'port'));
+  // without a cruise nothing changes
+  assert.equal(JSON.stringify(sea.buildItinerary({ ...base, origin: 'la', selectedIds: ['sd', 'lv'], voyage: null })), JSON.stringify(sea.buildItinerary({ ...base, origin: 'la', selectedIds: ['sd', 'lv'] })));
+});
+
+test('a cruise is drawn through its calls, and across the date line as two lines', () => {
+  const north = withPorts.CRUISE.ports.port_vancouver.trips.find(x => x.to === 'port_seward');
+  const [line, ...more] = sea.cruisePaths({ port: 'port_vancouver', to: 'port_seward', at: north.at });
+  assert.equal(more.length, 0);
+  assert.equal(line.length, north.at.length + 2);
+  assert.deepEqual(line.at(-1), [withPorts.POIS.port_seward.lat, withPorts.POIS.port_seward.lon]);
+  // Auckland to Fiji and Tonga and back: one line goes the short way over 180°, the other is the same line a world away
+  const pacific = sea.cruisePaths({ port: 'port_auckland', to: '', at: [[-17.8, 177.4], [-21.1, -175.2]] });
+  assert.equal(pacific.length, 2);
+  for (const l of pacific) l.slice(1).forEach(([, lon], i) => assert.ok(Math.abs(lon - l[i][1]) < 180));
+  assert.ok(pacific[0].some(([, lon]) => lon > 180) && pacific[1].some(([, lon]) => lon < 0 && lon > -180) || pacific[0].some(([, lon]) => lon < -180));
 });
 
 test('city sights: near their city, described, credited and not listed twice', () => {

@@ -3679,7 +3679,9 @@
       "viking"
      ],
      "url": "https://www.hollandamerica.com/en/us/news/2025/August/news-08072025-Alaska-2027",
-     "title": "Holland America Line Unveils 2027 Alaska Season (news release, 2025-08-07)"
+     "title": "Holland America Line Unveils 2027 Alaska Season (news release, 2025-08-07)",
+     "to": "port_seward",
+     "to_note": "依公司不同，可能在蘇厄德或惠提爾下船，訂票前請確認。"
     },
     {
      "region": "mexico",
@@ -3701,7 +3703,8 @@
       "hal"
      ],
      "url": "https://www.hollandamerica.com/en/us/news/2026/February/news-02052026-2728-west-coast-cruises",
-     "title": "Holland America Line Opens Nearly Three Dozen 2027-2028 Voyages Across Hawaii, Mexico, Panama Canal and Pacific Coast (news release, 2026-02-05)"
+     "title": "Holland America Line Opens Nearly Three Dozen 2027-2028 Voyages Across Hawaii, Mexico, Panama Canal and Pacific Coast (news release, 2026-02-05)",
+     "to": "port_sandiego"
     }
    ]
   },
@@ -4426,7 +4429,8 @@
       "hal"
      ],
      "url": "https://www.hollandamerica.com/en/us/news/2026/February/news-02052026-2728-west-coast-cruises",
-     "title": "Holland America Line Opens Nearly Three Dozen 2027-2028 Voyages Across Hawaii, Mexico, Panama Canal and Pacific Coast (news release, 2026-02-05)"
+     "title": "Holland America Line Opens Nearly Three Dozen 2027-2028 Voyages Across Hawaii, Mexico, Panama Canal and Pacific Coast (news release, 2026-02-05)",
+     "to": "port_vancouver"
     }
    ]
   },
@@ -4509,7 +4513,8 @@
       "viking"
      ],
      "url": "https://www.royalcaribbean.com/itinerary/7-night-southbound-alaska-hubbard-glacier-from-seward-on-anthem-AN07A478",
-     "title": "7 Night Southbound Alaska & Hubbard Glacier Cruise from Seward - Royal Caribbean (Anthem of the Seas)"
+     "title": "7 Night Southbound Alaska & Hubbard Glacier Cruise from Seward - Royal Caribbean (Anthem of the Seas)",
+     "to": "port_vancouver"
     }
    ]
   },
@@ -4601,7 +4606,8 @@
       "ncl"
      ],
      "url": "https://www.hollandamerica.com/en/us/news/2025/August/news-08072025-Alaska-2027",
-     "title": "Holland America Line Unveils 2027 Alaska Season (news release, 2025-08-07)"
+     "title": "Holland America Line Unveils 2027 Alaska Season (news release, 2025-08-07)",
+     "to": "port_vancouver"
     }
    ]
   },
@@ -6381,7 +6387,8 @@
       "cunard"
      ],
      "url": "https://www.cunard.com/en-us/find-a-cruise/M711A/M711A",
-     "title": "Eastbound Transatlantic Crossing, 7 Nights (M711A) - May 2027 - Cunard"
+     "title": "Eastbound Transatlantic Crossing, 7 Nights (M711A) - May 2027 - Cunard",
+     "to": "port_southampton"
     }
    ]
   },
@@ -6705,7 +6712,9 @@
       "princess"
      ],
      "url": "https://www.hollandamerica.com/en/us/find-a-cruise/n7n07e/v730",
-     "title": "7-DAY CANADA & NEW ENGLAND: MAINE, MARITIMES & MONTREAL Cruise Itinerary | Holland America"
+     "title": "7-DAY CANADA & NEW ENGLAND: MAINE, MARITIMES & MONTREAL Cruise Itinerary | Holland America",
+     "to": "montreal",
+     "to_note": "部分班次在魁北克市下船，訂票前請確認。"
     }
    ]
   },
@@ -6804,7 +6813,8 @@
       "hal"
      ],
      "url": "https://www.princess.com/news/news-releases/2025/09/2027-canada-new-england-season",
-     "title": "Coastal Charm, Flavors & Fall Foliage Await with the 2027 Canada & New England Season from Princess Cruises"
+     "title": "Coastal Charm, Flavors & Fall Foliage Await with the 2027 Canada & New England Season from Princess Cruises",
+     "to": "port_boston"
     }
    ]
   },
@@ -7066,7 +7076,8 @@
       "carnival"
      ],
      "url": "https://www.carnival-news.com/2025/12/17/fun-goes-coast-to-coast-as-carnival-cruise-line-unveils-next-wave-of-202728-deployments",
-     "title": "Fun Goes Coast to Coast as Carnival Cruise Line Unveils Next Wave of 2027/28 Deployments"
+     "title": "Fun Goes Coast to Coast as Carnival Cruise Line Unveils Next Wave of 2027/28 Deployments",
+     "to": "port_singapore"
     }
    ]
   },
@@ -7317,7 +7328,8 @@
       "silversea"
      ],
      "url": "https://www.silversea.com/destinations/australia-new-zealand-cruise/melbourne-to-sydney-mo271210011.html",
-     "title": "Cruise from Melbourne to Sydney - MO271210011 | Silversea"
+     "title": "Cruise from Melbourne to Sydney - MO271210011 | Silversea",
+     "to": "port_sydney"
     },
     {
      "region": "australia-nz",
@@ -7342,7 +7354,8 @@
       "silversea"
      ],
      "url": "https://www.silversea.com/destinations/australia-new-zealand-cruise/melbourne-to-sydney-mo270103014.html",
-     "title": "Cruise from Melbourne to Sydney - MO270103014 | Silversea"
+     "title": "Cruise from Melbourne to Sydney - MO270103014 | Silversea",
+     "to": "port_sydney"
     }
    ]
   },
@@ -7439,7 +7452,8 @@
       "ncl"
      ],
      "url": "https://www.hollandamerica.com/en/us/find-a-cruise/p7h14b/n715",
-     "title": "14-DAY AUSTRALIA & NEW ZEALAND Cruise Itinerary | Holland America"
+     "title": "14-DAY AUSTRALIA & NEW ZEALAND Cruise Itinerary | Holland America",
+     "to": "port_sydney"
     },
     {
      "region": "south-pacific",
@@ -7841,7 +7855,8 @@
       "cunard"
      ],
      "url": "https://www.cunard.com/en-gb/cruise-destinations/transatlantic-cruises",
-     "title": "The iconic Transatlantic Crossing 2026, 2027 & 2028 - Cunard cruises"
+     "title": "The iconic Transatlantic Crossing 2026, 2027 & 2028 - Cunard cruises",
+     "to": "port_newyork"
     },
     {
      "region": "northern-europe",
@@ -8170,7 +8185,8 @@
       "cunard"
      ],
      "url": "https://www.cunard.com/en-gb/find-a-cruise/M713/M713",
-     "title": "Westbound Transatlantic Crossing, 10 Nights (M713) | Cunard"
+     "title": "Westbound Transatlantic Crossing, 10 Nights (M713) | Cunard",
+     "to": "port_newyork"
     }
    ]
   },
@@ -8626,7 +8642,8 @@
       "ncl"
      ],
      "url": "https://www.ncl.com/cruises-from/copenhagen-denmark",
-     "title": "Best Cruises from Copenhagen, Denmark 2027-2028 | NCL"
+     "title": "Best Cruises from Copenhagen, Denmark 2027-2028 | NCL",
+     "to": "helsinki"
     }
    ]
   },
@@ -8740,7 +8757,12 @@
       "havila"
      ],
      "url": "https://www.hurtigruten.com/en/cruises/coastal-express",
-     "title": "The Coastal Express | Classic Norwegian Cruise | Hurtigruten"
+     "title": "The Coastal Express | Classic Norwegian Cruise | Hurtigruten",
+     "plan_nights": [
+      11,
+      11
+     ],
+     "plan_note": "排進行程時以 11 晚來回計；6 晚的北行單程在希爾克內斯下船，要另外搭機回來。"
     }
    ]
   },
@@ -8842,7 +8864,8 @@
       "silversea"
      ],
      "url": "https://www.silversea.com/destinations/transoceanic-cruise/lisbon-to-san-juan-da271127014",
-     "title": "Cruise from Lisbon to San Juan - DA271127014 | Silversea"
+     "title": "Cruise from Lisbon to San Juan - DA271127014 | Silversea",
+     "ends_at": "聖胡安 San Juan"
     },
     {
      "region": "mediterranean",
@@ -8868,7 +8891,8 @@
       "silversea"
      ],
      "url": "https://www.silversea.com/destinations/mediterranean-cruise/lisbon-to-barcelona-sl270413010.html",
-     "title": "Cruise from Lisbon to Barcelona - SL270413010 | Silversea"
+     "title": "Cruise from Lisbon to Barcelona - SL270413010 | Silversea",
+     "to": "port_barcelona"
     },
     {
      "region": "transatlantic",
@@ -8890,7 +8914,8 @@
       "silversea"
      ],
      "url": "https://www.silversea.com/destinations/transoceanic-cruise/lisbon-to-new-york-ny-ss270821012",
-     "title": "Cruise from Lisbon to New York, NY - SS270821012 | Silversea"
+     "title": "Cruise from Lisbon to New York, NY - SS270821012 | Silversea",
+     "to": "port_newyork"
     }
    ]
   },
@@ -9098,7 +9123,8 @@
       "virgin"
      ],
      "url": "https://www.virginvoyages.com/itinerary/europe/8-night-cruise-from-barcelona-to-france-italy-greece",
-     "title": "One-Way Med Cruise from Barcelona to France, Italy, & Greece | Virgin Voyages"
+     "title": "One-Way Med Cruise from Barcelona to France, Italy, & Greece | Virgin Voyages",
+     "to": "port_piraeus"
     },
     {
      "region": "transatlantic",
@@ -9120,7 +9146,8 @@
       "virgin"
      ],
      "url": "https://www.virginvoyages.com/itinerary/transatlantic/14-nights-spain-to-miami-halloween-transatlantic-cruise",
-     "title": "14-Nights Spain to Miami Halloween Transatlantic Cruise | Barcelona to Miami | Virgin Voyages"
+     "title": "14-Nights Spain to Miami Halloween Transatlantic Cruise | Barcelona to Miami | Virgin Voyages",
+     "to": "port_miami"
     }
    ]
   },
@@ -9488,7 +9515,8 @@
       "silversea"
      ],
      "url": "https://www.silversea.com/destinations/mediterranean-cruise/civitavecchia-rome-to-fusina-venice-ra270828007.html",
-     "title": "Cruise from Civitavecchia (Rome) to Fusina (Venice) - RA270828007 | Silversea"
+     "title": "Cruise from Civitavecchia (Rome) to Fusina (Venice) - RA270828007 | Silversea",
+     "to": "port_venice"
     },
     {
      "region": "transatlantic",
@@ -9516,7 +9544,8 @@
       "silversea"
      ],
      "url": "https://www.silversea.com/destinations/mediterranean-cruise/civitavecchia-rome-to-miami-fl-sn271121c27.html",
-     "title": "Cruise from Civitavecchia (Rome) to Miami, FL - SN271121C27 | Silversea"
+     "title": "Cruise from Civitavecchia (Rome) to Miami, FL - SN271121C27 | Silversea",
+     "to": "port_miami"
     }
    ]
   },
@@ -9676,7 +9705,8 @@
       "silversea"
      ],
      "url": "https://www.silversea.com/destinations/mediterranean-cruise/fusina-venice-to-athens-piraeus-sn270505010.html",
-     "title": "Cruise from Fusina (Venice) to Athens (Piraeus) - SN270505010 | Silversea"
+     "title": "Cruise from Fusina (Venice) to Athens (Piraeus) - SN270505010 | Silversea",
+     "to": "port_piraeus"
     }
    ]
   },
@@ -9800,7 +9830,8 @@
       "ncl"
      ],
      "url": "https://www.ncl.com/fr/en/newsroom/norwegian-cruise-line-opens-two-new-inaugural-mediterranean-sailings-aboard-norwegian-aura-its-newest-and-largest-ship/",
-     "title": "Norwegian Cruise Line® Opens Two New Inaugural Mediterranean Sailings Aboard Norwegian Aura™, Its Newest And Largest Ship"
+     "title": "Norwegian Cruise Line® Opens Two New Inaugural Mediterranean Sailings Aboard Norwegian Aura™, Its Newest And Largest Ship",
+     "to": "port_piraeus"
     },
     {
      "region": "mediterranean",
@@ -9822,7 +9853,8 @@
       "ncl"
      ],
      "url": "https://www.ncl.com/fr/en/newsroom/norwegian-cruise-line-opens-two-new-inaugural-mediterranean-sailings-aboard-norwegian-aura-its-newest-and-largest-ship/",
-     "title": "Norwegian Cruise Line® Opens Two New Inaugural Mediterranean Sailings Aboard Norwegian Aura™, Its Newest And Largest Ship"
+     "title": "Norwegian Cruise Line® Opens Two New Inaugural Mediterranean Sailings Aboard Norwegian Aura™, Its Newest And Largest Ship",
+     "to": "port_barcelona"
     }
    ]
   },
@@ -9970,7 +10002,8 @@
       "ncl"
      ],
      "url": "https://www.ncl.com/fr/en/newsroom/norwegian-cruise-line-opens-two-new-inaugural-mediterranean-sailings-aboard-norwegian-aura-its-newest-and-largest-ship/",
-     "title": "Norwegian Cruise Line® Opens Two New Inaugural Mediterranean Sailings Aboard Norwegian Aura™, Its Newest And Largest Ship"
+     "title": "Norwegian Cruise Line® Opens Two New Inaugural Mediterranean Sailings Aboard Norwegian Aura™, Its Newest And Largest Ship",
+     "to": "port_trieste"
     }
    ]
   },
@@ -10040,6 +10073,14 @@
     {
      "title": "Disney Cruise Line and Singapore Tourism Board to Bring Magical Cruise Vacations to Southeast Asia",
      "url": "https://www.stb.gov.sg/about-stb/media-publications/media-centre/disney-cruise-line-and-singapore-tourism-board-to-bring-magical-cruise-vacations-to-southeast-asia/"
+    },
+    {
+     "title": "Princess Cruises Japan & Asia 2027",
+     "url": "https://www.princess.com/content/dam/princess/princess-cruises-brochures/sg/2027-japan-asia.pdf"
+    },
+    {
+     "title": "13 Night Thailand & Vietnam Cruise from Singapore | Celebrity Cruises",
+     "url": "https://www.celebritycruises.com/itinerary/13-night-thailand-vietnam-cruise-from-singapore-on-solstice-SL13I037"
     }
    ],
    "country": "SG",
@@ -10104,6 +10145,55 @@
      ],
      "url": "https://disneycruise.disney.go.com/ships/adventure/",
      "title": "Disney Adventure"
+    },
+    {
+     "region": "asia",
+     "name": "泰國、馬來西亞（新加坡來回）",
+     "nights": [
+      11,
+      11
+     ],
+     "months": [
+      1
+     ],
+     "calls": [
+      "林查班（曼谷） Laem Chabang",
+      "蘇美島 Ko Samui",
+      "普吉島 Phuket",
+      "蘭卡威 Langkawi",
+      "檳城 Penang",
+      "巴生港（吉隆坡） Port Klang"
+     ],
+     "lines": [
+      "princess"
+     ],
+     "url": "https://www.princess.com/content/dam/princess/princess-cruises-brochures/sg/2027-japan-asia.pdf",
+     "title": "Princess Cruises Japan & Asia 2027"
+    },
+    {
+     "region": "asia",
+     "name": "泰國、越南（新加坡出發至香港）",
+     "nights": [
+      13,
+      13
+     ],
+     "months": [
+      1
+     ],
+     "calls": [
+      "蘇美島 Ko Samui",
+      "林查班（曼谷） Laem Chabang",
+      "福安港 Phuoc An",
+      "真美港（順化／峴港） Chan May",
+      "下龍灣（河內） Halong Bay",
+      "香港 Hong Kong（下船）"
+     ],
+     "lines": [
+      "celebrity"
+     ],
+     "url": "https://www.celebritycruises.com/itinerary/13-night-thailand-vietnam-cruise-from-singapore-on-solstice-SL13I037",
+     "title": "13 Night Thailand & Vietnam Cruise from Singapore | Celebrity Cruises",
+     "to": "port_hongkong"
     }
    ]
   },
@@ -10162,6 +10252,10 @@
     {
      "title": "4 晚 Chan May 遊船從 香港 出發 | Royal Caribbean 香港, 中國",
      "url": "https://www.royalcaribbean.com/itinerary/4-night-chan-may-from-hong-on-spectrum-SC04HKG-4104082235?country=HKG&currencyCode=HKD&sailDate=2027-01-10"
+    },
+    {
+     "title": "12 Night Vietnam & Thailand Cruise from Hong Kong | Celebrity Cruises",
+     "url": "https://www.celebritycruises.com/itinerary/12-night-vietnam-thailand-from-hong-kong-on-solstice-SL12I210"
     }
    ],
    "country": "HK",
@@ -10209,6 +10303,31 @@
      ],
      "url": "https://www.royalcaribbean.com/itinerary/4-night-chan-may-from-hong-on-spectrum-SC04HKG-4104082235?country=HKG&currencyCode=HKD&sailDate=2027-01-10",
      "title": "4 晚 Chan May 遊船從 香港 出發 | Royal Caribbean 香港, 中國"
+    },
+    {
+     "region": "asia",
+     "name": "越南、泰國（香港出發至新加坡）",
+     "nights": [
+      12,
+      12
+     ],
+     "months": [
+      3
+     ],
+     "calls": [
+      "下龍灣（河內） Halong Bay",
+      "真美港（順化／峴港） Chan May",
+      "福安港 Phuoc An",
+      "林查班（曼谷） Laem Chabang",
+      "蘇美島 Ko Samui",
+      "新加坡 Singapore（下船）"
+     ],
+     "lines": [
+      "celebrity"
+     ],
+     "url": "https://www.celebritycruises.com/itinerary/12-night-vietnam-thailand-from-hong-kong-on-solstice-SL12I210",
+     "title": "12 Night Vietnam & Thailand Cruise from Hong Kong | Celebrity Cruises",
+     "to": "port_singapore"
     }
    ]
   },
@@ -10414,7 +10533,8 @@
       "ponant"
      ],
      "url": "https://www.ponant.com/asie-odyssee-au-coeur-des-iles-subtropicales-du-japon-so200927-1",
-     "title": "Croisière Odyssée au cœur des îles subtropicales du Japon : du 20 Sept 27 au 29 Sept 27 | PONANT"
+     "title": "Croisière Odyssée au cœur des îles subtropicales du Japon : du 20 Sept 27 au 29 Sept 27 | PONANT",
+     "to": "osaka"
     }
    ]
   },
@@ -10522,7 +10642,7 @@
    ],
    "schedule_none": "未找到吳淞口國際郵輪港官方公布的船期表；上海市政府網站只發布停車與離港指南，船期請以船公司為準。",
    "parking": {
-    "text": "港區內不提供旅客車輛過夜停車；搭郵輪者請停上海·海上世界停車場（吳淞口路60號）再搭接駁車進港，官方未公布費率（2025年）",
+    "text": "港區內 P1–P4 停車場都不能過夜；要過夜請停上海·海上世界停車場（吳淞口路60號），再從海上世界正門搭接駁車進港。收費標準只在官方頁面的圖片裡，本站無法核對金額。開私家車進港接人須先上網預約（2025年12月）。",
     "url": "https://www.shanghai.gov.cn/nw17239/20251230/ff82c8ef7dcb499e9e1b56eba8364b9c.html",
     "title": "@要坐邮轮的你，宝山吴淞口国际邮轮港停车指南（更新版），快码住不迷路"
    },
@@ -10708,7 +10828,9 @@
       "ponant"
      ],
      "url": "https://www.ponant.com/asie-au-coeur-du-japon-authentique-so260327-1",
-     "title": "Croisière Au cœur du Japon authentique : du 26 Mars 27 au 7 Avr 27 | PONANT"
+     "title": "Croisière Au cœur du Japon authentique : du 26 Mars 27 au 7 Avr 27 | PONANT",
+     "to": "port_kobe",
+     "to_note": "在神戶或大阪下船，依班次而定。"
     },
     {
      "region": "asia",
@@ -10734,7 +10856,8 @@
       "ponant"
      ],
      "url": "https://www.ponant.com/asie-horizons-d-asie-orientale-et-des-philippines-so231027-1",
-     "title": "Croisière Horizons d’Asie orientale et des Philippines : du 23 Oct 27 au 5 Nov 27 | PONANT"
+     "title": "Croisière Horizons d’Asie orientale et des Philippines : du 23 Oct 27 au 5 Nov 27 | PONANT",
+     "to": "manila"
     },
     {
      "region": "asia",
@@ -10753,7 +10876,8 @@
       "ponant"
      ],
      "url": "https://www.ponant.com/voyages-en-mer-voyage-en-mer-busan-keelung-so170527-1",
-     "title": "Croisière Voyage en Mer : Busan - Keelung : du 17 Mai 27 au 20 Mai 27 | PONANT"
+     "title": "Croisière Voyage en Mer : Busan - Keelung : du 17 Mai 27 au 20 Mai 27 | PONANT",
+     "to": "port_keelung"
     }
    ]
   },
@@ -10872,37 +10996,6 @@
     },
     {
      "region": "asia",
-     "name": "黃金週台灣周遊（橫濱來回）",
-     "nights": [
-      10,
-      10
-     ],
-     "months": [
-      4
-     ],
-     "calls": [
-      "澎湖 Penghu",
-      "高雄 Kaohsiung",
-      "基隆 Keelung"
-     ],
-     "others": [
-      "飛鳥郵輪 Asuka Cruise（飛鳥III）"
-     ],
-     "url": "https://plan.asukacruise.co.jp/asuka3/102387/",
-     "title": "ゴールデンウィーク 台湾周遊クルーズ - 飛鳥Ⅱ・飛鳥Ⅲ公式クルーズ予約サイト | ASUKA CRUISE",
-     "price": {
-      "from": 1180000,
-      "cur": "JPY",
-      "cabin": "balcony",
-      "sailing": "ASUKA III 2027-04-29 Yokohama, 10 nights",
-      "seen": "2026-12-25",
-      "url": "https://plan.asukacruise.co.jp/asuka3/102387/",
-      "title": "ゴールデンウィーク 台湾周遊クルーズ - 飛鳥Ⅱ・飛鳥Ⅲ公式クルーズ予約サイト | ASUKA CRUISE"
-     },
-     "lines": []
-    },
-    {
-     "region": "asia",
      "name": "日本國內短程（橫濱出發）",
      "nights": [
       2,
@@ -10936,6 +11029,37 @@
     },
     {
      "region": "asia",
+     "name": "黃金週台灣周遊（橫濱來回）",
+     "nights": [
+      10,
+      10
+     ],
+     "months": [
+      4
+     ],
+     "calls": [
+      "澎湖 Penghu",
+      "高雄 Kaohsiung",
+      "基隆 Keelung"
+     ],
+     "others": [
+      "飛鳥郵輪 Asuka Cruise（飛鳥III）"
+     ],
+     "url": "https://plan.asukacruise.co.jp/asuka3/102387/",
+     "title": "ゴールデンウィーク 台湾周遊クルーズ - 飛鳥Ⅱ・飛鳥Ⅲ公式クルーズ予約サイト | ASUKA CRUISE",
+     "price": {
+      "from": 1180000,
+      "cur": "JPY",
+      "cabin": "balcony",
+      "sailing": "ASUKA III 2027-04-29 Yokohama, 10 nights",
+      "seen": "2026-12-25",
+      "url": "https://plan.asukacruise.co.jp/asuka3/102387/",
+      "title": "ゴールデンウィーク 台湾周遊クルーズ - 飛鳥Ⅱ・飛鳥Ⅲ公式クルーズ予約サイト | ASUKA CRUISE"
+     },
+     "lines": []
+    },
+    {
+     "region": "asia",
      "name": "日本周遊、釜山（橫濱出發至東京）",
      "nights": [
       12,
@@ -10945,6 +11069,7 @@
       3
      ],
      "calls": [
+      "神戶 Kobe",
       "大阪（京都） Osaka (Kyoto)",
       "高知 Kochi",
       "釜山 Busan",
@@ -10957,7 +11082,8 @@
       "celebrity"
      ],
      "url": "https://www.celebritycruises.com/itinerary/12-night-best-of-japan-cruise-from-tokyo-yokohama-japan?packageCode=ML12I192&sailDate=2027-03-14",
-     "title": "12 Night Best of Japan Cruise from Tokyo (Yokohama) | Celebrity Cruises"
+     "title": "12 Night Best of Japan Cruise from Tokyo (Yokohama) | Celebrity Cruises",
+     "to": "port_tokyo"
     }
    ]
   },
@@ -11062,6 +11188,7 @@
       4
      ],
      "calls": [
+      "神戶 Kobe",
       "大阪（京都） Osaka (Kyoto)",
       "高知 Kochi",
       "釜山 Busan",

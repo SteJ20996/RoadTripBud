@@ -91,7 +91,8 @@ export function addCampuses(data, uni) {
 const PORT_STATES = { AU: 'OC-AU', NZ: 'OC-NZ', SG: 'SEA-SG', GB: 'EU-UK', CN: 'EA-CN', HK: 'EA-HK', JP: 'EA-JP', KR: 'EA-KR', TW: 'EA-TW' };
 const portState = c => c.startsWith('US-') ? c.slice(3) : c.startsWith('CA-') ? c : PORT_STATES[c.split('-')[0]] || `EU-${c}`;
 const countryOf = state => !state.includes('-') ? 'US' : state;
-export function addPorts(data, cruise, roads = null) {
+// calls: data/cruise_calls.json, where each call of each cruise lies; every trip then carries `at`, a [lat, lon] for each call.
+export function addPorts(data, cruise, roads = null, calls = null) {
   const stops = Object.values(data.POIS).filter(p => p.type !== 'campus' && p.type !== 'port');
   const { ports, ...rest } = cruise;
   data.CRUISE = { ...rest, ports: {} };
@@ -111,7 +112,18 @@ export function addPorts(data, cruise, roads = null) {
     const { name, latin, country, sources, ...card } = port;
     data.POIS[id] = { id, type: 'port', name: `${name} ${latin}`, latin, state, lat: at.lat, lon: at.lon, near: near.p.id, isle: near.p.id, checked: cruise.checked, sources }; // a terminal stands on the island of its nearest stop
     if (data.ZONES) data.ZONES[id] = data.ZONES[near.p.id];
+    if (calls) {
+      card.trips = card.trips.map(t => {
+        const list = calls.trips[key]?.[t.name];
+        if (!list || list.length !== t.calls.length) throw new Error(`cruise_calls.json: ${key} "${t.name}" needs a place for each of its ${t.calls.length} calls`);
+        return { ...t, at: list.map(src => calls.places[src]) };
+      });
+    }
     data.CRUISE.ports[id] = card;
+  }
+  // A one-way cruise ends at a stop or a port that is on the map; a cruise that ends elsewhere only says where.
+  for (const [id, port] of Object.entries(data.CRUISE.ports)) {
+    for (const t of port.trips) if (t.to && (!data.POIS[t.to] || data.POIS[t.to].type === 'campus' || t.to === id)) throw new Error(`cruise.json: ${id} "${t.name}" ends at ${t.to}, which is not a stop or another port`);
   }
   return data;
 }
