@@ -33,12 +33,14 @@ npm run test:e2e
 | `data/areas.txt` | 中國、日本、澳洲、紐西蘭的分區名稱與所屬站點，讓選站清單不會太長 |
 | `data/city_sights.json` | 後來補上的 5,341 個景點，分布在 674 站 |
 | `data/universities.json` | 271 所大學：QS 2027 前 200 名與 U.S. News 2027 美國前 100 名，附參觀方式 |
+| `data/cruise.json` | 郵輪：49 個母港（碼頭、出發月份、常見航線、停車、船期表）與 24 家郵輪公司（岸上緊急電話、CDC 衛生檢查、事故與處分紀錄），由 `tools/add_stops.mjs` 併成地圖上的港口 |
 | `data/parks.json` | 83 座美加公園：入園規定、入口、觀景點、野生動物距離、其他危險；加拿大和州立公園另有附近營地 |
 | `data/campgrounds_us.json` | 美國國家公園管理局（NPS）的 394 個園內營地，用 `tools/import_nps.py` 匯入 |
 | `data/rv_cities.json` | 55 座城市附近 134 個可停露營車的營地，以及 117 條停車與通行規定 |
 | `data/park_roads.json` | 83 座公園的季節封路與限制、建議入口、推薦路線，以及沿真實道路畫的線條，用 `tools/park_lines.py` 產生 |
 | `tools/park_trace.json` | 每條園內道路對應到 OpenStreetMap 的哪一段 |
 | `data/road_lines.json` | 沿真實公路畫的路線：163 條預設走廊，加上其他站之間共用的公路網，用 `tools/road_lines.py` 產生 |
+| `data/port_roads.json` | 從每個郵輪港口開到附近站點的真實公路，用 `tools/port_roads.mjs` 與 `tools/road_lines.py` 產生；只給進出港口的路段使用 |
 | `data/driving.json` | 97 國的開車須知：靠哪邊、緊急電話、酒駕標準、速限、過路費與通行證，每國附來源；`why` 是查證紀錄，不會放進網頁 |
 | `data/costs.json` | 旅費估算的數字：各國油價、收費公路每公里費率、通行證、收費橋梁隧道；`basis`、`weak`、`unsure` 是查證紀錄，不會放進網頁 |
 | `data/tickets.txt` | 每一站估算時算哪一張票、多少錢，照 `passes.json` 的說明轉寫；`tools/costs.mjs` 負責讀取 |
@@ -169,6 +171,34 @@ npm run test:e2e
 - **優惠價常有條件。** 例如慕尼黑 Fröttmaning 有搭車一天 1.50 歐元，沒搭車是 10 歐元；布魯塞爾只認紙票或 MOBIB 卡，刷銀行卡不算搭過車。
 - **價格新舊不一。** 有標年份的多半是 2026 或 2027 年，但上海是 2023 年，杭州是 2020 年；另有 96 個的卡片沒有標年份，是 2026 年 12 月查到的價格。3 個查不到價格，11 座城市查不到末班車時間。
 - **高德地圖的連結只照官方文件核對過格式**，沒有在中國大陸的手機上實際試過。
+
+## 郵輪
+
+偏好裡的「郵輪港口」開關預設開啟。地圖上有 20 國的 49 個母港、108 個碼頭；港口卡片列出出發月份、140 條常見航線（停靠港、晚數、月份、哪些公司在開）、碼頭導航、停車和官方船期表，點郵輪公司可以看 24 家公司的岸上緊急電話與安全紀錄。港口只能當行程的起點（下船後開車）或終點（開車去上船），不會排成途中的一站；郵輪航段本身還沒有排進行程。
+
+安全資料分成四項，各附來源與限制，**不合成單一分數，也不用紅黃綠**（紅黃綠只留給站點的安全分）：
+
+- **CDC 船舶衛生檢查（VSP）**：19 家公司 172 艘船最近一次的分數，85 分以下不及格，目前 3 艘：Emerald Princess 78、Le Lyrial 83、Norwegian Dawn 84。CDC 只檢查停靠美國的國際航線，所以 Costa、Hurtigruten、Havila、Resorts World、Adora 的船不在名單上；分數也只代表衛生，與航行安全無關。
+- **美國運輸部的郵輪犯罪通報（CVSSA）**：運輸部網站拒絕自動讀取，依規則不繞過，所以沒有各公司件數，只附四季官方報告的連結（2025 Q4–2026 Q3）。即使讀得到，它也只涵蓋在美國上下船的航次，報告裡沒有乘客人數可以當分母，不能拿來算出事機率或比較大小公司。
+- **重大事故**：55 件，只收有官方調查或通報的事件（船籍國海事調查、美國 NTSB、CDC 疫情紀錄），其中 20 件有人死亡。完整度取決於船籍國公開多少報告：巴哈馬、挪威的報告多，其他船籍國少，所以「列出幾件」不等於危險程度。歌詩達協和號 2012 年擱淺的日期地點、嘉年華 Splendor 號 2010 年火災等，因為讀不到官方來源而沒有收。
+- **官方處分**：17 件，來自美國司法部、美國環保署、義大利競爭局、加州空氣資源委員會等。
+- **港口國的扣船紀錄沒有收**：美國海岸防衛隊網站拒絕讀取，東京備忘錄要驗證碼，巴黎備忘錄的條款禁止儲存它的資料。
+
+其他限制：
+
+- **緊急電話**：62 支，全部來自公司官網，分成「家人聯絡船上旅客」和「旅客旅途中急難」。P&O、Costa、AIDA、Oceania、Regent、MSC、Disney、Ponant、Resorts World、Adora 的官網拒絕自動讀取或沒有公布，卡片請旅客以訂位或登船文件上的號碼為準，不放查不到官方來源的號碼。嘉年華官網各頁寫的家屬專線時段不一致（24 小時、7–22 時、7–24 時），卡片照實註明，不挑一個。
+- **票價只是有日期的例子**：13 條航線附上官網某一個航次、某一種艙房的價格和查看日期。多數郵輪公司的價格是動態載入，或只給不分艙等的「最低價起」，這類一律不收。
+- **航線與月份每年都會變**，以 2026–2027 年的官網和港口船期為準。漢堡只看得到部分 2027 年船期，基爾、瓦爾內明德只公布到 2026 年。MSC、Adora、Resorts World 等公司的航線因官網拒絕讀取而缺漏；港口卡片的「其他郵輪公司」仍然可以打開它們的公司頁。
+- **查爾斯頓已不是母港**：南卡羅來納港務局 2025 財年的財報說，母港郵輪在 2024 年 12 月結束，所以沒有收。
+- **開到港口的路**：從每個港口到同州最近的三個站點，沿 Natural Earth 公路另外描線，只給進出港口的路段使用，所以不會改變其他站之間的路線；例如倫敦到南安普敦約 86 英里。上海吳淞口一帶的公路資料不全，那一段用直線估算。港口資料或碼頭位置改了以後，重做 `data/port_roads.json`：
+
+```bash
+node tools/port_roads.mjs pairs /tmp/pairs.json
+python3 -I tools/road_lines.py <python packages> <Natural Earth 資料夾> /tmp/pairs.json /tmp/port_lines.json na
+python3 -I tools/road_lines.py <python packages> <Natural Earth 資料夾> /tmp/pairs.json /tmp/port_lines.json world
+python3 -I tools/road_lines.py <python packages> <Natural Earth 資料夾> /tmp/pairs.json /tmp/port_lines.json finish
+node tools/port_roads.mjs save /tmp/pairs.json /tmp/port_lines.json
+```
 
 ## 國家公園與露營車資料
 

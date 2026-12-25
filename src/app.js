@@ -27,6 +27,7 @@ const DEFAULTS = {
   tripDays: 0, radius: 300, detour: 150, rangeSet: false, // rangeSet: the traveller chose the range, so it is not widened
   reverse: false, timed: false, startDate: '', departHour: 9,
   uniQs: false, uniUs: false, // whether the universities of each ranking are shown
+  cruise: true, // whether cruise ports are shown
   currency: '', // the money prices are also shown in; empty for the original price only
   planned: false, via: '', // whether the planner picked the stops, and the place it had to include
   distUnit: '', useUnit: '', // 'km' or 'mi', and 'kml', 'l100' or 'mpg'; empty for what is usual at the start and in the language
@@ -112,11 +113,12 @@ for (const p of Object.values(POIS)) {
   p.latinName = p.latin || (m ? m[2] : p.name);
   p.localName = p.local || LOCAL_NAMES[p.id] || p.latinName;
 }
-// Universities stay out of sight until asked for in the preferences, except those already on the trip.
-const isCampus = p => p.type === 'campus';
-const CAMPUSES = Object.values(POIS).filter(isCampus), STOPS = Object.values(POIS).filter(p => !isCampus(p));
+// Universities stay out of sight until asked for in the preferences, and cruise ports until turned off there, except those on the trip.
+const isCampus = p => p.type === 'campus', isPort = p => p.type === 'port';
+const CAMPUSES = Object.values(POIS).filter(isCampus), PORTS = Object.values(POIS).filter(isPort);
+const STOPS = Object.values(POIS).filter(p => !isCampus(p) && !isPort(p));
 const showsCampuses = () => state.uniQs || state.uniUs;
-const isShown = p => !isCampus(p) || state.uniQs && p.qs || state.uniUs && p.us || order.has(p.id);
+const isShown = p => isCampus(p) ? state.uniQs && p.qs || state.uniUs && p.us || order.has(p.id) : !isPort(p) || state.cruise || order.has(p.id);
 const shownCampuses = () => CAMPUSES.filter(isShown);
 const byRank = (a, b) => (a.qs || 1000 + a.us) - (b.qs || 1000 + b.us);
 const I18N_FIELD = { ko: 'ko', ja: 'ja', 'fr-FR': 'fr', 'es-MX': 'es' };
@@ -162,7 +164,7 @@ const distText = (mi, id) => usesMiles(id) ? unitFmt(mi, 'mile', 0) : unitFmt(mi
 
 const dots = (...parts) => parts.filter(Boolean).map(esc).join('<i class="sep"></i>');
 // What stands at the end of a row: the safety score, or for a university its place in the rankings.
-const mark = p => isCampus(p) ? `<span class="rank">${esc(p.qs ? `QS ${p.qs}` : `${t('uniUsShort')} ${p.us}`)}</span>` : score(p.safety);
+const mark = p => isCampus(p) ? `<span class="rank">${esc(p.qs ? `QS ${p.qs}` : `${t('uniUsShort')} ${p.us}`)}</span>` : isPort(p) ? `<span class="rank">${esc(t('typePort'))}</span>` : score(p.safety);
 function score(n, tier = core.scoreTier(n)) { return `<span class="score t-${tier}">${n}</span>`; }
 
 function applyLanguage() {
@@ -240,6 +242,7 @@ function toggleStop(id) {
   if (!state.origin) return setOrigin(id); // the first place on an empty map is where the trip starts
   if (id === state.origin) return toast(t('toastOriginLocked'));
   if (id === state.end) return toast(t('toastEndLocked'));
+  if (isPort(POIS[id])) return toast(t('crPortOnly'));
   const had = state.selected.includes(id);
   state.selected = had ? state.selected.filter(x => x !== id) : [...state.selected, id];
   Object.assign(state, { preset: '', planned: false });
@@ -441,7 +444,7 @@ function renderTrip() {
       <button type="button" class="day-head" data-day="${i}" title="${esc(t('showDay', { n: i + 1 }))}"><b>${esc(t('dayN', { n: i + 1 }))}</b>${state.startDate ? `<span>${esc(dateText(plan.clock.days[i].day))}</span>` : ''}${totals}${d.overIdeal ? `<em>${esc(t('overIdeal'))}</em>` : ''}</button>
       <ol class="strip" style="--c:${d.color}">${rows}</ol>${i < plan.days.length - 1 ? nightHtml(d) : ''}${navHtml(d)}
     </section>`;
-  }).join('') + campusesNear() + passDeal();
+  }).join('') + campusesNear() + portsNear() + passDeal();
   for (const el of $('dayList').querySelectorAll('[data-land]')) addPrices(el, landMoney(el.dataset.land));
   for (const s of $('dayList').querySelectorAll('[data-currency]')) s.value = state.currency;
   const deal = $('dayList').querySelector('.deal');
@@ -459,6 +462,16 @@ function campusesNear() {
   return list.length ? `<details class="unis"><summary>${esc(title)}</summary>${campusRows(list)}</details>` : `<p class="hint">${esc(title)}</p>`;
 }
 const rankText = p => [p.qs && `QS ${p.qs}`, p.us && `${t('uniUsShort')} ${p.us}`].filter(Boolean).join(' / ');
+// Cruise ports near the stops of this trip, the nearest first.
+const NEAR_PORT = 80; // London to Southampton is 70 miles as the crow flies
+// a port is near the stops within NEAR_PORT, and always near the stop it counts as its nearest (Warnemünde: Hamburg)
+const portsBy = (ids, miles) => !state.cruise ? [] : PORTS.filter(p => !ids.includes(p.id)).map(p => ({ p, d: Math.min(...ids.map(id => core.straightMiles(POIS[id], p))) }))
+  .filter(x => x.d <= miles || ids.includes(x.p.near)).sort((a, b) => a.d - b.d);
+const portRows = list => `<ul class="links">${list.map(({ p, d }) => `<li><button type="button" data-open="${p.id}">${esc(nameOf(p))}</button><small>${dots(portRegions(p), distText(Math.max(1, d)))}</small></li>`).join('')}</ul>`;
+function portsNear() {
+  const list = plan.route.length ? portsBy(plan.route, NEAR_PORT) : [];
+  return list.length ? `<details class="unis"><summary>${esc(t('crOnTrip', { n: list.length, d: distText(NEAR_PORT) }))}</summary>${portRows(list)}</details>` : '';
+}
 
 // ===================================================================== panel: places
 const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -499,13 +512,13 @@ function renderPlaces() {
   $('typeFilter').innerHTML = [['all', 'typeAll'], ['city', 'typeCity'], ['park', 'typePark'], ['micro', 'typeMicro'], ...(showsCampuses() ? [['campus', 'typeCampus']] : [])].map(([v, k]) =>
     `<button type="button" data-type="${v}" aria-pressed="${v === state.type}">${esc(t(k))}</button>`).join('');
 
-  const list = listedPlaces();
-  $('useThese').hidden = !list.length;
-  $('useThese').textContent = t('useThese', { n: list.length });
+  const list = listedPlaces(), usable = list.filter(p => !isPort(p));
+  $('useThese').hidden = !usable.length;
+  $('useThese').textContent = t('useThese', { n: usable.length });
   $('placeList').innerHTML = list.map(p => {
     const on = order.has(p.id), name = nameOf(p);
     return `<li><button type="button" class="open" data-open="${p.id}"><b>${esc(name)}</b><small>${esc(placeLine(p))}</small>${mark(p)}</button>
-      <button type="button" class="pick" data-pick="${p.id}" aria-pressed="${on}" aria-label="${esc(t(on ? 'removeStopNamed' : 'addStopNamed', { name }))}"></button></li>`;
+      ${isPort(p) ? '' : `<button type="button" class="pick" data-pick="${p.id}" aria-pressed="${on}" aria-label="${esc(t(on ? 'removeStopNamed' : 'addStopNamed', { name }))}"></button>`}</li>`;
   }).join('') + sightHits(fold(state.query.trim())) || `<li class="empty">${esc(t('noResults', { q: state.query.trim() }))}</li>`;
 }
 
@@ -529,7 +542,7 @@ function applyPreset(id) {
   tripChanged({ fit: true });
 }
 function useListed() {
-  const list = listedPlaces();
+  const list = listedPlaces().filter(p => !isPort(p));
   keepRoute();
   if (!state.origin || !list.some(p => p.state === POIS[state.origin].state)) state.origin = (list.find(p => p.type === 'city') || list[0]).id;
   state.selected = [...new Set([state.origin, ...list.map(p => p.id)])];
@@ -627,8 +640,8 @@ function renderOrigin() {
   core.poisInStates(statesOfGroup(group)).forEach(p => (inGroup[areaOf(p)] ||= []).push(p));
   if (area) {
     const latin = p => nameOf(p) === p.latinName ? '' : p.latinName;
-    $('originBody').innerHTML = [['city', 'typeCity'], ['park', 'typePark']].map(([type, label]) => {
-      const list = inGroup[area].filter(p => p.type === type).sort((a, b) => byName(nameOf(a), nameOf(b)));
+    $('originBody').innerHTML = [['city', 'typeCity'], ['park', 'typePark'], ['port', 'typePort']].map(([type, label]) => {
+      const list = (type === 'port' ? PORTS.filter(p => isShown(p) && areaOf(p) === area) : inGroup[area].filter(p => p.type === type)).sort((a, b) => byName(nameOf(a), nameOf(b)));
       return list.length ? `<h3>${esc(t(label))}</h3>${originRows(list, latin)}` : '';
     }).join('');
     return;
@@ -865,6 +878,7 @@ function renderPrefs() {
   press('#colorMode button', 'color', state.colorMode);
   $('uniQs').checked = state.uniQs;
   $('uniUs').checked = state.uniUs;
+  $('cruise').checked = state.cruise;
   $('currency').value = state.currency;
   press('#distUnit button', 'dist', usesMiles() ? 'mi' : 'km');
   press('#useUnit button', 'use', useUnit());
@@ -1599,6 +1613,19 @@ function tripText(full = true) {
     }
     if (full && (p.summary || p.why)) rows.push(`  - ${say(p.summary || p.why, id)}`);
     row(t('xpPlace'), place(p));
+    if (isPort(p)) {
+      const port = CRUISE.ports[id];
+      row(t('crSeason'), monthsText(port.season));
+      row(t('crTrips'), port.trips.map(x => `${content(x.name)} (${and(nightsText(x.nights), monthsText(x.months))})`).join(zh ? '；' : '; '));
+      if (port.terminals.length > 1) row(t('crTerminals'), port.terminals.map(x => `${x.name} (${place(x)})`).join('; '));
+      if (port.parking) row(t('crParking'), say(port.parking.text, id));
+      if (full) for (const k of linesFrom(port)) {
+        const help = CRUISE.lines[k].emergency.find(e => e.for === 'family');
+        if (help) row(`${lineName(k)} ${t('crFor_family')}`, `${help.show}${help.hours ? ` (${content(help.hours)})` : ''}`);
+      }
+      row(t('crSchedule'), port.schedule?.url);
+      row(t('officialSite'), port.url);
+    }
     if (gate) row(t('bestGate'), `${guideName((g.entrances.find(e => e.lat === gate.lat && e.lon === gate.lon) || g.entrances[0]).name)} (${place(gate)})`);
     row(t('hours'), say(p.hours, id));
     row(t('cutoff'), say(p.cutoff, id));
@@ -1627,6 +1654,8 @@ function tripText(full = true) {
   if (state.currency && rates) put(t('fxRate', { d: new Intl.DateTimeFormat(state.lang, { dateStyle: 'medium' }).format(rates.at) }) + ' Rates By Exchange Rate API https://www.exchangerate-api.com');
   put('', `== ${t('xpOverview')} ==`);
   plan.days.forEach((d, i) => put(`${dayName(i)}${zh ? '：' : ': '}${d.stay ? t('originPlayDay', { name: nameOf(POIS[d.stay]) }) : [d.legs[0].part > 1 ? t('overnight') : nameOf(POIS[d.legs[0].from]), ...d.legs.map(l => l.part < l.parts ? t('overnight') : nameOf(POIS[l.to]))].join(' → ')}`));
+  const ports = full ? portsBy(plan.route, NEAR_PORT) : [];
+  if (ports.length) put('', pair(t('crOnTrip', { n: ports.length, d: distText(NEAR_PORT) }), ports.map(({ p }) => `${nameOf(p)} (${portRegions(p)})`).join(zh ? '；' : '; ')));
   const { order, stops: stopsIn } = tripLands();
   if (order.length) put('', `== ${t('drv')} ==`);
   for (const code of order) {
@@ -1822,8 +1851,9 @@ function poiCard(id) {
         + (seen.length ? sourceHtml({ checked: seen[0].checked, sources: seen.map(f => ({ title: f.title, url: f.url })) }) : '');
     }
   }
-  const unis = campusesBy([id], NEAR_CAMPUS);
+  const unis = campusesBy([id], NEAR_CAMPUS), ports = portsBy([id], NEAR_PORT);
   if (unis.length) body += `<h3>${esc(t('uniNear'))}</h3>${campusRows(unis)}`;
+  if (ports.length) body += `<h3>${esc(t('crNear'))}</h3>${portRows(ports)}`;
   body += socialHtml(socialTags(p)) + noteHtml(CITY_ATTRACTIONS[id] || GUIDES[id]);
 
   const isOrigin = id === state.origin, on = order.has(id);
@@ -1877,6 +1907,98 @@ function campusCard(id) {
   return cardHead(state.lang.startsWith('zh') ? `${nameOf(p)} ${p.latinName}` : nameOf(p), `<span>${esc(place)}${town && !place.includes(town) ? ` ${esc(town)}` : ''}</span><span>${esc(t('typeCampus'))}</span>`) +
     `<div class="body">${body}</div><footer>${foot}<button type="button" data-card="show">${esc(t('showPlace'))}</button></footer>`;
 }
+// ===================================================================== cruise ports and lines
+const CRUISE = DATA.CRUISE;
+const monthName = m => new Intl.DateTimeFormat(state.lang, { month: 'short', timeZone: 'UTC' }).format(Date.UTC(2027, m - 1, 15));
+// Months as runs, 5–9 or 11–3 across the new year.
+function monthsText(list) {
+  const has = new Set(list), next = m => m % 12 + 1, prev = m => (m + 10) % 12 + 1;
+  if (has.size === 12) return t('crAllYear');
+  const runs = [];
+  for (let m = 1; m <= 12; m++) {
+    if (!has.has(m) || has.has(prev(m))) continue;
+    let end = m;
+    while (has.has(next(end))) end = next(end);
+    runs.push(end === m ? monthName(m) : `${monthName(m)}–${monthName(end)}`);
+  }
+  return runs.join(/^(zh|ja)/.test(state.lang) ? '、' : ', ');
+}
+const regionName = code => t(`cr_${code}`);
+const portRegions = p => [...new Set(CRUISE.ports[p.id].trips.map(x => x.region))].slice(0, 3).map(regionName).join(' / ');
+const nightsText = ([a, b]) => t('crNights', { n: a === b ? a : `${a}–${b}` });
+const lineName = id => { const l = CRUISE.lines[id]; return state.lang.startsWith('zh') ? content(l.name.match(NAME_SPLIT)?.[1] || l.name) : l.latin; };
+const linesFrom = port => [...new Set(port.trips.flatMap(x => x.lines || []))];
+const chip = k => `<button type="button" data-line="${k}">${esc(lineName(k))}</button>`;
+const listSep = () => /^(zh|ja)/.test(state.lang) ? '、' : ', ';
+function fareHtml(f) {
+  const day = new Intl.DateTimeFormat(state.lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(f.seen));
+  const p = new Intl.NumberFormat(state.lang, { style: 'currency', currency: f.cur, maximumFractionDigits: 0 }).format(f.from);
+  return `<p class="fare">${esc(t('crPrice', { s: f.sailing, cabin: t(`cabin_${f.cabin}`), p, d: day }))} ${outLink(f.url, t('officialSite'))}</p>`;
+}
+function cruiseHtml(x) {
+  const lines = [...(x.lines || []).map(k => `<button type="button" class="link" data-line="${k}">${esc(lineName(k))}</button>`), ...(x.others || []).map(esc)];
+  return `<li><div class="row-between"><b>${esc(content(x.name))}</b><small>${dots(nightsText(x.nights), monthsText(x.months))}</small></div>
+    ${content(x.name).includes(regionName(x.region)) ? '' : `<small>${esc(regionName(x.region))}</small>`}
+    <p>${esc(t('crCalls'))}: ${esc(x.calls.map(content).join(' → '))}</p>${x.scenic?.length ? `<p>${esc(t('crScenic'))}: ${esc(x.scenic.map(content).join(listSep()))}</p>` : ''}
+    <p>${esc(t('crLines'))}: ${lines.join(listSep())}</p>${x.price ? fareHtml(x.price) : ''}<p>${outLink(x.url, x.title)}</p></li>`;
+}
+function portCard(id) {
+  const p = POIS[id], port = CRUISE.ports[id], near = POIS[p.near];
+  const terminal = x => `<li>${goTo(x, x.name)}${x.url ? ` ${outLink(x.url, t('officialSite'))}` : ''}<small>${directions(x)}</small></li>`;
+  const body = `<p>${esc(t('crIntro'))}</p>${siteLink(port.url)}
+    <h3>${esc(t('crSeason'))}</h3><p>${esc(monthsText(port.season))}</p>
+    <h3>${esc(t('crTrips'))} ${port.trips.length}</h3><ul class="cruises">${port.trips.map(cruiseHtml).join('')}</ul>
+    <h3>${esc(t('crLinesHere'))}</h3><p class="chips">${linesFrom(port).map(chip).join('')}</p><p class="hint">${esc(t('crLineHint'))}</p>
+    <details class="more-lines"><summary>${esc(t('crOtherLines'))}</summary><p class="chips">${Object.keys(CRUISE.lines).filter(k => !linesFrom(port).includes(k)).map(chip).join('')}</p></details>
+    <h3>${esc(t('crTerminals'))}</h3><ul class="links">${port.terminals.map(terminal).join('')}</ul>
+    <h3>${esc(t('crParking'))}</h3>${port.parking ? `<p>${esc(content(port.parking.text))}</p><p>${outLink(port.parking.url, port.parking.title)}</p>` : `<p>${esc(content(port.parking_none))}</p>`}
+    ${port.tips?.length ? `<h3>${esc(t('crTips'))}</h3><ul class="lines">${port.tips.map(x => `<li>${esc(content(x))}</li>`).join('')}</ul>` : ''}
+    <h3>${esc(t('crSchedule'))}</h3>${port.schedule ? `<p>${outLink(port.schedule.url, port.schedule.title)}</p>` : `<p>${esc(content(port.schedule_none))}</p>`}
+    <h3>${esc(t('crNearStop'))}</h3><ul class="links"><li><button type="button" data-open="${near.id}">${esc(nameOf(near))}</button><small>${esc(distText(Math.max(1, core.straightMiles(p, near))))}</small></li></ul>
+    ${sosHtml(p)}<p class="hint">${esc(t('crHint'))}</p>${sourceHtml(p)}`;
+  const foot = (id === state.origin ? `<p>${esc(t('isOrigin'))}</p>` : `<button type="button" data-card="origin">${esc(t('crStart'))}</button>`) +
+    (id === state.end ? `<button type="button" data-card="loop">${esc(t('makeLoop'))}</button>` : id === state.origin ? '' : `<button type="button" data-card="end">${esc(t('crEnd'))}</button>`);
+  return cardHead(state.lang.startsWith('zh') ? `${nameOf(p)} ${p.latinName}` : nameOf(p), `<span>${esc(placeLine(p))}</span><span>${esc(t('typePort'))}</span>`) +
+    `<div class="body">${body}</div><footer>${foot}<button type="button" data-card="show">${esc(t('showPlace'))}</button></footer>`;
+}
+const dayOf = s => new Intl.DateTimeFormat(state.lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(s));
+// By whom each number is for; where a line lists one number per ship, the first few show and the rest fold away.
+function helpLines(list, row) {
+  return ['family', 'guest', 'medical'].map(k => list.filter(e => e.for === k)).filter(g => g.length).map(g => `<p class="help-for"><b>${esc(t(`crFor_${g[0].for}`))}</b></p>` + (g.length <= 4
+    ? `<ul class="sos-lines">${g.map(row).join('')}</ul>`
+    : `<ul class="sos-lines">${g.slice(0, 3).map(row).join('')}</ul><details><summary>${esc(t('crMoreNumbers', { n: g.length - 3 }))}</summary><ul class="sos-lines">${g.slice(3).map((e, i) => row(e, i + 3, g)).join('')}</ul></details>`)).join('');
+}
+function lineCard(portId, id) {
+  const l = CRUISE.lines[id], v = CRUISE.vsp, c = CRUISE.cvssa, mine = c.lines[id];
+  const help = (e, i, all) => `<li>${telLink(e.tel, e.show)}${e.hours ? ` <span>${esc(content(e.hours))}</span>` : ''}<small>${esc(content(e.note))}${i && all[i - 1].url === e.url ? '' : ` ${outLink(e.url, e.title)}`}</small></li>`;
+  const event = x => `<li><b>${x.year}${x.ship ? ` ${esc(x.ship)}` : ''}</b>${x.deaths ? ` <span>${esc(t('crDeaths', { n: x.deaths }))}</span>` : ''}<small>${esc(content(x.what))} ${outLink(x.url, x.title)}</small></li>`;
+  const ships = l.vsp || [];
+  const quarters = c.quarters.map(q => q.q);
+  const body = `${siteLink(l.url)}
+    <h3>${esc(t('crRegions'))}</h3><p>${esc(l.regions.map(regionName).join(listSep()))}${l.ships ? ` · ${esc(t('crShips', { n: l.ships }))}` : ''}</p>
+    <h3>${esc(t('crEmergency'))}</h3>${l.emergency.length ? helpLines(l.emergency, help) : `<p>${esc(l.emergency_note ? content(l.emergency_note) : t('crEmergencyNone'))}</p>`}
+    ${l.onboard ? `<p><b>${esc(t('crOnboard'))}</b> ${esc(content(l.onboard.text))} ${outLink(l.onboard.url, l.onboard.title)}</p>` : ''}
+    <h3>${esc(t('crSafety'))}</h3><p class="hint">${esc(t('crSafetyNote'))}</p>
+    <div class="guide"><details data-section="vsp"${openSections.has('vsp') ? ' open' : ''}><summary>${esc(t('crVsp'))}<small>${ships.length ? esc(t('crVspSum', { n: ships.length, lo: Math.min(...ships.map(x => x.score)), hi: Math.max(...ships.map(x => x.score)) })) : ''}</small></summary>
+      <p class="hint">${esc(t('crVspNote'))}</p>
+      ${ships.length ? `<table class="vsp"><tbody>${ships.map(x => `<tr><th>${esc(x.ship)}</th><td>${x.score}${x.score <= 85 ? ` <em>${esc(t('crVspFail'))}</em>` : ''}</td><td>${esc(dayOf(x.date))}</td></tr>`).join('')}</tbody></table>` : `<p>${esc(t('crVspNone'))}</p>`}
+      ${sourceHtml({ checked: v.seen, sources: [{ title: v.title, url: v.url }] })}</details></div>
+    <div class="guide"><details data-section="cvssa"${openSections.has('cvssa') ? ' open' : ''}><summary>${esc(t('crCvssa'))}<small>${mine ? mine.total : ''}</small></summary>
+      <p class="hint">${esc(t('crCvssaNote'))}</p>
+      ${!Object.keys(c.lines).length ? `<p>${esc(t('crCvssaOpen'))}</p>` : mine ? `<p>${esc(t('crCvssaSum', { n: mine.total, q: `${quarters[quarters.length - 1]}–${quarters[0]}` }))}</p>
+        <ul class="lines">${Object.entries(mine.kinds).filter(([, n]) => n).map(([k, n]) => `<li lang="en">${esc(k)}: ${n}</li>`).join('')}</ul>
+        <p class="hint">${esc(quarters.map(q => `${q}: ${mine.by[q] || 0}`).join(' · '))}</p>` : `<p>${esc(t('crCvssaNone'))}</p>`}
+      <p>${esc(t('crQuarters'))}: ${c.quarters.map(q => outLink(q.url, q.q)).join(' ')}</p></details></div>
+    <div class="guide"><details data-section="incidents"${openSections.has('incidents') ? ' open' : ''}><summary>${esc(t('crIncidents'))}<small>${l.incidents.length}</small></summary>
+      <p class="hint">${esc(t('crIncidentsNote'))}</p>
+      ${l.incidents.length ? `<ul class="lines">${l.incidents.map(event).join('')}</ul>` : `<p>${esc(t('crIncidentsNone'))}</p>`}</details></div>
+    <div class="guide"><details data-section="actions"${openSections.has('actions') ? ' open' : ''}><summary>${esc(t('crActions'))}<small>${l.actions.length}</small></summary>
+      <p class="hint">${esc(t('crActionsNote'))}</p>
+      ${l.actions.length ? `<ul class="lines">${l.actions.map(event).join('')}</ul>` : `<p>${esc(t('crActionsNone'))}</p>`}</details></div>
+    ${sourceHtml({ checked: CRUISE.checked, sources: l.sources })}`;
+  return cardHead(lineName(id) === l.latin ? l.latin : `${lineName(id)} ${l.latin}`, `<span>${esc(t(`tier_${l.tier}`))}</span><span>${esc(l.group)}</span>`) +
+    `<div class="body">${body}</div><footer><button type="button" data-card="back">${esc(t('back', { name: nameOf(POIS[portId]) }))}</button></footer>`;
+}
 function sightCard(cityId, sightId) {
   const a = CITY_ATTRACTIONS[cityId].find(x => x.id === sightId), city = nameOf(POIS[cityId]);
   if (a.brief) return briefCard(a, city);
@@ -1889,15 +2011,15 @@ function renderCard() {
   el.hidden = !c;
   if (!c) return;
   const top = el.querySelector('.body')?.scrollTop || 0;
-  el.innerHTML = c.sight ? sightCard(c.id, c.sight) : isCampus(POIS[c.id]) ? campusCard(c.id) : poiCard(c.id);
-  el.dataset.key = `${c.id}/${c.sight || ''}`;
+  el.innerHTML = c.sight ? sightCard(c.id, c.sight) : c.line ? lineCard(c.id, c.line) : isCampus(POIS[c.id]) ? campusCard(c.id) : isPort(POIS[c.id]) ? portCard(c.id) : poiCard(c.id);
+  el.dataset.key = `${c.id}/${c.sight || c.line || ''}`;
   cardPrices(el.querySelector('.body'), c.id);
   el.querySelector('.body').scrollTop = top;
 }
 let cardOpener = null;
-function openCard(id, sight = null) {
+function openCard(id, sight = null, line = null) {
   if (!state.card) cardOpener = document.activeElement;
-  state.card = { id, sight };
+  state.card = { id, sight, line };
   loadLive(id);
   loadWeather(id);
   loadRates();
@@ -1982,7 +2104,8 @@ function nearby(center) {
   // the zone colours need explaining only when zones are near enough to see
   const zones = cities.some(id => CITY_MICRO[id] && Math.abs(CITY_MICRO[id].center[0] - center[0]) < 0.5 && Math.abs(CITY_MICRO[id].center[1] - center[1]) < 0.8);
   const unis = center && isMicro() ? shownCampuses().filter(p => !order.has(p.id) && Math.abs(p.lat - center[0]) < 1 && Math.abs(p.lon - center[1]) < 1.5) : [];
-  return { cities, parks, zones, unis, key: `${cities}|${parks}|${zones}|${unis.map(p => p.id)}|${parks.length && [state.camps, state.travel, state.rvType, state.rvFt, state.startDate, roadsVersion]}` };
+  const ports = center && isMicro() ? PORTS.filter(p => isShown(p) && Math.abs(p.lat - center[0]) < 1 && Math.abs(p.lon - center[1]) < 1.5) : [];
+  return { cities, parks, zones, unis, ports, key: `${cities}|${parks}|${zones}|${unis.map(p => p.id)}|${ports.map(p => p.id)}|${parks.length && [state.camps, state.travel, state.rvType, state.rvFt, state.startDate, roadsVersion]}` };
 }
 function parkItems(parks) {
   const items = [], seen = new Set();
@@ -2022,8 +2145,12 @@ function microZones(cities) {
 function zonePopup(z) {
   return `<div class="zone-pop"><b>${esc(content(z.name))}</b>${score(`${z.score} ${z.grade}`, z.tier)}<br>${esc(content(z.note))}<br>${zoneTip(z)}</div>`;
 }
-function microItems(cities, unis) {
+function microItems(cities, unis, ports) {
   const items = unis.map(p => ({ lat: p.lat, lon: p.lon, z: 310, title: mapName(p), open: () => openCard(p.id), html: `<div class="item dot campus"></div>${label('near', mapName(p), 9)}` }));
+  for (const p of ports) for (const x of CRUISE.ports[p.id].terminals) {
+    const name = CRUISE.ports[p.id].terminals.length > 1 ? x.name : mapName(p);
+    items.push({ lat: x.lat, lon: x.lon, z: 320, title: name, open: () => openCard(p.id), html: `<div class="item dot port"></div>${label('near', name, 9)}` });
+  }
   for (const id of cities) {
     for (const z of CITY_MICRO[id]?.zones || []) {
       const lat = Math.max(...z.coords.map(c => c[0])); // label sits on the top edge, clear of the colour
@@ -2183,7 +2310,7 @@ const leafletEngine = {
   drawMicro() {
     if (!isMicro()) { this.micro.remove(); return; }
     this.micro.addTo(this.map);
-    const at = this.map.getCenter(), c = at.wrap(), by = Math.round(at.lng - c.lng), around = nearby([c.lat, c.lng]), { cities, parks, unis } = around, key = `${around.key}|${by}`;
+    const at = this.map.getCenter(), c = at.wrap(), by = Math.round(at.lng - c.lng), around = nearby([c.lat, c.lng]), { cities, parks, unis, ports } = around, key = `${around.key}|${by}`;
     if (key === this.cityKey) return;
     this.cityKey = key;
     const moved = pts => pts.map(p => Array.isArray(p[0]) ? moved(p) : [p[0], p[1] + by]);
@@ -2191,7 +2318,7 @@ const leafletEngine = {
     microZones(cities).forEach(z => L.polygon(moved(z.coords), { pane: 'zones', color: TIER_COLOR[z.tier], weight: 2, fillOpacity: 0.28 }).bindPopup(zonePopup(z), { maxWidth: 290 }).addTo(this.micro));
     parkLines(parks).forEach(l => PARK_LINE[l.kind].forEach(({ dash, ...s }, i) =>
       L.polyline(moved(l.pts), { ...s, dashArray: dash?.join(' '), lineCap: dash ? 'butt' : 'round', interactive: !i }).bindPopup(() => pricedPopup(l.popup, ...l.pts[0]), { maxWidth: 290 }).addTo(this.micro)));
-    [...microItems(cities, unis), ...parkItems(parks)].forEach(it => this.marker(it).addTo(this.micro));
+    [...microItems(cities, unis, ports), ...parkItems(parks)].forEach(it => this.marker(it).addTo(this.micro));
     renderLegend(around);
   },
   refreshMicro() { if (this.map) { this.drawMicro(); this.tidy(); } },
@@ -2309,7 +2436,7 @@ const googleEngine = {
   },
   drawMicro() {
     const c = this.map.getCenter();
-    const around = nearby(c && [c.lat(), c.lng()]), { cities, parks, unis, key } = around;
+    const around = nearby(c && [c.lat(), c.lng()]), { cities, parks, unis, ports, key } = around;
     if (key === this.cityKey) return;
     this.cityKey = key;
     this.polys.forEach(p => p.setMap(null));
@@ -2328,7 +2455,7 @@ const googleEngine = {
       if (!i) line.addListener('click', ev => this.popup(l.popup, ev.latLng));
       this.polys.push(line);
     }));
-    this.micro.set([...microItems(cities, unis), ...parkItems(parks)]);
+    this.micro.set([...microItems(cities, unis, ports), ...parkItems(parks)]);
     renderLegend(around);
   },
   refreshMicro() { if (this.map) this.drawMicro(); },
@@ -2411,8 +2538,9 @@ function goToPoint(lat, lon, zoom = 14) {
   engine().setView({ lat, lon, zoom }, true);
   if (isPhone()) { openSheet(false); closeCard(); }
 }
-function renderLegend({ zones, parks, cities, unis }) {
-  const spots = [cities.some(id => CITY_ATTRACTIONS[id]) && ['spot sight', 'attractions'], isMicro() && cities.some(id => TRANSIT.cities[id]) && ['spot lot', 'ride', 'P'], (isMicro() ? unis.length : showsCampuses()) && ['dot campus', 'typeCampus']].filter(Boolean)
+function renderLegend({ zones, parks, cities, unis, ports }) {
+  const spots = [cities.some(id => CITY_ATTRACTIONS[id]) && ['spot sight', 'attractions'], isMicro() && cities.some(id => TRANSIT.cities[id]) && ['spot lot', 'ride', 'P'], (isMicro() ? unis.length : showsCampuses()) && ['dot campus', 'typeCampus'],
+    (isMicro() ? ports.length : PORTS.some(isShown)) && ['dot port', 'typePort']].filter(Boolean)
     .map(([k, s, mark = '']) => `<li><i class="${k}">${mark}</i>${esc(t(s))}</li>`).join('');
   $('legend').innerHTML = !isMicro() ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li>${plan.days.some(d => d.legs.some(l => l.parts > 1)) ? `<li><i class="bed"></i>${esc(t('overnight'))}</li>` : ''}${spots}</ul><p>${esc(t('legZoomHint'))}</p>`
     : (zones || !parks.length && !spots ? `<ul>${[['safe', 'legSafe'], ['warn', 'legWarn'], ['danger', 'legDanger']].map(([k, s]) => `<li class="t-${k}"><i class="box"></i>${esc(t(s))}</li>`).join('')}</ul><p>${esc(t('legApprox'))}</p>` : '') + (spots && `<ul>${spots}</ul>`)
@@ -2656,6 +2784,15 @@ for (const id of ['uniQs', 'uniUs']) on(id, 'change', e => {
   drawMap();
   toast(t(state[id] ? 'toastUniOn' : 'toastUniOff', { n: CAMPUSES.filter(p => p[id === 'uniQs' ? 'qs' : 'us']).length }));
 });
+on('cruise', 'change', e => {
+  state.cruise = e.target.checked;
+  save();
+  renderTrip();
+  renderPlaces();
+  renderCard();
+  drawMap();
+  toast(t(state.cruise ? 'toastCruiseOn' : 'toastCruiseOff', { n: PORTS.length }));
+});
 on('placeList', 'click', e => {
   const b = e.target.closest('[data-see]');
   if (!b) return;
@@ -2665,10 +2802,11 @@ on('placeList', 'click', e => {
   openCard(city, sight);
 });
 on('card', 'click', e => {
-  const b = e.target.closest('[data-card], [data-sight], [data-go], [data-open]');
+  const b = e.target.closest('[data-card], [data-sight], [data-go], [data-open], [data-line]');
   if (!b) return;
   const { id } = state.card;
   if (b.dataset.open) return openCard(b.dataset.open);
+  if (b.dataset.line) return openCard(id, null, b.dataset.line);
   if (b.dataset.sight) return openCard(id, b.dataset.sight);
   if (b.dataset.go) return goToPoint(...b.dataset.go.split(',').map(Number));
   ({ close: closeCard, back: () => openCard(id), toggle: () => toggleStop(id), origin: () => chooseOrigin(id), end: () => chooseEnd(id), loop: () => setEnd(''), fly: () => flyToCity(id), lots: () => flyToLots(id), park: () => flyToPark(id), drive: () => flyToDrive(id), date: showDate, sights: () => showSights(id),

@@ -85,7 +85,7 @@ function createCore(DATA) {
 
   const only = (test, a, b) => test(a) !== test(b);
   const inState = s => p => p.state === s;
-  const oneOf = (...ids) => p => ids.includes(p.id) || ids.includes(p.isle); // a university names a stop on its island
+  const oneOf = (...ids) => p => ids.includes(p.id) || ids.includes(p.isle); // a university or a cruise port names a stop on its island
   const onIreland = p => p.state === 'EU-IE' || p.isle === 'ireland';
   const among = (...states) => p => states.includes(p.state);
   // Each rule names a landmass; a leg that has exactly one end on it must cross water.
@@ -219,9 +219,12 @@ function createCore(DATA) {
   const barred = through => { const codes = through.map(([code]) => code); return codes.some(code => NEVER.includes(code)) || SHUT.some(pair => pair.every(code => codes.includes(code))); };
   // The countries a road runs through, as codes, and whether one of them is closed: read once, used in every search.
   const withCodes = edge => Object.assign(edge, { codes: edge.through.map(([code]) => code), closed: edge.through.some(([code]) => CLOSED.includes(code)) });
-  LINES.roads.forEach((row, i) => {
+  // The roads traced from a cruise port to its nearest stops (portOnly) meet near the port, so a leg between two other stops never uses them.
+  [...LINES.roads, ...(DATA.PORT_ROADS?.roads || []).map((row, j) => [row, DATA.PORT_ROADS.ports[j].split(' ')])].forEach((row, i) => {
+    const portOnly = Array.isArray(row) ? row[1] : null;
+    if (portOnly) row = row[0];
     const [a, b, miles, minutes, land, name] = row.split(' ', 6);
-    const edge = withCodes({ miles: +miles, minutes: +minutes, land, name: name === '-' ? '' : name.replace('_', ' '), row, through: milesIn(land === '-' ? roadLands[i] : land, +miles) });
+    const edge = withCodes({ miles: +miles, minutes: +minutes, land, name: name === '-' ? '' : name.replace('_', ' '), row, portOnly, through: milesIn(land === '-' ? roadLands[i] : land, +miles) });
     if (barred(edge.through)) return;
     for (const [from, to, back] of [[a, b, false], [b, a, true]]) {
       if (!network.has(from)) network.set(from, []);
@@ -232,7 +235,7 @@ function createCore(DATA) {
   // and is kept, so the next call from the same place carries on from there; the answers are those of a full search.
   const waysFrom = new Map();
   function ways(from, lands, to) {
-    const key = `${from} ${lands.join()}`;
+    const ends = [from, to].filter(id => POIS[id] && isExtra(POIS[id])), key = `${from} ${lands.join()} ${ends.join()}`;
     let search = waysFrom.get(key);
     if (!search) waysFrom.set(key, search = { best: new Map([[from, { minutes: 0 }]]), keys: [0], nodes: [from] });
     // A binary heap kept as two arrays, minutes and places, so a long search makes no garbage.
@@ -265,7 +268,9 @@ function createCore(DATA) {
       const minutes = keys[0], at = pop(), here = best.get(at);
       if (minutes > here.minutes) continue;
       here.done = true;
+      if (at !== from && POIS[at] && isExtra(POIS[at])) continue; // a road may end at a port or a university, never pass through one
       for (const e of network.get(at) || []) {
+        if (e.portOnly && !e.portOnly.some(id => ends.includes(id))) continue;
         const shut = (e.closed || china) && e.codes.some(barredFor);
         const m = minutes + e.minutes * (shut ? DETOUR : e.land === '-' || lands.includes(e.land) ? 1 : ABROAD);
         const known = best.get(e.to);
@@ -280,12 +285,14 @@ function createCore(DATA) {
     }
     return best;
   }
-  // The road map was drawn for the stops. A university joins it at the nearest point of any road, over a straight last stretch.
+  // The road map was drawn for the stops. A university or a cruise port also joins it at the nearest point of any road, over a straight last stretch:
+  // for a port that is only the fallback where the roads traced from it (port_roads.json) go a long way round, as in Shanghai.
   const JOIN_MILES = 40, SPUR_MPH = 35;
+  const isExtra = p => p.type === 'campus' || p.type === 'port';
   let roadLines = null;
-  const joined = new Map(); // university -> where it joins, or null when no road is near
+  const joined = new Map(); // university or port -> where it joins, or null when no road is near
   function joinRoad(id) {
-    if (POIS[id].type !== 'campus' || joined.has(id)) return;
+    if (!isExtra(POIS[id]) || joined.has(id)) return;
     roadLines ||= LINES.roads.map((row, i) => {
       const [a, b, miles, minutes, land, name] = row.split(' ', 6);
       return { a, b, miles: +miles, minutes: +minutes, land, through: milesIn(land === '-' ? roadLands[i] : land, +miles), name: name === '-' ? '' : name.replace('_', ' '), pts: decodeAt(row.slice(row.lastIndexOf(' ') + 1), 1e4) };
@@ -353,8 +360,8 @@ function createCore(DATA) {
     const miles = edges.reduce((s, e) => s + e.miles, 0);
     // Grand Canyon to Zion really is 250 miles round for 99 across; much more than that is a gap in the road map.
     if (miles > straightMiles(a, b) * 5 + 40) return null;
-    // The map was not drawn for universities, so a long way round to one mostly means its own road is missing.
-    if ([a, b].some(p => p.type === 'campus') && miles > straightMiles(a, b) * 1.8 + 10) return null;
+    // The map was not drawn for universities and ports, so a long way round to one mostly means its own road is missing.
+    if ([a, b].some(isExtra) && miles > straightMiles(a, b) * 1.8 + 10) return null;
     const road = { miles, pts: () => edges.flatMap((e, i) => {
       const pts = e.line ? [...e.line] : decodeAt(e.row.slice(e.row.lastIndexOf(' ') + 1), 1e4);
       return (e.back ? pts.reverse() : pts).slice(i ? 1 : 0);
@@ -867,12 +874,12 @@ function createCore(DATA) {
   }
 
   // ---------------------------------------------------------------- choosing stops
-  // Universities are never chosen for anyone: every list below holds cities and parks only.
-  const chosenFor = p => p.type !== 'campus' && !p.byBoat;
+  // Universities and cruise ports are never chosen for anyone: every list below holds cities and parks only.
+  const chosenFor = p => !isExtra(p) && !p.byBoat;
   // Where the UK Foreign Office advises against all but essential travel, a stop joins a trip only if the trip already goes to that country.
   const advisedAgainst = p => ['all', 'essential'].includes(p.advisory?.level);
   function poisInStates(states) {
-    const all = Object.values(POIS).filter(p => p.type !== 'campus');
+    const all = Object.values(POIS).filter(p => !isExtra(p));
     if (!states.length) return all;
     const set = new Set(states);
     return all.filter(p => set.has(p.state) || set.has(p.area));

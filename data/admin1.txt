@@ -596,6 +596,55 @@ plitvice|HR-13|Zadar|
 plovdiv|BG-16|Plovdiv|
 pohang|KR-47|North Gyeongsang|
 pokhara|NP-GA|Gandaki Zone|
+port_amsterdam|NL-NH|North Holland|
+port_auckland|NZ-AUK|Auckland|
+port_baltimore|US-MD|Maryland|
+port_barcelona|ES-B|Barcelona|Cataluña
+port_bergen|NO-12|Hordaland|
+port_boston|US-MA|Massachusetts|
+port_brisbane|AU-QLD|Queensland|
+port_busan|KR-26|Busan|
+port_canaveral|US-FL|Florida|
+port_capeliberty|US-NJ|New Jersey|
+port_civitavecchia|IT-RM|Rome|Lazio
+port_copenhagen|DK-84|Denmark|
+port_ftlauderdale|US-FL|Florida|
+port_galveston|US-TX|Texas|
+port_genoa|IT-GE|Liguria|Liguria
+port_hamburg|DE-HH|Hamburg|
+port_hongkong|HK-X06~|Kowloon City|
+port_jacksonville|US-FL|Florida|
+port_kaohsiung|TW-KHH|Kaohsiung|
+port_keelung|TW-KEE|Keelung|
+port_kiel|DE-SH|Schleswig-Holstein|
+port_kobe|JP-28|Hyōgo Prefecture|
+port_lisbon|PT-11|Lisbon|
+port_longbeach|US-CA|California|
+port_losangeles|US-CA|California|
+port_marseille|FR-13|Bouches-du-Rhône|Provence-Alpes-Côte-d'Azur
+port_melbourne|AU-VIC|Victoria|
+port_miami|US-FL|Florida|
+port_mobile|US-AL|Alabama|
+port_neworleans|US-LA|Louisiana|
+port_newyork|US-NY|New York|
+port_piraeus|GR-A1|Attica|
+port_quebec|CA-QC|Quebec|
+port_sandiego|US-CA|California|
+port_sanfrancisco|US-CA|California|
+port_seattle|US-WA|Washington|
+port_seward|US-AK|Alaska|
+port_shanghai|CN-SH|Shanghai|
+port_singapore|SG-01|Central Singapore Community Development Council|
+port_southampton|GB-HAM|Hampshire|England
+port_sydney|AU-NSW|New South Wales|
+port_tampa|US-FL|Florida|
+port_tokyo|JP-13|Tokyo|
+port_trieste|IT-TS|Trieste|Friuli-Venezia Giulia
+port_vancouver|CA-BC|British Columbia|
+port_venice|IT-VE|Venice|Veneto
+port_warnemunde|DE-MV|Mecklenburg-Western Pomerania|
+port_whittier|US-AK|Alaska|
+port_yokohama|JP-14|Kanagawa Prefecture|
 portarthur|AU-TAS|Tasmania|
 portland|US-OR|Oregon|
 portlincoln|AU-SA|South Australia|

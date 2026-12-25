@@ -307,7 +307,8 @@ test('browser', opts, async s => {
       assert.match(await text(p, '#originBody'), /美國西部[\s\S]*加州[\s\S]*16 站[\s\S]*美國東北部[\s\S]*加拿大[\s\S]*墨西哥/);
       await go('[data-area=CA]');
       assert.equal(await text(p, '#originTitle'), '加州');
-      assert.equal(await p.locator('#originBody [data-origin]').count(), 16);
+      assert.equal(await p.locator('#originBody [data-origin]').count(), 20, 'its 16 stops and 4 cruise ports');
+      assert.match(await text(p, '#originBody'), /郵輪港口[\s\S]*Port of Los Angeles|郵輪港口[\s\S]*洛杉磯/);
       await p.click('#originBack');
       await p.click('#originRegions [data-region=EA]');
       await go('[data-area=EA-KR]');
@@ -321,7 +322,8 @@ test('browser', opts, async s => {
       assert.match(await text(p, '#originBody'), /最近用過\s*洛杉磯/);
       await p.fill('#originSearch', '德國');
       // every stop in Germany, and the odd one that names Germany in its own text
-      const germany = [...Object.values(D.POIS), ...BATCHES.flat()].filter(x => x.state === 'EU-DE').length, found = await p.locator('#originBody [data-origin]').count();
+      const ports = Object.values(JSON.parse(readFileSync(new URL('../data/cruise.json', import.meta.url), 'utf8')).ports).filter(x => x.country === 'DE').length;
+      const germany = [...Object.values(D.POIS), ...BATCHES.flat()].filter(x => x.state === 'EU-DE').length + ports, found = await p.locator('#originBody [data-origin]').count();
       assert.ok(found >= germany && found <= germany + 3, `${found} for ${germany} in Germany`);
       await p.click('#originDialog [data-close]');
       assert.ok(await p.locator('#originDialog').isHidden());
@@ -874,6 +876,39 @@ test('browser', opts, async s => {
       await p.reload();
       await p.waitForSelector('.day', { state: 'attached' });
       assert.match(await p.locator('#dayList').textContent(), /Stanford University/);
+    }),
+    s.test('cruise ports: on the map, near the trip, with cruises, lines, emergency numbers and records that keep their limits', async t => {
+      const p = await open(t, { state: { lang: 'en', started: true } });
+      const pins = () => p.locator('#leafletMap :is(.dot.port, .pin.port)').count();
+      assert.ok(await pins() >= 45);
+      await p.locator('#dayList details.unis summary', { hasText: 'cruise ports' }).click();
+      await p.click('#dayList [data-open=port_losangeles]');
+      assert.match(await text(p, '#card'), /Typical cruises/);
+      assert.doesNotMatch(await text(p, '#card'), /Safety score/);
+      assert.ok(await p.locator('#card .cruises > li').count() >= 1);
+      assert.equal(await p.locator('#card [data-card=toggle]').count(), 0, 'a port is a start or an end, never a stop on the way');
+      assert.ok(await p.locator('#card details.more-lines [data-line]').count() >= 1, 'every other line opens from here too');
+      await p.locator('#card .chips [data-line]').first().click();
+      assert.ok(await p.locator('#card a[href^="tel:"]').count() >= 1);
+      for (const k of ['vsp', 'cvssa', 'incidents', 'actions']) assert.equal(await p.locator(`#card details[data-section=${k}]`).count(), 1, k);
+      assert.match(await text(p, '#card'), /not combined into one score/);
+      assert.equal(await p.locator('#card .score').count(), 0, 'no red, yellow or green for a cruise line');
+      await p.click('#card [data-card=back]');
+      await p.click('#card [data-card=end]');
+      await p.waitForFunction(() => JSON.parse(localStorage.sjrt01_state).end === 'port_losangeles');
+      assert.equal(await p.locator('#dayList .stop [data-open]').last().getAttribute('data-open'), 'port_losangeles');
+      await p.click('#tab-prefs');
+      assert.ok(await p.isChecked('#cruise'));
+      await p.uncheck('#cruise');
+      assert.equal(await pins(), 1, 'the port the trip ends at stays');
+      await p.check('#cruise');
+      await p.click('#tab-places');
+      await p.fill('#placeSearch', 'cruise');
+      assert.ok(await p.locator('#placeList [data-open^=port_]').count() >= 10);
+      assert.equal(await p.locator('#placeList li:has([data-open^=port_]) [data-pick]').count(), 0);
+      await p.click('#tab-trip');
+      await p.click('#tripTools [data-tool=export]');
+      assert.match(await p.inputValue('#exportText'), /Departure months: .*\n.*Typical cruises: /);
     }),
     s.test('city sights: found by name, listed in the city and marked on the map', async t => {
       const p = await open(t, { state: { lang: 'en', started: true } });
