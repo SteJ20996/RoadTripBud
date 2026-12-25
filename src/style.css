@@ -571,6 +571,19 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 .spot.scenic.step::before { content: none; }
 .spot.lot { width: 20px; height: 20px; border-radius: 4px; background: #fff; border: 2.5px solid #15181d; color: #15181d; font: 800 13px/1 Overpass, sans-serif; box-shadow: 0 0 3px rgb(0 0 0 / .5); }
 .spot.lot::before { content: none; }
+.spot.air { width: 22px; height: 22px; border-radius: 50%; background: #15181d; border: 2px solid #fff; color: #fff; box-shadow: 0 0 3px rgb(0 0 0 / .5); }
+.spot.air::before { content: none; }
+#legend i.spot.air { width: 18px; height: 18px; }
+dl.ride { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 10px 0 8px; }
+dl.ride dt { color: var(--muted); }
+dl.ride small { color: var(--muted); }
+dl.ride .link { padding: 0; min-height: 0; text-align: start; }
+.links.air li { display: block; }
+.links.air button { width: 100%; padding-bottom: 2px; text-align: start; }
+.links.air small { display: block; max-width: none; padding-bottom: 9px; text-align: start; }
+.segmented.kinds { flex-wrap: wrap; margin-top: 12px; }
+.segmented.kinds button { flex: 1 0 auto; padding-inline: 6px; white-space: nowrap; }
+#airBtn { margin-top: 12px; }
 .lots { list-style: none; border-bottom: 1px solid var(--line); margin: 8px 0; }
 .gap + .gap { margin-top: 8px; }
 #legend i.lot { font-size: 11px; font-style: normal; border-width: 2px; }

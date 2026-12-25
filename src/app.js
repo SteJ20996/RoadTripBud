@@ -348,6 +348,7 @@ function pinHtml(id, tag = 'i') {
   const start = id === state.origin, end = id === state.end;
   return `<${tag} class="pin ${POIS[id].type}${start ? ' start' : end ? ' end' : ''}">${start ? '★' : end ? FLAG : order.get(id) + 1}</${tag}>`;
 }
+const WINGS = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2c.8 0 1.2 1 1.2 2.2v2.3l5.6 3.4v1.7l-5.6-1.7v3l1.6 1.2v1.3L8 13.8l-2.8.8v-1.3l1.6-1.2v-3l-5.6 1.7V9.1l5.6-3.4V3.4C6.8 2.2 7.2 1.2 8 1.2z" fill="currentColor"/></svg>';
 const FLAG = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 15V2m0 0h9l-2.2 3.2L13 8.5H4" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 function stopRow(id, time = '', notes = []) {
   const p = POIS[id], w = state.startDate && weatherOn(id, parkDay(id));
@@ -632,7 +633,8 @@ const PICKS = {
   planOrigin: { title: 'originTitle', now: 'currentStart', value: () => draft.origin, choose: id => setDraft({ origin: id }) },
   planEnd: { title: 'endTitle', now: 'currentEnd', value: () => draft.end, choose: id => setDraft({ end: id, loop: false }) },
   planVia: { title: 'viaTitle', now: 'currentVia', none: 'planAny', value: () => draft.via, choose: id => setDraft({ via: id }) },
-  planTour: { title: 'tour', value: () => draft.tour, choose: chooseTour }
+  planTour: { title: 'tour', value: () => draft.tour, choose: chooseTour },
+  air: { title: 'air', value: () => '', choose: key => chooseRide(key) }
 };
 const byName = (a, b) => a.localeCompare(b, state.lang);
 const pickerStart = () => picker.kind.startsWith('plan') ? draft.origin : state.origin;
@@ -769,13 +771,14 @@ function chooseTour(id) {
 function renderOrigin() {
   const { kind, group, area, far } = picker, pick = PICKS[kind], q = fold(picker.q.trim()), now = pick.value();
   $('originSearch').hidden = !!far;
-  const tours = kind === 'planTour', search = t(tours ? 'tourSearch' : 'originSearch');
+  const tours = kind === 'planTour', air = kind === 'air', search = t(tours ? 'tourSearch' : air ? 'airSearch' : 'originSearch');
   $('originSearch').placeholder = search;
   $('originSearch').setAttribute('aria-label', search);
   $('originRegions').hidden = !!(far || q || area && !tours);
   $('originBack').hidden = !far && (!area || !!q) || tours;
   $('originTitle').textContent = tours ? t(pick.title) : far ? t('farTitle', { name: nameOf(POIS[far]) }) : area && !q ? stateName(area) : t(pick.title);
   if (tours) return renderTours(q);
+  if (air) return renderAir(q);
   if (far) {
     const stops = kind === 'start' ? tripNear(far).selected : [];
     const near = kind === 'end' ? `<button type="button" class="wide primary" data-far="near">${esc(t('farAlong'))}</button>`
@@ -2026,7 +2029,7 @@ function poiCard(id) {
   const notice = DATA.NOTICES?.[id], warn = p.advisory;
   let body = warn ? `<div class="cut advised ${warn.level}"><h3>${esc(t(`warn_${warn.level}`))}</h3><p>${esc(content(warn.text))}</p>${sourceHtml({ checked: warn.updated, sources: [{ title: 'GOV.UK', url: warn.url }] })}</div>` : '';
   body += notice ? `<div class="cut"><h3>${esc(t('notice'))}</h3><p>${esc(content(notice.text))}</p>${sourceHtml(notice)}</div>` : '';
-  body += `<p>${esc(content(p.summary))}</p>${stayHtml(DATA.STAYS.stops[id], id)}${sightsHtml(id)}${transitHtml(id)}${weatherHtml(id)}${passHtml(id)}${parkHtml(id)}`;
+  body += `<p>${esc(content(p.summary))}</p>${stayHtml(DATA.STAYS.stops[id], id)}${sightsHtml(id)}${airHtml(id)}${transitHtml(id)}${weatherHtml(id)}${passHtml(id)}${parkHtml(id)}`;
   body += `<h3>${esc(t('truth'))}</h3><p><b>${esc(content(noEmoji(p.truth.badge)))}</b><br>${esc(content(p.truth.fact))}</p>${p.estimated ? `<p class="hint">${esc(t({ advisory: 'safetyAdvisedNote', country: 'safetyCountryNote' }[p.safetyCap] || 'safetyGuessNote'))}</p>` : ''}`;
   const check = DATA.CHECKS.stops[id];
   body += factsHtml(p) + (check ? sourceHtml({ checked: DATA.CHECKS.checked, sources: check.sources }) + (check.open ? `<p class="hint">${esc(t('cardOpen'))}</p>` : '') : '') + licenceHtml(p) + landHtml(p) + sosHtml(p);
@@ -2136,6 +2139,75 @@ function cruiseHtml(x, i, id) {
     ${x.to ? `<p>${esc(t('crOneWay', { name: nameOf(POIS[x.to]) }))}${x.to_note ? ` ${esc(content(x.to_note))}` : ''}</p>` : ''}${x.plan_note ? `<p class="hint">${esc(content(x.plan_note))}</p>` : ''}
     <p>${esc(t('crLines') + colon())}${lines.join(listSep())}</p>${x.price ? fareHtml(x.price) : ''}<p>${outLink(x.url, x.title)}</p>${act}</li>`;
 }
+// ===================================================================== sightseeing flights: helicopters, small planes, seaplanes and balloons
+const AIR = DATA.AIR, AIR_KINDS = ['helicopter', 'plane', 'seaplane', 'balloon'];
+const RIDES = Object.entries(AIR.rides).flatMap(([stop, list]) => list.map((r, i) => ({ ...r, stop, i })));
+const rideName = r => state.lang.startsWith('zh') ? content(r.name) : r.latin || content(r.name);
+const flyer = r => AIR.operators[r.op], flyerName = o => state.lang.startsWith('zh') ? content(o.name) : o.latin;
+const ridePrice = r => t(r.price.per === 'person' ? 'airFrom' : 'airFromAll', { p: new Intl.NumberFormat(state.lang, { style: 'currency', currency: r.price.cur, maximumFractionDigits: 0 }).format(r.price.amount) });
+const rideFacts = r => [t(`air_${r.kind}`), r.air_min && t('airAloft', { m: minutesText(r.air_min) }), r.total_h && t('airTotal', { h: hoursText(r.total_h) }), r.price && ridePrice(r)];
+// Some texts give the address of a report: it becomes a link.
+const airText = s => esc(content(s)).replace(/https:\/\/[^\s）；。，、]+/g, u => outLink(u, t('airSource')));
+const airRules = x => `${x.note ? `<p>${airText(x.note)}</p>` : ''}${x.rules.length ? `<ul class="lines">${x.rules.map(r => `<li>${airText(r.what)} ${outLink(r.url, t('airSource'))}</li>`).join('')}</ul>` : ''}`;
+function airHtml(id) {
+  const rides = AIR.rides[id];
+  if (!rides) return AIR.places[id] ? `<h3>${esc(t('air'))}</h3>${airRules(AIR.places[id])}` : ''; // stopped or banned here: say so
+  return `<div class="row-between"><h3>${esc(t('air'))} ${rides.length}</h3><button type="button" class="link" data-card="air">${esc(t('airAll'))}</button></div>
+    <ul class="links air">${rides.map((r, i) => `<li><button type="button" data-ride="${i}">${esc(rideName(r))}</button><small>${dots(...rideFacts(r))}</small></li>`).join('')}</ul>`;
+}
+function rideCard(id, i) {
+  const r = AIR.rides[id][i], o = flyer(r), place = AIR.places[id], city = nameOf(POIS[id]), mapped = r.from.lat != null, far = mapped && core.straightMiles(POIS[id], r.from);
+  const fact = (key, text) => text ? `<dt>${esc(t(key))}</dt><dd>${text}</dd>` : '';
+  const event = x => `<li><b>${esc(dayOf(x.date))}</b> <span>${esc([x.deaths ? t('crDeaths', { n: x.deaths }) : '', x.missing ? t('airMissing', { n: x.missing }) : '', x.injured ? t('airHurt', { n: x.injured }) : ''].filter(Boolean).join(listSep()))}</span> <small>${airText(x.what)} ${outLink(x.url, x.title)}${x.news ? ` ${esc(t('airNews'))}` : ''}</small></li>`;
+  const body = `<p>${airText(r.sees)}</p>
+    <dl class="ride">${fact('airTime', esc([r.air_min && t('airAloft', { m: minutesText(r.air_min) }), r.total_h && t('airTotal', { h: hoursText(r.total_h) })].filter(Boolean).join(listSep())))}
+      ${fact('airPrice', r.price && `${esc(ridePrice(r))} <small>${esc(t('checkedOn', { d: dayOf(r.price.asOf) }))}${r.price.note ? ` · ${airText(r.price.note)}` : ''}</small>`)}
+      ${fact('airMonths', r.months && esc(monthsText(r.months)))}${fact('airWhen', r.when && airText(r.when))}
+      ${fact('airPlace', (mapped ? `<button type="button" class="link" data-go="${r.from.lat},${r.from.lon}">${esc(content(r.from.name))}</button>` : esc(content(r.from.name))) + (far > 30 ? ` <small>${esc(t('airFar', { name: city, d: distText(far) }))}</small>` : ''))}
+      ${fact('airLimits', r.limits && airText(r.limits))}${fact('airWeather', r.weather && airText(r.weather))}${fact('airBook', r.book && airText(r.book))}</dl>
+    ${r.note ? `<p class="hint">${airText(r.note)}</p>` : ''}${sourceHtml({ checked: r.checked, sources: [{ title: o.latin, url: r.url }] })}
+    ${place ? `<h3>${esc(t('airRules'))}</h3>${airRules(place)}` : ''}
+    <h3>${esc(t('airOperator'))}</h3><p><b>${esc(flyerName(o) === o.latin ? o.latin : `${flyerName(o)} ${o.latin}`)}</b> ${outLink(o.url, t('officialSite'))}</p>
+    ${o.phone ? `<p>${telLink(o.phone.tel, o.phone.show)}${o.phone.note ? ` <small>${esc(content(o.phone.note))}</small>` : ''}</p>` : ''}
+    <p>${o.licence ? `${airText(o.licence.what)} ${outLink(o.licence.url, t('airSource'))}${o.licence.weak ? ` <small>${esc(t('airLicenceOwn'))}</small>` : ''}` : esc(t('airLicenceNone'))}</p>
+    <h3>${esc(t('crSafety'))}</h3><p class="hint">${esc(t('airSafetyNote'))}</p>
+    ${o.accidents.length ? `<ul class="lines">${o.accidents.map(event).join('')}</ul>` : `<p>${esc(t('airAccidentsNone'))}</p>`}${o.safety_note ? `<p class="hint">${airText(o.safety_note)}</p>` : ''}`;
+  return cardHead(rideName(r), `<span>${esc(t(`air_${r.kind}`))}</span><span>${esc(city)}</span>`) +
+    `<div class="body">${body}${noteHtml(true)}</div><footer><button type="button" data-card="back">${esc(t('back', { name: city }))}</button></footer>`;
+}
+// Every flight on one list, by continent and country, or one kind at a time.
+function renderAir(q) {
+  const { group, land, air } = picker, all = RIDES.filter(r => !air || r.kind === air), at = r => core.countryOf(POIS[r.stop]);
+  const row = r => `<li><button type="button" data-fly="${r.stop}/${r.i}"><b>${esc(rideName(r))}</b><span class="rank">${esc(nameOf(POIS[r.stop]))}</span><small>${dots(...rideFacts(r), flyerName(flyer(r)))}</small></button></li>`;
+  const kinds = `<div class="segmented kinds">${['', ...AIR_KINDS].map(k => `<button type="button" data-kind="${k}" aria-pressed="${k === (air || '')}">${esc(t(k ? `air_${k}` : 'airAny'))}</button>`).join('')}</div>`;
+  const list = rides => {
+    const by = {};
+    for (const r of rides) (by[at(r)] ||= []).push(r);
+    return Object.entries(by).map(([c, rs]) => [countryName(c), rs]).sort((a, b) => b[1].length - a[1].length || byName(a[0], b[0]))
+      .map(([name, rs]) => `<h3>${esc(name)}</h3><ul class="tours">${rs.sort((a, b) => byName(nameOf(POIS[a.stop]), nameOf(POIS[b.stop]))).map(row).join('')}</ul>`).join('');
+  };
+  if (q) {
+    const found = all.filter(r => fold([rideName(r), toSimplified(r.name), r.name, r.latin, flyer(r).name, flyer(r).latin].join(' ')).includes(q) || haystack.get(r.stop).includes(q) || areaWords.get(areaOf(POIS[r.stop])).includes(q));
+    $('originBody').innerHTML = kinds + (found.length ? list(found) : `<p class="empty">${esc(t('noResults', { q: picker.q.trim() }))}</p>`);
+    return;
+  }
+  const groups = GROUPS.filter(g => RIDES.some(r => core.continentOf(POIS[r.stop]) === g));
+  $('originRegions').innerHTML = groups.map(g => `<button type="button" data-region="${g}" aria-pressed="${g === group}">${esc(t('reg' + g))}</button>`).join('');
+  const here = all.filter(r => core.continentOf(POIS[r.stop]) === group), lands = [...new Set(here.map(at))].map(c => [countryName(c), c]).sort((a, b) => byName(a[0], b[0]));
+  const choose = lands.length < 2 ? '' : `<div class="tour-by"><select id="tourLand" aria-label="${esc(t('tourLand'))}"><option value="">${esc(t('tourLands'))}</option>${lands.map(([name, c]) => `<option value="${c}"${c === land ? ' selected' : ''}>${esc(`${name} (${here.filter(r => at(r) === c).length})`)}</option>`).join('')}</select></div>`;
+  $('originBody').innerHTML = kinds + choose + (list(land ? here.filter(r => at(r) === land) : here) || `<p class="empty">${esc(t('airNoKind'))}</p>`);
+}
+function openAir(id = '') {
+  openPicker('air');
+  showOrigin({ group: POIS[id] ? core.continentOf(POIS[id]) : picker.group, air: '' });
+}
+function chooseRide(key) {
+  const [stop, i] = key.split('/'), ride = AIR.rides[stop][i], from = ride.from.lat == null ? POIS[stop] : ride.from;
+  $('originDialog').close();
+  engine().setView({ lat: from.lat, lon: from.lon, zoom: 12 }, true);
+  openCard(stop, null, null, +i);
+}
+
 // ===================================================================== a cruise in the trip
 // A cruise belongs with a trip that starts in the part of the world it leaves from or comes in to.
 const fitsFrom = (v, origin) => !!voyageTrip(v) && !!POIS[origin] && [v.port, voyageTrip(v).to].filter(Boolean).some(id => core.continentOf(POIS[id]) === core.continentOf(POIS[origin]));
@@ -2255,15 +2327,15 @@ function renderCard() {
   el.hidden = !c;
   if (!c) return;
   const top = el.querySelector('.body')?.scrollTop || 0;
-  el.innerHTML = c.sight ? sightCard(c.id, c.sight) : c.line ? lineCard(c.id, c.line) : isCampus(POIS[c.id]) ? campusCard(c.id) : isPort(POIS[c.id]) ? portCard(c.id) : poiCard(c.id);
-  el.dataset.key = `${c.id}/${c.sight || c.line || ''}`;
+  el.innerHTML = c.sight ? sightCard(c.id, c.sight) : c.line ? lineCard(c.id, c.line) : c.ride != null ? rideCard(c.id, c.ride) : isCampus(POIS[c.id]) ? campusCard(c.id) : isPort(POIS[c.id]) ? portCard(c.id) : poiCard(c.id);
+  el.dataset.key = `${c.id}/${c.sight || c.line || c.ride || ''}`;
   cardPrices(el.querySelector('.body'), c.id);
   el.querySelector('.body').scrollTop = top;
 }
 let cardOpener = null;
-function openCard(id, sight = null, line = null) {
+function openCard(id, sight = null, line = null, ride = null) {
   if (!state.card) cardOpener = document.activeElement;
-  state.card = { id, sight, line };
+  state.card = { id, sight, line, ride };
   loadLive(id);
   loadWeather(id);
   loadRates();
@@ -2425,6 +2497,13 @@ function microItems({ cities, unis, ports, sights }) {
     (TRANSIT.cities[id]?.park || []).forEach(x => items.push({ lat: x.lat, lon: x.lon, z: 270, title: content(x.name), popup: `<div class="zone-pop"><b>${esc(content(x.name))}</b>${lotFacts(x, id)}</div>`,
       html: `<div class="item spot lot">P</div>${label('near', content(x.name), 7)}` }));
     (CITY_MICRO[id]?.foods || []).forEach(s => spot(s, 'food'));
+    // Flights from the same airport share one marker, which opens the list on the stop's card.
+    const fields = {};
+    (AIR.rides[id] || []).forEach((r, i) => r.from.lat != null && (fields[`${r.from.lat.toFixed(2)},${r.from.lon.toFixed(2)}`] ||= []).push({ r, i }));
+    for (const list of Object.values(fields)) {
+      const { r, i } = list[0], title = list.length > 1 ? `${t('air')} ${list.length}` : rideName(r);
+      items.push({ lat: r.from.lat, lon: r.from.lon, z: 280, title, open: () => { openCard(id, null, null, list.length > 1 ? null : i); if (list.length > 1) $('card').querySelector('.links.air').previousElementSibling.scrollIntoView(); }, html: `<div class="item spot air">${WINGS}</div>${label('near', title, 8)}` });
+    }
     (CITY_ATTRACTIONS[id] || []).forEach(a => {
       const name = shortSight(a);
       items.push({ lat: a.lat, lon: a.lon, z: 300, title: name, open: () => openCard(id, a.id), html: `<div class="item spot sight"></div>${label('near', name, a.brief ? 13 : 10)}` });
@@ -2808,7 +2887,7 @@ function hintText() {
 }
 function renderHint() { const el = $('legHint'); if (el) el.innerHTML = hintText(); }
 function renderLegend({ zones, parks, cities, unis, ports, sights }) {
-  const spots = [sights.length && ['spot sight clear', 'legSights'], cities.some(id => CITY_ATTRACTIONS[id]) && ['spot sight', 'attractions'], isMicro() && cities.some(id => TRANSIT.cities[id]) && ['spot lot', 'ride', 'P'], (isMicro() ? unis.length : showsCampuses()) && ['dot campus', 'typeCampus'],
+  const spots = [sights.length && ['spot sight clear', 'legSights'], cities.some(id => CITY_ATTRACTIONS[id]) && ['spot sight', 'attractions'], isMicro() && cities.some(id => TRANSIT.cities[id]) && ['spot lot', 'ride', 'P'], isMicro() && cities.some(id => AIR.rides[id]) && ['spot air', 'air', WINGS], (isMicro() ? unis.length : showsCampuses()) && ['dot campus', 'typeCampus'],
     (isMicro() ? ports.length : PORTS.some(isShown)) && ['dot port', 'typePort']].filter(Boolean)
     .map(([k, s, mark = '']) => `<li><i class="${k}">${mark}</i>${esc(t(s))}</li>`).join('');
   $('legend').innerHTML = !isMicro() ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li>${plan.voyage ? `<li><i class="ln sea"></i>${esc(t('crLegend'))}</li>` : ''}${plan.days.some(d => d.legs.some(l => l.parts > 1)) ? `<li><i class="bed"></i>${esc(t('overnight'))}</li>` : ''}${spots}</ul><p id="legHint">${hintText()}</p>`
@@ -2897,8 +2976,10 @@ on('originDialog', 'click', e => {
   if (e.target === e.currentTarget || e.target.closest('[data-close]')) return $('originDialog').close();
   const b = e.target.closest('button');
   if (!b) return;
-  const { origin, area, region, far, tour } = b.dataset;
+  const { origin, area, region, far, tour, fly, kind: air } = b.dataset;
   if (tour !== undefined) chooseTour(tour);
+  else if (fly) chooseRide(fly);
+  else if (air !== undefined) { showOrigin({ air }); $('originBody').querySelector(`[data-kind="${air}"]`).focus(); }
   else if ('ideas' in b.dataset) showOrigin({ kind: 'planTour', group: 'TOP' });
   else if (region) showOrigin({ group: region, area: '', land: '' });
   else if (area) showOrigin({ area });
@@ -2919,8 +3000,8 @@ on('originBody', 'change', e => {
 });
 on('originSearch', 'input', e => { picker.q = e.target.value; renderOrigin(); });
 on('originSearch', 'keydown', e => {
-  const first = e.key === 'Enter' && picker.q.trim() && $('originBody').querySelector('[data-origin], [data-tour]');
-  if (first) { e.preventDefault(); PICKS[picker.kind].choose(first.dataset.tour || first.dataset.origin); }
+  const first = e.key === 'Enter' && picker.q.trim() && $('originBody').querySelector('[data-origin], [data-tour], [data-fly]');
+  if (first) { e.preventDefault(); PICKS[picker.kind].choose(first.dataset.fly || first.dataset.tour || first.dataset.origin); }
 });
 on('planDialog', 'click', e => {
   if (e.target === e.currentTarget || e.target.closest('[data-close]')) return $('planDialog').close();
@@ -3015,6 +3096,7 @@ pickFrom('stateList', 'state', s => {
   save();
   renderPlaces();
 });
+on('airBtn', 'click', () => openAir());
 on('clearFilter', 'click', () => { state.states = []; save(); renderPlaces(); });
 pickFrom('typeFilter', 'type', v => { state.type = v; renderPlaces(); });
 on('useThese', 'click', useListed);
@@ -3088,11 +3170,13 @@ on('placeList', 'click', e => {
   openCard(city, sight);
 });
 on('card', 'click', e => {
-  const b = e.target.closest('[data-card], [data-sight], [data-go], [data-open], [data-line]');
+  const b = e.target.closest('[data-card], [data-sight], [data-go], [data-open], [data-line], [data-ride]');
   if (!b) return;
   const { id } = state.card;
   if (b.dataset.open) return openCard(b.dataset.open);
   if (b.dataset.line) return openCard(id, null, b.dataset.line);
+  if (b.dataset.ride) return openCard(id, null, null, +b.dataset.ride);
+  if (b.dataset.card === 'air') return openAir(id);
   if (b.dataset.sight) return openCard(id, b.dataset.sight);
   if (b.dataset.go) return goToPoint(...b.dataset.go.split(',').map(Number));
   ({ close: closeCard, back: () => openCard(id), toggle: () => toggleStop(id), voyage: () => addVoyage(id, +b.dataset.trip), unvoyage: removeVoyage, origin: () => chooseOrigin(id), end: () => chooseEnd(id), loop: () => setEnd(''), fly: () => flyToCity(id), lots: () => flyToLots(id), park: () => flyToPark(id), drive: () => flyToDrive(id), date: showDate, sights: () => showSights(id),
