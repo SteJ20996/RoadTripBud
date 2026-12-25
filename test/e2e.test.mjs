@@ -327,6 +327,17 @@ test('browser', opts, async s => {
       assert.ok(await p.locator('#originDialog').isHidden());
       assert.equal(await text(p, '#originName'), '首爾');
     }),
+    s.test('a city card lists food from other cuisines too, with what to eat and its sources', async t => {
+      const p = await open(t, { state: { origin: 'nyc', selected: ['nyc'], started: true, group: 'NA', states: [] } });
+      await p.click('[data-tab=places]');
+      await p.click('#placeList [data-open=nyc]');
+      const food = await text(p, '#card .foods');
+      assert.match(food, /法拉盛/);
+      assert.match(food, /Katz's Delicatessen[\s\S]*1888年創立的猶太熟食店/);
+      assert.match(await text(p, '#card .body'), /美食：在地與各國菜系/);
+      assert.ok(await p.locator('#card .foods + .src a[href^="https://katzsdelicatessen.com"]').count());
+    }),
+
     s.test('China and Japan are listed by region, and a country saved earlier still shows its places', async t => {
       const p = await open(t, { state: { origin: 'shanghai', selected: ['shanghai', 'hangzhou'], states: ['EA-JP'], group: 'EA' } });
       await p.click('#originBtn');

@@ -219,6 +219,10 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 .zones li::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 5px; border-radius: 3px; background: var(--k); }
 .zones div { display: flex; justify-content: space-between; gap: 10px; font-weight: 650; font-size: 15px; }
 .zones small { display: block; color: var(--muted); font-size: 13px; }
+.foods { list-style: none; }
+.foods li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.foods li:last-child { border: 0; }
+.foods small { display: block; color: var(--muted); font-size: 13px; }
 .zones li:last-child, .links li:last-child { border: 0; }
 .links { list-style: none; }
 .links li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); }

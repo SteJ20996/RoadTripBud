@@ -22,6 +22,13 @@ addStops(data, JSON.parse(read('data/east_parks.json')));
 addStops(data, JSON.parse(read('data/world_stops.json')));
 addStops(data, JSON.parse(read('data/more_stops.json')));
 addSights(data, JSON.parse(read('data/city_sights.json')));
+// Food beyond the Asian places the catalogue lists, for its cities elsewhere: what to eat, and the page that says so.
+const foods = JSON.parse(read('data/foods.json'));
+for (const [id, list] of Object.entries(foods.cities)) {
+  const micro = data.CITY_MICRO[id];
+  if (!micro) throw new Error(`foods.json: ${id} has no city map`);
+  micro.foods = [...(micro.foods || []), ...list.map(({ name, why, lat, lon, url, title }) => ({ name, why, lat, lon, url, title, checked: foods.checked }))];
+}
 
 // Two original texts name the project's internal code or a map standard; visitors get plain words.
 for (const [o, key, from, to] of [
