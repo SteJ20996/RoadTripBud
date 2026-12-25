@@ -947,3 +947,30 @@ test('the figures behind the cost estimate are complete, plausible and sourced',
     if (x.url) assert.match(x.url, /^https:/);
   }
 });
+
+test('no road is shorter than the straight line between its ends, so the planner may skip far legs', () => {
+  // Before driving a leg out, planWithin counts it as at least 0.9 of the straight line less 10 miles. That holds while
+  // every road is no shorter than its straight line but for rounding, the stops sit on its nodes and traced corridors are longer.
+  const decode = text => {
+    const pts = [];
+    let i = 0, lat = 0, lon = 0;
+    const next = () => { let r = 0, s = 0, b; do { b = text.charCodeAt(i++) - 63; r |= (b & 31) << s; s += 5; } while (b >= 32); return r & 1 ? ~(r >> 1) : r >> 1; };
+    while (i < text.length) { lat += next(); lon += next(); pts.push({ lat: lat / 1e4, lon: lon / 1e4 }); }
+    return pts;
+  };
+  const onRoads = new Set();
+  for (const row of D.ROAD_LINES.roads) {
+    const [a, b, miles] = row.split(' ', 3), pts = decode(row.slice(row.lastIndexOf(' ') + 1));
+    assert.ok(+miles >= core.straightMiles(pts[0], pts.at(-1)) - 0.06, row.slice(0, 40));
+    for (const [id, q] of [[a, pts[0]], [b, pts.at(-1)]]) if (D.POIS[id]) { onRoads.add(id); assert.ok(core.straightMiles(D.POIS[id], q) < 0.05, id); }
+  }
+  assert.ok(onRoads.size > 700, `${onRoads.size} stops on the road map`);
+  for (const [k, v] of Object.entries(D.ROAD_LINES.corridors)) {
+    const [a, b] = k.split('|');
+    assert.ok(+v.split(' ')[0] >= core.straightMiles(D.POIS[a], D.POIS[b]), k);
+  }
+  // a two-month loop still fills every day
+  const r = core.planTrip({ origin: 'chicago', days: 60, radius: 2500, widest: 0, idealHours: 6.5, limitHours: 9, safetyWeight: 60, mixPct: 50 });
+  assert.equal(r.days.length, 60);
+  assert.ok(r.days.reduce((s, d) => s + d.miles, 0) > 7000);
+});

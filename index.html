@@ -838,6 +838,7 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 .slider { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; margin-top: 12px; }
 .slider output { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
 .slider input { grid-column: 1 / -1; width: 100%; height: 30px; margin: 0; accent-color: var(--act); cursor: pointer; }
+.slider-note { margin: 0; font-size: 12.5px; }
 .axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
 
 /* ---- controls floating on the map ---- */
@@ -1422,7 +1423,8 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
       <button type="button" data-shape="oneway" data-t="planOneWay"></button>
     </div>
     <div id="planPlaces"></div>
-    <label class="slider"><span data-t="planDays"></span><output id="planDaysOut"></output><input type="range" id="planDaysSlider" min="1" max="21" step="1"></label>
+    <label class="slider"><span data-t="planDays"></span><output id="planDaysOut"></output><input type="range" id="planDaysSlider" min="1" max="30" step="1"></label>
+    <p id="planDaysCap" class="hint slider-note"></p>
     <button type="button" class="wide" id="planMoreBtn" aria-controls="planMore"><b data-t="planMore"></b><small id="planMoreNow"></small></button>
     <div id="planMore" hidden>
       <label class="slider"><span id="planRadiusLabel"></span><output id="planRadiusOut"></output><input type="range" id="planRadiusSlider"></label>
@@ -1614,7 +1616,16 @@ function createCore(DATA) {
   const isBajaSur = inState('MX-BCS');
 
   // null for a drivable leg, otherwise 'flight' or 'ferry' (both are drawn dashed).
+  // It depends only on the two places, and planning a long trip asks it millions of times, so each answer is kept.
+  const seaKnown = new Map();
   function seaLegType(aId, bId) {
+    let row = seaKnown.get(aId);
+    if (!row) seaKnown.set(aId, row = new Map());
+    let type = row.get(bId);
+    if (type === undefined) row.set(bId, type = seaRule(aId, bId));
+    return type;
+  }
+  function seaRule(aId, bId) {
     const a = POIS[aId], b = POIS[bId];
     if (!a || !b || aId === bId) return null;
     if (continentOf(a) !== continentOf(b)) return 'flight';
@@ -1687,52 +1698,67 @@ function createCore(DATA) {
   const milesIn = (text, miles) => text ? text.split(' ').map(x => { const [, code, d] = x.match(/^(\w\w)([\d.]*)$/); return [code, d ? +d : miles]; }) : [];
   const roadLands = THROUGH.roads.split(',');
   const barred = through => { const codes = through.map(([code]) => code); return codes.some(code => NEVER.includes(code)) || SHUT.some(pair => pair.every(code => codes.includes(code))); };
+  // The countries a road runs through, as codes, and whether one of them is closed: read once, used in every search.
+  const withCodes = edge => Object.assign(edge, { codes: edge.through.map(([code]) => code), closed: edge.through.some(([code]) => CLOSED.includes(code)) });
   LINES.roads.forEach((row, i) => {
     const [a, b, miles, minutes, land, name] = row.split(' ', 6);
-    const edge = { miles: +miles, minutes: +minutes, land, name: name === '-' ? '' : name.replace('_', ' '), row, through: milesIn(land === '-' ? roadLands[i] : land, +miles) };
+    const edge = withCodes({ miles: +miles, minutes: +minutes, land, name: name === '-' ? '' : name.replace('_', ' '), row, through: milesIn(land === '-' ? roadLands[i] : land, +miles) });
     if (barred(edge.through)) return;
     for (const [from, to, back] of [[a, b, false], [b, a, true]]) {
       if (!network.has(from)) network.set(from, []);
       network.get(from).push({ ...edge, to, back });
     }
   });
-  // Quickest way from one stop to every other, given the countries the trip may use. Kept for later calls.
+  // Quickest way from one stop to the others, given the countries the trip may use. The search stops once `to` is settled
+  // and is kept, so the next call from the same place carries on from there; the answers are those of a full search.
   const waysFrom = new Map();
-  function ways(from, lands) {
+  function ways(from, lands, to) {
     const key = `${from} ${lands.join()}`;
-    if (waysFrom.has(key)) return waysFrom.get(key);
-    const best = new Map([[from, { minutes: 0 }]]), heap = [[0, from]];
-    const push = item => {
-      let i = heap.push(item) - 1;
-      for (let up; i && heap[up = (i - 1) >> 1][0] > item[0]; i = up) heap[i] = heap[up];
-      heap[i] = item;
+    let search = waysFrom.get(key);
+    if (!search) waysFrom.set(key, search = { best: new Map([[from, { minutes: 0 }]]), keys: [0], nodes: [from] });
+    // A binary heap kept as two arrays, minutes and places, so a long search makes no garbage.
+    const { best, keys, nodes } = search;
+    const push = (m, node) => {
+      let i = keys.push(m) - 1;
+      nodes.push(node);
+      for (let up; i && keys[up = (i - 1) >> 1] > m; i = up) { keys[i] = keys[up]; nodes[i] = nodes[up]; }
+      keys[i] = m;
+      nodes[i] = node;
     };
     const pop = () => {
-      const top = heap[0], last = heap.pop(), n = heap.length;
+      const top = nodes[0], lastKey = keys.pop(), lastNode = nodes.pop(), n = keys.length;
       if (n) {
         let i = 0;
         for (let k; (k = 2 * i + 1) < n; i = k) {
-          if (k + 1 < n && heap[k + 1][0] < heap[k][0]) k++;
-          if (heap[k][0] >= last[0]) break;
-          heap[i] = heap[k];
+          if (k + 1 < n && keys[k + 1] < keys[k]) k++;
+          if (keys[k] >= lastKey) break;
+          keys[i] = keys[k];
+          nodes[i] = nodes[k];
         }
-        heap[i] = last;
+        keys[i] = lastKey;
+        nodes[i] = lastNode;
       }
       return top;
     };
-    while (heap.length) {
-      const [minutes, at] = pop();
-      if (minutes > best.get(at).minutes) continue;
+    // A car from the mainland cannot cut through Mongolia or Kyrgyzstan between two places in China either.
+    const china = lands.includes('CN'), barredFor = code => !lands.includes(code) && (CLOSED.includes(code) || china && code !== 'HK' && code !== 'MO');
+    for (let goal = best.get(to); keys.length && !goal?.done; goal ||= best.get(to)) {
+      const minutes = keys[0], at = pop(), here = best.get(at);
+      if (minutes > here.minutes) continue;
+      here.done = true;
       for (const e of network.get(at) || []) {
-        // A car from the mainland cannot cut through Mongolia or Kyrgyzstan between two places in China either.
-        const shut = e.through.some(([code]) => !lands.includes(code) && (CLOSED.includes(code) || lands.includes('CN') && !['HK', 'MO'].includes(code)));
+        const shut = (e.closed || china) && e.codes.some(barredFor);
         const m = minutes + e.minutes * (shut ? DETOUR : e.land === '-' || lands.includes(e.land) ? 1 : ABROAD);
-        if (best.has(e.to) && best.get(e.to).minutes <= m) continue;
-        best.set(e.to, { minutes: m, from: at, edge: e });
-        push([m, e.to]);
+        const known = best.get(e.to);
+        if (known) {
+          if (known.minutes <= m) continue;
+          known.minutes = m;
+          known.from = at;
+          known.edge = e;
+        } else best.set(e.to, { minutes: m, from: at, edge: e });
+        push(m, e.to);
       }
     }
-    waysFrom.set(key, best);
     return best;
   }
   // The road map was drawn for the stops. A university joins it at the nearest point of any road, over a straight last stretch.
@@ -1754,7 +1780,7 @@ function createCore(DATA) {
     const len = road.pts.map((q, j) => j ? straightMiles({ lat: q[0], lon: q[1] }, { lat: road.pts[j - 1][0], lon: road.pts[j - 1][1] }) : 0);
     const upTo = n => len.slice(0, n + 1).reduce((x, y) => x + y, 0) / (len.reduce((x, y) => x + y, 0) || 1);
     const link = (to, part, extra, pts) => {
-      const edge = { miles: road.miles * part + extra, minutes: road.minutes * part + extra / SPUR_MPH * 60, land: road.land, through: road.through, name: road.name, line: pts };
+      const edge = withCodes({ miles: road.miles * part + extra, minutes: road.minutes * part + extra / SPUR_MPH * 60, land: road.land, through: road.through, name: road.name, line: pts });
       for (const [from, end, back] of [[id, to, false], [to, id, true]]) {
         if (!network.has(from)) network.set(from, []);
         network.get(from).push({ ...edge, to: end, back });
@@ -1769,12 +1795,18 @@ function createCore(DATA) {
     }
     waysFrom.clear();
   }
-  // { miles, names, pts() } along real roads, or null when the road map has no sensible way.
+  // A property worked out the first time it is read, then kept: planning wants only the miles of most roads it looks at.
+  const later = (obj, key, make) => Object.defineProperty(obj, key, { configurable: true, enumerable: true,
+    get() { const value = make(); Object.defineProperty(obj, key, { value, enumerable: true }); return value; } });
+  // { miles, names, lands, pts() } along real roads, or null when the road map has no sensible way.
   const roadsKnown = new Map();
   function roadBetween(aId, bId) {
     if (aId > bId) {
       const r = roadBetween(bId, aId);
-      return r && { miles: r.miles, names: [...r.names].reverse(), lands: [...r.lands].reverse(), pts: () => r.pts().reverse() };
+      if (!r) return r;
+      const back = { miles: r.miles, pts: () => r.pts().reverse() };
+      later(back, 'names', () => [...r.names].reverse());
+      return later(back, 'lands', () => [...r.lands].reverse());
     }
     const key = `${aId}|${bId}`;
     if (!roadsKnown.has(key)) roadsKnown.set(key, findRoad(aId, bId));
@@ -1785,38 +1817,47 @@ function createCore(DATA) {
     const known = LINES.corridors[`${aId}|${bId}`], turned = LINES.corridors[`${bId}|${aId}`];
     if (known || turned) {
       const [miles, line] = (known || turned).split(' ');
-      const lands = milesIn(THROUGH.corridors[`${aId}|${bId}`] || THROUGH.corridors[`${bId}|${aId}`], 0);
-      return { miles: +miles, names: [], lands: known ? lands : lands.reverse(), pts: () => known ? decodeAt(line, 1e4) : decodeAt(line, 1e4).reverse() };
+      return later({ miles: +miles, names: [], pts: () => known ? decodeAt(line, 1e4) : decodeAt(line, 1e4).reverse() }, 'lands', () => {
+        const lands = milesIn(THROUGH.corridors[`${aId}|${bId}`] || THROUGH.corridors[`${bId}|${aId}`], 0);
+        return known ? lands : lands.reverse();
+      });
     }
     if (corridor(aId, bId)) return null; // a corridor that could not be traced keeps its own line
     const a = POIS[aId], b = POIS[bId];
     joinRoad(aId);
     joinRoad(bId);
-    const best = ways(aId, [countryOf(a), countryOf(b)]);
+    const best = ways(aId, [countryOf(a), countryOf(b)], bId);
     if (!best.has(bId)) return null;
     const edges = [];
-    for (let at = bId; at !== aId; at = best.get(at).from) edges.unshift(best.get(at).edge);
+    for (let at = bId; at !== aId; at = best.get(at).from) edges.push(best.get(at).edge);
+    edges.reverse();
     const miles = edges.reduce((s, e) => s + e.miles, 0);
     // Grand Canyon to Zion really is 250 miles round for 99 across; much more than that is a gap in the road map.
     if (miles > straightMiles(a, b) * 5 + 40) return null;
     // The map was not drawn for universities, so a long way round to one mostly means its own road is missing.
     if ([a, b].some(p => p.type === 'campus') && miles > straightMiles(a, b) * 1.8 + 10) return null;
-    const runs = [];
-    for (const e of edges) {
-      const last = runs[runs.length - 1];
-      if (last && last.name === e.name) last.miles += e.miles; else runs.push({ name: e.name, miles: e.miles });
-    }
-    let least = Math.max(8, miles * 0.08), names;
-    do {
-      names = runs.filter(r => r.name && r.miles >= least).map(r => r.name).filter((n, i, all) => n !== all[i - 1]);
-      least *= 1.3;
-    } while (names.length > 4);
-    const lands = new Map();
-    for (const e of edges) for (const [code, d] of e.back ? [...e.through].reverse() : e.through) lands.set(code, (lands.get(code) || 0) + d);
-    return { miles, names, lands: [...lands], pts: () => edges.flatMap((e, i) => {
+    const road = { miles, pts: () => edges.flatMap((e, i) => {
       const pts = e.line ? [...e.line] : decodeAt(e.row.slice(e.row.lastIndexOf(' ') + 1), 1e4);
       return (e.back ? pts.reverse() : pts).slice(i ? 1 : 0);
     }) };
+    later(road, 'names', () => {
+      const runs = [];
+      for (const e of edges) {
+        const last = runs[runs.length - 1];
+        if (last && last.name === e.name) last.miles += e.miles; else runs.push({ name: e.name, miles: e.miles });
+      }
+      let least = Math.max(8, miles * 0.08), names;
+      do {
+        names = runs.filter(r => r.name && r.miles >= least).map(r => r.name).filter((n, i, all) => n !== all[i - 1]);
+        least *= 1.3;
+      } while (names.length > 4);
+      return names;
+    });
+    return later(road, 'lands', () => {
+      const lands = new Map();
+      for (const e of edges) for (const [code, d] of e.back ? [...e.through].reverse() : e.through) lands.set(code, (lands.get(code) || 0) + d);
+      return [...lands];
+    });
   }
 
   // Countries a drive runs through, in order, from the first stop's to the last one's. The outlines and the road
@@ -2383,11 +2424,15 @@ function createCore(DATA) {
     const minDays = build(fixed).days.length;
     if (minDays > days) return { stops: fixed, minDays, radius, ...build(fixed) };
 
+    // Hours between two places, kept for this plan: a long trip asks for the same pairs millions of times.
     const memo = new Map();
     const hop = (a, b) => {
-      const key = a < b ? a + b : b + a;
-      if (!memo.has(key)) memo.set(key, legInfo(a, b).hours);
-      return memo.get(key);
+      if (a > b) [a, b] = [b, a];
+      let row = memo.get(a);
+      if (!row) memo.set(a, row = new Map());
+      let hours = row.get(b);
+      if (hours === undefined) row.set(b, hours = legInfo(a, b).hours);
+      return hours;
     };
     const given = [origin, ...fixed, end], countries = new Set(given.map(id => countryOf(POIS[id])));
     const inReach = end === origin ? p => straightMiles(POIS[origin], p) <= opts.radius
@@ -2420,9 +2465,35 @@ function createCore(DATA) {
         break;
       }
     }
+    // Hours a drive takes at the least, without driving it: no road in the road map is more than a rounding shorter
+    // than the straight line between its ends (a test checks this), so 0.9 of the line less 10 miles is always short of it.
+    const lows = new Map();
+    const least = (a, b) => {
+      if (a > b) [a, b] = [b, a];
+      const known = memo.get(a)?.get(b);
+      if (known !== undefined) return known;
+      let row = lows.get(a);
+      if (!row) lows.set(a, row = new Map());
+      let hours = row.get(b);
+      if (hours === undefined) row.set(b, hours = seaLegType(a, b) ? hop(a, b) : Math.max(0, 0.9 * straightMiles(POIS[a], POIS[b]) - 10) / ROAD_MPH);
+      return hours;
+    };
     while (pool.length) {
-      const route = optimizeRoute(stops, origin, end);
-      const detour = p => Math.min(...(route.length > 1 ? route.slice(1).map((b, i) => hop(route[i], p.id) + hop(p.id, b) - hop(route[i], b)) : [2 * hop(origin, p.id)]));
+      const route = optimizeRoute(stops, origin, end), legs = route.slice(1).map((b, i) => hop(route[i], b));
+      // The extra hours of fitting p into the leg where it costs least. A long trip has a hundred legs and most lie far
+      // from p: a leg that even at the least cannot beat the best one found is not worked out on the road map.
+      const detour = p => {
+        if (route.length < 2) return 2 * hop(origin, p.id);
+        const low = route.map(id => least(id, p.id)), bound = i => low[i] + low[i + 1] - legs[i];
+        let first = 0;
+        for (let i = 1; i < legs.length; i++) if (bound(i) < bound(first)) first = i;
+        let best = hop(route[first], p.id) + hop(p.id, route[first + 1]) - legs[first];
+        for (let i = 0; i < legs.length; i++) {
+          if (i === first || bound(i) >= best) continue;
+          best = Math.min(best, hop(route[i], p.id) + hop(p.id, route[i + 1]) - legs[i]);
+        }
+        return best;
+      };
       const ranked = pool.map(p => ({ p, v: worth(p) / (1 + detour(p)) })).sort((a, b) => b.v - a.v).map(x => x.p);
       const next = ranked.findIndex(p => fits(build([...stops, p.id])));
       if (next < 0) break;
@@ -2532,7 +2603,7 @@ function createCore(DATA) {
   // How much of a drive in each country is on expressways. The road map keeps no road classes, only minutes, and those
   // came from 65 mph on expressways and about 45 elsewhere (68 and 55 in North America), so the split can be read back from them.
   function expressways(aId, bId) {
-    const best = ways(aId, [countryOf(POIS[aId]), countryOf(POIS[bId])]), all = {}, fast = {};
+    const best = ways(aId, [countryOf(POIS[aId]), countryOf(POIS[bId])], bId), all = {}, fast = {};
     for (let at = bId; at !== aId && best.has(at); at = best.get(at).from) {
       const { miles, minutes, through, land } = best.get(at).edge, [slow, top] = land === '-' ? [45, 65] : [55, 68];
       if (!miles) continue;
@@ -2751,6 +2822,9 @@ const STRINGS = {
   planShort: ['這個範圍的站走完只要 {days}。想玩滿天數，可以加大範圍。', 'The places in range fill only {days}. Widen the range to use every day.', '이 범위의 장소는 {days}이면 다 봅니다. 범위를 넓혀 보세요.', 'この範囲の場所は {days} で回れます。範囲を広げると日数いっぱい楽しめます。', 'Les lieux à portée ne remplissent que {days}. Élargissez la distance.', 'Los lugares dentro del rango solo llenan {days}. Amplía la distancia.'],
   planLong: ['光是開這段路就要 {days}。', 'The drive alone takes {days}.', '이동에만 {days} 걸립니다.', '移動だけで {days} かかります。', 'Le trajet seul prend {days}.', 'Solo el trayecto toma {days}.'],
   planUseDays: ['改成 {days}', 'Make it {days}', '{days}로 변경', '{days} に変更', 'Passer à {days}', 'Cambiar a {days}'],
+  planCapNext: ['總里程 {d}，最多可排 {days}；總里程滿 {next}可排到 {more}', 'Total distance {d}: up to {days}. From {next} in total, up to {more}', '총 거리 {d}: 최대 {days}. 총 거리 {next} 이상이면 {more}까지', '総距離 {d}：最長 {days}。総距離 {next}以上で {more}まで', 'Distance totale {d} : jusqu’à {days}. À partir de {next} au total, jusqu’à {more}', 'Distancia total {d}: hasta {days}. Desde {next} en total, hasta {more}'],
+  planCapTop: ['總里程 {d}，最多可排 {days}', 'Total distance {d}: up to {days}', '총 거리 {d}: 최대 {days}', '総距離 {d}：最長 {days}', 'Distance totale {d} : jusqu’à {days}', 'Distancia total {d}: hasta {days}'],
+  planCapRule: ['一般可排到 {base}；總里程滿 {a}可排到 {x}，滿 {b}到 {y}，滿 {c}到 {z}', 'Up to {base} for any trip; from {a} in total, up to {x}; from {b}, {y}; from {c}, {z}', '기본 최대 {base}. 총 거리 {a} 이상이면 {x}, {b} 이상이면 {y}, {c} 이상이면 {z}까지', '通常は最長 {base}。総距離 {a}以上で {x}、{b}以上で {y}、{c}以上で {z}まで', 'Jusqu’à {base} pour tout voyage ; à partir de {a} au total, jusqu’à {x} ; de {b}, {y} ; de {c}, {z}', 'Hasta {base} en cualquier viaje; desde {a} en total, hasta {x}; desde {b}, {y}; desde {c}, {z}'],
   planNone: ['這個範圍內沒有其他站。請加大範圍。', 'No other places in this range. Widen it.', '이 범위에 다른 장소가 없습니다. 범위를 넓혀 주세요.', 'この範囲にほかの場所はありません。範囲を広げてください。', 'Aucun autre lieu à cette distance. Élargissez-la.', 'No hay otros lugares en este rango. Amplíalo.'],
   planPickEnd: ['先選終點，就會排出沿途的站。', 'Choose an end and the stops along the way appear here.', '도착지를 고르면 도중 경유지가 나옵니다.', '到着地を選ぶと、途中の立ち寄り先が出ます。', 'Choisissez l’arrivée pour voir les étapes en chemin.', 'Elige el destino para ver las paradas en el camino.'],
   planBorder: ['不會自動跨越美國、加拿大、墨西哥的邊境。想去的話，把它設成一定要去。', 'It never crosses the U.S., Canadian, or Mexican border by itself. To go there, set it as a must-visit.', '미국·캐나다·멕시코 국경은 자동으로 넘지 않습니다. 가려면 꼭 갈 곳으로 지정하세요.', 'アメリカ・カナダ・メキシコの国境は自動では越えません。行きたい場合は「必ず行く」に指定してください。', 'Les frontières États-Unis, Canada et Mexique ne sont jamais franchies d’office. Pour y aller, choisissez un incontournable.', 'Nunca cruza solo las fronteras de EE. UU., Canadá o México. Para ir, márcalo como imprescindible.'],
@@ -3992,10 +4066,22 @@ const daysText = n => new Intl.NumberFormat(state.lang, { style: 'unit', unit: '
 const WIDEST_LOOP = 1000, WIDEST_LINE = 400; // miles: as far as the planner looks by itself
 const MOST_LOOP = 3000, MOST_LINE = 2000; // miles: as far as the range slider goes
 const roundUp = mi => Math.ceil(mi / 25) * 25;
+// Days a trip may last: a month for any trip, and more once its drive is long enough to fill them (total miles -> most days).
+const DAY_TIERS = [[7000, 90], [5000, 60], [3000, 45], [0, 30]];
+const MOST_DAYS = DAY_TIERS[0][1], BASE_DAYS = DAY_TIERS[DAY_TIERS.length - 1][1];
+const mostDays = mi => DAY_TIERS.find(([least]) => mi >= least)[1];
+const rangeText = (loop, mi, id) => loop ? t('planDrive', { d: distText(mi, id), h: hoursText(mi * 1.24 / 58) }) : t('planLine', { d: distText(mi, id) });
+// The numbers beside the sliders, which follow a finger at once even while the plan waits.
+function prefLabels(prefs) {
+  const mix = t('mixValue', { p: 100 - prefs.mixPct, c: prefs.mixPct });
+  for (const el of $('planMore').querySelectorAll('[data-pref]')) el[el.type === 'checkbox' ? 'checked' : 'value'] = prefs[el.dataset.pref];
+  for (const [id, text] of [['planIdealOut', hoursText(prefs.idealHours)], ['planLimitOut', hoursText(prefs.limitHours)], ['planMixOut', mix], ['planSafetyOut', `${prefs.safetyWeight}%`], ['planDepartOut', timeText(prefs.departHour)]]) $(id).textContent = text;
+  return mix;
+}
 const PLAN_PREFS = ['idealHours', 'limitHours', 'mixPct', 'safetyWeight', 'travel', 'startDate', 'departHour', 'originPlay'];
 // The first visit starts here with three questions; everything else waits behind the advanced button.
 function openPlan(change = {}) {
-  Object.assign(draft, { origin: state.origin, end: state.end, loop: !state.end, via: '', days: Math.min(21, state.tripDays || (plan.route.length > 1 ? plan.days.length : 5)), radius: state.radius, detour: state.detour, rangeSet: state.rangeSet, more: false,
+  Object.assign(draft, { origin: state.origin, end: state.end, loop: !state.end, via: '', days: Math.min(MOST_DAYS, state.tripDays || (plan.route.length > 1 ? plan.days.length : 5)), radius: state.radius, detour: state.detour, rangeSet: state.rangeSet, more: false,
     prefs: Object.fromEntries(PLAN_PREFS.map(k => [k, state[k]])) }, change);
   renderPlan();
   $('planDialog').showModal();
@@ -4019,11 +4105,19 @@ function renderPlan() {
   $('planTitle').textContent = t(first ? 'planWelcome' : 'planOpen');
   $('planHello').hidden = $('planLook').hidden = $('planLang').hidden = !first;
   $('planLang').value = state.lang;
-  $('planDaysSlider').value = days;
-  $('planDaysOut').textContent = daysText(days);
 
   const start = loop ? draft.radius : draft.detour, ready = origin && (loop || end);
   const r = draft.result = !ready ? null : core.planTrip({ ...tripOpts(), ...prefs, origin, end: loop ? '' : end, via, days, radius: start, widest: draft.rangeSet ? 0 : loop ? WIDEST_LOOP : WIDEST_LINE });
+  // More than a month only once the drive is long enough. A change that shortens it brings the days down with it.
+  const total = r ? r.days.reduce((s, x) => s + x.miles, 0) : 0, fitted = !!r && r.route.length > 1 && r.minDays <= days;
+  let cap = fitted ? mostDays(total) : Math.max(BASE_DAYS, days);
+  if (r && r.minDays > days) cap = Math.min(MOST_DAYS, Math.max(cap, mostDays(total), r.minDays));
+  if (fitted && days > cap) { draft.days = cap; return renderPlan(); }
+  Object.assign($('planDaysSlider'), { max: cap, value: days });
+  $('planDaysOut').textContent = daysText(days);
+  const tiers = DAY_TIERS.slice(0, -1).reverse(), up = tiers.find(([, most]) => most > cap);
+  $('planDaysCap').textContent = !fitted ? t('planCapRule', { base: daysText(BASE_DAYS), ...Object.fromEntries(tiers.flatMap(([mi, most], i) => [['abc'[i], d(mi)], ['xyz'[i], daysText(most)]])) })
+    : up ? t('planCapNext', { d: d(total), days: daysText(cap), next: d(up[0]), more: daysText(up[1]) }) : t('planCapTop', { d: d(total), days: daysText(cap) });
   // The slider moves in round numbers of the unit the traveller reads.
   const range = $('planRadiusSlider'), unit = miles ? 1 : 1.609344, step = miles ? 25 : 50, value = r ? r.radius : start;
   const least = loop ? via && origin ? roundUp(core.straightMiles(POIS[origin], POIS[via])) : 50 : 25, most = loop ? Math.max(MOST_LOOP, least + 500) : MOST_LINE;
@@ -4031,16 +4125,14 @@ function renderPlan() {
   Object.assign(range, { step, min: snap(least), max: snap(most) });
   range.value = snap(value);
   $('planRadiusLabel').textContent = t(loop ? 'planRadius' : 'planDetour');
-  $('planRadiusOut').textContent = loop ? t('planDrive', { d: d(value), h: hoursText(value * 1.24 / 58) }) : t('planLine', { d: d(value) });
+  $('planRadiusOut').textContent = rangeText(loop, value, origin);
 
-  const mix = t('mixValue', { p: 100 - prefs.mixPct, c: prefs.mixPct });
+  const mix = prefLabels(prefs);
   $('planMoreBtn').setAttribute('aria-expanded', draft.more);
   $('planMore').hidden = !draft.more;
   $('planMoreNow').textContent = t('planMoreNow', { h: hoursText(prefs.idealHours), mix, r: t(loop ? 'planWithin' : 'planOffLine', { d: d(value) }) });
-  for (const el of $('planMore').querySelectorAll('[data-pref]')) el[el.type === 'checkbox' ? 'checked' : 'value'] = prefs[el.dataset.pref];
   $('planMore').querySelector('[type=date]').min = today();
   press('#planTravel button', 'travel', prefs.travel);
-  for (const [id, text] of [['planIdealOut', hoursText(prefs.idealHours)], ['planLimitOut', hoursText(prefs.limitHours)], ['planMixOut', mix], ['planSafetyOut', `${prefs.safetyWeight}%`], ['planDepartOut', timeText(prefs.departHour)]]) $(id).textContent = text;
 
   const say = html => { $('planSummary').innerHTML = html; };
   const use = !!r && r.route.length > 1 && r.minDays <= days;
@@ -4051,7 +4143,7 @@ function renderPlan() {
   $('planPreview').innerHTML = '';
   if (!r) return say(esc(t(origin ? 'planPickEnd' : 'planPickStart')));
   if (r.minDays > days) {
-    return say(`${esc(t('planLong', { days: daysText(r.minDays) }))} ${r.minDays <= 21 ? `<button type="button" class="link" data-days="${r.minDays}">${esc(t('planUseDays', { days: daysText(r.minDays) }))}</button>` : ''}`);
+    return say(`${esc(t('planLong', { days: daysText(r.minDays) }))} ${r.minDays <= MOST_DAYS ? `<button type="button" class="link" data-days="${r.minDays}">${esc(t('planUseDays', { days: daysText(r.minDays) }))}</button>` : ''}`);
   }
   if (!use) return say(esc(t('planNone')));
   const sum = k => r.days.reduce((s, x) => s + x[k], 0), ids = new Set(r.route);
@@ -4068,6 +4160,8 @@ function renderPlan() {
     }).join('')}</ol>${core.continentOf(POIS[origin]) === 'NA' ? `<p class="hint">${esc(t('planBorder'))}</p>` : ''}`;
 }
 function applyPlan() {
+  if (planTimer) planNow(); // a slider let go of this instant
+  if ($('planApply').disabled) return;
   const { origin, end, via, loop, days, radius, detour, rangeSet, result } = draft, before = `${plan.route} ${plan.days.length}`;
   keepRoute();
   if (origin !== state.origin) rememberStart(origin);
@@ -4858,7 +4952,7 @@ function shareLink() {
   return `${/^https?:$/.test(location.protocol) ? location.origin + location.pathname : SITE}#trip?${q}`;
 }
 // Limits of the sliders: a link is written by anyone.
-const SHARED_LIMITS = { tripDays: [0, 21], radius: [50, 3000], detour: [25, 2000], idealHours: [3, 10], limitHours: [4, 14], mixPct: [0, 100], safetyWeight: [0, 100], departHour: [5, 12] };
+const SHARED_LIMITS = { tripDays: [0, MOST_DAYS], radius: [50, 3000], detour: [25, 2000], idealHours: [3, 10], limitHours: [4, 14], mixPct: [0, 100], safetyWeight: [0, 100], departHour: [5, 12] };
 function readShared(hash) {
   if (!hash.startsWith('#trip?')) return null;
   const q = new URLSearchParams(hash.slice(6)), known = id => Object.hasOwn(POIS, id || ''), r = {};
@@ -5819,7 +5913,7 @@ on('originDialog', 'click', e => {
   else if (far) {
     const { far: id, kind } = picker;
     $('originDialog').close();
-    if (kind === 'end') far === 'near' ? openPlan({ end: id, loop: false, days: Math.max(4, Math.min(21, plan.days.length)) }) : setEnd(id);
+    if (kind === 'end') far === 'near' ? openPlan({ end: id, loop: false, days: Math.max(4, Math.min(MOST_DAYS, plan.days.length)) }) : setEnd(id);
     else far === 'near' ? startNear(id) : setOrigin(id);
   }
 });
@@ -5846,12 +5940,25 @@ on('planMore', 'input', e => {
   p[key] = e.target.type === 'checkbox' ? e.target.checked : e.target.type === 'range' ? +e.target.value : e.target.value < today() ? '' : e.target.value;
   if (key === 'idealHours') p.limitHours = Math.max(p.limitHours, p.idealHours);
   if (key === 'limitHours') p.idealHours = Math.min(p.idealHours, p.limitHours);
-  if (key !== 'startDate') renderPlan();
+  prefLabels(p);
+  if (key !== 'startDate') planLater();
 });
 on('planLang', 'change', e => { $('langSelect').value = e.target.value; $('langSelect').dispatchEvent(new Event('change')); renderPlan(); });
-on('planDialog', 'close', () => { state.started = true; save(); });
-on('planDaysSlider', 'input', e => { draft.days = +e.target.value; renderPlan(); });
-on('planRadiusSlider', 'input', e => { draft.rangeSet = true; draft[draft.loop ? 'radius' : 'detour'] = e.target.value / (usesMiles(draft.origin) ? 1 : 1.609344); renderPlan(); });
+on('planDialog', 'close', () => { clearTimeout(planTimer); planTimer = 0; state.started = true; save(); });
+// While a finger or the mouse holds a slider its number follows at once, and the plan waits until the hand rests:
+// a long trip takes a moment to plan. Letting go plans straight away, and so does every key press.
+let planTimer = 0, holding = false;
+function planNow() { clearTimeout(planTimer); planTimer = 0; renderPlan(); }
+function planLater() { clearTimeout(planTimer); if (holding) planTimer = setTimeout(planNow, 250); else planNow(); }
+on('planDialog', 'pointerdown', e => { holding = e.target.type === 'range'; });
+for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { if (!holding) return; holding = false; if (planTimer) planNow(); });
+on('planDaysSlider', 'input', e => { draft.days = +e.target.value; $('planDaysOut').textContent = daysText(draft.days); planLater(); });
+on('planRadiusSlider', 'input', e => {
+  const mi = e.target.value / (usesMiles(draft.origin) ? 1 : 1.609344);
+  Object.assign(draft, { rangeSet: true, [draft.loop ? 'radius' : 'detour']: mi });
+  $('planRadiusOut').textContent = rangeText(draft.loop, mi, draft.origin);
+  planLater();
+});
 pickFrom('tripTools', 'dir', v => { state.reverse = v === '1'; tripChanged(); $('tripTools').querySelector(`[data-dir="${v}"]`)?.focus(); });
 pickFrom('tripTools', 'tool', v => ({
   plan: () => openPlan(), swap: swapEnds, timed: () => { state.timed = !state.timed; tripChanged(); },

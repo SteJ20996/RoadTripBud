@@ -135,7 +135,16 @@ function createCore(DATA) {
   const isBajaSur = inState('MX-BCS');
 
   // null for a drivable leg, otherwise 'flight' or 'ferry' (both are drawn dashed).
+  // It depends only on the two places, and planning a long trip asks it millions of times, so each answer is kept.
+  const seaKnown = new Map();
   function seaLegType(aId, bId) {
+    let row = seaKnown.get(aId);
+    if (!row) seaKnown.set(aId, row = new Map());
+    let type = row.get(bId);
+    if (type === undefined) row.set(bId, type = seaRule(aId, bId));
+    return type;
+  }
+  function seaRule(aId, bId) {
     const a = POIS[aId], b = POIS[bId];
     if (!a || !b || aId === bId) return null;
     if (continentOf(a) !== continentOf(b)) return 'flight';
@@ -208,52 +217,67 @@ function createCore(DATA) {
   const milesIn = (text, miles) => text ? text.split(' ').map(x => { const [, code, d] = x.match(/^(\w\w)([\d.]*)$/); return [code, d ? +d : miles]; }) : [];
   const roadLands = THROUGH.roads.split(',');
   const barred = through => { const codes = through.map(([code]) => code); return codes.some(code => NEVER.includes(code)) || SHUT.some(pair => pair.every(code => codes.includes(code))); };
+  // The countries a road runs through, as codes, and whether one of them is closed: read once, used in every search.
+  const withCodes = edge => Object.assign(edge, { codes: edge.through.map(([code]) => code), closed: edge.through.some(([code]) => CLOSED.includes(code)) });
   LINES.roads.forEach((row, i) => {
     const [a, b, miles, minutes, land, name] = row.split(' ', 6);
-    const edge = { miles: +miles, minutes: +minutes, land, name: name === '-' ? '' : name.replace('_', ' '), row, through: milesIn(land === '-' ? roadLands[i] : land, +miles) };
+    const edge = withCodes({ miles: +miles, minutes: +minutes, land, name: name === '-' ? '' : name.replace('_', ' '), row, through: milesIn(land === '-' ? roadLands[i] : land, +miles) });
     if (barred(edge.through)) return;
     for (const [from, to, back] of [[a, b, false], [b, a, true]]) {
       if (!network.has(from)) network.set(from, []);
       network.get(from).push({ ...edge, to, back });
     }
   });
-  // Quickest way from one stop to every other, given the countries the trip may use. Kept for later calls.
+  // Quickest way from one stop to the others, given the countries the trip may use. The search stops once `to` is settled
+  // and is kept, so the next call from the same place carries on from there; the answers are those of a full search.
   const waysFrom = new Map();
-  function ways(from, lands) {
+  function ways(from, lands, to) {
     const key = `${from} ${lands.join()}`;
-    if (waysFrom.has(key)) return waysFrom.get(key);
-    const best = new Map([[from, { minutes: 0 }]]), heap = [[0, from]];
-    const push = item => {
-      let i = heap.push(item) - 1;
-      for (let up; i && heap[up = (i - 1) >> 1][0] > item[0]; i = up) heap[i] = heap[up];
-      heap[i] = item;
+    let search = waysFrom.get(key);
+    if (!search) waysFrom.set(key, search = { best: new Map([[from, { minutes: 0 }]]), keys: [0], nodes: [from] });
+    // A binary heap kept as two arrays, minutes and places, so a long search makes no garbage.
+    const { best, keys, nodes } = search;
+    const push = (m, node) => {
+      let i = keys.push(m) - 1;
+      nodes.push(node);
+      for (let up; i && keys[up = (i - 1) >> 1] > m; i = up) { keys[i] = keys[up]; nodes[i] = nodes[up]; }
+      keys[i] = m;
+      nodes[i] = node;
     };
     const pop = () => {
-      const top = heap[0], last = heap.pop(), n = heap.length;
+      const top = nodes[0], lastKey = keys.pop(), lastNode = nodes.pop(), n = keys.length;
       if (n) {
         let i = 0;
         for (let k; (k = 2 * i + 1) < n; i = k) {
-          if (k + 1 < n && heap[k + 1][0] < heap[k][0]) k++;
-          if (heap[k][0] >= last[0]) break;
-          heap[i] = heap[k];
+          if (k + 1 < n && keys[k + 1] < keys[k]) k++;
+          if (keys[k] >= lastKey) break;
+          keys[i] = keys[k];
+          nodes[i] = nodes[k];
         }
-        heap[i] = last;
+        keys[i] = lastKey;
+        nodes[i] = lastNode;
       }
       return top;
     };
-    while (heap.length) {
-      const [minutes, at] = pop();
-      if (minutes > best.get(at).minutes) continue;
+    // A car from the mainland cannot cut through Mongolia or Kyrgyzstan between two places in China either.
+    const china = lands.includes('CN'), barredFor = code => !lands.includes(code) && (CLOSED.includes(code) || china && code !== 'HK' && code !== 'MO');
+    for (let goal = best.get(to); keys.length && !goal?.done; goal ||= best.get(to)) {
+      const minutes = keys[0], at = pop(), here = best.get(at);
+      if (minutes > here.minutes) continue;
+      here.done = true;
       for (const e of network.get(at) || []) {
-        // A car from the mainland cannot cut through Mongolia or Kyrgyzstan between two places in China either.
-        const shut = e.through.some(([code]) => !lands.includes(code) && (CLOSED.includes(code) || lands.includes('CN') && !['HK', 'MO'].includes(code)));
+        const shut = (e.closed || china) && e.codes.some(barredFor);
         const m = minutes + e.minutes * (shut ? DETOUR : e.land === '-' || lands.includes(e.land) ? 1 : ABROAD);
-        if (best.has(e.to) && best.get(e.to).minutes <= m) continue;
-        best.set(e.to, { minutes: m, from: at, edge: e });
-        push([m, e.to]);
+        const known = best.get(e.to);
+        if (known) {
+          if (known.minutes <= m) continue;
+          known.minutes = m;
+          known.from = at;
+          known.edge = e;
+        } else best.set(e.to, { minutes: m, from: at, edge: e });
+        push(m, e.to);
       }
     }
-    waysFrom.set(key, best);
     return best;
   }
   // The road map was drawn for the stops. A university joins it at the nearest point of any road, over a straight last stretch.
@@ -275,7 +299,7 @@ function createCore(DATA) {
     const len = road.pts.map((q, j) => j ? straightMiles({ lat: q[0], lon: q[1] }, { lat: road.pts[j - 1][0], lon: road.pts[j - 1][1] }) : 0);
     const upTo = n => len.slice(0, n + 1).reduce((x, y) => x + y, 0) / (len.reduce((x, y) => x + y, 0) || 1);
     const link = (to, part, extra, pts) => {
-      const edge = { miles: road.miles * part + extra, minutes: road.minutes * part + extra / SPUR_MPH * 60, land: road.land, through: road.through, name: road.name, line: pts };
+      const edge = withCodes({ miles: road.miles * part + extra, minutes: road.minutes * part + extra / SPUR_MPH * 60, land: road.land, through: road.through, name: road.name, line: pts });
       for (const [from, end, back] of [[id, to, false], [to, id, true]]) {
         if (!network.has(from)) network.set(from, []);
         network.get(from).push({ ...edge, to: end, back });
@@ -290,12 +314,18 @@ function createCore(DATA) {
     }
     waysFrom.clear();
   }
-  // { miles, names, pts() } along real roads, or null when the road map has no sensible way.
+  // A property worked out the first time it is read, then kept: planning wants only the miles of most roads it looks at.
+  const later = (obj, key, make) => Object.defineProperty(obj, key, { configurable: true, enumerable: true,
+    get() { const value = make(); Object.defineProperty(obj, key, { value, enumerable: true }); return value; } });
+  // { miles, names, lands, pts() } along real roads, or null when the road map has no sensible way.
   const roadsKnown = new Map();
   function roadBetween(aId, bId) {
     if (aId > bId) {
       const r = roadBetween(bId, aId);
-      return r && { miles: r.miles, names: [...r.names].reverse(), lands: [...r.lands].reverse(), pts: () => r.pts().reverse() };
+      if (!r) return r;
+      const back = { miles: r.miles, pts: () => r.pts().reverse() };
+      later(back, 'names', () => [...r.names].reverse());
+      return later(back, 'lands', () => [...r.lands].reverse());
     }
     const key = `${aId}|${bId}`;
     if (!roadsKnown.has(key)) roadsKnown.set(key, findRoad(aId, bId));
@@ -306,38 +336,47 @@ function createCore(DATA) {
     const known = LINES.corridors[`${aId}|${bId}`], turned = LINES.corridors[`${bId}|${aId}`];
     if (known || turned) {
       const [miles, line] = (known || turned).split(' ');
-      const lands = milesIn(THROUGH.corridors[`${aId}|${bId}`] || THROUGH.corridors[`${bId}|${aId}`], 0);
-      return { miles: +miles, names: [], lands: known ? lands : lands.reverse(), pts: () => known ? decodeAt(line, 1e4) : decodeAt(line, 1e4).reverse() };
+      return later({ miles: +miles, names: [], pts: () => known ? decodeAt(line, 1e4) : decodeAt(line, 1e4).reverse() }, 'lands', () => {
+        const lands = milesIn(THROUGH.corridors[`${aId}|${bId}`] || THROUGH.corridors[`${bId}|${aId}`], 0);
+        return known ? lands : lands.reverse();
+      });
     }
     if (corridor(aId, bId)) return null; // a corridor that could not be traced keeps its own line
     const a = POIS[aId], b = POIS[bId];
     joinRoad(aId);
     joinRoad(bId);
-    const best = ways(aId, [countryOf(a), countryOf(b)]);
+    const best = ways(aId, [countryOf(a), countryOf(b)], bId);
     if (!best.has(bId)) return null;
     const edges = [];
-    for (let at = bId; at !== aId; at = best.get(at).from) edges.unshift(best.get(at).edge);
+    for (let at = bId; at !== aId; at = best.get(at).from) edges.push(best.get(at).edge);
+    edges.reverse();
     const miles = edges.reduce((s, e) => s + e.miles, 0);
     // Grand Canyon to Zion really is 250 miles round for 99 across; much more than that is a gap in the road map.
     if (miles > straightMiles(a, b) * 5 + 40) return null;
     // The map was not drawn for universities, so a long way round to one mostly means its own road is missing.
     if ([a, b].some(p => p.type === 'campus') && miles > straightMiles(a, b) * 1.8 + 10) return null;
-    const runs = [];
-    for (const e of edges) {
-      const last = runs[runs.length - 1];
-      if (last && last.name === e.name) last.miles += e.miles; else runs.push({ name: e.name, miles: e.miles });
-    }
-    let least = Math.max(8, miles * 0.08), names;
-    do {
-      names = runs.filter(r => r.name && r.miles >= least).map(r => r.name).filter((n, i, all) => n !== all[i - 1]);
-      least *= 1.3;
-    } while (names.length > 4);
-    const lands = new Map();
-    for (const e of edges) for (const [code, d] of e.back ? [...e.through].reverse() : e.through) lands.set(code, (lands.get(code) || 0) + d);
-    return { miles, names, lands: [...lands], pts: () => edges.flatMap((e, i) => {
+    const road = { miles, pts: () => edges.flatMap((e, i) => {
       const pts = e.line ? [...e.line] : decodeAt(e.row.slice(e.row.lastIndexOf(' ') + 1), 1e4);
       return (e.back ? pts.reverse() : pts).slice(i ? 1 : 0);
     }) };
+    later(road, 'names', () => {
+      const runs = [];
+      for (const e of edges) {
+        const last = runs[runs.length - 1];
+        if (last && last.name === e.name) last.miles += e.miles; else runs.push({ name: e.name, miles: e.miles });
+      }
+      let least = Math.max(8, miles * 0.08), names;
+      do {
+        names = runs.filter(r => r.name && r.miles >= least).map(r => r.name).filter((n, i, all) => n !== all[i - 1]);
+        least *= 1.3;
+      } while (names.length > 4);
+      return names;
+    });
+    return later(road, 'lands', () => {
+      const lands = new Map();
+      for (const e of edges) for (const [code, d] of e.back ? [...e.through].reverse() : e.through) lands.set(code, (lands.get(code) || 0) + d);
+      return [...lands];
+    });
   }
 
   // Countries a drive runs through, in order, from the first stop's to the last one's. The outlines and the road
@@ -904,11 +943,15 @@ function createCore(DATA) {
     const minDays = build(fixed).days.length;
     if (minDays > days) return { stops: fixed, minDays, radius, ...build(fixed) };
 
+    // Hours between two places, kept for this plan: a long trip asks for the same pairs millions of times.
     const memo = new Map();
     const hop = (a, b) => {
-      const key = a < b ? a + b : b + a;
-      if (!memo.has(key)) memo.set(key, legInfo(a, b).hours);
-      return memo.get(key);
+      if (a > b) [a, b] = [b, a];
+      let row = memo.get(a);
+      if (!row) memo.set(a, row = new Map());
+      let hours = row.get(b);
+      if (hours === undefined) row.set(b, hours = legInfo(a, b).hours);
+      return hours;
     };
     const given = [origin, ...fixed, end], countries = new Set(given.map(id => countryOf(POIS[id])));
     const inReach = end === origin ? p => straightMiles(POIS[origin], p) <= opts.radius
@@ -941,9 +984,35 @@ function createCore(DATA) {
         break;
       }
     }
+    // Hours a drive takes at the least, without driving it: no road in the road map is more than a rounding shorter
+    // than the straight line between its ends (a test checks this), so 0.9 of the line less 10 miles is always short of it.
+    const lows = new Map();
+    const least = (a, b) => {
+      if (a > b) [a, b] = [b, a];
+      const known = memo.get(a)?.get(b);
+      if (known !== undefined) return known;
+      let row = lows.get(a);
+      if (!row) lows.set(a, row = new Map());
+      let hours = row.get(b);
+      if (hours === undefined) row.set(b, hours = seaLegType(a, b) ? hop(a, b) : Math.max(0, 0.9 * straightMiles(POIS[a], POIS[b]) - 10) / ROAD_MPH);
+      return hours;
+    };
     while (pool.length) {
-      const route = optimizeRoute(stops, origin, end);
-      const detour = p => Math.min(...(route.length > 1 ? route.slice(1).map((b, i) => hop(route[i], p.id) + hop(p.id, b) - hop(route[i], b)) : [2 * hop(origin, p.id)]));
+      const route = optimizeRoute(stops, origin, end), legs = route.slice(1).map((b, i) => hop(route[i], b));
+      // The extra hours of fitting p into the leg where it costs least. A long trip has a hundred legs and most lie far
+      // from p: a leg that even at the least cannot beat the best one found is not worked out on the road map.
+      const detour = p => {
+        if (route.length < 2) return 2 * hop(origin, p.id);
+        const low = route.map(id => least(id, p.id)), bound = i => low[i] + low[i + 1] - legs[i];
+        let first = 0;
+        for (let i = 1; i < legs.length; i++) if (bound(i) < bound(first)) first = i;
+        let best = hop(route[first], p.id) + hop(p.id, route[first + 1]) - legs[first];
+        for (let i = 0; i < legs.length; i++) {
+          if (i === first || bound(i) >= best) continue;
+          best = Math.min(best, hop(route[i], p.id) + hop(p.id, route[i + 1]) - legs[i]);
+        }
+        return best;
+      };
       const ranked = pool.map(p => ({ p, v: worth(p) / (1 + detour(p)) })).sort((a, b) => b.v - a.v).map(x => x.p);
       const next = ranked.findIndex(p => fits(build([...stops, p.id])));
       if (next < 0) break;
@@ -1053,7 +1122,7 @@ function createCore(DATA) {
   // How much of a drive in each country is on expressways. The road map keeps no road classes, only minutes, and those
   // came from 65 mph on expressways and about 45 elsewhere (68 and 55 in North America), so the split can be read back from them.
   function expressways(aId, bId) {
-    const best = ways(aId, [countryOf(POIS[aId]), countryOf(POIS[bId])]), all = {}, fast = {};
+    const best = ways(aId, [countryOf(POIS[aId]), countryOf(POIS[bId])], bId), all = {}, fast = {};
     for (let at = bId; at !== aId && best.has(at); at = best.get(at).from) {
       const { miles, minutes, through, land } = best.get(at).edge, [slow, top] = land === '-' ? [45, 65] : [55, 68];
       if (!miles) continue;
