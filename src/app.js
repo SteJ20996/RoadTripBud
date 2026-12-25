@@ -34,6 +34,8 @@ const DEFAULTS = {
   distUnit: '', useUnit: '', // 'km' or 'mi', and 'kml', 'l100' or 'mpg'; empty for what is usual at the start and in the language
   costs: {}, // what the cost estimate reckons with, see cleanCosts
   trips: [], // earlier routes, newest first
+  hello: false, // whether the card that says what the site is has been seen
+  moreTip: false, // whether the hint at the advanced preferences has been shown
   started: false // true once the first questions have been answered or put aside
 };
 // Settings that belong to one particular set of stops; a new set starts without them.
@@ -85,6 +87,7 @@ try {
   for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === typeof DEFAULTS[k] && Array.isArray(saved[k]) === Array.isArray(DEFAULTS[k])) state[k] = saved[k];
   if (!store.get(STORE)) Object.assign(state, { lang: browserLang(), group: homeGroup() });
   else if (saved.started === undefined) state.started = true; // visitors from before the questions existed
+  if (store.get(STORE) && saved.hello === undefined) state.hello = true; // and from before the card, who know the site
   // Until now everyone began with an example from Los Angeles. Whoever never changed it did not choose it.
   const example = ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'];
   if (saved.lang && saved.rangeSet === undefined && state.origin === 'la' && !state.end && !state.planned && String(state.selected) === String(example)) {
@@ -206,6 +209,8 @@ function applyLanguage() {
   }).join('');
   $('flySelect').innerHTML = `<option value="">${esc(t('flyTo'))} (${Object.keys(CITY_MICRO).length})</option>` + options(p => CITY_MICRO[p.id]);
   $('langSelect').value = state.lang;
+  $('helloBtn').title = t('helloOpen');
+  renderHello();
 }
 
 // ===================================================================== toast
@@ -614,7 +619,7 @@ function useListed() {
 // Region, then state or country, then place; a search skips all three.
 const FAR_MILES = 600;
 const picker = { kind: 'start', group: 'NA', area: '', q: '', far: '' };
-const draft = { origin: '', end: '', via: '', loop: true, days: 4, radius: 300, detour: 150, result: null };
+const draft = { origin: '', end: '', via: '', loop: true, days: 4, radius: 300, detour: 150, result: null, tipped: false };
 const PICKS = {
   start: { title: 'originTitle', now: 'currentStart', keep: 'farKeep', value: () => state.origin, choose: id => chooseOrigin(id) },
   end: { title: 'endTitle', now: 'currentEnd', keep: 'farKeepEnd', none: 'endLoop', value: () => state.end, choose: id => chooseEnd(id) },
@@ -748,7 +753,7 @@ const PLAN_PREFS = ['idealHours', 'limitHours', 'mixPct', 'safetyWeight', 'trave
 // The first visit starts here with three questions; everything else waits behind the advanced button.
 function openPlan(change = {}) {
   Object.assign(draft, { origin: state.origin, end: state.end, loop: !state.end, via: '', days: Math.min(MOST_DAYS, state.tripDays || (plan.route.length > 1 ? plan.days.length : 5)), radius: state.radius, detour: state.detour, rangeSet: state.rangeSet, more: false,
-    prefs: Object.fromEntries(PLAN_PREFS.map(k => [k, state[k]])) }, change);
+    prefs: Object.fromEntries(PLAN_PREFS.map(k => [k, state[k]])), tipped: false }, change);
   renderPlan();
   $('planDialog').showModal();
   $('planTitle').focus();
@@ -794,6 +799,10 @@ function renderPlan() {
   $('planRadiusOut').textContent = rangeText(loop, value, origin);
 
   const mix = prefLabels(prefs);
+  // Once, when a first route shows: the hours at the wheel, hotels or an RV, and cities or parks are behind this button.
+  const tip = !!r && r.route.length > 1 && !state.moreTip && !draft.more;
+  $('planMoreTip').hidden = !tip;
+  if (tip) { $('planMoreTip').textContent = t('planMoreTip', { more: t('planMore') }); draft.tipped = true; }
   $('planMoreBtn').setAttribute('aria-expanded', draft.more);
   $('planMore').hidden = !draft.more;
   $('planMoreNow').textContent = t('planMoreNow', { h: hoursText(prefs.idealHours), mix, r: t(loop ? 'planWithin' : 'planOffLine', { d: d(value) }) });
@@ -2779,7 +2788,12 @@ on('planDialog', 'click', e => {
   if (e.target === e.currentTarget || e.target.closest('[data-close]')) return $('planDialog').close();
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.id === 'planMoreBtn') { draft.more = !draft.more; renderPlan(); }
+  if (b.id === 'planMoreBtn' || b.id === 'planMoreTip') {
+    draft.more = !draft.more;
+    state.moreTip ||= draft.tipped;
+    renderPlan();
+    if (b.id === 'planMoreTip') $('planMoreBtn').focus(); // the hint has gone
+  }
   else if (b.dataset.travel) { draft.prefs.travel = b.dataset.travel; renderPlan(); }
   else if (b.dataset.shape) { draft.loop = b.dataset.shape === 'loop'; renderPlan(); }
   else if (b.dataset.field) openPicker(b.dataset.field);
@@ -2797,7 +2811,7 @@ on('planMore', 'input', e => {
   if (key !== 'startDate') planLater();
 });
 on('planLang', 'change', e => { $('langSelect').value = e.target.value; $('langSelect').dispatchEvent(new Event('change')); renderPlan(); });
-on('planDialog', 'close', () => { clearTimeout(planTimer); planTimer = 0; state.started = true; save(); });
+on('planDialog', 'close', () => { clearTimeout(planTimer); planTimer = 0; state.started = true; state.moreTip ||= draft.tipped; save(); });
 // While a finger or the mouse holds a slider its number follows at once, and the plan waits until the hand rests:
 // a long trip takes a moment to plan. Letting go plans straight away, and so does every key press.
 let planTimer = 0, holding = false;
@@ -2988,13 +3002,46 @@ on('keyForm', 'submit', e => { e.preventDefault(); loadGoogle($('keyInput').valu
 on('engineDialog', 'click', e => { if (e.target === e.currentTarget || e.target.closest('[data-close]')) $('engineDialog').close(); });
 addEventListener('resize', () => { if (state.engine === 'leaflet') leafletEngine.map.invalidateSize(); });
 
+// ===================================================================== welcome card
+// What the site is and what it can do: once for a first visitor, and again from the question mark on the sign.
+// A shared trip opens without it, since whoever sent the link has said what it is; the card waits for the next visit.
+function renderHello() {
+  $('helloPrefs').textContent = t('helloPrefs', { more: t('planMore') });
+  $('helloFree').textContent = t('helloFree', { xp: t('xpButton') });
+  $('helloLook').textContent = t(state.started ? 'helloBack' : 'planLook');
+  $('helloLang').value = state.lang;
+}
+function openHello() {
+  renderHello();
+  $('helloDialog').showModal();
+  $('helloTitle').focus();
+}
+// Starting plans a trip. The first time, and whenever there is no start yet, it goes straight on to choosing one.
+function startFromHello() {
+  const first = !state.started;
+  $('helloDialog').close();
+  openPlan(first ? { first: true } : {});
+  if (!draft.origin) openPicker('planOrigin');
+}
+on('helloBtn', 'click', openHello);
+on('helloDialog', 'click', e => {
+  if (e.target === e.currentTarget || e.target.closest('[data-close]')) return $('helloDialog').close();
+  if (e.target.closest('#helloStart')) startFromHello();
+});
+on('helloLang', 'change', e => { $('langSelect').value = e.target.value; $('langSelect').dispatchEvent(new Event('change')); });
+// Put aside, it is not shown again and nor are the questions after it; starting leaves those to the plan.
+on('helloDialog', 'close', () => { state.hello = true; if (!$('planDialog').open) state.started = true; save(); });
+
 // ===================================================================== start
-$('langSelect').innerHTML = $('planLang').innerHTML = LANGS.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+$('langSelect').innerHTML = $('planLang').innerHTML = $('helloLang').innerHTML = LANGS.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
 applyLanguage();
 showTab('trip');
 leafletEngine.show(true);
 leafletEngine.setBase();
 tripChanged({ fit: true });
-if (!openShared() && !state.started) openPlan({ first: true });
+if (!openShared()) {
+  if (!state.hello) openHello();
+  else if (!state.started) openPlan({ first: true });
+}
 loadRates();
 document.fonts?.ready.then(() => engine().tidy());

@@ -28,6 +28,7 @@
       <div class="sign-top">
         <strong class="brand"><b>RoadTrip Butler</b> <span data-t="appName"></span></strong>
         <label class="lang"><span class="sr" data-t="langLabel"></span><select id="langSelect"></select></label>
+        <button type="button" class="help" id="helloBtn" data-aria="helloOpen" aria-haspopup="dialog"><span aria-hidden="true">?</span></button>
       </div>
       <div class="ends">
         <button type="button" class="origin" id="originBtn" aria-haspopup="dialog"><small><span data-t="originLabel"></span> <span id="originPlace"></span></small><b id="originName"></b></button>
@@ -216,6 +217,23 @@
   <footer><button type="button" class="wide primary" id="exportCopy" data-t="xpCopy"></button><button type="button" class="wide" id="exportShare" data-t="xpShare" hidden></button><button type="button" class="wide" id="exportSave" data-t="xpSave"></button></footer>
 </dialog>
 
+<!-- what the site is: once for a first visitor, then behind the question mark -->
+<dialog id="helloDialog" aria-labelledby="helloTitle" aria-describedby="helloLead"><div class="hello">
+  <div class="hello-sign">
+    <header><h2 id="helloTitle" tabindex="-1">RoadTrip Butler</h2><select id="helloLang" data-aria="langLabel"></select><button type="button" class="x" data-close data-aria="close">×</button></header>
+    <p id="helloLead" data-t="helloLead"></p>
+  </div>
+  <ul class="hello-list">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.8"/></svg><b data-t="helloRouteT"></b><span data-t="helloRoute"></span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><b data-t="helloPrefsT"></b><span id="helloPrefs"></span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg><b data-t="helloMapT"></b><span data-t="helloMap"></span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6"/></svg><b data-t="helloGoT"></b><span data-t="helloGo"></span></li>
+  </ul>
+  <p class="hello-free" id="helloFree"></p>
+</div>
+<footer class="hello-foot"><button type="button" class="wide primary" id="helloStart" data-t="helloStart"></button><button type="button" class="link" id="helloLook" data-close></button></footer>
+</dialog>
+
 <dialog id="planDialog" class="picker" aria-labelledby="planTitle">
   <header><h2 id="planTitle" tabindex="-1"></h2><select id="planLang" data-aria="langLabel" hidden></select><button type="button" class="x" data-close data-aria="close">×</button></header>
   <div class="scroll">
@@ -228,6 +246,7 @@
     <label class="slider"><span data-t="planDays"></span><output id="planDaysOut"></output><input type="range" id="planDaysSlider" min="1" max="30" step="1"></label>
     <p id="planDaysCap" class="hint slider-note"></p>
     <button type="button" class="wide" id="planMoreBtn" aria-controls="planMore"><b data-t="planMore"></b><small id="planMoreNow"></small></button>
+    <button type="button" id="planMoreTip" aria-controls="planMore" hidden></button>
     <div id="planMore" hidden>
       <label class="slider"><span id="planRadiusLabel"></span><output id="planRadiusOut"></output><input type="range" id="planRadiusSlider"></label>
       <div id="planMust"></div>
