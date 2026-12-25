@@ -1489,6 +1489,43 @@ test('browser', opts, async s => {
       await la.locator('#dayList [data-open=lv]').first().click();
       assert.match(await la.locator('#card').innerText(), /在美國開車[^]*911/);
     }),
+    s.test('sightseeing flights: on the stop card, on the map, and on one list by continent and kind', async t => {
+      const p = await open(t, { state: { origin: 'lv', selected: ['lv', 'gc', 'zion'], states: [] } });
+      await p.locator('#dayList [data-open=lv]').first().click();
+      assert.match(await p.locator('#card .links.air').innerText(), /直升機/);
+      await p.locator('#card [data-ride="0"]').click();
+      const card = await p.locator('#card').innerText();
+      for (const s of ['時間', '起飛點', '業者', '安全紀錄']) assert.ok(card.includes(s), s);
+      assert.ok(await p.locator('#card .src a').count() > 0, 'with its source');
+      assert.ok(!/安全分 \d/.test(card), 'no score for an operator');
+      await p.locator('#card [data-card=back]').click();
+      await p.locator('#card [data-card=air]').click();
+      const kind = k => p.locator(`#originBody [data-kind="${k}"]`).click(), rows = () => p.locator('#originBody [data-fly]').count(), all = await rows();
+      assert.ok(all > 0);
+      await kind('helicopter');
+      assert.ok(await rows() <= all && (await p.locator('#originBody [data-fly] small').allInnerTexts()).every(x => x.startsWith('直升機')));
+      await p.fill('#originSearch', '拉斯維加斯');
+      await p.locator('#originBody [data-fly^="lv/"]').first().click();
+      assert.equal(await p.locator('#originDialog').evaluate(d => d.open), false);
+      assert.match(await p.locator('#card').innerText(), /拉斯維加斯/);
+      await p.locator('#stage .spot.air').first().waitFor({ timeout: 5000 }); // marked where it takes off
+      const nz = await open(t, { state: { origin: 'queenstown', selected: ['queenstown'], states: [] } }); // several from one airport: one marker, which opens the list
+      await nz.locator('#tab-places').click();
+      await nz.locator('#airBtn').click();
+      await nz.fill('#originSearch', '皇后鎮');
+      await nz.locator('#originBody [data-fly^="queenstown/"]').first().click();
+      const shared = nz.locator('#stage .leaflet-marker-icon', { has: nz.locator('.spot.air') }).filter({ hasText: /^空中觀光 2$/ }).first();
+      await shared.locator('.spot.air').click();
+      await nz.locator('#card .links.air [data-ride]').nth(1).waitFor({ timeout: 5000 });
+      const far = await open(t, { state: { origin: 'anchorage', selected: ['anchorage', 'denali'], states: [] } });
+      await far.locator('#dayList [data-open=denali]').first().click();
+      await far.locator('#card [data-ride="0"]').click();
+      assert.match(await far.locator('#card dl.ride').innerText(), /離.+直線約 \d+ 英里/); // Talkeetna is a long way from the park entrance
+      const stopped = await open(t, { state: { origin: 'danang', selected: ['danang', 'hanoi'], states: [] } });
+      await stopped.locator('#dayList [data-open=hanoi]').first().click();
+      assert.match(await stopped.locator('#card').innerText(), /空中觀光[\s\S]*下龍灣/);
+      assert.equal(await stopped.locator('#card [data-ride]').count(), 0);
+    }),
     s.test('a day opens in the map service that can drive there', async t => {
       const links = async (origin, selected) => { const p = await open(t, { state: { origin, selected, states: [] } }); return p.locator('#dayList .nav a').evaluateAll(l => l.map(a => a.href)); };
       const [us, kr, cn] = [await links('la', ['la', 'lv', 'zion']), await links('seoul', ['seoul', 'jeonju', 'busan']), await links('beijing', ['beijing', 'pingyao', 'xian'])];

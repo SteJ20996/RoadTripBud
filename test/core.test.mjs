@@ -24,6 +24,7 @@ const SEE = JSON.parse(read('data/city_sights.json')), SEE_ASIA = JSON.parse(rea
 const FIRST_SIGHTS = structuredClone(SEE.cities);
 for (const [id, list] of Object.entries(SEE_ASIA.cities)) SEE.cities[id] = [...(SEE.cities[id] || []), ...list];
 D.TOURS = JSON.parse(read('data/tours.json'));
+D.AIR = JSON.parse(read('data/air_tours.json'));
 const createCore = new Function(read('src/core.js') + ';return createCore')(), core = createCore(D);
 const FAME = Object.fromEntries(read('data/fame.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')).map(([id, , n]) => [id, +n]));
 setZooms(D, FAME);
@@ -567,6 +568,36 @@ test('ready-made trips: a route for each country and state with three stops or m
   }
 });
 
+test('sightseeing flights: every one has a source, a take-off point near its stop, and an operator with a searched record', () => {
+  const { rides, operators, places } = D.AIR, day = /^20\d\d-\d\d-\d\d$/, link = /^https?:\/\/\S+$/, months = m => m.length && m.every((x, i) => x >= 1 && x <= 12 && (!i || x > m[i - 1]));
+  for (const [stop, list] of Object.entries(rides)) {
+    assert.ok(D.POIS[stop], stop);
+    assert.ok(!['RU', 'BY', 'KP', 'IR', 'UA', 'IL'].includes(core.countryOf(D.POIS[stop])), `${stop}: no flights offered there`);
+    for (const r of list) {
+      const at = `${stop}/${r.latin}`;
+      assert.ok(operators[r.op] && r.name && r.latin && r.sees && r.from.name, at);
+      assert.ok(['helicopter', 'plane', 'seaplane', 'balloon'].includes(r.kind), at);
+      assert.match(r.url, link, at);
+      assert.match(r.checked, day, at);
+      if (r.from.lat != null) assert.ok(core.straightMiles(D.POIS[stop], r.from) < 140, `${at}: the take-off point is in the same region`); // the card says how far, from 30 miles on
+      else assert.match(r.from.name, /訂|問/, `${at}: told after booking`);
+      if (r.price) assert.ok(r.price.amount > 0 && /^[A-Z]{3}$/.test(r.price.cur) && ['person', 'aircraft'].includes(r.price.per) && day.test(r.price.asOf), `${at}: a price has a currency and a date`);
+      if (r.months) assert.ok(months(r.months), at);
+      if (r.air_min) assert.ok(r.air_min >= 3 && r.air_min <= 600, at);
+    }
+  }
+  for (const [id, o] of Object.entries(operators)) {
+    assert.match(o.url, link, id);
+    if (o.phone) assert.match(o.phone.tel, /^\+?\d{3,15}$/, id);
+    if (o.licence) assert.match(o.licence.url, link, id);
+    for (const x of o.accidents) assert.ok(day.test(x.date) && x.date > '2006-12' && link.test(x.url) && x.what && x.title && [x.deaths, x.injured, x.missing || 0].every(n => Number.isInteger(n) && n >= 0), `${id} ${x.date}`);
+    if (!o.accidents.length) assert.ok(o.safety_note, `${id}: an empty list says where we looked`);
+    assert.ok(Object.values(rides).flat().some(r => r.op === id), `${id} flies somewhere on the map`);
+  }
+  assert.ok(!/，air_min|留空|座標|自動讀取|待查/.test(JSON.stringify(D.AIR)), 'written for travellers, not for whoever collected it');
+  for (const id of ['hanoi', 'dc', 'yellowstone']) assert.ok(places[id].note && !rides[id], `${id}: says why there is nothing to book`);
+  for (const [stop, x] of Object.entries(places)) assert.ok(D.POIS[stop] && x.rules.every(r => r.what && link.test(r.url)), stop);
+});
 test('New Zealand: the car goes from one island to the other by ferry', () => {
   assert.equal(core.seaLegType('wellington', 'abeltasman'), 'ferry');
   assert.equal(core.seaLegType('kaikoura', 'wellington'), 'ferry');

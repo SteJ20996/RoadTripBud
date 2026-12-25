@@ -70,6 +70,11 @@ addRoads(data, JSON.parse(read('data/east_roads.json')), JSON.parse(read('data/g
 data.STAYS = JSON.parse(read('data/stays.json'));
 const { top, trips } = JSON.parse(read('data/tours.json'));
 data.TOURS = { top, trips };
+// Sightseeing helicopters, planes, seaplanes and balloons, by stop.
+{
+  const { rides, places, operators } = JSON.parse(read('data/air_tours.json'));
+  data.AIR = { rides, places, operators };
+}
 // Every sight needs a time: from a page that says so (it has an address), or our estimate.
 for (const line of read('data/sight_times.txt').split('\n')) {
   if (!line || line[0] === '#') continue;
