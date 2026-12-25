@@ -1119,7 +1119,8 @@ test('every stop and every sight has a time to allow, and an estimate never clai
     assert.ok(+min > 0 && +min <= 40 && (!max || (+max >= +min && +max <= 40)), `${key} ${min} ${max}`);
     assert.ok(url ? /^https?:/.test(url) && title : max, `${key}: an estimate is a range`);
   }
-  assert.equal(seen.size + Object.keys(T.sights).length, Object.values(all).flat().length);
+  // A sight that has shut stays in the file, off the map and without a time.
+  assert.equal(seen.size + Object.keys(T.sights).length, Object.values(all).flat().filter(a => !a.gone).length);
   assert.ok(!/daintreemuseum/.test(html), 'that address belongs to a gambling site now');
 });
 
