@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoadTrip Butler：ドライブ旅行のルート計画が無料、毎日の運転時間つき</title>
+<meta name="description" content="無料のドライブ旅行プランナー。出発地・到着地・日数を選ぶと、毎日のルート、運転時間、泊まる場所が出ます。世界のおすすめドライブコース 168 本、国立公園の入口、キャンピングカー向けキャンプ場、都市の安全ゾーンも。登録不要。">
+<link rel="canonical" href="https://roadtripbutler.com/ja">
+<link rel="alternate" hreflang="zh-Hant" href="https://roadtripbutler.com/zh-hant">
+<link rel="alternate" hreflang="zh-Hans" href="https://roadtripbutler.com/zh-hans">
+<link rel="alternate" hreflang="en" href="https://roadtripbutler.com/en">
+<link rel="alternate" hreflang="ko" href="https://roadtripbutler.com/ko">
+<link rel="alternate" hreflang="ja" href="https://roadtripbutler.com/ja">
+<link rel="alternate" hreflang="fr" href="https://roadtripbutler.com/fr">
+<link rel="alternate" hreflang="es" href="https://roadtripbutler.com/es">
+<link rel="alternate" hreflang="pt" href="https://roadtripbutler.com/pt">
+<link rel="alternate" hreflang="ar" href="https://roadtripbutler.com/ar">
+<link rel="alternate" hreflang="x-default" href="https://roadtripbutler.com/">
+<link rel="icon" type="image/png" sizes="192x192" href="https://roadtripbutler.com/favicon.png">
+<link rel="apple-touch-icon" href="https://roadtripbutler.com/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoadTrip Butler">
+<meta property="og:url" content="https://roadtripbutler.com/ja">
+<meta property="og:title" content="RoadTrip Butler：ドライブ旅行のルート計画が無料、毎日の運転時間つき">
+<meta property="og:description" content="無料のドライブ旅行プランナー。出発地・到着地・日数を選ぶと、毎日のルート、運転時間、泊まる場所が出ます。世界のおすすめドライブコース 168 本、国立公園の入口、キャンピングカー向けキャンプ場、都市の安全ゾーンも。登録不要。">
+<meta property="og:image" content="https://roadtripbutler.com/share/ja.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#fff, #14171c); --sunk: light-dark(#f1f2f4, #1d2127); --ink: light-dark(#15181d, #eceef1); --muted: light-dark(#5a616b, #a3abb6); --line: light-dark(#dcdfe4, #333941); --act: light-dark(#173f8a, #9dbcff); --act-ink: light-dark(#fff, #0e1a33); }
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; -webkit-text-size-adjust: 100%; }
+:root:lang(zh-Hans) body { font-family: system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--act); text-underline-offset: 3px; }
+.sign { margin: 20px 0 28px; padding: 5px; border-radius: 16px; background: #173f8a; color: #fff; }
+.sign > div { padding: 22px 24px 26px; border: 2px solid #fff; border-radius: 11px; }
+.sign b { font-size: 17px; }
+h1 { margin: 6px 0 10px; font-size: clamp(25px, 5vw, 36px); line-height: 1.25; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.sign p { margin: 0 0 18px; max-width: 62ch; color: #dbe5fa; }
+.go { display: inline-block; padding: 11px 24px; border-radius: 10px; background: #fff; color: #173f8a; font-weight: 700; text-decoration: none; }
+img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.what { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 4px 32px; margin: 20px 0 0; }
+.what h2 { margin: 14px 0 2px; font-size: 18px; }
+.what p { margin: 0; }
+h2 { margin: 40px 0 6px; font-size: 25px; line-height: 1.3; }
+h3 { margin: 34px 0 4px; font-size: 20px; }
+h4 { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+nav ul, .routes { margin: 0; padding: 0; list-style: none; }
+.routes li { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.routes a { font-weight: 700; }
+.routes span { color: var(--muted); white-space: nowrap; }
+.routes small { display: block; font-size: 14.5px; }
+.routes small + small { color: var(--muted); }
+.routes small b { font-weight: 400; white-space: nowrap; }
+.routes small + small i { display: inline-block; width: 4px; height: 4px; margin-inline: 8px 4px; border-radius: 50%; background: currentColor; vertical-align: 3px; }
+.langs, .jump { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+footer { margin-top: 44px; padding-block: 22px 40px; border-top: 1px solid var(--line); }
+footer p { margin: 0 0 14px; }
+</style>
+</head>
+<body>
+<header>
+<div class="sign"><div><b>RoadTrip Butler</b>
+<h1>世界中の<wbr>ドライブ旅行を<wbr>無料で計画</h1>
+<p>世界中のドライブ旅行を計画できる無料の地図です。毎日の運転時間と、毎晩どこに泊まるかを組み立てます。無料で、登録も不要です。旅程はこのブラウザにだけ保存されます。別の端末で続けるときは、「旅程をテキストで書き出す」の中のリンクを開いてください。</p>
+<a class="go" href="/#go?lang=ja">計画を始める</a></div></div>
+</header>
+<main>
+<img src="/share/ja.jpg" width="1200" height="630" alt="RoadTrip Butler：ドライブ旅行のルート計画が無料、毎日の運転時間つき">
+<div class="what">
+<section><h2>日程を組む</h2>
+<p>出発地・到着地・日数を選ぶと、毎日のルートと運転時間が出ます。出発地に戻る周遊も、別の場所で終わる旅も組め、クルーズを入れることもできます。</p></section>
+<section><h2>好みに合わせて</h2>
+<p>「詳しい条件」で、1 日の運転時間、車とホテルかキャンピングカーとキャンプ場か、都市と自然のどちらを多く回るかを決められます。</p></section>
+<section><h2>出発前に確かめる</h2>
+<p>地図上の点を選ぶと紹介が見られ、旅程に加えられます。都市や公園を拡大すると見どころ・安全ゾーン・展望スポットが表示され、公園のカードには入口・キャンプ場・野生動物の注意もあります。</p></section>
+<section><h2>持って出かける</h2>
+<p>旅程をテキストで書き出せば、電波がなくても読め、同行者に送ったり AI に貼り付けたりできます。旅費の見積もりと通貨換算もあります。</p></section>
+</div>
+<h2>おすすめドライブコース 168 本</h2>
+<p>コースを選ぶと地図で開き、出発地・日数・1 日の運転時間を変えられます。日数・距離・時間は目安で、リアルタイムの渋滞は含みません。</p>
+<nav class="jump"><a href="#na">北米</a> <a href="#eu">ヨーロッパ</a> <a href="#ea">東アジア</a> <a href="#oc">オセアニア</a> <a href="#sea">南アジア・東南アジア</a> <a href="#mea">中東・アフリカ</a> <a href="#sa">南米</a></nav>
+<h3 id="na">北米</h3>
+<h4>アメリカ合衆国</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=socal">南カリフォルニア</a> <span>約 5 日</span>
+<small>ロサンゼルス、サンタバーバラ、デスバレー、ジョシュアツリー、サンディエゴ</small>
+<small><b>時期 10月–4月<i></i></b> <b>5 か所<i></i></b> <b>1,003 mi<i></i></b> <b>運転 約 19 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=westcoast3">西海岸 3 州</a> <span>約 20 日</span>
+<small>サンフランシスコ、ヨセミテ、クレーターレイク、オリンピック国立公園</small>
+<small><b>時期 10月<i></i></b> <b>24 か所<i></i></b> <b>4,111 mi<i></i></b> <b>運転 約 85 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=sw4">アメリカ西部 4 州</a> <span>約 29 日</span>
+<small>グランドキャニオン、ザイオン国立公園、アーチーズ国立公園、ヨセミテ</small>
+<small><b>時期 10月<i></i></b> <b>42 か所<i></i></b> <b>5,411 mi<i></i></b> <b>運転 約 107 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=rockies">ロッキーとイエローストーン</a> <span>約 18 日</span>
+<small>イエローストーン、グランドティトン、グレイシャー国立公園、ロッキーマウンテン国立公園</small>
+<small><b>時期 9月<i></i></b> <b>25 か所<i></i></b> <b>4,192 mi<i></i></b> <b>運転 約 80 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=northeast">東部の都市と紅葉</a> <span>約 17 日</span>
+<small>ニューヨーク、ボストン、アカディア国立公園、ワシントン D.C.</small>
+<small><b>時期 9月–10月<i></i></b> <b>23 か所<i></i></b> <b>2,749 mi<i></i></b> <b>運転 約 57 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=midwest">五大湖と中西部</a> <span>約 24 日</span>
+<small>バッドランズ国立公園、マキノー島、ピクチャード・ロックス国定湖岸、セントルイス・ゲートウェイアーチ</small>
+<small><b>時期 6月–9月<i></i></b> <b>26 か所<i></i></b> <b>5,941 mi<i></i></b> <b>運転 約 103 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=hawaii">ハワイ</a> <span>約 5 日</span>
+<small>ホノルル、ハワイ火山、ハレアカラ、マウイ島、カウアイ島</small>
+<small><b>時期 5月–10月<i></i></b> <b>5 か所<i></i></b> <b>713 mi<i></i></b> <b>運転 約 1 時間<i></i></b> <b>飛行機 4 回</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_ca1">カリフォルニア州道 1 号線</a> <span>約 4 日</span>
+<small>サンフランシスコ、モントレー・カーメル、ビッグサー、サンタバーバラ、ロサンゼルス</small>
+<small><b>時期 3月–5月、9月–11月<i></i></b> <b>5 か所<i></i></b> <b>458 mi<i></i></b> <b>運転 約 9 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_caparks">セコイア・キングスキャニオン・ヨセミテ</a> <span>約 4 日</span>
+<small>ロサンゼルス、セコイア国立公園、キングスキャニオン、ヨセミテ</small>
+<small><b>時期 5月–10月<i></i></b> <b>4 か所<i></i></b> <b>717 mi<i></i></b> <b>運転 約 15 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_az">アリゾナ一周</a> <span>約 6 日</span>
+<small>フェニックス、サワロ国立公園、ツーソン、化石の森国立公園、モニュメントバレー、アンテロープキャニオン、ホースシューベンド、グランドキャニオン、フラッグスタッフ、セドナ</small>
+<small><b>時期 3月–4月、10月–11月<i></i></b> <b>10 か所<i></i></b> <b>1,076 mi<i></i></b> <b>運転 約 22 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_ut5">ユタの 5 つの国立公園</a> <span>約 6 日</span>
+<small>ソルトレイクシティ、ザイオン国立公園、ブライスキャニオン、キャピトルリーフ、キャニオンランズ、アーチーズ国立公園</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>6 か所<i></i></b> <b>947 mi<i></i></b> <b>運転 約 18 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_circle">ラスベガス発グランドサークル</a> <span>約 5 日</span>
+<small>ラスベガス、フーバーダム、グランドキャニオン、モニュメントバレー、アンテロープキャニオン、ホースシューベンド、ブライスキャニオン、ザイオン国立公園、バレー・オブ・ファイヤー</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>9 か所<i></i></b> <b>1,027 mi<i></i></b> <b>運転 約 20 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_co">コロラド一周</a> <span>約 7 日</span>
+<small>デンバー、ロッキーマウンテン国立公園、アスペン、ブラックキャニオン、メサベルデ、グレートサンドデューンズ、ガーデン・オブ・ザ・ゴッズ</small>
+<small><b>時期 6月–9月<i></i></b> <b>7 か所<i></i></b> <b>1,092 mi<i></i></b> <b>運転 約 24 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_nm">ニューメキシコ一周</a> <span>約 4 日</span>
+<small>アルバカーキ、サンタフェ、カールズバッド洞窟、ホワイトサンズ</small>
+<small><b>時期 4月–5月、10月–11月<i></i></b> <b>4 か所<i></i></b> <b>766 mi<i></i></b> <b>運転 約 15 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_tx">テキサス一周</a> <span>約 5 日</span>
+<small>ダラス、ヒューストン、オースティン、ビッグベンド国立公園</small>
+<small><b>時期 11月–4月<i></i></b> <b>4 か所<i></i></b> <b>1,430 mi<i></i></b> <b>運転 約 23 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_or">オレゴン：滝・クレーターレイク・海岸</a> <span>約 4 日</span>
+<small>ポートランド、キャノンビーチ、クレーターレイク、マルトノマ滝</small>
+<small><b>時期 7月–10月<i></i></b> <b>4 か所<i></i></b> <b>699 mi<i></i></b> <b>運転 約 14 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_wa">ワシントン州の 3 つの国立公園</a> <span>約 4 日</span>
+<small>シアトル、ノースカスケード、オリンピック国立公園、マウントレーニア</small>
+<small><b>時期 7月–9月<i></i></b> <b>4 か所<i></i></b> <b>574 mi<i></i></b> <b>運転 約 15 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_yellowstone">イエローストーンからグレイシャーへ</a> <span>約 5 日</span>
+<small>ジャクソンホール、グランドティトン、イエローストーン、ボーズマン、ヘレナ、グレイシャー国立公園</small>
+<small><b>時期 7月–9月<i></i></b> <b>6 か所<i></i></b> <b>581 mi<i></i></b> <b>運転 約 12 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_id">アイダホ南部</a> <span>約 3 日</span>
+<small>ボイシ、ショショーニ滝、クレーターズ・オブ・ザ・ムーン</small>
+<small><b>時期 5月–6月<i></i></b> <b>3 か所<i></i></b> <b>386 mi<i></i></b> <b>運転 約 7 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_dakota">ダコタ：ラシュモア山とバッドランズ</a> <span>約 4 日</span>
+<small>ブラックヒルズ、バッドランズ国立公園、セオドア・ルーズベルト国立公園、デビルズタワー</small>
+<small><b>時期 5月–9月<i></i></b> <b>4 か所<i></i></b> <b>850 mi<i></i></b> <b>運転 約 15 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_mi">ミシガン一周</a> <span>約 4 日</span>
+<small>デトロイト、スリーピング・ベア砂丘国定湖岸、ピクチャード・ロックス国定湖岸、マキノー島</small>
+<small><b>時期 6月–10月<i></i></b> <b>4 か所<i></i></b> <b>933 mi<i></i></b> <b>運転 約 17 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_wi">ウィスコンシンの湖岸</a> <span>約 3 日</span>
+<small>ミルウォーキー、ドア郡、アポストル諸島</small>
+<small><b>時期 6月–10月<i></i></b> <b>3 か所<i></i></b> <b>887 mi<i></i></b> <b>運転 約 17 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_mn">ミネソタとスペリオル湖</a> <span>約 3 日</span>
+<small>ミネアポリス、アポストル諸島、ボエジャーズ国立公園</small>
+<small><b>時期 6月–9月<i></i></b> <b>3 か所<i></i></b> <b>805 mi<i></i></b> <b>運転 約 16 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_oh">オハイオ：カヤホガ渓谷とホッキングヒルズ</a> <span>約 3 日</span>
+<small>クリーブランド・カヤホガバレー、コロンバス、ホッキング・ヒルズ州立公園</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>3 か所<i></i></b> <b>409 mi<i></i></b> <b>運転 約 7 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_ky">ケンタッキー：マンモスケーブとレッドリバー渓谷</a> <span>約 4 日</span>
+<small>ルイビル、マンモスケーブ、カンバーランド・ギャップ、レッドリバー渓谷</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>4 か所<i></i></b> <b>531 mi<i></i></b> <b>運転 約 10 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_blueridge">ブルーリッジ・パークウェイ</a> <span>約 3 日</span>
+<small>ワシントン D.C.、シェナンドー国立公園、アッシュビル、グレートスモーキー山脈</small>
+<small><b>時期 5月–10月<i></i></b> <b>4 か所<i></i></b> <b>567 mi<i></i></b> <b>運転 約 11 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_lowcountry">チャールストンとジョージアの海岸</a> <span>約 5 日</span>
+<small>チャールストン、サバンナ、カンバーランド島国定海岸、オケフェノキー湿地、コンガリー国立公園</small>
+<small><b>時期 3月–5月、10月–11月<i></i></b> <b>5 か所<i></i></b> <b>667 mi<i></i></b> <b>運転 約 12 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_fl">フロリダ一周</a> <span>約 6 日</span>
+<small>マイアミ、ビスケーン国立公園、エバーグレーズ、キーウェスト、オーランド、カナベラル国定海岸</small>
+<small><b>時期 11月–4月<i></i></b> <b>6 か所<i></i></b> <b>865 mi<i></i></b> <b>運転 約 17 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_newengland">ニューイングランドの紅葉</a> <span>約 5 日</span>
+<small>ボストン、バーモント・グリーン山脈、フランコニア・ノッチ、ホワイト山地、アカディア国立公園</small>
+<small><b>時期 9月–10月<i></i></b> <b>5 か所<i></i></b> <b>799 mi<i></i></b> <b>運転 約 15 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_ny">ニューヨーク州一周</a> <span>約 5 日</span>
+<small>ニューヨーク、ワトキンズ・グレンとフィンガーレイクス、レッチワース州立公園、ナイアガラの滝、アディロンダック公園</small>
+<small><b>時期 6月–10月<i></i></b> <b>5 か所<i></i></b> <b>1,090 mi<i></i></b> <b>運転 約 21 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_pa">ペンシルベニア一周</a> <span>約 4 日</span>
+<small>フィラデルフィア、デラウェア・ウォーター・ギャップ、ピッツバーグ、ゲティスバーグ国立軍事公園</small>
+<small><b>時期 9月–10月<i></i></b> <b>4 か所<i></i></b> <b>724 mi<i></i></b> <b>運転 約 13 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_wv">ウェストバージニアの山地</a> <span>約 3 日</span>
+<small>ハーパーズ・フェリー、ブラックウォーター・フォールズ州立公園、ニューリバーゴージ</small>
+<small><b>時期 9月–10月<i></i></b> <b>3 か所<i></i></b> <b>597 mi<i></i></b> <b>運転 約 11 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_ak">アラスカドライブ：デナリとキーナイ</a> <span>約 3 日</span>
+<small>アンカレッジ、キーナイ・フィヨルド、デナリ</small>
+<small><b>時期 6月–8月<i></i></b> <b>3 か所<i></i></b> <b>726 mi<i></i></b> <b>運転 約 14 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_nv">ネバダ：グレートベースンとタホ湖</a> <span>約 4 日</span>
+<small>ラスベガス、グレートベースン、リノ、タホ湖</small>
+<small><b>時期 6月–10月<i></i></b> <b>4 か所<i></i></b> <b>1,212 mi<i></i></b> <b>運転 約 22 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_tn">テネシー：ナッシュビルからスモーキー山脈へ</a> <span>約 4 日</span>
+<small>ナッシュビル、ビッグ・サウス・フォーク、カンバーランド・ギャップ、グレートスモーキー山脈</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>4 か所<i></i></b> <b>568 mi<i></i></b> <b>運転 約 11 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=us_nc">ノースカロライナ：山からアウターバンクスへ</a> <span>約 5 日</span>
+<small>シャーロット・ブルーリッジ、アッシュビル、グレートスモーキー山脈、アウターバンクス</small>
+<small><b>時期 5月–6月<i></i></b> <b>4 か所<i></i></b> <b>1,096 mi<i></i></b> <b>運転 約 20 時間</b></small></li>
+</ul>
+<h4>カナダ</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=ca_west">カナダ西部とロッキー</a> <span>約 11 日</span>
+<small>バンクーバー、ケロウナ、ヨーホー国立公園、ドラムヘラー、ウォータートン湖、カルガリー、バンフ国立公園、ジャスパー国立公園、ウィスラー、トフィーノ、ビクトリア</small>
+<small><b>時期 6月–9月<i></i></b> <b>11 か所<i></i></b> <b>3,669 km<i></i></b> <b>運転 約 42 時間<i></i></b> <b>フェリー 2 回</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=ca_east">カナダ東部と大西洋岸</a> <span>約 19 日</span>
+<small>ナイアガラの滝（カナダ側）、ケベックシティ、ケープブレトン高地、グロスモーン国立公園</small>
+<small><b>時期 6月–9月<i></i></b> <b>21 か所<i></i></b> <b>8,919 km<i></i></b> <b>運転 約 76 時間<i></i></b> <b>飛行機 2 回</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=ca_rockies">カナディアンロッキー一周</a> <span>約 6 日</span>
+<small>カルガリー、バンフ国立公園、ジャスパー国立公園、ヨーホー国立公園、ドラムヘラー、ウォータートン湖</small>
+<small><b>時期 6月–9月<i></i></b> <b>6 か所<i></i></b> <b>1,741 km<i></i></b> <b>運転 約 22 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=ca_ontario">オンタリオ一周</a> <span>約 7 日</span>
+<small>トロント、ナイアガラの滝（カナダ側）、ブルース半島国立公園、キラーニー州立公園、アルゴンキン州立公園、オタワ、サウザンド・アイランズ国立公園</small>
+<small><b>時期 6月–10月<i></i></b> <b>7 か所<i></i></b> <b>2,060 km<i></i></b> <b>運転 約 26 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=ca_quebec">ケベックとガスペ半島</a> <span>約 7 日</span>
+<small>モントリオール、モントランブラン、ラ・モーリシー国立公園、ケベックシティ、フォリヨン国立公園とペルセ</small>
+<small><b>時期 6月–9月<i></i></b> <b>5 か所<i></i></b> <b>2,206 km<i></i></b> <b>運転 約 28 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=ca_maritimes">カナダ沿海州</a> <span>約 7 日</span>
+<small>ハリファックス、ケープブレトン高地、シャーロットタウン・プリンスエドワード島、クーシブーグワック国立公園、フレデリクトン、ファンディ国立公園、ケジムクジク国立公園</small>
+<small><b>時期 6月–10月<i></i></b> <b>7 か所<i></i></b> <b>2,200 km<i></i></b> <b>運転 約 27 時間</b></small></li>
+</ul>
+<h4>メキシコ</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=mx_yucatan">ユカタン半島一周</a> <span>約 5 日</span>
+<small>カンクン、トゥルム遺跡、バカラル、メリダ、チチェン・イッツァ</small>
+<small><b>時期 12月–4月<i></i></b> <b>5 か所<i></i></b> <b>1,014 km<i></i></b> <b>運転 約 13 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=mx_bajio">メキシコ中部のコロニアル都市</a> <span>約 4 日</span>
+<small>メキシコシティ、テオティワカン、サン・ミゲル・デ・アジェンデ、グアナファト</small>
+<small><b>時期 11月–4月<i></i></b> <b>4 か所<i></i></b> <b>769 km<i></i></b> <b>運転 約 10 時間</b></small></li>
+</ul>
+<h3 id="eu">ヨーロッパ</h3>
+<h4>複数の国をめぐる</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=eu_west">西欧（仏・瑞・伊・独）</a> <span>約 16 日</span>
+<small>モン・サン・ミシェル、ツェルマット、チンクエ・テッレ、ローマ</small>
+<small><b>時期 6月、9月<i></i></b> <b>18 か所<i></i></b> <b>6,614 km<i></i></b> <b>運転 約 73 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=eu_alps">アルプスドライブ</a> <span>約 8 日</span>
+<small>チューリッヒ、インターラーケン、ツェルマット、ドロミーティ、ハルシュタット、ウィーン、ミュンヘン、ノイシュヴァンシュタイン城</small>
+<small><b>時期 6月–9月<i></i></b> <b>8 か所<i></i></b> <b>2,181 km<i></i></b> <b>運転 約 27 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=eu_balkans">バルカン半島ドライブ</a> <span>約 14 日</span>
+<small>ブレッド湖、プリトヴィッツェ湖群国立公園、コトル、オフリド</small>
+<small><b>時期 5月–6月、9月–10月<i></i></b> <b>19 か所<i></i></b> <b>3,573 km<i></i></b> <b>運転 約 49 時間<i></i></b> <b>フェリー 2 回</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=ie_ring">アイルランド島一周</a> <span>約 6 日</span>
+<small>ダブリン、ベルファスト、ジャイアンツ・コーズウェー、ゴールウェイ、モハーの断崖とゴールウェイ、キラーニーとリング・オブ・ケリー</small>
+<small><b>時期 5月–9月<i></i></b> <b>6 か所<i></i></b> <b>1,131 km<i></i></b> <b>運転 約 16 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=eu_baltic">バルト三国</a> <span>約 4 日</span>
+<small>ヴィルニュス、リーガ、ガウヤ国立公園、ラヘマー国立公園、タリン</small>
+<small><b>時期 5月–9月<i></i></b> <b>5 か所<i></i></b> <b>756 km<i></i></b> <b>運転 約 10 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=eu_danube">プラハ・ウィーン・ブダペスト</a> <span>約 4 日</span>
+<small>プラハ、チェスキー・クルムロフ、ヴァッハウ渓谷、ウィーン、ブダペスト</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>5 か所<i></i></b> <b>642 km<i></i></b> <b>運転 約 7 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=eu_benelux">ベネルクス一周</a> <span>約 6 日</span>
+<small>アムステルダム、ロッテルダムとキンデルダイク、ブルージュとゲント、ヘント、ブリュッセル、ルクセンブルク</small>
+<small><b>時期 4月–9月<i></i></b> <b>6 か所<i></i></b> <b>982 km<i></i></b> <b>運転 約 12 時間</b></small></li>
+</ul>
+<h4>フランス</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=fr_normandy">ノルマンディーとロワール古城</a> <span>約 4 日</span>
+<small>パリ、ロワール渓谷の古城、モン・サン・ミシェル、エトルタとノルマンディー海岸</small>
+<small><b>時期 4月–6月、9月–10月<i></i></b> <b>4 か所<i></i></b> <b>961 km<i></i></b> <b>運転 約 11 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=fr_alsace">シャンパーニュとアルザスのワイン村</a> <span>約 4 日</span>
+<small>パリ、ランス・シャンパーニュ地方、ストラスブールとコルマール、コルマール</small>
+<small><b>時期 9月–10月<i></i></b> <b>4 か所<i></i></b> <b>1,120 km<i></i></b> <b>運転 約 11 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=fr_provence">プロヴァンスとコート・ダジュール</a> <span>約 4 日</span>
+<small>ニース、ヴェルドン渓谷、プロヴァンス、マルセイユとカランク</small>
+<small><b>時期 4月–6月、9月–10月<i></i></b> <b>4 か所<i></i></b> <b>631 km<i></i></b> <b>運転 約 8 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=fr_southwest">ボルドーとフランス南西部</a> <span>約 4 日</span>
+<small>ボルドー、ドルドーニュとラスコー、カルカソンヌ、ビアリッツ</small>
+<small><b>時期 5月–6月、9月–10月<i></i></b> <b>4 か所<i></i></b> <b>1,099 km<i></i></b> <b>運転 約 11 時間</b></small></li>
+</ul>
+<h4>イギリス</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=gb_highlands">スコットランド高地とスカイ島</a> <span>約 5 日</span>
+<small>エディンバラ、グレンコーとフォート・ウィリアム、スカイ島、インヴァネスとネス湖、ケアンゴームズ国立公園</small>
+<small><b>時期 5月–9月<i></i></b> <b>5 か所<i></i></b> <b>512 mi<i></i></b> <b>運転 約 11 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=gb_southwest">コッツウォルズ・バース・コーンウォール</a> <span>約 4 日</span>
+<small>ロンドン、コッツウォルズ、コーンウォールとセント・アイヴス、バースとコッツウォルズ</small>
+<small><b>時期 4月–6月、9月<i></i></b> <b>4 か所<i></i></b> <b>648 mi<i></i></b> <b>運転 約 12 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=gb_parks">イングランドとウェールズの国立公園</a> <span>約 4 日</span>
+<small>ヨーク、ピーク・ディストリクト、スノードニア国立公園、湖水地方</small>
+<small><b>時期 4月–9月<i></i></b> <b>4 か所<i></i></b> <b>432 mi<i></i></b> <b>運転 約 9 時間</b></small></li>
+</ul>
+<h4>イタリア</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=it_lakes">北イタリアの湖とドロミーティ</a> <span>約 6 日</span>
+<small>ミラノ・コモ湖、コモ湖、ドロミーティ、ヴェネツィア、ヴェローナ、ガルダ湖</small>
+<small><b>時期 6月–9月<i></i></b> <b>6 か所<i></i></b> <b>941 km<i></i></b> <b>運転 約 11 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=it_tuscany">トスカーナとチンクエ・テッレ</a> <span>約 5 日</span>
+<small>フィレンツェ、ボローニャ、チンクエ・テッレ、ルッカとピサ、オルチャ渓谷</small>
+<small><b>時期 4月–6月、9月–10月<i></i></b> <b>5 か所<i></i></b> <b>760 km<i></i></b> <b>運転 約 9 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=it_south">南イタリア：ナポリからプーリアへ</a> <span>約 4 日</span>
+<small>ナポリ、アマルフィ海岸、マテーラ、アルベロベッロ、レッチェ</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>5 か所<i></i></b> <b>491 km<i></i></b> <b>運転 約 7 時間</b></small></li>
+</ul>
+<h4>スペイン</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=es_andalusia">アンダルシアと白い村</a> <span>約 5 日</span>
+<small>セビリア、ロンダ、マラガ、グラナダ、コルドバ</small>
+<small><b>時期 3月–5月、10月<i></i></b> <b>5 か所<i></i></b> <b>655 km<i></i></b> <b>運転 約 9 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=es_north">スペイン北部の海岸</a> <span>約 3 日</span>
+<small>サン・セバスティアン、ビルバオ、ピコス・デ・エウロパ国立公園、サンティアゴ・デ・コンポステーラ</small>
+<small><b>時期 6月–9月<i></i></b> <b>4 か所<i></i></b> <b>721 km<i></i></b> <b>運転 約 8 時間</b></small></li>
+</ul>
+<h4>ドイツ</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=de_romantic">ロマンチック街道とバイエルン</a> <span>約 5 日</span>
+<small>ミュンヘン、ケーニヒス湖、ノイシュヴァンシュタイン城、ローテンブルク、ニュルンベルク</small>
+<small><b>時期 5月–10月<i></i></b> <b>5 か所<i></i></b> <b>917 km<i></i></b> <b>運転 約 11 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=de_rhine">ライン川・モーゼル川・黒い森</a> <span>約 4 日</span>
+<small>ケルン、コッヘム、ライン渓谷中流上部、ハイデルベルク、シュヴァルツヴァルト</small>
+<small><b>時期 4月–10月<i></i></b> <b>5 か所<i></i></b> <b>555 km<i></i></b> <b>運転 約 7 時間</b></small></li>
+</ul>
+<h4>アイスランド</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=is_ring">アイスランド一周</a> <span>約 5 日</span>
+<small>レイキャビク、スナイフェルス半島、ミーヴァトン湖、ヨークルスアゥルロゥン、ヴィーク</small>
+<small><b>時期 6月–9月<i></i></b> <b>5 か所<i></i></b> <b>1,477 km<i></i></b> <b>運転 約 20 時間</b></small></li>
+</ul>
+<h4>アルバニア</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=al_south">アルバニア南部</a> <span>約 3 日</span>
+<small>ベラト、ジロカストラ、ブトリント</small>
+<small><b>時期 4月–6月、9月–10月<i></i></b> <b>3 か所<i></i></b> <b>364 km<i></i></b> <b>運転 約 7 時間</b></small></li>
+</ul>
+<h4>オーストリア</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=at_alps">オーストリア：ウィーンからアルプスへ</a> <span>約 5 日</span>
+<small>ウィーン、ヴァッハウ渓谷、ハルシュタット、ザルツブルク、グロースグロックナー山岳道路、インスブルック</small>
+<small><b>時期 5月–10月<i></i></b> <b>6 か所<i></i></b> <b>719 km<i></i></b> <b>運転 約 10 時間</b></small></li>
+</ul>
+<h4>ギリシャ</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=gr_mainland">ギリシャ本土一周</a> <span>約 6 日</span>
+<small>アテネ、ナフプリオ、ザゴリ、テッサロニキ、メテオラ、デルポイ</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>6 か所<i></i></b> <b>1,484 km<i></i></b> <b>運転 約 18 時間</b></small></li>
+</ul>
+<h4>クロアチア</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=hr_coast">クロアチアの海岸</a> <span>約 6 日</span>
+<small>ザグレブ、ロヴィニ、プリトヴィッツェ湖群国立公園、ザダル、スプリト、フヴァル島、ドゥブロヴニク</small>
+<small><b>時期 5月–9月<i></i></b> <b>7 か所<i></i></b> <b>1,056 km<i></i></b> <b>運転 約 10 時間<i></i></b> <b>フェリー 2 回</b></small></li>
+</ul>
+<h4>スイス</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=ch_grand">スイス一周</a> <span>約 7 日</span>
+<small>チューリッヒ、ルツェルン、インターラーケン、ジュネーヴとモントルー、ツェルマット、ルガーノ、サンモリッツとベルニナ峠</small>
+<small><b>時期 4月–10月<i></i></b> <b>7 か所<i></i></b> <b>1,104 km<i></i></b> <b>運転 約 15 時間</b></small></li>
+</ul>
+<h4>スロベニア</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=si_loop">スロベニア：湖から海へ</a> <span>約 3 日</span>
+<small>リュブリャナ、ブレッド湖、ピラン</small>
+<small><b>時期 4月–6月、9月–10月<i></i></b> <b>3 か所<i></i></b> <b>343 km<i></i></b> <b>運転 約 4 時間</b></small></li>
+</ul>
+<h4>チェコ</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=cz_loop">プラハとボヘミア</a> <span>約 3 日</span>
+<small>プラハ、クトナー・ホラ、チェスキー・クルムロフ</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>3 か所<i></i></b> <b>422 km<i></i></b> <b>運転 約 5 時間</b></small></li>
+</ul>
+<h4>ノルウェー</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=no_fjords">ノルウェーのフィヨルド一周</a> <span>約 6 日</span>
+<small>オスロ、ヨトゥンヘイメン国立公園、ガイランゲルフィヨルド、オーレスン、ベルゲン、プレーケストーレン</small>
+<small><b>時期 6月–9月<i></i></b> <b>6 か所<i></i></b> <b>1,687 km<i></i></b> <b>運転 約 29 時間</b></small></li>
+</ul>
+<h4>ブルガリア</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=bg_loop">ブルガリア一周</a> <span>約 4 日</span>
+<small>ソフィア、リラ修道院、プロヴディフ、ヴェリコ・タルノヴォ</small>
+<small><b>時期 5月–6月、9月–10月<i></i></b> <b>4 か所<i></i></b> <b>793 km<i></i></b> <b>運転 約 10 時間</b></small></li>
+</ul>
+<h4>ベルギー</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=be_flanders">フランドルの古都</a> <span>約 3 日</span>
+<small>ブリュッセル、ヘント、ブルージュとゲント</small>
+<small><b>時期 4月–10月<i></i></b> <b>3 か所<i></i></b> <b>209 km<i></i></b> <b>運転 約 3 時間</b></small></li>
+</ul>
+<h4>ポーランド</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=pl_loop">ポーランド一周</a> <span>約 5 日</span>
+<small>ワルシャワ、クラクフ、ザコパネ、ヴロツワフ、グダニスク</small>
+<small><b>時期 5月–6月、9月–10月<i></i></b> <b>5 か所<i></i></b> <b>1,592 km<i></i></b> <b>運転 約 17 時間</b></small></li>
+</ul>
+<h4>ポルトガル</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=pt_all">ポルトガル縦断</a> <span>約 4 日</span>
+<small>ポルト、ドウロ渓谷、リスボン・シントラ、エヴォラ、アルガルヴェ</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>5 か所<i></i></b> <b>880 km<i></i></b> <b>運転 約 10 時間</b></small></li>
+</ul>
+<h4>ルーマニア</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=ro_transylvania">トランシルヴァニア一周</a> <span>約 5 日</span>
+<small>ブカレスト、ブラン城、シギショアラ、シビウ、トランスファガラシャン</small>
+<small><b>時期 7月–9月<i></i></b> <b>5 か所<i></i></b> <b>740 km<i></i></b> <b>運転 約 12 時間</b></small></li>
+</ul>
+<h3 id="ea">東アジア</h3>
+<h4>中国</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=cn_jiangnan">江南の水郷と徽州</a> <span>約 7 日</span>
+<small>上海、西塘、寧波・普陀山、紹興、杭州・西湖、莫干山、千島湖、婺源・景徳鎮、黄山、南京、無錫・太湖、蘇州</small>
+<small><b>時期 3月–5月、10月–11月<i></i></b> <b>12 か所<i></i></b> <b>1,588 km<i></i></b> <b>運転 約 19 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_fujian">福建土楼と海岸</a> <span>約 8 日</span>
+<small>廈門（アモイ）、泉州、平潭島、福州、霞浦と太姥山、武夷山、泰寧・大金湖、福建土楼</small>
+<small><b>時期 10月–11月<i></i></b> <b>8 か所<i></i></b> <b>1,522 km<i></i></b> <b>運転 約 17 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_shanxi">山西と陝北の古跡</a> <span>約 7 日</span>
+<small>太原・晋祠、平遥古城、韓城・党家村、壺口瀑布、延安、磧口古鎮、老牛湾、雲崗石窟、雁門関、五台山</small>
+<small><b>時期 5月–10月<i></i></b> <b>10 か所<i></i></b> <b>2,087 km<i></i></b> <b>運転 約 27 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_chuandian">四川西部と雲南北西部</a> <span>約 11 日</span>
+<small>四姑娘山、稲城亜丁、梅里雪山、瀘沽湖</small>
+<small><b>時期 5月–6月、9月–10月<i></i></b> <b>13 か所<i></i></b> <b>3,045 km<i></i></b> <b>運転 約 49 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_guizhou">貴州の山水と村</a> <span>約 6 日</span>
+<small>貴陽、荔波小七孔、肇興トン族村、西江千戸苗寨・鎮遠、梵浄山、遵義、赤水丹霞、織金洞、黄果樹瀑布</small>
+<small><b>時期 4月–10月<i></i></b> <b>9 か所<i></i></b> <b>1,925 km<i></i></b> <b>運転 約 22 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_qinggan">青海・甘粛一周</a> <span>約 7 日</span>
+<small>西寧、青海湖、チャカ塩湖、大柴旦翡翠湖、敦煌・シルクロード、嘉峪関、張掖丹霞</small>
+<small><b>時期 6月–9月<i></i></b> <b>7 か所<i></i></b> <b>2,057 km<i></i></b> <b>運転 約 23 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_xinjiang">新疆一周</a> <span>約 9 日</span>
+<small>ウルムチ、トルファン、クチャ、バインブルク草原、ナラティ草原、サリム湖、カナス、ココトカイ</small>
+<small><b>時期 6月–9月<i></i></b> <b>8 か所<i></i></b> <b>3,396 km<i></i></b> <b>運転 約 42 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_dianxinan">大理・騰衝・シーサンパンナ</a> <span>約 5 日</span>
+<small>昆明、大理と洱海、騰衝、景邁山の古茶林、シーサンパンナ</small>
+<small><b>時期 11月–3月<i></i></b> <b>5 か所<i></i></b> <b>2,013 km<i></i></b> <b>運転 約 23 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_diandong">雲南南東部：棚田とカルスト</a> <span>約 5 日</span>
+<small>昆明、建水古城、元陽の棚田、普者黒、羅平の菜の花畑</small>
+<small><b>時期 2月–3月<i></i></b> <b>5 か所<i></i></b> <b>1,036 km<i></i></b> <b>運転 約 15 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_jiuzhai">九寨溝と四川北部</a> <span>約 6 日</span>
+<small>成都・九寨溝、四姑娘山、若爾蓋草原、九寨溝、剣門関、閬中古城</small>
+<small><b>時期 6月–10月<i></i></b> <b>6 か所<i></i></b> <b>1,682 km<i></i></b> <b>運転 約 23 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_xizang">チベット：ラサ・ニンティ・エベレスト</a> <span>約 6 日</span>
+<small>ラサ・ポタラ宮、シガツェ、エベレスト・ベースキャンプ、ナムツォ、ニンティ</small>
+<small><b>時期 5月–9月<i></i></b> <b>5 か所<i></i></b> <b>2,354 km<i></i></b> <b>運転 約 31 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_gannan">甘粛南部</a> <span>約 5 日</span>
+<small>蘭州、ラプラン寺、扎尕那、麦積山石窟、崆峒山</small>
+<small><b>時期 6月–9月<i></i></b> <b>5 か所<i></i></b> <b>1,485 km<i></i></b> <b>運転 約 18 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_ningxia">寧夏：砂漠と石窟</a> <span>約 3 日</span>
+<small>銀川、沙坡頭、固原・須弥山石窟</small>
+<small><b>時期 5月–10月<i></i></b> <b>3 か所<i></i></b> <b>772 km<i></i></b> <b>運転 約 8 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_neimeng">内モンゴル：フフホトから砂漠へ</a> <span>約 3 日</span>
+<small>フフホト、包頭、オルドスと響沙湾</small>
+<small><b>時期 5月–10月<i></i></b> <b>3 か所<i></i></b> <b>558 km<i></i></b> <b>運転 約 6 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_hebei">万里の長城・承徳・草原</a> <span>約 5 日</span>
+<small>北京、張北草原天路と崇礼、塞罕壩・ウランブトン草原、承徳避暑山荘、山海関</small>
+<small><b>時期 7月–9月<i></i></b> <b>5 か所<i></i></b> <b>1,344 km<i></i></b> <b>運転 約 16 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_dongbei">ハルビン・長白山・吉林</a> <span>約 5 日</span>
+<small>ハルビン、長春、吉林市、長白山天池、鏡泊湖</small>
+<small><b>時期 6月–9月<i></i></b> <b>5 か所<i></i></b> <b>1,349 km<i></i></b> <b>運転 約 15 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_liaoning">遼寧一周</a> <span>約 5 日</span>
+<small>瀋陽、本渓水洞、丹東、大連、盤錦紅海灘</small>
+<small><b>時期 5月–10月<i></i></b> <b>5 か所<i></i></b> <b>1,088 km<i></i></b> <b>運転 約 13 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_shandong">山東：泰山から海へ</a> <span>約 6 日</span>
+<small>済南、泰山・曲阜、青島、煙台・蓬萊、濰坊、黄河デルタ</small>
+<small><b>時期 5月–10月<i></i></b> <b>6 か所<i></i></b> <b>1,350 km<i></i></b> <b>運転 約 15 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_henan">河南の古都</a> <span>約 7 日</span>
+<small>鄭州・少林寺、嵩山少林寺、老君山、洛陽、雲台山、安陽・殷墟、開封</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>7 か所<i></i></b> <b>1,040 km<i></i></b> <b>運転 約 12 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_shaanxi">陝西：西安から漢中へ</a> <span>約 6 日</span>
+<small>西安、華山、韓城・党家村、延安、宝鶏・法門寺、漢中</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>6 か所<i></i></b> <b>1,436 km<i></i></b> <b>運転 約 16 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_hubei">湖北：三峡から武当山へ</a> <span>約 6 日</span>
+<small>武漢、荊州古城、宜昌・三峡ダム、神農架、武当山、襄陽</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>6 か所<i></i></b> <b>1,162 km<i></i></b> <b>運転 約 15 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_hunan">湖南一周</a> <span>約 7 日</span>
+<small>長沙、南岳衡山、東江湖、崀山、鳳凰古城、張家界、岳陽</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>7 か所<i></i></b> <b>1,767 km<i></i></b> <b>運転 約 21 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_jiangxi">江西：名山と婺源</a> <span>約 5 日</span>
+<small>南昌、廬山、婺源・景徳鎮、三清山、龍虎山</small>
+<small><b>時期 3月–4月、10月–11月<i></i></b> <b>5 か所<i></i></b> <b>827 km<i></i></b> <b>運転 約 11 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_anhui">安徽の三大名山</a> <span>約 4 日</span>
+<small>合肥と巣湖、天柱山、九華山、黄山</small>
+<small><b>時期 4月–5月、10月–11月<i></i></b> <b>4 か所<i></i></b> <b>787 km<i></i></b> <b>運転 約 9 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_zhejiang">浙江一周</a> <span>約 8 日</span>
+<small>杭州・西湖、紹興、寧波・普陀山、雁蕩山、神仙居と臨海古城、麗水と雲和の棚田、江郎山と廿八都、千島湖</small>
+<small><b>時期 4月–5月、10月–11月<i></i></b> <b>8 か所<i></i></b> <b>1,302 km<i></i></b> <b>運転 約 16 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_jiangsu">江蘇：運河・湿地・庭園</a> <span>約 6 日</span>
+<small>南京、揚州、淮安、塩城黄海湿地、蘇州、無錫・太湖</small>
+<small><b>時期 4月–5月、9月–11月<i></i></b> <b>6 か所<i></i></b> <b>940 km<i></i></b> <b>運転 約 11 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_guangdong">広東一周</a> <span>約 8 日</span>
+<small>広州、肇慶、開平楼閣、珠海、深圳、恵州、潮州・汕頭、丹霞山</small>
+<small><b>時期 10月–12月<i></i></b> <b>8 か所<i></i></b> <b>1,539 km<i></i></b> <b>運転 約 17 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_guangxi">広西一周</a> <span>約 7 日</span>
+<small>桂林・陽朔、程陽風雨橋、柳州、南寧、徳天瀑布、北海・潿洲島、黄姚古鎮</small>
+<small><b>時期 9月–11月<i></i></b> <b>7 か所<i></i></b> <b>1,889 km<i></i></b> <b>運転 約 23 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_hainan">海南島一周</a> <span>約 4 日</span>
+<small>海口、万寧、三亜、五指山</small>
+<small><b>時期 11月–4月<i></i></b> <b>4 か所<i></i></b> <b>594 km<i></i></b> <b>運転 約 8 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_sanxia">重慶から三峡へ</a> <span>約 4 日</span>
+<small>重慶、武隆カルスト、恩施大峡谷、巫山小三峡・白帝城、宜昌・三峡ダム</small>
+<small><b>時期 4月–5月、9月–10月<i></i></b> <b>5 か所<i></i></b> <b>827 km<i></i></b> <b>運転 約 12 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_nanjiang">新疆南部：独庫公路からパミールへ</a> <span>約 4 日</span>
+<small>ウルムチ、バインブルク草原、クチャ、カシュガル、タシュクルガン</small>
+<small><b>時期 6月–9月<i></i></b> <b>5 か所<i></i></b> <b>1,659 km<i></i></b> <b>運転 約 21 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_hulun">フルンボイル・漠河・アルシャン</a> <span>約 7 日</span>
+<small>チチハル、アルシャン、フルンボイル、漠河、五大連池</small>
+<small><b>時期 6月–9月<i></i></b> <b>5 か所<i></i></b> <b>2,430 km<i></i></b> <b>運転 約 35 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cn_ejina">エジンの胡楊林とバダインジャラン砂漠</a> <span>約 4 日</span>
+<small>張掖丹霞、嘉峪関、エジン胡楊林、バダインジャラン砂漠</small>
+<small><b>時期 10月<i></i></b> <b>4 か所<i></i></b> <b>1,429 km<i></i></b> <b>運転 約 20 時間</b></small></li>
+</ul>
+<h4>日本</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=jp_hokkaido">北海道一周</a> <span>約 8 日</span>
+<small>札幌・北海道、小樽・積丹、ニセコ、函館、洞爺湖・登別、帯広、阿寒湖・釧路湿原、知床国立公園、網走、層雲峡、旭川、富良野・美瑛</small>
+<small><b>時期 6月–10月<i></i></b> <b>12 か所<i></i></b> <b>1,447 km<i></i></b> <b>運転 約 25 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=jp_tohoku">東北一周</a> <span>約 9 日</span>
+<small>仙台・松島、十和田湖・奥入瀬渓流、弘前、銀山温泉・蔵王</small>
+<small><b>時期 5月–6月、10月<i></i></b> <b>13 か所<i></i></b> <b>1,455 km<i></i></b> <b>運転 約 24 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=jp_chubu">信州・飛騨・北陸</a> <span>約 8 日</span>
+<small>立山黒部アルペンルート、高山・上高地、長野・地獄谷野猿公苑、金沢・白川郷</small>
+<small><b>時期 5月、10月<i></i></b> <b>13 か所<i></i></b> <b>1,352 km<i></i></b> <b>運転 約 21 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=jp_chugoku">関西・山陽・山陰</a> <span>約 9 日</span>
+<small>姫路・神戸、広島・宮島、出雲大社・松江、天橋立・伊根</small>
+<small><b>時期 4月–5月、10月–11月<i></i></b> <b>15 か所<i></i></b> <b>1,259 km<i></i></b> <b>運転 約 21 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=jp_shikoku">四国一周</a> <span>約 7 日</span>
+<small>高松・直島、祖谷・鳴門、室戸岬、高知、四万十川・足摺岬、宇和島、松山・道後温泉</small>
+<small><b>時期 4月–5月、10月–11月<i></i></b> <b>7 か所<i></i></b> <b>740 km<i></i></b> <b>運転 約 14 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=jp_kyushu">九州一周</a> <span>約 8 日</span>
+<small>長崎、鹿児島・桜島、阿蘇山・高千穂、別府・由布院</small>
+<small><b>時期 4月–5月、10月–11月<i></i></b> <b>13 か所<i></i></b> <b>1,328 km<i></i></b> <b>運転 約 21 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=jp_kanto">関東の温泉と日光</a> <span>約 6 日</span>
+<small>東京、川越、秩父、伊香保温泉、草津温泉、日光</small>
+<small><b>時期 5月、10月–11月<i></i></b> <b>6 か所<i></i></b> <b>605 km<i></i></b> <b>運転 約 10 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=jp_izu">富士山と伊豆半島</a> <span>約 6 日</span>
+<small>横浜、鎌倉・江ノ島、伊豆半島、静岡、甲府、富士山・箱根</small>
+<small><b>時期 4月–5月、10月–11月<i></i></b> <b>6 か所<i></i></b> <b>459 km<i></i></b> <b>運転 約 7 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=jp_kii">紀伊半島：高野山・熊野・伊勢</a> <span>約 5 日</span>
+<small>大阪、奈良、伊勢神宮・伊勢志摩、高野山・熊野三山、南紀白浜</small>
+<small><b>時期 4月–5月、10月–11月<i></i></b> <b>5 か所<i></i></b> <b>707 km<i></i></b> <b>運転 約 10 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=jp_golden">東京・富士山・金沢・京都</a> <span>約 7 日</span>
+<small>東京、鎌倉・江ノ島、富士山・箱根、高山・上高地、金沢・白川郷、京都、奈良、大阪</small>
+<small><b>時期 5月、10月<i></i></b> <b>8 か所<i></i></b> <b>827 km<i></i></b> <b>運転 約 12 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=jp_niigata">新潟と佐渡島</a> <span>約 5 日</span>
+<small>新潟、越後湯沢、野沢温泉、上越・妙高高原、佐渡島</small>
+<small><b>時期 4月–10月<i></i></b> <b>5 か所<i></i></b> <b>430 km<i></i></b> <b>運転 約 4 時間<i></i></b> <b>フェリー 2 回</b></small></li>
+</ul>
+<h4>台湾</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=ea_tw">台湾一周</a> <span>約 7 日</span>
+<small>台北、九份・東北角、太魯閣・花蓮、墾丁・高雄、台南、日月潭・阿里山、台中・清境農場</small>
+<small><b>時期 10月–11月<i></i></b> <b>7 か所<i></i></b> <b>1,056 km<i></i></b> <b>運転 約 18 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=tw_loop">台湾の山と海をゆっくり一周</a> <span>約 10 日</span>
+<small>太魯閣・花蓮、台東、阿里山、日月潭・阿里山</small>
+<small><b>時期 10月–11月<i></i></b> <b>18 か所<i></i></b> <b>1,337 km<i></i></b> <b>運転 約 27 時間</b></small></li>
+</ul>
+<h4>韓国</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=kr_loop">韓国の海岸一周</a> <span>約 12 日</span>
+<small>束草・雪岳山、慶州、順天湾・麗水、全州韓屋村</small>
+<small><b>時期 4月–5月、10月–11月<i></i></b> <b>19 か所<i></i></b> <b>1,699 km<i></i></b> <b>運転 約 25 時間</b></small></li>
+</ul>
+<h3 id="oc">オセアニア</h3>
+<h4>複数の国をめぐる</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=oc_pacific">南太平洋の島国</a> <span>約 11 日</span>
+<small>ナンディ、スバ、アピア、ボラボラ島、モーレア島、パペーテ、ラロトンガ島、ヌメア、ポートビラ、タンナ島、ヌクアロファ</small>
+<small><b>時期 5月–10月<i></i></b> <b>11 か所<i></i></b> <b>11,642 km<i></i></b> <b>運転 約 3 時間<i></i></b> <b>飛行機 9 回<i></i></b> <b>フェリー 1 回</b></small></li>
+</ul>
+<h4>オーストラリア</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=au_ocean">グレートオーシャンロードからアデレードへ</a> <span>約 4 日</span>
+<small>メルボルン、グレートオーシャンロード、グランピアンズ国立公園、バロッサ・バレー、アデレード・カンガルー島</small>
+<small><b>時期 3月–5月、9月–11月<i></i></b> <b>5 か所<i></i></b> <b>1,053 km<i></i></b> <b>運転 約 13 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=au_coast">シドニーからメルボルンへ</a> <span>約 7 日</span>
+<small>シドニー、ジャービス湾、キャンベラ、コジオスコ国立公園、ブライト、ウィルソンズプロモントリー国立公園、フィリップ島、メルボルン</small>
+<small><b>時期 3月–5月、10月–11月<i></i></b> <b>8 か所<i></i></b> <b>1,719 km<i></i></b> <b>運転 約 23 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=au_qld">クイーンズランドの海岸</a> <span>約 7 日</span>
+<small>ブリスベン、ヌーサ、フレーザー島、アグネス・ウォーター、ウィットサンデー諸島、タウンズビル、デインツリー熱帯雨林、ケアンズ</small>
+<small><b>時期 5月–10月<i></i></b> <b>8 か所<i></i></b> <b>2,176 km<i></i></b> <b>運転 約 28 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=au_tas">タスマニア一周</a> <span>約 7 日</span>
+<small>ホバート・ワイングラスベイ、ポート・アーサー、フレシネ国立公園、ベイ・オブ・ファイアーズ、ローンセストン、クレイドルマウンテン、ストラーン</small>
+<small><b>時期 10月–4月<i></i></b> <b>7 か所<i></i></b> <b>1,218 km<i></i></b> <b>運転 約 16 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=au_swwa">西オーストラリア南西部</a> <span>約 5 日</span>
+<small>パース・ロットネスト島、マーガレットリバー、ペンバートン、アルバニー、エスペランス</small>
+<small><b>時期 3月–5月、9月–11月<i></i></b> <b>5 か所<i></i></b> <b>1,864 km<i></i></b> <b>運転 約 21 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=au_coral">西オーストラリアの珊瑚海岸</a> <span>約 6 日</span>
+<small>パース・ロットネスト島、ピナクルズ、カルバリー国立公園、ニンガルー・リーフ、シャーク湾</small>
+<small><b>時期 4月–10月<i></i></b> <b>5 か所<i></i></b> <b>2,911 km<i></i></b> <b>運転 約 31 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=au_topend">ダーウィンとカカドゥ</a> <span>約 4 日</span>
+<small>ダーウィン、リッチフィールド国立公園、キャサリン渓谷、カカドゥ国立公園</small>
+<small><b>時期 5月–10月<i></i></b> <b>4 か所<i></i></b> <b>1,022 km<i></i></b> <b>運転 約 12 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=au_red">オーストラリアのレッドセンター</a> <span>約 3 日</span>
+<small>アリススプリングス、キングスキャニオン、ウルル（エアーズロック）</small>
+<small><b>時期 4月–9月<i></i></b> <b>3 か所<i></i></b> <b>1,271 km<i></i></b> <b>運転 約 13 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=au_sa">南オーストラリア：ワイン・フリンダーズ・エア半島</a> <span>約 4 日</span>
+<small>アデレード・カンガルー島、バロッサ・バレー、フリンダーズ山脈、ポートリンカーン</small>
+<small><b>時期 4月–10月<i></i></b> <b>4 か所<i></i></b> <b>1,664 km<i></i></b> <b>運転 約 19 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=au_pacific">シドニーからブリスベンへの海岸</a> <span>約 5 日</span>
+<small>シドニー、ハンター・バレー、ポート・スティーブンス、バイロンベイ、ゴールドコースト、ブリスベン</small>
+<small><b>時期 3月–5月、9月–11月<i></i></b> <b>6 か所<i></i></b> <b>1,027 km<i></i></b> <b>運転 約 12 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=au_kimberley">キンバリー：ブルームからダーウィンへ</a> <span>約 4 日</span>
+<small>ブルーム、パーヌルル国立公園、カナナラ、キャサリン渓谷、ダーウィン</small>
+<small><b>時期 5月–9月<i></i></b> <b>5 か所<i></i></b> <b>1,952 km<i></i></b> <b>運転 約 20 時間</b></small></li>
+</ul>
+<h4>ニュージーランド</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=oc_nz">ニュージーランド南北島</a> <span>約 7 日</span>
+<small>オークランド、ロトルア・ホビトン、トンガリロ・タウポ湖、ウェリントン、エイベル・タスマン・カイコウラ、クライストチャーチ、テカポ湖、マウントクック、ミルフォード・サウンド、クイーンズタウン・ワナカ</small>
+<small><b>時期 12月–4月<i></i></b> <b>10 か所<i></i></b> <b>2,519 km<i></i></b> <b>運転 約 29 時間<i></i></b> <b>フェリー 1 回</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=nz_north">ニュージーランド北島一周</a> <span>約 8 日</span>
+<small>オークランド、ロトルア・ホビトン、トンガリロ・タウポ湖、ネーピア、ウェリントン、タラナキ山、ワイトモ洞窟、ベイ・オブ・アイランズ</small>
+<small><b>時期 11月–4月<i></i></b> <b>8 か所<i></i></b> <b>2,171 km<i></i></b> <b>運転 約 28 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=nz_south">ニュージーランド南島一周</a> <span>約 9 日</span>
+<small>クライストチャーチ、カイコウラ、エイベル・タスマン・カイコウラ、プナカイキ、フランツ・ジョセフ氷河、クイーンズタウン・ワナカ、ミルフォード・サウンド、テ・アナウ、カトリンズ、ダニーデン、マウントクック、テカポ湖</small>
+<small><b>時期 12月–4月<i></i></b> <b>12 か所<i></i></b> <b>2,808 km<i></i></b> <b>運転 約 36 時間</b></small></li>
+</ul>
+<h3 id="sea">南アジア・東南アジア</h3>
+<h4>タイ</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=th_north">タイ北部一周</a> <span>約 4 日</span>
+<small>チェンマイ、パーイ、チェンライ、スコータイ歴史公園</small>
+<small><b>時期 11月–2月<i></i></b> <b>4 か所<i></i></b> <b>1,125 km<i></i></b> <b>運転 約 17 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=th_central">バンコク近郊</a> <span>約 4 日</span>
+<small>バンコク、カオヤイ国立公園、アユタヤ、カンチャナブリー</small>
+<small><b>時期 11月–2月<i></i></b> <b>4 か所<i></i></b> <b>620 km<i></i></b> <b>運転 約 8 時間</b></small></li>
+</ul>
+<h4>ベトナム</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=vn_central">ベトナム中部</a> <span>約 4 日</span>
+<small>ダナン・ホイアン、ホイアン、フォンニャ＝ケバン国立公園、フエ</small>
+<small><b>時期 3月–8月<i></i></b> <b>4 か所<i></i></b> <b>660 km<i></i></b> <b>運転 約 12 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=vn_north">ベトナム北部：ハロン・ニンビン・サパ</a> <span>約 3 日</span>
+<small>ハノイ・ハロン湾、チャンアン、サパ</small>
+<small><b>時期 4月–5月、10月–11月<i></i></b> <b>3 か所<i></i></b> <b>818 km<i></i></b> <b>運転 約 14 時間</b></small></li>
+</ul>
+<h4>インド</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=in_rajasthan">ゴールデントライアングルとラジャスタン</a> <span>約 6 日</span>
+<small>デリー、アーグラ、ランタンボール国立公園、ウダイプル、ジョードプル、ジャイプル</small>
+<small><b>時期 10月–3月<i></i></b> <b>6 か所<i></i></b> <b>1,733 km<i></i></b> <b>運転 約 27 時間</b></small></li>
+</ul>
+<h4>インドネシア</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=id_java">ジャワ・バリ・ロンボク</a> <span>約 4 日</span>
+<small>ジョグジャカルタ、ブロモ山、バリ島、ロンボク島</small>
+<small><b>時期 5月–10月<i></i></b> <b>4 か所<i></i></b> <b>763 km<i></i></b> <b>運転 約 7 時間<i></i></b> <b>フェリー 2 回</b></small></li>
+</ul>
+<h4>カンボジア</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=kh_south">カンボジア：アンコールからカンポットへ</a> <span>約 2 日</span>
+<small>シェムリアップ・アンコールワット、プノンペン、カンポット</small>
+<small><b>時期 11月–2月<i></i></b> <b>3 か所<i></i></b> <b>467 km<i></i></b> <b>運転 約 9 時間</b></small></li>
+</ul>
+<h4>スリランカ</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=lk_south">スリランカ：シーギリヤからゴールへ</a> <span>約 4 日</span>
+<small>シギリヤ、キャンディ、エッラ、ヤーラ国立公園、ゴール</small>
+<small><b>時期 1月–4月<i></i></b> <b>5 か所<i></i></b> <b>504 km<i></i></b> <b>運転 約 10 時間</b></small></li>
+</ul>
+<h4>ネパール</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=np_loop">ネパール三角ルート</a> <span>約 3 日</span>
+<small>カトマンズ、チトワン国立公園、ポカラ</small>
+<small><b>時期 10月–3月<i></i></b> <b>3 か所<i></i></b> <b>502 km<i></i></b> <b>運転 約 13 時間</b></small></li>
+</ul>
+<h4>マレーシア</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=my_west">マレーシア西海岸</a> <span>約 4 日</span>
+<small>クアラルンプール・ペナン、マラッカ、キャメロンハイランド、ジョージタウン</small>
+<small><b>時期 3月–8月<i></i></b> <b>4 か所<i></i></b> <b>1,101 km<i></i></b> <b>運転 約 14 時間</b></small></li>
+</ul>
+<h4>ラオス</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=la_north">ラオス：ビエンチャンからルアンパバーンへ</a> <span>約 2 日</span>
+<small>ヴィエンチャン、ヴァンヴィエン、ルアンパバーン</small>
+<small><b>時期 11月–3月<i></i></b> <b>3 か所<i></i></b> <b>309 km<i></i></b> <b>運転 約 5 時間</b></small></li>
+</ul>
+<h3 id="mea">中東・アフリカ</h3>
+<h4>複数の国をめぐる</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=af_south">南部アフリカドライブ</a> <span>約 18 日</span>
+<small>クルーガー国立公園、ソーサスフライ、エトーシャ国立公園、オカバンゴ・デルタ</small>
+<small><b>時期 10月<i></i></b> <b>16 か所<i></i></b> <b>8,409 km<i></i></b> <b>運転 約 101 時間</b></small></li>
+</ul>
+<h4>南アフリカ</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=za_garden">南アフリカのガーデンルート</a> <span>約 3 日</span>
+<small>ケープタウン、ステレンボッシュ、ガーデン・ルート、アドエレファント国立公園</small>
+<small><b>時期 10月–3月<i></i></b> <b>4 か所<i></i></b> <b>872 km<i></i></b> <b>運転 約 10 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=za_kruger">クルーガーとドラケンスバーグ</a> <span>約 4 日</span>
+<small>ヨハネスブルグ、クルーガー国立公園、ブライデ・リバー・キャニオン、ドラケンスバーグ山脈</small>
+<small><b>時期 5月–8月<i></i></b> <b>4 か所<i></i></b> <b>1,719 km<i></i></b> <b>運転 約 21 時間</b></small></li>
+</ul>
+<h4>エジプト</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=eg_nile">エジプト：カイロからアスワンへ</a> <span>約 2 日</span>
+<small>カイロ・ギザのピラミッド、ルクソール、アスワン</small>
+<small><b>時期 11月–3月<i></i></b> <b>3 か所<i></i></b> <b>851 km<i></i></b> <b>運転 約 10 時間</b></small></li>
+</ul>
+<h4>タンザニア</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=tz_north">タンザニア北部サファリ</a> <span>約 3 日</span>
+<small>アルーシャ、タランギーレ国立公園、セレンゲティ</small>
+<small><b>時期 1月–2月、6月–9月<i></i></b> <b>3 か所<i></i></b> <b>705 km<i></i></b> <b>運転 約 14 時間</b></small></li>
+</ul>
+<h4>ナミビア</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=na_loop">ナミビア一周</a> <span>約 4 日</span>
+<small>ウィントフック、ソーサスフライ、スワコプムント、エトーシャ国立公園</small>
+<small><b>時期 5月–10月<i></i></b> <b>4 か所<i></i></b> <b>1,625 km<i></i></b> <b>運転 約 20 時間</b></small></li>
+</ul>
+<h4>モロッコ</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=ma_loop">モロッコ一周</a> <span>約 6 日</span>
+<small>マラケシュ・サハラ砂漠、エッサウィラ、シャウエン、フェズ、メルズーガ、アイット＝ベン＝ハドゥ</small>
+<small><b>時期 4月、10月<i></i></b> <b>6 か所<i></i></b> <b>2,126 km<i></i></b> <b>運転 約 33 時間</b></small></li>
+</ul>
+<h4>ヨルダン</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=jo_south">ヨルダン：死海からペトラへ</a> <span>約 3 日</span>
+<small>アンマン、ネボ山、ペトラ・ワディラム</small>
+<small><b>時期 3月–5月、9月–11月<i></i></b> <b>3 か所<i></i></b> <b>499 km<i></i></b> <b>運転 約 7 時間</b></small></li>
+</ul>
+<h3 id="sa">南米</h3>
+<h4>複数の国をめぐる</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=sa_south">パタゴニア縦断：湖水地方からパイネへ</a> <span>約 6 日</span>
+<small>プエルト・バラス、バリローチェ、コイハイケ、エル・カラファテ、パイネ国立公園</small>
+<small><b>時期 11月–3月<i></i></b> <b>5 か所<i></i></b> <b>2,250 km<i></i></b> <b>運転 約 32 時間</b></small></li>
+</ul>
+<h4>チリ</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=cl_austral">チリ湖水地方とアウストラル街道</a> <span>約 3 日</span>
+<small>プコン、プエルト・バラス、コイハイケ</small>
+<small><b>時期 12月–3月<i></i></b> <b>3 か所<i></i></b> <b>1,392 km<i></i></b> <b>運転 約 19 時間</b></small></li>
+<li><a href="/#go?lang=ja&amp;tour=cl_elqui">バルパライソとエルキ渓谷</a> <span>約 3 日</span>
+<small>サンティアゴ、バルパライソ、エルキ渓谷</small>
+<small><b>時期 3月–5月、9月–11月<i></i></b> <b>3 か所<i></i></b> <b>1,167 km<i></i></b> <b>運転 約 13 時間</b></small></li>
+</ul>
+<h4>アルゼンチン</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=ar_ruta40">アルゼンチン国道 40 号線</a> <span>約 9 日</span>
+<small>ウマワカ渓谷、サルタ、メンドーサ、バリローチェ、エル・カラファテ</small>
+<small><b>時期 4月、10月–11月<i></i></b> <b>5 か所<i></i></b> <b>4,197 km<i></i></b> <b>運転 約 52 時間</b></small></li>
+</ul>
+<h4>エクアドル</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=ec_andes">エクアドルの火山街道</a> <span>約 3 日</span>
+<small>キト、コトパクシ国立公園、バーニョス、クエンカ</small>
+<small><b>時期 6月–9月<i></i></b> <b>4 か所<i></i></b> <b>541 km<i></i></b> <b>運転 約 10 時間</b></small></li>
+</ul>
+<h4>コロンビア</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=co_coffee">コロンビアのコーヒー地帯</a> <span>約 2 日</span>
+<small>ボゴタ、サレントとココラ渓谷、メデジン</small>
+<small><b>時期 7月–8月、12月–3月<i></i></b> <b>3 か所<i></i></b> <b>570 km<i></i></b> <b>運転 約 10 時間</b></small></li>
+</ul>
+<h4>ブラジル</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=br_gold">リオ・パラチー・オウロプレト</a> <span>約 4 日</span>
+<small>リオデジャネイロ、パラチ、オウロ・プレット</small>
+<small><b>時期 5月–9月<i></i></b> <b>3 か所<i></i></b> <b>1,176 km<i></i></b> <b>運転 約 20 時間</b></small></li>
+</ul>
+<h4>ペルー</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ja&amp;tour=pe_south">ペルー南部：リマからクスコへ</a> <span>約 7 日</span>
+<small>リマ、パラカスとワカチナ、ナスカの地上絵、アレキパ、コルカ渓谷、プーノとチチカカ湖、聖なる谷、クスコ・マチュピチュ</small>
+<small><b>時期 5月–10月<i></i></b> <b>8 か所<i></i></b> <b>1,986 km<i></i></b> <b>運転 約 31 時間</b></small></li>
+</ul>
+</main>
+<footer>
+<p><a href="/#go?lang=ja">計画を始める</a></p>
+<nav class="langs" aria-label="ほかの言語"><a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/en" hreflang="en" lang="en">English</a> <a href="/ko" hreflang="ko" lang="ko">한국어</a> <a href="/fr" hreflang="fr" lang="fr">Français</a> <a href="/es" hreflang="es" lang="es">Español</a> <a href="/pt" hreflang="pt" lang="pt">Português</a> <a href="/ar" hreflang="ar" lang="ar">العربية</a></nav>
+</footer>
+</body>
+</html>

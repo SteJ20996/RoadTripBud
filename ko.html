@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoadTrip Butler: 자동차 여행 코스 짜기, 날짜별 경로와 운전 시간</title>
+<meta name="description" content="무료 자동차 여행 플래너입니다. 출발지, 도착지, 일수를 고르면 날마다의 경로, 운전 시간, 묵을 곳이 나옵니다. 전 세계 추천 드라이브 코스 168개, 국립공원 입구, 캠핑카 캠핑장, 도시 안전 구역도 볼 수 있습니다.">
+<link rel="canonical" href="https://roadtripbutler.com/ko">
+<link rel="alternate" hreflang="zh-Hant" href="https://roadtripbutler.com/zh-hant">
+<link rel="alternate" hreflang="zh-Hans" href="https://roadtripbutler.com/zh-hans">
+<link rel="alternate" hreflang="en" href="https://roadtripbutler.com/en">
+<link rel="alternate" hreflang="ko" href="https://roadtripbutler.com/ko">
+<link rel="alternate" hreflang="ja" href="https://roadtripbutler.com/ja">
+<link rel="alternate" hreflang="fr" href="https://roadtripbutler.com/fr">
+<link rel="alternate" hreflang="es" href="https://roadtripbutler.com/es">
+<link rel="alternate" hreflang="pt" href="https://roadtripbutler.com/pt">
+<link rel="alternate" hreflang="ar" href="https://roadtripbutler.com/ar">
+<link rel="alternate" hreflang="x-default" href="https://roadtripbutler.com/">
+<link rel="icon" type="image/png" sizes="192x192" href="https://roadtripbutler.com/favicon.png">
+<link rel="apple-touch-icon" href="https://roadtripbutler.com/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoadTrip Butler">
+<meta property="og:url" content="https://roadtripbutler.com/ko">
+<meta property="og:title" content="RoadTrip Butler: 자동차 여행 코스 짜기, 날짜별 경로와 운전 시간">
+<meta property="og:description" content="무료 자동차 여행 플래너입니다. 출발지, 도착지, 일수를 고르면 날마다의 경로, 운전 시간, 묵을 곳이 나옵니다. 전 세계 추천 드라이브 코스 168개, 국립공원 입구, 캠핑카 캠핑장, 도시 안전 구역도 볼 수 있습니다.">
+<meta property="og:image" content="https://roadtripbutler.com/share/ko.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#fff, #14171c); --sunk: light-dark(#f1f2f4, #1d2127); --ink: light-dark(#15181d, #eceef1); --muted: light-dark(#5a616b, #a3abb6); --line: light-dark(#dcdfe4, #333941); --act: light-dark(#173f8a, #9dbcff); --act-ink: light-dark(#fff, #0e1a33); }
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; -webkit-text-size-adjust: 100%; }
+:root:lang(zh-Hans) body { font-family: system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--act); text-underline-offset: 3px; }
+.sign { margin: 20px 0 28px; padding: 5px; border-radius: 16px; background: #173f8a; color: #fff; }
+.sign > div { padding: 22px 24px 26px; border: 2px solid #fff; border-radius: 11px; }
+.sign b { font-size: 17px; }
+h1 { margin: 6px 0 10px; font-size: clamp(25px, 5vw, 36px); line-height: 1.25; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.sign p { margin: 0 0 18px; max-width: 62ch; color: #dbe5fa; }
+.go { display: inline-block; padding: 11px 24px; border-radius: 10px; background: #fff; color: #173f8a; font-weight: 700; text-decoration: none; }
+img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.what { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 4px 32px; margin: 20px 0 0; }
+.what h2 { margin: 14px 0 2px; font-size: 18px; }
+.what p { margin: 0; }
+h2 { margin: 40px 0 6px; font-size: 25px; line-height: 1.3; }
+h3 { margin: 34px 0 4px; font-size: 20px; }
+h4 { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+nav ul, .routes { margin: 0; padding: 0; list-style: none; }
+.routes li { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.routes a { font-weight: 700; }
+.routes span { color: var(--muted); white-space: nowrap; }
+.routes small { display: block; font-size: 14.5px; }
+.routes small + small { color: var(--muted); }
+.routes small b { font-weight: 400; white-space: nowrap; }
+.routes small + small i { display: inline-block; width: 4px; height: 4px; margin-inline: 8px 4px; border-radius: 50%; background: currentColor; vertical-align: 3px; }
+.langs, .jump { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+footer { margin-top: 44px; padding-block: 22px 40px; border-top: 1px solid var(--line); }
+footer p { margin: 0 0 14px; }
+</style>
+</head>
+<body>
+<header>
+<div class="sign"><div><b>RoadTrip Butler</b>
+<h1>전 세계 자동차 여행 코스를 무료로 계획하세요</h1>
+<p>전 세계 자동차 여행을 계획하는 무료 지도입니다. 하루에 얼마나 운전하고 밤마다 어디서 묵을지 정해 줍니다. 무료이며 가입이 필요 없습니다. 일정은 이 브라우저에만 저장됩니다. 다른 기기에서 이어 보려면 ‘일정을 텍스트로 내보내기’ 안의 링크를 여세요.</p>
+<a class="go" href="/#go?lang=ko">계획 시작하기</a></div></div>
+</header>
+<main>
+<img src="/share/ko.jpg" width="1200" height="630" alt="RoadTrip Butler: 자동차 여행 코스 짜기, 날짜별 경로와 운전 시간">
+<div class="what">
+<section><h2>일정 짜기</h2>
+<p>출발지, 도착지, 일수를 고르면 날마다의 경로와 운전 시간이 나옵니다. 출발지로 돌아오는 순환 일정도, 다른 곳에서 끝나는 일정도 되고, 크루즈를 넣을 수도 있습니다.</p></section>
+<section><h2>내 방식대로</h2>
+<p>‘고급 설정’에서 하루 운전 시간, 자동차와 숙소 또는 캠핑카와 캠핑장, 도시와 공원 중 어디를 더 볼지 정합니다.</p></section>
+<section><h2>미리 알고 출발</h2>
+<p>지도의 점을 누르면 소개를 보고 일정에 넣을 수 있습니다. 도시나 공원을 확대하면 명소, 안전 구역, 전망 포인트가 나오고, 공원 카드에는 입구, 캠핑장, 야생동물 주의도 있습니다.</p></section>
+<section><h2>가지고 떠나기</h2>
+<p>일정을 텍스트로 내보내면 신호가 없어도 볼 수 있고, 일행에게 보내거나 AI에 붙여넣을 수 있습니다. 여행 경비 계산과 환율 환산도 있습니다.</p></section>
+</div>
+<h2>추천 자동차 여행 코스 168개</h2>
+<p>코스를 누르면 지도에서 열리고, 출발지와 일수, 하루 운전 시간을 바꿀 수 있습니다. 일수, 거리, 시간은 추정치이며 실시간 교통은 반영하지 않습니다.</p>
+<nav class="jump"><a href="#na">북미</a> <a href="#eu">유럽</a> <a href="#ea">동아시아</a> <a href="#oc">오세아니아</a> <a href="#sea">남아시아·동남아시아</a> <a href="#mea">중동·아프리카</a> <a href="#sa">남미</a></nav>
+<h3 id="na">북미</h3>
+<h4>미국</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=socal">남부 캘리포니아</a> <span>약 5일</span>
+<small>로스앤젤레스, 샌타바버라, 데스밸리, 조슈아 트리, 샌디에이고</small>
+<small><b>추천 시기 10월–4월<i></i></b> <b>5곳<i></i></b> <b>1,003mi<i></i></b> <b>운전 약 19시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=westcoast3">서부 해안 3개 주</a> <span>약 20일</span>
+<small>샌프란시스코, 요세미티, 크레이터 레이크, 올림픽 국립공원</small>
+<small><b>추천 시기 10월<i></i></b> <b>24곳<i></i></b> <b>4,111mi<i></i></b> <b>운전 약 85시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=sw4">미 서부 4개 주</a> <span>약 29일</span>
+<small>그랜드 캐니언, 자이언 국립공원, 아치스 국립공원, 요세미티</small>
+<small><b>추천 시기 10월<i></i></b> <b>42곳<i></i></b> <b>5,411mi<i></i></b> <b>운전 약 107시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=rockies">로키산맥·옐로스톤</a> <span>약 18일</span>
+<small>옐로스톤, 그랜드 티턴, 글레이셔 국립공원, 로키산 국립공원</small>
+<small><b>추천 시기 9월<i></i></b> <b>25곳<i></i></b> <b>4,192mi<i></i></b> <b>운전 약 80시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=northeast">동부 도시와 단풍</a> <span>약 17일</span>
+<small>뉴욕, 보스턴, 아카디아 국립공원, 워싱턴 D.C.</small>
+<small><b>추천 시기 9월–10월<i></i></b> <b>23곳<i></i></b> <b>2,749mi<i></i></b> <b>운전 약 57시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=midwest">오대호·중서부</a> <span>약 24일</span>
+<small>배드랜즈 국립공원, 매키노섬, 픽처드 록스 국립호안, 세인트루이스 게이트웨이 아치</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>26곳<i></i></b> <b>5,941mi<i></i></b> <b>운전 약 103시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=hawaii">하와이</a> <span>약 5일</span>
+<small>호놀룰루, 하와이 화산, 할레아칼라, 마우이, 카우아이</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>5곳<i></i></b> <b>713mi<i></i></b> <b>운전 약 1시간<i></i></b> <b>항공 4회</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_ca1">캘리포니아 1번 국도</a> <span>약 4일</span>
+<small>샌프란시스코, 몬터레이・카멜, 빅서, 샌타바버라, 로스앤젤레스</small>
+<small><b>추천 시기 3월–5월, 9월–11월<i></i></b> <b>5곳<i></i></b> <b>458mi<i></i></b> <b>운전 약 9시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_caparks">세쿼이아·킹스캐니언·요세미티</a> <span>약 4일</span>
+<small>로스앤젤레스, 세쿼이아 국립공원, 킹스 캐니언, 요세미티</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>4곳<i></i></b> <b>717mi<i></i></b> <b>운전 약 15시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_az">애리조나 일주</a> <span>약 6일</span>
+<small>피닉스, 사와로 국립공원, 투손, 화석의 숲, 모뉴먼트 밸리, 앤털로프 캐니언, 호스슈 벤드, 그랜드 캐니언, 플래그스태프, 세도나</small>
+<small><b>추천 시기 3월–4월, 10월–11월<i></i></b> <b>10곳<i></i></b> <b>1,076mi<i></i></b> <b>운전 약 22시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_ut5">유타 5대 국립공원</a> <span>약 6일</span>
+<small>솔트레이크시티, 자이언 국립공원, 브라이스 캐니언, 캐피톨 리프, 캐니언랜즈, 아치스 국립공원</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>6곳<i></i></b> <b>947mi<i></i></b> <b>운전 약 18시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_circle">라스베이거스 출발 그랜드서클</a> <span>약 5일</span>
+<small>라스베이거스, 후버 댐, 그랜드 캐니언, 모뉴먼트 밸리, 앤털로프 캐니언, 호스슈 벤드, 브라이스 캐니언, 자이언 국립공원, 밸리 오브 파이어</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>9곳<i></i></b> <b>1,027mi<i></i></b> <b>운전 약 20시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_co">콜로라도 일주</a> <span>약 7일</span>
+<small>덴버, 로키산 국립공원, 애스펀, 블랙 캐니언, 메사버드, 그레이트 샌드듄스, 신들의 정원</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>7곳<i></i></b> <b>1,092mi<i></i></b> <b>운전 약 24시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_nm">뉴멕시코 일주</a> <span>약 4일</span>
+<small>앨버커키, 샌타페이, 칼즈배드 동굴, 화이트샌즈</small>
+<small><b>추천 시기 4월–5월, 10월–11월<i></i></b> <b>4곳<i></i></b> <b>766mi<i></i></b> <b>운전 약 15시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_tx">텍사스 일주</a> <span>약 5일</span>
+<small>댈러스, 휴스턴, 오스틴, 빅벤드 국립공원</small>
+<small><b>추천 시기 11월–4월<i></i></b> <b>4곳<i></i></b> <b>1,430mi<i></i></b> <b>운전 약 23시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_or">오리건: 폭포·크레이터호·해안</a> <span>약 4일</span>
+<small>포틀랜드, 캐넌비치, 크레이터 레이크, 멀트노마 폭포</small>
+<small><b>추천 시기 7월–10월<i></i></b> <b>4곳<i></i></b> <b>699mi<i></i></b> <b>운전 약 14시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_wa">워싱턴주 3대 국립공원</a> <span>약 4일</span>
+<small>시애틀, 노스캐스케이즈, 올림픽 국립공원, 레이니어산</small>
+<small><b>추천 시기 7월–9월<i></i></b> <b>4곳<i></i></b> <b>574mi<i></i></b> <b>운전 약 15시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_yellowstone">옐로스톤에서 글레이셔까지</a> <span>약 5일</span>
+<small>잭슨홀, 그랜드 티턴, 옐로스톤, 보즈먼, 헬레나, 글레이셔 국립공원</small>
+<small><b>추천 시기 7월–9월<i></i></b> <b>6곳<i></i></b> <b>581mi<i></i></b> <b>운전 약 12시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_id">아이다호 남부</a> <span>약 3일</span>
+<small>보이시, 쇼쇼니 폭포, 크레이터스 오브 더 문</small>
+<small><b>추천 시기 5월–6월<i></i></b> <b>3곳<i></i></b> <b>386mi<i></i></b> <b>운전 약 7시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_dakota">다코타: 러시모어산과 배드랜즈</a> <span>약 4일</span>
+<small>블랙힐스, 배드랜즈 국립공원, 시어도어 루스벨트 국립공원, 데블스 타워</small>
+<small><b>추천 시기 5월–9월<i></i></b> <b>4곳<i></i></b> <b>850mi<i></i></b> <b>운전 약 15시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_mi">미시간 일주</a> <span>약 4일</span>
+<small>디트로이트, 슬리핑 베어 듄스 국립호안, 픽처드 록스 국립호안, 매키노섬</small>
+<small><b>추천 시기 6월–10월<i></i></b> <b>4곳<i></i></b> <b>933mi<i></i></b> <b>운전 약 17시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_wi">위스콘신 호숫가</a> <span>약 3일</span>
+<small>밀워키, 도어 카운티, 아포슬 제도</small>
+<small><b>추천 시기 6월–10월<i></i></b> <b>3곳<i></i></b> <b>887mi<i></i></b> <b>운전 약 17시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_mn">미네소타와 슈피리어호</a> <span>약 3일</span>
+<small>미니애폴리스, 아포슬 제도, 보야저스 국립공원</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>3곳<i></i></b> <b>805mi<i></i></b> <b>운전 약 16시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_oh">오하이오: 카야호가밸리와 호킹힐스</a> <span>약 3일</span>
+<small>클리블랜드·카이아호가밸리, 콜럼버스, 호킹 힐스 주립공원</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>3곳<i></i></b> <b>409mi<i></i></b> <b>운전 약 7시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_ky">켄터키: 매머드 동굴과 레드리버 협곡</a> <span>약 4일</span>
+<small>루이빌, 매머드 동굴, 컴벌랜드 갭, 레드리버 협곡</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>4곳<i></i></b> <b>531mi<i></i></b> <b>운전 약 10시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_blueridge">블루리지 파크웨이</a> <span>약 3일</span>
+<small>워싱턴 D.C., 셰넌도어 국립공원, 애슈빌, 그레이트스모키산맥</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>4곳<i></i></b> <b>567mi<i></i></b> <b>운전 약 11시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_lowcountry">찰스턴과 조지아 해안</a> <span>약 5일</span>
+<small>찰스턴, 서배너, 컴벌랜드섬 국립해안, 오케페노키 습지, 콩가리 국립공원</small>
+<small><b>추천 시기 3월–5월, 10월–11월<i></i></b> <b>5곳<i></i></b> <b>667mi<i></i></b> <b>운전 약 12시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_fl">플로리다 일주</a> <span>약 6일</span>
+<small>마이애미, 비스케인 국립공원, 에버글레이즈, 키웨스트, 올랜도, 커내버럴 국립해안</small>
+<small><b>추천 시기 11월–4월<i></i></b> <b>6곳<i></i></b> <b>865mi<i></i></b> <b>운전 약 17시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_newengland">뉴잉글랜드 단풍길</a> <span>약 5일</span>
+<small>보스턴, 버몬트 그린산맥, 프랑코니아 노치, 뉴햄프셔 화이트산맥, 아카디아 국립공원</small>
+<small><b>추천 시기 9월–10월<i></i></b> <b>5곳<i></i></b> <b>799mi<i></i></b> <b>운전 약 15시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_ny">뉴욕주 일주</a> <span>약 5일</span>
+<small>뉴욕, 왓킨스 글렌과 핑거레이크스, 레치워스 주립공원, 나이아가라 폭포, 애디론댁 공원</small>
+<small><b>추천 시기 6월–10월<i></i></b> <b>5곳<i></i></b> <b>1,090mi<i></i></b> <b>운전 약 21시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_pa">펜실베이니아 일주</a> <span>약 4일</span>
+<small>필라델피아, 델라웨어 워터갭, 피츠버그, 게티즈버그 국립군사공원</small>
+<small><b>추천 시기 9월–10월<i></i></b> <b>4곳<i></i></b> <b>724mi<i></i></b> <b>운전 약 13시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_wv">웨스트버지니아 산지</a> <span>약 3일</span>
+<small>하퍼스 페리, 블랙워터 폭포 주립공원, 뉴리버고지</small>
+<small><b>추천 시기 9월–10월<i></i></b> <b>3곳<i></i></b> <b>597mi<i></i></b> <b>운전 약 11시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_ak">알래스카 도로 여행: 데날리와 키나이</a> <span>약 3일</span>
+<small>앵커리지, 케나이 피오르드, 디날리</small>
+<small><b>추천 시기 6월–8월<i></i></b> <b>3곳<i></i></b> <b>726mi<i></i></b> <b>운전 약 14시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_nv">네바다: 그레이트베이슨과 타호호</a> <span>약 4일</span>
+<small>라스베이거스, 그레이트베이슨, 리노, 타호호</small>
+<small><b>추천 시기 6월–10월<i></i></b> <b>4곳<i></i></b> <b>1,212mi<i></i></b> <b>운전 약 22시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_tn">테네시: 내슈빌에서 스모키산맥까지</a> <span>약 4일</span>
+<small>내슈빌, 빅 사우스 포크, 컴벌랜드 갭, 그레이트스모키산맥</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>4곳<i></i></b> <b>568mi<i></i></b> <b>운전 약 11시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=us_nc">노스캐롤라이나: 산에서 아우터뱅크스까지</a> <span>약 5일</span>
+<small>샬럿·블루리지 파크웨이, 애슈빌, 그레이트스모키산맥, 아우터뱅크스</small>
+<small><b>추천 시기 5월–6월<i></i></b> <b>4곳<i></i></b> <b>1,096mi<i></i></b> <b>운전 약 20시간</b></small></li>
+</ul>
+<h4>캐나다</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=ca_west">캐나다 서부·로키</a> <span>약 11일</span>
+<small>밴쿠버, 켈로나, 요호 국립공원, 드럼헬러, 워터튼 레이크스, 캘거리, 밴프 국립공원, 재스퍼 국립공원, 휘슬러, 토피노, 빅토리아</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>11곳<i></i></b> <b>3,669km<i></i></b> <b>운전 약 42시간<i></i></b> <b>페리 2회</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=ca_east">캐나다 동부·대서양 연안</a> <span>약 19일</span>
+<small>나이아가라 폭포 (캐나다), 퀘벡시티, 케이프브레턴 고원, 그로스몬 국립공원</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>21곳<i></i></b> <b>8,919km<i></i></b> <b>운전 약 76시간<i></i></b> <b>항공 2회</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=ca_rockies">캐나다 로키 일주</a> <span>약 6일</span>
+<small>캘거리, 밴프 국립공원, 재스퍼 국립공원, 요호 국립공원, 드럼헬러, 워터튼 레이크스</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>6곳<i></i></b> <b>1,741km<i></i></b> <b>운전 약 22시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=ca_ontario">온타리오 일주</a> <span>약 7일</span>
+<small>토론토, 나이아가라 폭포 (캐나다), 브루스반도 국립공원, 킬라니 주립공원, 알곤퀸 주립공원, 오타와, 사우전드 아일랜즈 국립공원</small>
+<small><b>추천 시기 6월–10월<i></i></b> <b>7곳<i></i></b> <b>2,060km<i></i></b> <b>운전 약 26시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=ca_quebec">퀘벡과 가스페 반도</a> <span>약 7일</span>
+<small>몬트리올, 몽트랑블랑, 라모리시 국립공원, 퀘벡시티, 포리용 국립공원과 페르세</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>5곳<i></i></b> <b>2,206km<i></i></b> <b>운전 약 28시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=ca_maritimes">캐나다 연해주</a> <span>약 7일</span>
+<small>핼리팩스, 케이프브레턴 고원, 샬럿타운·프린스에드워드섬, 쿠시부과크 국립공원, 프레더릭턴, 펀디 국립공원, 케지미쿠직 국립공원</small>
+<small><b>추천 시기 6월–10월<i></i></b> <b>7곳<i></i></b> <b>2,200km<i></i></b> <b>운전 약 27시간</b></small></li>
+</ul>
+<h4>멕시코</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=mx_yucatan">유카탄 반도 일주</a> <span>약 5일</span>
+<small>칸쿤, 툴룸 유적, 바칼라르, 메리다, 치첸이트사</small>
+<small><b>추천 시기 12월–4월<i></i></b> <b>5곳<i></i></b> <b>1,014km<i></i></b> <b>운전 약 13시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=mx_bajio">멕시코 중부 식민 도시</a> <span>약 4일</span>
+<small>멕시코시티, 테오티우아칸, 산미겔 데 아옌데, 과나후아토</small>
+<small><b>추천 시기 11월–4월<i></i></b> <b>4곳<i></i></b> <b>769km<i></i></b> <b>운전 약 10시간</b></small></li>
+</ul>
+<h3 id="eu">유럽</h3>
+<h4>여러 나라</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=eu_west">서유럽 (프·스·이·독)</a> <span>약 16일</span>
+<small>몽생미셸, 체르마트, 친퀘테레, 로마</small>
+<small><b>추천 시기 6월, 9월<i></i></b> <b>18곳<i></i></b> <b>6,614km<i></i></b> <b>운전 약 73시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=eu_alps">알프스 드라이브</a> <span>약 8일</span>
+<small>취리히, 인터라켄, 체르마트, 돌로미티, 할슈타트, 빈, 뮌헨, 노이슈반슈타인 성</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>8곳<i></i></b> <b>2,181km<i></i></b> <b>운전 약 27시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=eu_balkans">발칸반도 드라이브</a> <span>약 14일</span>
+<small>블레트호, 플리트비체 국립공원, 코토르, 오흐리드</small>
+<small><b>추천 시기 5월–6월, 9월–10월<i></i></b> <b>19곳<i></i></b> <b>3,573km<i></i></b> <b>운전 약 49시간<i></i></b> <b>페리 2회</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=ie_ring">아일랜드섬 일주</a> <span>약 6일</span>
+<small>더블린, 벨파스트, 자이언트 코즈웨이, 골웨이, 모허 절벽과 골웨이, 킬라니와 링 오브 케리</small>
+<small><b>추천 시기 5월–9월<i></i></b> <b>6곳<i></i></b> <b>1,131km<i></i></b> <b>운전 약 16시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=eu_baltic">발트 3국</a> <span>약 4일</span>
+<small>빌뉴스, 리가, 가우야 국립공원, 라헤마 국립공원, 탈린</small>
+<small><b>추천 시기 5월–9월<i></i></b> <b>5곳<i></i></b> <b>756km<i></i></b> <b>운전 약 10시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=eu_danube">프라하·빈·부다페스트</a> <span>약 4일</span>
+<small>프라하, 체스키크룸로프, 바하우, 빈, 부다페스트</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>5곳<i></i></b> <b>642km<i></i></b> <b>운전 약 7시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=eu_benelux">베네룩스 일주</a> <span>약 6일</span>
+<small>암스테르담, 로테르담·킨더다이크, 브뤼허·겐트, 헨트, 브뤼셀, 룩셈부르크</small>
+<small><b>추천 시기 4월–9월<i></i></b> <b>6곳<i></i></b> <b>982km<i></i></b> <b>운전 약 12시간</b></small></li>
+</ul>
+<h4>프랑스</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=fr_normandy">노르망디와 루아르 고성</a> <span>약 4일</span>
+<small>파리, 루아르 고성, 몽생미셸, 에트르타와 노르망디 해안</small>
+<small><b>추천 시기 4월–6월, 9월–10월<i></i></b> <b>4곳<i></i></b> <b>961km<i></i></b> <b>운전 약 11시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=fr_alsace">샹파뉴와 알자스 와인 마을</a> <span>약 4일</span>
+<small>파리, 랭스·샹파뉴, 스트라스부르와 콜마르, 콜마르</small>
+<small><b>추천 시기 9월–10월<i></i></b> <b>4곳<i></i></b> <b>1,120km<i></i></b> <b>운전 약 11시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=fr_provence">프로방스와 코트다쥐르</a> <span>약 4일</span>
+<small>니스, 베르동 협곡, 프로방스, 마르세유와 칼랑크</small>
+<small><b>추천 시기 4월–6월, 9월–10월<i></i></b> <b>4곳<i></i></b> <b>631km<i></i></b> <b>운전 약 8시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=fr_southwest">보르도와 프랑스 남서부</a> <span>약 4일</span>
+<small>보르도, 도르도뉴와 라스코, 카르카손 성채, 비아리츠</small>
+<small><b>추천 시기 5월–6월, 9월–10월<i></i></b> <b>4곳<i></i></b> <b>1,099km<i></i></b> <b>운전 약 11시간</b></small></li>
+</ul>
+<h4>영국</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=gb_highlands">스코틀랜드 하일랜드와 스카이섬</a> <span>약 5일</span>
+<small>에든버러, 글렌코와 포트윌리엄, 스카이섬, 인버네스와 네스호, 케언곰스 국립공원</small>
+<small><b>추천 시기 5월–9월<i></i></b> <b>5곳<i></i></b> <b>512mi<i></i></b> <b>운전 약 11시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=gb_southwest">코츠월드·바스·콘월</a> <span>약 4일</span>
+<small>런던, 코츠월즈, 콘월 세인트아이브스, 바스와 코츠월드</small>
+<small><b>추천 시기 4월–6월, 9월<i></i></b> <b>4곳<i></i></b> <b>648mi<i></i></b> <b>운전 약 12시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=gb_parks">잉글랜드·웨일스 국립공원</a> <span>약 4일</span>
+<small>요크, 피크 디스트릭트, 스노도니아 국립공원, 레이크 디스트릭트</small>
+<small><b>추천 시기 4월–9월<i></i></b> <b>4곳<i></i></b> <b>432mi<i></i></b> <b>운전 약 9시간</b></small></li>
+</ul>
+<h4>이탈리아</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=it_lakes">북이탈리아 호수와 돌로미티</a> <span>약 6일</span>
+<small>밀라노・코모 호수, 코모호, 돌로미티, 베네치아, 베로나, 가르다호</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>6곳<i></i></b> <b>941km<i></i></b> <b>운전 약 11시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=it_tuscany">토스카나와 친퀘테레</a> <span>약 5일</span>
+<small>피렌체, 볼로냐, 친퀘테레, 루카·피사, 발도르차</small>
+<small><b>추천 시기 4월–6월, 9월–10월<i></i></b> <b>5곳<i></i></b> <b>760km<i></i></b> <b>운전 약 9시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=it_south">남이탈리아: 나폴리에서 풀리아까지</a> <span>약 4일</span>
+<small>나폴리, 아말피 해안, 마테라, 알베로벨로, 레체</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>5곳<i></i></b> <b>491km<i></i></b> <b>운전 약 7시간</b></small></li>
+</ul>
+<h4>독일</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=de_romantic">로맨틱 가도와 바이에른</a> <span>약 5일</span>
+<small>뮌헨, 쾨니히스제, 노이슈반슈타인 성, 로텐부르크, 뉘른베르크</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>5곳<i></i></b> <b>917km<i></i></b> <b>운전 약 11시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=de_rhine">라인강·모젤강·흑림</a> <span>약 4일</span>
+<small>쾰른, 코헴, 라인강 중상류 계곡, 하이델베르크, 슈바르츠발트</small>
+<small><b>추천 시기 4월–10월<i></i></b> <b>5곳<i></i></b> <b>555km<i></i></b> <b>운전 약 7시간</b></small></li>
+</ul>
+<h4>스페인</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=es_andalusia">안달루시아와 하얀 마을</a> <span>약 5일</span>
+<small>세비야, 론다, 말라가, 그라나다, 코르도바</small>
+<small><b>추천 시기 3월–5월, 10월<i></i></b> <b>5곳<i></i></b> <b>655km<i></i></b> <b>운전 약 9시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=es_north">스페인 북부 해안</a> <span>약 3일</span>
+<small>산세바스티안, 빌바오, 피코스데에우로파 국립공원, 산티아고데콤포스텔라</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>4곳<i></i></b> <b>721km<i></i></b> <b>운전 약 8시간</b></small></li>
+</ul>
+<h4>그리스</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=gr_mainland">그리스 본토 일주</a> <span>약 6일</span>
+<small>아테네, 나플리오, 자고리, 테살로니키, 메테오라, 델포이</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>6곳<i></i></b> <b>1,484km<i></i></b> <b>운전 약 18시간</b></small></li>
+</ul>
+<h4>노르웨이</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=no_fjords">노르웨이 피오르 일주</a> <span>약 6일</span>
+<small>오슬로, 요툰헤이멘 국립공원, 게이랑에르 피오르, 올레순, 베르겐, 프레이케스톨렌</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>6곳<i></i></b> <b>1,687km<i></i></b> <b>운전 약 29시간</b></small></li>
+</ul>
+<h4>루마니아</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=ro_transylvania">트란실바니아 일주</a> <span>약 5일</span>
+<small>부쿠레슈티, 브란성, 시기쇼아라, 시비우, 트란스파가라산 도로</small>
+<small><b>추천 시기 7월–9월<i></i></b> <b>5곳<i></i></b> <b>740km<i></i></b> <b>운전 약 12시간</b></small></li>
+</ul>
+<h4>벨기에</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=be_flanders">플랑드르 옛 도시</a> <span>약 3일</span>
+<small>브뤼셀, 헨트, 브뤼허·겐트</small>
+<small><b>추천 시기 4월–10월<i></i></b> <b>3곳<i></i></b> <b>209km<i></i></b> <b>운전 약 3시간</b></small></li>
+</ul>
+<h4>불가리아</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=bg_loop">불가리아 일주</a> <span>약 4일</span>
+<small>소피아, 릴라 수도원, 플로브디프, 벨리코터르노보</small>
+<small><b>추천 시기 5월–6월, 9월–10월<i></i></b> <b>4곳<i></i></b> <b>793km<i></i></b> <b>운전 약 10시간</b></small></li>
+</ul>
+<h4>스위스</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=ch_grand">스위스 일주</a> <span>약 7일</span>
+<small>취리히, 루체른, 인터라켄, 제네바·몽트뢰, 체르마트, 루가노, 생모리츠·베르니나 고개</small>
+<small><b>추천 시기 4월–10월<i></i></b> <b>7곳<i></i></b> <b>1,104km<i></i></b> <b>운전 약 15시간</b></small></li>
+</ul>
+<h4>슬로베니아</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=si_loop">슬로베니아: 호수에서 바다까지</a> <span>약 3일</span>
+<small>류블랴나, 블레트호, 피란</small>
+<small><b>추천 시기 4월–6월, 9월–10월<i></i></b> <b>3곳<i></i></b> <b>343km<i></i></b> <b>운전 약 4시간</b></small></li>
+</ul>
+<h4>아이슬란드</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=is_ring">아이슬란드 링로드 일주</a> <span>약 5일</span>
+<small>레이캬비크, 스나이펠스네스반도, 미바튼호, 요쿨살론, 비크</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>5곳<i></i></b> <b>1,477km<i></i></b> <b>운전 약 20시간</b></small></li>
+</ul>
+<h4>알바니아</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=al_south">알바니아 남부</a> <span>약 3일</span>
+<small>베라트, 지로카스터르, 부트린트</small>
+<small><b>추천 시기 4월–6월, 9월–10월<i></i></b> <b>3곳<i></i></b> <b>364km<i></i></b> <b>운전 약 7시간</b></small></li>
+</ul>
+<h4>오스트리아</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=at_alps">오스트리아: 빈에서 알프스까지</a> <span>약 5일</span>
+<small>빈, 바하우, 할슈타트, 잘츠부르크, 그로스글로크너 고산도로, 인스브루크</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>6곳<i></i></b> <b>719km<i></i></b> <b>운전 약 10시간</b></small></li>
+</ul>
+<h4>체코</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=cz_loop">프라하와 보헤미아</a> <span>약 3일</span>
+<small>프라하, 쿠트나호라, 체스키크룸로프</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>3곳<i></i></b> <b>422km<i></i></b> <b>운전 약 5시간</b></small></li>
+</ul>
+<h4>크로아티아</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=hr_coast">크로아티아 해안</a> <span>약 6일</span>
+<small>자그레브, 로빈, 플리트비체 국립공원, 자다르, 스플리트, 흐바르섬, 두브로브니크</small>
+<small><b>추천 시기 5월–9월<i></i></b> <b>7곳<i></i></b> <b>1,056km<i></i></b> <b>운전 약 10시간<i></i></b> <b>페리 2회</b></small></li>
+</ul>
+<h4>포르투갈</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=pt_all">포르투갈 남북 종단</a> <span>약 4일</span>
+<small>포르투, 도루 밸리, 리스본・신트라, 에보라, 알가르브</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>5곳<i></i></b> <b>880km<i></i></b> <b>운전 약 10시간</b></small></li>
+</ul>
+<h4>폴란드</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=pl_loop">폴란드 일주</a> <span>약 5일</span>
+<small>바르샤바, 크라쿠프, 자코파네, 브로츠와프, 그단스크</small>
+<small><b>추천 시기 5월–6월, 9월–10월<i></i></b> <b>5곳<i></i></b> <b>1,592km<i></i></b> <b>운전 약 17시간</b></small></li>
+</ul>
+<h3 id="ea">동아시아</h3>
+<h4>중국</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=cn_jiangnan">강남 수향과 후이저우</a> <span>약 7일</span>
+<small>상하이, 시탕, 닝보·푸퉈산, 사오싱, 항저우・서호, 모간산, 천도호, 우위안·징더전, 황산, 난징, 우시와 타이후호, 쑤저우</small>
+<small><b>추천 시기 3월–5월, 10월–11월<i></i></b> <b>12곳<i></i></b> <b>1,588km<i></i></b> <b>운전 약 19시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_fujian">푸젠 토루와 해안</a> <span>약 8일</span>
+<small>샤먼, 취안저우, 핑탄섬, 푸저우, 샤푸와 타이무산, 우이산, 타이닝 대금호, 푸젠 토루</small>
+<small><b>추천 시기 10월–11월<i></i></b> <b>8곳<i></i></b> <b>1,522km<i></i></b> <b>운전 약 17시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_shanxi">산시성(山西)과 산베이</a> <span>약 7일</span>
+<small>타이위안·진사, 핑야오 고성, 한청, 후커우 폭포, 옌안, 치커우 고진, 라오뉴완 황허 대협곡, 다퉁 윈강 석굴, 안문관, 우타이산</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>10곳<i></i></b> <b>2,087km<i></i></b> <b>운전 약 27시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_chuandian">쓰촨 서부와 윈난 북서부</a> <span>약 11일</span>
+<small>쓰구냥산, 다오청 야딩, 메이리설산, 루구호</small>
+<small><b>추천 시기 5월–6월, 9월–10월<i></i></b> <b>13곳<i></i></b> <b>3,045km<i></i></b> <b>운전 약 49시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_guizhou">구이저우 산수와 마을</a> <span>약 6일</span>
+<small>구이양, 리보 샤오치쿵, 자오싱 동족 마을, 시장 먀오족 마을·전위안, 판징산, 쭌이, 츠수이 단하, 즈진동, 황궈수 폭포</small>
+<small><b>추천 시기 4월–10월<i></i></b> <b>9곳<i></i></b> <b>1,925km<i></i></b> <b>운전 약 22시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_qinggan">칭하이·간쑤 일주</a> <span>약 7일</span>
+<small>시닝, 칭하이호, 차카염호, 다차이단 에메랄드 호수, 둔황・실크로드, 자위관(가욕관), 장예 단샤</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>7곳<i></i></b> <b>2,057km<i></i></b> <b>운전 약 23시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_xinjiang">신장 일주</a> <span>약 9일</span>
+<small>우루무치, 투루판, 쿠처, 바인부루커 초원, 나라티 초원, 사이람호, 카나스, 커커퉈하이</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>8곳<i></i></b> <b>3,396km<i></i></b> <b>운전 약 42시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_dianxinan">다리·텅충·시솽반나</a> <span>약 5일</span>
+<small>쿤밍, 다리와 얼하이호, 텅충, 징마이산 고차림, 시솽반나</small>
+<small><b>추천 시기 11월–3월<i></i></b> <b>5곳<i></i></b> <b>2,013km<i></i></b> <b>운전 약 23시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_diandong">윈난 남동부: 계단식 논과 카르스트</a> <span>약 5일</span>
+<small>쿤밍, 젠수이 고성, 위안양 다랑논, 푸저헤이, 뤄핑 유채꽃밭</small>
+<small><b>추천 시기 2월–3월<i></i></b> <b>5곳<i></i></b> <b>1,036km<i></i></b> <b>운전 약 15시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_jiuzhai">주자이거우와 쓰촨 북부</a> <span>약 6일</span>
+<small>청두・주자이거우, 쓰구냥산, 뤄얼가이 초원, 주자이거우, 젠먼관, 랑중 고성</small>
+<small><b>추천 시기 6월–10월<i></i></b> <b>6곳<i></i></b> <b>1,682km<i></i></b> <b>운전 약 23시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_xizang">티베트: 라싸·린즈·에베레스트</a> <span>약 6일</span>
+<small>라싸・포탈라궁, 르카쩌, 에베레스트 베이스캠프, 남초호, 린즈</small>
+<small><b>추천 시기 5월–9월<i></i></b> <b>5곳<i></i></b> <b>2,354km<i></i></b> <b>운전 약 31시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_gannan">간쑤 남부</a> <span>약 5일</span>
+<small>란저우, 라브랑 사원, 자가나, 맥적산 석굴, 쿵퉁산</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>5곳<i></i></b> <b>1,485km<i></i></b> <b>운전 약 18시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_ningxia">닝샤: 사막과 석굴</a> <span>약 3일</span>
+<small>인촨, 사포터우, 구위안</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>3곳<i></i></b> <b>772km<i></i></b> <b>운전 약 8시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_neimeng">네이멍구: 후허하오터에서 사막까지</a> <span>약 3일</span>
+<small>후허하오터, 바오터우, 오르도스·샹사완</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>3곳<i></i></b> <b>558km<i></i></b> <b>운전 약 6시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_hebei">만리장성·청더·초원</a> <span>약 5일</span>
+<small>베이징, 장베이·충리, 싸이한바·우란부퉁 초원, 청더 피서산장, 산해관</small>
+<small><b>추천 시기 7월–9월<i></i></b> <b>5곳<i></i></b> <b>1,344km<i></i></b> <b>운전 약 16시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_dongbei">하얼빈·창바이산·지린</a> <span>약 5일</span>
+<small>하얼빈, 창춘, 지린시, 백두산 천지, 징보호</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>5곳<i></i></b> <b>1,349km<i></i></b> <b>운전 약 15시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_liaoning">랴오닝 일주</a> <span>약 5일</span>
+<small>선양, 번시 수동, 단둥, 다롄, 판진 홍해탄</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>5곳<i></i></b> <b>1,088km<i></i></b> <b>운전 약 13시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_shandong">산둥: 타이산에서 바다까지</a> <span>약 6일</span>
+<small>지난, 태산·취푸, 칭다오, 옌타이·펑라이, 웨이팡, 둥잉 황허 삼각주</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>6곳<i></i></b> <b>1,350km<i></i></b> <b>운전 약 15시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_henan">허난의 옛 도읍</a> <span>약 7일</span>
+<small>정저우와 소림사, 쑹산 소림사, 라오쥔산, 뤄양, 윈타이산, 안양 은허, 카이펑</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>7곳<i></i></b> <b>1,040km<i></i></b> <b>운전 약 12시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_shaanxi">산시성(陝西): 시안에서 한중까지</a> <span>약 6일</span>
+<small>시안, 화산, 한청, 옌안, 바오지·법문사, 한중</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>6곳<i></i></b> <b>1,436km<i></i></b> <b>운전 약 16시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_hubei">후베이: 싼샤에서 우당산까지</a> <span>약 6일</span>
+<small>우한, 징저우 고성, 이창·싼샤댐, 선눙자, 우당산, 샹양</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>6곳<i></i></b> <b>1,162km<i></i></b> <b>운전 약 15시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_hunan">후난 일주</a> <span>약 7일</span>
+<small>창사, 형산(남악), 둥장호, 랑산, 펑황 고성, 장자제, 웨양</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>7곳<i></i></b> <b>1,767km<i></i></b> <b>운전 약 21시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_jiangxi">장시: 명산과 우위안</a> <span>약 5일</span>
+<small>난창, 루산, 우위안·징더전, 산칭산, 룽후산</small>
+<small><b>추천 시기 3월–4월, 10월–11월<i></i></b> <b>5곳<i></i></b> <b>827km<i></i></b> <b>운전 약 11시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_anhui">안후이 3대 명산</a> <span>약 4일</span>
+<small>허페이와 차오후, 톈주산, 주화산, 황산</small>
+<small><b>추천 시기 4월–5월, 10월–11월<i></i></b> <b>4곳<i></i></b> <b>787km<i></i></b> <b>운전 약 9시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_zhejiang">저장 일주</a> <span>약 8일</span>
+<small>항저우・서호, 사오싱, 닝보·푸퉈산, 옌당산, 선쥐(신선거)와 린하이, 리수이와 윈허 다랑논, 장랑산과 니엔바두, 천도호</small>
+<small><b>추천 시기 4월–5월, 10월–11월<i></i></b> <b>8곳<i></i></b> <b>1,302km<i></i></b> <b>운전 약 16시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_jiangsu">장쑤: 운하·습지·정원</a> <span>약 6일</span>
+<small>난징, 양저우, 화이안, 옌청 황해 습지, 쑤저우, 우시와 타이후호</small>
+<small><b>추천 시기 4월–5월, 9월–11월<i></i></b> <b>6곳<i></i></b> <b>940km<i></i></b> <b>운전 약 11시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_guangdong">광둥 일주</a> <span>약 8일</span>
+<small>광저우, 자오칭, 카이핑 댜오러우, 주하이, 선전, 후이저우, 차오저우·산터우, 단샤산</small>
+<small><b>추천 시기 10월–12월<i></i></b> <b>8곳<i></i></b> <b>1,539km<i></i></b> <b>운전 약 17시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_guangxi">광시 일주</a> <span>약 7일</span>
+<small>구이린・양숴, 청양 풍우교, 류저우, 난닝, 더톈 폭포, 베이하이·웨이저우섬, 황야오 고진</small>
+<small><b>추천 시기 9월–11월<i></i></b> <b>7곳<i></i></b> <b>1,889km<i></i></b> <b>운전 약 23시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_hainan">하이난 일주</a> <span>약 4일</span>
+<small>하이커우, 완닝, 싼야, 우즈산</small>
+<small><b>추천 시기 11월–4월<i></i></b> <b>4곳<i></i></b> <b>594km<i></i></b> <b>운전 약 8시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_sanxia">충칭에서 싼샤까지</a> <span>약 4일</span>
+<small>충칭, 우룽 카르스트, 언스 대협곡, 우산 소삼협·백제성, 이창·싼샤댐</small>
+<small><b>추천 시기 4월–5월, 9월–10월<i></i></b> <b>5곳<i></i></b> <b>827km<i></i></b> <b>운전 약 12시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_nanjiang">신장 남부: 두쿠 도로에서 파미르까지</a> <span>약 4일</span>
+<small>우루무치, 바인부루커 초원, 쿠처, 카슈가르, 타슈쿠르간</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>5곳<i></i></b> <b>1,659km<i></i></b> <b>운전 약 21시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_hulun">후룬베이얼·모허·아얼산</a> <span>약 7일</span>
+<small>치치하얼, 아얼산, 후룬베이얼, 모허, 우다롄츠</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>5곳<i></i></b> <b>2,430km<i></i></b> <b>운전 약 35시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cn_ejina">어지나 호양림과 바단지린 사막</a> <span>약 4일</span>
+<small>장예 단샤, 자위관(가욕관), 어지나 호양림, 바단지린 사막</small>
+<small><b>추천 시기 10월<i></i></b> <b>4곳<i></i></b> <b>1,429km<i></i></b> <b>운전 약 20시간</b></small></li>
+</ul>
+<h4>일본</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=jp_hokkaido">홋카이도 일주</a> <span>약 8일</span>
+<small>삿포로・홋카이도, 오타루・샤코탄, 니세코, 하코다테, 도야호・노보리베쓰, 오비히로, 아칸호・구시로 습원, 시레토코 국립공원, 아바시리, 소운쿄, 아사히카와, 후라노・비에이</small>
+<small><b>추천 시기 6월–10월<i></i></b> <b>12곳<i></i></b> <b>1,447km<i></i></b> <b>운전 약 25시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=jp_tohoku">도호쿠 일주</a> <span>약 9일</span>
+<small>센다이・마쓰시마, 도와다호, 히로사키, 긴잔 온천・자오</small>
+<small><b>추천 시기 5월–6월, 10월<i></i></b> <b>13곳<i></i></b> <b>1,455km<i></i></b> <b>운전 약 24시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=jp_chubu">신슈·히다·호쿠리쿠</a> <span>약 8일</span>
+<small>다테야마 구로베 알펜루트, 다카야마・가미코치, 나가노・지고쿠다니 원숭이 공원, 가나자와・시라카와고</small>
+<small><b>추천 시기 5월, 10월<i></i></b> <b>13곳<i></i></b> <b>1,352km<i></i></b> <b>운전 약 21시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=jp_chugoku">간사이·산요·산인</a> <span>약 9일</span>
+<small>히메지・고베, 히로시마・미야지마, 이즈모타이샤・마쓰에, 아마노하시다테・이네</small>
+<small><b>추천 시기 4월–5월, 10월–11월<i></i></b> <b>15곳<i></i></b> <b>1,259km<i></i></b> <b>운전 약 21시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=jp_shikoku">시코쿠 일주</a> <span>약 7일</span>
+<small>다카마쓰・나오시마, 이야 계곡・나루토, 무로토곶, 고치, 시만토강·아시즈리곶, 우와지마, 마쓰야마・도고 온천</small>
+<small><b>추천 시기 4월–5월, 10월–11월<i></i></b> <b>7곳<i></i></b> <b>740km<i></i></b> <b>운전 약 14시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=jp_kyushu">규슈 일주</a> <span>약 8일</span>
+<small>나가사키, 가고시마・사쿠라지마, 아소산・다카치호, 벳푸・유후인</small>
+<small><b>추천 시기 4월–5월, 10월–11월<i></i></b> <b>13곳<i></i></b> <b>1,328km<i></i></b> <b>운전 약 21시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=jp_kanto">간토 온천과 닛코</a> <span>약 6일</span>
+<small>도쿄, 가와고에, 지치부, 이카호 온천, 구사쓰 온천, 닛코</small>
+<small><b>추천 시기 5월, 10월–11월<i></i></b> <b>6곳<i></i></b> <b>605km<i></i></b> <b>운전 약 10시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=jp_izu">후지산과 이즈반도</a> <span>약 6일</span>
+<small>요코하마, 가마쿠라・에노시마, 이즈반도, 시즈오카, 고후, 후지산・하코네</small>
+<small><b>추천 시기 4월–5월, 10월–11월<i></i></b> <b>6곳<i></i></b> <b>459km<i></i></b> <b>운전 약 7시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=jp_kii">기이반도: 고야산·구마노·이세</a> <span>약 5일</span>
+<small>오사카, 나라, 이세 신궁・이세시마, 고야산・구마노, 시라하마</small>
+<small><b>추천 시기 4월–5월, 10월–11월<i></i></b> <b>5곳<i></i></b> <b>707km<i></i></b> <b>운전 약 10시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=jp_golden">도쿄·후지산·가나자와·교토</a> <span>약 7일</span>
+<small>도쿄, 가마쿠라・에노시마, 후지산・하코네, 다카야마・가미코치, 가나자와・시라카와고, 교토, 나라, 오사카</small>
+<small><b>추천 시기 5월, 10월<i></i></b> <b>8곳<i></i></b> <b>827km<i></i></b> <b>운전 약 12시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=jp_niigata">니가타와 사도섬</a> <span>약 5일</span>
+<small>니가타, 에치고유자와, 노자와 온천, 조에쓰・묘코 고원, 사도섬</small>
+<small><b>추천 시기 4월–10월<i></i></b> <b>5곳<i></i></b> <b>430km<i></i></b> <b>운전 약 4시간<i></i></b> <b>페리 2회</b></small></li>
+</ul>
+<h4>대만</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=ea_tw">대만 일주</a> <span>약 7일</span>
+<small>타이베이, 지우펀・예류, 타로코・화롄, 컨딩・가오슝, 타이난, 르웨탄・아리산, 타이중・칭징</small>
+<small><b>추천 시기 10월–11월<i></i></b> <b>7곳<i></i></b> <b>1,056km<i></i></b> <b>운전 약 18시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=tw_loop">타이완 산과 바다 일주</a> <span>약 10일</span>
+<small>타로코・화롄, 타이둥, 아리산, 르웨탄・아리산</small>
+<small><b>추천 시기 10월–11월<i></i></b> <b>18곳<i></i></b> <b>1,337km<i></i></b> <b>운전 약 27시간</b></small></li>
+</ul>
+<h4>대한민국</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=kr_loop">한국 해안 일주</a> <span>약 12일</span>
+<small>속초・설악산, 경주, 순천만・여수, 전주 한옥마을</small>
+<small><b>추천 시기 4월–5월, 10월–11월<i></i></b> <b>19곳<i></i></b> <b>1,699km<i></i></b> <b>운전 약 25시간</b></small></li>
+</ul>
+<h3 id="oc">오세아니아</h3>
+<h4>여러 나라</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=oc_pacific">남태평양 섬나라</a> <span>약 11일</span>
+<small>난디, 수바, 아피아, 보라보라섬, 모레아섬, 파페에테, 라로통가섬, 누메아, 포트빌라, 탄나섬, 누쿠알로파</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>11곳<i></i></b> <b>11,642km<i></i></b> <b>운전 약 3시간<i></i></b> <b>항공 9회<i></i></b> <b>페리 1회</b></small></li>
+</ul>
+<h4>오스트레일리아</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=au_ocean">그레이트오션로드에서 애들레이드까지</a> <span>약 4일</span>
+<small>멜버른, 그레이트 오션 로드, 그램피언스 국립공원, 바로사 밸리, 애들레이드・캥거루 섬</small>
+<small><b>추천 시기 3월–5월, 9월–11월<i></i></b> <b>5곳<i></i></b> <b>1,053km<i></i></b> <b>운전 약 13시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=au_coast">시드니에서 멜버른까지</a> <span>약 7일</span>
+<small>시드니, 저비스 베이, 캔버라, 코지어스코 국립공원, 브라이트, 윌슨스 프로몬토리 국립공원, 필립섬, 멜버른</small>
+<small><b>추천 시기 3월–5월, 10월–11월<i></i></b> <b>8곳<i></i></b> <b>1,719km<i></i></b> <b>운전 약 23시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=au_qld">퀸즐랜드 해안</a> <span>약 7일</span>
+<small>브리즈번, 누사, 가리섬, 애그니스 워터, 휘트선데이 제도, 타운즈빌, 데인트리 열대우림, 케언즈</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>8곳<i></i></b> <b>2,176km<i></i></b> <b>운전 약 28시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=au_tas">태즈메이니아 일주</a> <span>약 7일</span>
+<small>호바트・와인글래스 베이, 포트아서, 프레이시넷 국립공원, 베이 오브 파이어스, 론서스턴, 크래들 마운틴, 스트라한</small>
+<small><b>추천 시기 10월–4월<i></i></b> <b>7곳<i></i></b> <b>1,218km<i></i></b> <b>운전 약 16시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=au_swwa">서호주 남서부</a> <span>약 5일</span>
+<small>퍼스・로트네스트 섬, 마가렛 리버, 펨버턴, 올버니, 에스페란스</small>
+<small><b>추천 시기 3월–5월, 9월–11월<i></i></b> <b>5곳<i></i></b> <b>1,864km<i></i></b> <b>운전 약 21시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=au_coral">서호주 산호 해안</a> <span>약 6일</span>
+<small>퍼스・로트네스트 섬, 피너클스 사막, 칼바리 국립공원, 닝갈루 리프, 샤크 베이</small>
+<small><b>추천 시기 4월–10월<i></i></b> <b>5곳<i></i></b> <b>2,911km<i></i></b> <b>운전 약 31시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=au_topend">다윈과 카카두</a> <span>약 4일</span>
+<small>다윈, 리치필드 국립공원, 캐서린 협곡, 카카두 국립공원</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>4곳<i></i></b> <b>1,022km<i></i></b> <b>운전 약 12시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=au_red">호주 레드센터</a> <span>약 3일</span>
+<small>앨리스스프링스, 킹스 캐니언, 울루루</small>
+<small><b>추천 시기 4월–9월<i></i></b> <b>3곳<i></i></b> <b>1,271km<i></i></b> <b>운전 약 13시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=au_sa">남호주: 와인·플린더스·에어반도</a> <span>약 4일</span>
+<small>애들레이드・캥거루 섬, 바로사 밸리, 플린더스산맥, 포트링컨</small>
+<small><b>추천 시기 4월–10월<i></i></b> <b>4곳<i></i></b> <b>1,664km<i></i></b> <b>운전 약 19시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=au_pacific">시드니에서 브리즈번까지 해안길</a> <span>약 5일</span>
+<small>시드니, 헌터 밸리, 포트 스티븐스, 바이런베이, 골드코스트, 브리즈번</small>
+<small><b>추천 시기 3월–5월, 9월–11월<i></i></b> <b>6곳<i></i></b> <b>1,027km<i></i></b> <b>운전 약 12시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=au_kimberley">킴벌리: 브룸에서 다윈까지</a> <span>약 4일</span>
+<small>브룸, 퍼눌룰루 국립공원, 쿠누누라, 캐서린 협곡, 다윈</small>
+<small><b>추천 시기 5월–9월<i></i></b> <b>5곳<i></i></b> <b>1,952km<i></i></b> <b>운전 약 20시간</b></small></li>
+</ul>
+<h4>뉴질랜드</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=oc_nz">뉴질랜드 남·북섬</a> <span>약 7일</span>
+<small>오클랜드, 로토루아・호비튼, 통가리로・타우포, 웰링턴, 아벨 타스만・카이코우라, 크라이스트처치, 레이크 테카포, 마운트 쿡, 밀포드 사운드, 퀸스타운・와나카</small>
+<small><b>추천 시기 12월–4월<i></i></b> <b>10곳<i></i></b> <b>2,519km<i></i></b> <b>운전 약 29시간<i></i></b> <b>페리 1회</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=nz_north">뉴질랜드 북섬 일주</a> <span>약 8일</span>
+<small>오클랜드, 로토루아・호비튼, 통가리로・타우포, 네이피어, 웰링턴, 타라나키산, 와이토모 동굴, 베이오브아일랜즈</small>
+<small><b>추천 시기 11월–4월<i></i></b> <b>8곳<i></i></b> <b>2,171km<i></i></b> <b>운전 약 28시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=nz_south">뉴질랜드 남섬 일주</a> <span>약 9일</span>
+<small>크라이스트처치, 카이코우라, 아벨 타스만・카이코우라, 푸나카이키, 프란츠요제프 빙하, 퀸스타운・와나카, 밀포드 사운드, 테아나우, 캐틀린스, 더니든, 마운트 쿡, 레이크 테카포</small>
+<small><b>추천 시기 12월–4월<i></i></b> <b>12곳<i></i></b> <b>2,808km<i></i></b> <b>운전 약 36시간</b></small></li>
+</ul>
+<h3 id="sea">남아시아·동남아시아</h3>
+<h4>베트남</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=vn_central">베트남 중부</a> <span>약 4일</span>
+<small>다낭・호이안, 호이안, 퐁냐깨방 국립공원, 후에</small>
+<small><b>추천 시기 3월–8월<i></i></b> <b>4곳<i></i></b> <b>660km<i></i></b> <b>운전 약 12시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=vn_north">베트남 북부: 하롱·닌빈·사파</a> <span>약 3일</span>
+<small>하노이・하롱베이, 짱안, 사파</small>
+<small><b>추천 시기 4월–5월, 10월–11월<i></i></b> <b>3곳<i></i></b> <b>818km<i></i></b> <b>운전 약 14시간</b></small></li>
+</ul>
+<h4>태국</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=th_north">태국 북부 일주</a> <span>약 4일</span>
+<small>치앙마이, 빠이, 치앙라이, 수코타이 역사 공원</small>
+<small><b>추천 시기 11월–2월<i></i></b> <b>4곳<i></i></b> <b>1,125km<i></i></b> <b>운전 약 17시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=th_central">방콕 근교</a> <span>약 4일</span>
+<small>방콕, 카오야이 국립공원, 아유타야, 깐짜나부리</small>
+<small><b>추천 시기 11월–2월<i></i></b> <b>4곳<i></i></b> <b>620km<i></i></b> <b>운전 약 8시간</b></small></li>
+</ul>
+<h4>네팔</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=np_loop">네팔 삼각 일주</a> <span>약 3일</span>
+<small>카트만두, 치트완 국립공원, 포카라</small>
+<small><b>추천 시기 10월–3월<i></i></b> <b>3곳<i></i></b> <b>502km<i></i></b> <b>운전 약 13시간</b></small></li>
+</ul>
+<h4>라오스</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=la_north">라오스: 비엔티안에서 루앙프라방까지</a> <span>약 2일</span>
+<small>비엔티안, 방비엥, 루앙프라방</small>
+<small><b>추천 시기 11월–3월<i></i></b> <b>3곳<i></i></b> <b>309km<i></i></b> <b>운전 약 5시간</b></small></li>
+</ul>
+<h4>말레이시아</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=my_west">말레이시아 서해안</a> <span>약 4일</span>
+<small>쿠알라룸푸르・페낭, 믈라카, 카메론 하이랜드, 조지타운</small>
+<small><b>추천 시기 3월–8월<i></i></b> <b>4곳<i></i></b> <b>1,101km<i></i></b> <b>운전 약 14시간</b></small></li>
+</ul>
+<h4>스리랑카</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=lk_south">스리랑카: 시기리야에서 갈레까지</a> <span>약 4일</span>
+<small>시기리야, 캔디, 엘라, 얄라 국립공원, 갈레</small>
+<small><b>추천 시기 1월–4월<i></i></b> <b>5곳<i></i></b> <b>504km<i></i></b> <b>운전 약 10시간</b></small></li>
+</ul>
+<h4>인도</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=in_rajasthan">골든 트라이앵글과 라자스탄</a> <span>약 6일</span>
+<small>델리, 아그라, 란탐보르 국립공원, 우다이푸르, 조드푸르, 자이푸르</small>
+<small><b>추천 시기 10월–3월<i></i></b> <b>6곳<i></i></b> <b>1,733km<i></i></b> <b>운전 약 27시간</b></small></li>
+</ul>
+<h4>인도네시아</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=id_java">자바·발리·롬복</a> <span>약 4일</span>
+<small>욕야카르타, 브로모 화산, 발리, 롬복</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>4곳<i></i></b> <b>763km<i></i></b> <b>운전 약 7시간<i></i></b> <b>페리 2회</b></small></li>
+</ul>
+<h4>캄보디아</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=kh_south">캄보디아: 앙코르에서 캄폿까지</a> <span>약 2일</span>
+<small>시엠립・앙코르와트, 프놈펜, 캄폿</small>
+<small><b>추천 시기 11월–2월<i></i></b> <b>3곳<i></i></b> <b>467km<i></i></b> <b>운전 약 9시간</b></small></li>
+</ul>
+<h3 id="mea">중동·아프리카</h3>
+<h4>여러 나라</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=af_south">남부 아프리카 드라이브</a> <span>약 18일</span>
+<small>크루거 국립공원, 소서스블레이, 에토샤 국립공원, 오카방고 삼각주</small>
+<small><b>추천 시기 10월<i></i></b> <b>16곳<i></i></b> <b>8,409km<i></i></b> <b>운전 약 101시간</b></small></li>
+</ul>
+<h4>남아프리카</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=za_garden">남아공 가든 루트</a> <span>약 3일</span>
+<small>케이프타운, 스텔렌보스, 가든 루트, 아도 코끼리 국립공원</small>
+<small><b>추천 시기 10월–3월<i></i></b> <b>4곳<i></i></b> <b>872km<i></i></b> <b>운전 약 10시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=za_kruger">크루거와 드라켄즈버그</a> <span>약 4일</span>
+<small>요하네스버그, 크루거 국립공원, 블라이드 리버 캐니언, 드라켄즈버그 산맥</small>
+<small><b>추천 시기 5월–8월<i></i></b> <b>4곳<i></i></b> <b>1,719km<i></i></b> <b>운전 약 21시간</b></small></li>
+</ul>
+<h4>나미비아</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=na_loop">나미비아 일주</a> <span>약 4일</span>
+<small>빈트후크, 소서스블레이, 스와코프문트, 에토샤 국립공원</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>4곳<i></i></b> <b>1,625km<i></i></b> <b>운전 약 20시간</b></small></li>
+</ul>
+<h4>모로코</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=ma_loop">모로코 일주</a> <span>약 6일</span>
+<small>마라케시・사하라, 에사우이라, 셰프샤우엔, 페스, 메르주가, 에잇벤하두</small>
+<small><b>추천 시기 4월, 10월<i></i></b> <b>6곳<i></i></b> <b>2,126km<i></i></b> <b>운전 약 33시간</b></small></li>
+</ul>
+<h4>요르단</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=jo_south">요르단: 사해에서 페트라까지</a> <span>약 3일</span>
+<small>암만, 느보산, 페트라・와디럼</small>
+<small><b>추천 시기 3월–5월, 9월–11월<i></i></b> <b>3곳<i></i></b> <b>499km<i></i></b> <b>운전 약 7시간</b></small></li>
+</ul>
+<h4>이집트</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=eg_nile">이집트: 카이로에서 아스완까지</a> <span>약 2일</span>
+<small>카이로・피라미드, 룩소르, 아스완</small>
+<small><b>추천 시기 11월–3월<i></i></b> <b>3곳<i></i></b> <b>851km<i></i></b> <b>운전 약 10시간</b></small></li>
+</ul>
+<h4>탄자니아</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=tz_north">탄자니아 북부 사파리</a> <span>약 3일</span>
+<small>아루샤, 타랑기레 국립공원, 세렝게티</small>
+<small><b>추천 시기 1월–2월, 6월–9월<i></i></b> <b>3곳<i></i></b> <b>705km<i></i></b> <b>운전 약 14시간</b></small></li>
+</ul>
+<h3 id="sa">남미</h3>
+<h4>여러 나라</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=sa_south">파타고니아: 호수 지방에서 토레스 델 파이네까지</a> <span>약 6일</span>
+<small>푸에르토바라스, 바릴로체, 코이아이케, 엘 칼라파테, 토레스 델 파이네</small>
+<small><b>추천 시기 11월–3월<i></i></b> <b>5곳<i></i></b> <b>2,250km<i></i></b> <b>운전 약 32시간</b></small></li>
+</ul>
+<h4>칠레</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=cl_austral">칠레 호수 지방과 카레테라 아우스트랄</a> <span>약 3일</span>
+<small>푸콘, 푸에르토바라스, 코이아이케</small>
+<small><b>추천 시기 12월–3월<i></i></b> <b>3곳<i></i></b> <b>1,392km<i></i></b> <b>운전 약 19시간</b></small></li>
+<li><a href="/#go?lang=ko&amp;tour=cl_elqui">발파라이소와 엘키 계곡</a> <span>약 3일</span>
+<small>산티아고, 발파라이소, 엘키 계곡</small>
+<small><b>추천 시기 3월–5월, 9월–11월<i></i></b> <b>3곳<i></i></b> <b>1,167km<i></i></b> <b>운전 약 13시간</b></small></li>
+</ul>
+<h4>브라질</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=br_gold">리우·파라치·오루프레투</a> <span>약 4일</span>
+<small>리우데자네이루, 파라치, 오루프레투</small>
+<small><b>추천 시기 5월–9월<i></i></b> <b>3곳<i></i></b> <b>1,176km<i></i></b> <b>운전 약 20시간</b></small></li>
+</ul>
+<h4>아르헨티나</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=ar_ruta40">아르헨티나 40번 국도</a> <span>약 9일</span>
+<small>우마우아카 협곡, 살타, 멘도사, 바릴로체, 엘 칼라파테</small>
+<small><b>추천 시기 4월, 10월–11월<i></i></b> <b>5곳<i></i></b> <b>4,197km<i></i></b> <b>운전 약 52시간</b></small></li>
+</ul>
+<h4>에콰도르</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=ec_andes">에콰도르 화산 길</a> <span>약 3일</span>
+<small>키토, 코토팍시 국립공원, 바뇨스, 쿠엥카</small>
+<small><b>추천 시기 6월–9월<i></i></b> <b>4곳<i></i></b> <b>541km<i></i></b> <b>운전 약 10시간</b></small></li>
+</ul>
+<h4>콜롬비아</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=co_coffee">콜롬비아 커피 지대</a> <span>약 2일</span>
+<small>보고타, 살렌토와 코코라 계곡, 메데인</small>
+<small><b>추천 시기 7월–8월, 12월–3월<i></i></b> <b>3곳<i></i></b> <b>570km<i></i></b> <b>운전 약 10시간</b></small></li>
+</ul>
+<h4>페루</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ko&amp;tour=pe_south">페루 남부: 리마에서 쿠스코까지</a> <span>약 7일</span>
+<small>리마, 파라카스와 와카치나, 나스카 라인, 아레키파, 콜카 협곡, 푸노와 티티카카 호, 성스러운 계곡, 쿠스코・마추픽추</small>
+<small><b>추천 시기 5월–10월<i></i></b> <b>8곳<i></i></b> <b>1,986km<i></i></b> <b>운전 약 31시간</b></small></li>
+</ul>
+</main>
+<footer>
+<p><a href="/#go?lang=ko">계획 시작하기</a></p>
+<nav class="langs" aria-label="다른 언어"><a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/en" hreflang="en" lang="en">English</a> <a href="/ja" hreflang="ja" lang="ja">日本語</a> <a href="/fr" hreflang="fr" lang="fr">Français</a> <a href="/es" hreflang="es" lang="es">Español</a> <a href="/pt" hreflang="pt" lang="pt">Português</a> <a href="/ar" hreflang="ar" lang="ar">العربية</a></nav>
+</footer>
+</body>
+</html>

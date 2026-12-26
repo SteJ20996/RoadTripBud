@@ -1,21 +1,33 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RoadTrip Butler 全球自駕規劃</title>
-<meta name="description" content="免費的全球自駕規劃地圖：自動排每日行程與開車時間，標出城市安全分區、國家公園入口與觀景點、露營車營地和野生動物注意事項。支援九種語言。">
+<title>RoadTrip Butler: Free Road Trip Planner and Map</title>
+<meta name="description" content="Free road trip planner: choose a start, an end, and the number of days to get each day’s route, driving time, and overnight stop. 168 suggested trips worldwide, RV campgrounds, park entrances, and city safety zones.">
 <link rel="canonical" href="https://roadtripbutler.com/">
+<link rel="alternate" hreflang="zh-Hant" href="https://roadtripbutler.com/zh-hant">
+<link rel="alternate" hreflang="zh-Hans" href="https://roadtripbutler.com/zh-hans">
+<link rel="alternate" hreflang="en" href="https://roadtripbutler.com/en">
+<link rel="alternate" hreflang="ko" href="https://roadtripbutler.com/ko">
+<link rel="alternate" hreflang="ja" href="https://roadtripbutler.com/ja">
+<link rel="alternate" hreflang="fr" href="https://roadtripbutler.com/fr">
+<link rel="alternate" hreflang="es" href="https://roadtripbutler.com/es">
+<link rel="alternate" hreflang="pt" href="https://roadtripbutler.com/pt">
+<link rel="alternate" hreflang="ar" href="https://roadtripbutler.com/ar">
+<link rel="alternate" hreflang="x-default" href="https://roadtripbutler.com/">
+<link rel="icon" type="image/png" sizes="192x192" href="https://roadtripbutler.com/favicon.png">
+<link rel="apple-touch-icon" href="https://roadtripbutler.com/favicon.png">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://roadtripbutler.com/">
 <meta property="og:site_name" content="RoadTrip Butler">
-<meta property="og:title" content="RoadTrip Butler 全球自駕規劃">
-<meta property="og:description" content="排好每天的行程，也看清楚哪裡能安心過夜、哪裡能停露營車。免費使用。">
-<meta property="og:image" content="https://roadtripbutler.com/share.png">
+<meta property="og:url" content="https://roadtripbutler.com/">
+<meta property="og:title" content="RoadTrip Butler: Free Road Trip Planner and Map">
+<meta property="og:description" content="Free road trip planner: choose a start, an end, and the number of days to get each day’s route, driving time, and overnight stop. 168 suggested trips worldwide, RV campgrounds, park entrances, and city safety zones.">
+<meta property="og:image" content="https://roadtripbutler.com/share/en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173f8a'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5' fill='none' stroke='white' stroke-width='1.5'/%3E%3Cpath d='M12 25 15 7h2l3 18' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M16 11v3m0 3v3' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"RoadTrip Butler","url":"https://roadtripbutler.com/"}</script>
 <style>
 /* required styles */
 
@@ -708,6 +720,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 *, ::before, ::after { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
+/* While the app loads: its name on the road sign and what it is. A quick connection never sees it. */
+#intro { position: fixed; inset: 0; z-index: 2000; display: grid; place-content: safe center; justify-items: center; gap: 14px; padding: 24px; overflow: auto; background: var(--bg); text-align: center; animation: intro .3s .5s backwards; }
+#intro h1 { margin: 0; padding: 12px 26px; border: 2px solid #fff; border-radius: 12px; outline: 4px solid var(--sign); background: var(--sign); color: #fff; font-size: 24px; }
+#intro > i { width: 150px; height: 4px; border-radius: 2px; overflow: hidden; background: var(--line); }
+#intro > i::before { content: ""; display: block; width: 40%; height: 100%; border-radius: inherit; background: var(--act); animation: go 1.3s infinite alternate ease-in-out; }
+#intro p { margin: 0; max-width: 52ch; color: var(--muted); }
+#intro a { display: block; margin-bottom: 4px; color: var(--ink); font-weight: 700; }
+@keyframes intro { from { opacity: 0; } }
+@keyframes go { to { transform: translateX(150%); } }
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 15px/1.5 Overpass, var(--cjk); overflow: hidden; -webkit-text-size-adjust: 100%; }
 h1, h2, h3, p, dl, dd, ul, ol { margin: 0; padding: 0; }
@@ -1425,6 +1446,32 @@ dl.ride .link { padding: 0; min-height: 0; text-align: start; }
 </style>
 </head>
 <body>
+<div id="intro"><h1>RoadTrip Butler</h1><i></i><p lang="zh-Hant" data-lang="zh-TW"><a href="https://roadtripbutler.com/zh-hant">免費的全球自駕行程規劃</a> 免費規劃自駕行程：選起點、終點和天數，就排出每天的路線、開車時間和過夜地點。附 168 條全球推薦路線、國家公園入口、露營車營地和城市治安分區，不用註冊。</p><p lang="zh-Hans" data-lang="zh-CN"><a href="https://roadtripbutler.com/zh-hans">免费的全球自驾游路线规划</a> 免费规划自驾游：选好起点、终点和天数，就排出每天的路线、开车时间和过夜地点。附 168 条全球推荐自驾路线、国家公园入口、房车营地和城市治安分区，不用注册。</p><p lang="en" data-lang="en"><a href="https://roadtripbutler.com/en">Free road trip planner for the whole world</a> Free road trip planner: choose a start, an end, and the number of days to get each day’s route, driving time, and overnight stop. 168 suggested trips worldwide, RV campgrounds, park entrances, and city safety zones.</p><p lang="ko" data-lang="ko"><a href="https://roadtripbutler.com/ko">전 세계 자동차 여행 코스를 무료로 계획하세요</a> 무료 자동차 여행 플래너입니다. 출발지, 도착지, 일수를 고르면 날마다의 경로, 운전 시간, 묵을 곳이 나옵니다. 전 세계 추천 드라이브 코스 168개, 국립공원 입구, 캠핑카 캠핑장, 도시 안전 구역도 볼 수 있습니다.</p><p lang="ja" data-lang="ja"><a href="https://roadtripbutler.com/ja">世界中のドライブ旅行を無料で計画</a> 無料のドライブ旅行プランナー。出発地・到着地・日数を選ぶと、毎日のルート、運転時間、泊まる場所が出ます。世界のおすすめドライブコース 168 本、国立公園の入口、キャンピングカー向けキャンプ場、都市の安全ゾーンも。登録不要。</p><p lang="fr" data-lang="fr-FR"><a href="https://roadtripbutler.com/fr">Préparez votre road trip gratuitement, partout dans le monde</a> Planificateur de road trip gratuit : choisissez un départ, une arrivée et une durée pour obtenir l’itinéraire, le temps de route et l’étape de chaque nuit. 168 itinéraires conseillés dans le monde, campings pour camping-car, entrées des parcs et zones de sécurité des villes.</p><p lang="es" data-lang="es-MX"><a href="https://roadtripbutler.com/es">Planea gratis tu viaje por carretera en todo el mundo</a> Planea gratis un viaje por carretera: elige el inicio, el final y los días, y obtén la ruta, las horas de manejo y dónde dormir cada noche. 168 rutas sugeridas en todo el mundo, campamentos para RV, entradas de parques y zonas de seguridad.</p><p lang="pt" data-lang="pt-BR"><a href="https://roadtripbutler.com/pt">Planeje de graça sua viagem de carro pelo mundo</a> Planeje de graça uma viagem de carro: escolha a partida, a chegada e os dias para ter o roteiro, o tempo ao volante e onde dormir cada noite. 168 roteiros sugeridos no mundo todo, campings para motorhome, entradas de parques e zonas de segurança.</p><p lang="ar" data-lang="ar" dir="rtl"><a href="https://roadtripbutler.com/ar">خطّط رحلتك بالسيارة حول العالم مجانًا</a> خطّط رحلتك بالسيارة مجانًا: اختر البداية والنهاية وعدد الأيام لتحصل على مسار كل يوم ومدة القيادة ومكان المبيت. مسارات مقترحة حول العالم: 168، مع مخيمات لعربات التخييم ومداخل المتنزهات ومناطق الأمان في المدن.</p></div>
+<script>
+// Runs before the app, which is large: settles the language and says what is on its way. The first that applies is the language a page of the
+// site leads here with (#go?lang=ja), the one used last time, or the browser's when it is one of the nine; English when it is
+// another one, and Simplified Chinese when the browser does not say (some in-app browsers name none, or only 'und' or 'C').
+(() => {
+  const root = document.documentElement, lines = [...document.querySelectorAll('#intro p')], ids = lines.map(p => p.dataset.lang);
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem('sjrt01_state')).lang; } catch { /* a first visit */ }
+  const browser = () => {
+    const said = [...(navigator.languages || []), navigator.language].filter(l => /^(?!und|mul|zxx|mis)[a-z]{2,3}([-_]|$)/i.test(l || ''));
+    if (!said.length) return 'zh-CN';
+    for (const l of said) {
+      if (/^zh/i.test(l)) return /hant|-(tw|hk|mo)\b/i.test(l) ? 'zh-TW' : 'zh-CN';
+      const id = ids.find(x => x.slice(0, 2) === l.slice(0, 2).toLowerCase());
+      if (id) return id;
+    }
+    return 'en';
+  };
+  const lang = [/^#go\?(?:.*&)?lang=([\w-]+)/.exec(location.hash)?.[1], saved].find(l => ids.includes(l)) || browser();
+  root.dataset.lang = lang;
+  for (const p of lines) { p.hidden = p.dataset.lang !== lang; if (!p.hidden) root.lang = p.lang; }
+  root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+})();
+
+</script>
 <div id="app">
 
   <aside id="panel" aria-label="Trip planner">
@@ -4284,18 +4331,8 @@ function voyageOf(v = state.voyage) {
   return x ? { port: v.port, to: x.to || '', nights: v.nights, at: x.at } : null;
 }
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-// A first visit starts in the browser's language when it is one of the nine, in English when it is another one,
-// and in Simplified Chinese when the browser does not say (some in-app browsers name none, or only 'und' or 'C').
-function browserLang() {
-  const said = [...(navigator.languages || []), navigator.language].filter(l => /^(?!und|mul|zxx|mis)[a-z]{2,3}([-_]|$)/i.test(l || ''));
-  if (!said.length) return 'zh-CN';
-  for (const l of said) {
-    if (/^zh/i.test(l)) return /hant|-(tw|hk|mo)\b/i.test(l) ? 'zh-TW' : 'zh-CN';
-    const id = Object.keys(LANG_COL).find(x => x.slice(0, 2) === l.slice(0, 2).toLowerCase());
-    if (id) return id;
-  }
-  return 'en';
-}
+// The language settled by intro.js: the one asked for, used last time, or the browser's.
+const startLang = document.documentElement.dataset.lang;
 // What prices can be converted to. The first ones are the likeliest here; the rest follow by code.
 const CURRENCIES = ['TWD', 'CNY', 'HKD', 'MOP', 'USD', 'JPY', 'KRW', 'EUR', 'GBP', 'CAD', 'AUD', 'NZD', 'SGD', 'MYR',
   'AED', 'ARS', 'BRL', 'CHF', 'CLP', 'COP', 'CZK', 'DKK', 'EGP', 'HUF', 'IDR', 'ILS', 'INR', 'ISK', 'JOD', 'KZT', 'MAD', 'MXN', 'NOK', 'PEN', 'PHP', 'PLN', 'QAR', 'RON', 'RUB', 'SAR', 'SEK', 'THB', 'TRY', 'UAH', 'VND', 'ZAR'];
@@ -4303,7 +4340,7 @@ const state = { ...DEFAULTS, engine: 'leaflet', tab: 'trip', type: 'all', preset
 try {
   const saved = JSON.parse(store.get(STORE) || '{}');
   for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === typeof DEFAULTS[k] && Array.isArray(saved[k]) === Array.isArray(DEFAULTS[k])) state[k] = saved[k];
-  if (!store.get(STORE)) Object.assign(state, { lang: browserLang(), group: homeGroup() });
+  if (!store.get(STORE)) Object.assign(state, { group: homeGroup() });
   else if (saved.started === undefined) state.started = true; // visitors from before the questions existed
   // Until now everyone began with an example from Los Angeles. Whoever never changed it did not choose it.
   const example = ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'];
@@ -4316,7 +4353,7 @@ if (state.currency && !CURRENCIES.includes(state.currency)) state.currency = '';
 state.costs = cleanCosts(state.costs);
 if (!['km', 'mi'].includes(state.distUnit)) state.distUnit = '';
 if (!['kml', 'l100', 'mpg'].includes(state.useUnit)) state.useUnit = '';
-if (!LANG_COL.hasOwnProperty(state.lang)) state.lang = browserLang();
+state.lang = startLang;
 state.selected = state.selected.filter(id => POIS[id]);
 if (!POIS[state.end] || state.end === state.origin) state.end = '';
 if (!core.tour(state.tour)) state.tour = '';
@@ -4420,6 +4457,7 @@ function applyLanguage() {
   document.documentElement.lang = { 'zh-TW': 'zh-Hant', 'zh-CN': 'zh-Hans' }[state.lang] || state.lang;
   document.documentElement.dir = rtl() ? 'rtl' : 'ltr';
   document.title = `RoadTrip Butler ${t('appName')}`;
+  document.querySelector('meta[name=description]').content = t('helloLead');
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   const n = STOPS.length;
   document.querySelectorAll('[data-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.aria, { n })));
@@ -6087,6 +6125,22 @@ function openShared() {
   return true;
 }
 
+// A page of the site in one language leads here, with a suggested route or without: #go?lang=ja&tour=jp_hokkaido
+function openFromPage() {
+  if (!location.hash.startsWith('#go?')) return false;
+  const q = new URLSearchParams(location.hash.slice(4)), lang = q.get('lang'), tour = core.tour(q.get('tour'));
+  history.replaceState(null, '', location.pathname + location.search);
+  if (LANG_COL.hasOwnProperty(lang) && lang !== state.lang) { $('langSelect').value = lang; $('langSelect').dispatchEvent(new Event('change')); }
+  if (!tour) return false;
+  state.started = true;
+  document.querySelectorAll('dialog[open]').forEach(x => x.close());
+  openPlan({ origin: tour.origin });
+  chooseTour(tour.id);
+  applyPlan();
+  if (isPhone()) openSheet(false); // the map is what the page promised
+  return true;
+}
+
 function tripText(full = true) {
   const out = [], put = (...lines) => out.push(...lines.filter(x => x || x === '')), zh = /^(zh|ja)/.test(state.lang), told = new Set();
   const pair = (k, v) => v ? `${k}${zh ? '：' : ': '}${v}` : '', and = (...x) => x.filter(Boolean).join(zh ? '，' : listSep());
@@ -7524,7 +7578,7 @@ on('exportCopy', 'click', copyExport);
 on('exportSave', 'click', saveExport);
 on('exportShare', 'click', () => navigator.share({ title: `RoadTrip Butler | ${routeTitle(thisRoute())}`, text: $('exportText').value }).catch(() => {})); // closing the share sheet is no error
 on('exportDialog', 'click', e => { if (e.target === e.currentTarget || e.target.closest('[data-close]')) $('exportDialog').close(); });
-addEventListener('hashchange', openShared);
+addEventListener('hashchange', () => { openShared() || openFromPage(); });
 on('startDate', 'change', e => { state.startDate = e.target.value >= today() ? e.target.value : ''; tripChanged(); });
 document.querySelector('.tabs').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]');
@@ -7756,8 +7810,11 @@ applyLanguage();
 showTab('trip');
 leafletEngine.show(true);
 leafletEngine.setBase();
-tripChanged({ fit: true });
-if (!openShared()) {
+tripChanged();
+$('intro').remove();
+// Only one view at the start: Leaflet begins to zoom a moment later, and would leave a route opened by a link for the view before it.
+if (!openShared() && !openFromPage()) {
+  fitRoute();
   if (!state.hello) openHello();
   else if (!state.started) openPlan({ first: true });
 }

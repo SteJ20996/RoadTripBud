@@ -1349,6 +1349,64 @@ test('browser', opts, async s => {
       assert.equal(await p.locator('#layersBtn').isVisible(), false);
       assert.match(await p.innerText('#overviewBtn'), /路線全覽/, 'in words where there is room');
     }),
+    s.test('a language page opens its route on the map in its own language', async t => {
+      const p = await open(t, { phone: true, state: { lang: 'en' }, hash: '#go?lang=ja&tour=jp_hokkaido' });
+      assert.equal(await p.evaluate(() => document.documentElement.lang), 'ja');
+      assert.match(await p.title(), /^RoadTrip Butler 世界/);
+      assert.equal(new URL(p.url()).hash, '');
+      const row = readFileSync(new URL('../ja.html', import.meta.url), 'utf8').split('tour=jp_hokkaido">')[1].split('</li>')[0];
+      const days = +row.match(/約 (\d+) 日/)[1];
+      assert.ok(Math.abs(await text(p, '#figDays') - days) <= 1, `${await text(p, '#figDays')} and ${days} on the page`); // it counts on a day in season
+      assert.equal(await text(p, '#figStops'), row.match(/(\d+) か所/)[1]);
+      await p.waitForTimeout(500);
+      const off = await p.$$eval('#leafletMap .pin', all => all.map(e => e.getBoundingClientRect()).filter(r => r.left < 0 || r.right > innerWidth || r.top < 0 || r.bottom > document.getElementById('panel').getBoundingClientRect().top).length);
+      assert.equal(off, 0, 'the whole route is in view');
+      assert.equal(await p.locator('#panel').evaluate(e => e.classList.contains('open')), false);
+      await p.waitForFunction(() => JSON.parse(localStorage.sjrt01_state).trips.some(x => x.origin === 'la')); // the route from before is among the recent ones
+      const q = await open(t, { state: null, hash: '#go?lang=ar' }); // no route: a first visit as always, in the language of the page
+      assert.equal(await q.evaluate(() => document.documentElement.dir), 'rtl');
+      assert.ok(await q.locator('#helloDialog').isVisible());
+      const bad = await open(t, { state: {}, hash: '#go?lang=xx&tour=constructor' });
+      assert.equal(await text(bad, '#originName'), '洛杉磯');
+      const shared = await open(t, { state: { selected: ['la'] }, hash: '#trip?o=sapporo&s=sapporo.hakodate' });
+      await shared.waitForTimeout(500);
+      assert.ok((await shared.$$eval('#leafletMap .pin', all => all.map(e => e.getBoundingClientRect()).filter(r => r.left > 400 && r.right < innerWidth && r.top > 0 && r.bottom < innerHeight).length)) >= 2, 'a shared route too');
+    }),
+    s.test('the language pages fit a phone, and show what the list of suggested routes shows', async t => {
+      const ctx = await browser.newContext({ viewport: { width: 360, height: 700 } }), page = await ctx.newPage();
+      t.after(() => ctx.close());
+      await ctx.route(/^https?:/, r => { const f = new URL(r.request().url()).pathname.slice(1); return /^[a-z-]+$/.test(f) ? r.fulfill({ contentType: 'text/html; charset=utf-8', body: readFileSync(new URL(`../${f}.html`, import.meta.url)) }) : r.fulfill({ contentType: 'image/png', body: PNG }); });
+      for (const path of ['zh-hant', 'zh-hans', 'en', 'ko', 'ja', 'fr', 'es', 'pt', 'ar']) {
+        await page.goto(PAGE + path);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 360, path);
+        const [l, r] = await page.evaluate(() => { const b = document.querySelector('.sign').getBoundingClientRect(); return [b.left, innerWidth - b.right]; });
+        assert.equal(l, r, path);
+        assert.equal(await page.locator('.go').getAttribute('href').then(h => h.startsWith('/#go?lang=')), true);
+        assert.equal(await page.locator('.langs a').count(), 8);
+      }
+      const p = await open(t, { state: { lang: 'fr-FR' } });
+      await p.locator('#tripTools .wide').first().click();
+      await p.click('[data-field=planTour]');
+      await p.click('#originRegions [data-region=EU]');
+      const rows = await p.$$eval('#originBody [data-tour]', all => all.map(e => [e.dataset.tour, e.querySelector('b').textContent, ...[...e.querySelectorAll('small')].at(-1).innerText.match(/[\d\s\u202f]+km|\d+ lieux/g) || []]));
+      assert.ok(rows.length > 30, `${rows.length}`);
+      const fr = readFileSync(new URL('../fr.html', import.meta.url), 'utf8').replace(/&amp;/g, '&');
+      for (const [id, name, ...facts] of rows) {
+        const row = fr.split(`tour=${id}">`)[1].split('</li>')[0];
+        assert.ok(row.startsWith(name), `${id}: ${name}`);
+        for (const f of facts) assert.ok(row.replace(/\s/g, ' ').includes(f.trim().replace(/\s/g, ' ')), `${id}: ${f}`);
+      }
+    }),
+    s.test('while the app loads its name and purpose stand on the page, in the visitor\u2019s language, and in all without scripts', async t => {
+      const ctx = await browser.newContext({ locale: 'ko-KR' }), page = await ctx.newPage(), bare = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+      t.after(async () => { await ctx.close(); await bare.context().close(); });
+      const early = HTML.slice(0, HTML.indexOf('<div id="app">')); // as far as a slow connection has come
+      for (const x of [page, bare]) { await x.route(/^https?:/, r => r.request().url() === PAGE ? r.fulfill({ contentType: 'text/html; charset=utf-8', body: early }) : r.abort()); await x.goto(PAGE); }
+      assert.deepEqual(await page.$$eval('#intro p', all => all.filter(e => e.offsetHeight).map(e => e.lang)), ['ko']);
+      assert.equal(await page.getAttribute('html', 'lang'), 'ko');
+      assert.equal(await bare.locator('#intro p:visible').count(), 9);
+      assert.equal(await bare.locator('#intro a').count(), 9);
+    }),
     s.test('Google: China shifts on road maps only, Korea never, routes fade', async t => {
       const p = await open(t, { google: true });
       await useGoogle(p);

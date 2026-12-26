@@ -95,7 +95,10 @@ npm run test:e2e
 | `src/app.js` | 介面與兩個地圖引擎 |
 | `vendor/overpass/` | 內嵌的英數字型。上下比例用 `tools/font_metrics.py` 調過，字才會落在按鈕正中間；換新版字型後要重跑一次 |
 | `build.mjs` | 合併成單一 HTML |
-| `wrangler.jsonc`、`.assetsignore` | Cloudflare 的發布設定：網域，以及只公開 `index.html` 和 `share.png` |
+| `src/intro.js` | 程式載入前先執行：決定語言，顯示網站名稱和一句說明 |
+| `tools/pages.mjs` | 九種語言的搜尋頁、`sitemap.xml` 和 `robots.txt`，由 `build.mjs` 一起產生 |
+| `tools/share.mjs` | 網站圖示 `favicon.png` 和 `share/` 裡九張分享圖片；介面改樣子以後重跑（需要 Playwright） |
+| `wrangler.jsonc`、`.assetsignore` | Cloudflare 的發布設定：網域，以及只公開 `index.html`、九個語言頁、`sitemap.xml`、`robots.txt`、圖示和分享圖片 |
 
 ## 不能改壞的規則
 
@@ -133,6 +136,32 @@ npm run test:e2e
 - **約一半的站名沒有得比**，因為 Wikidata 沒有那個語言的名稱，或對不到條目。葡萄牙文沒有通行譯名的保留當地寫法。
 - **還沒有母語人士看過。** 介面文字和名稱都是；語氣、性別變化和各國用語的差別最可能有問題。阿拉伯文用現代標準語，月份用埃及和海灣的叫法（يناير），不是黎凡特和伊拉克的叫法。
 - **仍然不是全部翻譯**：站點、景點和須知的說明只有中文，景點名稱在這兩種語言裡顯示當地或英文寫法，推薦路線的說明顯示英文。
+
+## 讓 Google 找得到
+
+地圖只有一個網址，搜尋引擎卻要每種語言一個。所以 `node build.mjs` 會另外產生九個小頁面：
+
+| 語言 | 網址 | 語言 | 網址 | 語言 | 網址 |
+|---|---|---|---|---|---|
+| 繁體中文 | `/zh-hant` | 韓文 | `/ko` | 西班牙文 | `/es` |
+| 簡體中文 | `/zh-hans` | 日文 | `/ja` | 葡萄牙文 | `/pt` |
+| 英文 | `/en` | 法文 | `/fr` | 阿拉伯文 | `/ar` |
+
+- **每頁有自己的標題、說明和分享圖片**，只有「RoadTrip Butler」不變。簡體中文另外寫，因為搜尋用詞不同（自駕行程、自驾游）。
+- **每頁列出全部 168 條推薦路線**：名稱、天數、站名、適合月份、里程和開車時數。點一條，就用那個語言在地圖上打開（`/#go?lang=ja&tour=jp_hokkaido`）。數字由同一個規劃器算，日期固定在當季中間，所以和當天在地圖上看到的可能差一天。
+- **九頁和首頁互相指向**（`hreflang`），首頁給九種以外的語言看，標題用英文，和「瀏覽器是其他語言時顯示英文」一致。
+- **首頁在程式載入前先顯示名稱和一句說明。** 網路快的人看不到，慢的人不會對著空白等。
+
+**為什麼不能只看瀏覽器語言換標題。** Google 的爬蟲[送出要求時不帶瀏覽器語言](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)，同一個網址只會記下一種標題；官方建議的作法就是[分開網址，再用 `hreflang` 標明](https://developers.google.com/search/docs/specialty/international/localized-versions)。它也[不建議依猜測的語言自動轉址](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)，所以語言頁不會自動跳轉。
+
+**為什麼不能只靠首頁。** Googlebot 目前[每個網址最多讀 2 MB，之後的內容當作不存在](https://developers.google.com/search/blog/2026/03/crawler-blog-post)。地圖的程式超過 10 MB，讀到一半就斷了，所以 Google 看不到裡面任何一個站名。這是從文件推論的，沒有在 Search Console 看過實際的抓取結果；那篇文章也沒說 2 MB 算的是壓縮前還是壓縮後（壓縮後約 4.6 MB，兩種算法都超過）。
+
+**做不到和不知道的：**
+
+- **不能保證排名。** Google 自己也說[沒有自動排到第一的秘訣，也不保證收錄](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)，改動要幾小時到幾個月才看得到。搜「RoadTrip Butler」應該找得到，搜「road trip planner」這種大家都在搶的詞，新網站短期內很難排在前面。
+- **標題和說明可能被改寫。** Google [會參考好幾個來源決定標題](https://developers.google.com/search/docs/appearance/title-link)，說明常常改用頁面裡的文字。
+- **用詞沒有搜尋量的資料佐證**，是照各語言常見說法寫的。上線幾週後，Search Console 會列出大家實際用什麼詞找到這裡，再照著改。
+- **沒有替每個城市各做一頁。** 大量內容相近、只為了接搜尋的頁面，Google [當成垃圾內容處理](https://developers.google.com/search/docs/essentials/spam-policies)。
 
 ## 分層顯示
 

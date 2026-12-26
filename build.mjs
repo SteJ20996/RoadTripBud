@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { addStops, addAreas, addCampuses, addNames, addPorts, addRoads, addSights, markMedia, movePins } from './tools/add_stops.mjs';
 import { readTickets } from './tools/costs.mjs';
+import { headOf, introOf, makePages, SITE_NAME } from './tools/pages.mjs';
 import { setSightZooms, setZooms } from './tools/zoom_from.mjs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const b64 = p => readFileSync(new URL(p, import.meta.url)).toString('base64');
@@ -174,8 +175,25 @@ const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
 const script = code => `<script>\n${code.replace(/<\/script/gi, '<\\/script')}\n</script>`;
 const app = `(() => {\n'use strict';\nconst DATA = ${json(data)};\nconst EXTRA_NAMES = ${json(names)};\nconst STATES = ${json(states)};\nconst T2S = ${read('data/t2s_chars.json').trim()};\n${read('src/core.js')}\n${read('src/i18n.js')}\n${read('src/app.js')}\n})();`;
 
+const routes = Object.keys(trips).length;
 const html = read('src/index.html')
+  .replace('<!-- build:head -->', () => `${headOf({ lang: 'en', tag: 'en', title: 'RoadTrip Butler: Free Road Trip Planner and Map' }, routes)}\n${SITE_NAME}`)
+  .replace('<!-- build:intro -->', () => `${introOf(routes)}\n${script(read('src/intro.js'))}`)
   .replace('<!-- build:styles -->', () => `<style>\n${leafletCss}\n${fonts}\n${read('src/style.css')}</style>`)
   .replace('<!-- build:scripts -->', () => `${script(read('vendor/leaflet/leaflet.js').replace(/\/\/# sourceMappingURL.*/, ''))}\n${script(app)}`);
 writeFileSync(new URL('index.html', import.meta.url), html); // the site root is the app itself
 console.log(`index.html  ${(html.length / 1024).toFixed(0)} KB`);
+
+// The pages for search engines, one per language, from the same data.
+const createCore = new Function(read('src/core.js') + ';return createCore')(), core = createCore(data);
+const NAME = /^(.*[\u2e80-\u9fff\uff00-\uffef])\s*([^\u2e80-\u9fff\uff00-\uffef]+)$/; // as src/app.js takes a stop's two names apart
+for (const p of Object.values(data.POIS)) {
+  const m = p.name.replace(' (一號公路)', '').match(NAME);
+  p.zh = m ? m[1] : p.name;
+  p.latinName = p.latin || (m ? m[2] : p.name);
+}
+const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LANG_COL }')();
+for (const [file, body] of Object.entries(makePages({ core, POIS: data.POIS, names, text, t2s: JSON.parse(read('data/t2s_chars.json')) }))) {
+  writeFileSync(new URL(file, import.meta.url), body);
+  console.log(`${file}  ${(Buffer.byteLength(body) / 1024).toFixed(0)} KB`);
+}

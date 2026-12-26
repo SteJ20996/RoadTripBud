@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoadTrip Butler: مخطّط مجاني للرحلات بالسيارة يومًا بيوم</title>
+<meta name="description" content="خطّط رحلتك بالسيارة مجانًا: اختر البداية والنهاية وعدد الأيام لتحصل على مسار كل يوم ومدة القيادة ومكان المبيت. مسارات مقترحة حول العالم: 168، مع مخيمات لعربات التخييم ومداخل المتنزهات ومناطق الأمان في المدن.">
+<link rel="canonical" href="https://roadtripbutler.com/ar">
+<link rel="alternate" hreflang="zh-Hant" href="https://roadtripbutler.com/zh-hant">
+<link rel="alternate" hreflang="zh-Hans" href="https://roadtripbutler.com/zh-hans">
+<link rel="alternate" hreflang="en" href="https://roadtripbutler.com/en">
+<link rel="alternate" hreflang="ko" href="https://roadtripbutler.com/ko">
+<link rel="alternate" hreflang="ja" href="https://roadtripbutler.com/ja">
+<link rel="alternate" hreflang="fr" href="https://roadtripbutler.com/fr">
+<link rel="alternate" hreflang="es" href="https://roadtripbutler.com/es">
+<link rel="alternate" hreflang="pt" href="https://roadtripbutler.com/pt">
+<link rel="alternate" hreflang="ar" href="https://roadtripbutler.com/ar">
+<link rel="alternate" hreflang="x-default" href="https://roadtripbutler.com/">
+<link rel="icon" type="image/png" sizes="192x192" href="https://roadtripbutler.com/favicon.png">
+<link rel="apple-touch-icon" href="https://roadtripbutler.com/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoadTrip Butler">
+<meta property="og:url" content="https://roadtripbutler.com/ar">
+<meta property="og:title" content="RoadTrip Butler: مخطّط مجاني للرحلات بالسيارة يومًا بيوم">
+<meta property="og:description" content="خطّط رحلتك بالسيارة مجانًا: اختر البداية والنهاية وعدد الأيام لتحصل على مسار كل يوم ومدة القيادة ومكان المبيت. مسارات مقترحة حول العالم: 168، مع مخيمات لعربات التخييم ومداخل المتنزهات ومناطق الأمان في المدن.">
+<meta property="og:image" content="https://roadtripbutler.com/share/ar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#fff, #14171c); --sunk: light-dark(#f1f2f4, #1d2127); --ink: light-dark(#15181d, #eceef1); --muted: light-dark(#5a616b, #a3abb6); --line: light-dark(#dcdfe4, #333941); --act: light-dark(#173f8a, #9dbcff); --act-ink: light-dark(#fff, #0e1a33); }
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; -webkit-text-size-adjust: 100%; }
+:root:lang(zh-Hans) body { font-family: system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--act); text-underline-offset: 3px; }
+.sign { margin: 20px 0 28px; padding: 5px; border-radius: 16px; background: #173f8a; color: #fff; }
+.sign > div { padding: 22px 24px 26px; border: 2px solid #fff; border-radius: 11px; }
+.sign b { font-size: 17px; }
+h1 { margin: 6px 0 10px; font-size: clamp(25px, 5vw, 36px); line-height: 1.25; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.sign p { margin: 0 0 18px; max-width: 62ch; color: #dbe5fa; }
+.go { display: inline-block; padding: 11px 24px; border-radius: 10px; background: #fff; color: #173f8a; font-weight: 700; text-decoration: none; }
+img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.what { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 4px 32px; margin: 20px 0 0; }
+.what h2 { margin: 14px 0 2px; font-size: 18px; }
+.what p { margin: 0; }
+h2 { margin: 40px 0 6px; font-size: 25px; line-height: 1.3; }
+h3 { margin: 34px 0 4px; font-size: 20px; }
+h4 { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+nav ul, .routes { margin: 0; padding: 0; list-style: none; }
+.routes li { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.routes a { font-weight: 700; }
+.routes span { color: var(--muted); white-space: nowrap; }
+.routes small { display: block; font-size: 14.5px; }
+.routes small + small { color: var(--muted); }
+.routes small b { font-weight: 400; white-space: nowrap; }
+.routes small + small i { display: inline-block; width: 4px; height: 4px; margin-inline: 8px 4px; border-radius: 50%; background: currentColor; vertical-align: 3px; }
+.langs, .jump { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+footer { margin-top: 44px; padding-block: 22px 40px; border-top: 1px solid var(--line); }
+footer p { margin: 0 0 14px; }
+</style>
+</head>
+<body>
+<header>
+<div class="sign"><div><b>RoadTrip Butler</b>
+<h1>خطّط رحلتك بالسيارة حول العالم مجانًا</h1>
+<p>خريطة مجانية لتخطيط الرحلات بالسيارة حول العالم: تحسب مدة القيادة كل يوم ومكان المبيت كل ليلة. مجاني ومن دون تسجيل. تُحفظ رحلتك في هذا المتصفح فقط؛ وللمتابعة على جهاز آخر افتح الرابط الموجود داخل «تصدير الرحلة نصًا».</p>
+<a class="go" href="/#go?lang=ar">ابدأ التخطيط</a></div></div>
+</header>
+<main>
+<img src="/share/ar.jpg" width="1200" height="630" alt="RoadTrip Butler: مخطّط مجاني للرحلات بالسيارة يومًا بيوم">
+<div class="what">
+<section><h2>خطّط الأيام</h2>
+<p>اختر البداية والنهاية وعدد الأيام لتحصل على مسار كل يوم ومدة القيادة. عُد إلى نقطة البداية أو اختم رحلتك في مكان آخر، وأضف رحلة بحرية إن شئت.</p></section>
+<section><h2>على طريقتك</h2>
+<p>في «تفضيلات متقدمة» حدّد ساعات القيادة، وسيارة مع فنادق أو عربة تخييم مع مخيمات، ومزيدًا من المدن أو من المتنزهات.</p></section>
+<section><h2>اعرف قبل أن تذهب</h2>
+<p>اضغط على نقطة في الخريطة لتقرأ عنها وتضيفها إلى الرحلة. قرّب مدينة أو متنزهًا لترى المعالم ومناطق الأمان ونقاط المشاهدة؛ وبطاقات المتنزهات تضيف المداخل والمخيمات وتحذيرات الحيوانات البرية.</p></section>
+<section><h2>خذها معك</h2>
+<p>صدّر الرحلة نصًا لتقرأها من دون إشارة أو ترسلها أو تلصقها في ذكاء اصطناعي. وهناك أيضًا تقدير للتكلفة وتحويل للعملات.</p></section>
+</div>
+<h2>مسارات مقترحة بالسيارة: 168</h2>
+<p>اختر مسارًا لفتحه على الخريطة، ثم غيّر البداية أو الأيام أو ساعات القيادة. الأيام والمسافات والأوقات تقديرية ولا تشمل حركة المرور الحية.</p>
+<nav class="jump"><a href="#na">أمريكا الشمالية</a> <a href="#eu">أوروبا</a> <a href="#ea">شرق آسيا</a> <a href="#oc">أوقيانوسيا</a> <a href="#sea">جنوب وجنوب شرق آسيا</a> <a href="#mea">الشرق الأوسط وأفريقيا</a> <a href="#sa">أمريكا الجنوبية</a></nav>
+<h3 id="na">أمريكا الشمالية</h3>
+<h4>الولايات المتحدة</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=socal">جنوب كاليفورنيا</a> <span>نحو 5 أيام</span>
+<small>لوس أنجلوس، سانتا باربرا، وادي الموت، جوشوا تري، سان دييغو</small>
+<small><b>أفضل وقت: أكتوبر–أبريل<i></i></b> <b>الأماكن: 5<i></i></b> <b>1,003 ميل<i></i></b> <b>القيادة نحو 19 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=westcoast3">الساحل الغربي (كاليفورنيا وأوريغون وواشنطن)</a> <span>نحو 20 يومًا</span>
+<small>سان فرانسيسكو، يوسمايت، بحيرة كريتر، أولمبيك</small>
+<small><b>أفضل وقت: أكتوبر<i></i></b> <b>الأماكن: 24<i></i></b> <b>4,111 ميل<i></i></b> <b>القيادة نحو 85 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=sw4">كلاسيكيات الجنوب الغربي (4 ولايات)</a> <span>نحو 29 يومًا</span>
+<small>غراند كانيون، زايون، الأقواس (آرتشز)، يوسمايت</small>
+<small><b>أفضل وقت: أكتوبر<i></i></b> <b>الأماكن: 42<i></i></b> <b>5,411 ميل<i></i></b> <b>القيادة نحو 107 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=rockies">جبال الروكي ويلوستون</a> <span>نحو 18 يومًا</span>
+<small>يلوستون، غراند تيتون، غلاسير، جبال الروكي</small>
+<small><b>أفضل وقت: سبتمبر<i></i></b> <b>الأماكن: 25<i></i></b> <b>4,192 ميل<i></i></b> <b>القيادة نحو 80 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=northeast">مدن الشمال الشرقي وألوان الخريف</a> <span>نحو 17 يومًا</span>
+<small>نيويورك، بوسطن، أكاديا، واشنطن العاصمة</small>
+<small><b>أفضل وقت: سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 23<i></i></b> <b>2,749 ميل<i></i></b> <b>القيادة نحو 57 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=midwest">البحيرات العظمى والغرب الأوسط</a> <span>نحو 24 يومًا</span>
+<small>بادلاندز، جزيرة ماكيناك، بيكتشرد روكس، بوابة القوس (سانت لويس)</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 26<i></i></b> <b>5,941 ميل<i></i></b> <b>القيادة نحو 103 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=hawaii">هاواي</a> <span>نحو 5 أيام</span>
+<small>هونولولو، براكين هاواي، هاليكالا، ماوي، كاواي</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>713 ميل<i></i></b> <b>القيادة نحو 1 س<i></i></b> <b>رحلات جوية: 4</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_ca1">الطريق السريع 1 في كاليفورنيا</a> <span>نحو 4 أيام</span>
+<small>سان فرانسيسكو، مونتيري وكارمل، بيغ سور، سانتا باربرا، لوس أنجلوس</small>
+<small><b>أفضل وقت: مارس–مايو، سبتمبر–نوفمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>458 ميل<i></i></b> <b>القيادة نحو 9 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_caparks">سيكويا وكينغز كانيون ويوسمايت</a> <span>نحو 4 أيام</span>
+<small>لوس أنجلوس، سيكويا، كينغز كانيون، يوسمايت</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>717 ميل<i></i></b> <b>القيادة نحو 15 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_az">جولة في أريزونا</a> <span>نحو 6 أيام</span>
+<small>فينيكس، ساغوارو، توسان، الغابة المتحجرة، مونيومنت فالي، أنتيلوب كانيون، هورسشو بند، غراند كانيون، فلاغستاف، سيدونا</small>
+<small><b>أفضل وقت: مارس–أبريل، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 10<i></i></b> <b>1,076 ميل<i></i></b> <b>القيادة نحو 22 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_ut5">متنزهات يوتا الوطنية الخمسة</a> <span>نحو 6 أيام</span>
+<small>سولت ليك سيتي، زايون، برايس كانيون، كابيتول ريف، كانيونلاندز، الأقواس (آرتشز)</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>947 ميل<i></i></b> <b>القيادة نحو 18 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_circle">الدائرة الكبرى من لاس فيغاس</a> <span>نحو 5 أيام</span>
+<small>لاس فيغاس، سد هوفر، غراند كانيون، مونيومنت فالي، أنتيلوب كانيون، هورسشو بند، برايس كانيون، زايون، وادي النار</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 9<i></i></b> <b>1,027 ميل<i></i></b> <b>القيادة نحو 20 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_co">جولة في كولورادو</a> <span>نحو 7 أيام</span>
+<small>دنفر، جبال الروكي، أسبن ومارون بيلز، بلاك كانيون، ميسا فيردي، الكثبان الرملية الكبرى، حديقة الآلهة</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 7<i></i></b> <b>1,092 ميل<i></i></b> <b>القيادة نحو 24 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_nm">جولة في نيو مكسيكو</a> <span>نحو 4 أيام</span>
+<small>ألباكركي، سانتا في، كهوف كارلسباد، وايت ساندز</small>
+<small><b>أفضل وقت: أبريل–مايو، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>766 ميل<i></i></b> <b>القيادة نحو 15 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_tx">جولة في تكساس</a> <span>نحو 5 أيام</span>
+<small>دالاس، هيوستن، أوستن، بيغ بند</small>
+<small><b>أفضل وقت: نوفمبر–أبريل<i></i></b> <b>الأماكن: 4<i></i></b> <b>1,430 ميل<i></i></b> <b>القيادة نحو 23 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_or">أوريغون: الشلالات وبحيرة كريتر والساحل</a> <span>نحو 4 أيام</span>
+<small>بورتلاند، كانون بيتش، بحيرة كريتر، شلالات مولتنوماه</small>
+<small><b>أفضل وقت: يوليو–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>699 ميل<i></i></b> <b>القيادة نحو 14 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_wa">متنزهات واشنطن الوطنية الثلاثة</a> <span>نحو 4 أيام</span>
+<small>سياتل، نورث كاسكيدز، أولمبيك، جبل رينييه</small>
+<small><b>أفضل وقت: يوليو–سبتمبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>574 ميل<i></i></b> <b>القيادة نحو 15 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_yellowstone">من يلوستون إلى غلاسير</a> <span>نحو 5 أيام</span>
+<small>جاكسون هول، غراند تيتون، يلوستون، بوزمان، هيلينا، غلاسير</small>
+<small><b>أفضل وقت: يوليو–سبتمبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>581 ميل<i></i></b> <b>القيادة نحو 12 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_id">جنوب أيداهو</a> <span>نحو 3 أيام</span>
+<small>بويسي، شلالات شوشون، فوهات القمر</small>
+<small><b>أفضل وقت: مايو–يونيو<i></i></b> <b>الأماكن: 3<i></i></b> <b>386 ميل<i></i></b> <b>القيادة نحو 7 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_dakota">داكوتا: جبل راشمور وبادلاندز</a> <span>نحو 4 أيام</span>
+<small>بلاك هيلز، بادلاندز، ثيودور روزفلت، برج الشيطان</small>
+<small><b>أفضل وقت: مايو–سبتمبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>850 ميل<i></i></b> <b>القيادة نحو 15 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_mi">جولة في ميشيغان</a> <span>نحو 4 أيام</span>
+<small>ديترويت، كثبان سليبينغ بير، بيكتشرد روكس، جزيرة ماكيناك</small>
+<small><b>أفضل وقت: يونيو–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>933 ميل<i></i></b> <b>القيادة نحو 17 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_wi">شواطئ بحيرات ويسكونسن</a> <span>نحو 3 أيام</span>
+<small>ميلواكي، دور كاونتي، جزر أبوسل</small>
+<small><b>أفضل وقت: يونيو–أكتوبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>887 ميل<i></i></b> <b>القيادة نحو 17 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_mn">مينيسوتا وبحيرة سوبيريور</a> <span>نحو 3 أيام</span>
+<small>مينيابوليس، جزر أبوسل، فوياجورز</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>805 ميل<i></i></b> <b>القيادة نحو 16 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_oh">أوهايو: وادي كاياهوغا وهوكينغ هيلز</a> <span>نحو 3 أيام</span>
+<small>وادي كاياهوغا، كولومبوس، هوكينغ هيلز</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>409 ميل<i></i></b> <b>القيادة نحو 7 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_ky">كنتاكي: كهف الماموث وريد ريفر غورج</a> <span>نحو 4 أيام</span>
+<small>لويفيل، كهف الماموث، كمبرلاند غاب، ريد ريفر غورج</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>531 ميل<i></i></b> <b>القيادة نحو 10 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_blueridge">طريق بلو ريدج باركواي</a> <span>نحو 3 أيام</span>
+<small>واشنطن العاصمة، شيناندواه، آشفيل، غريت سموكي ماونتنز</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>567 ميل<i></i></b> <b>القيادة نحو 11 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_lowcountry">تشارلستون وساحل جورجيا</a> <span>نحو 5 أيام</span>
+<small>تشارلستون، سافانا، جزيرة كمبرلاند، مستنقع أوكيفينوكي، كونغاري</small>
+<small><b>أفضل وقت: مارس–مايو، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>667 ميل<i></i></b> <b>القيادة نحو 12 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_fl">جولة في فلوريدا</a> <span>نحو 6 أيام</span>
+<small>ميامي، بيسكاين، إيفرغليدز، كي ويست، أورلاندو، ساحل كانافيرال</small>
+<small><b>أفضل وقت: نوفمبر–أبريل<i></i></b> <b>الأماكن: 6<i></i></b> <b>865 ميل<i></i></b> <b>القيادة نحو 17 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_newengland">نيو إنغلاند في الخريف</a> <span>نحو 5 أيام</span>
+<small>بوسطن، فيرمونت، فرانكونيا نوتش، الجبال البيضاء، أكاديا</small>
+<small><b>أفضل وقت: سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>799 ميل<i></i></b> <b>القيادة نحو 15 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_ny">جولة في ولاية نيويورك</a> <span>نحو 5 أيام</span>
+<small>نيويورك، واتكنز غلين وبحيرات الأصابع، ليتشوورث، شلالات نياغارا، أديرونداك</small>
+<small><b>أفضل وقت: يونيو–أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>1,090 ميل<i></i></b> <b>القيادة نحو 21 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_pa">جولة في بنسلفانيا</a> <span>نحو 4 أيام</span>
+<small>فيلادلفيا، ديلاوير ووتر غاب، بيتسبرغ، غيتيسبيرغ</small>
+<small><b>أفضل وقت: سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>724 ميل<i></i></b> <b>القيادة نحو 13 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_wv">جبال ويست فرجينيا</a> <span>نحو 3 أيام</span>
+<small>هاربرز فيري، شلالات بلاكووتر، نيو ريفر غورج</small>
+<small><b>أفضل وقت: سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>597 ميل<i></i></b> <b>القيادة نحو 11 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_ak">ألاسكا برًّا: دينالي وكيناي</a> <span>نحو 3 أيام</span>
+<small>أنكوراج، مضايق كيناي، دينالي</small>
+<small><b>أفضل وقت: يونيو–أغسطس<i></i></b> <b>الأماكن: 3<i></i></b> <b>726 ميل<i></i></b> <b>القيادة نحو 14 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_nv">نيفادا: غريت بيسن وبحيرة تاهو</a> <span>نحو 4 أيام</span>
+<small>لاس فيغاس، غريت بيسن، رينو، بحيرة تاهو</small>
+<small><b>أفضل وقت: يونيو–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>1,212 ميل<i></i></b> <b>القيادة نحو 22 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_tn">تينيسي: من ناشفيل إلى سموكي ماونتنز</a> <span>نحو 4 أيام</span>
+<small>ناشفيل، بيغ ساوث فورك، كمبرلاند غاب، غريت سموكي ماونتنز</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>568 ميل<i></i></b> <b>القيادة نحو 11 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=us_nc">كارولاينا الشمالية: من الجبال إلى أوتر بانكس</a> <span>نحو 5 أيام</span>
+<small>شارلوت، آشفيل، غريت سموكي ماونتنز، أوتر بانكس</small>
+<small><b>أفضل وقت: مايو–يونيو<i></i></b> <b>الأماكن: 4<i></i></b> <b>1,096 ميل<i></i></b> <b>القيادة نحو 20 س</b></small></li>
+</ul>
+<h4>كندا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=ca_west">غرب كندا وجبال الروكي</a> <span>نحو 11 يومًا</span>
+<small>فانكوفر، كيلونا، يوهو وبحيرة إميرالد، درمهيلر، بحيرات ووترتون، كالغاري، بانف، جاسبر، ويسلر، توفينو، فيكتوريا</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 11<i></i></b> <b>3,669 كم<i></i></b> <b>القيادة نحو 42 س<i></i></b> <b>عبّارات: 2</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=ca_east">شرق كندا والمقاطعات البحرية</a> <span>نحو 19 يومًا</span>
+<small>شلالات نياغارا (كندا)، مدينة كيبك، كيب بريتون، غروس مورن</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 21<i></i></b> <b>8,919 كم<i></i></b> <b>القيادة نحو 76 س<i></i></b> <b>رحلات جوية: 2</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=ca_rockies">جولة في جبال الروكي الكندية</a> <span>نحو 6 أيام</span>
+<small>كالغاري، بانف، جاسبر، يوهو وبحيرة إميرالد، درمهيلر، بحيرات ووترتون</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>1,741 كم<i></i></b> <b>القيادة نحو 22 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=ca_ontario">جولة في أونتاريو</a> <span>نحو 7 أيام</span>
+<small>تورونتو، شلالات نياغارا (كندا)، شبه جزيرة بروس، كيلارني، متنزه ألغونكوين، أوتاوا، الألف جزيرة</small>
+<small><b>أفضل وقت: يونيو–أكتوبر<i></i></b> <b>الأماكن: 7<i></i></b> <b>2,060 كم<i></i></b> <b>القيادة نحو 26 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=ca_quebec">كيبك وغاسبيزي</a> <span>نحو 7 أيام</span>
+<small>مونتريال، مون ترمبلان، لا موريسي، مدينة كيبك، فوريون وبيرسيه</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>2,206 كم<i></i></b> <b>القيادة نحو 28 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=ca_maritimes">المقاطعات البحرية الكندية</a> <span>نحو 7 أيام</span>
+<small>هاليفاكس، كيب بريتون، شارلوت تاون وجزيرة الأمير إدوارد، كوشيبوغواك، فريدريكتون، فندي، كيجيمكوجيك</small>
+<small><b>أفضل وقت: يونيو–أكتوبر<i></i></b> <b>الأماكن: 7<i></i></b> <b>2,200 كم<i></i></b> <b>القيادة نحو 27 س</b></small></li>
+</ul>
+<h4>المكسيك</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=mx_yucatan">شبه جزيرة يوكاتان</a> <span>نحو 5 أيام</span>
+<small>كانكون، آثار تولوم، باكالار، ميريدا، تشيتشن إيتزا</small>
+<small><b>أفضل وقت: ديسمبر–أبريل<i></i></b> <b>الأماكن: 5<i></i></b> <b>1,014 كم<i></i></b> <b>القيادة نحو 13 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=mx_bajio">قلب المكسيك الاستعماري</a> <span>نحو 4 أيام</span>
+<small>مدينة مكسيكو، تيوتيهواكان، سان ميغيل دي أليندي، غواناخواتو</small>
+<small><b>أفضل وقت: نوفمبر–أبريل<i></i></b> <b>الأماكن: 4<i></i></b> <b>769 كم<i></i></b> <b>القيادة نحو 10 س</b></small></li>
+</ul>
+<h3 id="eu">أوروبا</h3>
+<h4>عدة بلدان</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=eu_west">أوروبا الغربية (فرنسا وسويسرا وإيطاليا وألمانيا)</a> <span>نحو 16 يومًا</span>
+<small>مون سان ميشيل، زيرمات، تشينكوي تيري، روما</small>
+<small><b>أفضل وقت: يونيو، سبتمبر<i></i></b> <b>الأماكن: 18<i></i></b> <b>6,614 كم<i></i></b> <b>القيادة نحو 73 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=eu_alps">جبال الألب بالسيارة</a> <span>نحو 8 أيام</span>
+<small>زيورخ، إنترلاكن، زيرمات، الدولوميت، هالشتات، فيينا، ميونخ، قلعة نويشفانشتاين</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 8<i></i></b> <b>2,181 كم<i></i></b> <b>القيادة نحو 27 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=eu_balkans">البلقان بالسيارة</a> <span>نحو 14 يومًا</span>
+<small>بليد، بحيرات بليتفيتش، كوتور، أوخريد</small>
+<small><b>أفضل وقت: مايو–يونيو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 19<i></i></b> <b>3,573 كم<i></i></b> <b>القيادة نحو 49 س<i></i></b> <b>عبّارات: 2</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=ie_ring">جولة في أيرلندا</a> <span>نحو 6 أيام</span>
+<small>دبلن، بلفاست، ممر العمالقة، غالواي، منحدرات موهر وغالواي، كيلارني وحلقة كيري</small>
+<small><b>أفضل وقت: مايو–سبتمبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>1,131 كم<i></i></b> <b>القيادة نحو 16 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=eu_baltic">دول البلطيق الثلاث</a> <span>نحو 4 أيام</span>
+<small>فيلنيوس، ريغا، غاويا وسيغولدا، لاهيما، تالين</small>
+<small><b>أفضل وقت: مايو–سبتمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>756 كم<i></i></b> <b>القيادة نحو 10 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=eu_danube">براغ وفيينا وبودابست</a> <span>نحو 4 أيام</span>
+<small>براغ، تشيسكي كروملوف، فاخاو، فيينا، بودابست</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>642 كم<i></i></b> <b>القيادة نحو 7 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=eu_benelux">جولة في بنلوكس</a> <span>نحو 6 أيام</span>
+<small>أمستردام، روتردام وكيندردايك، بروج وغنت، غنت، بروكسل، مدينة لوكسمبورغ</small>
+<small><b>أفضل وقت: أبريل–سبتمبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>982 كم<i></i></b> <b>القيادة نحو 12 س</b></small></li>
+</ul>
+<h4>فرنسا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=fr_normandy">نورماندي وقلاع اللوار</a> <span>نحو 4 أيام</span>
+<small>باريس، قلاع وادي اللوار، مون سان ميشيل، إتريتا وساحل نورماندي</small>
+<small><b>أفضل وقت: أبريل–يونيو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>961 كم<i></i></b> <b>القيادة نحو 11 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=fr_alsace">شامبانيا وكروم الألزاس</a> <span>نحو 4 أيام</span>
+<small>باريس، رانس وشامبانيا، ستراسبورغ وكولمار، كولمار</small>
+<small><b>أفضل وقت: سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>1,120 كم<i></i></b> <b>القيادة نحو 11 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=fr_provence">بروفانس والريفييرا</a> <span>نحو 4 أيام</span>
+<small>نيس، مضايق فيردون، بروفانس وأفينيون، مرسيليا وكالانك</small>
+<small><b>أفضل وقت: أبريل–يونيو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>631 كم<i></i></b> <b>القيادة نحو 8 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=fr_southwest">بوردو والجنوب الغربي</a> <span>نحو 4 أيام</span>
+<small>بوردو وكثيب بيلا، دوردوني ولاسكو، مدينة كاركاسون المحصنة، بياريتز</small>
+<small><b>أفضل وقت: مايو–يونيو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>1,099 كم<i></i></b> <b>القيادة نحو 11 س</b></small></li>
+</ul>
+<h4>المملكة المتحدة</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=gb_highlands">مرتفعات اسكتلندا وجزيرة سكاي</a> <span>نحو 5 أيام</span>
+<small>إدنبرة، غلينكو وفورت ويليام، جزيرة سكاي، إنفرنيس وبحيرة نس، كيرنغورمز</small>
+<small><b>أفضل وقت: مايو–سبتمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>512 ميل<i></i></b> <b>القيادة نحو 11 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=gb_southwest">كوتسوولدز وباث وكورنوال</a> <span>نحو 4 أيام</span>
+<small>لندن، كوتسوولدز، سانت آيفز وغرب كورنوال، باث وكوتسوولدز</small>
+<small><b>أفضل وقت: أبريل–يونيو، سبتمبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>648 ميل<i></i></b> <b>القيادة نحو 12 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=gb_parks">المتنزهات الوطنية في إنجلترا وويلز</a> <span>نحو 4 أيام</span>
+<small>يورك، بيك ديستريكت، سنودونيا، منطقة البحيرات</small>
+<small><b>أفضل وقت: أبريل–سبتمبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>432 ميل<i></i></b> <b>القيادة نحو 9 س</b></small></li>
+</ul>
+<h4>إيطاليا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=it_lakes">البحيرات الإيطالية والدولوميت</a> <span>نحو 6 أيام</span>
+<small>ميلانو وبحيرة كومو، بحيرة كومو، الدولوميت، البندقية، فيرونا، بحيرة غاردا</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>941 كم<i></i></b> <b>القيادة نحو 11 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=it_tuscany">توسكانا وتشينكوي تيري</a> <span>نحو 5 أيام</span>
+<small>فلورنسا، بولونيا، تشينكوي تيري، لوكا وبيزا، فال دورتشا</small>
+<small><b>أفضل وقت: أبريل–يونيو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>760 كم<i></i></b> <b>القيادة نحو 9 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=it_south">جنوب إيطاليا: من نابولي إلى بوليا</a> <span>نحو 4 أيام</span>
+<small>نابولي، ساحل أمالفي وبوزيتانو، ماتيرا، ألبيروبيلو، ليتشي</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>491 كم<i></i></b> <b>القيادة نحو 7 س</b></small></li>
+</ul>
+<h4>إسبانيا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=es_andalusia">الأندلس والقرى البيضاء</a> <span>نحو 5 أيام</span>
+<small>إشبيلية، رندة، مالقة، غرناطة، قرطبة</small>
+<small><b>أفضل وقت: مارس–مايو، أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>655 كم<i></i></b> <b>القيادة نحو 9 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=es_north">الساحل الأخضر في شمال إسبانيا</a> <span>نحو 3 أيام</span>
+<small>سان سيباستيان، بلباو، بيكوس دي أوروبا، سانتياغو دي كومبوستيلا</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>721 كم<i></i></b> <b>القيادة نحو 8 س</b></small></li>
+</ul>
+<h4>ألمانيا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=de_romantic">الطريق الرومانسي وبافاريا</a> <span>نحو 5 أيام</span>
+<small>ميونخ، بحيرة كونيغسيه، قلعة نويشفانشتاين، روتنبورغ، نورمبرغ</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>917 كم<i></i></b> <b>القيادة نحو 11 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=de_rhine">الراين وموزيل والغابة السوداء</a> <span>نحو 4 أيام</span>
+<small>كولونيا، كوخم ووادي موزيل، مضيق الراين، هايدلبرغ، الغابة السوداء</small>
+<small><b>أفضل وقت: أبريل–أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>555 كم<i></i></b> <b>القيادة نحو 7 س</b></small></li>
+</ul>
+<h4>آيسلندا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=is_ring">الطريق الدائري في آيسلندا</a> <span>نحو 5 أيام</span>
+<small>ريكيافيك، سنايفلسنس، ميفاتن وأكوريري، يوكولسارلون، فيك</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>1,477 كم<i></i></b> <b>القيادة نحو 20 س</b></small></li>
+</ul>
+<h4>ألبانيا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=al_south">جنوب ألبانيا</a> <span>نحو 3 أيام</span>
+<small>بيرات، جيروكاستر، بوترينت وكساميل</small>
+<small><b>أفضل وقت: أبريل–يونيو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>364 كم<i></i></b> <b>القيادة نحو 7 س</b></small></li>
+</ul>
+<h4>البرتغال</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=pt_all">البرتغال من الشمال إلى الجنوب</a> <span>نحو 4 أيام</span>
+<small>بورتو ووادي دورو، وادي دورو، لشبونة وسينترا، إيفورا، الغارف</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>880 كم<i></i></b> <b>القيادة نحو 10 س</b></small></li>
+</ul>
+<h4>التشيك</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=cz_loop">براغ وبوهيميا</a> <span>نحو 3 أيام</span>
+<small>براغ، كوتنا هورا، تشيسكي كروملوف</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>422 كم<i></i></b> <b>القيادة نحو 5 س</b></small></li>
+</ul>
+<h4>النرويج</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=no_fjords">مضايق النرويج البحرية</a> <span>نحو 6 أيام</span>
+<small>أوسلو، يوتنهايمن، مضيق غيرانغر، أوليسوند، بيرغن، بريكستولن</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>1,687 كم<i></i></b> <b>القيادة نحو 29 س</b></small></li>
+</ul>
+<h4>النمسا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=at_alps">النمسا: من فيينا إلى جبال الألب</a> <span>نحو 5 أيام</span>
+<small>فيينا، فاخاو، هالشتات، سالزبورغ، غروسغلوكنر، إنسبروك</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>719 كم<i></i></b> <b>القيادة نحو 10 س</b></small></li>
+</ul>
+<h4>اليونان</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=gr_mainland">البر اليوناني</a> <span>نحو 6 أيام</span>
+<small>أثينا، نافبليو، زاغوري ومضيق فيكوس، سالونيك، ميتيورا، دلفي</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>1,484 كم<i></i></b> <b>القيادة نحو 18 س</b></small></li>
+</ul>
+<h4>بلجيكا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=be_flanders">مدن فلاندرز التاريخية</a> <span>نحو 3 أيام</span>
+<small>بروكسل، غنت، بروج وغنت</small>
+<small><b>أفضل وقت: أبريل–أكتوبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>209 كم<i></i></b> <b>القيادة نحو 3 س</b></small></li>
+</ul>
+<h4>بلغاريا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=bg_loop">جولة في بلغاريا</a> <span>نحو 4 أيام</span>
+<small>صوفيا، دير ريلا، بلوفديف، فيليكو تارنوفو</small>
+<small><b>أفضل وقت: مايو–يونيو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>793 كم<i></i></b> <b>القيادة نحو 10 س</b></small></li>
+</ul>
+<h4>بولندا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=pl_loop">جولة في بولندا</a> <span>نحو 5 أيام</span>
+<small>وارسو، كراكوف، زاكوباني، فروتسواف، غدانسك</small>
+<small><b>أفضل وقت: مايو–يونيو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>1,592 كم<i></i></b> <b>القيادة نحو 17 س</b></small></li>
+</ul>
+<h4>رومانيا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=ro_transylvania">جولة في ترانسيلفانيا</a> <span>نحو 5 أيام</span>
+<small>بوخارست، بران، سيغيشوارا، سيبيو، طريق ترانسفاغاراشان</small>
+<small><b>أفضل وقت: يوليو–سبتمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>740 كم<i></i></b> <b>القيادة نحو 12 س</b></small></li>
+</ul>
+<h4>سلوفينيا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=si_loop">سلوفينيا: من البحيرات إلى الساحل</a> <span>نحو 3 أيام</span>
+<small>ليوبليانا، بليد، بيران</small>
+<small><b>أفضل وقت: أبريل–يونيو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>343 كم<i></i></b> <b>القيادة نحو 4 س</b></small></li>
+</ul>
+<h4>سويسرا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=ch_grand">جولة في سويسرا</a> <span>نحو 7 أيام</span>
+<small>زيورخ، لوسيرن، إنترلاكن، جنيف ومونترو، زيرمات، لوغانو، سانت موريتز وبرنينا</small>
+<small><b>أفضل وقت: أبريل–أكتوبر<i></i></b> <b>الأماكن: 7<i></i></b> <b>1,104 كم<i></i></b> <b>القيادة نحو 15 س</b></small></li>
+</ul>
+<h4>كرواتيا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=hr_coast">ساحل كرواتيا</a> <span>نحو 6 أيام</span>
+<small>زغرب، روفيني، بحيرات بليتفيتش، زادار، سبليت، هفار، دوبروفنيك</small>
+<small><b>أفضل وقت: مايو–سبتمبر<i></i></b> <b>الأماكن: 7<i></i></b> <b>1,056 كم<i></i></b> <b>القيادة نحو 10 س<i></i></b> <b>عبّارات: 2</b></small></li>
+</ul>
+<h3 id="ea">شرق آسيا</h3>
+<h4>الصين</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=cn_jiangnan">بلدات جيانغنان المائية وهويتشو</a> <span>نحو 7 أيام</span>
+<small>شنغهاي، شيتانغ، نينغبو وبوتوشان، شاوشينغ، هانغتشو وبحيرة الغرب، موغانشان، بحيرة تشيانداو، وويوان وجينغدتشن، جبل هوانغشان، نانجينغ، ووشي، سوتشو وتشوتشوانغ</small>
+<small><b>أفضل وقت: مارس–مايو، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 12<i></i></b> <b>1,588 كم<i></i></b> <b>القيادة نحو 19 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_fujian">تولو فوجيان والساحل</a> <span>نحو 8 أيام</span>
+<small>شيامن وتولو فوجيان، تشيوانتشو، جزيرة بينغتان، فوتشو، شيابو وجبل تايمو، جبال وويي، تاينينغ وبحيرة داجين، تولو فوجيان</small>
+<small><b>أفضل وقت: أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 8<i></i></b> <b>1,522 كم<i></i></b> <b>القيادة نحو 17 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_shanxi">شانشي وشمال شنشي</a> <span>نحو 7 أيام</span>
+<small>تاييوان وجينتسي، مدينة بينغياو القديمة، هانتشنغ ودانغجياتسون، شلالات هوكو، يانآن، تشيكو، لاونيووان، مضيق النهر الأصفر، كهوف يونغانغ، ممر يانمن، جبل ووتاي</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 10<i></i></b> <b>2,087 كم<i></i></b> <b>القيادة نحو 27 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_chuandian">غرب سيتشوان وشمال غرب يونان</a> <span>نحو 11 يومًا</span>
+<small>جبل سيغونيانغ، داوتشنغ يادينغ، جبال ميلي الثلجية، بحيرة لوغو</small>
+<small><b>أفضل وقت: مايو–يونيو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 13<i></i></b> <b>3,045 كم<i></i></b> <b>القيادة نحو 49 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_guizhou">قويتشو: الشلالات والقرى</a> <span>نحو 6 أيام</span>
+<small>غوييانغ، ليبو شياوتشيكونغ، تشاوشينغ، شيجيانغ وتشنيوان، فانجينغشان، تسونيي، دانشيا تشيشوي، كهف تشيجين، شلالات هوانغقوشو</small>
+<small><b>أفضل وقت: أبريل–أكتوبر<i></i></b> <b>الأماكن: 9<i></i></b> <b>1,925 كم<i></i></b> <b>القيادة نحو 22 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_qinggan">جولة تشينغهاي وقانسو</a> <span>نحو 7 أيام</span>
+<small>شينينغ، بحيرة تشينغهاي، بحيرة تشاكا المالحة، بحيرة الزمرد في دا تشايدام، دونهوانغ وطريق الحرير، جيايوغوان، دانشيا تشانغيه</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 7<i></i></b> <b>2,057 كم<i></i></b> <b>القيادة نحو 23 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_xinjiang">جولة في شينجيانغ</a> <span>نحو 9 أيام</span>
+<small>أورومتشي وتيانتشي، توربان، كوتشا، بايانبولاك وطريق دوكو، مراعي نالاتي، بحيرة سايرام، كاناس، كوكتوكاي</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 8<i></i></b> <b>3,396 كم<i></i></b> <b>القيادة نحو 42 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_dianxinan">دالي وتنغتشونغ وشيشوانغبانا</a> <span>نحو 5 أيام</span>
+<small>كونمينغ والغابة الحجرية، دالي وبحيرة إرهاي، تنغتشونغ، جبل جينغماي، شيشوانغبانا</small>
+<small><b>أفضل وقت: نوفمبر–مارس<i></i></b> <b>الأماكن: 5<i></i></b> <b>2,013 كم<i></i></b> <b>القيادة نحو 23 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_diandong">جنوب شرق يونان: المدرجات والكارست</a> <span>نحو 5 أيام</span>
+<small>كونمينغ والغابة الحجرية، جيانشوي، مدرجات الأرز في يوانيانغ، بوتشيهي، لوبينغ</small>
+<small><b>أفضل وقت: فبراير–مارس<i></i></b> <b>الأماكن: 5<i></i></b> <b>1,036 كم<i></i></b> <b>القيادة نحو 15 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_jiuzhai">جيوتشايغو وشمال سيتشوان</a> <span>نحو 6 أيام</span>
+<small>تشنغدو وجيوتشايغو، جبل سيغونيانغ، مراعي زويغي، جيوتشايغو وهوانغلونغ، ممر جيانمن، لانغتشونغ</small>
+<small><b>أفضل وقت: يونيو–أكتوبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>1,682 كم<i></i></b> <b>القيادة نحو 23 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_xizang">التبت: لاسا ونينغتشي وإيفرست</a> <span>نحو 6 أيام</span>
+<small>لاسا وقصر بوتالا، شيغاتسي، مخيم قاعدة إيفرست، نامتسو، نينغتشي وباسوم تسو</small>
+<small><b>أفضل وقت: مايو–سبتمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>2,354 كم<i></i></b> <b>القيادة نحو 31 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_gannan">جنوب قانسو</a> <span>نحو 5 أيام</span>
+<small>لانتشو، دير لابرانغ، تشاغانا، كهوف مايجيشان، جبل كونغتونغ</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>1,485 كم<i></i></b> <b>القيادة نحو 18 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_ningxia">نينغشيا: الصحراء والكهوف</a> <span>نحو 3 أيام</span>
+<small>ينتشوان، شابوتو، قويوان وكهوف شوميشان</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>772 كم<i></i></b> <b>القيادة نحو 8 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_neimeng">منغوليا الداخلية: من هوهوت إلى الصحراء</a> <span>نحو 3 أيام</span>
+<small>هوهوت، باوتو ووودانغتشاو، أوردوس وشيانغشاوان</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>558 كم<i></i></b> <b>القيادة نحو 6 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_hebei">سور الصين العظيم وتشنغده والمراعي</a> <span>نحو 5 أيام</span>
+<small>بكين، تشانغبي وتشونغلي، سايهانبا وأولان بوتونغ، منتجع تشنغده الجبلي، شانهايغوان</small>
+<small><b>أفضل وقت: يوليو–سبتمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>1,344 كم<i></i></b> <b>القيادة نحو 16 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_dongbei">هاربين وجبل تشانغباي وجيلين</a> <span>نحو 5 أيام</span>
+<small>هاربين، تشانغتشون، مدينة جيلين، تشانغباي وبحيرة السماء، بحيرة جينغبو</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>1,349 كم<i></i></b> <b>القيادة نحو 15 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_liaoning">جولة في لياونينغ</a> <span>نحو 5 أيام</span>
+<small>شنيانغ، كهف بنشي المائي، داندونغ، داليان ولوشون، شاطئ بانجين الأحمر</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>1,088 كم<i></i></b> <b>القيادة نحو 13 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_shandong">شاندونغ: من جبل تاي إلى الساحل</a> <span>نحو 6 أيام</span>
+<small>جينان، جبل تاي وتشوفو، تشينغداو ولاوشان، يانتاي وبنغلاي، ويفانغ وتشينغتشو، دلتا النهر الأصفر</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>1,350 كم<i></i></b> <b>القيادة نحو 15 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_henan">عواصم خنان القديمة</a> <span>نحو 7 أيام</span>
+<small>تشنغتشو، جبل سونغ ومعبد شاولين، جبل لاوجون، لويانغ وكهوف لونغمن، يونتايشان، آنيانغ، كايفنغ</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 7<i></i></b> <b>1,040 كم<i></i></b> <b>القيادة نحو 12 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_shaanxi">شنشي: من شيآن إلى هانتشونغ</a> <span>نحو 6 أيام</span>
+<small>شيآن، جبل هوا، هانتشنغ ودانغجياتسون، يانآن، باوجي ومعبد فامن، هانتشونغ</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>1,436 كم<i></i></b> <b>القيادة نحو 16 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_hubei">هوبي: من الممرات الثلاثة إلى وودانغ</a> <span>نحو 6 أيام</span>
+<small>ووهان، مدينة جينغتشو القديمة، ييتشانغ وسد الممرات الثلاثة، شننونغجيا، جبال وودانغ، شيانغيانغ</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>1,162 كم<i></i></b> <b>القيادة نحو 15 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_hunan">جولة في هونان</a> <span>نحو 7 أيام</span>
+<small>تشانغشا، جبل هنغ (هونان)، بحيرة دونغجيانغ، لانغشان، بلدة فنغهوانغ القديمة، تشانغجياجيه، يويانغ</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 7<i></i></b> <b>1,767 كم<i></i></b> <b>القيادة نحو 21 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_jiangxi">جيانغشي: الجبال وويوان</a> <span>نحو 5 أيام</span>
+<small>نانتشانغ، لوشان، وويوان وجينغدتشن، سانتشينغشان، جبل لونغهو</small>
+<small><b>أفضل وقت: مارس–أبريل، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>827 كم<i></i></b> <b>القيادة نحو 11 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_anhui">جبال آنهوي الثلاثة الشهيرة</a> <span>نحو 4 أيام</span>
+<small>خفي وبحيرة تشاو، جبل تيانتشو، جيوهواشان، جبل هوانغشان</small>
+<small><b>أفضل وقت: أبريل–مايو، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>787 كم<i></i></b> <b>القيادة نحو 9 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_zhejiang">جولة في تشجيانغ</a> <span>نحو 8 أيام</span>
+<small>هانغتشو وبحيرة الغرب، شاوشينغ، نينغبو وبوتوشان، يانداانغ ونهر نانشي، شنشيانجو ولينهاي، ليشوي ومدرجات يونخه، جبل جيانغلانغ ونيانبادو، بحيرة تشيانداو</small>
+<small><b>أفضل وقت: أبريل–مايو، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 8<i></i></b> <b>1,302 كم<i></i></b> <b>القيادة نحو 16 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_jiangsu">جيانغسو: القنوات والأراضي الرطبة والحدائق</a> <span>نحو 6 أيام</span>
+<small>نانجينغ، يانغتشو، هوايآن، أراضي البحر الأصفر الرطبة، يانتشنغ، سوتشو وتشوتشوانغ، ووشي</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–نوفمبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>940 كم<i></i></b> <b>القيادة نحو 11 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_guangdong">جولة في قوانغدونغ</a> <span>نحو 8 أيام</span>
+<small>قوانغتشو، تشاوتشينغ، دياولو كايبينغ، تشوهاي، شنتشن، هويتشو وجبل لوفو، تشاوتشو وشانتو، جبل دانشيا</small>
+<small><b>أفضل وقت: أكتوبر–ديسمبر<i></i></b> <b>الأماكن: 8<i></i></b> <b>1,539 كم<i></i></b> <b>القيادة نحو 17 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_guangxi">جولة في قوانغشي</a> <span>نحو 7 أيام</span>
+<small>غويلين ويانغشو، تشنغيانغ، ليوتشو، ناننينغ، شلالات ديتيان، بيهاي وجزيرة ويتشو، هوانغياو</small>
+<small><b>أفضل وقت: سبتمبر–نوفمبر<i></i></b> <b>الأماكن: 7<i></i></b> <b>1,889 كم<i></i></b> <b>القيادة نحو 23 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_hainan">جولة في هاينان</a> <span>نحو 4 أيام</span>
+<small>هايكو، واننينغ، سانيا، ووتشيشان</small>
+<small><b>أفضل وقت: نوفمبر–أبريل<i></i></b> <b>الأماكن: 4<i></i></b> <b>594 كم<i></i></b> <b>القيادة نحو 8 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_sanxia">من تشونغتشينغ إلى الممرات الثلاثة</a> <span>نحو 4 أيام</span>
+<small>تشونغتشينغ وولونغ، كارست وولونغ وجبل الجنيات، الوادي الكبير في إنشي، الممرات الثلاثة الصغيرة في ووشان وبايديتشنغ، ييتشانغ وسد الممرات الثلاثة</small>
+<small><b>أفضل وقت: أبريل–مايو، سبتمبر–أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>827 كم<i></i></b> <b>القيادة نحو 12 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_nanjiang">جنوب شينجيانغ: من طريق دوكو إلى بامير</a> <span>نحو 4 أيام</span>
+<small>أورومتشي وتيانتشي، بايانبولاك وطريق دوكو، كوتشا، كاشغر، طاشقورغان وطريق كاراكورام</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>1,659 كم<i></i></b> <b>القيادة نحو 21 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_hulun">هولونبوير وموهي وأرشان</a> <span>نحو 7 أيام</span>
+<small>تشيتشيهار وتشالونغ، أرشان، هولونبوير، موهي وقرية بيجي، ووداليانتشي</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>2,430 كم<i></i></b> <b>القيادة نحو 35 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cn_ejina">حور إيجينا وصحراء بادين جاران</a> <span>نحو 4 أيام</span>
+<small>دانشيا تشانغيه، جيايوغوان، غابة حور إيجينا، صحراء بادين جاران</small>
+<small><b>أفضل وقت: أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>1,429 كم<i></i></b> <b>القيادة نحو 20 س</b></small></li>
+</ul>
+<h4>اليابان</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=jp_hokkaido">جولة في هوكايدو</a> <span>نحو 8 أيام</span>
+<small>سابورو وهوكايدو، أوتارو، نيسيكو، هاكوداته، بحيرة تويا، أوبيهيرو وتوكاتشي، بحيرة أكان، شيريتوكو، أباشيري، سوأونكيو ودايسيتسوزان، أساهيكاوا، فورانو</small>
+<small><b>أفضل وقت: يونيو–أكتوبر<i></i></b> <b>الأماكن: 12<i></i></b> <b>1,447 كم<i></i></b> <b>القيادة نحو 25 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=jp_tohoku">جولة في توهوكو</a> <span>نحو 9 أيام</span>
+<small>سنداي، بحيرة تووادا، هيروساكي، غينزان أونسن</small>
+<small><b>أفضل وقت: مايو–يونيو، أكتوبر<i></i></b> <b>الأماكن: 13<i></i></b> <b>1,455 كم<i></i></b> <b>القيادة نحو 24 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=jp_chubu">ناغانو وهيدا وهوكوريكو</a> <span>نحو 8 أيام</span>
+<small>تاتياما كوروبه، تاكاياما وكاميكوتشي، ناغانو، كانازاوا وشيراكاواغو</small>
+<small><b>أفضل وقت: مايو، أكتوبر<i></i></b> <b>الأماكن: 13<i></i></b> <b>1,352 كم<i></i></b> <b>القيادة نحو 21 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=jp_chugoku">من كانساي إلى هيروشيما وسانين</a> <span>نحو 9 أيام</span>
+<small>هيميجي وكوبه، هيروشيما ومياجيما، إيزومو وماتسوه، أمانوهاشيداته</small>
+<small><b>أفضل وقت: أبريل–مايو، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 15<i></i></b> <b>1,259 كم<i></i></b> <b>القيادة نحو 21 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=jp_shikoku">جولة في شيكوكو</a> <span>نحو 7 أيام</span>
+<small>تاكاماتسو وناوشيما، وادي إيا، رأس موروتو، كوتشي، شيمانتو وأشيزوري، أواجيما، ماتسوياما</small>
+<small><b>أفضل وقت: أبريل–مايو، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 7<i></i></b> <b>740 كم<i></i></b> <b>القيادة نحو 14 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=jp_kyushu">جولة في كيوشو</a> <span>نحو 8 أيام</span>
+<small>ناغاساكي، كاغوشيما، جبل آسو وتاكاتشيهو، بيبو ويوفوين</small>
+<small><b>أفضل وقت: أبريل–مايو، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 13<i></i></b> <b>1,328 كم<i></i></b> <b>القيادة نحو 21 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=jp_kanto">ينابيع كانتو الحارة ونيكو</a> <span>نحو 6 أيام</span>
+<small>طوكيو، كاواغوي، تشيتشيبو، إيكاهو أونسن وتوميوكا، كوساتسو أونسن، نيكو</small>
+<small><b>أفضل وقت: مايو، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>605 كم<i></i></b> <b>القيادة نحو 10 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=jp_izu">جبل فوجي وإيزو</a> <span>نحو 6 أيام</span>
+<small>يوكوهاما، كاماكورا وإينوشيما، شبه جزيرة إيزو، شيزوكا وكونوزان، كوفو وشوسينكيو، جبل فوجي وهاكوني</small>
+<small><b>أفضل وقت: أبريل–مايو، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>459 كم<i></i></b> <b>القيادة نحو 7 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=jp_kii">شبه جزيرة كيي: كوياسان وكومانو وإيسه</a> <span>نحو 5 أيام</span>
+<small>أوساكا، نارا، إيسه شيما، كوياسان وكومانو، شيراهاما</small>
+<small><b>أفضل وقت: أبريل–مايو، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>707 كم<i></i></b> <b>القيادة نحو 10 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=jp_golden">طوكيو وجبل فوجي وكانازاوا وكيوتو</a> <span>نحو 7 أيام</span>
+<small>طوكيو، كاماكورا وإينوشيما، جبل فوجي وهاكوني، تاكاياما وكاميكوتشي، كانازاوا وشيراكاواغو، كيوتو، نارا، أوساكا</small>
+<small><b>أفضل وقت: مايو، أكتوبر<i></i></b> <b>الأماكن: 8<i></i></b> <b>827 كم<i></i></b> <b>القيادة نحو 12 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=jp_niigata">نييغاتا وجزيرة سادو</a> <span>نحو 5 أيام</span>
+<small>نييغاتا، إتشيغو يوزاوا، نوزاوا أونسن، جويتسو وميوكو كوغن، جزيرة سادو</small>
+<small><b>أفضل وقت: أبريل–أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>430 كم<i></i></b> <b>القيادة نحو 4 س<i></i></b> <b>عبّارات: 2</b></small></li>
+</ul>
+<h4>تايوان</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=ea_tw">جولة حول تايوان</a> <span>نحو 7 أيام</span>
+<small>تايبيه، جيوفن والساحل الشمالي الشرقي، تاروكو وهوالين، كنتينغ وكاوهسيونغ، تاينان، بحيرة الشمس والقمر وأليشان، تايتشونغ وتشينغجينغ</small>
+<small><b>أفضل وقت: أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 7<i></i></b> <b>1,056 كم<i></i></b> <b>القيادة نحو 18 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=tw_loop">جبال تايوان وساحلها</a> <span>نحو 10 أيام</span>
+<small>تاروكو وهوالين، تايتونغ، أليشان، بحيرة الشمس والقمر وأليشان</small>
+<small><b>أفضل وقت: أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 18<i></i></b> <b>1,337 كم<i></i></b> <b>القيادة نحو 27 س</b></small></li>
+</ul>
+<h4>كوريا الجنوبية</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=kr_loop">جولة حول سواحل كوريا الجنوبية</a> <span>نحو 12 يومًا</span>
+<small>سوكتشو وسوراكسان، غيونغجو، خليج سونتشون، قرية هانوك في جونجو</small>
+<small><b>أفضل وقت: أبريل–مايو، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 19<i></i></b> <b>1,699 كم<i></i></b> <b>القيادة نحو 25 س</b></small></li>
+</ul>
+<h3 id="oc">أوقيانوسيا</h3>
+<h4>عدة بلدان</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=oc_pacific">جزر جنوب المحيط الهادئ</a> <span>نحو 11 يومًا</span>
+<small>نادي، سوفا، أبيا، بورا بورا، موريا، بابيتي، تاهيتي، راروتونغا، نوميا، بورت فيلا، تانا وجبل ياسور، نوكو ألوفا</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 11<i></i></b> <b>11,642 كم<i></i></b> <b>القيادة نحو 3 س<i></i></b> <b>رحلات جوية: 9<i></i></b> <b>عبّارات: 1</b></small></li>
+</ul>
+<h4>أستراليا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=au_ocean">طريق المحيط العظيم إلى أديلايد</a> <span>نحو 4 أيام</span>
+<small>ملبورن، طريق المحيط العظيم، غرامبيانز، وادي باروسا، أديلايد وجزيرة الكنغر</small>
+<small><b>أفضل وقت: مارس–مايو، سبتمبر–نوفمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>1,053 كم<i></i></b> <b>القيادة نحو 13 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=au_coast">من سيدني إلى ملبورن</a> <span>نحو 7 أيام</span>
+<small>سيدني، خليج جيرفيس، كانبرا، كوسيوسكو، برايت، ويلسونز برومونتوري، جزيرة فيليب، ملبورن</small>
+<small><b>أفضل وقت: مارس–مايو، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 8<i></i></b> <b>1,719 كم<i></i></b> <b>القيادة نحو 23 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=au_qld">ساحل كوينزلاند</a> <span>نحو 7 أيام</span>
+<small>بريزبن، نوسا، جزيرة كغاري، أغنيس ووتر وبلدة 1770، ويتسنداي، تاونزفيل، داينتري وكيب تريبيوليشن، كيرنز</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 8<i></i></b> <b>2,176 كم<i></i></b> <b>القيادة نحو 28 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=au_tas">جولة في تسمانيا</a> <span>نحو 7 أيام</span>
+<small>هوبارت وخليج واينغلاس، بورت آرثر، فريسينيه، خليج النيران، لونسيستون، جبل كريدل، ستراهان ونهر غوردون</small>
+<small><b>أفضل وقت: أكتوبر–أبريل<i></i></b> <b>الأماكن: 7<i></i></b> <b>1,218 كم<i></i></b> <b>القيادة نحو 16 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=au_swwa">جنوب غرب أستراليا الغربية</a> <span>نحو 5 أيام</span>
+<small>بيرث وجزيرة روتنست، مارغريت ريفر وإسبيرانس، بمبرتون، ألباني، إسبيرانس ولاكي باي</small>
+<small><b>أفضل وقت: مارس–مايو، سبتمبر–نوفمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>1,864 كم<i></i></b> <b>القيادة نحو 21 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=au_coral">ساحل المرجان في أستراليا</a> <span>نحو 6 أيام</span>
+<small>بيرث وجزيرة روتنست، صحراء بيناكلز، نامبونغ، كالباري، شعاب نينغالو وإكسماوث، خليج القرش ومونكي ميا</small>
+<small><b>أفضل وقت: أبريل–أكتوبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>2,911 كم<i></i></b> <b>القيادة نحو 31 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=au_topend">داروين وكاكادو</a> <span>نحو 4 أيام</span>
+<small>داروين وليتشفيلد، ليتشفيلد، نيتميلوك (مضيق كاثرين)، كاكادو</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>1,022 كم<i></i></b> <b>القيادة نحو 12 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=au_red">قلب أستراليا الأحمر</a> <span>نحو 3 أيام</span>
+<small>أليس سبرينغز، كينغز كانيون، أولورو كاتا تجوتا</small>
+<small><b>أفضل وقت: أبريل–سبتمبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>1,271 كم<i></i></b> <b>القيادة نحو 13 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=au_sa">جنوب أستراليا: الكروم وفليندرز وشبه جزيرة إير</a> <span>نحو 4 أيام</span>
+<small>أديلايد وجزيرة الكنغر، وادي باروسا، سلسلة جبال فليندرز، بورت لينكولن</small>
+<small><b>أفضل وقت: أبريل–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>1,664 كم<i></i></b> <b>القيادة نحو 19 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=au_pacific">من سيدني إلى بريزبن على الساحل</a> <span>نحو 5 أيام</span>
+<small>سيدني، وادي هنتر، بورت ستيفنز، بايرون باي، غولد كوست وبايرون باي، بريزبن</small>
+<small><b>أفضل وقت: مارس–مايو، سبتمبر–نوفمبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>1,027 كم<i></i></b> <b>القيادة نحو 12 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=au_kimberley">كيمبرلي: من بروم إلى داروين</a> <span>نحو 4 أيام</span>
+<small>بروم، بورنولولو، كونونورا، نيتميلوك (مضيق كاثرين)، داروين وليتشفيلد</small>
+<small><b>أفضل وقت: مايو–سبتمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>1,952 كم<i></i></b> <b>القيادة نحو 20 س</b></small></li>
+</ul>
+<h4>نيوزيلندا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=oc_nz">نيوزيلندا بجزيرتيها</a> <span>نحو 7 أيام</span>
+<small>أوكلاند، روتوروا وهوبيتون، تونغاريرو وتاوبو، ولينغتون، أبيل تاسمان وكايكورا، كرايستشيرش، بحيرة تيكابو، جبل كوك، ميلفورد ساوند، كوينزتاون وواناكا</small>
+<small><b>أفضل وقت: ديسمبر–أبريل<i></i></b> <b>الأماكن: 10<i></i></b> <b>2,519 كم<i></i></b> <b>القيادة نحو 29 س<i></i></b> <b>عبّارات: 1</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=nz_north">الجزيرة الشمالية في نيوزيلندا</a> <span>نحو 8 أيام</span>
+<small>أوكلاند، روتوروا وهوبيتون، تونغاريرو وتاوبو، نابير، ولينغتون، جبل تاراناكي، كهوف وايتومو، خليج الجزر</small>
+<small><b>أفضل وقت: نوفمبر–أبريل<i></i></b> <b>الأماكن: 8<i></i></b> <b>2,171 كم<i></i></b> <b>القيادة نحو 28 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=nz_south">الجزيرة الجنوبية في نيوزيلندا</a> <span>نحو 9 أيام</span>
+<small>كرايستشيرش، كايكورا، أبيل تاسمان وكايكورا، صخور بوناكايكي، نهر فرانز جوزيف الجليدي، كوينزتاون وواناكا، ميلفورد ساوند، تي أناو وفيوردلاند، كاتلينز، دنيدن، جبل كوك، بحيرة تيكابو</small>
+<small><b>أفضل وقت: ديسمبر–أبريل<i></i></b> <b>الأماكن: 12<i></i></b> <b>2,808 كم<i></i></b> <b>القيادة نحو 36 س</b></small></li>
+</ul>
+<h3 id="sea">جنوب وجنوب شرق آسيا</h3>
+<h4>تايلاند</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=th_north">جولة في شمال تايلاند</a> <span>نحو 4 أيام</span>
+<small>شيانغ ماي وشيانغ راي، باي، شيانغ راي، متنزه سوخوتاي التاريخي</small>
+<small><b>أفضل وقت: نوفمبر–فبراير<i></i></b> <b>الأماكن: 4<i></i></b> <b>1,125 كم<i></i></b> <b>القيادة نحو 17 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=th_central">حول بانكوك</a> <span>نحو 4 أيام</span>
+<small>بانكوك، خاو ياي، أيوتايا، كانشانابوري</small>
+<small><b>أفضل وقت: نوفمبر–فبراير<i></i></b> <b>الأماكن: 4<i></i></b> <b>620 كم<i></i></b> <b>القيادة نحو 8 س</b></small></li>
+</ul>
+<h4>فيتنام</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=vn_central">وسط فيتنام</a> <span>نحو 4 أيام</span>
+<small>دا نانغ وهوي آن، هوي آن، فونغ نها كي بانغ، هوي</small>
+<small><b>أفضل وقت: مارس–أغسطس<i></i></b> <b>الأماكن: 4<i></i></b> <b>660 كم<i></i></b> <b>القيادة نحو 12 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=vn_north">شمال فيتنام: ها لونغ ونينه بينه وسا با</a> <span>نحو 3 أيام</span>
+<small>هانوي وخليج ها لونغ، ترانغ آن، سا با</small>
+<small><b>أفضل وقت: أبريل–مايو، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>818 كم<i></i></b> <b>القيادة نحو 14 س</b></small></li>
+</ul>
+<h4>الهند</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=in_rajasthan">المثلث الذهبي وراجستان</a> <span>نحو 6 أيام</span>
+<small>دلهي، أغرا وتاج محل، رانثامبور، أودايبور، جودبور، جايبور</small>
+<small><b>أفضل وقت: أكتوبر–مارس<i></i></b> <b>الأماكن: 6<i></i></b> <b>1,733 كم<i></i></b> <b>القيادة نحو 27 س</b></small></li>
+</ul>
+<h4>إندونيسيا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=id_java">جاوة وبالي ولومبوك</a> <span>نحو 4 أيام</span>
+<small>يوجياكارتا، جبل برومو، بالي، لومبوك</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>763 كم<i></i></b> <b>القيادة نحو 7 س<i></i></b> <b>عبّارات: 2</b></small></li>
+</ul>
+<h4>سريلانكا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=lk_south">سريلانكا: من سيغيريا إلى غالي</a> <span>نحو 4 أيام</span>
+<small>سيغيريا، كاندي، إيلا، يالا، غالي</small>
+<small><b>أفضل وقت: يناير–أبريل<i></i></b> <b>الأماكن: 5<i></i></b> <b>504 كم<i></i></b> <b>القيادة نحو 10 س</b></small></li>
+</ul>
+<h4>كمبوديا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=kh_south">كمبوديا: من أنغكور إلى كامبوت</a> <span>نحو يومان</span>
+<small>سيام ريب وأنغكور وات، بنوم بنه، كامبوت</small>
+<small><b>أفضل وقت: نوفمبر–فبراير<i></i></b> <b>الأماكن: 3<i></i></b> <b>467 كم<i></i></b> <b>القيادة نحو 9 س</b></small></li>
+</ul>
+<h4>لاوس</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=la_north">لاوس: من فيينتيان إلى لوانغ برابانغ</a> <span>نحو يومان</span>
+<small>فيينتيان، فانغ فينغ، لوانغ برابانغ</small>
+<small><b>أفضل وقت: نوفمبر–مارس<i></i></b> <b>الأماكن: 3<i></i></b> <b>309 كم<i></i></b> <b>القيادة نحو 5 س</b></small></li>
+</ul>
+<h4>ماليزيا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=my_west">ساحل ماليزيا الغربي</a> <span>نحو 4 أيام</span>
+<small>كوالالمبور وبينانغ، ملقا، مرتفعات كاميرون، جورج تاون (بينانغ)</small>
+<small><b>أفضل وقت: مارس–أغسطس<i></i></b> <b>الأماكن: 4<i></i></b> <b>1,101 كم<i></i></b> <b>القيادة نحو 14 س</b></small></li>
+</ul>
+<h4>نيبال</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=np_loop">مثلث نيبال</a> <span>نحو 3 أيام</span>
+<small>كاتماندو، تشيتوان، بوخارا (نيبال)</small>
+<small><b>أفضل وقت: أكتوبر–مارس<i></i></b> <b>الأماكن: 3<i></i></b> <b>502 كم<i></i></b> <b>القيادة نحو 13 س</b></small></li>
+</ul>
+<h3 id="mea">الشرق الأوسط وأفريقيا</h3>
+<h4>عدة بلدان</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=af_south">جنوب القارة الأفريقية بالسيارة</a> <span>نحو 18 يومًا</span>
+<small>كروغر، سوسوسفلي، إيتوشا، دلتا أوكافانغو وماون</small>
+<small><b>أفضل وقت: أكتوبر<i></i></b> <b>الأماكن: 16<i></i></b> <b>8,409 كم<i></i></b> <b>القيادة نحو 101 س</b></small></li>
+</ul>
+<h4>جنوب أفريقيا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=za_garden">طريق الحدائق في جنوب أفريقيا</a> <span>نحو 3 أيام</span>
+<small>كيب تاون، ستيلينبوش، طريق الحدائق ونايسنا، أدو للفيلة</small>
+<small><b>أفضل وقت: أكتوبر–مارس<i></i></b> <b>الأماكن: 4<i></i></b> <b>872 كم<i></i></b> <b>القيادة نحو 10 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=za_kruger">كروغر ودراكنزبرغ</a> <span>نحو 4 أيام</span>
+<small>جوهانسبرغ، كروغر، وادي نهر بلايد وطريق البانوراما، متنزه مالوتي دراكنزبرغ</small>
+<small><b>أفضل وقت: مايو–أغسطس<i></i></b> <b>الأماكن: 4<i></i></b> <b>1,719 كم<i></i></b> <b>القيادة نحو 21 س</b></small></li>
+</ul>
+<h4>الأردن</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=jo_south">الأردن: من البحر الميت إلى البتراء</a> <span>نحو 3 أيام</span>
+<small>عمّان، جبل نيبو والبحر الميت (الأردن)، البتراء ووادي رم</small>
+<small><b>أفضل وقت: مارس–مايو، سبتمبر–نوفمبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>499 كم<i></i></b> <b>القيادة نحو 7 س</b></small></li>
+</ul>
+<h4>المغرب</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=ma_loop">جولة في المغرب</a> <span>نحو 6 أيام</span>
+<small>مراكش والصحراء الكبرى، الصويرة، شفشاون، فاس، مرزوكة، آيت بن حدو وورزازات</small>
+<small><b>أفضل وقت: أبريل، أكتوبر<i></i></b> <b>الأماكن: 6<i></i></b> <b>2,126 كم<i></i></b> <b>القيادة نحو 33 س</b></small></li>
+</ul>
+<h4>تنزانيا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=tz_north">سفاري شمال تنزانيا</a> <span>نحو 3 أيام</span>
+<small>أروشا، تارانغيري، سيرينغيتي ونغورونغورو</small>
+<small><b>أفضل وقت: يناير–فبراير، يونيو–سبتمبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>705 كم<i></i></b> <b>القيادة نحو 14 س</b></small></li>
+</ul>
+<h4>مصر</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=eg_nile">مصر: من القاهرة إلى أسوان</a> <span>نحو يومان</span>
+<small>القاهرة وأهرامات الجيزة، الأقصر، أسوان</small>
+<small><b>أفضل وقت: نوفمبر–مارس<i></i></b> <b>الأماكن: 3<i></i></b> <b>851 كم<i></i></b> <b>القيادة نحو 10 س</b></small></li>
+</ul>
+<h4>ناميبيا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=na_loop">جولة في ناميبيا</a> <span>نحو 4 أيام</span>
+<small>ويندهوك، سوسوسفلي، سواكوبموند، إيتوشا</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>1,625 كم<i></i></b> <b>القيادة نحو 20 س</b></small></li>
+</ul>
+<h3 id="sa">أمريكا الجنوبية</h3>
+<h4>عدة بلدان</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=sa_south">باتاغونيا: من البحيرات إلى توريس ديل باين</a> <span>نحو 6 أيام</span>
+<small>بويرتو فاراس، باريلوتشي، كويايكي، إل كالافاتي وإل تشالتين، توريس ديل باين</small>
+<small><b>أفضل وقت: نوفمبر–مارس<i></i></b> <b>الأماكن: 5<i></i></b> <b>2,250 كم<i></i></b> <b>القيادة نحو 32 س</b></small></li>
+</ul>
+<h4>تشيلي</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=cl_austral">بحيرات تشيلي وكاريتيرا أوسترال</a> <span>نحو 3 أيام</span>
+<small>بوكون، بويرتو فاراس، كويايكي</small>
+<small><b>أفضل وقت: ديسمبر–مارس<i></i></b> <b>الأماكن: 3<i></i></b> <b>1,392 كم<i></i></b> <b>القيادة نحو 19 س</b></small></li>
+<li><a href="/#go?lang=ar&amp;tour=cl_elqui">فالبارايسو ووادي إلكي</a> <span>نحو 3 أيام</span>
+<small>سانتياغو، فالبارايسو، وادي إلكي</small>
+<small><b>أفضل وقت: مارس–مايو، سبتمبر–نوفمبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>1,167 كم<i></i></b> <b>القيادة نحو 13 س</b></small></li>
+</ul>
+<h4>الأرجنتين</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=ar_ruta40">الطريق 40 في الأرجنتين</a> <span>نحو 9 أيام</span>
+<small>كيبرادا دي هوماهواكا، سالتا، ميندوزا، باريلوتشي، إل كالافاتي وإل تشالتين</small>
+<small><b>أفضل وقت: أبريل، أكتوبر–نوفمبر<i></i></b> <b>الأماكن: 5<i></i></b> <b>4,197 كم<i></i></b> <b>القيادة نحو 52 س</b></small></li>
+</ul>
+<h4>الإكوادور</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=ec_andes">شارع البراكين في الإكوادور</a> <span>نحو 3 أيام</span>
+<small>كيتو، كوتوباكسي، بانيوس دي أغوا سانتا، كوينكا</small>
+<small><b>أفضل وقت: يونيو–سبتمبر<i></i></b> <b>الأماكن: 4<i></i></b> <b>541 كم<i></i></b> <b>القيادة نحو 10 س</b></small></li>
+</ul>
+<h4>البرازيل</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=br_gold">ريو وباراتي وأورو بريتو</a> <span>نحو 4 أيام</span>
+<small>ريو دي جانيرو، باراتي، أورو بريتو</small>
+<small><b>أفضل وقت: مايو–سبتمبر<i></i></b> <b>الأماكن: 3<i></i></b> <b>1,176 كم<i></i></b> <b>القيادة نحو 20 س</b></small></li>
+</ul>
+<h4>بيرو</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=pe_south">جنوب بيرو: من ليما إلى كوسكو</a> <span>نحو 7 أيام</span>
+<small>ليما، باراكاس وواكاتشينا، خطوط نازكا، أريكيبا، وادي كولكا، بونو وبحيرة تيتيكاكا، الوادي المقدس وأولانتايتامبو، كوسكو وماتشو بيتشو</small>
+<small><b>أفضل وقت: مايو–أكتوبر<i></i></b> <b>الأماكن: 8<i></i></b> <b>1,986 كم<i></i></b> <b>القيادة نحو 31 س</b></small></li>
+</ul>
+<h4>كولومبيا</h4>
+<ul class="routes">
+<li><a href="/#go?lang=ar&amp;tour=co_coffee">منطقة البن في كولومبيا</a> <span>نحو يومان</span>
+<small>بوغوتا، سالينتو ووادي كوكورا، ميديلين</small>
+<small><b>أفضل وقت: يوليو–أغسطس، ديسمبر–مارس<i></i></b> <b>الأماكن: 3<i></i></b> <b>570 كم<i></i></b> <b>القيادة نحو 10 س</b></small></li>
+</ul>
+</main>
+<footer>
+<p><a href="/#go?lang=ar">ابدأ التخطيط</a></p>
+<nav class="langs" aria-label="لغات أخرى"><a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/en" hreflang="en" lang="en">English</a> <a href="/ko" hreflang="ko" lang="ko">한국어</a> <a href="/ja" hreflang="ja" lang="ja">日本語</a> <a href="/fr" hreflang="fr" lang="fr">Français</a> <a href="/es" hreflang="es" lang="es">Español</a> <a href="/pt" hreflang="pt" lang="pt">Português</a></nav>
+</footer>
+</body>
+</html>
