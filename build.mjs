@@ -67,7 +67,7 @@ data.PARK_ROADS.winter = JSON.parse(read('data/winter_roads.json')).roads.map(({
 data.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 data.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
 if (data.ROAD_COUNTRIES.roads.split(',').length !== data.ROAD_LINES.roads.length) throw new Error('road_countries.json is out of step with road_lines.json: run tools/road_countries.mjs');
-addRoads(data, JSON.parse(read('data/east_roads.json')), JSON.parse(read('data/gap_roads.json')));
+addRoads(data, JSON.parse(read('data/east_roads.json')), JSON.parse(read('data/gap_roads.json')), JSON.parse(read('data/road_times.json')));
 data.STAYS = JSON.parse(read('data/stays.json'));
 const { top, trips } = JSON.parse(read('data/tours.json'));
 data.TOURS = { top, trips };
@@ -130,7 +130,7 @@ data.CLIMATE = Object.fromEntries(rows('data/climate.txt').map(([id, at, place, 
 }));
 data.ZONES = Object.fromEntries(rows('data/timezones.txt').flatMap(([zone, ids]) => ids.split(',').map(id => [id, zone])));
 addCampuses(data, JSON.parse(read('data/universities.json')));
-addPorts(data, JSON.parse(read('data/cruise.json')), JSON.parse(read('data/port_roads.json')), JSON.parse(read('data/cruise_calls.json')));
+addPorts(data, JSON.parse(read('data/cruise.json')), JSON.parse(read('data/port_roads.json')), JSON.parse(read('data/cruise_calls.json')), JSON.parse(read('data/road_times.json')));
 setSightZooms(data);
 // Emergency numbers and what to do after a breakdown on a motorway: by country, then by the state, province or city a stop is in
 // where its rules differ (admin1.txt names each stop's region), and the lines travellers' own countries keep open for them.

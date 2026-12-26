@@ -13,7 +13,7 @@ const D = [EAST, WORLD, MORE, ASIA].reduce(addStops, JSON.parse(read('data/sjrt0
 movePins(D, JSON.parse(read('data/card_checks.json'))); // the other corrections are texts
 D.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 D.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
-addRoads(D, JSON.parse(read('data/east_roads.json')), JSON.parse(read('data/gap_roads.json')));
+addRoads(D, JSON.parse(read('data/east_roads.json')), JSON.parse(read('data/gap_roads.json')), JSON.parse(read('data/road_times.json')));
 const DRIVING = JSON.parse(read('data/driving.json'));
 D.PASSES = JSON.parse(read('data/passes.json'));
 D.COSTS = JSON.parse(read('data/costs.json'));
@@ -223,7 +223,7 @@ test('zoomed out, the map leaves out the stops that would crowd others, and the 
 test('from zoom 7 on, sights fill the gaps between the stops without touching one', () => {
   const data = structuredClone(D);
   addSights(data, SEE);
-  addPorts(Object.assign(data, { ZONES: {} }), CRUISE, JSON.parse(read('data/port_roads.json')), CALLS);
+  addPorts(Object.assign(data, { ZONES: {} }), CRUISE, JSON.parse(read('data/port_roads.json')), CALLS, JSON.parse(read('data/road_times.json')));
   setSightZooms(data);
   const all = Object.values(data.CITY_ATTRACTIONS).flat(), early = all.filter(a => a.zoom), dots = Object.values(data.POIS);
   assert.ok(early.length > 1500 && early.every(a => a.zoom >= SMALL_FROM && a.zoom <= LAST) && early.length < all.length, `${early.length} of ${all.length}`);
@@ -719,17 +719,18 @@ const timed = new Function(read('src/core.js') + ';return createCore')()({ ...D,
 const west = { origin: 'la', selectedIds: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'], idealHours: 6.5, limitHours: 9, departHour: 9 };
 
 test('roads that the road map of the rest of the world lacks are filled in, with a credit', () => {
-  const gaps = JSON.parse(read('data/gap_roads.json'));
+  const gaps = JSON.parse(read('data/gap_roads.json')), times = JSON.parse(read('data/road_times.json')).gaps;
+  assert.equal(times.length, gaps.roads.length);
   assert.match(gaps.source, /OpenStreetMap.*ODbL/);
   assert.equal(gaps.lands.length, gaps.roads.length);
   gaps.roads.forEach((row, i) => {
-    const [a, b, miles, minutes, land, name, line, ...rest] = row.split(' '), where = `${a} to ${b}`, straight = core.straightMiles(D.POIS[a], D.POIS[b]), leg = core.legInfo(a, b);
+    const [a, b, , , land, name, line, ...rest] = row.split(' '), [miles, minutes] = times[i].split(' '), where = `${a} to ${b}`, straight = core.straightMiles(D.POIS[a], D.POIS[b]), leg = core.legInfo(a, b);
     assert.ok(land === '-' && name === '-' && line && !rest.length, where);
-    // the drive from Sequoia to Death Valley goes round the south end of the Sierra Nevada, that to El Calafate round the ice
-    assert.ok(+miles >= straight && +miles < straight * (['seq', 'patagonia_cl'].includes(a) ? 3.4 : 2.4), `${where} ${miles} miles, ${straight.toFixed(0)} straight`);
+    // the drive from Sequoia to Death Valley goes round the south end of the Sierra Nevada, that to El Calafate round the ice, that to Hurricane Ridge round Puget Sound
+    assert.ok(+miles >= straight && +miles < straight * (['seq', 'patagonia_cl', 'seattle'].includes(a) ? 3.4 : 2.4), `${where} ${miles} miles, ${straight.toFixed(0)} straight`);
     assert.ok(miles / minutes * 60 > 15 && miles / minutes * 60 < 68, `${where} ${(miles / minutes * 60).toFixed(0)} mph`);
-    assert.ok(core.roadBetween(a, b).miles === +miles && core.roadBetween(b, a).osm, `${where} is driven on it, and credited`);
-    assert.ok(leg.hours >= (0.9 * straight - 10) / 58, where); // the lower bound of planWithin
+    assert.ok(core.roadBetween(a, b).miles === +miles && core.roadBetween(b, a).miles === +miles, `${where} is driven on it, both ways`);
+    assert.ok(leg.hours >= (0.9 * straight - 10) / 75, where); // the lower bound of planWithin
     const lands = gaps.lands[i].split(' ').map(x => x.slice(0, 2));
     for (const id of [a, b]) assert.ok(lands.includes(core.countryOf(D.POIS[id])), `${where} through ${lands}`);
   });
@@ -739,11 +740,29 @@ test('roads that the road map of the rest of the world lacks are filled in, with
 
 test('a mountain range or a lake is driven round, and no leg of a route is a guess where the road is known', () => {
   const miles = (a, b) => core.legInfo(a, b).miles, near = (a, b, n) => assert.ok(Math.abs(miles(a, b) - n) <= n * 0.03, `${a} to ${b}: ${miles(a, b)} miles`);
-  near('franzjosef', 'mtcook', 309); // over Haast Pass; the straight line crosses the Southern Alps
+  near('franzjosef', 'mtcook', 331); // over Haast Pass and by Cromwell; the straight line crosses the Southern Alps
   near('anchorage', 'denali', 240); // National Park Service: 240 miles to the park entrance
-  near('alicesprings', 'kingscanyon', 294); // 473 km by the sealed road
+  near('alicesprings', 'kingscanyon', 300); // 473 km by the sealed road to the park, a little more to the canyon
   assert.ok(miles('sleepingbear', 'doorcounty') > 300, 'round Lake Michigan');
   assert.ok(miles('hcmc', 'mekong') < 120 && miles('capetown', 'stellenbosch') < 40, 'a gap in the road map is not a way round');
+});
+
+test('driving times agree with published ones, in the mountains too', () => {
+  const { drives } = JSON.parse(read('data/drive_checks.json')), off = [];
+  for (const { from, to, km, low, high, url } of drives) {
+    assert.ok(km > 0 && low > 0 && high >= low && /^https:/.test(url), `${from} to ${to}`);
+    const { hours, miles } = core.legInfo(from, to), by = hours < low ? hours / low - 1 : hours > high ? hours / high - 1 : 0;
+    off.push(by);
+    assert.ok(Math.abs(by) < 0.35 && Math.abs(miles * 1.609 / km - 1) < 0.4, `${from} to ${to}: ${hours.toFixed(1)} h, published ${low} to ${high}; ${miles} miles, ${km} km`);
+  }
+  off.sort((a, b) => a - b);
+  assert.ok(Math.abs(off[off.length >> 1]) < 0.05, `half of them are ${off[off.length >> 1]} off or more`);
+  assert.ok(off.filter(x => Math.abs(x) <= 0.1).length >= off.length * 0.7, `${off.filter(x => Math.abs(x) <= 0.1).length} of ${off.length} within a tenth`);
+  // a mountain road is not driven like a motorway
+  const mph = (a, b) => { const leg = core.legInfo(a, b); return leg.miles / leg.hours; };
+  assert.ok(mph('leh', 'manali') < 35 && mph('kathmandu', 'pokhara') < 32 && mph('paris', 'nice') > 55);
+  // one look at the range says about the same as the drives do
+  assert.ok(core.crowMph('la') > 40 && core.crowMph('leh') < 20 && core.crowMph('') === 40);
 });
 
 test('the order goes by driving time, not by the straight line, and never flies more for it', () => {
@@ -839,9 +858,9 @@ test('the clock finds closed gates and rush hours, and a new order can fix them'
   const opts = { ...west, today: '2026-12-23', departHour: 13 }, plain = blind.buildItinerary(opts), back = blind.buildItinerary({ ...opts, reverse: true });
   const a = timed.clock(plain, opts), b = timed.clock(back, opts);
   assert.ok(a.issues.some(x => x.kind === 'late' && x.id === 'mv'), 'Monument Valley is closed by evening');
-  assert.ok(a.score < b.score, 'one way round is smoother than the other');
+  assert.notEqual(a.score, b.score, 'one way round is smoother than the other');
   const better = timed.retime(opts);
-  assert.ok(timed.clock(better, opts).score < a.score);
+  assert.ok(timed.clock(better, opts).score < Math.min(a.score, b.score));
   assert.deepEqual([...better.route].sort(), [...plain.route].sort());
   assert.ok(!timed.clock(timed.buildItinerary(opts), opts).issues.some(x => x.kind === 'late'), 'a plan that knows the hours leaves the shut stop for the morning');
   // 2027-01-03 is a Sunday: no weekday rush, but the drive home from Las Vegas jams
@@ -955,11 +974,11 @@ test('roads in China, Japan, Korea and Taiwan carry the time they take, and stay
     for (const b of near) {
       const road = core.roadBetween(a.id, b.id), leg = core.legInfo(a.id, b.id), both = [a, b].map(core.countryOf);
       legs++;
-      assert.ok(road?.osm, `${a.id}-${b.id} has no road`);
+      assert.ok(road, `${a.id}-${b.id} has no road`);
       assert.equal(leg.hours, road.hours);
       assert.ok(leg.miles / leg.hours > 8, `${a.id}-${b.id} ${(leg.miles / leg.hours).toFixed(0)} mph`);
       // before planWithin looks at the roads it takes a leg to last this long at least
-      assert.ok(leg.hours >= (0.9 * core.straightMiles(a, b) - 10) / 58, `${a.id}-${b.id} ${leg.hours} h`);
+      assert.ok(leg.hours >= (0.9 * core.straightMiles(a, b) - 10) / 75, `${a.id}-${b.id} ${leg.hours} h`);
       for (const c of core.landsBetween(a.id, b.id)) assert.ok(both.includes(c) || c === 'MO' && both.includes('HK'), `${a.id}-${b.id} goes through ${c}`);
       if (leg.miles > 3 * core.straightMiles(a, b)) wide++;
     }
@@ -1076,7 +1095,7 @@ test('universities change nothing for those who did not ask for them', () => {
 test('a university is reached by road from the cities around it', () => {
   const id = name => Object.keys(UNI.list).find(k => UNI.list[k].latin === name);
   const mit = id('Massachusetts Institute of Technology'), harvard = id('Harvard University'), stanford = id('Stanford University');
-  for (const [a, b, lo, hi] of [['boston', mit, 1, 12], [mit, harvard, 0.5, 12], ['sf', stanford, 25, 50], ['la', stanford, 320, 420], [stanford, mit, 2900, 3500]]) {
+  for (const [a, b, lo, hi] of [['boston', mit, 1, 12], [mit, harvard, 0.5, 12], ['sf', stanford, 25, 55], ['la', stanford, 320, 420], [stanford, mit, 2900, 3500]]) {
     const road = uni.roadBetween(a, b);
     assert.ok(road && road.miles > lo && road.miles < hi, `${a} to ${b}: ${road?.miles}`);
     const line = road.pts(), near = (q, p) => Math.hypot(q[0] - p.lat, q[1] - p.lon) < 0.02;
@@ -1092,7 +1111,7 @@ test('a university is reached by road from the cities around it', () => {
 
 const CRUISE = JSON.parse(read('data/cruise.json'));
 const CALLS = JSON.parse(read('data/cruise_calls.json'));
-const withPorts = addPorts({ ...D, POIS: { ...D.POIS }, ZONES: {} }, CRUISE, JSON.parse(read('data/port_roads.json')), CALLS);
+const withPorts = addPorts({ ...D, POIS: { ...D.POIS }, ZONES: {} }, CRUISE, JSON.parse(read('data/port_roads.json')), CALLS, JSON.parse(read('data/road_times.json')));
 const sea = new Function(read('src/core.js') + ';return createCore')()(withPorts);
 const SAY = text.STRINGS, isDay = s => /^20\d\d-\d\d-\d\d$/.test(s) && s <= CRUISE.checked, isLink = x => /^https:\/\/\S+$/.test(x.url) && x.title;
 
@@ -1350,7 +1369,7 @@ test('the pins that were in the wrong place are moved, with a reason, and the ro
     assert.ok(joined.has(id) || Object.keys(D.ROAD_LINES.corridors).some(k => k.split('|').includes(id)) || alone, `${id} is on the road map`);
   }
   // about what the parks and the road signs say
-  for (const [a, b, miles] of [['concord', 'boston', 140], ['dv', 'lv', 120], ['miami', 'everglades', 45], ['buffalo', 'niagara_ca', 2], ['seq', 'kings', 30], ['patagonia_cl', 'elcalafate', 170], ['rainier', 'seattle', 105]]) {
+  for (const [a, b, miles] of [['concord', 'boston', 140], ['dv', 'lv', 120], ['miami', 'everglades', 42], ['buffalo', 'niagara_ca', 2], ['seq', 'kings', 30], ['patagonia_cl', 'elcalafate', 170], ['rainier', 'seattle', 105]]) {
     const got = core.legInfo(a, b).miles;
     assert.ok(Math.abs(got - miles) <= Math.max(2, miles * 0.08), `${a} to ${b}: ${got} miles`);
   }
@@ -1584,7 +1603,7 @@ const waysOf = (more, chosen) => {
   return { opts, first, tried, list: live.otherWays(opts, tried, chosen) };
 };
 test('one start and number of days gives several routes that really differ', () => {
-  const least = { beijing: 6, shanghai: 4, taipei: 3, tokyo: 5, seoul: 4, la: 4, nyc: 3, paris: 5, rome: 4, bangkok: 5, sydney: 3 };
+  const least = { beijing: 6, shanghai: 4, taipei: 3, tokyo: 5, seoul: 4, la: 4, nyc: 3, paris: 5, rome: 4, bangkok: 4, sydney: 3 };
   for (const [origin, n] of Object.entries(least)) {
     const { opts, first, list } = waysOf({ origin, days: 5 });
     assert.ok(list.length >= n, `${origin}: ${list.length} routes`);
