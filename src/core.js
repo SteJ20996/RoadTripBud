@@ -1437,6 +1437,7 @@ function createCore(DATA) {
   // Fuel by country, tickets by stop, tolls by country and by the days spent there. Every amount keeps its own currency,
   // and whatever has no known price is named instead of being left out in silence.
   const COSTS = DATA.COSTS || { fuel: {}, tolls: {}, tickets: {}, areas: {}, crossings: [] }, FEES = DATA.PASSES || { stops: {}, atb: {} }, KM = 1.609344;
+  const LODGING = DATA.LODGING || { rates: [], stops: {}, rest: {}, camps: {}, levels: [1, 1, 1] };
   // The price of a ticket on a day. Without a date it is the dearest season's; null when that month has no known price.
   function priceOn(spec, day) {
     if (!Array.isArray(spec)) return spec;
@@ -1492,9 +1493,25 @@ function createCore(DATA) {
     });
     return best[days.length];
   }
-  // opts: { people, usHome, litres (per 100 km), diesel, own: { CC: price per litre }, tollRoads, rv, dated, clock }
+  // Every night of a trip but those on board a ship, which are paid with the cruise: the day it ends, the stop, and the
+  // country. A drive cut in two is spent somewhere on the way, so it has no stop. After the last day the trip is over.
+  function nightsOf(plan) {
+    return plan.days.slice(0, -1).flatMap((d, day) => {
+      const last = d.legs.at(-1), id = d.stay || (last ? last.part === last.parts && last.to : d.ashore);
+      if (d.cruise || !last && !id) return [];
+      return [{ day, id: id || '', land: countryAt(POIS[id || (last.part * 2 < last.parts ? last.from : last.to)]) }];
+    });
+  }
+  // What a night costs around a stop, [currency, price, true if no average is published and it is a rough estimate]: a double room, or for `rv` a pitch for a motorhome. `day` picks
+  // the month where prices change with the seasons; without it, the mean of the year. Null where nothing is known.
+  function nightPrice({ id, land }, rv, day = null) {
+    const [cur, p, rough] = (rv ? LODGING.camps[land] : LODGING.rates[LODGING.stops[id] ?? LODGING.rest[land]]) || [];
+    return !cur ? null : [cur, !Array.isArray(p) ? p : day === null ? p.reduce((a, b) => a + b, 0) / 12 : p[new Date(day).getUTCMonth()], !!rough];
+  }
+  // opts: { people, usHome, litres (per 100 km), diesel, own: { CC: price per litre }, tollRoads, rv, dated, clock,
+  //   beds: { rooms, level (0 to 2), own: { CC or rv_CC: price of a night } } or null to leave the nights out }
   function tripCosts(plan, opts) {
-    const people = opts.people, sums = {}, fuel = new Map(), roads = new Map(), crossed = [], left = { sea: 0, fuel: [], toll: [], tickets: [] };
+    const people = opts.people, sums = {}, fuel = new Map(), roads = new Map(), crossed = [], left = { sea: 0, fuel: [], toll: [], tickets: [], beds: [] };
     const add = (cur, n) => { if (n) sums[cur] = (sums[cur] || 0) + n; };
     const moneyIn = code => COSTS.fuel[code]?.cur || COSTS.tolls[code]?.cur || (code === 'MO' ? 'MOP' : MONEY[code] || 'EUR');
     const pump = (code, ends) => {
@@ -1584,12 +1601,24 @@ function createCore(DATA) {
     pass(us, FEES.atb[opts.usHome ? 'resident' : 'nonresident'], 'USD', 'atb');
     pass(scan, people > 1 ? Math.min(COSTS.scanGroup, COSTS.scanAdult * people) : COSTS.scanAdult, 'CAD', 'parkscan');
     for (const x of tickets) if (x.cost) add(x.cur, x.cost);
-    return { sums, fuel: [...fuel.values()], tolls, tickets, left };
+
+    // The nights, by country: a room for every two people, or one pitch however many they are.
+    const beds = new Map(), stay = opts.beds, many = opts.rv ? 1 : stay?.rooms || Math.ceil(people / 2);
+    if (stay) for (const n of nightsOf(plan)) {
+      const code = n.land, key = opts.rv ? `rv_${code}` : code, known = nightPrice(n, opts.rv, opts.dated ? opts.clock.days[n.day].day : null);
+      const b = beds.get(code) || { code, key, cur: known?.[0] || moneyIn(code), nights: 0, many, cost: 0 }, usual = known && known[1] * (opts.rv ? 1 : LODGING.levels[stay.level ?? 1]);
+      b.nights++;
+      if (known?.[2] && !stay.own?.[key]) b.rough = true;
+      if (stay.own?.[key] || usual) b.cost += (stay.own?.[key] || usual) * many; else b.unknown = true;
+      beds.set(code, b);
+    }
+    for (const b of beds.values()) b.unknown ? left.beds.push(b.code) : add(b.cur, b.cost);
+    return { sums, fuel: [...fuel.values()], tolls, tickets, beds: [...beds.values()], left };
   }
 
   return {
     REGION_PRESETS, continentOf, countryOf, countryAt, landsBetween, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
     legInfo, crowMph, corridor, roadBetween, roadPath, slicePath, seaPaths, cruisePaths, optimizeRoute, buildItinerary: inSeason(buildItinerary), planTrip: inSeason(planTrip), waysFor, otherWays, heading, bearing, wholeTrip: inSeason(wholeTrip), TOURS, tour, clock, retime: inSeason(retime), season, WINTER, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
-    presetStops, nearbyIds, autoSelect, scoreTier, currencyOf, findPrices, tripCosts, priceOn, cheapestPasses, milesByLand, airportsOf, hopBetween
+    presetStops, nearbyIds, autoSelect, scoreTier, currencyOf, findPrices, tripCosts, nightsOf, nightPrice, priceOn, cheapestPasses, milesByLand, airportsOf, hopBetween
   };
 }

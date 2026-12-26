@@ -1695,8 +1695,54 @@ test('browser', opts, async s => {
       const s = await q.evaluate(() => JSON.parse(localStorage.sjrt01_state));
       assert.deepEqual([s.selected, s.tripDays, s.idealHours, s.startDate, s.lang], [['la', 'lv'], 0, 6.5, '', 'zh-TW']);
     }),
+    s.test('trip cost: nights by room, class of hotel, own price and season', async t => {
+      const p = await open(t, { state: { origin: 'slc', selected: ['slc', 'grandteton', 'yellowstone'], states: [], startDate: '2027-07-10' } });
+      const num = s => Number(s.replace(/[^\d.]/g, '')), out = p.locator('#costOut'), sum = async () => num(await p.locator('#costSum').innerText());
+      await p.click('#costs > summary');
+      const beds = async () => num(await out.locator('h3 b').first().innerText()), usual = await beds(), all = await sum(), nights = +(await out.locator('.costs small').first().innerText()).match(/^(\d+) 晚$/)[1];
+      assert.match(await out.locator('h3').first().innerText(), /住宿/);
+      assert.equal(nights, await p.locator('#dayList .day').count() - 1);
+      const line = p.locator('[data-room]').first(), room = num(await line.innerText());
+      assert.match(await line.innerText(), /^一間房約 US\$\d+$/);
+      const until = f => p.waitForFunction(([was]) => +document.querySelector('#costOut h3 b').textContent.replace(/[^\d.]/g, '') !== was, [f]);
+      await p.click('[data-level="2"]');
+      await until(usual);
+      const comfort = await beds();
+      assert.ok(comfort > usual * 1.2 && num(await line.innerText()) > room * 1.2, 'the line under each day changes with it');
+      assert.equal(await p.locator('[data-level="2"]').getAttribute('aria-pressed'), 'true');
+      // five people take three rooms, or as many as they say
+      await p.fill('[data-cost=people]', '5');
+      await p.keyboard.press('Tab');
+      await until(comfort);
+      assert.ok(Math.abs(await beds() - comfort * 3) <= 3 && await p.locator('[data-cost=rooms]').getAttribute('placeholder') === '3');
+      const three = await beds();
+      await p.fill('[data-cost=rooms]', '2');
+      await p.keyboard.press('Tab');
+      await until(three);
+      const two = await beds();
+      // their own price for a night counts for every night there; Tab goes on although the list is drawn anew
+      await p.fill('[data-price=bed][data-key=US]', '100');
+      await p.keyboard.press('Tab');
+      await until(two);
+      assert.equal(await beds(), 200 * nights);
+      assert.equal(num(await line.innerText()), 100);
+      await p.reload();
+      await p.waitForSelector('.day', { state: 'attached' });
+      assert.deepEqual([await p.locator('[data-price=bed][data-key=US]').inputValue(), await p.locator('[data-cost=rooms]').inputValue()], ['100', '2']);
+      await p.click('#costs > summary');
+      await p.uncheck('[data-cost=costBeds]');
+      await p.waitForFunction(() => /油錢/.test(document.querySelector('#costOut h3').textContent));
+      assert.ok(await sum() < all && await p.locator('#bedForm').isHidden());
+      assert.match(await out.innerText(), /沒有算進去[^]*住宿/);
+      // a motorhome pays for a pitch, and no class of hotel is asked for
+      const q = await open(t, { state: { origin: 'la', selected: ['la', 'sf'], states: [], travel: 'rv', lang: 'en' } });
+      await q.click('#costs > summary');
+      assert.match(await q.locator('#costOut h3').first().innerText(), /RV sites/);
+      assert.equal(await q.locator('[data-level], [data-cost=rooms]').count(), 0);
+      assert.equal(await q.locator('[data-price=bed]').getAttribute('data-key'), 'rv_US');
+    }),
     s.test('trip cost: fuel, tolls and tickets follow the traveller\'s own figures', async t => {
-      const p = await open(t, { state: { origin: 'lv', selected: ['lv', 'zion', 'bryce', 'gc', 'mv'], states: [] } });
+      const p = await open(t, { state: { origin: 'lv', selected: ['lv', 'zion', 'bryce', 'gc', 'mv'], states: [], costs: { noBeds: true } } });
       const sum = async () => Number((await p.locator('#costSum').innerText()).replace(/[^\d.]/g, ''));
       const first = await sum();
       assert.ok(first > 250, 'the total shows before the panel is opened');
@@ -1707,7 +1753,7 @@ test('browser', opts, async s => {
       const home = await sum();
       assert.ok(Math.abs(first - home - 170) <= 2);
       // a price from the pump, typed per gallon; Tab goes on to the next field although the list is drawn anew
-      await p.fill('[data-pump=US]', '10');
+      await p.fill('[data-price=pump][data-key=US]', '10');
       await p.keyboard.press('Tab');
       await p.waitForFunction(() => document.querySelector('#costOut .costs b').textContent.includes('US$33'));
       assert.ok(await sum() > home);
@@ -1717,16 +1763,16 @@ test('browser', opts, async s => {
       await p.click('[data-kind=diesel]');
       assert.equal(await p.locator('[data-kind=diesel]').getAttribute('aria-pressed'), 'true');
       await p.click('#tripTools [data-tool=export]');
-      assert.match(await p.inputValue('#exportText'), /== 旅費估算 ==\n合計：US\$[^]*柴油[^]*沒有算進去：\n {2}- 住宿/);
+      assert.match(await p.inputValue('#exportText'), /== 旅費估算 ==\n合計：US\$[^]*柴油[^]*沒有算進去：\n {2}- 住宿\n {2}- 餐飲/);
       await p.keyboard.press('Escape');
       // kept for the next visit, and never part of a shared link
       await p.reload();
       await p.waitForSelector('.day', { state: 'attached' });
       assert.equal(await p.locator('[data-cost=use]').inputValue(), '14.7');
-      assert.equal(await p.locator('[data-pump=US]').inputValue(), '10');
+      assert.equal(await p.locator('[data-price=pump][data-key=US]').inputValue(), '10');
 
       // several currencies stay apart until one is chosen
-      const q = await open(t, { state: { origin: 'munich', selected: ['munich', 'zurich', 'innsbruck'], states: [] } });
+      const q = await open(t, { state: { origin: 'munich', selected: ['munich', 'zurich', 'innsbruck'], states: [], costs: { noBeds: true } } });
       assert.match(await q.locator('#costSum').innerText(), /€[\d,.]+ \+ CHF|CHF [\d,.]+ \+ €/);
       await q.click('#costs > summary');
       const tolls = q.locator('#costOut .costs').nth(1);

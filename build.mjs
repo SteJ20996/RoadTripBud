@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { addStops, addAreas, addCampuses, addNames, addPorts, addRoads, addSights, markMedia, movePins } from './tools/add_stops.mjs';
 import { readTickets } from './tools/costs.mjs';
+import { lodgingFor } from './tools/lodging.mjs';
 import { cardTexts, readEnglish } from './tools/english.mjs';
 import { LOGO_CSS } from './tools/logo.mjs';
 import { headOf, introOf, makePages, SITE_NAME } from './tools/pages.mjs';
@@ -149,6 +150,9 @@ for (const [id, p] of Object.entries(data.POIS)) {
   const [code, wide] = own ? [own, ''] : regionOf[id], key = sos.regions[code] ? code : wide && sos.regions[`${code.slice(0, 2)}:${wide}`] ? `${code.slice(0, 2)}:${wide}` : '';
   if (key) data.SOS.at[id] = key;
 }
+// What a night costs around every stop: the line of the stop itself, of its region or of its country.
+const landOf = p => p.id === 'macau' ? 'MO' : !p.state.includes('-') ? 'US' : /^(CA|MX)-/.test(p.state) ? p.state.slice(0, 2) : p.state.split('-')[1].replace(/^UK$/, 'GB');
+data.LODGING = lodgingFor(read('data/lodging.txt'), Object.fromEntries(Object.entries(regionOf).map(([id, [code]]) => [id, code])), Object.fromEntries(Object.values(data.POIS).map(p => [p.id, landOf(p)])));
 for (const id of Object.keys(sos.cities)) if (!data.POIS[id]) throw new Error(`emergency.json: unknown city ${id}`);
 for (const [code, c] of Object.entries(sos.countries)) {
   if (!data.DRIVING.countries[code]) throw new Error(`emergency.json: ${code} has no driving rules`);
@@ -181,7 +185,7 @@ const script = code => `<script>\n${code.replace(/<\/script/gi, '<\\/script')}\n
 const CARD_ONLY = ['sources', 'truth', 'cutoff', 'summary', 'why', 'reserve', 'resUrl', 'hours', 'tour', 'url'];
 const EMPTY = { CITY_ATTRACTIONS: {}, GUIDES: {}, PARK_ROADS: { parks: {} }, AIR: { rides: {}, places: {}, operators: {} }, US_CAMPS: { parks: {} }, DRIVING: { countries: {} }, TRANSIT: { cities: {} },
   CLIMATE: {}, UNI_LISTS: {}, SOS: { countries: {}, regions: {}, cities: {}, consular: [], at: {} }, CHECKS: { stops: {} }, NOTICES: {} };
-const ROUTING = { ROAD_LINES: null, ROAD_COUNTRIES: null, PORT_ROADS: null, WINTER: null, VISIT_HOURS: {}, STAYS: { stops: {}, sights: {} }, HOPS: { airports: {}, airlines: {}, routes: {}, boats: [], eu: {} },
+const ROUTING = { ROAD_LINES: null, ROAD_COUNTRIES: null, PORT_ROADS: null, WINTER: null, LODGING: null, VISIT_HOURS: {}, STAYS: { stops: {}, sights: {} }, HOPS: { airports: {}, airlines: {}, routes: {}, boats: [], eu: {} },
   PASSES: { atb: {}, passes: {}, stops: {} }, COSTS: { fuel: {}, tolls: {}, tickets: {}, areas: {}, crossings: [] }, CRUISE: { lines: {}, ports: {} } };
 const parts = { places: {}, routes: { SIGHT_COUNTS: Object.fromEntries(Object.entries(data.CITY_ATTRACTIONS).map(([id, list]) => [id, list.length])) }, cards: {} };
 for (const [key, value] of Object.entries(data)) {
