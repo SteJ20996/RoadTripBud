@@ -28,8 +28,8 @@ const BATCHES = ['world_stops', 'more_stops', 'asia_stops'].map(f => Object.valu
 const NAMES = Object.fromEntries(['asia_stops', 'world_stops'].flatMap(f => Object.entries(JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8')).stops)).map(([id, s]) => [id, s.name.split(' ')[0]]));
 const ADDED = BATCHES.flat().length, ADVISED = BATCHES.flat().filter(p => p.advisory?.level === 'essential').length; // in no preset
 // Most tests begin with a trip. `state: null` is a first visit, which has none.
-const TRIP = { hello: true, rangeSet: false, origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'], states: ['CA', 'NV', 'UT', 'AZ'] };
-async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CLOSED, weather = true, rates = true, tilesUpTo = 99, hash = '' } = {}) {
+const TRIP = { hello: true, lang: 'zh-TW', rangeSet: false, origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'], states: ['CA', 'NV', 'UT', 'AZ'] };
+async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CLOSED, weather = true, rates = true, tilesUpTo = 99, hash = '', ...more } = {}) {
   const ctx = await browser.newContext({ locale, ...(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } }) });
   ctx.setDefaultTimeout(8000);
   const page = await ctx.newPage(), errors = [], urls = [];
@@ -49,6 +49,10 @@ async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CL
     return r.abort();
   });
   if (state) await page.addInitScript(s => { if (!localStorage.sjrt01_state) localStorage.sjrt01_state = JSON.stringify(s); }, { ...TRIP, ...state });
+  if ('says' in more) await page.addInitScript(([says, saved]) => {
+    for (const [k, v] of [['languages', says], ['language', says?.[0] || '']]) Object.defineProperty(navigator, k, { get: () => v });
+    if (saved && !localStorage.sjrt01_state) localStorage.sjrt01_state = saved;
+  }, [more.says, more.saved]);
   await page.goto(PAGE + hash);
   await page.waitForSelector('#dayList > *', { state: 'attached' });
   t.after(async () => { await ctx.close(); assert.deepEqual(errors, []); });
@@ -722,6 +726,11 @@ test('browser', opts, async s => {
       assert.ok(await p.isDisabled('#planApply'));
       assert.equal(await p.locator('#leafletMap .pin').count() + await p.locator('.day').count(), 0, 'and no route is shown behind the questions');
       for (const [locale, lang] of [['zh-CN', 'zh-CN'], ['zh-HK', 'zh-TW'], ['es-ES', 'es-MX'], ['de-DE', 'en']]) assert.equal(await (await open(t, { state: null, locale })).inputValue('#helloLang'), lang);
+      // a browser that does not say what it speaks gets Simplified Chinese, and so does one whose saved settings cannot be read
+      for (const [says, saved] of [[[]], [undefined], [['und']], [['C']], [[], '{broken'], [[], '{"lang":"xx"}']]) {
+        const q = await open(t, { state: null, says, saved });
+        assert.equal(await q.evaluate(() => document.documentElement.lang), 'zh-Hans', `${says} ${saved}`);
+      }
       assert.equal(await text(p, '#planTitle'), 'Set up your trip');
       await p.reload();
       assert.ok(await p.locator('#planDialog').isVisible(), 'nothing chosen yet, so it asks again');
