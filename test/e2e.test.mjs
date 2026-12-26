@@ -1093,7 +1093,7 @@ test('browser', opts, async s => {
       for (const phone of [false, true]) {
         const p = await open(t, { phone, state: { lang: 'zh-CN' } });
         const bar = await p.$$eval('.map-top button, .map-top select', all => all.map(e => e.getBoundingClientRect().height));
-        assert.deepEqual([...new Set(bar)], [44]);
+        assert.deepEqual([...new Set(bar)], [phone ? 36 : 44]);
         await p.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));
         await p.waitForSelector('.cost-form select', { state: 'attached' });
         const menus = await p.$$eval('select', all => all.map(e => { const c = getComputedStyle(e); return { id: e.id || e.closest('[id]').id, own: c.appearance === 'none' && c.backgroundImage.includes('svg'), left: parseFloat(c.paddingLeft), right: Math.abs(parseFloat(c.backgroundPositionX.split('-').pop())), room: parseFloat(c.paddingRight) }; }));
@@ -1274,23 +1274,29 @@ test('browser', opts, async s => {
       await right('Google', low.lat);
     }),
     s.test('phone: nothing overflows, sheet opens, controls do not overlap', async t => {
+      const PARTS = ['.fly', '.recent', '#overviewBtn', '#resetBtn', '#layersBtn', '#legend', '#scale', '.sign'];
+      const boxesOf = p => p.evaluate(all => all.map(s => { const b = document.querySelector(s).getBoundingClientRect(); return { s, l: b.left, r: b.right, t: b.top, b: b.bottom }; }), PARTS);
+      const apart = (boxes, w, h, who) => { for (const a of boxes) {
+        assert.ok(a.r > a.l && a.l >= 9 && a.r <= w - 9 && a.t >= 0 && a.b <= h, `${who} ${a.s} ${a.l}-${a.r}`);
+        for (const b of boxes) if (a.s < b.s) assert.ok(a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= a.t, `${who} ${a.s} over ${b.s}`);
+      } };
       const narrow = await open(t, { phone: true });
-      await narrow.setViewportSize({ width: 360, height: 740 });
+      await narrow.setViewportSize({ width: 360, height: 640 });
       for (const lang of await narrow.$$eval('#langSelect option', all => all.map(e => e.value))) { // the longest words of nine languages on a small phone
         await narrow.selectOption('#langSelect', lang);
-        const [dock, ...rest] = await narrow.evaluate(() => ['#labelDock', '.fly', '#overviewBtn', '.recent', '#resetBtn'].map(s => { const b = document.querySelector(s).getBoundingClientRect(); return { s, l: b.left, r: b.right, t: b.top, b: b.bottom }; }));
-        for (const x of rest) assert.ok(x.l >= 9 && x.r <= 351 && (x.r <= dock.l || dock.r <= x.l || x.b <= dock.t), `${lang} ${x.s} ${x.l}-${x.r}`);
+        await narrow.waitForFunction(() => Math.abs(document.querySelector('.tabs').getBoundingClientRect().bottom - innerHeight) < 1.5, null, { timeout: 3000 }); // all of the sheet's head shows, however many lines it takes
+        const boxes = await boxesOf(narrow), row = boxes.slice(0, 4);
+        apart(boxes, 360, 640, lang);
+        assert.ok(row.every(x => x.t === row[0].t && x.b - x.t <= 36), `${lang}: one low row`);
+        assert.ok(boxes.at(-1).t - boxes[4].b > 300, `${lang}: the map is free between the buttons and the sheet, but for the legend`);
       }
       for (const lang of ['ar', 'pt-BR', 'zh-TW']) {
         const p = await open(t, { phone: true, state: { lang } });
         assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
-        const boxes = await p.evaluate(() => ['#labelDock', '.fly', '#overviewBtn', '.recent', '#resetBtn', '#legend', '#scale', '.base', '.sign'].map(s => { const b = document.querySelector(s).getBoundingClientRect(); return { s, l: b.left, r: b.right, t: b.top, b: b.bottom }; }));
-        for (const a of boxes) {
-          assert.ok(a.l >= 0 && a.r <= 390 && a.t >= 0 && a.b <= 844, a.s);
-          for (const b of boxes) if (a.s < b.s) assert.ok(a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= a.t, `${a.s} over ${b.s}`);
-        }
+        apart(await boxesOf(p), 390, 844, lang);
         await p.tap('#tab-places');
         assert.ok(await p.locator('#panel').evaluate(e => e.classList.contains('open')));
+        assert.equal(await p.locator('#layersBtn').isVisible(), false, 'or the sheet cuts it in half');
         await p.locator('#placeList [data-open=lv]').scrollIntoViewIfNeeded();
         await p.waitForTimeout(350);
         await p.tap('#placeList [data-open=lv]');
@@ -1298,6 +1304,50 @@ test('browser', opts, async s => {
         await p.waitForFunction(() => +document.getElementById('zoomLevel').textContent >= 10);
         assert.ok(await p.locator('#card').isHidden());
       }
+    }),
+    s.test('phone: one button holds the kind of map and the four ways to name places, and the legend unfolds', async t => {
+      const p = await open(t, { phone: true }), dock = p.locator('#labelDock'), names = () => p.locator('#leafletMap .lbl:not(.day):visible').count();
+      assert.equal(await dock.isVisible(), false);
+      await p.tap('#layersBtn');
+      assert.equal(await p.getAttribute('#layersBtn', 'aria-expanded'), 'true');
+      assert.equal(await p.locator('#labelDock [data-label]:visible').count(), 4);
+      const box = await dock.boundingBox();
+      assert.ok(box.x >= 9 && box.x + box.width <= 381, 'inside the screen');
+      assert.ok(await names() > 0);
+      await p.tap('#labelDock [data-label=none]');
+      assert.equal(await names(), 0);
+      assert.ok(await dock.isVisible(), 'stays, so that one can compare');
+      await p.tap('#labelDock [data-base=satellite]');
+      assert.equal(await p.getAttribute('[data-base=satellite]', 'aria-pressed'), 'true');
+      const [x, y] = await p.evaluate(() => { // a finger also hits what is near it
+        const taken = [...document.querySelectorAll('.float, #panel, #leafletMap .leaflet-marker-icon *')].map(e => e.getBoundingClientRect()).filter(r => r.width);
+        for (let y = 200; y < 700; y += 9) for (let x = 20; x < 370; x += 9) if (!taken.some(r => x > r.left - 24 && x < r.right + 24 && y > r.top - 24 && y < r.bottom + 24)) return [x, y];
+      });
+      await p.touchscreen.tap(x, y); // open country
+      assert.equal(await dock.isVisible(), false, 'a tap on the map puts it away');
+      await p.tap('#layersBtn');
+      await p.tap('#engineBtn');
+      assert.ok(await p.locator('dialog[open] #keyForm, dialog[open] [name=engine]').first().isVisible() || await p.locator('dialog[open]').count());
+      await p.keyboard.press('Escape');
+      assert.equal(await dock.isVisible(), false);
+      // the legend: one list, the rest when pressed
+      assert.equal(await p.locator('#legHint').isVisible(), false);
+      const low = (await p.locator('#legend').boundingBox()).height;
+      await p.tap('.leg-more');
+      assert.ok(await p.locator('#legHint').isVisible());
+      assert.ok((await p.locator('#legend').boundingBox()).height > low && low <= 46, `${low} px`);
+      await p.tap('.leg-more');
+      assert.equal(await p.locator('#legHint').isVisible(), false);
+      // the buttons of the trip stand two by two, the first alone when their number is odd
+      await p.tap('#tab-trip');
+      await p.waitForTimeout(350);
+      const [plan, text] = await p.$$eval('#tripTools > .wide', all => all.map(e => { const r = e.getBoundingClientRect(); return { y: r.top, h: r.height, w: r.width }; }));
+      assert.ok(plan.y === text.y && plan.h === text.h && Math.abs(plan.w - text.w) < 1 && plan.h < 50, JSON.stringify([plan, text]));
+      // a wide screen has everything in sight again
+      await p.setViewportSize({ width: 1200, height: 800 });
+      assert.ok(await dock.isVisible() && await p.locator('.map-bottom .base').isVisible());
+      assert.equal(await p.locator('#layersBtn').isVisible(), false);
+      assert.match(await p.innerText('#overviewBtn'), /路線全覽/, 'in words where there is room');
     }),
     s.test('Google: China shifts on road maps only, Korea never, routes fade', async t => {
       const p = await open(t, { google: true });
