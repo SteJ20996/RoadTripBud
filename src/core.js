@@ -294,8 +294,9 @@ function createCore(DATA) {
   const milesIn = (text, miles) => text ? text.split(' ').map(x => { const [, code, d] = x.match(/^(\w\w)([\d.]*)$/); return [code, d ? +d : miles]; }) : [];
   const roadLands = THROUGH.roads.split(',');
   // The part of a road that is expressway, in fiftieths, one character for each row (see addRoads); East Asia's are told by their number instead.
-  const fastOf = i => LINES.fast?.[i] ? (LINES.fast.charCodeAt(i) - 48) / 50 : null;
-  const barred = through => { const codes = through.map(([code]) => code); return codes.some(code => NEVER.includes(code)) || SHUT.some(pair => pair.every(code => codes.includes(code))); };
+  const fastOf = i => { const c = i < GAPS ? LINES.fast?.[i] : LINES.fast2?.[i - GAPS]; return c ? (c.charCodeAt(0) - 48) / 50 : null; };
+  // A road from one to the other by way of a third country (Bangkok to the Mekong through Laos) never meets the shut border.
+  const barred = through => through.some(([code], i) => NEVER.includes(code) || i && SHUT.some(pair => pair.includes(code) && pair.includes(through[i - 1][0]) && code !== through[i - 1][0]));
   // The countries a road runs through, as codes, and whether one of them is closed: read once, used in every search. So is its cost in
   // minutes: where they are driving times a mile counts six seconds on top, or a way 50 miles longer would win by a minute.
   const withCodes = edge => Object.assign(edge, { codes: edge.through.map(([code]) => code), closed: edge.through.some(([code]) => CLOSED.includes(code)),
@@ -306,7 +307,7 @@ function createCore(DATA) {
     if (portOnly) row = row[0];
     const [a, b, miles, minutes, land, name] = row.split(' ', 6);
     const timed = !portOnly && i >= TIMED;
-    const edge = withCodes({ miles: +miles, minutes: +minutes, hours: minutes / 60, timed, fast: portOnly ? 0 : fastOf(i), whole: !portOnly && i >= GAPS, land, name: name === '-' ? '' : name.replace('_', ' '), row, portOnly, through: milesIn(land === '-' ? roadLands[i] : land, +miles) });
+    const edge = withCodes({ miles: +miles, minutes: +minutes, hours: minutes / 60, timed, fast: portOnly ? 0 : fastOf(i), whole: !portOnly && i >= GAPS, land, name: name === '-' ? '' : name.replace('_', ' '), boat: portOnly ? '' : LINES.boats?.[i], row, portOnly, through: milesIn(land === '-' ? roadLands[i] : land, +miles) });
     if (barred(edge.through)) return;
     for (const [from, to, back] of [[a, b, false], [b, a, true]]) {
       if (!network.has(from)) network.set(from, []);
@@ -450,7 +451,7 @@ function createCore(DATA) {
     if (miles > straightMiles(a, b) * 5 + 40 && !edges.every(e => e.timed) && !LINES.round?.includes(aId < bId ? `${aId}|${bId}` : `${bId}|${aId}`)) return null;
     // The map was not drawn for universities and ports, so a long way round to one mostly means its own road is missing.
     if ([a, b].some(isExtra) && miles > straightMiles(a, b) * 1.8 + 10) return null;
-    const road = { miles, hours: edges.reduce((s, e) => s + e.hours, 0), pts: () => edges.flatMap((e, i) => {
+    const road = { miles, hours: edges.reduce((s, e) => s + e.hours, 0), boats: edges.map(e => e.boat).filter(Boolean).join(', '), pts: () => edges.flatMap((e, i) => {
       const pts = e.line ? [...e.line] : decodeAt(e.row.slice(e.row.lastIndexOf(' ') + 1), 1e4);
       return (e.back ? pts.reverse() : pts).slice(i ? 1 : 0);
     }) };
@@ -665,7 +666,7 @@ function createCore(DATA) {
       const c = info.sea ? null : corridor(from, to), road = info.sea ? null : roadBetween(from, to);
       const parts = !info.sea && info.hours > limit ? Math.max(Math.ceil(info.hours / limit), Math.round(info.hours / ideal)) : 1;
       for (let p = 0; p < parts; p++) {
-        legs.push({ from, to, sea: info.sea, hwy: c ? c.hwy : road ? road.names.join(' ➔ ') : '', estimated: !info.sea && !c && !road,
+        legs.push({ from, to, sea: info.sea, hwy: c ? c.hwy : road ? road.names.join(' ➔ ') : '', estimated: !info.sea && !c && !road, boats: road?.boats || '',
           miles: parts > 1 ? Math.round(info.miles / parts) : info.miles, hours: info.hours / parts,
           part: p + 1, parts, fracFrom: p / parts, fracTo: (p + 1) / parts });
       }
@@ -1447,7 +1448,8 @@ function createCore(DATA) {
       return near.length ? near.reduce((a, b) => a + b, 0) / near.length : f?.[kind] || null;
     };
     plan.days.forEach((d, i) => d.legs.forEach(l => {
-      if (l.sea) { if (l.part === 1) left.sea++; return; }
+      if ((l.sea || l.boats) && l.part === 1) left.sea++; // fares are not known, nor are those of a car ferry on the way
+      if (l.sea) return;
       const onExpressway = expressways(l.from, l.to);
       for (const [code, miles] of milesByLand(l)) {
         const f = fuel.get(code) || { code, cur: moneyIn(code), miles: 0, litres: 0, cost: 0 }, litres = miles * KM * opts.litres / 100, price = pump(code, [l.from, l.to]);

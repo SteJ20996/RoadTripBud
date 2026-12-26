@@ -1,0 +1,22 @@
+{
+ "checked": "2026-12-26",
+ "note": "汽車渡輪本身就是這條公路的一段（或唯一的車路），全年每天開。只收鄰近站點的車路真的用得到的。分鐘＝航程加上等船與上下船：班次密的加 20 分鐘，約一小時一班的加 30 分鐘，日潭河的纜索渡輪加 15 分鐘。等船時間是估計，夏天排隊可能更久。",
+ "ferries": [
+  {"name": "Messina – Villa San Giovanni", "a": [15.5617, 38.2103], "b": [15.633, 38.2211], "km": 6.5, "min": 40, "crossing": 20, "url": "https://carontetourist.it/en/strait-messina"},
+  {"name": "Halhjem – Sandvikvåg", "a": [5.4264, 60.1456], "b": [5.3337, 59.9685], "km": 21.3, "min": 65, "crossing": 45, "url": "https://torghatten.no/en/our-routes/1018"},
+  {"name": "Arsvågen – Mortavika", "a": [5.4538, 59.1707], "b": [5.5885, 59.1375], "km": 9.1, "min": 44, "crossing": 24, "url": "https://www.fjord1.no/eng/Routes-and-timetables/Rogaland/Mortavika-Arsvaagen"},
+  {"name": "Lavik – Oppedal", "a": [5.5068, 61.1048], "b": [5.5041, 61.0548], "km": 5.7, "min": 40, "crossing": 20, "url": "https://www.fergeruter.info/rutetider/lavik-oppedal"},
+  {"name": "Festøya – Solavågen", "a": [6.3323, 62.3748], "b": [6.3285, 62.4137], "km": 4.6, "min": 40, "crossing": 20, "url": "https://www.fergeruter.info/rutetider/festoya-solavagen"},
+  {"name": "Molde – Vestnes", "a": [7.1691, 62.7369], "b": [7.0851, 62.6518], "km": 11.5, "min": 53, "crossing": 33, "url": "https://www.fergeruter.info/rutetider/molde-vestnes"},
+  {"name": "Halsa – Kanestraum", "a": [8.227, 63.0683], "b": [8.1252, 63.0532], "km": 5.4, "min": 40, "crossing": 20, "url": "https://www.fjord1.no/eng/routes-and-timetables/moere-og-romsdal/halsa-kanestraum"},
+  {"name": "Eidsdal – Linge", "a": [7.1716, 62.2629], "b": [7.187, 62.2842], "km": 2.6, "min": 43, "crossing": 13, "url": "https://www.fjord1.no/eng/Timetables/Moere-og-Romsdal/Eidsdal-Linge"},
+  {"name": "Hella – Vangsnes", "a": [6.5975, 61.2074], "b": [6.6376, 61.1751], "km": 4.6, "min": 45, "crossing": 15, "url": "https://driftsmeldinger.norled.no/en/maps-and-schedules/ferry/sogn-and-fjordane"},
+  {"name": "Hjelmeland – Nesvik", "a": [6.1656, 59.2344], "b": [6.159, 59.2612], "km": 3.0, "min": 33, "crossing": 13, "url": "https://www.fjordnorway.com/en/transport/ferry-hjelmeland---nesvik"},
+  {"name": "Bognes – Skarberget", "a": [16.076, 68.225], "b": [16.235, 68.2326], "km": 7.9, "min": 55, "crossing": 25, "url": "https://www.fjord1.no/eng/Routes-and-timetables/Nordland/Bognes-Skarberget"},
+  {"name": "Bognes – Lødingen", "a": [16.0728, 68.224], "b": [15.9944, 68.4202], "km": 23.6, "min": 90, "crossing": 60, "url": "https://torghatten.no/en/our-routes/18-703"},
+  {"name": "Rødby – Puttgarden", "a": [11.3508, 54.6543], "b": [11.228, 54.5026], "km": 19.0, "min": 65, "crossing": 45, "url": "https://scandlines.com/practical/crossing-times"},
+  {"name": "Kamenari – Lepetane", "a": [18.6743, 42.4665], "b": [18.6855, 42.4657], "km": 1.0, "min": 30, "crossing": 10, "url": "https://www.thoroughlytravel.com/kamenari-lepetane-ferry-kotor/"},
+  {"name": "Killimer – Tarbert", "a": [-9.3803, 52.6144], "b": [-9.3595, 52.587], "km": 3.8, "min": 50, "crossing": 20, "url": "https://www.shannonferries.com/faq"},
+  {"name": "Daintree River Ferry", "a": [145.3976, -16.2609], "b": [145.3988, -16.2586], "km": 0.3, "min": 20, "crossing": 5, "url": "https://daintreeferry.com.au/ferry-info"}
+ ]
+}

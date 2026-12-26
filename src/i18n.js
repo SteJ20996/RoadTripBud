@@ -31,6 +31,7 @@ const STRINGS = {
   originPlayDay: ['在 {name} 玩一天，不開長途', 'Explore {name}, no long drive', '{name} 둘러보기, 장거리 운전 없음', '{name} を観光、長距離運転なし', 'Visite de {name}, sans long trajet', 'Recorre {name}, sin manejo largo'],
   overnight: ['途中過夜', 'Overnight on the way', '이동 중 숙박', '途中で宿泊', 'Nuit en chemin', 'Noche en el camino'],
   partOf: ['分 {parts} 天開，第 {part} 段', 'Leg {part} of {parts}', '{parts}일 중 {part}구간', '{parts} 日に分割・{part} 区間目', 'Tronçon {part} sur {parts}', 'Tramo {part} de {parts}'],
+  legBoat: ['途中搭汽車渡輪：{name}', 'includes a car ferry: {name}', '차량 페리 포함: {name}', '途中でカーフェリー：{name}', 'bac pour voitures inclus : {name}', 'incluye transbordador: {name}'],
   flightLeg: ['搭機', 'Flight', '항공편', '空路', 'Vol', 'Vuelo'],
   ferryLeg: ['渡輪', 'Ferry', '페리', 'フェリー', 'Ferry', 'Ferry'],
   mainRoads: ['沿主要公路', 'Main roads', '주요 도로 이용', '主要道路経由', 'Routes principales', 'Carreteras principales'],

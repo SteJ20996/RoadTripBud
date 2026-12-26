@@ -405,9 +405,10 @@ const branchOf = n => state.lang.startsWith('zh') || state.lang === 'ja' ? n : n
 const roadText = s => content(s).replace(/\b(JP|KR|TW):([EF]?)([\d甲乙丙丁戊己-]+)/g, (_, land, fast, n) => t(`road${land}${fast}`, { n: branchOf(n) }));
 const legRoad = l => l.sea ? t(l.sea === 'ferry' ? 'ferryLeg' : 'flightLeg') : l.hwy ? roadText(l.hwy) : t(l.estimated ? 'estimatedRoad' : 'mainRoads');
 const legPart = l => l.parts > 1 ? t('partOf', { part: l.part, parts: l.parts }) : '';
+const legBoat = l => l.boats ? t('legBoat', { name: l.boats }) : ''; // a road that goes on by a short car ferry; its hours count the wait and the crossing
 function legRow(l) {
   const road = legRoad(l), part = legPart(l);
-  return `<li class="leg${l.sea ? ' sea' : ''}">${l.estimated || !l.sea && !l.hwy ? esc(road) : `<b>${esc(road)}</b>`}<span>${dots(distText(l.miles), hoursText(l.hours), part)}</span>${l.sea && l.part === 1 ? hopRow(l) : ''}</li>`;
+  return `<li class="leg${l.sea ? ' sea' : ''}">${l.estimated || !l.sea && !l.hwy ? esc(road) : `<b>${esc(road)}</b>`}<span>${dots(distText(l.miles), hoursText(l.hours), part)}</span>${l.boats && l.part === 1 ? `<span class="boats">${esc(legBoat(l))}</span>` : ''}${l.sea && l.part === 1 ? hopRow(l) : ''}</li>`;
 }
 // Under a crossing: the flight or boat we know, and what happens to the car.
 function hopRow(l) {
@@ -1982,7 +1983,7 @@ function tripText(full = true) {
       put(and(distText(d.miles), hoursText(d.driveHours + d.seaHours)));
       if (!f.onWay) put(`${title(f.from)} ${t('leaveAt', { t: timeText(f.rec.start) })}`, d.ashore && `  - ${t('crAshoreGo')}`, ...f.notes.map(n => `  ! ${n.text}`), ...(i ? [] : facts(f.from)));
       f.legs.forEach(({ l, borders, shut, at, stay, notes }, k) => {
-        put(`  ↓ ${and(legRoad(l), distText(l.miles), hoursText(l.hours), legPart(l))}`, ...borders.map(x => `  ! ${x.text}`), ...shut.map(x => `  ! ${x}`), ...(l.sea && l.part === 1 ? crossingLines(l) : []));
+        put(`  ↓ ${and(legRoad(l), distText(l.miles), hoursText(l.hours), legPart(l), legBoat(l))}`, ...borders.map(x => `  ! ${x.text}`), ...shut.map(x => `  ! ${x}`), ...(l.sea && l.part === 1 ? crossingLines(l) : []));
         if (l.part < l.parts) return put(t('overnight'));
         const home = last && k === f.legs.length - 1 && !state.end;
         put(`${timeText(at)} ${title(l.to)}${stay ? ` | ${stay}` : ''}`, ...notes.filter(n => !n.lot).map(n => `  ! ${n.text}`), ...(home ? [] : facts(l.to)));

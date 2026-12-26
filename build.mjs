@@ -67,7 +67,7 @@ data.PARK_ROADS.winter = JSON.parse(read('data/winter_roads.json')).roads.map(({
 data.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 data.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
 if (data.ROAD_COUNTRIES.roads.split(',').length !== data.ROAD_LINES.roads.length) throw new Error('road_countries.json is out of step with road_lines.json: run tools/road_countries.mjs');
-addRoads(data, JSON.parse(read('data/east_roads.json')), JSON.parse(read('data/gap_roads.json')), JSON.parse(read('data/road_times.json')));
+addRoads(data, JSON.parse(read('data/east_roads.json')), JSON.parse(read('data/gap_roads.json')), JSON.parse(read('data/road_times.json')), JSON.parse(read('data/near_roads.json')));
 data.STAYS = JSON.parse(read('data/stays.json'));
 const { top, trips } = JSON.parse(read('data/tours.json'));
 data.TOURS = { top, trips };

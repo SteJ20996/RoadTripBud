@@ -155,9 +155,10 @@ export function markMedia(data) {
 
 // The roads of China, Japan, Korea and Taiwan (data/east_roads.json, traced from OpenStreetMap) follow those traced from Natural Earth.
 // Their minutes are driving times. Those of the others come from data/road_times.json, which follows each of them on OpenStreetMap.
-// After them come the few roads elsewhere that Natural Earth lacks (data/gap_roads.json), from the same source.
+// After them come the roads elsewhere that Natural Earth lacks, from the same source: the few found first (data/gap_roads.json), unless
+// the search between all neighbouring stops found a better one, and those of that search (data/near_roads.json).
 const withTime = (row, time) => { const [a, b, was, minutes] = row.split(' ', 4); return `${a} ${b} ${time}${row.slice(a.length + b.length + was.length + minutes.length + 3)}`; };
-export function addRoads(data, east, gaps, times) {
+export function addRoads(data, east, gaps, times, near) {
   const { roads, corridors } = data.ROAD_LINES, lands = data.ROAD_COUNTRIES.roads.split(',');
   if (times.roads.length !== roads.length) throw new Error('road_times.json is out of step with road_lines.json: run tools/road_times.py');
   // How much of each road is expressway, in fiftieths, can be read back from the minutes it was drawn with: those came from 65 mph on
@@ -181,10 +182,15 @@ export function addRoads(data, east, gaps, times) {
   roads.push(...east.roads);
   data.ROAD_LINES.gaps = roads.length;
   if (times.gaps.length !== gaps.roads.length) throw new Error('road_times.json is out of step with gap_roads.json: run tools/road_times.py');
-  roads.push(...gaps.roads.map((row, i) => withTime(row, times.gaps[i])));
+  const ends = row => row.split(' ', 2).sort().join('|'), found = new Set(near.roads.map(ends)), kept = gaps.roads.map((row, i) => i).filter(i => !found.has(ends(gaps.roads[i])));
+  roads.push(...kept.map(i => withTime(gaps.roads[i], times.gaps[i])));
+  data.ROAD_LINES.near = roads.length;
+  roads.push(...near.roads);
+  data.ROAD_LINES.fast2 = kept.map(i => near.gaps[i]).join('') + near.fast; // how much of these is motorway, from the first of `gaps` on
+  data.ROAD_LINES.boats = Object.fromEntries(Object.entries(near.boats).map(([i, name]) => [data.ROAD_LINES.near + +i, name])); // the car ferries on them
   Object.assign(corridors, east.corridors);
-  for (const [a, b] of gaps.roads.map(r => r.split(' ', 2))) { delete corridors[`${a}|${b}`]; delete corridors[`${b}|${a}`]; } // it knows better
-  data.ROAD_COUNTRIES.roads = lands.join() + ','.repeat(east.roads.length) + ',' + gaps.lands; // the rows of the first name their country themselves
+  for (const [a, b] of [...gaps.roads, ...near.roads].map(r => r.split(' ', 2))) { delete corridors[`${a}|${b}`]; delete corridors[`${b}|${a}`]; } // it knows better
+  data.ROAD_COUNTRIES.roads = lands.join() + ','.repeat(east.roads.length) + ',' + [...kept.map(i => gaps.lands[i]), ...near.lands]; // the rows of the first name their country themselves
   return data;
 }
 
