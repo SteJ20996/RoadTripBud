@@ -331,7 +331,7 @@ test('the note on foreign licences covers East Asia in every language', () => {
   assert.deepEqual(Object.keys(text.LICENCE_NOTES).sort(), ['CN', 'JP', 'KR', 'TW']);
   for (const [iso, n] of Object.entries(text.LICENCE_NOTES)) {
     assert.ok(P.some(p => core.countryOf(p) === iso), iso);
-    assert.ok(n.text.length === 6 && new Set(n.text).size === 6 && n.text.every(s => s.length > 30), iso);
+    assert.ok(n.text.length === 8 && new Set(n.text).size === 8 && n.text.every(s => s.length > 30), iso);
     assert.match(n.url, /^https:/);
   }
 });
@@ -362,12 +362,12 @@ test('islands that take a whole day by boat are visited only when asked for', ()
 
 test('every string, preset and station has a name in every language', () => {
   for (const [k, v] of Object.entries(text.STRINGS)) {
-    assert.equal(v.length, 6, k);
+    assert.equal(v.length, 8, k);
     if (k !== 'contentNote') assert.ok(v.every(Boolean), k);
     const vars = s => [...s.matchAll(/\{\w+\}/g)].map(m => m[0]).sort().join();
     assert.ok(v.every(s => !s || vars(s) === vars(v[0])), `placeholders differ: ${k}`);
   }
-  for (const r of D.REGION_PRESETS) assert.equal(text.PRESET_NAMES[r.id]?.filter(Boolean).length, 5, r.id);
+  for (const r of D.REGION_PRESETS) assert.equal(text.PRESET_NAMES[r.id]?.filter(Boolean).length, 7, r.id);
   const lines = read('data/names_extra.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|'));
   const names = Object.fromEntries(P.map(p => [p.id, { ...p.i18n }]));
   for (const [id, ko, ja] of lines) Object.assign(names[id.replace('=', '')], ko && { ko }, ja && { ja });
@@ -377,6 +377,22 @@ test('every string, preset and station has a name in every language', () => {
   }
   const extra = new Set(read('data/names_extra.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')[0]));
   for (const p of P) assert.ok(p.i18n || extra.has(p.id), p.id);
+});
+
+test('Portuguese and Arabic: every name is there, each in its own script', () => {
+  // the build stops when a stop, university, region, trip or bridge has none (addNames)
+  const rows = read('data/names_pt_ar.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')), stops = new Set(P.map(p => p.id));
+  assert.equal(new Set(rows.map(r => r.slice(0, 2).join())).size, rows.length);
+  assert.ok(P.every(p => rows.some(r => r[0] === 'stop' && r[1] === p.id)) && rows.filter(r => r[0] === 'stop' && !stops.has(r[1])).every(r => r[1].startsWith('port_')));
+  const arabic = /[\u0621-\u064a]/, chinese = /[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/, others = text.LANG_COL;
+  const check = (pt, ar, where) => {
+    assert.ok(arabic.test(ar) && !chinese.test(ar) && !/[٠-٩۰-۹]/.test(ar), `${where}: ${ar}`);
+    assert.ok(!arabic.test(pt) && !chinese.test(pt), `${where}: ${pt}`);
+  };
+  for (const [kind, id, pt, ar, ...rest] of rows) { assert.equal(rest.length, 0); check(pt, ar, `${kind} ${id}`); }
+  for (const [k, v] of Object.entries(text.STRINGS)) if (v[others.ar] && v[others.ar] !== v[others.en] && /[A-Za-z]{4}/.test(v[others.en].replace(/\{\w+\}|https?:\S+/g, ''))) check(v[others['pt-BR']], v[others.ar], k);
+  for (const [k, v] of Object.entries(text.PRESET_NAMES)) check(v[5], v[6], k);
+  for (const [k, n] of Object.entries(text.LICENCE_NOTES)) check(n.text[6], n.text[7], k);
 });
 
 test('only mainland China is shifted to GCJ-02', () => {
@@ -438,7 +454,7 @@ test('later research only adds to the catalogue, and every entry has a source', 
   }
 });
 
-test('every state has a name in seven languages, and a new start gets stops nearby', () => {
+test('every state has a name in the first seven languages, and a new start gets stops nearby', () => {
   const rows = Object.fromEntries(read('data/states.txt').trim().split('\n').filter(l => l[0] !== '#').map(l => { const [c, ...r] = l.split('|'); return [c, r]; }));
   for (const p of Object.values(D.POIS)) {
     if (!['US', 'CA', 'MX'].includes(core.countryOf(p))) continue;
@@ -1490,7 +1506,7 @@ test('driving rules cover every country a trip can reach', () => {
     assert.ok(c.sources.length && [...c.sources, ...c.rules].every(x => /^https?:\/\//.test(x.url)), `${code} sources`);
     assert.ok(c.rules.length <= 3 && c.rules.every(x => x.text.length <= 60), `${code} rules`);
   }
-  for (const k of ['sideL', 'sideR', 'passesBy', 'enters', ...KINDS.map(k => `toll_${k}`)]) assert.equal(text.STRINGS[k].length, 6, k);
+  for (const k of ['sideL', 'sideR', 'passesBy', 'enters', ...KINDS.map(k => `toll_${k}`)]) assert.equal(text.STRINGS[k].length, 8, k);
   const keys = [...read('src/i18n.js').split('const LICENCE_NOTES')[0].matchAll(/^ {2}(\w+): \[/gm)].map(m => m[1]);
   assert.deepEqual(keys.filter((k, i) => keys.indexOf(k) !== i), [], 'no label is defined twice');
 });

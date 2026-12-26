@@ -116,15 +116,16 @@ test('browser', opts, async s => {
       assert.equal(res.all_na, 181 + 39);
       assert.equal(res.sa_patagonia, 5);
     }),
-    s.test('all seven languages, and label modes leave the interface alone', async t => {
+    s.test('all nine languages, and label modes leave the interface alone', async t => {
       const p = await open(t, { state: { origin: 'tokyo', selected: ['tokyo', 'kyoto', 'nikko'], states: [], group: 'EA' } });
       const seen = new Set();
-      for (const l of ['zh-TW', 'zh-CN', 'en', 'ko', 'ja', 'fr-FR', 'es-MX']) {
+      for (const l of ['zh-TW', 'zh-CN', 'en', 'ko', 'ja', 'fr-FR', 'es-MX', 'pt-BR', 'ar']) {
         await p.selectOption('#langSelect', l);
         seen.add(await text(p, '#tab-prefs') + await text(p, '#overviewBtn'));
         assert.equal(await p.evaluate(() => [...document.querySelectorAll('[data-t]')].filter(e => !e.textContent && e.dataset.t !== 'contentNote').length), 0);
       }
-      assert.equal(seen.size, 7);
+      assert.equal(seen.size, 9);
+      assert.equal(await p.locator('#langSelect option').count(), 9);
       await p.selectOption('#langSelect', 'en');
       const tab = await text(p, '#tab-trip');
       const start = () => p.evaluate(() => [...document.querySelectorAll('#leafletMap .lbl:not(.day)')].map(e => e.textContent));
@@ -368,6 +369,8 @@ test('browser', opts, async s => {
       assert.match(full, /美國\n[^]*- 高速公路上出事：緊急撥 911/);
       assert.match(full, /紐約市：高速公路上出事：紐約市高速公路事故由市府指定/);
       assert.match(full, /各國駐外急難專線：臺灣外交部/);
+      const [, abroad] = await (async () => { const q = await open(t, { state: { lang: 'pt-BR' } }); await q.click('#tripTools [data-tool=export]'); return (await q.inputValue('#exportText')).match(/Plantões consulares por nacionalidade: (.*)/); })();
+      assert.match(abroad, /^Portugal .*\+351 96 170 64 72$/, 'the country is named in the language of the reader, and no other country follows');
     }),
 
     s.test('China and Japan are listed by region, and a country saved earlier still shows its places', async t => {
@@ -1103,6 +1106,65 @@ test('browser', opts, async s => {
         assert.ok(middle > 0.34 && middle < 0.39, `${middle}`);
       }
     }),
+    s.test('nothing in a card sticks out sideways on a narrow phone, in long words or from right to left', async t => {
+      for (const lang of ['zh-TW', 'pt-BR', 'ar']) {
+        const p = await open(t, { phone: true, state: { lang } });
+        await p.setViewportSize({ width: 360, height: 780 });
+        await p.click('.tabbar [data-tab=places], #tab-places');
+        for (const [id, find] of [['florence', '佛羅倫斯'], ['port_keelung', '基隆'], ['port_miami', '邁阿密']]) {
+          await p.fill('#placeSearch', find);
+          await p.locator(`#placeList [data-open=${id}]`).first().click();
+          const wide = await p.evaluate(() => { const b = document.querySelector('#card .body'); b.querySelectorAll('details').forEach(d => { d.open = true; }); return b.scrollWidth - b.clientWidth; });
+          assert.ok(wide <= 1, `${id} in ${lang}: ${wide} px`);
+          await p.click('#card .x');
+        }
+      }
+    }),
+    s.test('Arabic runs from right to left: the page turns round, the map does not, and other scripts keep their own order', async t => {
+      const box = (p, s) => p.locator(s).first().evaluate(e => { const { left, right } = e.getBoundingClientRect(); return { left, right }; });
+      const p = await open(t, { state: { lang: 'ar', origin: 'paris', selected: ['paris', 'chamonix', 'lucerne'], states: [] } });
+      assert.deepEqual(await p.evaluate(() => [document.documentElement.dir, document.documentElement.lang, getComputedStyle(document.querySelector('.leaflet-container')).direction]), ['rtl', 'ar', 'ltr']);
+      assert.ok((await box(p, '#panel')).left >= (await box(p, '#stage')).right - 1, 'the panel stands on the right');
+      // the arrow of a menu stands on the left, as far from the edge as the words on the right
+      const menus = await p.$$eval('select', all => all.filter(e => e.offsetWidth).map(e => { const c = getComputedStyle(e); return { id: e.id, x: c.backgroundPositionX, right: c.paddingRight, room: parseFloat(c.paddingLeft) }; }));
+      assert.ok(menus.length >= 4);
+      for (const m of menus) assert.ok(m.x === m.right && m.room >= parseFloat(m.right) + 16, JSON.stringify(m));
+      // the next tab is the one to the left
+      await p.focus('#tab-trip');
+      await p.keyboard.press('ArrowLeft');
+      assert.equal(await p.evaluate(() => document.activeElement.id), 'tab-places');
+      // the card lies over the right of the map, and the city is shown in what is left of it
+      await p.fill('#placeSearch', 'روما');
+      await p.click('#placeList [data-open=rome]');
+      const card = await box(p, '#card'), stage = await box(p, '#stage');
+      assert.ok(card.left > (stage.left + stage.right) / 2 - 60 && stage.right - card.right < 20);
+      await p.click('#card [data-card=fly]');
+      await p.waitForFunction(() => +document.getElementById('zoomLevel').textContent >= 10);
+      await p.waitForTimeout(1200);
+      const pins = await p.$$eval('#leafletMap .spot', all => all.map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => r.left)), left = (await box(p, '#card')).left;
+      assert.ok(pins.filter(x => x < left).length > pins.length / 2, 'most sights are beside the card, not under it');
+      // western figures, Chinese texts and telephone numbers in one piece, the way with an arrow to the left
+      await p.click('#card .x');
+      await p.click('#tab-trip');
+      assert.match(await text(p, '.figures'), /\d/);
+      assert.doesNotMatch(await p.locator('#app').innerText(), /[٠-٩]/);
+      await p.click('#tripTools [data-tool=export]');
+      const out = await p.inputValue('#exportText');
+      assert.match(out, /باريس ← شاموني/);
+      assert.ok(!out.includes('→') && /\u2068[^\u2069]*[\u4e00-\u9fff][^\u2069]*\u2069/.test(out) && /\u2066\+971 80024\u2069/.test(out));
+      for (const line of out.split('\n')) assert.equal((line.match(/[\u2066-\u2068]/g) || []).length, (line.match(/\u2069/g) || []).length, line);
+      assert.doesNotMatch(out, /undefined|null|NaN|\{\w+\}/);
+      // back in another language everything stands where it was
+      await p.keyboard.press('Escape');
+      await p.selectOption('#langSelect', 'pt-BR');
+      assert.equal(await p.evaluate(() => document.documentElement.dir), 'ltr');
+      assert.ok((await box(p, '#panel')).right <= (await box(p, '#stage')).left + 1);
+      assert.match(await text(p, '#tab-trip'), /Viagem/);
+      for (const [locale, lang] of [['ar-EG', 'ar'], ['pt-PT', 'pt-BR']]) {
+        const q = await open(t, { state: null, locale });
+        assert.equal(await q.inputValue('#helloLang'), lang);
+      }
+    }),
     s.test('left and right margins are the same width on every screen', async t => {
       // each box, and what must stand as far from its left edge as from its right; a cross is 13 px inside its button
       const even = (p, box, inner) => p.evaluate(([box, inner]) => {
@@ -1110,12 +1172,13 @@ test('browser', opts, async s => {
         const insets = inner.map(s => { const e = document.querySelector(s), r = e.getBoundingClientRect(), c = getComputedStyle(e), pad = e.matches('ul, .hello-sign') ? [parseFloat(c.paddingLeft), parseFloat(c.paddingRight)] : [0, 0]; return { s, l: r.left + pad[0] - b.left, r: b.right - r.right + pad[1] }; });
         for (const x of insets) if (Math.abs(x.l - x.r) > 1 || Math.abs(x.l - insets[0].l) > 1) bad.push(x);
         const cross = document.querySelector(`${box} .x`)?.getBoundingClientRect();
-        if (cross && Math.abs(b.right - cross.right + 13 - insets[0].l) > 1) bad.push({ s: 'cross', r: b.right - cross.right + 13 });
+        const edge = cross && (document.dir === 'rtl' ? cross.left - b.left : b.right - cross.right) + 13;
+        if (cross && Math.abs(edge - insets[0].l) > 1) bad.push({ s: 'cross', edge });
         for (const e of document.querySelectorAll('.panes, #card .body, .hello, #originBody, #planDialog .scroll')) if (e.scrollWidth > e.clientWidth) bad.push({ s: e.id || e.className, wide: e.scrollWidth - e.clientWidth });
         return bad;
       }, [box, inner]);
-      for (const phone of [false, true]) {
-        const n = await open(t, { phone, state: null });
+      for (const [phone, lang] of [[false, 'zh-TW'], [true, 'zh-TW'], [false, 'ar'], [true, 'ar'], [true, 'pt-BR']]) {
+        const n = await open(t, { phone, state: null, ...(lang !== 'zh-TW' && { locale: lang }) });
         assert.deepEqual(await even(n, '#helloDialog', ['.hello-sign', '.hello-list', '#helloFree', '#helloStart']), []);
         await n.click('#helloStart');
         await n.waitForSelector('#originDialog .tiles');
@@ -1127,7 +1190,7 @@ test('browser', opts, async s => {
         assert.deepEqual(await even(n, '#originDialog', ['#originSearch', '#originRegions', '.tour-by', '.tours', '.tours button']), []);
         await n.keyboard.press('Escape');
         assert.deepEqual(await even(n, '#planDialog', ['#planTour', '#planShape', '#planPlaces', '#planMoreBtn', '#planApply']), []);
-        const p = await open(t, { phone, state: { lang: 'zh-TW' } });
+        const p = await open(t, { phone, state: { lang } });
         await p.click('#tab-trip');
         await p.waitForTimeout(350);
         assert.deepEqual(await even(p, '#panel', ['#tripTools', '#dayList .day']), []);
@@ -1211,21 +1274,30 @@ test('browser', opts, async s => {
       await right('Google', low.lat);
     }),
     s.test('phone: nothing overflows, sheet opens, controls do not overlap', async t => {
-      const p = await open(t, { phone: true });
-      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
-      const boxes = await p.evaluate(() => ['#labelDock', '.fly', '#overviewBtn', '.recent', '#resetBtn', '#legend', '#scale', '.base', '.sign'].map(s => { const b = document.querySelector(s).getBoundingClientRect(); return { s, l: b.left, r: b.right, t: b.top, b: b.bottom }; }));
-      for (const a of boxes) {
-        assert.ok(a.l >= 0 && a.r <= 390 && a.t >= 0 && a.b <= 844, a.s);
-        for (const b of boxes) if (a.s < b.s) assert.ok(a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= a.t, `${a.s} over ${b.s}`);
+      const narrow = await open(t, { phone: true });
+      await narrow.setViewportSize({ width: 360, height: 740 });
+      for (const lang of await narrow.$$eval('#langSelect option', all => all.map(e => e.value))) { // the longest words of nine languages on a small phone
+        await narrow.selectOption('#langSelect', lang);
+        const [dock, ...rest] = await narrow.evaluate(() => ['#labelDock', '.fly', '#overviewBtn', '.recent', '#resetBtn'].map(s => { const b = document.querySelector(s).getBoundingClientRect(); return { s, l: b.left, r: b.right, t: b.top, b: b.bottom }; }));
+        for (const x of rest) assert.ok(x.l >= 9 && x.r <= 351 && (x.r <= dock.l || dock.r <= x.l || x.b <= dock.t), `${lang} ${x.s} ${x.l}-${x.r}`);
       }
-      await p.tap('#tab-places');
-      assert.ok(await p.locator('#panel').evaluate(e => e.classList.contains('open')));
-      await p.locator('#placeList [data-open=lv]').scrollIntoViewIfNeeded();
-      await p.waitForTimeout(350);
-      await p.tap('#placeList [data-open=lv]');
-      await p.tap('#card [data-card=fly]');
-      await p.waitForFunction(() => +document.getElementById('zoomLevel').textContent >= 10);
-      assert.ok(await p.locator('#card').isHidden());
+      for (const lang of ['ar', 'pt-BR', 'zh-TW']) {
+        const p = await open(t, { phone: true, state: { lang } });
+        assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
+        const boxes = await p.evaluate(() => ['#labelDock', '.fly', '#overviewBtn', '.recent', '#resetBtn', '#legend', '#scale', '.base', '.sign'].map(s => { const b = document.querySelector(s).getBoundingClientRect(); return { s, l: b.left, r: b.right, t: b.top, b: b.bottom }; }));
+        for (const a of boxes) {
+          assert.ok(a.l >= 0 && a.r <= 390 && a.t >= 0 && a.b <= 844, a.s);
+          for (const b of boxes) if (a.s < b.s) assert.ok(a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= a.t, `${a.s} over ${b.s}`);
+        }
+        await p.tap('#tab-places');
+        assert.ok(await p.locator('#panel').evaluate(e => e.classList.contains('open')));
+        await p.locator('#placeList [data-open=lv]').scrollIntoViewIfNeeded();
+        await p.waitForTimeout(350);
+        await p.tap('#placeList [data-open=lv]');
+        await p.tap('#card [data-card=fly]');
+        await p.waitForFunction(() => +document.getElementById('zoomLevel').textContent >= 10);
+        assert.ok(await p.locator('#card').isHidden());
+      }
     }),
     s.test('Google: China shifts on road maps only, Korea never, routes fade', async t => {
       const p = await open(t, { google: true });

@@ -1,0 +1,1667 @@
+# Names in Brazilian Portuguese and Arabic. kind|id|pt|ar
+# stop: a stop or cruise port; uni: a university; area: a state, province or region of data/states.txt and data/areas.txt; tour: a trip of
+# data/tours.json; crossing: a bridge, tunnel or motorway of data/costs.json, by its place in the list. Without a Portuguese name the
+# local or international one is used there too. How the names were made and checked: see the README.
+stop|la||لوس أنجلوس
+stop|lv||لاس فيغاس
+stop|sf|São Francisco|سان فرانسيسكو
+stop|slc||سولت ليك سيتي
+stop|phx||فينيكس
+stop|sd||سان دييغو
+stop|sb||سانتا باربرا
+stop|sedona||سيدونا
+stop|flag||فلاغستاف
+stop|reno||رينو
+stop|parkcity||بارك سيتي
+stop|tucson||توسان
+stop|napa|Vale de Napa|وادي نابا
+stop|gc||غراند كانيون
+stop|zion||زايون
+stop|bryce||برايس كانيون
+stop|arches||الأقواس (آرتشز)
+stop|canyonlands||كانيونلاندز
+stop|capitolreef||كابيتول ريف
+stop|hb||هورسشو بند
+stop|ac||أنتيلوب كانيون
+stop|mv||مونيومنت فالي
+stop|fourcorners||فور كورنرز
+stop|petrified||الغابة المتحجرة
+stop|saguaro||ساغوارو
+stop|vof||وادي النار
+stop|rrc||ريد روك كانيون
+stop|hoover|Represa Hoover|سد هوفر
+stop|greatbasin||غريت بيسن
+stop|bonn||بونفيل
+stop|jt||جوشوا تري
+stop|dv|Vale da Morte|وادي الموت
+stop|yose||يوسمايت
+stop|seq||سيكويا
+stop|kings||كينغز كانيون
+stop|pinnacles||بيناكلز
+stop|bigsur||بيغ سور
+stop|redwood||ريدوود
+stop|lassen||لاسن البركاني
+stop|tahoe|Lago Tahoe|بحيرة تاهو
+stop|portland||بورتلاند
+stop|craterlake||بحيرة كريتر
+stop|cannonbeach||كانون بيتش
+stop|multnomah|Cataratas Multnomah|شلالات مولتنوماه
+stop|seattle||سياتل
+stop|olympic||أولمبيك
+stop|rainier|Monte Rainier|جبل رينييه
+stop|northcascades||نورث كاسكيدز
+stop|boise||بويسي
+stop|cratersmoon||فوهات القمر
+stop|shoshone|Cataratas Shoshone|شلالات شوشون
+stop|glacier||غلاسير
+stop|bozeman||بوزمان
+stop|helena||هيلينا
+stop|yellowstone||يلوستون
+stop|grandteton||غراند تيتون
+stop|devilstower||برج الشيطان
+stop|denver||دنفر
+stop|rmnp|Montanhas Rochosas|جبال الروكي
+stop|mesaverde||ميسا فيردي
+stop|greatsanddunes||الكثبان الرملية الكبرى
+stop|blackcanyon||بلاك كانيون
+stop|gardengods||حديقة الآلهة
+stop|santafe||سانتا في
+stop|abq||ألباكركي
+stop|whitesands||وايت ساندز
+stop|carlsbad|Cavernas de Carlsbad|كهوف كارلسباد
+stop|austin||أوستن
+stop|houston||هيوستن
+stop|dallas||دالاس
+stop|bigbend||بيغ بند
+stop|okc||أوكلاهوما سيتي
+stop|wichita||ويتشيتا
+stop|omaha||أوماها
+stop|badlands||بادلاندز
+stop|windcave||بلاك هيلز
+stop|theodoreroosevelt||ثيودور روزفلت
+stop|minneapolis||مينيابوليس
+stop|desmoines||دي موين
+stop|stlouis||بوابة القوس (سانت لويس)
+stop|kansascity||كانساس سيتي
+stop|chicago||شيكاغو
+stop|milwaukee||ميلواكي
+stop|detroit||ديترويت
+stop|indianapolis||إنديانابوليس
+stop|cleveland||وادي كاياهوغا
+stop|columbus||كولومبوس
+stop|hotsprings||هوت سبرينغز
+stop|neworleans|Nova Orleans|نيو أورلينز
+stop|jackson_ms||جاكسون
+stop|montgomery||مونتغمري
+stop|nashville||ناشفيل
+stop|smokies||غريت سموكي ماونتنز
+stop|mammothcave||كهف الماموث
+stop|louisville||لويفيل
+stop|newrivergorge||نيو ريفر غورج
+stop|shenandoah||شيناندواه
+stop|charlotte||شارلوت
+stop|congaree||كونغاري
+stop|atlanta||أتلانتا
+stop|savannah||سافانا
+stop|miami||ميامي
+stop|orlando||أورلاندو
+stop|everglades||إيفرغليدز
+stop|dc||واشنطن العاصمة
+stop|baltimore||بالتيمور
+stop|dover||ديلاوير
+stop|philadelphia|Filadélfia|فيلادلفيا
+stop|pittsburgh||بيتسبرغ
+stop|jerseycity|Nova Jersey|نيو جيرسي
+stop|nyc|Nova York|نيويورك
+stop|buffalo|Cataratas do Niágara|شلالات نياغارا
+stop|hartford||كونيتيكت
+stop|providence||رود آيلاند
+stop|boston||بوسطن
+stop|montpelier||فيرمونت
+stop|concord||الجبال البيضاء
+stop|acadia||أكاديا
+stop|anchorage||أنكوراج
+stop|denali||دينالي
+stop|glacierbay||خليج غلاسير
+stop|honolulu||هونولولو
+stop|haleakala||هاليكالا
+stop|hawaiivolcanoes|Vulcões do Havaí|براكين هاواي
+stop|vancouver||فانكوفر
+stop|victoria_bc||فيكتوريا
+stop|kelowna||كيلونا
+stop|banff|PN Banff|بانف
+stop|jasper|PN Jasper|جاسبر
+stop|calgary||كالغاري
+stop|saskatoon||ساسكاتون
+stop|regina||ريجاينا
+stop|winnipeg||وينيبيغ
+stop|toronto||تورونتو
+stop|niagara_ca|Cataratas do Niágara (Canadá)|شلالات نياغارا (كندا)
+stop|ottawa||أوتاوا
+stop|montreal||مونتريال
+stop|quebec_city||مدينة كيبك
+stop|fundy|PN Fundy|فندي
+stop|fredericton||فريدريكتون
+stop|halifax||هاليفاكس
+stop|capebreton|PN Cape Breton|كيب بريتون
+stop|charlottetown|Charlottetown e Ilha do Príncipe Eduardo|شارلوت تاون وجزيرة الأمير إدوارد
+stop|stjohns||سانت جونز
+stop|grosmorne|PN Gros Morne|غروس مورن
+stop|tijuana||تيخوانا
+stop|ensenada||إنسينادا
+stop|loscabos||لوس كابوس
+stop|monterrey||مونتيري
+stop|guadalajara||غوادالاخارا
+stop|guanajuato||غواناخواتو
+stop|cdmx|Cidade do México|مدينة مكسيكو
+stop|teotihuacan||تيوتيهواكان
+stop|oaxaca||أواكساكا
+stop|cancun||كانكون
+stop|tulum|Ruínas de Tulum|آثار تولوم
+stop|chichenitza||تشيتشن إيتزا
+stop|merida||ميريدا
+stop|paris||باريس
+stop|nice||نيس
+stop|montstmichel||مون سان ميشيل
+stop|rome|Roma|روما
+stop|florence|Florença|فلورنسا
+stop|venice|Veneza|البندقية
+stop|dolomites|Dolomitas|الدولوميت
+stop|zurich|Zurique|زيورخ
+stop|interlaken||إنترلاكن
+stop|zermatt||زيرمات
+stop|munich|Munique|ميونخ
+stop|neuschwanstein|Castelo de Neuschwanstein|قلعة نويشفانشتاين
+stop|berlin|Berlim|برلين
+stop|barcelona||برشلونة
+stop|madrid|Madri|مدريد
+stop|granada||غرناطة
+stop|london|Londres|لندن
+stop|edinburgh|Edimburgo|إدنبرة
+stop|vienna|Viena|فيينا
+stop|hallstatt||هالشتات
+stop|amsterdam|Amsterdã|أمستردام
+stop|prague|Praga|براغ
+stop|oslo||أوسلو
+stop|bergen||بيرغن
+stop|reykjavik|Reykjavík|ريكيافيك
+stop|athens|Atenas|أثينا
+stop|tokyo|Tóquio|طوكيو
+stop|mtfuji|Monte Fuji e Hakone|جبل فوجي وهاكوني
+stop|kyoto|Quioto|كيوتو
+stop|osaka||أوساكا
+stop|hiroshima|Hiroshima e Miyajima|هيروشيما ومياجيما
+stop|kanazawa|Kanazawa e Shirakawa-go|كانازاوا وشيراكاواغو
+stop|sapporo|Sapporo e Hokkaido|سابورو وهوكايدو
+stop|fukuoka|Fukuoka e Kyushu|فوكوكا وكيوشو
+stop|okinawa||أوكيناوا (ناها)
+stop|seoul|Seul|سيول
+stop|busan||بوسان
+stop|gyeongju||غيونغجو
+stop|jeju|Ilha de Jeju|جزيرة جيجو
+stop|taipei||تايبيه
+stop|taroko|Taroko e Hualien|تاروكو وهوالين
+stop|sunmoonlake|Lago Sol e Lua e Alishan|بحيرة الشمس والقمر وأليشان
+stop|tainan||تاينان
+stop|kenting|Kenting e Kaohsiung|كنتينغ وكاوهسيونغ
+stop|hongkong||هونغ كونغ
+stop|macau||ماكاو
+stop|beijing|Pequim|بكين
+stop|shanghai|Xangai|شنغهاي
+stop|xian||شيآن
+stop|chengdu|Chengdu e Jiuzhaigou|تشنغدو وجيوتشايغو
+stop|guilin|Guilin e Yangshuo|غويلين ويانغشو
+stop|zhangjiajie||تشانغجياجيه
+stop|yunnan|Dali e Lijiang|دالي وليجيانغ
+stop|dunhuang|Dunhuang e Rota da Seda|دونهوانغ وطريق الحرير
+stop|monterey|Monterey e Carmel|مونتيري وكارمل
+stop|palmsprings||بالم سبرينغز
+stop|keywest||كي ويست
+stop|charleston||تشارلستون
+stop|asheville||آشفيل
+stop|jacksonhole||جاكسون هول
+stop|aspen|Aspen e Maroon Bells|أسبن ومارون بيلز
+stop|maui||ماوي
+stop|kauai||كاواي
+stop|kenaifjords||مضايق كيناي
+stop|whistler||ويسلر
+stop|tofino||توفينو
+stop|yoho|Yoho e Lago Emerald|يوهو وبحيرة إميرالد
+stop|waterton||بحيرات ووترتون
+stop|drumheller||درمهيلر
+stop|algonquin|Parque Algonquin|متنزه ألغونكوين
+stop|monttremblant||مون ترمبلان
+stop|sanmiguel||سان ميغيل دي أليندي
+stop|valledeguadalupe||وادي غوادالوبي
+stop|lapaz|La Paz e Balandra|لاباز وبالاندرا
+stop|puertovallarta||بويرتو فالارتا
+stop|puertoescondido||بويرتو إسكونديدو
+stop|bacalar||باكالار
+stop|chamonix||شاموني مون بلان
+stop|provence|Provença e Avignon|بروفانس وأفينيون
+stop|amalfi|Costa Amalfitana e Positano|ساحل أمالفي وبوزيتانو
+stop|cinqueterre||تشينكوي تيري
+stop|milan|Milão e Lago de Como|ميلانو وبحيرة كومو
+stop|seville|Sevilha|إشبيلية
+stop|lisbon|Lisboa e Sintra|لشبونة وسينترا
+stop|porto|Porto e Vale do Douro|بورتو ووادي دورو
+stop|dubrovnik||دوبروفنيك
+stop|plitvice|PN Lagos de Plitvice|بحيرات بليتفيتش
+stop|budapest|Budapeste|بودابست
+stop|santorini||سانتوريني
+stop|lofoten|Ilhas Lofoten|جزر لوفوتن
+stop|nara||نارا
+stop|nikko||نيكو
+stop|kamakura|Kamakura e Enoshima|كاماكورا وإينوشيما
+stop|takayama|Takayama e Kamikochi|تاكاياما وكاميكوتشي
+stop|sokcho|Sokcho e PN Seoraksan|سوكتشو وسوراكسان
+stop|jeonju|Vila Hanok de Jeonju|قرية هانوك في جونجو
+stop|jiufen|Jiufen e Costa Nordeste|جيوفن والساحل الشمالي الشرقي
+stop|taichung|Taichung e Cingjing|تايتشونغ وتشينغجينغ
+stop|hangzhou|Hangzhou e Lago Oeste|هانغتشو وبحيرة الغرب
+stop|huangshan|Monte Huangshan|جبل هوانغشان
+stop|chongqing|Chongqing e Wulong|تشونغتشينغ وولونغ
+stop|lhasa|Lhasa e Palácio de Potala|لاسا وقصر بوتالا
+stop|sydney||سيدني
+stop|melbourne||ملبورن
+stop|greatoceanroad||طريق المحيط العظيم
+stop|goldcoast|Gold Coast e Byron Bay|غولد كوست وبايرون باي
+stop|brisbane||بريزبن
+stop|whitsundays||ويتسنداي
+stop|cairns||كيرنز
+stop|uluru|PN Uluru-Kata Tjuta|أولورو كاتا تجوتا
+stop|adelaide|Adelaide e Ilha Kangaroo|أديلايد وجزيرة الكنغر
+stop|perth|Perth e Ilha Rottnest|بيرث وجزيرة روتنست
+stop|margaretriver|Margaret River e Esperance|مارغريت ريفر وإسبيرانس
+stop|ningaloo|Recife de Ningaloo e Exmouth|شعاب نينغالو وإكسماوث
+stop|hobart|Hobart e Wineglass Bay|هوبارت وخليج واينغلاس
+stop|cradlemountain|PN Cradle Mountain|جبل كريدل
+stop|auckland||أوكلاند
+stop|rotorua|Rotorua e Hobbiton|روتوروا وهوبيتون
+stop|tongariro|PN Tongariro e Taupo|تونغاريرو وتاوبو
+stop|wellington||ولينغتون
+stop|abeltasman|Abel Tasman e Kaikoura|أبيل تاسمان وكايكورا
+stop|christchurch||كرايستشيرش
+stop|tekapo|Lago Tekapo|بحيرة تيكابو
+stop|mtcook|PN Monte Cook|جبل كوك
+stop|queenstown|Queenstown e Wanaka|كوينزتاون وواناكا
+stop|milfordsound||ميلفورد ساوند
+stop|singapore|Singapura|سنغافورة
+stop|bangkok|Bangcoc|بانكوك
+stop|chiangmai|Chiang Mai e Chiang Rai|شيانغ ماي وشيانغ راي
+stop|phuket|Phuket e Phi Phi|بوكيت وفي في
+stop|bali||بالي
+stop|komodo|Komodo e Padar|كومودو وبادار
+stop|hanoi|Hanói e Baía de Ha Long|هانوي وخليج ها لونغ
+stop|danang|Da Nang e Hoi An|دا نانغ وهوي آن
+stop|hcmc|Cidade de Ho Chi Minh|مدينة هو تشي منه
+stop|kualalumpur|Kuala Lumpur e Penang|كوالالمبور وبينانغ
+stop|siemreap|Siem Reap e Angkor Wat|سيام ريب وأنغكور وات
+stop|palawan|Palawan e El Nido|بالاوان وإل نيدو
+stop|dubai||دبي
+stop|abudhabi||أبوظبي
+stop|istanbul|Istambul|إسطنبول
+stop|cappadocia|Capadócia|كابادوكيا
+stop|petra|Petra e Wadi Rum|البتراء ووادي رم
+stop|cairo|Cairo e Pirâmides de Gizé|القاهرة وأهرامات الجيزة
+stop|marrakech|Marrakech e Saara|مراكش والصحراء الكبرى
+stop|chefchaouen||شفشاون
+stop|serengeti|Serengeti e Ngorongoro|سيرينغيتي ونغورونغورو
+stop|capetown|Cidade do Cabo|كيب تاون
+stop|cusco|Cusco e Machu Picchu|كوسكو وماتشو بيتشو
+stop|lima||ليما
+stop|patagonia_cl||توريس ديل باين
+stop|atacama|Deserto do Atacama|صحراء أتاكاما
+stop|santiago||سانتياغو
+stop|elcalafate|El Calafate e El Chaltén|إل كالافاتي وإل تشالتين
+stop|buenosaires||بوينس آيرس
+stop|iguazu|Cataratas do Iguaçu|شلالات إيغواسو
+stop|rio||ريو دي جانيرو
+stop|uyuni||سالار دي أويوني
+stop|galapagos|Ilhas Galápagos|جزر غالاباغوس
+stop|capecod||كيب كود
+stop|adirondacks||أديرونداك
+stop|letchworth||ليتشوورث
+stop|watkinsglen|Watkins Glen e Finger Lakes|واتكنز غلين وبحيرات الأصابع
+stop|baxter|Baxter e Katahdin|باكستر وكاتادين
+stop|franconia||فرانكونيا نوتش
+stop|delawaregap||ديلاوير ووتر غاب
+stop|gettysburg||غيتيسبيرغ
+stop|assateague|Ilha Assateague|جزيرة أساتيغ
+stop|harpersferry||هاربرز فيري
+stop|blackwater|Cataratas Blackwater|شلالات بلاكووتر
+stop|outerbanks||أوتر بانكس
+stop|cumberlandgap||كمبرلاند غاب
+stop|redriver||ريد ريفر غورج
+stop|bigsouthfork||بيغ ساوث فورك
+stop|tallulah||تالولا غورج
+stop|okefenokee|Pântano Okefenokee|مستنقع أوكيفينوكي
+stop|cumberlandisland|Ilha Cumberland|جزيرة كمبرلاند
+stop|biscayne||بيسكاين
+stop|drytortugas||دراي تورتوغاس
+stop|canaveral|Costa de Canaveral|ساحل كانافيرال
+stop|gulfislands|Ilhas do Golfo|جزر الخليج (فلوريدا)
+stop|hockinghills||هوكينغ هيلز
+stop|indianadunes|Dunas de Indiana|كثبان إنديانا
+stop|starvedrock||ستارفد روك
+stop|picturedrocks||بيكتشرد روكس
+stop|sleepingbear||كثبان سليبينغ بير
+stop|isleroyale||آيل رويال
+stop|mackinac|Ilha Mackinac|جزيرة ماكيناك
+stop|apostleislands|Ilhas Apostle|جزر أبوسل
+stop|doorcounty||دور كاونتي
+stop|voyageurs||فوياجورز
+stop|bruce|Península de Bruce|شبه جزيرة بروس
+stop|thousandislands|Mil Ilhas|الألف جزيرة
+stop|killarney||كيلارني
+stop|forillon|Forillon e Percé|فوريون وبيرسيه
+stop|mauricie||لا موريسي
+stop|kouchibouguac||كوشيبوغواك
+stop|kejimkujik||كيجيمكوجيك
+stop|york||يورك
+stop|bath|Bath e Cotswolds|باث وكوتسوولدز
+stop|lakedistrict||منطقة البحيرات
+stop|snowdonia||سنودونيا
+stop|cornwall|St Ives e oeste da Cornualha|سانت آيفز وغرب كورنوال
+stop|skye|Ilha de Skye|جزيرة سكاي
+stop|glencoe|Glencoe e Fort William|غلينكو وفورت ويليام
+stop|inverness|Inverness e Lago Ness|إنفرنيس وبحيرة نس
+stop|giantscauseway|Calçada dos Gigantes|ممر العمالقة
+stop|dublin||دبلن
+stop|cliffsofmoher|Falésias de Moher e Galway|منحدرات موهر وغالواي
+stop|kerry|Killarney e Anel de Kerry|كيلارني وحلقة كيري
+stop|loire|Castelos do Vale do Loire|قلاع وادي اللوار
+stop|bordeaux|Bordeaux e Duna do Pilat|بوردو وكثيب بيلا
+stop|lyon||ليون
+stop|strasbourg|Estrasburgo e Colmar|ستراسبورغ وكولمار
+stop|carcassonne|Cidadela de Carcassonne|مدينة كاركاسون المحصنة
+stop|verdon|Gargantas do Verdon|مضايق فيردون
+stop|normandy|Étretat e costa da Normandia|إتريتا وساحل نورماندي
+stop|marseille|Marselha e Calanques|مرسيليا وكالانك
+stop|dordogne|Dordonha e Lascaux|دوردوني ولاسكو
+stop|brussels|Bruxelas|بروكسل
+stop|bruges|Bruges e Gante|بروج وغنت
+stop|luxembourg|Cidade de Luxemburgo|مدينة لوكسمبورغ
+stop|rotterdam|Roterdã e Kinderdijk|روتردام وكيندردايك
+stop|hamburg|Hamburgo|هامبورغ
+stop|cologne|Colônia|كولونيا
+stop|rhinevalley|Vale do Reno|مضيق الراين
+stop|blackforest|Floresta Negra|الغابة السوداء
+stop|rothenburg||روتنبورغ
+stop|dresden||دريسدن
+stop|berchtesgaden||بحيرة كونيغسيه
+stop|salzburg|Salzburgo|سالزبورغ
+stop|grossglockner||غروسغلوكنر
+stop|innsbruck||إنسبروك
+stop|lucerne|Lucerna|لوسيرن
+stop|geneva|Genebra e Montreux|جنيف ومونترو
+stop|engadin|St. Moritz e Bernina|سانت موريتز وبرنينا
+stop|naples|Nápoles|نابولي
+stop|verona||فيرونا
+stop|bologna|Bolonha|بولونيا
+stop|valdorcia||فال دورتشا
+stop|matera||ماتيرا
+stop|alberobello||ألبيروبيلو
+stop|palermo||باليرمو
+stop|etna|Monte Etna|جبل إتنا
+stop|bilbao||بلباو
+stop|valencia|Valência|فالنسيا
+stop|picosdeeuropa||بيكوس دي أوروبا
+stop|ronda||رندة
+stop|cordoba_es||قرطبة
+stop|santiago_es||سانتياغو دي كومبوستيلا
+stop|algarve||الغارف
+stop|ljubljana|Liubliana|ليوبليانا
+stop|bled||بليد
+stop|split||سبليت
+stop|kotor||كوتور
+stop|mostar||موستار
+stop|ceskykrumlov||تشيسكي كروملوف
+stop|tatras|Altos Tatras|تاترا العليا
+stop|krakow|Cracóvia|كراكوف
+stop|warsaw|Varsóvia|وارسو
+stop|gdansk||غدانسك
+stop|transylvania||بران
+stop|bucharest|Bucareste|بوخارست
+stop|sofia|Sófia|صوفيا
+stop|meteora||ميتيورا
+stop|thessaloniki|Tessalônica|سالونيك
+stop|nafplio||نافبليو
+stop|crete||خانيا
+stop|copenhagen|Copenhague|كوبنهاغن
+stop|stockholm|Estocolmo|ستوكهولم
+stop|abisko|PN Abisko|أبيسكو
+stop|geiranger|Fiorde de Geiranger|مضيق غيرانغر
+stop|preikestolen||بريكستولن
+stop|tromso||ترومسو
+stop|helsinki|Helsinque|هلسنكي
+stop|rovaniemi||روفانييمي
+stop|tallinn||تالين
+stop|riga|Riga|ريغا
+stop|vilnius||فيلنيوس
+stop|vik||فيك
+stop|jokulsarlon||يوكولسارلون
+stop|myvatn|Mývatn e Akureyri|ميفاتن وأكوريري
+stop|tianjin||تيانجين
+stop|chengde|Palácio de Verão de Chengde|منتجع تشنغده الجبلي
+stop|datong|Grutas de Yungang|كهوف يونغانغ
+stop|pingyao|Cidade antiga de Pingyao|مدينة بينغياو القديمة
+stop|taishan|Monte Tai e Qufu|جبل تاي وتشوفو
+stop|qingdao|Qingdao e Laoshan|تشينغداو ولاوشان
+stop|nanjing|Nanquim|نانجينغ
+stop|suzhou|Suzhou e Zhouzhuang|سوتشو وتشوتشوانغ
+stop|luoyang|Luoyang e Grutas de Longmen|لويانغ وكهوف لونغمن
+stop|songshan|Monte Song e Templo Shaolin|جبل سونغ ومعبد شاولين
+stop|wuhan||ووهان
+stop|changsha||تشانغشا
+stop|fenghuang|Cidade antiga de Fenghuang|بلدة فنغهوانغ القديمة
+stop|wuyuan|Wuyuan e Jingdezhen|وويوان وجينغدتشن
+stop|xiamen|Xiamen e tulou de Fujian|شيامن وتولو فوجيان
+stop|wuyishan|Montanhas Wuyi|جبال وويي
+stop|guangzhou|Cantão (Guangzhou)|قوانغتشو
+stop|kunming|Kunming e Floresta de Pedra|كونمينغ والغابة الحجرية
+stop|shangrila||شانغريلا
+stop|xishuangbanna||شيشوانغبانا
+stop|jiuzhaigou|Jiuzhaigou e Huanglong|جيوتشايغو وهوانغلونغ
+stop|leshan|Leshan e Monte Emei|ليشان وجبل إيمي
+stop|huangguoshu|Cataratas Huangguoshu|شلالات هوانغقوشو
+stop|sanya||سانيا
+stop|qinghailake|Lago Qinghai|بحيرة تشينغهاي
+stop|zhangye|Danxia de Zhangye|دانشيا تشانغيه
+stop|urumqi|Ürümqi e Tianchi|أورومتشي وتيانتشي
+stop|kanas||كاناس
+stop|harbin||هاربين
+stop|changbaishan|Changbaishan e Lago Celestial|تشانغباي وبحيرة السماء
+stop|dalian|Dalian e Lüshun|داليان ولوشون
+stop|hakodate||هاكوداته
+stop|furano||فورانو
+stop|shiretoko||شيريتوكو
+stop|towada|Lago Towada|بحيرة تووادا
+stop|sendai||سنداي
+stop|nagano||ناغانو
+stop|nagoya||ناغويا
+stop|iseshima||إيسه شيما
+stop|koyasan|Koyasan e Kumano|كوياسان وكومانو
+stop|himeji|Himeji e Kobe|هيميجي وكوبه
+stop|takamatsu|Takamatsu e Naoshima|تاكاماتسو وناوشيما
+stop|matsuyama||ماتسوياما
+stop|izumo|Izumo e Matsue|إيزومو وماتسوه
+stop|aso|Monte Aso e Takachiho|جبل آسو وتاكاتشيهو
+stop|beppu|Beppu e Yufuin|بيبو ويوفوين
+stop|nagasaki||ناغاساكي
+stop|kagoshima||كاغوشيما
+stop|gangneung||غانغنونغ
+stop|andong||أندونغ هاهوه
+stop|suncheon|Baía de Suncheon|خليج سونتشون
+stop|kaohsiung||كاوهسيونغ
+stop|yilan|Yilan e Taipingshan|ييلان وتايبينغشان
+stop|alishan||أليشان
+stop|taitung||تايتونغ
+stop|canberra|Camberra|كانبرا
+stop|bluemountains||الجبال الزرقاء
+stop|jervisbay||خليج جيرفيس
+stop|snowymountains|PN Kosciuszko|كوسيوسكو
+stop|kgari||جزيرة كغاري
+stop|daintree|Daintree e Cape Tribulation|داينتري وكيب تريبيوليشن
+stop|darwin|Darwin e Litchfield|داروين وليتشفيلد
+stop|kakadu|PN Kakadu|كاكادو
+stop|alicesprings||أليس سبرينغز
+stop|kingscanyon||كينغز كانيون
+stop|cooberpedy||كوبر بيدي
+stop|flinders|Cordilheira Flinders|سلسلة جبال فليندرز
+stop|grampians||غرامبيانز
+stop|wilsonsprom||ويلسونز برومونتوري
+stop|esperance|Esperance e Lucky Bay|إسبيرانس ولاكي باي
+stop|albany_au||ألباني
+stop|kalbarri||كالباري
+stop|sharkbay|Shark Bay e Monkey Mia|خليج القرش ومونكي ميا
+stop|karijini||كاريجيني
+stop|broome||بروم
+stop|freycinet|PN Freycinet|فريسينيه
+stop|bayofislands|Baía das Ilhas|خليج الجزر
+stop|waitomo|Grutas de Waitomo|كهوف وايتومو
+stop|taranaki|Monte Taranaki|جبل تاراناكي
+stop|napier||نابير
+stop|kaikoura||كايكورا
+stop|punakaiki||صخور بوناكايكي
+stop|franzjosef|Glaciar Franz Josef|نهر فرانز جوزيف الجليدي
+stop|teanau|Te Anau e Fiordland|تي أناو وفيوردلاند
+stop|dunedin||دنيدن
+stop|catlins||كاتلينز
+stop|shenzhen||شنتشن
+stop|kaiping|Diaolou de Kaiping|دياولو كايبينغ
+stop|chaozhou|Chaozhou e Shantou|تشاوتشو وشانتو
+stop|quanzhou||تشيوانتشو
+stop|fuzhou||فوتشو
+stop|ningbo|Ningbo e Putuoshan|نينغبو وبوتوشان
+stop|shaoxing||شاوشينغ
+stop|yangzhou||يانغتشو
+stop|wuxi||ووشي
+stop|jiuhuashan||جيوهواشان
+stop|lushan||لوشان
+stop|nanchang||نانتشانغ
+stop|sanqingshan||سانتشينغشان
+stop|jinan||جينان
+stop|yantai|Yantai e Penglai|يانتاي وبنغلاي
+stop|kaifeng||كايفنغ
+stop|zhengzhou||تشنغتشو
+stop|yuntaishan||يونتايشان
+stop|wudangshan|Montanhas Wudang|جبال وودانغ
+stop|yichang|Yichang e Barragem das Três Gargantas|ييتشانغ وسد الممرات الثلاثة
+stop|enshi|Grand Canyon de Enshi|الوادي الكبير في إنشي
+stop|shennongjia||شننونغجيا
+stop|detian|Cataratas Detian|شلالات ديتيان
+stop|beihai|Beihai e Ilha Weizhou|بيهاي وجزيرة ويتشو
+stop|haikou||هايكو
+stop|libo||ليبو شياوتشيكونغ
+stop|xijiang|Xijiang e Zhenyuan|شيجيانغ وتشنيوان
+stop|fanjingshan||فانجينغشان
+stop|luguhu|Lago Lugu|بحيرة لوغو
+stop|daocheng||داوتشنغ يادينغ
+stop|siguniang|Monte Siguniang|جبل سيغونيانغ
+stop|huashan|Monte Hua|جبل هوا
+stop|hukou|Cataratas Hukou|شلالات هوكو
+stop|wutaishan|Monte Wutai|جبل ووتاي
+stop|yinchuan||ينتشوان
+stop|lanzhou||لانتشو
+stop|maijishan|Grutas de Maijishan|كهوف مايجيشان
+stop|jiayuguan||جيايوغوان
+stop|hohhot||هوهوت
+stop|hulunbuir||هولونبوير
+stop|turpan||توربان
+stop|sayram|Lago Sayram|بحيرة سايرام
+stop|kashgar||كاشغر
+stop|shenyang||شنيانغ
+stop|shanhaiguan||شانهايغوان
+stop|yokohama||يوكوهاما
+stop|otaru||أوتارو
+stop|toyako|Lago Toya|بحيرة تويا
+stop|akan|Lago Akan|بحيرة أكان
+stop|hirosaki||هيروساكي
+stop|hiraizumi||هيرايزومي
+stop|kakunodate||كاكونوداته
+stop|ginzan||غينزان أونسن
+stop|aizu||أيزو واكاماتسو
+stop|kusatsu||كوساتسو أونسن
+stop|karuizawa||كارويزاوا
+stop|matsumoto||ماتسوموتو
+stop|tateyama||تاتياما كوروبه
+stop|izu|Península de Izu|شبه جزيرة إيزو
+stop|amanohashidate||أمانوهاشيداته
+stop|shirahama||شيراهاما
+stop|tottori||توتوري
+stop|okayama||أوكاياما
+stop|onomichi||أونوميتشي
+stop|yamaguchi||هاغي
+stop|kochi||كوتشي
+stop|tokushima|Vale de Iya|وادي إيا
+stop|kumamoto||كوماموتو
+stop|miyazaki||ميازاكي
+stop|yakushima||ياكوشيما
+stop|ishigaki||إيشيغاكي
+stop|incheon||إنتشون
+stop|suwon||سوون
+stop|paju|Paju e DMZ|باجو والمنطقة المنزوعة السلاح
+stop|chuncheon||تشونتشون
+stop|danyang||دانيانغ
+stop|daegu||دايغو
+stop|tongyeong|Tongyeong e Geoje|تونغيونغ وغوجيه
+stop|gwangju|Gwangju e Damyang|غوانغجو ودام يانغ
+stop|buyeo|Buyeo e Gongju|بويو وغونغجو
+stop|jirisan|Jirisan e Hadong|جيريسان وهادونغ
+stop|pohang|Pohang e Homigot|بوهانغ وهوميغوت
+stop|yangmingshan||يانغمينغشان
+stop|hsinchu|Hsinchu e Neiwan|هسينتشو ونيوان
+stop|miaoli||سانيي، مياولي
+stop|lukang|Lukang e Changhua|لوكانغ وتشانغهوا
+stop|chiayi||تشيايي
+stop|penghu||بنغهو
+stop|kinmen||كينمن
+stop|liuqiu|Donggang e Xiaoliuqiu|دونغغانغ وشياوليوتشيو
+stop|evora||إيفورا
+stop|douro|Vale do Douro|وادي دورو
+stop|madeira||ماديرا
+stop|toledo||طليطلة
+stop|segovia|Segóvia|سيغوفيا
+stop|sansebastian||سان سيباستيان
+stop|malaga||مالقة
+stop|mallorca|Maiorca|مايوركا
+stop|tenerife||تينيريفي
+stop|biarritz||بياريتز
+stop|corsica|Córsega|كورسيكا
+stop|champagne|Reims e Champagne|رانس وشامبانيا
+stop|colmar||كولمار
+stop|annecy||آنسي
+stop|lugano||لوغانو
+stop|como|Lago de Como|بحيرة كومو
+stop|lucca|Lucca e Pisa|لوكا وبيزا
+stop|sardinia||كوستا سميرالدا
+stop|lecce||ليتشي
+stop|garda|Lago de Garda|بحيرة غاردا
+stop|heidelberg||هايدلبرغ
+stop|nuremberg||نورمبرغ
+stop|cochem|Cochem e Vale do Mosela|كوخم ووادي موزيل
+stop|wachau||فاخاو
+stop|ghent|Gante|غنت
+stop|trondheim||تروندهايم
+stop|alesund||أوليسوند
+stop|jotunheimen|PN Jotunheimen|يوتنهايمن
+stop|sigulda|PN Gauja e Sigulda|غاويا وسيغولدا
+stop|lahemaa|PN Lahemaa|لاهيما
+stop|snaefellsnes||سنايفلسنس
+stop|valletta|Valeta e Malta|فاليتا ومالطا
+stop|cotswolds||كوتسوولدز
+stop|peakdistrict||بيك ديستريكت
+stop|belfast||بلفاست
+stop|cairngorms|PN Cairngorms|كيرنغورمز
+stop|galway||غالواي
+stop|wroclaw|Breslávia (Wrocław)|فروتسواف
+stop|zakopane||زاكوباني
+stop|kutnahora||كوتنا هورا
+stop|eger||إيغر
+stop|piran||بيران
+stop|zagreb||زغرب
+stop|rovinj||روفيني
+stop|zadar||زادار
+stop|hvar||هفار
+stop|sarajevo||سراييفو
+stop|durmitor||دورميتور
+stop|belgrade|Belgrado|بلغراد
+stop|berat||بيرات
+stop|gjirokaster||جيروكاستر
+stop|ksamil|Butrint e Ksamil|بوترينت وكساميل
+stop|ohrid||أوخريد
+stop|plovdiv||بلوفديف
+stop|velikotarnovo||فيليكو تارنوفو
+stop|rila|Mosteiro de Rila|دير ريلا
+stop|sibiu||سيبيو
+stop|sighisoara||سيغيشوارا
+stop|transfagarasan||طريق ترانسفاغاراشان
+stop|delphi|Delfos|دلفي
+stop|zagori|Zagori e Garganta de Vikos|زاغوري ومضيق فيكوس
+stop|corfu||كورفو
+stop|rhodes|Rodes|رودس
+stop|paphos|Pafos|بافوس
+stop|lviv||لفيف
+stop|uzhhorod||أوجهورود
+stop|yaremche||ياريمتشه
+stop|chernivtsi||تشيرنيفتسي
+stop|ternopil||تيرنوبل
+stop|jerusalem|Jerusalém|القدس
+stop|telaviv||تل أبيب
+stop|haifa||حيفا
+stop|galilee|Mar da Galileia|بحيرة طبريا
+stop|deadsea_il|Massada e Mar Morto|مسعدة والبحر الميت
+stop|mitzperamon||متسبيه رامون
+stop|eilat||إيلات
+stop|amman|Amã|عمّان
+stop|deadsea_jo|Monte Nebo e Mar Morto (Jordânia)|جبل نيبو والبحر الميت (الأردن)
+stop|johannesburg|Joanesburgo|جوهانسبرغ
+stop|kruger|PN Kruger|كروغر
+stop|panorama|Cânion do Rio Blyde e Rota Panorama|وادي نهر بلايد وطريق البانوراما
+stop|drakensberg|Parque Maloti-Drakensberg|متنزه مالوتي دراكنزبرغ
+stop|gardenroute|Garden Route e Knysna|طريق الحدائق ونايسنا
+stop|addo|PN dos Elefantes de Addo|أدو للفيلة
+stop|stellenbosch||ستيلينبوش
+stop|eswatini|Vale de Ezulwini|وادي إزولويني
+stop|windhoek||ويندهوك
+stop|sossusvlei||سوسوسفلي
+stop|swakopmund||سواكوبموند
+stop|etosha|PN Etosha|إيتوشا
+stop|okavango|Delta do Okavango e Maun|دلتا أوكافانغو وماون
+stop|chobe|PN Chobe e Kasane|تشوبي وكاساني
+stop|livingstone|Livingstone e Cataratas Vitória|ليفينغستون وشلالات فيكتوريا
+stop|luxor||الأقصر
+stop|aswan|Assuã|أسوان
+stop|fes|Fez|فاس
+stop|merzouga||مرزوكة
+stop|essaouira||الصويرة
+stop|aitbenhaddou|Aït Benhaddou e Ouarzazate|آيت بن حدو وورزازات
+stop|arusha||أروشا
+stop|tarangire|PN Tarangire|تارانغيري
+stop|zanzibar||ستون تاون (زنجبار)
+stop|maasaimara||ماساي مارا
+stop|mauritius|Maurício|موريشيوس
+stop|reunion|Reunião|لا ريونيون
+stop|delhi|Délhi|دلهي
+stop|agra|Agra e Taj Mahal|أغرا وتاج محل
+stop|jaipur||جايبور
+stop|udaipur||أودايبور
+stop|jodhpur||جودبور
+stop|jaisalmer||جايسالمير
+stop|ranthambore|PN Ranthambore|رانثامبور
+stop|varanasi||فاراناسي
+stop|rishikesh||ريشيكيش
+stop|amritsar||أمريتسار
+stop|leh|Leh e Ladakh|ليه ولداخ
+stop|manali||مانالي
+stop|kathmandu|Catmandu|كاتماندو
+stop|pokhara||بوخارا (نيبال)
+stop|chitwan|PN Chitwan|تشيتوان
+stop|mumbai||مومباي
+stop|goa||غوا
+stop|hampi||هامبي
+stop|kochi_in|Cochim|كوتشي (الهند)
+stop|munnar||مونار
+stop|sigiriya||سيغيريا
+stop|kandy||كاندي
+stop|ella||إيلا
+stop|galle||غالي
+stop|yala|PN Yala|يالا
+stop|yogyakarta||يوجياكارتا
+stop|bromo|Monte Bromo|جبل برومو
+stop|lombok||لومبوك
+stop|laketoba|Lago Toba|بحيرة توبا
+stop|ayutthaya||أيوتايا
+stop|kanchanaburi||كانشانابوري
+stop|khaoyai|PN Khao Yai|خاو ياي
+stop|sukhothai|Parque Histórico de Sukhothai|متنزه سوخوتاي التاريخي
+stop|chiangrai||شيانغ راي
+stop|pai||باي
+stop|krabi||آو نانغ
+stop|kohsamui||كو ساموي
+stop|phnompenh||بنوم بنه
+stop|kampot||كامبوت
+stop|luangprabang||لوانغ برابانغ
+stop|vangvieng||فانغ فينغ
+stop|vientiane|Vienciana|فيينتيان
+stop|ninhbinh||ترانغ آن
+stop|sapa||سا با
+stop|hue||هوي
+stop|hoian||هوي آن
+stop|phongnha||فونغ نها كي بانغ
+stop|dalat||دا لات
+stop|mekong||كان ثو
+stop|penang||جورج تاون (بينانغ)
+stop|malacca|Malaca|ملقا
+stop|cameron||مرتفعات كاميرون
+stop|langkawi||لنكاوي
+stop|kotakinabalu|Kota Kinabalu e Monte Kinabalu|كوتا كينابالو وجبل كينابالو
+stop|kuching||كوتشينغ
+stop|brunei||بندر سري بكاوان
+stop|manila||مانيلا
+stop|banaue|Terraços de arroz de Banaue|مدرجات الأرز في باناوي
+stop|bohol||بوهول
+stop|launceston||لونسيستون
+stop|strahan|Strahan e Rio Gordon|ستراهان ونهر غوردون
+stop|portarthur||بورت آرثر
+stop|bayoffires||خليج النيران
+stop|phillipisland|Ilha Phillip|جزيرة فيليب
+stop|bright||برايت
+stop|byronbay||بايرون باي
+stop|huntervalley||وادي هنتر
+stop|portstephens||بورت ستيفنز
+stop|brokenhill||بروكن هيل
+stop|noosa||نوسا
+stop|townsville||تاونزفيل
+stop|carnarvongorge||كارنارفون غورج
+stop|agnes|Agnes Water e Town of 1770|أغنيس ووتر وبلدة 1770
+stop|kangarooisland|Ilha Kangaroo|جزيرة الكنغر
+stop|barossa||وادي باروسا
+stop|portlincoln||بورت لينكولن
+stop|nambung|Deserto dos Pináculos, PN Nambung|صحراء بيناكلز، نامبونغ
+stop|kununurra||كونونورا
+stop|purnululu|PN Purnululu|بورنولولو
+stop|pemberton||بمبرتون
+stop|litchfield|PN Litchfield|ليتشفيلد
+stop|katherine|PN Nitmiluk (Garganta de Katherine)|نيتميلوك (مضيق كاثرين)
+stop|nadi||نادي
+stop|suva||سوفا
+stop|apia||أبيا
+stop|nukualofa||نوكو ألوفا
+stop|portvila||بورت فيلا
+stop|tanna|Tanna e Monte Yasur|تانا وجبل ياسور
+stop|noumea|Numeá|نوميا
+stop|tahiti|Papeete, Taiti|بابيتي، تاهيتي
+stop|moorea||موريا
+stop|borabora||بورا بورا
+stop|rarotonga||راروتونغا
+stop|sacredvalley|Vale Sagrado e Ollantaytambo|الوادي المقدس وأولانتايتامبو
+stop|arequipa||أريكيبا
+stop|colca|Cânion do Colca|وادي كولكا
+stop|puno|Puno e Lago Titicaca|بونو وبحيرة تيتيكاكا
+stop|nazca|Linhas de Nazca|خطوط نازكا
+stop|paracas|Paracas e Huacachina|باراكاس وواكاتشينا
+stop|huaraz|Huaraz e Cordilheira Branca|واراز والسلسلة البيضاء
+stop|lapaz_bo||لاباز
+stop|sucre||سوكري
+stop|quito||كيتو
+stop|cotopaxi|PN Cotopaxi|كوتوباكسي
+stop|banos||بانيوس دي أغوا سانتا
+stop|cuenca||كوينكا
+stop|bogota||بوغوتا
+stop|medellin||ميديلين
+stop|salento|Salento e Vale de Cocora|سالينتو ووادي كوكورا
+stop|cartagena||قرطاجنة (كولومبيا)
+stop|valparaiso||فالبارايسو
+stop|pucon||بوكون
+stop|puertovaras||بويرتو فاراس
+stop|coyhaique||كويايكي
+stop|elqui||وادي إلكي
+stop|rapanui|Ilha de Páscoa|جزيرة القيامة
+stop|mendoza||ميندوزا
+stop|bariloche||باريلوتشي
+stop|salta||سالتا
+stop|humahuaca||كيبرادا دي هوماهواكا
+stop|ushuaia||أوشوايا
+stop|puertomadryn||بويرتو مادرين
+stop|montevideo|Montevidéu|مونتيفيديو
+stop|colonia|Colônia do Sacramento|كولونيا ديل ساكرامنتو
+stop|paraty||باراتي
+stop|ouropreto||أورو بريتو
+stop|florianopolis||فلوريانوبوليس
+stop|bonito||بونيتو
+stop|saihanba|Saihanba e Ulan Butung|سايهانبا وأولان بوتونغ
+stop|shijiazhuang|Shijiazhuang e Zhengding|شيجياتشوانغ وتشنغدينغ
+stop|taiyuan|Taiyuan e Jinci|تاييوان وجينتسي
+stop|qikou||تشيكو
+stop|yanmenguan|Passo de Yanmen|ممر يانمن
+stop|ordos|Ordos e Xiangshawan|أوردوس وشيانغشاوان
+stop|xilinhot|Pradaria de Xilingol|مراعي شيلينغول
+stop|arxan||أرشان
+stop|badainjaran|Deserto de Badain Jaran|صحراء بادين جاران
+stop|ejina|Floresta de choupos de Ejina|غابة حور إيجينا
+stop|dandong||داندونغ
+stop|panjin|Praia Vermelha de Panjin|شاطئ بانجين الأحمر
+stop|benxi|Gruta aquática de Benxi|كهف بنشي المائي
+stop|jilincity|Cidade de Jilin|مدينة جيلين
+stop|changchun||تشانغتشون
+stop|jingpolake|Lago Jingpo|بحيرة جينغبو
+stop|xuexiang|Vila da Neve (Xuexiang)|بلدة الثلج (شويشيانغ)
+stop|wudalianchi||ووداليانتشي
+stop|mohe|Mohe e Vila Beiji|موهي وقرية بيجي
+stop|qiqihar|Qiqihar e Zhalong|تشيتشيهار وتشالونغ
+stop|weifang|Weifang e Qingzhou|ويفانغ وتشينغتشو
+stop|lianyungang||ليانيونغانغ
+stop|xuzhou||شوتشو
+stop|xitang||شيتانغ
+stop|moganshan||موغانشان
+stop|qiandaohu|Lago Qiandao|بحيرة تشيانداو
+stop|yandangshan|Yandang e Rio Nanxi|يانداانغ ونهر نانشي
+stop|xianju|Shenxianju e Linhai|شنشيانجو ولينهاي
+stop|lishui|Lishui e terraços de Yunhe|ليشوي ومدرجات يونخه
+stop|hengdian|Estúdios Hengdian|استوديوهات هنغديان
+stop|tianzhushan|Monte Tianzhu|جبل تيانتشو
+stop|hefei|Hefei e Lago Chao|خفي وبحيرة تشاو
+stop|longhushan|Monte Longhu|جبل لونغهو
+stop|wugongshan|Montanhas Wugong|جبال ووغونغ
+stop|jinggangshan|Montanhas Jinggang|جبال جينغانغ
+stop|ganzhou||غانتشو
+stop|tulou|Tulou de Fujian|تولو فوجيان
+stop|taining|Taining e Lago Dajin|تاينينغ وبحيرة داجين
+stop|pingtan|Ilha Pingtan|جزيرة بينغتان
+stop|xiapu|Xiapu e Monte Taimu|شيابو وجبل تايمو
+stop|anyang||آنيانغ
+stop|laojunshan|Monte Laojun|جبل لاوجون
+stop|jingzhou|Cidade antiga de Jingzhou|مدينة جينغتشو القديمة
+stop|xiangyang||شيانغيانغ
+stop|hengshan|Monte Heng (Hunan)|جبل هنغ (هونان)
+stop|yueyang||يويانغ
+stop|chenzhou|Lago Dongjiang|بحيرة دونغجيانغ
+stop|langshan||لانغشان
+stop|zhuhai||تشوهاي
+stop|danxiashan|Monte Danxia|جبل دانشيا
+stop|zhaoqing||تشاوتشينغ
+stop|zhanjiang||تشانجيانغ
+stop|yangjiang||هايلينغ
+stop|nanning||ناننينغ
+stop|liuzhou||ليوتشو
+stop|sanjiang||تشنغيانغ
+stop|huangyao||هوانغياو
+stop|bama||باما
+stop|wanning||واننينغ
+stop|wuzhishan||ووتشيشان
+stop|dali|Dali e Lago Erhai|دالي وبحيرة إرهاي
+stop|yuanyang|Terraços de arroz de Yuanyang|مدرجات الأرز في يوانيانغ
+stop|jianshui||جيانشوي
+stop|tengchong||تنغتشونغ
+stop|meili|Montanhas nevadas Meili|جبال ميلي الثلجية
+stop|puzhehei||بوتشيهي
+stop|luoping||لوبينغ
+stop|dongchuan|Terra Vermelha de Dongchuan|أرض دونغتشوان الحمراء
+stop|jingmaishan|Monte Jingmai|جبل جينغماي
+stop|guiyang||غوييانغ
+stop|chishui|Danxia de Chishui|دانشيا تشيشوي
+stop|zhaoxing||تشاوشينغ
+stop|zhijin|Gruta Zhijin|كهف تشيجين
+stop|zunyi||تسونيي
+stop|langzhong||لانغتشونغ
+stop|kangding|Kangding e Xinduqiao|كانغدينغ وشيندوتشياو
+stop|danba|Vilas tibetanas de Danba|قرى دانبا التبتية
+stop|hailuogou|Hailuogou e Monte Gongga|هايلوغو وجبل غونغا
+stop|zigong||تسيغونغ
+stop|shunan|Mar de Bambu de Shunan|بحر خيزران شونان
+stop|xichang|Xichang e Lago Qionghai|شيتشانغ وبحيرة تشيونغهاي
+stop|ruoergai|Pradaria de Zoigê|مراعي زويغي
+stop|wulong|Karst de Wulong e Monte Fairy|كارست وولونغ وجبل الجنيات
+stop|jianmenguan|Passo de Jianmen|ممر جيانمن
+stop|nyingchi|Nyingchi e Basum Tso|نينغتشي وباسوم تسو
+stop|namtso||نامتسو
+stop|shigatse||شيغاتسي
+stop|everestbc|Campo Base do Everest|مخيم قاعدة إيفرست
+stop|xining||شينينغ
+stop|chaka|Lago salgado Chaka|بحيرة تشاكا المالحة
+stop|daqaidam|Lago Esmeralda de Da Qaidam|بحيرة الزمرد في دا تشايدام
+stop|xiahe|Mosteiro de Labrang|دير لابرانغ
+stop|zhagana||تشاغانا
+stop|shapotou||شابوتو
+stop|yanan||يانآن
+stop|hanzhong||هانتشونغ
+stop|baoji|Baoji e Templo Famen|باوجي ومعبد فامن
+stop|yulincity|Yulin e Vale das Ondas|يولين ووادي الأمواج
+stop|narati|Pradaria de Nalati|مراعي نالاتي
+stop|bayanbulak|Bayanbulak e Rodovia Duku|بايانبولاك وطريق دوكو
+stop|kuqa||كوتشا
+stop|taxkorgan|Tashkurgan e Rodovia do Karakoram|طاشقورغان وطريق كاراكورام
+stop|koktokay||كوكتوكاي
+stop|asahikawa||أساهيكاوا
+stop|sounkyo|Sounkyo e Daisetsuzan|سوأونكيو ودايسيتسوزان
+stop|abashiri||أباشيري
+stop|obihiro|Obihiro e Tokachi|أوبيهيرو وتوكاتشي
+stop|niseko||نيسيكو
+stop|wakkanai||واكاناي
+stop|rishiri|Rishiri e Rebun|ريشيري وريبون
+stop|erimo|Cabo Erimo|رأس إريمو
+stop|aomori||أوموري
+stop|osorezan|Osorezan e Shimokita|أوسوريزان وشيموكيتا
+stop|morioka||موريوكا
+stop|hachimantai||هاتشيمانتاي
+stop|sanriku||جودوغاهاما
+stop|oga|Península de Oga|شبه جزيرة أوغا
+stop|dewasanzan|Dewa Sanzan e Tsuruoka|ديوا سانزان وتسوروكا
+stop|sado|Ilha de Sado|جزيرة سادو
+stop|niigata||نييغاتا
+stop|echigoyuzawa||إتشيغو يوزاوا
+stop|mito|Mito e Hitachi Seaside Park|ميتو ومتنزه هيتاشي الساحلي
+stop|nasu|Planalto de Nasu|مرتفعات ناسو
+stop|chichibu||تشيتشيبو
+stop|boso|Boso e Kamogawa|بوسو وكاموغاوا
+stop|oze|PN Oze|أوزه
+stop|ikaho|Ikaho Onsen e Tomioka|إيكاهو أونسن وتوميوكا
+stop|kawagoe||كاواغوي
+stop|gujo||غوجو هاتشيمان
+stop|fukui||فوكوي
+stop|hakuba||هاكوبا
+stop|nozawa||نوزاوا أونسن
+stop|suwa||سوا
+stop|kiyosato||كيوساتو
+stop|kofu|Kofu e Shosenkyo|كوفو وشوسينكيو
+stop|hamamatsu||هاماماتسو
+stop|shizuoka|Shizuoka e Kunozan|شيزوكا وكونوزان
+stop|kobe|Kobe e Arima|كوبه وأريما
+stop|kinosaki|Kinosaki e Takeda|كينوساكي وتاكيدا
+stop|hikone||هيكونه
+stop|awaji||أواجي
+stop|tsuwano||تسوانو
+stop|iwamiginzan||إيوامي غينزان
+stop|oki|Ilhas Oki|جزر أوكي
+stop|shimanto|Shimanto e Ashizuri|شيمانتو وأشيزوري
+stop|uwajima||أواجيما
+stop|shodoshima||شودوشيما
+stop|sasebo|Sasebo e Huis Ten Bosch|ساسيبو وهاوس تن بوس
+stop|arita|Arita e Ureshino|أريتا وأوريشينو
+stop|amakusa||أماكوسا
+stop|kunisaki|Kunisaki e Usa|كونيساكي وأوسا
+stop|amami||أمامي أوشيما
+stop|goto|Ilha Fukue (Goto)|جزيرة فوكوي (غوتو)
+stop|miyakojima||مياكوجيما
+stop|zamami||زامامي
+stop|ulsan||أولسان
+stop|daejeon|Daejeon e Gyeryongsan|دايجون وغيريونغسان
+stop|mokpo|Mokpo e Ilhas Sinan|موكبو وجزر سينان
+stop|boseong||بوسونغ
+stop|haenam|Haenam e Jindo|هاينام وجيندو
+stop|namhae|Ilha Namhae|جزيرة نامهاي
+stop|pyeongchang|Pyeongchang e Jeongseon|بيونغتشانغ وجونغسون
+stop|samcheok|Samcheok e Taebaek|سامتشوك وتايبيك
+stop|taean|Costa de Taean|ساحل تايآن
+stop|boryeong|Praia de Daecheon, Boryeong|شاطئ دايتشون، بوريونغ
+stop|mungyeong||مونغيونغ سايجاي
+stop|yeongju|Yeongju e Buseoksa|يونغجو وبوسوكسا
+stop|cheongju|Cheongju e Songnisan|تشونغجو وسونغنيسان
+stop|byeonsan|Península de Byeonsan|شبه جزيرة بيونسان
+stop|cheorwon|Cheorwon e Rio Hantan|تشوروون ونهر هانتان
+stop|ulleungdo||أولونغدو
+stop|eastrift|Ruisui e Yuli|رويسوي ويولي
+stop|greenisland|Ilha Verde|الجزيرة الخضراء (تايوان)
+stop|lanyu|Ilha das Orquídeas|جزيرة الأوركيد
+stop|matsu|Ilhas Matsu|جزر ماتسو
+stop|wulingfarm|Wuling Farm e Lishan|مزرعة وولينغ وليشان
+stop|yushan||تاتاكا، يوشان
+stop|maolin|Maolin e termas de Baolai|ماولين وينابيع باولاي الحارة
+stop|wutai|Wutai e Sandimen|ووتاي وساندي من
+stop|beigang|Beigang e Xiluo|بيغانغ وشيلوو
+stop|daxi||داشي، تاويوان
+stop|xinyang|Monte Jigong, Xinyang|جبل جيغونغ، شينيانغ
+stop|bozhou||بوتشو
+stop|nanyang||نانيانغ
+stop|pingliang|Monte Kongtong|جبل كونغتونغ
+stop|guyuan|Guyuan e Grutas de Xumishan|قويوان وكهوف شوميشان
+stop|dongying|Delta do Rio Amarelo|دلتا النهر الأصفر
+stop|guangwushan|Monte Guangwu|جبل قوانغوو
+stop|huizhou|Huizhou e Monte Luofu|هويتشو وجبل لوفو
+stop|ziquejie|Terraços de arroz de Ziquejie|مدرجات الأرز في تسيتشيويجيه
+stop|dashanbao||داشانباو
+stop|huaian||هوايآن
+stop|yancheng|Zonas úmidas do Mar Amarelo, Yancheng|أراضي البحر الأصفر الرطبة، يانتشنغ
+stop|tiantangzhai|Tiantangzhai e Jinzhai|تيانتانغتشاي وجينتشاي
+stop|laoniuwan|Laoniuwan, garganta do Rio Amarelo|لاونيووان، مضيق النهر الأصفر
+stop|baotou|Baotou e Wudangzhao|باوتو ووودانغتشاو
+stop|hancheng|Hancheng e Dangjiacun|هانتشنغ ودانغجياتسون
+stop|wushan|Três Pequenas Gargantas de Wushan e Baidicheng|الممرات الثلاثة الصغيرة في ووشان وبايديتشنغ
+stop|jianglangshan|Monte Jianglang e Nianbadu|جبل جيانغلانغ ونيانبادو
+stop|baiyangdian|Baiyangdian e Tumbas Qing Ocidentais|بايانغديان وأضرحة تشينغ الغربية
+stop|zhangjiakou|Zhangbei e Chongli|تشانغبي وتشونغلي
+stop|iwaki||إيواكي
+stop|komagane|Komagane e Senjojiki Cirque|كوماغانه وسنجوجيكي
+stop|muroto|Cabo Muroto|رأس موروتو
+stop|choshi||تشوشي
+stop|narita|Narita e Sawara|ناريتا وساوارا
+stop|kesennuma|Kesennuma e Minamisanriku|كيسينوما ومينامي سانريكو
+stop|monbetsu||مونبيتسو
+stop|karatsu|Karatsu e Yobuko|كاراتسو ويوبوكو
+stop|hitoyoshi||هيتويوشي
+stop|tanegashima||تانيغاشيما
+stop|hiruzen|Planalto de Hiruzen e Katsuyama|مرتفعات هيروزن وكاتسوياما
+stop|tsuruga|Tsuruga e Cinco Lagos de Mikata|تسوروغا وبحيرات ميكاتا الخمس
+stop|joetsu|Joetsu e Myoko Kogen|جويتسو وميوكو كوغن
+stop|kure|Kure e Takehara|كوريه وتاكيهارا
+stop|miyama||ميياما كايابوكي نو ساتو
+stop|tono||تونو
+stop|hirado|Hirado e Ikitsuki|هيرادو وإيكيتسوكي
+stop|tsushima||تسوشيما
+stop|port_seattle|Porto de Seattle (Bell Street, Pier 66; Smith Cove, Pier 91)|ميناء سياتل (محطة بيل ستريت، الرصيف 66؛ محطة سميث كوف، الرصيف 91)
+stop|port_vancouver|Terminal de cruzeiros Canada Place, Porto de Vancouver|محطة كندا بليس للرحلات البحرية، ميناء فانكوفر
+stop|port_sanfrancisco|Porto de São Francisco, James R. Herman Cruise Terminal (Pier 27)|ميناء سان فرانسيسكو، محطة جيمس ر. هيرمان (الرصيف 27)
+stop|port_losangeles|World Cruise Center, Porto de Los Angeles|مركز وورلد كروز، ميناء لوس أنجلوس
+stop|port_longbeach|Terminal de cruzeiros de Long Beach|محطة لونغ بيتش للرحلات البحرية
+stop|port_sandiego|Porto de San Diego, B Street Cruise Ship Terminal|ميناء سان دييغو، محطة بي ستريت
+stop|port_seward|Terminal de cruzeiros de Seward (cais de passageiros da Alaska Railroad)|محطة سيوارد للرحلات البحرية (رصيف ركاب سكة حديد ألاسكا)
+stop|port_whittier|Terminal de cruzeiros de Whittier|محطة ويتيير للرحلات البحرية
+stop|port_galveston|Porto de Galveston|ميناء غالفستون
+stop|port_neworleans|Porto de Nova Orleans (Port NOLA)|ميناء نيو أورلينز
+stop|port_mobile||محطة ألاباما للرحلات البحرية (موبيل)
+stop|port_tampa|Porto de Tampa Bay|ميناء تامبا باي
+stop|port_canaveral||بورت كانافيرال
+stop|port_miami|Porto de Miami (PortMiami)|ميناء ميامي
+stop|port_ftlauderdale||بورت إيفرغليدز
+stop|port_jacksonville|Terminal de cruzeiros JAXPORT (Jacksonville)|محطة جاكسبورت للرحلات البحرية (جاكسونفيل)
+stop|port_baltimore|Terminal Cruise Maryland, Porto de Baltimore|محطة كروز ميريلاند، ميناء بالتيمور
+stop|port_newyork|Cruise NYC – terminais de Manhattan e do Brooklyn|محطتا مانهاتن وبروكلين للرحلات البحرية، نيويورك
+stop|port_capeliberty|Porto de cruzeiros Cape Liberty (Bayonne, Nova Jersey)|ميناء كيب ليبرتي للرحلات البحرية (بايون، نيو جيرسي)
+stop|port_boston|Flynn Cruiseport Boston (terminal Black Falcon)|ميناء فلين للرحلات البحرية، بوسطن (محطة بلاك فالكون)
+stop|port_quebec|Porto de Québec – terminal Ross-Gaudreault e terminal 30|ميناء كيبك – محطة روس غودرو والمحطة 30
+stop|port_sydney|Porto de Sydney – Overseas Passenger Terminal e White Bay Cruise Terminal|ميناء سيدني – محطة ركاب ما وراء البحار ومحطة وايت باي
+stop|port_brisbane|Terminal internacional de cruzeiros de Brisbane|محطة بريزبن الدولية للرحلات البحرية
+stop|port_melbourne|Station Pier, Port Melbourne|ستيشن بير، بورت ملبورن
+stop|port_auckland|Porto de Auckland – terminais Queens Wharf (Shed 10) e Princes Wharf|ميناء أوكلاند – محطتا كوينز وورف (شيد 10) وبرينسز وورف
+stop|port_southampton|Porto de Southampton|ميناء ساوثهامبتون
+stop|port_amsterdam||ميناء أمستردام للرحلات البحرية (محطة الركاب)
+stop|port_hamburg||بوابة هامبورغ للرحلات البحرية (شتاينفيردر، ألتونا، هافن سيتي)
+stop|port_kiel|Porto de Kiel|ميناء كيل
+stop|port_warnemunde|Porto de cruzeiros de Warnemünde (Rostock)|ميناء فارنيمونده للرحلات البحرية (روستوك)
+stop|port_copenhagen|Copenhagen Malmö Port (CMP), Copenhague|ميناء كوبنهاغن مالمو، كوبنهاغن
+stop|port_bergen|Porto de Bergen|ميناء بيرغن
+stop|port_lisbon|Terminal de Cruzeiros de Lisboa|محطة لشبونة للرحلات البحرية
+stop|port_barcelona|Porto de Barcelona|ميناء برشلونة
+stop|port_marseille|Marseille Provence Cruise Terminal (Porto de Marselha Fos)|محطة مرسيليا بروفانس للرحلات البحرية (ميناء مرسيليا فوس)
+stop|port_genoa|Stazioni Marittime, Porto de Gênova|المحطة البحرية، ميناء جنوة
+stop|port_civitavecchia|Porto de Civitavecchia (Roma Cruise Terminal)|ميناء تشيفيتافيكيا (محطة روما للرحلات البحرية)
+stop|port_venice|Venezia Terminal Passeggeri (Porto de Veneza)|محطة ركاب البندقية (ميناء البندقية)
+stop|port_trieste|Stazione Marittima de Trieste|المحطة البحرية في ترييستي
+stop|port_piraeus|Terminais de cruzeiros do Porto de Pireu|محطات ميناء بيرايوس للرحلات البحرية
+stop|port_singapore||مركز مارينا باي للرحلات البحرية، سنغافورة
+stop|port_hongkong|Terminal de cruzeiros Kai Tak|محطة كاي تاك للرحلات البحرية
+stop|port_keelung|Porto de Keelung|ميناء كيلونغ
+stop|port_kaohsiung|Terminal de cruzeiros do Porto de Kaohsiung|محطة ميناء كاوهسيونغ للرحلات البحرية
+stop|port_shanghai|Terminal internacional de cruzeiros Wusongkou, Xangai|محطة ووسونغكو الدولية للرحلات البحرية، شنغهاي
+stop|port_busan|Porto de Busan|ميناء بوسان
+stop|port_yokohama|Porto de Yokohama|ميناء يوكوهاما
+stop|port_tokyo|Terminal internacional de cruzeiros de Tóquio|محطة طوكيو الدولية للرحلات البحرية
+stop|port_kobe|Porto de Kobe|ميناء كوبه
+uni|u_49108|Instituto de Tecnologia de Massachusetts|معهد ماساتشوستس للتقانة
+uni|u_189022||كلية لندن الإمبراطورية
+uni|u_41506|Universidade Stanford|جامعة ستانفورد
+uni|u_34433|Universidade de Oxford|جامعة أكسفورد
+uni|u_13371|Universidade Harvard|جامعة هارفارد
+uni|u_35794|Universidade de Cambridge|جامعة كامبريدج
+uni|u_161562|Instituto de Tecnologia da Califórnia|معهد كاليفورنيا للتقانة
+uni|u_11942|Instituto Federal de Tecnologia de Zurique|المعهد الاتحادي السويسري للتقانة في زيورخ
+uni|u_250211|University College London|كلية لندن الجامعية
+uni|u_738236|Universidade Nacional de Singapura|جامعة سنغافورة الوطنية
+uni|u_15568|Universidade de Hong Kong|جامعة هونغ كونغ
+uni|u_721064|Universidade Tecnológica de Nanyang|جامعة نانيانغ التكنولوجية
+uni|u_16952|Universidade de Pequim|جامعة بكين
+uni|u_16955|Universidade Tsinghua|جامعة تسينغهوا
+uni|u_49117|Universidade da Pensilvânia|جامعة بنسلفانيا
+uni|u_49115|Universidade Cornell|جامعة كورنل
+uni|u_49112|Universidade Yale|جامعة ييل
+uni|u_15570|Universidade Chinesa de Hong Kong|الجامعة الصينية في هونغ كونغ
+uni|u_734764|Universidade de Nova Gales do Sul|جامعة نيو ساوث ويلز
+uni|u_193727|Universidade Johns Hopkins|جامعة جونز هوبكينز
+uni|u_168756|Universidade da Califórnia em Berkeley|جامعة كاليفورنيا، بركلي
+uni|u_262760|Escola Politécnica Federal de Lausana|مدرسة لوزان الاتحادية المتعددة التقنيات
+uni|u_319078|Universidade de Melbourne|جامعة ملبورن
+uni|u_131252|Universidade de Chicago|جامعة شيكاغو
+uni|u_157808|Universidade Técnica de Munique|جامعة ميونخ التقنية
+uni|u_495015|Universidade Fudan|جامعة فودان
+uni|u_21578|Universidade de Princeton|جامعة برينستون
+uni|u_487556|Universidade de Sydney|جامعة سيدني
+uni|u_127990|Universidade Nacional da Austrália|الجامعة الوطنية الأسترالية
+uni|u_201492|Universidade McGill|جامعة مكغيل
+uni|u_598841|Universidade Monash|جامعة موناش
+uni|u_180865|Universidade de Toronto|جامعة تورنتو
+uni|u_1333303|Universidade de Ciência e Tecnologia de Hong Kong|جامعة هونغ كونغ للعلوم والتكنولوجيا
+uni|u_1163431|PSL Research University|جامعة باريس للعلوم والآداب
+uni|u_160302|Universidade de Edimburgo|جامعة إدنبرة
+uni|u_525169|Universidade Jiao Tong de Xangai|جامعة شنغهاي جياو تونغ
+uni|u_245247|King's College de Londres|كلية الملك بلندن
+uni|u_39913|Universidade Nacional de Seul|جامعة سيول الوطنية
+uni|u_7842|Universidade de Tóquio|جامعة طوكيو
+uni|u_230899|Universidade de Manchester|جامعة مانشستر
+uni|u_866012|Universidade de Queensland|جامعة كوينزلاند
+uni|u_39988|Universidade Yonsei|جامعة يونسي
+uni|u_49088|Universidade Columbia|جامعة كولومبيا
+uni|u_48759778|Instituto Politécnico de Paris|معهد باريس متعدد التقنيات
+uni|u_309350|Universidade Northwestern|جامعة نورث وسترن
+uni|u_391028|Universidade da Colúmbia Britânica|جامعة كولومبيا البريطانية
+uni|u_197543|Universidade Zhejiang|جامعة تشجيانغ
+uni|u_752663|Universidade Técnica de Delft|جامعة دلفت للتقانة
+uni|u_174710|Universidade da Califórnia em Los Angeles|جامعة كاليفورنيا، لوس أنجلوس
+uni|u_1187271|Universidade Politécnica de Hong Kong|جامعة هونغ كونغ المتعددة التقنية
+uni|u_230492|Universidade de Michigan|جامعة ميشيغان
+uni|u_787360|Universidade da cidade de Hong Kong|جامعة مدينة هونغ كونغ
+uni|u_39997|Universidade da Coreia|جامعة كوريا
+uni|u_32746|Universidade Nacional de Taiwan|جامعة تايوان الوطنية
+uni|u_190080|Universidade Carnegie Mellon|جامعة كارنيغي ميلون
+uni|u_1142924|Universidade da Malásia (UM)|جامعة ملايا
+uni|u_459506|Universidade de Bristol|جامعة برستل
+uni|u_49210|Universidade de Nova York|جامعة نيويورك
+uni|u_833670|KU Leuven (Universidade Católica de Leuven)|جامعة لوفان الكاثوليكية
+uni|u_214341|Universidade de Amsterdã|جامعة أمستردام
+uni|u_55044|Universidade Luís Maximiliano de Munique|جامعة لودفيغ مكسيمليان
+uni|u_174570|London School of Economics|كلية لندن للاقتصاد
+uni|u_4116241|Universidade Rei Fahd de Petróleo e Minerais|جامعة الملك فهد للبترول والمعادن
+uni|u_336264|Universidade de Quioto|جامعة كيوتو
+uni|u_39949||المعهد الكوري المتقدم للعلوم والتكنولوجيا
+uni|u_49114|Universidade Brown|جامعة براون
+uni|u_492467|Universidade de Auckland|جامعة أوكلاند
+uni|u_865528|Universidade de Warwick|جامعة ووريك
+uni|u_223429|Universidade de Birmingham|جامعة برمنغهام
+uni|u_168751|Universidade Duke|جامعة ديوك
+uni|u_218506|Universidade de Lund|جامعة لوند
+uni|u_49213|Universidade do Texas em Austin|جامعة تكساس في أوستن
+uni|u_41497113|Sorbonne Université|جامعة السوربون
+uni|u_457281|Universidade de Illinois em Urbana-Champaign|جامعة إلينوي في إربانا-شامبين
+uni|u_258464|Trinity College|كلية الثالوث في دبلن
+uni|u_109409389|Universidade Paris-Saclay|جامعة باريس ساكليه
+uni|u_1517021|Universidade da Austrália Ocidental|جامعة أستراليا الغربية
+uni|u_503424|Universidade de Leeds|جامعة ليدز
+uni|u_123125135|Universidade de Adelaide|جامعة أديلايد
+uni|u_192775|Universidade de Glasgow|جامعة غلاسكو
+uni|u_622664|Universidade da Califórnia em San Diego|جامعة كاليفورنيا، سان دييغو
+uni|u_854280|Instituto Real de Tecnologia|المعهد الملكي للتكنولوجيا
+uni|u_823917|Universidade de Sheffield|جامعة شفيلد
+uni|u_194223|Universidade de Buenos Aires|جامعة بوينس آيرس
+uni|u_458393|Universidade de Durham|جامعة درم
+uni|u_151510|Universidade de Heidelberg|جامعة هايدلبرغ
+uni|u_392904||جامعة البوليتكنيك في ميلانو
+uni|u_1145731|Universidade de Tecnologia de Sydney|جامعة التكنولوجيا في سيدني
+uni|u_185246|Universidade de Uppsala|جامعة أوبسالا
+uni|u_683580|Universidade de Nanquim|جامعة نانجينغ
+uni|u_186285|Universidade de Copenhague|جامعة كوبنهاغن
+uni|u_739627|Universidade Estadual da Pensilvânia|جامعة ولاية بنسلفانيا
+uni|u_219563|Universidade de Washington|جامعة واشنطن
+uni|u_49110|Universidade de Boston|جامعة بوسطن
+uni|u_651233|Universidade de Osaka|جامعة أوساكا
+uni|u_640694|Universidade de Alberta|جامعة ألبرتا
+uni|u_116264906|Instituto de Ciência de Tóquio|معهد العلوم في طوكيو
+uni|u_472316|Universidade de Nottingham|جامعة نوتنغهام
+uni|u_153006|Universidade Livre de Berlim|جامعة برلين الحرة
+uni|u_206702|Universidade de Zurique|جامعة زيورخ
+uni|u_217741|Universidade de Purdue|جامعة بيردو
+uni|u_1068258||كلية دبلن الجامعية
+uni|u_1062129|Universidade de Tohoku|جامعة توهوكو
+uni|u_195668|Queen Mary, Universidade de Londres|كلية الملكة ماري في جامعة لندن
+uni|u_273263|Universidade Técnica de Aachen (RWTH)|جامعة آخن التقنية
+uni|u_1269766|Universidade Técnica da Dinamarca|جامعة الدنمارك التقنية
+uni|u_40018|Universidade de Ciência e Tecnologia de Pohang|جامعة بوهانغ للعلوم والتكنولوجيا
+uni|u_1752043|Universidade Rei Saud|جامعة الملك سعود
+uni|u_41085|Universidade Sungkyunkwan|جامعة سونغ كيون كوان
+uni|u_1574578|Universidade do Qatar|جامعة قطر
+uni|u_309988|Instituto de Tecnologia de Karlsruhe|معهد كارلسروه للتكنولوجيا
+uni|u_209344|Universidade de Roma "La Sapienza"|جامعة روما سابينزا
+uni|u_76473|Universidade de Southampton|جامعة ساوثهامبتون
+uni|u_1049470|Universidade de Waterloo|جامعة واترلو
+uni|u_221653|Universidade de Utrecht|جامعة أوترخت
+uni|u_216273|Universidade de St Andrews|جامعة سانت أندروز
+uni|u_1194650|Instituto Indiano de Tecnologia de Délhi|المعهد الهندي للتقنية في دلهي
+uni|u_156598|Universidade de Leiden|جامعة ليدن
+uni|u_1129925|Pontifícia Universidade Católica do Chile|الجامعة البابوية الكاثوليكية في تشيلي
+uni|u_1057890|Instituto Real de Tecnologia de Melbourne|معهد ملبورن الملكي للتكنولوجيا
+uni|u_842909|Universidade Rice|جامعة رايس
+uni|u_131262|Universidade de Bolonha|جامعة بولونيا
+uni|u_28695|Universidade de Helsinque|جامعة هلسنكي
+uni|u_1422458|Universidade de Bath|جامعة باث
+uni|u_300980|Universidade Aalto|جامعة آلتو
+uni|u_741082|Universidade Macquarie|جامعة ماكواري
+uni|u_924265|Universidade de Aarhus|جامعة آرهوس
+uni|u_1973130|Universidade de Ciências da Malásia (USM)|جامعة العلوم في ماليزيا
+uni|u_1444125|Universidade Nacional da Malásia (UKM)|الجامعة الوطنية الماليزية
+uni|u_486156|Universidade de Oslo|جامعة أوسلو
+uni|u_838330|Universidade do Wisconsin-Madison|جامعة ويسكونسن-ماديسون
+uni|u_835960||جامعة ساو باولو
+uni|u_1661242|Instituto Indiano de Tecnologia de Bombaim|المعهد الهندي للتقنية في بومباي
+uni|u_1074103|Universidade de Ciência e Tecnologia da China|جامعة العلوم والتكنولوجيا في الصين
+uni|u_1414861|Universidade de Exeter|جامعة إكستر
+uni|u_129421|Universidade da Califórnia em Davis|جامعة كاليفورنيا، دافيس
+uni|u_1458579|Universidade Putra da Malásia (UPM)|جامعة بوترا ماليزيا
+uni|u_499510|Universidade de Liverpool|جامعة ليفربول
+uni|u_152087|Universidade Humboldt de Berlim|جامعة هومبولت في برلين
+uni|u_165980|Universidade de Viena|جامعة فيينا
+uni|u_864855|Instituto de Tecnologia da Geórgia|معهد جورجيا التقني
+uni|u_43406|Universidade Nacional Tsing Hua|جامعة تسينغ هوا الوطنية
+uni|u_7988411||جامعة ويسترن
+uni|u_222738|Universidade Nacional Autônoma do México|الجامعة الوطنية المستقلة في المكسيك
+uni|u_16947|Universidade Tongji|جامعة تونغجي
+uni|u_6399651|Universidade de Khalifa|جامعة خليفة
+uni|u_633529|Universidade Erasmus de Roterdã|جامعة إراسموس روتردام
+uni|u_837164|Universidade de Newcastle|جامعة نيوكاسل
+uni|u_1137665|Universidade de Gante|جامعة غنت
+uni|u_372608|Universidade de Basileia|جامعة بازل
+uni|u_280824|Universidade Tecnológica de Eindhoven|جامعة آيندهوفن للتكنولوجيا
+uni|u_4614|Universidade do Sul da Califórnia|جامعة جنوب كاليفورنيا
+uni|u_422208|Universidade de Wageningen|جامعة فاخنينغن
+uni|u_40006|Universidade Hanyang|جامعة هانيانغ
+uni|u_1191132|Universidade de Nagoya|جامعة ناغويا
+uni|u_850730|Universidade de Groningen|جامعة خرونينغن
+uni|u_51985|Universidade Técnica de Berlim|جامعة برلين للتكنولوجيا
+uni|u_24401|Universidade Tecnológica da Malásia (UTM)|الجامعة التكنولوجية الماليزية
+uni|u_192334|Universidade da Carolina do Norte em Chapel Hill|جامعة كارولينا الشمالية في تشابل هيل
+uni|u_967165|Universidade de York|جامعة يورك
+uni|u_392189|Universidade de Montreal|جامعة مونتريال
+uni|u_777403|Universidade Washington em St. Louis|جامعة واشنطن في سانت لويس
+uni|u_262854|Universidade de Lancaster|جامعة لانكستر
+uni|u_219615|Universidade de Barcelona|جامعة برشلونة
+uni|u_1108197|Universidade de Wuhan|جامعة ووهان
+uni|u_221645|Universidade de Estocolmo|جامعة ستكهولم
+uni|u_503473|Universidade de Genebra|جامعة جنيف
+uni|u_49212|Universidade Texas A&M|جامعة تكساس إيه آند إم
+uni|u_858662|Instituto Indiano de Tecnologia de Madras|المعهد الهندي للتقنية في مدراس
+uni|u_1188786|Universidade Kyushu|جامعة كيوشو
+uni|u_670897|Universidade do Estado do Arizona|جامعة ولاية أريزونا
+uni|u_263064|Universidade da Califórnia em Santa Bárbara|جامعة كاليفورنيا، سانتا باربرا
+uni|u_836805|Universidade Técnica Chalmers|جامعة شالمر للتكنولوجيا
+uni|u_632891|Universidade McMaster|جامعة ماكماستر
+uni|u_877925|Queen's University of Belfast|جامعة الملكة في بلفاست
+uni|u_427677|Universidade Nacional do Cazaquistão Al-Farabi|جامعة الفارابي الوطنية الكازاخستانية
+uni|u_85877927|Universidade Nacional Yang Ming Chiao Tung|جامعة يانغ مينغ تشياو تونغ الوطنية
+uni|u_1035745|Universidade de Cardiff|جامعة كارديف
+uni|u_1057199|Universidade de Hokkaido|جامعة هوكايدو
+uni|u_1420038|Queen's University|جامعة كوينز
+uni|u_270222|Universidade Estadual de Michigan|جامعة ولاية ميشيغان
+uni|u_621043|Universidade Emory|جامعة إيموري
+uni|u_951305|Universidade da Cidade do Cabo|جامعة كيب تاون
+uni|u_158158|Universidade Técnica de Dresden|جامعة درسدن التقنية
+uni|u_232141|Universidade do Chile|جامعة تشيلي
+uni|u_1065414|Universidade Livre de Amsterdã|الجامعة الحرة بأمستردام
+uni|u_1343885|Instituto Tecnológico e de Estudos Superiores de Monterrey|معهد مونتيري للتكنولوجيا والتعليم العالي
+uni|u_1145497|Universidade Curtin|جامعة كيرتن
+uni|u_632558|Instituto de Tecnologia de Harbin|معهد هاربين للتكنولوجيا
+uni|u_706708|Universidade Nacional Cheng Kung|جامعة تشنغ كونغ الوطنية
+uni|u_689400|Universidade Técnica de Viena|الجامعة التقنية في فيينا
+uni|u_534515|Universidade da Indonésia|جامعة إندونيسيا
+uni|u_659080|Universidade de Berna|جامعة برن
+uni|u_1350021|Universidade de Wollongong|جامعة ولونغونغ
+uni|u_378134|UCLouvain (Universidade Católica de Louvain)|جامعة لوفان الكاثوليكية (UCLouvain)
+uni|u_1432632|Universidade de Reading|جامعة ريدنغ
+uni|u_1201513|Universidade de Otago|جامعة أوتاغو
+uni|u_219694|Universidade Complutense de Madri|جامعة كمبلوتنسي بمدريد
+uni|u_1795928|Universidade Rei Abdulaziz|جامعة الملك عبد العزيز
+uni|u_49116|Faculdade de Dartmouth|كلية دارتموث
+uni|u_29052|Universidade Vanderbilt|جامعة فاندربيلت
+uni|u_178848|Universidade de Notre Dame|جامعة نوتر دام
+uni|u_333886|Universidade de Georgetown|جامعة جورجتاون
+uni|u_213439|Universidade de Virgínia|جامعة فرجينيا
+uni|u_49118||كلية بوسطن
+uni|u_49120|Universidade Tufts|جامعة تافتس
+uni|u_868421|Universidade da Califórnia em Irvine|جامعة كاليفورنيا في إرفاين
+uni|u_501758|Universidade da Flórida|جامعة فلوريدا
+uni|u_392667|Universidade Wake Forest|جامعة ويك فورست
+uni|u_37548||جامعة نورث إيسترن
+uni|u_1466001|Universidade Villanova|جامعة فيلانوفا
+uni|u_1047060||جامعة كيس وسترن ريسرف
+uni|u_622137|Universidade Lehigh|جامعة ليهاي
+uni|u_309331|Universidade Estadual de Ohio|جامعة ولاية أوهايو
+uni|u_7382826|Universidade Rutgers – New Brunswick|جامعة روتجرز، نيو برونزويك
+uni|u_503415|Universidade de Maryland|جامعة ميريلاند
+uni|u_149990|Universidade de Rochester|جامعة روتشستر
+uni|u_761534|Universidade da Geórgia|جامعة جورجيا
+uni|u_65379|Instituto Politécnico e Universidade Estadual da Virgínia|جامعة فرجينيا للتقنية
+uni|u_875637|Faculdade de William e Mary|كلية وليم وماري
+uni|u_992830|Universidade de Santa Clara|جامعة سانتا كلارا
+uni|u_738258|Universidade de Miami|جامعة ميامي
+uni|u_49119|Universidade Brandeis|جامعة برانديز
+uni|u_861548|Universidade do Estado da Flórida|جامعة ولاية فلوريدا
+uni|u_432637|Universidade George Washington|جامعة جورج واشنطن
+uni|u_657222|Instituto de Tecnologia Stevens|معهد ستيفنز للتقنية
+uni|u_969850|Universidade de Stony Brook|جامعة ستوني بروك
+uni|u_1193547|Universidade de Tulane|جامعة تولين
+uni|u_15142|Universidade de Massachusetts Amherst|جامعة ماساتشوستس في أمهرست
+uni|u_238101|Universidade de Minnesota|جامعة منيسوتا
+uni|u_235034|Universidade de Pittsburgh|جامعة بيتسبرغ
+uni|u_49211|Instituto Politécnico Rensselaer|معهد رنسيلار متعدد التقنيات
+uni|u_1728622|Universidade da Califórnia em Merced|جامعة كاليفورنيا، ميرسد
+uni|u_617433|Universidade de Syracuse|جامعة سيراكيوز
+uni|u_863813|Universidade de Binghamton|جامعة بينغامتون
+uni|u_1068752|Universidade Howard|جامعة هوارد
+uni|u_1079140|Universidade de Indiana|جامعة إنديانا بلومينغتون
+uni|u_1132346|Universidade Estadual da Carolina do Norte|جامعة ولاية كارولاينا الشمالية
+uni|u_7382780|Universidade Rutgers – Newark|جامعة روتجرز، نيوارك
+uni|u_49206|Universidade de Connecticut|جامعة كونيتيكت
+uni|u_195046|Instituto Politécnico de Worcester|معهد ورسستر متعدد التقنيات
+uni|u_631066|Universidade Clemson|جامعة كليمسون
+uni|u_1111367|Escola de Minas do Colorado|جامعة كولورادو للمناجم
+uni|u_603034|Universidade Drexel|جامعة دركسل
+uni|u_117876|Universidade Pepperdine|جامعة ببردين
+uni|u_1075148|Universidade da Califórnia em Riverside|جامعة كاليفورنيا، ريفرسايد
+uni|u_130965|Universidade Fordham|جامعة فوردهام
+uni|u_3272013|Instituto de Tecnologia de Nova Jersey|معهد نيوجيرسي للتكنولوجيا
+uni|u_1536258|Universidade Metodista Meridional|جامعة ساوثرن ميثوديست
+uni|u_681025|Universidade de Buffalo|جامعة بافالو
+uni|u_1068072|Universidade de Delaware|جامعة ديلاوير
+uni|u_812573|Universidade Baylor|جامعة بايلور
+uni|u_1537303|Universidade Gonzaga|جامعة غونزاغا
+uni|u_188370|Universidade Marquette|جامعة ماركيت
+uni|u_2302280|Universidade Cristã do Texas|الجامعة المسيحية في تكساس
+uni|u_1048851|Universidade Yeshiva|جامعة يشيفا
+uni|u_168000||الجامعة الأمريكية (واشنطن)
+uni|u_2140778|Instituto de Tecnologia de Rochester|معهد روشيستر للتكنولوجيا
+uni|u_7382823|Universidade Rutgers – Camden|جامعة روتجرز، كامدن
+uni|u_955764|Universidade de Illinois em Chicago|جامعة إلينوي في شيكاغو
+uni|u_579968|Universidade do Missouri|جامعة ميزوري
+uni|u_540672|Universidade de Auburn|جامعة أوبرن
+uni|u_1805085|Universidade Chapman|جامعة تشابمان
+uni|u_770544|Universidade Creighton|جامعة كريتون
+uni|u_4568893|Universidade Elon|جامعة إيلون
+uni|u_1065809|Universidade Internacional da Flórida|جامعة فلوريدا الدولية
+uni|u_734774|Universidade de Saint Louis|جامعة سانت لويس
+uni|u_182973|Universidade de Iowa|جامعة آيوا
+uni|u_262663|Universidade de San Diego|جامعة سان دييغو
+uni|u_500606|Universidade do Sul da Flórida|جامعة جنوب فلوريدا
+area|CA|Califórnia|كاليفورنيا
+area|NV|Nevada|نيفادا
+area|UT|Utah|يوتا
+area|AZ|Arizona|أريزونا
+area|OR|Oregon|أوريغون
+area|WA|Washington|واشنطن
+area|ID|Idaho|أيداهو
+area|MT|Montana|مونتانا
+area|WY|Wyoming|وايومنغ
+area|CO|Colorado|كولورادو
+area|NM|Novo México|نيو مكسيكو
+area|AK|Alasca|ألاسكا
+area|HI|Havaí|هاواي
+area|KS|Kansas|كانساس
+area|NE|Nebraska|نبراسكا
+area|SD|Dakota do Sul|داكوتا الجنوبية
+area|ND|Dakota do Norte|داكوتا الشمالية
+area|MN|Minnesota|مينيسوتا
+area|IA|Iowa|آيوا
+area|MO|Missouri|ميزوري
+area|IL|Illinois|إلينوي
+area|WI|Wisconsin|ويسكونسن
+area|MI|Michigan|ميشيغان
+area|IN|Indiana|إنديانا
+area|OH|Ohio|أوهايو
+area|TX|Texas|تكساس
+area|OK|Oklahoma|أوكلاهوما
+area|AR|Arkansas|أركنساس
+area|LA|Luisiana|لويزيانا
+area|MS|Mississippi|ميسيسيبي
+area|AL|Alabama|ألاباما
+area|TN|Tennessee|تينيسي
+area|KY|Kentucky|كنتاكي
+area|WV|Virgínia Ocidental|ويست فرجينيا
+area|VA|Virgínia|فرجينيا
+area|NC|Carolina do Norte|كارولاينا الشمالية
+area|SC|Carolina do Sul|كارولاينا الجنوبية
+area|GA|Geórgia|جورجيا
+area|FL|Flórida|فلوريدا
+area|DC|Washington, D.C.|واشنطن العاصمة
+area|MD|Maryland|ميريلاند
+area|DE|Delaware|ديلاوير
+area|PA|Pensilvânia|بنسلفانيا
+area|NJ|Nova Jersey|نيو جيرسي
+area|NY|Estado de Nova York|ولاية نيويورك
+area|CT|Connecticut|كونيتيكت
+area|RI|Rhode Island|رود آيلاند
+area|MA|Massachusetts|ماساتشوستس
+area|VT|Vermont|فيرمونت
+area|NH|Nova Hampshire|نيو هامبشير
+area|ME|Maine|مين
+area|CA-BC|Colúmbia Britânica|كولومبيا البريطانية
+area|CA-AB|Alberta|ألبرتا
+area|CA-SK|Saskatchewan|ساسكاتشوان
+area|CA-MB|Manitoba|مانيتوبا
+area|CA-ON|Ontário|أونتاريو
+area|CA-QC|Quebec|كيبك
+area|CA-NB|Novo Brunswick|نيو برونزويك
+area|CA-NS|Nova Escócia|نوفا سكوشا
+area|CA-PE|Ilha do Príncipe Eduardo|جزيرة الأمير إدوارد
+area|CA-NL|Terra Nova e Labrador|نيوفاوندلاند ولابرادور
+area|MX-BC|Baixa Califórnia|باخا كاليفورنيا
+area|MX-BCS|Baixa Califórnia do Sul|باخا كاليفورنيا سور
+area|MX-NL|Nuevo León|نويفو ليون
+area|MX-JAL|Jalisco|خاليسكو
+area|MX-GTO|Guanajuato|غواناخواتو
+area|MX-CDMX|Região da Cidade do México|مدينة مكسيكو وضواحيها
+area|MX-OAX|Oaxaca|أواكساكا
+area|MX-QROO|Quintana Roo|كينتانا رو
+area|MX-YUC|Yucatán|يوكاتان
+area|EA-CN-BJ|Pequim|بكين
+area|EA-CN-TJ|Tianjin|تيانجين
+area|EA-CN-HE|Hebei|خبي
+area|EA-CN-SX|Shanxi|شانشي
+area|EA-CN-NM|Mongólia Interior|منغوليا الداخلية
+area|EA-CN-LN|Liaoning|لياونينغ
+area|EA-CN-JL|Jilin|جيلين
+area|EA-CN-HL|Heilongjiang|هيلونغجيانغ
+area|EA-CN-SH|Xangai|شنغهاي
+area|EA-CN-JS|Jiangsu|جيانغسو
+area|EA-CN-ZJ|Zhejiang|تشجيانغ
+area|EA-CN-AH|Anhui|آنهوي
+area|EA-CN-FJ|Fujian|فوجيان
+area|EA-CN-JX|Jiangxi|جيانغشي
+area|EA-CN-SD|Shandong|شاندونغ
+area|EA-CN-HA|Henan|خنان
+area|EA-CN-HB|Hubei|هوبي
+area|EA-CN-HN|Hunan|هونان
+area|EA-CN-GD|Guangdong|قوانغدونغ
+area|EA-CN-GX|Guangxi|قوانغشي
+area|EA-CN-HI|Hainan|هاينان
+area|EA-CN-CQ|Chongqing|تشونغتشينغ
+area|EA-CN-SC|Sichuan|سيتشوان
+area|EA-CN-GZ|Guizhou|قويتشو
+area|EA-CN-YN|Yunnan|يونان
+area|EA-CN-XZ|Tibete|التبت
+area|EA-CN-SN|Shaanxi|شنشي
+area|EA-CN-GS|Gansu|قانسو
+area|EA-CN-QH|Qinghai|تشينغهاي
+area|EA-CN-NX|Ningxia|نينغشيا
+area|EA-CN-XJ|Xinjiang|شينجيانغ
+area|EA-JP-H|Hokkaido|هوكايدو
+area|EA-JP-T|Tohoku|توهوكو
+area|EA-JP-K|Kanto|كانتو
+area|EA-JP-Y|Monte Fuji, Nagano e Niigata|جبل فوجي وناغانو ونييغاتا
+area|EA-JP-C|Nagoya, Takayama e Shizuoka|ناغويا وتاكاياما وشيزوكا
+area|EA-JP-N|Hokuriku|هوكوريكو
+area|EA-JP-W|Kansai|كانساي
+area|EA-JP-S|Chugoku (Hiroshima, Okayama, San’in)|تشوغوكو (هيروشيما وأوكاياما وسانين)
+area|EA-JP-SK|Shikoku|شيكوكو
+area|EA-JP-Q|Kyushu|كيوشو
+area|EA-JP-O|Okinawa|أوكيناوا
+area|EA-KR-S|Seul e Gyeonggi|سيول وغيونغي
+area|EA-KR-G|Gangwon|غانغوون
+area|EA-KR-C|Chungcheong|تشونغتشيونغ
+area|EA-KR-J|Jeolla|جولا
+area|EA-KR-Y|Gyeongsang|غيونغسانغ
+area|EA-KR-J2|Jeju|جيجو
+area|EA-TW-N|Norte|الشمال
+area|EA-TW-C|Centro|الوسط
+area|EA-TW-S|Sul|الجنوب
+area|EA-TW-E|Leste|الشرق
+area|EA-TW-I|Ilhas periféricas|الجزر النائية
+area|OC-AU-NSW|Nova Gales do Sul e Camberra|نيو ساوث ويلز وكانبرا
+area|OC-AU-VIC|Victoria|فيكتوريا
+area|OC-AU-QLD|Queensland|كوينزلاند
+area|OC-AU-SA|Austrália Meridional|جنوب أستراليا
+area|OC-AU-NT|Território do Norte|الإقليم الشمالي
+area|OC-AU-WA|Austrália Ocidental|أستراليا الغربية
+area|OC-AU-TAS|Tasmânia|تسمانيا
+area|OC-NZ-N|Ilha Norte|الجزيرة الشمالية
+area|OC-NZ-S|Ilha Sul|الجزيرة الجنوبية
+tour|it_lakes|Lagos italianos e Dolomitas|البحيرات الإيطالية والدولوميت
+tour|it_tuscany|Toscana e Cinque Terre|توسكانا وتشينكوي تيري
+tour|it_south|Sul da Itália: de Nápoles à Puglia|جنوب إيطاليا: من نابولي إلى بوليا
+tour|fr_normandy|Normandia e castelos do Loire|نورماندي وقلاع اللوار
+tour|fr_alsace|Champagne e vinhos da Alsácia|شامبانيا وكروم الألزاس
+tour|fr_provence|Provença e Riviera|بروفانس والريفييرا
+tour|fr_southwest|Bordeaux e o sudoeste|بوردو والجنوب الغربي
+tour|es_andalusia|Andaluzia e as aldeias brancas|الأندلس والقرى البيضاء
+tour|es_north|Costa verde do norte da Espanha|الساحل الأخضر في شمال إسبانيا
+tour|gb_highlands|Terras Altas da Escócia e Skye|مرتفعات اسكتلندا وجزيرة سكاي
+tour|gb_southwest|Cotswolds, Bath e Cornualha|كوتسوولدز وباث وكورنوال
+tour|gb_parks|Parques nacionais da Inglaterra e do País de Gales|المتنزهات الوطنية في إنجلترا وويلز
+tour|de_romantic|Rota Romântica e Baviera|الطريق الرومانسي وبافاريا
+tour|de_rhine|Reno, Mosela e Floresta Negra|الراين وموزيل والغابة السوداء
+tour|ch_grand|Volta pela Suíça|جولة في سويسرا
+tour|at_alps|Áustria: de Viena aos Alpes|النمسا: من فيينا إلى جبال الألب
+tour|pt_all|Portugal de norte a sul|البرتغال من الشمال إلى الجنوب
+tour|gr_mainland|Grécia continental|البر اليوناني
+tour|hr_coast|Costa da Croácia|ساحل كرواتيا
+tour|no_fjords|Fiordes da Noruega|مضايق النرويج البحرية
+tour|is_ring|Ring Road da Islândia|الطريق الدائري في آيسلندا
+tour|pl_loop|Volta pela Polônia|جولة في بولندا
+tour|ro_transylvania|Volta pela Transilvânia|جولة في ترانسيلفانيا
+tour|bg_loop|Volta pela Bulgária|جولة في بلغاريا
+tour|cz_loop|Praga e Boêmia|براغ وبوهيميا
+tour|be_flanders|Cidades históricas de Flandres|مدن فلاندرز التاريخية
+tour|si_loop|Eslovênia: dos lagos à costa|سلوفينيا: من البحيرات إلى الساحل
+tour|al_south|Sul da Albânia|جنوب ألبانيا
+tour|th_north|Volta pelo norte da Tailândia|جولة في شمال تايلاند
+tour|th_central|Arredores de Bangcoc|حول بانكوك
+tour|vn_central|Centro do Vietnã|وسط فيتنام
+tour|my_west|Costa oeste da Malásia|ساحل ماليزيا الغربي
+tour|id_java|Java, Bali e Lombok|جاوة وبالي ولومبوك
+tour|lk_south|Sri Lanka: de Sigiriya a Galle|سريلانكا: من سيغيريا إلى غالي
+tour|kh_south|Camboja: de Angkor a Kampot|كمبوديا: من أنغكور إلى كامبوت
+tour|np_loop|Triângulo do Nepal|مثلث نيبال
+tour|la_north|Laos: de Vienciana a Luang Prabang|لاوس: من فيينتيان إلى لوانغ برابانغ
+tour|in_rajasthan|Triângulo Dourado e Rajastão|المثلث الذهبي وراجستان
+tour|za_garden|Garden Route da África do Sul|طريق الحدائق في جنوب أفريقيا
+tour|za_kruger|Kruger e Drakensberg|كروغر ودراكنزبرغ
+tour|ma_loop|Volta pelo Marrocos|جولة في المغرب
+tour|tz_north|Safári no norte da Tanzânia|سفاري شمال تنزانيا
+tour|na_loop|Volta pela Namíbia|جولة في ناميبيا
+tour|jo_south|Jordânia: do Mar Morto a Petra|الأردن: من البحر الميت إلى البتراء
+tour|eg_nile|Egito: do Cairo a Assuã|مصر: من القاهرة إلى أسوان
+tour|pe_south|Sul do Peru: de Lima a Cusco|جنوب بيرو: من ليما إلى كوسكو
+tour|cl_austral|Lagos do Chile e Carretera Austral|بحيرات تشيلي وكاريتيرا أوسترال
+tour|cl_elqui|Valparaíso e Vale do Elqui|فالبارايسو ووادي إلكي
+tour|ar_ruta40|Ruta 40 da Argentina|الطريق 40 في الأرجنتين
+tour|br_gold|Rio, Paraty e Ouro Preto|ريو وباراتي وأورو بريتو
+tour|ec_andes|Avenida dos Vulcões no Equador|شارع البراكين في الإكوادور
+tour|co_coffee|Região cafeeira da Colômbia|منطقة البن في كولومبيا
+tour|au_ocean|Great Ocean Road até Adelaide|طريق المحيط العظيم إلى أديلايد
+tour|au_coast|De Sydney a Melbourne|من سيدني إلى ملبورن
+tour|au_qld|Costa de Queensland|ساحل كوينزلاند
+tour|au_tas|Volta pela Tasmânia|جولة في تسمانيا
+tour|au_swwa|Sudoeste da Austrália Ocidental|جنوب غرب أستراليا الغربية
+tour|au_coral|Coral Coast da Austrália|ساحل المرجان في أستراليا
+tour|au_topend|Darwin e Kakadu|داروين وكاكادو
+tour|au_red|Centro Vermelho da Austrália|قلب أستراليا الأحمر
+tour|ca_rockies|Volta pelas Rochosas canadenses|جولة في جبال الروكي الكندية
+tour|ca_ontario|Volta por Ontário|جولة في أونتاريو
+tour|ca_quebec|Quebec e Gaspésia|كيبك وغاسبيزي
+tour|ca_maritimes|Províncias Marítimas do Canadá|المقاطعات البحرية الكندية
+tour|mx_yucatan|Península de Yucatán|شبه جزيرة يوكاتان
+tour|mx_bajio|México colonial|قلب المكسيك الاستعماري
+tour|us_ca1|Highway 1 da Califórnia|الطريق السريع 1 في كاليفورنيا
+tour|us_caparks|Sequoia, Kings Canyon e Yosemite|سيكويا وكينغز كانيون ويوسمايت
+tour|us_az|Volta pelo Arizona|جولة في أريزونا
+tour|us_ut5|Os cinco parques nacionais de Utah|متنزهات يوتا الوطنية الخمسة
+tour|us_circle|Grand Circle a partir de Las Vegas|الدائرة الكبرى من لاس فيغاس
+tour|us_co|Volta pelo Colorado|جولة في كولورادو
+tour|us_nm|Volta pelo Novo México|جولة في نيو مكسيكو
+tour|us_tx|Volta pelo Texas|جولة في تكساس
+tour|us_or|Oregon: cachoeiras, Crater Lake e costa|أوريغون: الشلالات وبحيرة كريتر والساحل
+tour|us_wa|Os três parques nacionais de Washington|متنزهات واشنطن الوطنية الثلاثة
+tour|us_yellowstone|De Yellowstone a Glacier|من يلوستون إلى غلاسير
+tour|us_id|Sul de Idaho|جنوب أيداهو
+tour|us_dakota|Dakotas: Mount Rushmore e Badlands|داكوتا: جبل راشمور وبادلاندز
+tour|us_mi|Volta por Michigan|جولة في ميشيغان
+tour|us_wi|Margens dos lagos de Wisconsin|شواطئ بحيرات ويسكونسن
+tour|us_mn|Minnesota e Lago Superior|مينيسوتا وبحيرة سوبيريور
+tour|us_oh|Ohio: Cuyahoga Valley e Hocking Hills|أوهايو: وادي كاياهوغا وهوكينغ هيلز
+tour|us_ky|Kentucky: Mammoth Cave e Red River Gorge|كنتاكي: كهف الماموث وريد ريفر غورج
+tour|us_blueridge|Blue Ridge Parkway|طريق بلو ريدج باركواي
+tour|us_lowcountry|Charleston e a costa da Geórgia|تشارلستون وساحل جورجيا
+tour|us_fl|Volta pela Flórida|جولة في فلوريدا
+tour|us_newengland|Nova Inglaterra no outono|نيو إنغلاند في الخريف
+tour|us_ny|Volta pelo estado de Nova York|جولة في ولاية نيويورك
+tour|us_pa|Volta pela Pensilvânia|جولة في بنسلفانيا
+tour|us_wv|Montanhas da Virgínia Ocidental|جبال ويست فرجينيا
+tour|cn_dianxinan|Dali, Tengchong e Xishuangbanna|دالي وتنغتشونغ وشيشوانغبانا
+tour|cn_diandong|Sudeste de Yunnan: terraços e carste|جنوب شرق يونان: المدرجات والكارست
+tour|cn_jiuzhai|Jiuzhaigou e norte de Sichuan|جيوتشايغو وشمال سيتشوان
+tour|cn_xizang|Tibete: Lhasa, Nyingchi e Everest|التبت: لاسا ونينغتشي وإيفرست
+tour|cn_gannan|Sul de Gansu|جنوب قانسو
+tour|cn_ningxia|Ningxia: deserto e grutas|نينغشيا: الصحراء والكهوف
+tour|cn_neimeng|Mongólia Interior: de Hohhot ao deserto|منغوليا الداخلية: من هوهوت إلى الصحراء
+tour|cn_hebei|Grande Muralha, Chengde e as pradarias|سور الصين العظيم وتشنغده والمراعي
+tour|cn_dongbei|Harbin, Montanhas Changbai e Jilin|هاربين وجبل تشانغباي وجيلين
+tour|cn_liaoning|Volta por Liaoning|جولة في لياونينغ
+tour|cn_shandong|Shandong: do Monte Tai à costa|شاندونغ: من جبل تاي إلى الساحل
+tour|cn_henan|Antigas capitais de Henan|عواصم خنان القديمة
+tour|cn_shaanxi|Shaanxi: de Xi’an a Hanzhong|شنشي: من شيآن إلى هانتشونغ
+tour|cn_hubei|Hubei: das Três Gargantas a Wudang|هوبي: من الممرات الثلاثة إلى وودانغ
+tour|cn_hunan|Volta por Hunan|جولة في هونان
+tour|cn_jiangxi|Jiangxi: montanhas e Wuyuan|جيانغشي: الجبال وويوان
+tour|cn_anhui|As três montanhas famosas de Anhui|جبال آنهوي الثلاثة الشهيرة
+tour|cn_zhejiang|Volta por Zhejiang|جولة في تشجيانغ
+tour|cn_jiangsu|Jiangsu: canais, zonas úmidas e jardins|جيانغسو: القنوات والأراضي الرطبة والحدائق
+tour|cn_guangdong|Volta por Guangdong|جولة في قوانغدونغ
+tour|cn_guangxi|Volta por Guangxi|جولة في قوانغشي
+tour|cn_hainan|Volta por Hainan|جولة في هاينان
+tour|cn_sanxia|De Chongqing às Três Gargantas|من تشونغتشينغ إلى الممرات الثلاثة
+tour|cn_nanjiang|Sul de Xinjiang: da Rodovia Duku ao Pamir|جنوب شينجيانغ: من طريق دوكو إلى بامير
+tour|jp_kanto|Termas de Kanto e Nikko|ينابيع كانتو الحارة ونيكو
+tour|jp_izu|Monte Fuji e Izu|جبل فوجي وإيزو
+tour|jp_kii|Península de Kii: Koyasan, Kumano e Ise|شبه جزيرة كيي: كوياسان وكومانو وإيسه
+tour|us_ak|Alasca por estrada: Denali e Kenai|ألاسكا برًّا: دينالي وكيناي
+tour|sa_south|Patagônia: dos lagos a Torres del Paine|باتاغونيا: من البحيرات إلى توريس ديل باين
+tour|jp_golden|Tóquio, Monte Fuji, Kanazawa e Quioto|طوكيو وجبل فوجي وكانازاوا وكيوتو
+tour|ie_ring|Volta pela Irlanda|جولة في أيرلندا
+tour|eu_baltic|Os três países bálticos|دول البلطيق الثلاث
+tour|eu_danube|Praga, Viena e Budapeste|براغ وفيينا وبودابست
+tour|eu_benelux|Volta pelo Benelux|جولة في بنلوكس
+tour|vn_north|Norte do Vietnã: Ha Long, Ninh Binh e Sapa|شمال فيتنام: ها لونغ ونينه بينه وسا با
+tour|us_nv|Nevada: Great Basin e Lago Tahoe|نيفادا: غريت بيسن وبحيرة تاهو
+tour|us_tn|Tennessee: de Nashville às Smokies|تينيسي: من ناشفيل إلى سموكي ماونتنز
+tour|us_nc|Carolina do Norte: das montanhas aos Outer Banks|كارولاينا الشمالية: من الجبال إلى أوتر بانكس
+tour|cn_hulun|Hulunbuir, Mohe e Arxan|هولونبوير وموهي وأرشان
+tour|cn_ejina|Choupos de Ejina e Deserto de Badain Jaran|حور إيجينا وصحراء بادين جاران
+tour|jp_niigata|Niigata e Ilha de Sado|نييغاتا وجزيرة سادو
+tour|au_sa|Austrália Meridional: vinhos, Flinders e Península de Eyre|جنوب أستراليا: الكروم وفليندرز وشبه جزيرة إير
+tour|au_pacific|De Sydney a Brisbane pela costa|من سيدني إلى بريزبن على الساحل
+tour|au_kimberley|Kimberley: de Broome a Darwin|كيمبرلي: من بروم إلى داروين
+tour|nz_north|Ilha Norte da Nova Zelândia|الجزيرة الشمالية في نيوزيلندا
+tour|nz_south|Ilha Sul da Nova Zelândia|الجزيرة الجنوبية في نيوزيلندا
+crossing|0|Ponte de Øresund|جسر أوريسند
+crossing|1|Ponte do Grande Belt|جسر الحزام الكبير
+crossing|2|Autoestrada do Brenner|طريق برينر السريع
+crossing|3|Autoestrada Tauern|طريق تاورن السريع
+crossing|4|Túnel Karawanks|نفق كارافانكن
+crossing|5|Ponte Rio–Antirrio|جسر ريو–أنتيريو
+crossing|6|Ponte da Confederação|جسر الكونفدرالية

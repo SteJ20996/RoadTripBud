@@ -88,6 +88,21 @@ export function addAreas(data, lines) {
   return names;
 }
 
+// Names in Portuguese and Arabic of everything the page names itself, from one file. Where the Portuguese one is left out, the name in Latin letters serves.
+export function addNames(data, states, lines) {
+  const seen = new Set();
+  for (const [kind, id, pt, ar] of lines) {
+    const p = data.POIS[id], list = { area: states[id], tour: data.TOURS.trips[id], crossing: data.COSTS.crossings[id] }[kind]?.names;
+    if (!ar || seen.has(`${kind} ${id}`) || !(kind === 'stop' || kind === 'uni' ? p : list && pt)) throw new Error(`names_pt_ar.txt: ${kind} ${id}`);
+    seen.add(`${kind} ${id}`);
+    if (list) list.push(pt, ar);
+    else p.i18n = { ...p.i18n, ...(pt && { pt }), ar };
+  }
+  const want = [...Object.keys(data.POIS).map(id => `${data.POIS[id].type === 'campus' ? 'uni' : 'stop'} ${id}`), ...Object.keys(states).map(id => `area ${id}`),
+    ...Object.entries(data.TOURS.trips).filter(([, x]) => x.names).map(([id]) => `tour ${id}`), ...data.COSTS.crossings.map((_, i) => `crossing ${i}`)].filter(x => !seen.has(x));
+  if (want.length) throw new Error(`names_pt_ar.txt: nothing for ${want.slice(0, 9).join(', ')}`);
+}
+
 export function addCampuses(data, uni) {
   for (const [id, u] of Object.entries(uni.list)) {
     if (u.skip) continue; // kept for the ranking, never shown: a country no route goes to
