@@ -207,16 +207,20 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 .zoom { display: grid; width: 44px; text-align: center; }
 .zoom button { height: 42px; font-size: 22px; line-height: 1; }
 .zoom output { font-size: 13px; color: var(--muted); border-block: 1px solid var(--line); padding: 3px 0; font-variant-numeric: tabular-nums; }
-.map-bottom { position: absolute; left: 12px; right: 12px; bottom: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px; pointer-events: none; }
+.map-bottom { position: absolute; left: 12px; right: 12px; bottom: 22px; display: grid; grid-template: "scale ." "legend base" / minmax(0, auto) auto; justify-content: space-between; align-items: end; gap: 8px; pointer-events: none; }
 .map-bottom > * { pointer-events: auto; }
-#legend { padding: 9px 13px; font-size: 13.5px; max-width: 620px; }
+/* The scale: a line with an end mark at each side, drawn by us, just above the legend. */
+#scale { grid-area: scale; justify-self: start; padding: 4px 10px 7px; font-size: 12.5px; line-height: 1.3; font-variant-numeric: tabular-nums; pointer-events: none; }
+#scale span { display: block; }
+#scale i { display: block; height: 6px; margin-top: 1px; border: solid var(--ink); border-width: 0 2px 2px; }
+#legend { grid-area: legend; padding: 9px 13px; font-size: 13.5px; max-width: 620px; }
 #legend ul { display: flex; flex-wrap: wrap; gap: 3px 16px; list-style: none; }
 #legend li { display: flex; align-items: center; gap: 7px; }
 #legend p { color: var(--muted); font-size: 13px; }
 #legend .box { width: 15px; height: 15px; border-radius: 3px; border: 2px solid var(--k); background: color-mix(in srgb, var(--k) 30%, transparent); }
 #legend .ln { width: 26px; height: 8px; border: 2px solid #fff; background: linear-gradient(90deg, #38bdf8, #6366f1, #a855f7); box-shadow: 0 0 0 1px #aab1bb; }
 #legend .ln.sea { height: 3px; border: 0; box-shadow: none; background: repeating-linear-gradient(90deg, #6366f1 0 6px, transparent 6px 10px); }
-.base { display: flex; padding: 3px; }
+.base { grid-area: base; display: flex; padding: 3px; }
 .base .segmented { background: none; padding: 0; }
 .base .segmented [aria-pressed=true] { background: var(--act); color: var(--act-ink); box-shadow: none; }
 #engineBtn { padding: 7px 9px; font-size: 14px; font-weight: 600; border-left: 1px solid var(--line); white-space: nowrap; }
@@ -399,6 +403,23 @@ dialog ol { padding-left: 20px; margin: 8px 0; }
 #planPreview ol { list-style: none; padding: 0; margin: 10px 0; }
 #planPreview li { display: grid; grid-template-columns: 4.6em 1fr; gap: 8px; padding: 5px 0; line-height: 1.5; }
 #planPreview i { font-style: normal; color: var(--muted); }
+/* The routes to choose from, in the plan window and beside the itinerary. */
+.ways { list-style: none; display: grid; gap: 6px; }
+.ways-title h3 { margin: 14px 0 2px; }
+ul.ways li button { width: 100%; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 1px 12px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; text-align: left; line-height: 1.35; }
+ul.ways li button:hover { border-color: var(--muted); }
+ul.ways li button:hover b { text-decoration: none; }
+ul.ways li button[aria-pressed=true] { border-color: var(--act); box-shadow: inset 0 0 0 1px var(--act); }
+ul.ways li button[aria-pressed=true] b { color: var(--act); }
+.ways b::first-letter { text-transform: uppercase; }
+ul.ways li :is(b, span, small) { grid-column: 2; }
+ul.ways li small { display: flex; flex-wrap: wrap; gap: 0 12px; color: var(--muted); font-size: 12.5px; }
+.ways small i { font-style: normal; white-space: nowrap; }
+.ways svg { grid-row: 1 / 4; width: 48px; height: 48px; fill: none; stroke: #6366f1; stroke-width: 1.8; stroke-linejoin: round; }
+.ways circle { fill: #6366f1; stroke: none; }
+.ways .home { fill: var(--act); stroke: var(--bg); stroke-width: 1.4; }
+#planWays, #tripWays { transition: opacity .15s; }
+#planWays[aria-busy=true], #tripWays[aria-busy=true] { opacity: .5; }
 #tripTools { display: grid; gap: 8px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
 #tripTools h2 { margin: 6px 0 0; }
 #tripTools p { font-size: 14px; }
@@ -467,8 +488,10 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
   #labelDock strong { display: none; }
   #labelDock button { min-height: 40px; font-size: 13px; padding: 6px 8px; }
   .map-right { display: none; }
-  .map-bottom { left: 10px; right: 10px; bottom: 34px; flex-wrap: nowrap; }
-  .map-bottom #legend { padding: 7px 10px; font-size: 13px; flex: 0 1 auto; }
+  .map-bottom { left: 10px; right: 10px; bottom: 34px; }
+  .map-bottom #legend { padding: 7px 10px; font-size: 13px; }
+  .map-bottom { grid-template-areas: "legend scale" "legend base"; }
+  #scale { justify-self: end; }
   #legend ul { flex-direction: column; gap: 1px; }
   #legHint b + span { display: none; } /* one line at a time: the legend covers part of the map here */
   .base { flex-direction: column; flex: none; }

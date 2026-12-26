@@ -32,6 +32,7 @@ const DEFAULTS = {
   currency: '', // the money prices are also shown in; empty for the original price only
   planned: false, via: '', // whether the planner picked the stops, and the place it had to include
   tour: '', // the ready-made trip it picked them from
+  way: 0, // which side it had to look on, see waysFor in core.js; 0 for the first trip it finds
   distUnit: '', useUnit: '', // 'km' or 'mi', and 'kml', 'l100' or 'mpg'; empty for what is usual at the start and in the language
   costs: {}, // what the cost estimate reckons with, see cleanCosts
   trips: [], // earlier routes, newest first
@@ -40,7 +41,7 @@ const DEFAULTS = {
   started: false // true once the first questions have been answered or put aside
 };
 // Settings that belong to one particular set of stops; a new set starts without them.
-const FRESH = { tripDays: 0, reverse: false, timed: false, planned: false, via: '', tour: '', voyage: null };
+const FRESH = { tripDays: 0, reverse: false, timed: false, planned: false, via: '', tour: '', way: 0, voyage: null };
 // The part of the world the clock is set to, only to decide what the map and the lists open on.
 function homeGroup() {
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
@@ -341,6 +342,7 @@ function renderSummary() {
   $('figSafety').textContent = scored.length ? Math.round(scored.reduce((s, id) => s + POIS[id].safety, 0) / scored.length) : '–';
   const both = [unitFmt(miles, 'mile', 0), unitFmt(miles * 1.609344, 'kilometer', 0)];
   if (!usesMiles()) both.reverse();
+  renderScale(); // in the same unit
   $('figDistance').innerHTML = dots(both.join(' / '), sea && t('seaHours', { h: sea.toFixed(1) }), plan.voyage && t('crAboard', { n: plan.voyage.nights }));
 }
 
@@ -363,10 +365,14 @@ function issueText(x) {
 }
 const issueCount = n => n ? n === 1 ? t('dirIssue') : t('dirIssues', { n }) : t('dirClear');
 // Trip-wide tools: plan by days, which way round, and whether another order fits the clock better.
+let waysOpen = false;
+const waysBox = Object.assign(document.createElement('div'), { id: 'tripWays' }); // kept while the tools around it are written anew
 function renderTools() {
   const loop = !state.end, n = plan.clock.issues.length;
   let html = `<button type="button" class="wide" data-tool="plan">${esc(t('planOpen'))}</button>` +
     (plan.route.length > 1 ? `<button type="button" class="wide" data-tool="export"><b>${esc(t('xpButton'))}</b><small>${esc(t('xpButtonNote'))}</small></button>` : '');
+  const ways = state.planned && state.tripDays && !state.tour && !state.voyage && plan.route.length > 1;
+  if (ways) html += `<button type="button" class="wide" data-tool="ways" aria-controls="tripWays" aria-expanded="${waysOpen}"><b>${esc(t('waysOpen', { days: daysText(state.tripDays) }))}</b><small>${esc(t('waysOpenNote'))}</small></button>`;
   if (loop && plan.route.length > 3 && !plan.voyage) {
     const other = state.timed ? solve(tripOpts({ reverse: !state.reverse }), true) : solve(tripOpts({ route: [...plan.route].reverse() }));
     const [ahead, back] = state.reverse ? [other, plan] : [plan, other];
@@ -386,6 +392,9 @@ function renderTools() {
   if (state.origin) html += `<p class="hint">${esc(t('clockNote', { t: timeText(state.departHour) }))} <button type="button" class="link" data-tool="clock">${esc(t('clockSet'))}</button></p>`;
   if (onOsm()) html += `<p class="hint">${esc(t('roadData'))} ${OSM}</p>`;
   $('tripTools').innerHTML = html;
+  if (!ways || !waysOpen) { waysBox.job = 0; return; }
+  $('tripTools').querySelector('[data-tool=ways]').after(waysBox);
+  showWays(waysBox, wishesNow(), null, true);
 }
 function nightRow() { return `<li class="stop night">${esc(t('overnight'))}</li>`; }
 // Taiwan's branch roads carry 甲, 乙 or 丙, on English signs A, B or C.
@@ -851,10 +860,70 @@ function prefLabels(prefs) {
   for (const [id, text] of [['planIdealOut', hoursText(prefs.idealHours)], ['planLimitOut', hoursText(prefs.limitHours)], ['planMixOut', mix], ['planSafetyOut', `${prefs.safetyWeight}%`], ['planDepartOut', timeText(prefs.departHour)]]) $(id).textContent = text;
   return mix;
 }
+// ===================================================================== other routes for the same start and days
+// The routes tried for one set of wishes, kept because planning a long trip eight times over takes a moment. A few at a
+// time, so the page stays quick to the touch meanwhile.
+const waysKnown = new Map(), WAYS_KEPT = 12;
+const wishKey = ({ way, avoid, selectedIds, reverse, ...wishes }) => JSON.stringify(wishes);
+function findWays(opts, first, box, done) {
+  const key = wishKey(opts), known = waysKnown.get(key), job = box.job = (box.job || 0) + 1;
+  if (known) return done(known);
+  const left = core.waysFor(opts), tried = [];
+  const step = () => {
+    if (box.job !== job) return;
+    if (!tried.length) tried.push([0, first || core.planTrip({ ...opts, way: 0 })]);
+    else {
+      const way = left.shift(), found = core.planTrip({ ...opts, way, avoid: tried[0][1].stops });
+      if (found.route.length > 1 && opts.days <= mostDays(tourMiles(found))) tried.push([way, found]);
+    }
+    if (left.length) return void setTimeout(step);
+    waysKnown.set(key, tried);
+    if (waysKnown.size > WAYS_KEPT) waysKnown.delete(waysKnown.keys().next().value);
+    done(tried);
+  };
+  setTimeout(step);
+}
+const wayName = (plan, opts) => t(`way${Math.round(core.heading(plan, opts.origin, opts.end) / 45) % 8}`);
+// A small picture of the route, the start as the larger dot, so the routes can be told apart at a glance.
+function wayShape(plan, opts) {
+  const home = POIS[opts.origin], k = Math.cos(home.lat * Math.PI / 180);
+  const at = id => [(((POIS[id].lon - home.lon + 540) % 360 + 360) % 360 - 180) * k, home.lat - POIS[id].lat];
+  const all = plan.route.map(at), lo = [0, 1].map(i => Math.min(...all.map(p => p[i]))), hi = [0, 1].map(i => Math.max(...all.map(p => p[i])));
+  const size = 48, pad = 5, by = (size - 2 * pad) / Math.max(hi[0] - lo[0], hi[1] - lo[1], 0.1);
+  const put = id => at(id).map((v, i) => (size / 2 + (v - (lo[i] + hi[i]) / 2) * by).toFixed(1));
+  const pts = plan.route.map(put), [x, y] = pts[0];
+  return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><path d="M${pts.map(p => p.join(' ')).join('L')}"/>${pts.slice(1).map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="1.9"/>`).join('')}<circle class="home" cx="${x}" cy="${y}" r="3.6"/></svg>`;
+}
+// The three places that tell a route from the others, in the order it reaches them.
+function wayPlaces(plan, list, opts) {
+  const home = POIS[opts.origin], stops = [...new Set(plan.route)].filter(id => id !== opts.origin && id !== opts.end && !isPort(POIS[id]));
+  const others = id => list.filter(([, p]) => p !== plan && p.route.includes(id)).length;
+  const best = [...stops].sort((a, b) => others(a) - others(b) || (POIS[a].minor ? 1 : 0) - (POIS[b].minor ? 1 : 0) || core.straightMiles(home, POIS[b]) - core.straightMiles(home, POIS[a])).slice(0, 3);
+  return stops.filter(id => best.includes(id)).map(id => nameOf(POIS[id])).join(listSep());
+}
+// Fills `box` with the routes to choose from, the one for `opts.way` marked. `first` is the trip without a side, if it is known already.
+function showWays(box, opts, first, bare) {
+  if (!core.waysFor(opts).length) { box.job = (box.job || 0) + 1; box.innerHTML = ''; return; }
+  if (!waysKnown.has(wishKey(opts))) {
+    if (box.firstElementChild?.matches('ul')) box.setAttribute('aria-busy', 'true'); // the last ones stay, faded, so nothing jumps
+    else box.innerHTML = `<p class="hint" role="status">${esc(t('waysLooking'))}</p>`;
+  }
+  findWays(opts, first, box, tried => {
+    const list = core.otherWays(opts, tried, opts.way), title = t('waysTitle', { days: daysText(opts.days), n: list.length });
+    box.removeAttribute('aria-busy');
+    if (list.length < 2) { box.innerHTML = bare ? `<p class="hint">${esc(t('waysNone'))}</p>` : ''; return; }
+    box.innerHTML = `<ul class="ways" aria-label="${esc(title)}">${bare ? '' : `<li class="ways-title"><h3>${esc(title)}</h3></li>`}${list.map(([way, p]) => {
+      const sum = key => p.days.reduce((s, d) => s + d[key], 0);
+      return `<li><button type="button" data-way="${way}" aria-pressed="${way === (opts.way || 0)}">${wayShape(p, opts)}<b>${esc(wayName(p, opts))}</b><span>${esc(wayPlaces(p, list, opts))}</span>
+        <small>${[distText(sum('miles'), opts.origin), t('tourDrive', { h: hoursText(Math.round(sum('driveHours'))) }), t('waysLongest', { h: hoursText(Math.max(...p.days.map(d => d.driveHours))) })].map(x => `<i>${esc(x)}</i>`).join('')}</small></button></li>`;
+    }).join('')}</ul>`;
+  });
+}
+
 const PLAN_PREFS = ['idealHours', 'limitHours', 'mixPct', 'safetyWeight', 'travel', 'startDate', 'departHour', 'originPlay'];
 // The first visit starts here with three questions; everything else waits behind the advanced button.
 function openPlan(change = {}) {
-  Object.assign(draft, { origin: state.origin, end: state.end, loop: !state.end, via: '', tour: state.planned && !('origin' in change || 'end' in change) ? state.tour : '', days: Math.min(MOST_DAYS, state.tripDays || (plan.route.length > 1 ? plan.days.length : 5)), radius: state.radius, detour: state.detour, rangeSet: state.rangeSet, more: false,
+  Object.assign(draft, { origin: state.origin, end: state.end, loop: !state.end, via: '', tour: state.planned && !('origin' in change || 'end' in change) ? state.tour : '', days: Math.min(MOST_DAYS, state.tripDays || (plan.route.length > 1 ? plan.days.length : 5)), radius: state.radius, detour: state.detour, rangeSet: state.rangeSet, way: state.planned && !('origin' in change || 'end' in change) ? state.way : 0, more: false,
     prefs: Object.fromEntries(PLAN_PREFS.map(k => [k, state[k]])), tipped: false }, change);
   renderPlan();
   $('planDialog').showModal();
@@ -862,7 +931,7 @@ function openPlan(change = {}) {
 }
 function setDraft(change) {
   $('originDialog').close();
-  Object.assign(draft, change);
+  Object.assign(draft, { way: 0 }, change);
   if (draft.end === draft.origin) draft.end = '';
   if (draft.via === draft.origin || draft.via === draft.end) draft.via = '';
   const x = core.tour(draft.tour);
@@ -887,8 +956,10 @@ function renderPlan() {
   $('planLang').value = state.lang;
 
   const start = loop ? draft.radius : draft.detour, ready = origin && (loop || end);
-  const r = draft.result = !ready ? null : core.planTrip({ ...tripOpts(), ...prefs, origin, end: loop ? '' : end, via, days, radius: start, widest: draft.rangeSet ? 0 : loop ? WIDEST_LOOP : WIDEST_LINE,
-    only: tour?.stops, voyage: !tour && voyageFits(origin) ? voyageOf() : null });
+  const wishes = { ...tripOpts(), ...prefs, origin, end: loop ? '' : end, via, days, radius: start, widest: draft.rangeSet ? 0 : loop ? WIDEST_LOOP : WIDEST_LINE,
+    only: tour?.stops, voyage: !tour && voyageFits(origin) ? voyageOf() : null, way: draft.way };
+  const r = draft.result = !ready ? null : core.planTrip(wishes);
+  if (draft.way && r && (r.route.length < 2 || tour || wishes.voyage)) { draft.way = 0; return renderPlan(); } // nothing on that side any more
   // More than a month only once the drive is long enough. A change that shortens it brings the days down with it.
   const total = r ? r.days.reduce((s, x) => s + x.miles, 0) : 0, fitted = !!r && r.route.length > 1 && r.minDays <= days;
   let cap = fitted ? mostDays(total) : Math.max(BASE_DAYS, days);
@@ -927,6 +998,8 @@ function renderPlan() {
   $('planReplaces').hidden = !use || first || plan.route.length < 2;
   $('planReplaces').textContent = t(same ? 'planSame' : 'planReplaces');
   $('planPreview').innerHTML = '';
+  $('planLimitNote').hidden = prefs.limitHours <= Math.max(9, prefs.idealHours);
+  if (use) showWays($('planWays'), wishes, draft.way ? null : r); else { $('planWays').job = 0; $('planWays').innerHTML = ''; }
   if (!r) return say(esc(t(origin ? 'planPickEnd' : 'planPickStart')));
   if (r.minDays > days) {
     return say(`${esc(t('planLong', { days: daysText(r.minDays) }))} ${r.minDays <= MOST_DAYS ? `<button type="button" class="link" data-days="${r.minDays}">${esc(t('planUseDays', { days: daysText(r.minDays) }))}</button>` : ''}`);
@@ -951,7 +1024,7 @@ function applyPlan() {
   const { origin, end, via, loop, days, radius, detour, rangeSet, result } = draft, before = `${plan.route} ${plan.days.length}`;
   keepRoute();
   if (origin !== state.origin) rememberStart(origin);
-  Object.assign(state, FRESH, draft.prefs, { origin, end: loop ? '' : end, via, tripDays: days, radius, detour, rangeSet, preset: '', planned: true, tour: draft.tour, voyage: !draft.tour && voyageFits(origin) ? state.voyage : null });
+  Object.assign(state, FRESH, draft.prefs, { origin, end: loop ? '' : end, via, tripDays: days, radius, detour, rangeSet, preset: '', planned: true, way: draft.way, tour: draft.tour, voyage: !draft.tour && voyageFits(origin) ? state.voyage : null });
   takePlan(result);
   $('planDialog').close();
   renderPrefs();
@@ -965,10 +1038,19 @@ function takePlan(r) {
   Object.assign(state, { selected: [state.origin, ...r.stops], reverse: !!r.reverse, group: core.continentOf(POIS[state.origin]), states: [...new Set(r.route.map(id => areaOf(POIS[id])))] });
 }
 // Stops the planner picked are picked again when a preference changes, for the same number of days.
+const wishesNow = () => ({ ...tripOpts(), safetyWeight: state.safetyWeight, mixPct: state.mixPct, via: state.via, radius: state.end ? state.detour : state.radius,
+  widest: state.rangeSet ? 0 : state.end ? WIDEST_LINE : WIDEST_LOOP, only: core.tour(state.tour)?.stops, way: state.way });
 function repick() {
-  const r = core.planTrip({ ...tripOpts(), safetyWeight: state.safetyWeight, mixPct: state.mixPct, via: state.via, radius: state.end ? state.detour : state.radius,
-    widest: state.rangeSet ? 0 : state.end ? WIDEST_LINE : WIDEST_LOOP, only: core.tour(state.tour)?.stops });
+  const r = core.planTrip(wishesNow());
   if (r.route.length > 1) takePlan(r); // nothing close enough: keep the stops and let the days grow
+}
+// Another route in place of the planned one, straight onto the map. None of them is lost, so the earlier routes need not keep each.
+function chooseWay(way) {
+  state.way = way;
+  repick();
+  tripChanged({ fit: true });
+  toast(t('waysChanged', { way: wayName({ stops: tripStops().filter(id => id !== state.origin && id !== state.end) }, state) }));
+  waysBox.querySelector(`[data-way="${way}"]`)?.focus();
 }
 // Longer or shorter days must show on the map. Stops chosen by hand stay, so there the number of days follows the hours.
 function hoursChanged() {
@@ -1747,7 +1829,7 @@ function shareLink() {
   return `${/^https?:$/.test(location.protocol) ? location.origin + location.pathname : SITE}#trip?${q}`;
 }
 // Limits of the sliders: a link is written by anyone.
-const SHARED_LIMITS = { tripDays: [0, MOST_DAYS], radius: [50, 3000], detour: [25, 2000], idealHours: [3, 10], limitHours: [4, 14], mixPct: [0, 100], safetyWeight: [0, 100], departHour: [5, 12] };
+const SHARED_LIMITS = { tripDays: [0, MOST_DAYS], radius: [50, 3000], detour: [25, 2000], idealHours: [3, 10], limitHours: [4, 14], mixPct: [0, 100], safetyWeight: [0, 100], departHour: [5, 12], way: [0, 360] };
 function readShared(hash) {
   if (!hash.startsWith('#trip?')) return null;
   const q = new URLSearchParams(hash.slice(6)), known = id => Object.hasOwn(POIS, id || ''), r = {};
@@ -2707,6 +2789,7 @@ const leafletEngine = {
     this.copies = L.layerGroup().addTo(map);
     this.micro = L.layerGroup();
     map.on('zoomend', () => zoomChanged(map.getZoom()));
+    map.on('move', renderScale);
     map.on('move', () => { if (Math.abs(map.getCenter().lng - this.placedAt) > 30) this.place(); });
     map.on('moveend', () => { this.place(); this.drawMicro(); this.tidy(); renderHint(); });
   },
@@ -2855,6 +2938,7 @@ const googleEngine = {
     this.stations.setMap(map);
     this.micro.setMap(map);
     map.addListener('zoom_changed', () => zoomChanged(map.getZoom()));
+    map.addListener('bounds_changed', renderScale);
     map.addListener('idle', () => { this.drawMicro(); this.tidy(); renderHint(); });
   },
   sees() { const b = this.map.getBounds(); return p => !!b && b.contains(this.pos(p.lat, p.lon)); },
@@ -3027,6 +3111,20 @@ function renderLegend({ zones, parks, cities, unis, ports, sights }) {
       ${parks.some(id => ROADS.parks[id]) ? `<li><i class="ln drive"></i>${esc(t('bestDrive'))}</li><li><i class="ln shut"></i>${esc(t('legShut'))}</li>` : ''}
       <li><label><input type="checkbox" id="campToggle"${state.camps ? ' checked' : ''}><i class="spot camp"></i>${esc(t('showCamps'))}</label></li></ul>` : '');
 }
+// How long a distance is on the screen. Both maps use Web Mercator on tiles of 256 pixels, on which a pixel is worth less
+// ground the farther it is from the equator, so the bar is right for the middle of the screen and only there.
+const SCALE_MOST = 104, EARTH_ROUND = 40075016.686; // pixels, metres
+function renderScale() {
+  if (!engine().map) return; // the page is still being set up
+  const { lat, zoom } = engine().view(), metres = EARTH_ROUND * Math.cos(lat * Math.PI / 180) / (256 * 2 ** zoom) * SCALE_MOST;
+  if (!(metres > 0)) return;
+  const [unit, size] = usesMiles() ? metres < 1609.344 ? ['foot', 0.3048] : ['mile', 1609.344] : metres < 1000 ? ['meter', 1] : ['kilometer', 1000];
+  const most = metres / size, ten = 10 ** Math.floor(Math.log10(most)), n = [5, 2, 1].find(k => k * ten <= most) * ten, box = $('scale'), text = unitFmt(n, unit, 0);
+  box.firstElementChild.textContent = text;
+  box.lastElementChild.style.width = `${(n / most * SCALE_MOST).toFixed(1)}px`;
+  box.setAttribute('aria-label', t('scale', { d: text }));
+  box.title = t('scale', { d: text });
+}
 function renderMapUi() {
   const micro = isMicro(), stage = $('stage');
   stage.classList.toggle('far', state.zoom < 6);
@@ -3039,6 +3137,7 @@ function renderMapUi() {
   press('#labelDock button', 'label', state.labelMode);
   press('#basemap button', 'base', state.base);
   $('engineName').textContent = state.engine === 'gmaps' ? 'Google' : 'Esri';
+  renderScale();
 }
 function switchEngine(name) {
   if (name === state.engine) return;
@@ -3146,7 +3245,8 @@ on('planDialog', 'click', e => {
     if (b.id === 'planMoreTip') $('planMoreBtn').focus(); // the hint has gone
   }
   else if (b.dataset.travel) { draft.prefs.travel = b.dataset.travel; renderPlan(); }
-  else if (b.dataset.shape) { draft.loop = b.dataset.shape === 'loop'; renderPlan(); }
+  else if (b.dataset.shape) { Object.assign(draft, { loop: b.dataset.shape === 'loop', way: 0 }); renderPlan(); }
+  else if (b.dataset.way) { draft.way = +b.dataset.way; renderPlan(); $('planWays').querySelector(`[data-way="${draft.way}"]`)?.focus(); }
   else if (b.dataset.field) openPicker(b.dataset.field);
   else if ('auto' in b.dataset) { Object.assign(draft, { rangeSet: false, radius: DEFAULTS.radius, detour: DEFAULTS.detour }); renderPlan(); $('planApply').focus(); }
   else if (b.dataset.days) { draft.days = +b.dataset.days; renderPlan(); $('planDaysSlider').focus(); }
@@ -3180,8 +3280,9 @@ on('planRadiusSlider', 'input', e => {
 pickFrom('tripTools', 'dir', v => { state.reverse = v === '1'; tripChanged(); $('tripTools').querySelector(`[data-dir="${v}"]`)?.focus(); });
 pickFrom('tripTools', 'tool', v => ({
   plan: () => openPlan(), swap: swapEnds, timed: () => { state.timed = !state.timed; tripChanged(); },
-  clock: showDate, export: openExport
+  clock: showDate, export: openExport, ways: () => { waysOpen = !waysOpen; renderTools(); $('tripTools').querySelector('[data-tool=ways]')?.focus(); }
 })[v]());
+waysBox.addEventListener('click', e => { const b = e.target.closest('[data-way]'); if (b) chooseWay(+b.dataset.way); });
 pickFrom('exportSize', 'size', v => { exporting.full = v === 'full'; renderExport(); });
 on('exportCopy', 'click', copyExport);
 on('exportSave', 'click', saveExport);

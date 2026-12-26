@@ -298,7 +298,7 @@ test('browser', opts, async s => {
     s.test('where Esri has no close-up tiles, the last real one is enlarged', async t => {
       const p = await open(t, { tilesUpTo: 13 });
       await fly(p, 'chongqing');
-      await p.waitForFunction(() => { const l = [...document.querySelectorAll('#leafletMap .leaflet-tile img')]; return l.length > 4 && l.every(i => i.naturalWidth && i.src.includes('/tile/13/')); });
+      await p.waitForFunction(() => { const l = [...document.querySelectorAll('#leafletMap .leaflet-tile img')]; return l.length > 4 && l.every(i => i.naturalWidth && i.offsetWidth === 512 && i.src.includes('/tile/13/')); });
       const tiles = await p.locator('#leafletMap .leaflet-tile img').evaluateAll(els => els.map(i => ({ z: +i.src.match(/tile\/(\d+)/)[1], w: i.offsetWidth, ok: i.naturalWidth > 0 })));
       assert.ok(tiles.length > 4 && tiles.every(x => x.ok && x.z === 13 && x.w === 512), JSON.stringify(tiles.slice(0, 5)));
       assert.ok(!(await p.locator('#toast').innerText()).trim());
@@ -1129,10 +1129,80 @@ test('browser', opts, async s => {
         assert.deepEqual(await even(p, '#card', ['#card .body > p', '#card .body > h3', '#card footer button']), []);
       }
     }),
+    s.test('several routes for the same days: chosen while planning, and changed on the itinerary', async t => {
+      const p = await open(t, { state: { lang: 'zh-CN', origin: 'beijing', selected: ['beijing'], states: [] } });
+      const saved = () => p.evaluate(() => JSON.parse(localStorage.sjrt01_state)), rows = box => p.locator(`${box} [data-way]`);
+      const pressed = box => p.locator(`${box} [aria-pressed=true]`).evaluateAll(els => els.map(e => e.dataset.way));
+      await p.click('[data-tool=plan]');
+      await rows('#planWays').first().waitFor();
+      const n = await rows('#planWays').count();
+      assert.ok(n >= 6, `${n} routes`);
+      assert.match(await text(p, '#planWays'), new RegExp(`5天，${n} 条路线可选[\\s\\S]*往北[\\s\\S]*公里[\\s\\S]*开车约[\\s\\S]*最长一天`));
+      assert.equal(await p.locator('#planWays svg').count(), n);
+      assert.deepEqual(await pressed('#planWays'), ['0']);
+      const first = await text(p, '#planPreview');
+      await p.click('#planWays [data-way="270"]');
+      await p.waitForFunction(was => document.getElementById('planPreview').innerText !== was, first);
+      assert.deepEqual(await pressed('#planWays'), ['270']);
+      assert.match(await text(p, '#planPreview'), /大同|呼和浩特/);
+      await p.click('#planApply');
+      const west = await saved();
+      assert.equal(west.way, 270);
+      assert.ok(west.planned && west.tripDays === 5);
+      // the same choice beside the itinerary goes straight onto the map
+      await p.click('[data-tool=ways]');
+      await rows('#tripWays').first().waitFor();
+      assert.deepEqual(await pressed('#tripWays'), ['270']);
+      await p.click('#tripWays [data-way="90"]');
+      await p.waitForFunction(() => JSON.parse(localStorage.sjrt01_state).way === 90);
+      const east = await saved();
+      assert.notDeepEqual([...east.selected].sort(), [...west.selected].sort());
+      assert.equal(await text(p, '#figDays'), '5');
+      assert.match(await text(p, '#toast'), /往东/);
+      assert.deepEqual(await pressed('#tripWays'), ['90']);
+      // shorter days are planned anew on the same side, and a link opens the same route
+      await p.click('#tab-prefs');
+      await p.locator('#idealSlider').fill('5');
+      await p.locator('#idealSlider').dispatchEvent('change');
+      assert.equal((await saved()).way, 90);
+      await p.click('#tab-trip');
+      await p.click('[data-tool=export]');
+      assert.match(await p.locator('#exportText').inputValue(), /way=90/);
+    }),
+    s.test('the scale follows the zoom, the latitude and the unit, on both maps', async t => {
+      const p = await open(t, { google: true });
+      // the length the bar claims against the true length of its pixels at the middle of the map
+      const right = async (name, lat) => {
+        // once the map has come to rest: a flight between two cities zooms far out on its way
+        await p.waitForFunction(() => { const s = document.getElementById('scale').innerText, still = s === window.__s ? (window.__n || 0) + 1 : 0; window.__s = s; window.__n = still; return still >= 5; }, null, { polling: 120 });
+        const [said, px, zoom] = await p.evaluate(() => { const s = document.getElementById('scale'); return [s.innerText.trim(), s.querySelector('i').offsetWidth, +document.getElementById('zoomLevel').textContent]; });
+        const [, n, unit] = said.replace(/,/g, '').match(/([\d.]+)\s*(公里|公尺|英里|英尺)/), metres = n * { 公里: 1000, 公尺: 1, 英里: 1609.344, 英尺: 0.3048 }[unit];
+        const true_ = 40075016.686 * Math.cos(lat * Math.PI / 180) / (256 * 2 ** zoom) * px;
+        assert.ok(Math.abs(metres / true_ - 1) < 0.06, `${name}: ${said} for ${Math.round(true_)} m`);
+        assert.ok(px >= 36 && px <= 106, `${name}: ${px} px`);
+        return unit;
+      };
+      const cities = Object.keys(D.CITY_MICRO).filter(id => D.POIS[id]).sort((a, b) => Math.abs(D.POIS[a].lat) - Math.abs(D.POIS[b].lat)), low = D.POIS[cities[0]], high = D.POIS[cities.at(-1)];
+      assert.ok(Math.cos(high.lat * Math.PI / 180) < 0.7 * Math.cos(low.lat * Math.PI / 180), 'far enough apart to tell');
+      await fly(p, high.id);
+      await right(high.id, high.lat);
+      await fly(p, low.id);
+      await right(low.id, low.lat);
+      await p.click('#tab-prefs');
+      await p.click('#distUnit [data-dist=km]');
+      assert.match(await right('kilometres', low.lat), /公/);
+      await p.click('#distUnit [data-dist=mi]');
+      assert.match(await right('miles', low.lat), /英/);
+      for (let i = 0; i < 5; i++) { await p.click('#zoomIn'); await p.waitForTimeout(350); }
+      assert.equal(await right('close up', low.lat), '英尺');
+      assert.match(await p.locator('#scale').getAttribute('aria-label'), /比例尺：.+畫面中央/);
+      await useGoogle(p);
+      await right('Google', low.lat);
+    }),
     s.test('phone: nothing overflows, sheet opens, controls do not overlap', async t => {
       const p = await open(t, { phone: true });
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
-      const boxes = await p.evaluate(() => ['#labelDock', '.fly', '#overviewBtn', '.recent', '#resetBtn', '#legend', '.base', '.sign'].map(s => { const b = document.querySelector(s).getBoundingClientRect(); return { s, l: b.left, r: b.right, t: b.top, b: b.bottom }; }));
+      const boxes = await p.evaluate(() => ['#labelDock', '.fly', '#overviewBtn', '.recent', '#resetBtn', '#legend', '#scale', '.base', '.sign'].map(s => { const b = document.querySelector(s).getBoundingClientRect(); return { s, l: b.left, r: b.right, t: b.top, b: b.bottom }; }));
       for (const a of boxes) {
         assert.ok(a.l >= 0 && a.r <= 390 && a.t >= 0 && a.b <= 844, a.s);
         for (const b of boxes) if (a.s < b.s) assert.ok(a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= a.t, `${a.s} over ${b.s}`);
