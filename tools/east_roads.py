@@ -193,7 +193,7 @@ class Graph:
         tree = shapely.STRtree(shapely.points(self.node[good]))
         self.door, self.off = {}, {}
         for sid, s in stops.items():
-            lat, lon = s.get('door') or (s['lat'], s['lon'])
+            lat, lon = s['lat'], s['lon']
             i, _ = tree.query_nearest(shapely.points(lon, lat), return_distance=True)
             j = int(good[i[0]])
             self.door[sid] = j

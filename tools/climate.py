@@ -3,7 +3,7 @@
 
   python3 -I tools/climate.py <python packages> [out]
 
-Park coordinates are often a summit or the middle of a wilderness, so parks with a guide are read at their first
+A park's pin is where the drive ends, often lower than the sights, so parks with a guide are read at their first
 viewpoint that can be reached by car.
 """
 import json, os, sys
@@ -21,15 +21,16 @@ URL = '/vsicurl/https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/19
 stops = {**json.load(open(os.path.join(ROOT, 'sjrt01_full_geo_data.json')))['POIS'], **json.load(open(os.path.join(ROOT, 'east_parks.json')))['stops'],
          **json.load(open(os.path.join(ROOT, 'world_stops.json')))['stops'], **json.load(open(os.path.join(ROOT, 'more_stops.json')))['stops'], **json.load(open(os.path.join(ROOT, 'asia_stops.json')))['stops'],
          **json.load(open(os.path.join(ROOT, 'universities.json')))['list']}
+for k, c in json.load(open(os.path.join(ROOT, 'card_checks.json')))['stops'].items():  # pins that were moved
+    stops[k].update({x: c['fix'][x] for x in ('lat', 'lon') if x in c.get('fix', {})})
 parks = json.load(open(os.path.join(ROOT, 'parks.json')))['parks']
-# Stops without a guide whose own coordinates are high above where visitors go.
-VALLEY = {'mtfuji': (35.500, 138.768, '河口湖 Kawaguchiko'), 'patagonia_cl': (-50.970, -72.870, '百內公園東側 Las Torres'),
-          'tongariro': (-39.200, 175.540, '華卡帕帕村 Whakapapa Village'), 'glacierbay': (58.455, -135.887, '巴特利灣 Bartlett Cove')}
+# A stop without a guide where visitors go much higher than the place they park.
+ABOVE = {'huangshan': (30.1375, 118.1667, '黃山山上 on the mountain')}
 spots = {}
 for k, p in stops.items():
     view = next((v for v in parks.get(k, {}).get('viewpoints', []) if v['reach'] != 'walk' and v.get('lat')), None)
     base = p.get('weather')  # where visitors spend the day, when that is much lower or higher than the stop
-    spots[k] = (view['lat'], view['lon'], view['name']) if view else (base['lat'], base['lon'], base['name']) if base else VALLEY.get(k, (p['lat'], p['lon'], ''))
+    spots[k] = (view['lat'], view['lon'], view['name']) if view else (base['lat'], base['lon'], base['name']) if base else ABOVE.get(k, (p['lat'], p['lon'], ''))
 
 
 def month(job):

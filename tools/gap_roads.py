@@ -5,7 +5,7 @@
 
 pairs.json is the output of tools/road_pairs.mjs, read for the places of the stops. Uses the same open Overture Maps data as
 tools/east_roads_fetch.py (© OpenStreetMap contributors, Overture Maps Foundation, ODbL) and keeps what it fetched in the out
-folder, so a broken run can go on. Writes data/gap_roads.json: one road between the two stops of each pair below, with its
+folder, so a broken run can go on; after a change to the pairs start with an empty one. Writes data/gap_roads.json: one road between the two stops of each pair below, with its
 miles, free-flow minutes and the countries it runs through. The minutes are estimates: speeds by class, less on winding roads.
 """
 import concurrent.futures as cf, glob, io, json, os, pickle, sys
@@ -27,14 +27,17 @@ krakow zakopane, ceskykrumlov wachau, wachau hallstatt, matera alberobello, chit
 launceston cradlemountain, greatoceanroad grampians, siemreap phnompenh, seville ronda, ronda malaga, granada cordoba_es,
 piran ljubljana, rio paraty, paraty ouropreto, riga sigulda, zadar split, salento medellin, athens nafplio, bangkok khaoyai,
 milan como, lugano engadin, zermatt chamonix'''
+# Preset corridors that tools/road_lines.py could not trace along the roads they name; without a road the app only has a guess.
+PAIRS += ''', hb mv, jt lv, dv rrc, dv lv, seq dv, patagonia_cl elcalafate'''
 PAIRS = [tuple(p.split()) for p in PAIRS.replace('\n', ' ').split(',')]
 # The South African park service asks drivers to keep off these two (UK Foreign Office, December 2026).
 AVOID = {('addo', 'gardenroute'): 'R335', ('kruger', 'drakensberg'): 'R538', ('kruger', 'eswatini'): 'R538'}
-WIDE = {('siemreap', 'phnompenh'): 1.1}  # degrees to either side, where the road swings far out
+WIDE = {('siemreap', 'phnompenh'): 1.1, ('seq', 'dv'): 1.4, ('patagonia_cl', 'elcalafate'): 1.3, ('dv', 'lv'): 0.7, ('dv', 'rrc'): 0.7}  # degrees to either side, where the road swings far out
 SPEED = {'motorway': 112, 'trunk': 92, 'primary': 80, 'secondary': 68, 'tertiary': 52}  # km/h
 SLOW = {'chitwan': 0.55, 'siemreap': 0.8}  # road works and poor surfaces, set against published driving times
 WINDING, CROSSING = 560, 3  # degrees of turning in a km that double the time; seconds for each junction with another main road
 MILE = 1.609344
+VIA = {('seq', 'dv'): (-117.95, 36.07)}  # the corridor goes by US-395 and CA-190, not by Trona, which is a little shorter
 
 
 def area(pair):
@@ -134,11 +137,14 @@ def trace(pair):
     for i in pair:
         gap = np.hypot((at[main, 0] - STOPS[i]['lon']) * np.cos(np.radians(STOPS[i]['lat'])), at[main, 1] - STOPS[i]['lat']) * 69.1
         doors.append(int(main[gap.argmin()])); spur.append(gap.min() * 1.24)
-    before = dijkstra(graph, directed=False, indices=doors[0], return_predecessors=True)[1]
-    path = [doors[1]]
-    while path[-1] != doors[0]:
-        path.append(int(before[path[-1]]))
-    path.reverse()
+    if pair in VIA:
+        doors.insert(1, int(main[np.hypot(*(at[main] - VIA[pair]).T).argmin()]))
+    path = doors[:1]
+    for u, v in zip(doors, doors[1:]):
+        before, way = dijkstra(graph, directed=False, indices=u, return_predecessors=True)[1], [v]
+        while way[-1] != u:
+            way.append(int(before[way[-1]]))
+        path += way[-2::-1]
     points = [[[STOPS[pair[0]]['lon'], STOPS[pair[0]]['lat']]]]
     used = [edge[min(u, v), max(u, v)] for u, v in zip(path, path[1:])]
     for u, k in zip(path, used):

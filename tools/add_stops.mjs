@@ -56,6 +56,20 @@ export function addStops(data, more) {
 
 // Universities are stops too, so that a trip can go there, but they are listed only for those who ask for them.
 // Splits the largest countries into regions, for the lists of places only: `state` stays as it was.
+// Pins of the original cards that were in the wrong place, moved by data/card_checks.json; the catalogue itself keeps them.
+// The corridors that start or end there follow.
+export function movePins(data, checks) {
+  const moved = Object.entries(checks.stops).filter(([, c]) => c.fix && 'lat' in c.fix);
+  for (const [id, { fix }] of moved) {
+    Object.assign(data.POIS[id], { lat: fix.lat, lon: fix.lon });
+    for (const [key, c] of Object.entries(data.HWY_CORRIDORS)) {
+      const end = key.split('|').indexOf(id);
+      if (end >= 0) c.pts = c.pts.with(end ? -1 : 0, [fix.lat, fix.lon]);
+    }
+  }
+  return data;
+}
+
 export function addAreas(data, lines) {
   const all = Object.values(data.POIS), names = {};
   for (const [code, ...rest] of lines) {
@@ -148,6 +162,7 @@ export function addRoads(data, east, gaps) {
   data.ROAD_LINES.gaps = roads.length;
   roads.push(...gaps.roads);
   Object.assign(corridors, east.corridors);
+  for (const [a, b] of gaps.roads.map(r => r.split(' ', 2))) { delete corridors[`${a}|${b}`]; delete corridors[`${b}|${a}`]; } // it knows better
   data.ROAD_COUNTRIES.roads += ','.repeat(east.roads.length) + ',' + gaps.lands; // the rows of the first name their country themselves
   return data;
 }

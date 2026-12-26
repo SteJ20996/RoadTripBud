@@ -12,6 +12,8 @@ R = __file__.rsplit('/tools/', 1)[0] + '/'
 stops = {k: v for k, v in json.load(open(R + 'data/sjrt01_full_geo_data.json'))['POIS'].items()}
 for f in ('east_parks', 'world_stops', 'more_stops', 'asia_stops'):
     stops.update(json.load(open(R + f'data/{f}.json'))['stops'])
+for k, c in json.load(open(R + 'data/card_checks.json'))['stops'].items():  # pins that were moved
+    stops[k].update({x: c['fix'][x] for x in ('lat', 'lon') if x in c.get('fix', {})})
 stops.update(json.load(open(R + 'data/universities.json'))['list'])  # campuses have cards too
 for k, v in json.load(open(R + 'data/cruise.json'))['ports'].items():  # and cruise ports, at their first terminal
     stops[f'port_{k}'] = v['terminals'][0]
@@ -23,7 +25,8 @@ for item in shapefile.Reader(f'{sys.argv[2]}/admin1/ne_10m_admin_1_states_provin
     wide = r['geonunit'] if r['adm0_a3'] == 'GBR' else r['region'] if r['adm0_a3'] in ('ESP', 'FRA', 'ITA') else ''
     info.append((r['iso_3166_2'], r['name_en'] or r['name'], (wide or '').strip()))
 tree = shapely.STRtree(shapes)
-BY_HAND = {'matsu': 'TW-LIE|Lienchiang|',  # islands the shapes leave out
+BY_HAND = {'buffalo': 'US-NY|New York|',  # Niagara Falls, where the shapes draw the border on the wrong side of Prospect Point
+           'matsu': 'TW-LIE|Lienchiang|',  # islands the shapes leave out
            'saihanba': 'CN-HE|Hebei|', 'xuexiang': 'CN-HL|Heilongjiang|', 'laoniuwan': 'CN-SX|Shanxi|'}  # on a border the shapes draw a little off
 out, loose = [], []
 for sid, s in stops.items():

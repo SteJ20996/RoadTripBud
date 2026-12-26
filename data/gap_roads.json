@@ -30,7 +30,13 @@
 "TH",
 "IT",
 "CH2.5 IT46.3 CH23.2",
-"CH79.8 FR9.7"
+"CH79.8 FR9.7",
+"US",
+"US",
+"US",
+"US",
+"US",
+"CL37.4 AR126.7"
 ],
 "roads": [
 "eswatini drakensberg 288.0 386 - - bpdOab`RaJcDg@yByImJz@cA~K?lCsAhNlPrOrIbGNlRpFDvQgBjJpBhBJjDdChAHaBhEmAhH`EfBfDtEf@~AhDpGcBzBz@hEpEY`DlFbEvFLnJtC~BbItEdEtExIlFj@xIhL|BbGFfDzBbD`IvAxTsLpI~CpBrDm@dNvAlCTnEhFxHInEnVrIfKlMhCvJrCrCtF^xT|FzAbBb\\eH~WkAbLaDzIiFvLkCn]oP|GkFzWyJtKb@jPdDjGc@tCqBzFjBbErFlPbCtW`]|InAt@vBvDcApAxF|I`LtOff@pKlGbUmAtYaFnTnG~J]~h@_IvZzCbGwMd@wDfMeE~MnZpJdFvKfR`LjLbMpd@pQz]jYj_AxLbW`HdHjMhIn`@|MnSz[vVzJ~F|IN~MvChEy@lZ~A^tFdKbDbCfH~OpIzBtNjAjFjCfLrIrG~MjGzHnPrCdC~HhLzMhAlG~G`LfP|M}BhOvGnDnLlLpGnLvo@jg@pGdJtC`@dBlCtHnEm@lJ|AxCnJ|Hz@tRc@`]wAbJ`@hQ`ZiCxVkKlHj@jS{G`KE|MsLli@ySh`@}XzRyRfWoJfNKvIyIdT{GdHnR|@`IzIdGxFbObJvFnAtCzK|IZtAcCpC`@b@pJjCbD{@hAiC~FBFbAlAZQfMwApBrAxFjD`FdIgBUhAz@n@\\i@xCpDSpE_GjPDvC~Kt@dHfLx]tU",
@@ -61,6 +67,12 @@
 "bangkok khaoyai 106.5 147 - - utkGs|i|@OcKmHeEfIeLfA}IY}OoBPeGkEyGo@}h@qScSsDcEkHo@sMw@_DDf@qKkE_R{CmVKiKlC_Ma`@ud@ukBoMk_@uCiF{N`Fad@er@mIao@jDmPnHgLyDeMbIwDdPkVN_Bk@RsGkQuEqQwF}FsBmP{I_JPqFvBa@w@eDaFlBeKnJgF{B_DrBuCaC@yAyHe@eB`DoCZeAtCsCj@uFhJu@SDbAeBRu@dD{FjA}FqCeCh@mH}AqAoDaKeFqFEsArAaFkA",
 "milan como 47.6 72 - - c~vZwnrD`AcCYe_@uGkBeH^yJcEoJv@aBqA{EtAqEaDuBbGFfECZ?FADADAH?HFDkNuEuFfDkAbEkDrDc\\m@aQfEuIwH_GpAsDyHkBgBwC_@aHaIkFyKwG{@q[_Uy@mN}QiIwC^{DnCoFjSyNxQmHrDuNhD}DvEmE@k@nBaCo@gDp@",
 "lugano engadin 76.9 133 - - msa[q`nDrDuFIqD{B{MsJuRr@c^wFqMV}BwCuTZaKxKi[j@aCu@wAd@DNYiAe@Pw@ECyGWaBiHoHcDcCeEuEiDiBb@qFiAeDdCkGN{B_DeAHqJaG_DyFm@eP}FiHoBuFDwE_Ay@a@sEj@y]wJ_IcEeAy@qCsBGyA|FcG?sJpLkFvAmHjMkLrFeCS{I{F{AXiBmFTaJ}@yGlAoHoBqNq@m]_C}\\qDiOq@uMaFsMqAo@Xs@mI{AcFuCgBuG^kDr@T[yA}DKgG}R_BJgB{CkI}ZcGkJqCSuCyCoDwNyAwA_CPyA}@",
-"zermatt chamonix 92.9 148 - - iza[ejvCuZuO{J}AaJEoDqCsB`@kGwBgLd@sGcEmCBsOoKeFkIiA{HqDmB}AcDVs@WgAWxAcDaDqSyA{RjLqBvQn@fZo@`N~@tJaBxSrA|T}Ata@jF~KzFl[IlJxKtm@pIhRhEbX~GfNbE`Zf@dRxAbJ`[vl@zFnYdUzc@`FbAzEtJpAxKsHyDtM|RbFjCsB@tDpBcCk@o@BUT~DdBxC|HhG`@gFb@gDvC_CpFjAtC|B|AnFlKjG`D~FjI~CDdB}A`ENtAkAlCB]m@~Cx@|JbH~AbDrBT`FdHnCY|D|HMzA`@U"
+"zermatt chamonix 92.9 148 - - iza[ejvCuZuO{J}AaJEoDqCsB`@kGwBgLd@sGcEmCBsOoKeFkIiA{HqDmB}AcDVs@WgAWxAcDaDqSyA{RjLqBvQn@fZo@`N~@tJaBxSrA|T}Ata@jF~KzFl[IlJxKtm@pIhRhEbX~GfNbE`Zf@dRxAbJ`[vl@zFnYdUzc@`FbAzEtJpAxKsHyDtM|RbFjCsB@tDpBcCk@o@BUT~DdBxC|HhG`@gFb@gDvC_CpFjAtC|B|AnFlKjG`D~FjI~CDdB}A`ENtAkAlCB]m@~Cx@|JbH~AbDrBT`FdHnCY|D|HMzA`@U",
+"hb mv 132.2 176 - - mhoU~|`cAt@{DwJ}EpA_J_BwGH{I{AeKjD{]xFuOrTaIpIaKrLoAtRoKlXa@x^kQlF\\nIsH`FaLxKgKpXub@|A}N}CqFoKgJqD}IVia@sBe]jAsXhJyHtCqUdDmI}AgWdDs[bIgM_AsGf@yFwF{EkE_MS}ImDiJGoFyDuHe@uQeKgG_OqAgGaFuJaNvByBpAF~CiF~BQnAqCvCa@pDkChHc@`E_DhBVxB{AfE[rBcBbDZ~DpD~BP{DiL_DuCqQCsBs@yOiSyKeK}HsOgIkRqG}eAiIxDwBqFyKsJ_i@hDmHtFuCbJyCxB}B?yn@_^g_@kWmLkDpLke@",
+"jt lv 186.9 257 - - eqxSziyeAwc@@O}`AcQ@BouBwOmJ{MiAuRpAqEkB}Y_FsNcGeSmAqPzA_]dNeGdLy~@fBgBxE_AgDg@aaA{NbAqb@dQas@jAsEaHoYqWoEoG_HHaBgAuOpI{_@tNsa@{AeH{AcYtGuFKiHsMuo@_s@a^kN}RmKmOhAgEbB}CcAwC_EsTAgKsA_L}Z{a@wVqKmKgLwD_A}A_DbC_VdB}Er`@y@pA}AM{tAyc@aj@mFoe@uLyo@ub@wh@gn@_a@oV_h@iA_kA?oMuJsIyAmAoFh@cCdAZ",
+"dv rrc 112.4 149 - - ocgUvpifArEgBv@yC_AcBReBbDyC`CiIrLcJtF{PlG}H~@oG`KqJz@gHuGuJvAwO`KqM`Gk[pSsm@nAwK_@wt@p@Ou\\y|@tA{OlJyNdKqf@hLcRUyHdG}JZaGnDkJDu}@pFd@|U{F~OgRbJs\\`M{MfxAorCs@eh@}GsTo@gLz@uL~EmK~CwA|CyNkAeF{DgFcJoTqCiCg@mPcBAyD|FEbJaDzLmChFaHlGoTf@_JoNkB`A",
+"dv lv 123.5 158 - - ocgUvpifArEgBv@yC_AcBReBbDyC`CiIrLcJtF{PlG}H~@oG`KqJz@gHuGuJvAwO`KqM`Gk[pSsm@nAwK_@wt@p@Ou\\y|@tA{OlJyNdKqf@hLcRUyHdG}JZaGnDkJDu}@pFd@|U{F~OgRbJs\\`M{MlxAosCy@eg@}GsTo@gLz@uL~EmK~CwA|CqNqAwFyTca@m@cZbHy`@@iXwBsTwIiYuv@AuLmJsIyAmAoFh@cCdAZ",
+"seq dv 345.2 475 - - }ciU~wngAjA`AvCi@QjD_@Z@{AaA~DvC[d@_AtCj@aAaCTc@`AnB|A]mAFa@eAhDiDe@nCdDiCdCDz@jIdAjAc@zEtA?z@pBrCpA`A|DjCrAd@nE`Ex@rCzJtBXC|CrCxBxAvKzBhCxNhHvDnE`AtJbBfC|IyAw@pFiD`Gv@xIiEb@tArL~BfDjKdBzKhH~GbNxGbFB|b@bgAXTePbQwJnVuJdKuHbP}Hxw@@zOnGnmCMxRpFbKg@pg@vLd]fBjSm@v[sEvl@s@fQsP|LkU_@wIoFgSg@mq@yKq`@wFsGyJ_RkEaAWiI}C_FgCXcBiBj@kH~As@Y}Dz@}BqBuAqFb@}@aGgKwDsGsNgB}RoAOm@mDaC{BmGaAZgNyFqBJgG}FmFl@wE}AcJwGuGkAuG_DqEiNmJcGiHwAMgB{DYqInDaAg@cDhB]hGeSkKaTeByT}BiFgAmWgI{KmGeSp@oBQwIuIsIuHoBv@eLiAaFiAwCwHyHe@yBdAeJbDmEfGSzE_DjCElOiMpHiCaAeAhI{OpAeGjYkh@`BmOcYmLmV{GemBfDyWdMkOvD_Hc@yJdBkF`D{QdGceAzVy`@lCqb@r@kDhBqAk@}\\lMEoAyNcMsEcHoCcLkJ_O{t@wy@bJoFtTaExPqRrGmMbCc\\tFwIBiCqB{F_V{QkLkWpEqE|Cm@v@_DzBkAFcJv@_EjBuA{AXA}AuDYKkBfEc@`DqH]wBkAe@QqFrA_FlCy@}AoD~@aH}CaaAqAqGr@oJfAsBwAiAEcCmFmFaZ{DsFmBiGyF{BqEqFqC_J{Cah@sIcUaLoY{_@jAqJe@{HnAaIcW}e@vHkPzO_TdEoQhRw\\rHuDdQmAbN}FfBv@dL{A",
+"patagonia_cl elcalafate 165.8 244 - - fub^d{lk@sAwEQwHjCyEVcEmD}OIaLeCeBa@cJlDeFnCkSjK}YrJmEvSuNfE}HrHjCfHbHtA@bNuPhq@ak@~ByEjDeAvFkG~CkIpBqTlGmHt@aKAgTsE{Qq@_RxEgOWoGx@qDvFqIdCLjCyBJeCqe@sk@sCf@mClFqCs@mPe{@aNeg@eJwNaD_YmGaTuQiMqLmNW{CcGmB}I_JuFoCkQ_]_\\aZoBiJkEyCmFiWeQ}[PsQwBaJaKmTyAa@c@aDaJdDgDcEiNq@eUue@{CjAyG`JiXo@eDkLif@yWcFEyApEkOvQuOzF_IvF_QdCuDzBiEMgQxD}NpOiEhKeHz@oDbCyP}CsOGwEnDg@nCpC~RaBbNpBjCsBlJZlFmGjTkIlAcChCcHj\\fB~aA~Gp`@~B|z@gDja@_@d]pG~h@gD`TpHrYPbKjFdF_CxL"
 ]
 }

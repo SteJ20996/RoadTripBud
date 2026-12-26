@@ -235,7 +235,9 @@ function createCore(DATA) {
     if (sea === 'flight') return { sea, miles: Math.round(straight), hours: straight / FLIGHT_MPH + FLIGHT_OVERHEAD_H };
     if (sea === 'ferry') return { sea, miles: Math.round(straight), hours: straight / FERRY_MPH + FERRY_OVERHEAD_H };
     const road = roadBetween(aId, bId);
-    const miles = road ? road.miles : straight * ROAD_FACTOR;
+    // Without a road, a guess; a preset corridor has at least the length of the line it draws.
+    const line = !road && corridor(aId, bId)?.pts.map(([lat, lon]) => ({ lat, lon }));
+    const miles = road ? road.miles : Math.max(straight * ROAD_FACTOR, line ? line.slice(1).reduce((s, p, i) => s + straightMiles(line[i], p), 0) : 0);
     return { sea: null, miles: Math.round(miles), hours: road ? road.hours : miles / ROAD_MPH };
   }
 
@@ -414,12 +416,12 @@ function createCore(DATA) {
         return known ? lands : lands.reverse();
       });
     }
-    if (corridor(aId, bId)) return null; // a corridor that could not be traced keeps its own line
     const a = POIS[aId], b = POIS[bId];
     joinRoad(aId);
     joinRoad(bId);
     // A road traced between these very stops is the way, though Natural Earth's minutes may promise a quicker one further round.
     const whole = network.get(aId)?.find(e => e.whole && e.to === bId), edges = whole ? [whole] : [];
+    if (!whole && corridor(aId, bId)) return null; // a corridor that could not be traced keeps its own line
     if (!whole) {
       const best = ways(aId, [countryOf(a), countryOf(b)], bId);
       if (!best.has(bId)) return null;

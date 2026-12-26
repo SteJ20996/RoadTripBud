@@ -259,9 +259,11 @@
   },
   "zion": {
    "fix": {
+    "lat": 37.20019,
+    "lon": -112.987139,
     "cutoff": "末班出谷接駁車（2026）：春秋 19:15、夏 20:15、11 月 18:15、12/26-1/2 17:45，其餘停駛；Angels Landing 鐵鏈段須許可"
    },
-   "why": "cutoff: 19:15-20:15 all year -> changes by season, down to 17:45 over the holidays, and no shuttle from 3 Jan until spring; NPS 2026 shuttle schedule.",
+   "why": "lat, lon: the high plateau (3.8 miles from a public road) -> Zion Canyon Visitor Center, at the coordinates the park gives. cutoff: 19:15-20:15 all year -> changes by season, down to 17:45 over the holidays, and no shuttle from 3 Jan until spring; NPS 2026 shuttle schedule.",
    "sources": [
     {
      "title": "NPS Zion - 2026 shuttle schedule",
@@ -270,6 +272,10 @@
     {
      "title": "NPS Zion - Canyon shuttle",
      "url": "https://www.nps.gov/zion/planyourvisit/zion-canyon-shuttle-system.htm"
+    },
+    {
+     "title": "NPS: Zion directions",
+     "url": "https://www.nps.gov/zion/planyourvisit/directions.htm"
     }
    ]
   },
@@ -287,11 +293,13 @@
   },
   "arches": {
    "fix": {
+    "lat": 38.61647,
+    "lon": -109.61999,
     "hours": "園區全年 24h；遊客中心 08:30-16:30，2027/3/1 起 08:00-16:00、4/5 起 08:00-17:00，夏季未公布",
     "cutoff": "車位爆滿時暫停入園 3-5 小時（尖峰 08:00-15:00）",
     "reserve": "2026 免預約、2027 未公布；Fiery Furnace 須約"
    },
-   "why": "hours: 07:30-18:00 / 09:00-16:00 -> 2026-27 winter and spring visitor-centre hours; cutoff: 09:30-14:30 -> 08:00-15:00 as on the card's own access note; reserve: 2027 not announced. NPS traffic page, 18 Feb 2026 release and park data file.",
+   "why": "lat, lon: the desert between the arches (1.1 miles from a public road) -> the visitor centre at the only entrance (position: Overture Maps). hours: 07:30-18:00 / 09:00-16:00 -> 2026-27 winter and spring visitor-centre hours; cutoff: 09:30-14:30 -> 08:00-15:00 as on the card's own access note; reserve: 2027 not announced. NPS traffic page, 18 Feb 2026 release and park data file.",
    "sources": [
     {
      "title": "NPS Arches - Traffic and travel tips",
@@ -308,6 +316,11 @@
    ]
   },
   "canyonlands": {
+   "fix": {
+    "lat": 38.45981,
+    "lon": -109.82098
+   },
+   "why": "lat, lon: the cliffs above the White Rim (1.3 miles from a public road) -> the Island in the Sky Visitor Center (position: data/parks.json).",
    "sources": [
     {
      "title": "NPS Canyonlands - Winter",
@@ -321,13 +334,19 @@
   },
   "capitolreef": {
    "fix": {
+    "lat": 38.29145,
+    "lon": -111.26203,
     "hours": "園區全年 24h；遊客中心 09:00-16:30，2027/3/7 起 08:30-17:00"
    },
-   "why": "hours: 08:00-16:30 (summer to 18:00) -> 09:00-16:30 until 6 Mar 2027, 08:30-17:00 from 7 Mar; NPS conditions page and the card's own access note.",
+   "why": "lat, lon: the back country (4.3 miles from a public road) -> the visitor centre at Fruita (position: data/parks.json). hours: 08:00-16:30 (summer to 18:00) -> 09:00-16:30 until 6 Mar 2027, 08:30-17:00 from 7 Mar; NPS conditions page and the card's own access note.",
    "sources": [
     {
      "title": "NPS Capitol Reef - Current conditions",
      "url": "https://www.nps.gov/care/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "NPS: Capitol Reef hours",
+     "url": "https://www.nps.gov/care/planyourvisit/hours.htm"
     }
    ]
   },
@@ -345,11 +364,13 @@
   },
   "ac": {
    "fix": {
+    "lat": 36.90223,
+    "lon": -111.4109,
     "hours": "全年每日分時段發團，各業者時刻不同；公園夏季 08:00–17:00（感恩節與次日、聖誕、元旦休）",
     "resUrl": "https://navajonationparks.org/guided-tour-operators/antelope-canyon-tour-operators/",
     "fact": "肉眼偏暗土紅，手機開暖色白平衡才顯橘紫絲綢感；光柱多在約 4–9 月的中午前後出現。"
    },
-   "why": "resUrl: old page is a 404 -> the live official operator list. hours: \"08:00-16:00, last winter tour 15:00\" not on any official page -> park hours and holidays from the Lake Powell tribal park page. fact: light beams \"summer noon only\" -> guides give about late March/April to September/early October at midday.",
+   "why": "lat, lon: the desert south of the canyon (1.8 miles from a public road) -> Lower Antelope Canyon, where its tours start (position: Overture Maps). resUrl: old page is a 404 -> the live official operator list. hours: \"08:00-16:00, last winter tour 15:00\" not on any official page -> park hours and holidays from the Lake Powell tribal park page. fact: light beams \"summer noon only\" -> guides give about late March/April to September/early October at midday.",
    "sources": [
     {
      "title": "Navajo Nation Parks: Antelope Canyon tour operators",
@@ -367,12 +388,14 @@
   },
   "mv": {
    "fix": {
+    "lat": 36.98245,
+    "lon": -110.11195,
     "summary": "納瓦霍部落公園西部史詩巨岩（每人每日 US$10、每車另收 US$15，不適用國家公園年卡）。",
     "hours": "環線土路：3/8-4/30 07:00-20:00；5-9 月 07:00-19:00；10 月中起 08:00-17:00（感恩節、聖誕、元旦閉園）",
     "cutoff": "環線最後入場：10/17 起 14:30、3/8-4/30 與 10 月上旬 15:30、5-9 月 16:30。露營車、廂型露營車、機車與大型 SUV 禁入環線",
     "reserve": "先到先入。官網有一行寫環線只開放導覽團，較新的頁面與 2026 年報導仍准自駕，出發前先致電"
    },
-   "why": "summary: $8 per person -> $10 per person and day plus $15 per vehicle. cutoff: spring and early October limits and the ban on RVs, camper vans, motorcycles and large SUVs were missing. reserve: one line on the park page (in a paragraph that still asks for masks) says guided tours only; the operators page and a July 2026 report still price the loop for private cars",
+   "why": "lat, lon: the desert north of the park (1.1 miles from a public road) -> the visitor centre of the tribal park (position: Overture Maps). summary: $8 per person -> $10 per person and day plus $15 per vehicle. cutoff: spring and early October limits and the ban on RVs, camper vans, motorcycles and large SUVs were missing. reserve: one line on the park page (in a paragraph that still asks for masks) says guided tours only; the operators page and a July 2026 report still price the loop for private cars",
    "open": "whether private cars may drive the loop",
    "sources": [
     {
@@ -386,6 +409,10 @@
     {
      "title": "Travelers Today: Monument Valley 2026, higher fees and flash flood risks",
      "url": "https://www.travelerstoday.com/articles/60428/20260717/monument-valley-2026-higher-fees-flash-flood-risks-what-book-first.htm"
+    },
+    {
+     "title": "Navajo Nation Parks: Monument Valley",
+     "url": "https://navajonationparks.org/navajo-tribal-parks/monument-valley/"
     }
    ]
   },
@@ -473,9 +500,11 @@
   },
   "greatbasin": {
    "fix": {
+    "lat": 39.00574,
+    "lon": -114.21975,
     "hours": "園區 24 小時；雷曼溶洞導覽冬季每天 09:30 起（感恩節、聖誕、元旦休）；高山景觀公路通常 5 月底至 10 月底通車，看天氣"
    },
-   "why": "hours: visitor center 08:00-17:00 not on a current page, replaced by the winter 2026 tour start; road season from the NPS conditions page of 3 December 2026",
+   "why": "lat, lon: the slopes of Wheeler Peak (1.8 miles from a public road) -> Lehman Caves Visitor Center (position: Overture Maps). hours: visitor center 08:00-17:00 not on a current page, replaced by the winter 2026 tour start; road season from the NPS conditions page of 3 December 2026",
    "sources": [
     {
      "title": "Lehman Caves tours (2026/12/17)",
@@ -484,10 +513,19 @@
     {
      "title": "Great Basin conditions (2026/12/3)",
      "url": "https://www.nps.gov/grba/planyourvisit/conditions.htm"
+    },
+    {
+     "title": "NPS: Great Basin directions",
+     "url": "https://www.nps.gov/grba/planyourvisit/directions.htm"
     }
    ]
   },
   "bonn": {
+   "fix": {
+    "lat": 40.76257,
+    "lon": -113.8959
+   },
+   "why": "lat, lon: the salt (1.5 miles from a public road) -> the parking area at the end of the paved road from I-80 exit 4 (position: Overture Maps).",
    "sources": [
     {
      "title": "BLM - Bonneville Salt Flats",
@@ -497,10 +535,12 @@
   },
   "jt": {
    "fix": {
+    "lat": 34.07712,
+    "lon": -116.03658,
     "hours": "園區全年 24h；遊客中心：Joshua Tree 07:30-17:00、Twentynine Palms 08:00-17:00、Cottonwood 08:30-16:00",
     "cutoff": "無大門禁入；春秋週末西門車多，建議一早進園或改走北門"
    },
-   "why": "hours: one time for all visitor centers -> the three centers have different hours. cutoff: \"queue of 1 hour+\" is on no page seen -> softened.",
+   "why": "lat, lon: the desert between the two halves of the park (3.1 miles from a public road) -> the North Entrance Station, the entrance this map recommends (position: data/parks.json). hours: one time for all visitor centers -> the three centers have different hours. cutoff: \"queue of 1 hour+\" is on no page seen -> softened.",
    "sources": [
     {
      "title": "NPS Joshua Tree: visitor centers",
@@ -509,10 +549,19 @@
     {
      "title": "NPS Joshua Tree: hours",
      "url": "https://www.nps.gov/jotr/planyourvisit/hours.htm"
+    },
+    {
+     "title": "NPS: Joshua Tree directions",
+     "url": "https://www.nps.gov/jotr/planyourvisit/directions.htm"
     }
    ]
   },
   "dv": {
+   "fix": {
+    "lat": 36.46161,
+    "lon": -116.86682
+   },
+   "why": "lat, lon: Tucki Mountain (5.8 miles from a public road) -> Furnace Creek Visitor Center (position: Overture Maps).",
    "sources": [
     {
      "title": "NPS Death Valley: hours",
@@ -542,9 +591,11 @@
   },
   "seq": {
    "fix": {
+    "lat": 36.56468,
+    "lon": -118.7728,
     "cutoff": "CA-198 進山段不建議逾 22 呎（6.7 公尺）的車，長車改走 CA-180；冬季備雪鏈"
    },
-   "why": "cutoff: \"RVs over 40 ft banned\" -> NPS advises against vehicles over 24 ft up to Potwisha and over 22 ft to Giant Forest.",
+   "why": "lat, lon: the high country (2.9 miles from a public road) -> the Giant Forest Museum, on the road that is open all year (position: Overture Maps). cutoff: \"RVs over 40 ft banned\" -> NPS advises against vehicles over 24 ft up to Potwisha and over 22 ft to Giant Forest.",
    "sources": [
     {
      "title": "NPS Sequoia & Kings Canyon: directions",
@@ -557,10 +608,19 @@
    ]
   },
   "kings": {
+   "fix": {
+    "lat": 36.74003,
+    "lon": -118.96337
+   },
+   "why": "lat, lon: the high country (6.5 miles from a public road) -> Kings Canyon Visitor Center at Grant Grove, with services all year (position: Overture Maps).",
    "sources": [
     {
      "title": "NPS Sequoia & Kings Canyon: road conditions",
      "url": "https://www.nps.gov/seki/planyourvisit/road-conditions.htm"
+    },
+    {
+     "title": "NPS: Sequoia and Kings Canyon hours",
+     "url": "https://www.nps.gov/seki/planyourvisit/hours.htm"
     }
    ]
   },
@@ -600,9 +660,11 @@
   },
   "redwood": {
    "fix": {
+    "lat": 41.28687,
+    "lon": -124.09093,
     "hours": "主幹道 24h；遊客中心春夏 09:00-17:00，11 月至 3 月初多為 10:00-16:00，部分平日休"
    },
-   "why": "hours: 09:00-17:00 all year -> winter hours are 10:00-16:00 at most centers and some close on weekdays.",
+   "why": "lat, lon: the back country by Redwood Creek (1.9 miles from a public road) -> the Kuchel Visitor Center on US-101, the entrance this map recommends (position: data/parks.json). hours: 09:00-17:00 all year -> winter hours are 10:00-16:00 at most centers and some close on weekdays.",
    "sources": [
     {
      "title": "NPS Redwood: visitor centers",
@@ -611,6 +673,10 @@
     {
      "title": "NPS Redwood: Fern Canyon permits",
      "url": "https://www.nps.gov/redw/planyourvisit/ferncanyonpermits.htm"
+    },
+    {
+     "title": "NPS: Redwood hours",
+     "url": "https://www.nps.gov/redw/planyourvisit/hours.htm"
     }
    ]
   },
@@ -632,6 +698,11 @@
    ]
   },
   "tahoe": {
+   "fix": {
+    "lat": 38.9577,
+    "lon": -119.94213
+   },
+   "why": "lat, lon: the middle of the lake (4.2 miles from a public road) -> Explore Tahoe Visitor Center in South Lake Tahoe, on US-50 beside the Nevada line (position: Overture Maps).",
    "sources": [
     {
      "title": "Emerald Bay State Park",
@@ -640,6 +711,10 @@
     {
      "title": "Tahoe Conservancy newsletter June 2026",
      "url": "https://tahoe.ca.gov/?p=23886"
+    },
+    {
+     "title": "Travel Nevada: Explore Tahoe Visitor Center",
+     "url": "https://travelnevada.com/shopping-leisure/explore-tahoe-visitor-center/"
     }
    ]
   },
@@ -757,9 +832,11 @@
   },
   "rainier": {
    "fix": {
+    "lat": 46.78584,
+    "lon": -121.73665,
     "reserve": "2026 無需時段預約、2027 未公布（早到避流）"
    },
-   "why": "reserve: added that the 2027 rule is not announced (card's own access note, checked 23 Dec 2026).",
+   "why": "lat, lon: the summit (4.2 miles from a public road) -> the Jackson Visitor Center at Paradise; in winter the road up opens by day only, weather permitting (position: Overture Maps). reserve: added that the 2027 rule is not announced (card's own access note, checked 23 Dec 2026).",
    "sources": [
     {
      "title": "NPS Mount Rainier - Hours",
@@ -878,6 +955,11 @@
    ]
   },
   "grandteton": {
+   "fix": {
+    "lat": 43.65342,
+    "lon": -110.71855
+   },
+   "why": "lat, lon: the lakes, off a road closed from November to April (1.8 miles from a public road) -> the Craig Thomas visitor centre at Moose, reached by a road open all year (position: Overture Maps).",
    "sources": [
     {
      "title": "Jenny Lake Boating - 2026 operating hours",
@@ -886,6 +968,10 @@
     {
      "title": "NPS Grand Teton - Roads",
      "url": "https://www.nps.gov/grte/planyourvisit/roads.htm"
+    },
+    {
+     "title": "NPS: Grand Teton hours",
+     "url": "https://www.nps.gov/grte/planyourvisit/hours.htm"
     }
    ]
   },
@@ -1045,9 +1131,11 @@
   },
   "carlsbad": {
    "fix": {
+    "lat": 32.174212,
+    "lon": -104.445855,
     "hours": "遊客中心每日 09:00–17:00（感恩節、聖誕、元旦休）；入洞 09:30–14:30，步行與電梯都到 14:30，末班電梯 16:45 出洞"
    },
-   "why": "hours: visitor center 08:00 -> 09:00; last elevator down 15:30 -> 14:30 (NPS and Recreation.gov). The US$1 timed entry is confirmed as required",
+   "why": "lat, lon: the desert south of the caverns (2.6 miles from a public road) -> the visitor centre, at the coordinates the park gives. hours: visitor center 08:00 -> 09:00; last elevator down 15:30 -> 14:30 (NPS and Recreation.gov). The US$1 timed entry is confirmed as required",
    "sources": [
     {
      "title": "Carlsbad Caverns hours",
@@ -1056,6 +1144,10 @@
     {
      "title": "Carlsbad Caverns timed entry",
      "url": "https://www.recreation.gov/ticket/facility/234637"
+    },
+    {
+     "title": "NPS: Carlsbad Caverns directions",
+     "url": "https://www.nps.gov/cave/planyourvisit/directions.htm"
     }
    ]
   },
@@ -1113,6 +1205,11 @@
    ]
   },
   "bigbend": {
+   "fix": {
+    "lat": 29.32802,
+    "lon": -103.206
+   },
+   "why": "lat, lon: the Chisos Mountains (2.6 miles from a public road) -> the visitor centre at Panther Junction, where the roads through the park meet (position: Overture Maps).",
    "sources": [
     {
      "title": "NPS Big Bend - Hours",
@@ -1159,9 +1256,11 @@
   },
   "badlands": {
    "fix": {
+    "lat": 43.74912,
+    "lon": -101.94173,
     "hours": "全年 24h 開放；Ben Reifel 遊客中心 09:00-16:00，2027/5/4 起 08:00-17:00"
    },
-   "why": "hours: 08:00-17:00 with summer to 18:00 -> 09:00-16:00 from 27 Sep 2026 to 3 May 2027, 08:00-17:00 from 4 May to 26 Sep; no 18:00 closing any more; NPS hours page and park data file.",
+   "why": "lat, lon: the wilderness by Sage Creek (3.3 miles from a public road) -> the Ben Reifel Visitor Center (position: Overture Maps). hours: 08:00-17:00 with summer to 18:00 -> 09:00-16:00 from 27 Sep 2026 to 3 May 2027, 08:00-17:00 from 4 May to 26 Sep; no 18:00 closing any more; NPS hours page and park data file.",
    "sources": [
     {
      "title": "NPS Badlands - Hours",
@@ -1175,9 +1274,11 @@
   },
   "windcave": {
    "fix": {
+    "lat": 43.5561,
+    "lon": -103.4772,
     "hours": "風洞園區 24h，遊客中心冬季 08:00-16:30；總統山 3/10-9/30 為 05:00-23:00，其餘 06:00-21:00"
    },
-   "why": "hours: Mount Rushmore 05:00-23:00 all year -> only 10 Mar-30 Sep, otherwise 06:00-21:00; cave tours 'about 09:00-16:30' -> winter visitor-centre hours 08:00-16:30, as tour times change by season; NPS pages.",
+   "why": "lat, lon: the prairie (1.7 miles from a public road) -> the visitor centre, at the coordinates the park gives. hours: Mount Rushmore 05:00-23:00 all year -> only 10 Mar-30 Sep, otherwise 06:00-21:00; cave tours 'about 09:00-16:30' -> winter visitor-centre hours 08:00-16:30, as tour times change by season; NPS pages.",
    "sources": [
     {
      "title": "NPS Mount Rushmore - Hours",
@@ -1186,15 +1287,21 @@
     {
      "title": "NPS Wind Cave - Guided tours",
      "url": "https://www.nps.gov/wica/planyourvisit/guidedtours.htm"
+    },
+    {
+     "title": "NPS: Wind Cave directions",
+     "url": "https://www.nps.gov/wica/planyourvisit/directions.htm"
     }
    ]
   },
   "theodoreroosevelt": {
    "fix": {
+    "lat": 46.9165,
+    "lon": -103.5267,
     "hours": "全年 24 小時；Painted Canyon 遊客中心約 5–10 月開放，時間以官網為準",
     "cutoff": "南區景觀環道已於 2025/11 修復，全線重開；冬季積雪結冰時南北區公路會局部封閉，出發前查 NPS 路況"
    },
-   "why": "hours: Painted Canyon season April-November -> generally May-October, clock times not found on a current page. cutoff: the slide-damaged loop road reopened on 25 November 2025",
+   "why": "lat, lon: the back country (1.4 miles from a public road) -> the South Unit entrance in Medora (position: data/parks.json). hours: Painted Canyon season April-November -> generally May-October, clock times not found on a current page. cutoff: the slide-damaged loop road reopened on 25 November 2025",
    "sources": [
     {
      "title": "South Unit Scenic Loop Road reopened",
@@ -1207,6 +1314,10 @@
     {
      "title": "Theodore Roosevelt hours",
      "url": "https://www.nps.gov/thro/planyourvisit/hours.htm"
+    },
+    {
+     "title": "NPS: Theodore Roosevelt directions",
+     "url": "https://www.nps.gov/thro/planyourvisit/directions.htm"
     }
    ]
   },
@@ -1411,10 +1522,19 @@
    ]
   },
   "neworleans": {
+   "fix": {
+    "lat": 29.9575,
+    "lon": -90.06306
+   },
+   "why": "lat, lon: New Orleans East, 11 miles from most of the sights on the card -> Jackson Square in the French Quarter.",
    "sources": [
     {
      "title": "Cafe du Monde: locations",
      "url": "https://shop.cafedumonde.com/locations"
+    },
+    {
+     "title": "Wikipedia: Jackson Square",
+     "url": "https://en.wikipedia.org/wiki/Jackson_Square_(New_Orleans)"
     }
    ]
   },
@@ -1457,10 +1577,12 @@
   },
   "smokies": {
    "fix": {
+    "lat": 35.68566,
+    "lon": -83.53657,
     "summary": "全美造訪人數第一的免費國家公園，橫跨 TN/NC，10 月滿山紅葉與 5 月底至 6 月初同步螢火蟲聞名全球。",
     "reserve": "無需入園預約（須買 $5 停車證；螢火蟲 4 月底抽籤）"
    },
-   "why": "summary/reserve: fireflies 'in June' -> late May to early June, with the lottery already open in the week of 27 Apr 2027; NPS fireflies page.",
+   "why": "lat, lon: the back country (3.2 miles from a public road) -> Sugarlands Visitor Center on US-441 (position: data/parks.json). summary/reserve: fireflies 'in June' -> late May to early June, with the lottery already open in the week of 27 Apr 2027; NPS fireflies page.",
    "sources": [
     {
      "title": "NPS Great Smoky Mountains - Synchronous fireflies",
@@ -1469,16 +1591,22 @@
     {
      "title": "NPS Great Smoky Mountains - Cades Cove",
      "url": "https://www.nps.gov/grsm/planyourvisit/cadescove.htm"
+    },
+    {
+     "title": "NPS: Great Smoky Mountains hours",
+     "url": "https://www.nps.gov/grsm/planyourvisit/hours.htm"
     }
    ]
   },
   "mammothcave": {
    "fix": {
+    "lat": 37.18714,
+    "lon": -86.10127,
     "hours": "地面園區全年 24 小時；洞穴導覽除 12/25 外每天都有；遊客中心時間隨季節調整，出發前查官網",
     "cutoff": "洞穴導覽常售罄，先在 Recreation.gov 訂票才保證有位；提早約 30 分鐘到，準時出發，遲到不退費",
     "reserve": "洞穴導覽強烈建議預約"
    },
-   "why": "hours: closed only on 25 December, not on Thanksgiving; visitor center 08:30-16:30/17:30 not on any current page. cutoff and reserve: booking is strongly recommended, not mandatory",
+   "why": "lat, lon: the woods west of the cave (1.2 miles from a public road) -> the visitor centre, where the cave tours start (position: Overture Maps). hours: closed only on 25 December, not on Thanksgiving; visitor center 08:30-16:30/17:30 not on any current page. cutoff and reserve: booking is strongly recommended, not mandatory",
    "sources": [
     {
      "title": "Mammoth Cave tours, Recreation.gov",
@@ -1487,6 +1615,10 @@
     {
      "title": "Visiting in winter",
      "url": "https://www.nps.gov/maca/planyourvisit/visiting-in-winter.htm"
+    },
+    {
+     "title": "NPS: Mammoth Cave directions",
+     "url": "https://www.nps.gov/maca/planyourvisit/directions.htm"
     }
    ]
   },
@@ -1552,6 +1684,11 @@
    ]
   },
   "congaree": {
+   "fix": {
+    "lat": 33.82969,
+    "lon": -80.82366
+   },
+   "why": "lat, lon: the swamp (1.1 miles from a public road) -> the Harry Hampton Visitor Center, where the boardwalk starts (position: Overture Maps).",
    "sources": [
     {
      "title": "NPS Congaree - Superintendent's compendium (hours)",
@@ -1560,6 +1697,10 @@
     {
      "title": "NPS Congaree - Synchronous fireflies",
      "url": "https://www.nps.gov/cong/fireflies.htm"
+    },
+    {
+     "title": "NPS: Congaree directions",
+     "url": "https://www.nps.gov/cong/planyourvisit/directions.htm"
     }
    ]
   },
@@ -1586,13 +1727,19 @@
   },
   "savannah": {
    "fix": {
+    "lat": 32.0761,
+    "lon": -81.0992,
     "hours": "歷史廣場全天；Forsyth 公園 07:00–23:00 或全天（來源不一，以現場為準）；河濱街 River Street 約 10:00–22:00"
    },
-   "why": "hours: Forsyth Park 24h conflicts with the state tourism page (07:00-23:00); both stated.",
+   "why": "lat, lon: the airport, 7 miles from the historic squares -> the Savannah Visitor Information Center, at the edge of the historic district (position: Overture Maps). hours: Forsyth Park 24h conflicts with the state tourism page (07:00-23:00); both stated.",
    "sources": [
     {
      "title": "Explore Georgia: Forsyth Park",
      "url": "https://exploregeorgia.org/savannah/outdoors-nature/parks/forsyth-park"
+    },
+    {
+     "title": "City of Savannah: Visitor Center",
+     "url": "https://www.savannahga.gov/facilities/facility/details/Savannah-Visitor-Center-158"
     }
    ]
   },
@@ -1630,9 +1777,11 @@
   },
   "everglades": {
    "fix": {
+    "lat": 25.39526,
+    "lon": -80.5831,
     "hours": "主入口全年 24 小時；Shark Valley 車輛入口 08:30–18:00；Coe 遊客中心 11–3 月 08:00–17:00、4–10 月 09:00–17:00"
    },
-   "why": "hours: Coe visitor center 08:00-17:00 all year -> 09:00 in the wet season; Shark Valley gate 08:30-18:00 added (NPS)",
+   "why": "lat, lon: the marsh (5.7 miles from a public road) -> the Ernest F. Coe Visitor Center at the Homestead entrance (position: data/parks.json). hours: Coe visitor center 08:00-17:00 all year -> 09:00 in the wet season; Shark Valley gate 08:30-18:00 added (NPS)",
    "sources": [
     {
      "title": "Everglades hours",
@@ -1786,9 +1935,11 @@
   },
   "buffalo": {
    "fix": {
+    "lat": 43.08637,
+    "lon": -79.06649,
     "hours": "尼亞加拉州立公園 24h；霧中少女號 2026 年航季 4/24–11/8，09:00 起、依月份至 16:00–20:00；風之洞全年開放"
    },
-   "why": "hours: boat 09:00-18:00/20:00 -> 2026 season 24 Apr-8 Nov, from 09:00, closing 16:00 (Nov) to 20:00 (midsummer); Cave of the Winds open all year; operators' schedule pages.",
+   "why": "lat, lon: downtown Buffalo, 17 miles from the falls the card is about -> the welcome centre at Prospect Point, Niagara Falls State Park (position: Overture Maps). hours: boat 09:00-18:00/20:00 -> 2026 season 24 Apr-8 Nov, from 09:00, closing 16:00 (Nov) to 20:00 (midsummer); Cave of the Winds open all year; operators' schedule pages.",
    "sources": [
     {
      "title": "Maid of the Mist - Schedule & Pricing",
@@ -1797,6 +1948,10 @@
     {
      "title": "Niagara Falls State Park - Cave of the Winds",
      "url": "https://www.niagarafallsstatepark.com/attractions/cave-of-the-winds/"
+    },
+    {
+     "title": "Niagara Falls State Park: Welcome Center",
+     "url": "https://www.niagarafallsstatepark.com/attractions/welcome-center/"
     }
    ]
   },
@@ -1872,9 +2027,11 @@
   },
   "concord": {
    "fix": {
+    "lat": 44.04264,
+    "lon": -71.12504,
     "hours": "Kancamagus Hwy 全年 24h；華盛頓山公路 2027/5/22–10/31 開放自駕，09:00 起，依月份 16:00–18:00 關"
    },
-   "why": "hours: Auto Road May-October 07:30-18:00 -> 22 May to 31 October 2027, from 09:00, closing 16:00 to 18:00 by month (operator)",
+   "why": "lat, lon: the city of Concord, 56 miles from the mountains the card is about -> the visitors bureau in North Conway, between the outlets, the east end of the Kancamagus Highway and Mount Washington (position: Overture Maps). hours: Auto Road May-October 07:30-18:00 -> 22 May to 31 October 2027, from 09:00, closing 16:00 to 18:00 by month (operator)",
    "sources": [
     {
      "title": "Mt. Washington Auto Road hours",
@@ -1883,10 +2040,19 @@
     {
      "title": "White Mountain National Forest passes",
      "url": "https://www.fs.usda.gov/r09/whitemountain/passes"
+    },
+    {
+     "title": "Visit Mt. Washington Valley (chamber of commerce and visitors bureau), 2473 White Mountain Highway, North Conway",
+     "url": "https://www.visitmwv.com/"
     }
    ]
   },
   "acadia": {
+   "fix": {
+    "lat": 44.409286,
+    "lon": -68.247501
+   },
+   "why": "lat, lon: the hills by Somes Sound (1.1 miles from a public road) -> Hulls Cove Visitor Center, at the coordinates the park gives.",
    "sources": [
     {
      "title": "Cadillac vehicle reservations",
@@ -1895,6 +2061,10 @@
     {
      "title": "Acadia permits & reservations",
      "url": "https://www.nps.gov/acad/planyourvisit/permits.htm"
+    },
+    {
+     "title": "NPS: Acadia directions",
+     "url": "https://www.nps.gov/acad/planyourvisit/directions.htm"
     }
    ]
   },
@@ -1939,9 +2109,11 @@
   },
   "glacierbay": {
    "fix": {
+    "lat": 58.45472,
+    "lon": -135.88262,
     "hours": "園區全年開放，服務集中在 5 月底至 9 月初；無陸路可達，由朱諾搭機約 30 分鐘或搭渡輪（夏季約每週 2 班）到 Gustavus，或搭郵輪"
    },
-   "why": "hours: 'open May-Sept' -> open all year with services mainly late May to early September, and access through Gustavus, per NPS. Limit of 2 cruise ships a day confirmed.",
+   "why": "lat, lon: the upper bay (no road within 9 miles) -> Bartlett Cove, the park headquarters and the end of the 10-mile road from Gustavus (position: Overture Maps). hours: 'open May-Sept' -> open all year with services mainly late May to early September, and access through Gustavus, per NPS. Limit of 2 cruise ships a day confirmed.",
    "sources": [
     {
      "title": "NPS: Glacier Bay basic information",
@@ -1978,14 +2150,28 @@
    ]
   },
   "haleakala": {
+   "fix": {
+    "lat": 20.71511,
+    "lon": -156.24981
+   },
+   "why": "lat, lon: the crater (5.1 miles from a public road) -> Haleakalā Visitor Center at the summit (position: data/parks.json).",
    "sources": [
     {
      "title": "Haleakalā sunrise reservations",
      "url": "https://www.nps.gov/hale/planyourvisit/sunrise.htm"
+    },
+    {
+     "title": "NPS: Haleakalā hours",
+     "url": "https://www.nps.gov/hale/planyourvisit/hours.htm"
     }
    ]
   },
   "hawaiivolcanoes": {
+   "fix": {
+    "lat": 19.42955,
+    "lon": -155.25721
+   },
+   "why": "lat, lon: the town of Hilo, 22 miles from the park -> Kīlauea Visitor Center, the first right after the park entrance (position: Overture Maps).",
    "sources": [
     {
      "title": "Kīlauea Visitor Center reopens 2026/12/1",
@@ -1998,6 +2184,10 @@
     {
      "title": "Eruption viewing",
      "url": "https://www.nps.gov/havo/planyourvisit/eruption-viewing.htm"
+    },
+    {
+     "title": "NPS: Hawaiʻi Volcanoes hours and Kīlauea Visitor Center",
+     "url": "https://www.nps.gov/havo/planyourvisit/hours.htm"
     }
    ]
   },
@@ -2312,12 +2502,14 @@
   },
   "capebreton": {
    "fix": {
+    "lat": 46.646414,
+    "lon": -60.950784,
     "hours": "公路全年 24h；成人每日 CA$10；Skyline 停車 CA$9.50，網路預約加手續費共 CA$13",
     "cutoff": "Skyline 停車 2027/6/18–10/24 必須預約，2/10 08:00（大西洋時間）開放；陡坡髮夾彎不建議大型拖掛車夜間行駛",
     "reserve": "必須預約（Skyline 停車 6/18–10/24）",
     "fact": "逆時針開走靠海外側、視野最好，順時針走靠山內側較輕鬆；10 月中旬楓葉季懸崖海景配漫山紅黃葉堪稱東岸第一。"
    },
-   "why": "cutoff/reserve: \"recommended\" -> parking reservation is required 18 Jun-24 Oct 2027. hours: total online price added, 2026 walk-up price dropped. fact: directions were swapped: clockwise is the inside lane, counter-clockwise the ocean-side lane.",
+   "why": "lat, lon: the plateau (4.9 miles from a public road) -> the Chéticamp entrance on the Cabot Trail (position: data/parks.json). cutoff/reserve: \"recommended\" -> parking reservation is required 18 Jun-24 Oct 2027. hours: total online price added, 2026 walk-up price dropped. fact: directions were swapped: clockwise is the inside lane, counter-clockwise the ocean-side lane.",
    "sources": [
     {
      "title": "Parks Canada: Skyline Trail",
@@ -2330,6 +2522,10 @@
     {
      "title": "KOA: Cabot Trail direction",
      "url": "https://koa.com/blog/bucket-list-road-trip-the-cabot-trail/"
+    },
+    {
+     "title": "Parks Canada: Cape Breton Highlands hours",
+     "url": "https://parks.canada.ca/pn-np/ns/cbreton/visit/heures-hours"
     }
    ]
   },
@@ -2376,11 +2572,13 @@
   },
   "grosmorne": {
    "fix": {
+    "lat": 49.57221,
+    "lon": -57.87504,
     "hours": "公園全年 24h；成人每日 CA$12.25（11/1–5/15 減為 CA$10）；峽灣遊船約 5 月中至 10 月中",
     "cutoff": "Western Brook Pond 遊船建議先訂票；停車場到碼頭要走 3 公里、約 45 分鐘，請預留時間",
     "reserve": "建議提前預約（峽灣遊船）"
    },
-   "why": "hours: reduced winter fee added; boat season \"end of May\" -> mid-May (checked_access; last 2026 sailing 10 Oct). cutoff: \"no refund if late\" unsupported -> removed. reserve: \"must\" -> recommended, as in checked_access.",
+   "why": "lat, lon: the roadless Long Range (8.0 miles from a public road) -> the Visitor Centre at Rocky Harbour, open all year (position: data/parks.json). hours: reduced winter fee added; boat season \"end of May\" -> mid-May (checked_access; last 2026 sailing 10 Oct). cutoff: \"no refund if late\" unsupported -> removed. reserve: \"must\" -> recommended, as in checked_access.",
    "sources": [
     {
      "title": "Parks Canada: Gros Morne fees",
@@ -2389,6 +2587,10 @@
     {
      "title": "Bontours",
      "url": "https://bontours.ca/"
+    },
+    {
+     "title": "Parks Canada: Gros Morne hours",
+     "url": "https://parks.canada.ca/pn-np/nl/grosmorne/visit/heures-hours"
     }
    ]
   },
@@ -2555,9 +2757,11 @@
   },
   "tulum": {
    "fix": {
+    "lat": 20.21466,
+    "lon": -87.42974,
     "fact": "08:00 開門先拍懸崖遺址配藍海最值得；圖盧姆海灘區計程車與餐廳很貴，自駕停車 2026 年 7 月報導約 MXN 150／日，以現場為準"
    },
-   "why": "fact: parking MXN 100 -> about MXN 150 a day (report of 15 July 2026); ticket MXN 265, 08:00-17:00 and last entry 15:30 confirmed on INAH pages",
+   "why": "lat, lon: off the coast, 2 miles from the ruins (2.2 miles from a public road) -> the ruins (position: Overture Maps). fact: parking MXN 100 -> about MXN 150 a day (report of 15 July 2026); ticket MXN 265, 08:00-17:00 and last entry 15:30 confirmed on INAH pages",
    "sources": [
     {
      "title": "INAH Zona Arqueológica de Tulum",
@@ -2574,6 +2778,11 @@
    ]
   },
   "chichenitza": {
+   "fix": {
+    "lat": 20.68263,
+    "lon": -88.57187
+   },
+   "why": "lat, lon: fields 2 miles from the ruins -> the entrance to the ruins (position: Overture Maps).",
    "sources": [
     {
      "title": "INAH Chichén Itzá",
@@ -3076,10 +3285,12 @@
   },
   "mtfuji": {
    "fix": {
+    "lat": 35.4983,
+    "lon": 138.7689,
     "hours": "2026 登山季：吉田／須走 7/1–9/10，富士宮／御殿場 7/10–9/10，2027 年未公布；五合目觀景全年視積雪開放",
     "reserve": "登山可先線上登錄付費，也可現場辦理"
    },
-   "why": "reserve: \"must book online\" -> Yamanashi says the reservation is optional and Shizuoka accepts on-site registration. hours: 2026 dates confirmed, season is over, 2027 not announced. Fee 4,000 yen, cap 4,000 and gate 14:00-03:00 confirmed.",
+   "why": "lat, lon: the summit (1.6 miles from a public road) -> Lake Kawaguchi at Kawaguchiko, which the card is about (position: Overture Maps). reserve: \"must book online\" -> Yamanashi says the reservation is optional and Shizuoka accepts on-site registration. hours: 2026 dates confirmed, season is over, 2027 not announced. Fee 4,000 yen, cap 4,000 and gate 14:00-03:00 confirmed.",
    "sources": [
     {
      "title": "Mt. Fuji official site: Yamanashi rules 2026",
@@ -3666,10 +3877,12 @@
   },
   "kauai": {
    "fix": {
+    "lat": 22.13029,
+    "lon": -159.6576,
     "hours": "威美亞峽谷全天；Hāʻena 州立公園（Kalalau 步道起點）07:00–18:45，4/1 至勞動節開到 19:45；停車場 06:30 開",
     "cutoff": "Hāʻena 停車與接駁票提前 30 天、夏威夷時間 00:00 開放，停車位常當下售完；看納帕利海岸最推薦搭無門直升機或雙體船"
    },
-   "why": "hours: 06:30-18:00 -> park 07:00-18:45 (summer to 19:45), parking lot from 06:30 (State Parks, gohaena). cutoff: release time is midnight Hawaii time",
+   "why": "lat, lon: the roadless middle of the island (5.1 miles from a public road) -> the Kōkeʻe museum, past Waimea Canyon and before the Kalalau Lookout over Nā Pali. The canyon lookout itself was closed for construction in July 2025 with no reopening announced (position: Overture Maps). hours: 06:30-18:00 -> park 07:00-18:45 (summer to 19:45), parking lot from 06:30 (State Parks, gohaena). cutoff: release time is midnight Hawaii time",
    "sources": [
     {
      "title": "Hāʻena State Park",
@@ -3678,6 +3891,10 @@
     {
      "title": "GoHaena info & FAQ",
      "url": "https://gohaena.com/?p=2189"
+    },
+    {
+     "title": "Hawaiʻi State Parks: Kōkeʻe",
+     "url": "https://dlnr.hawaii.gov/dsp/parks/kauai/kokee-state-park/"
     }
    ]
   },
@@ -4275,10 +4492,12 @@
   },
   "huangshan": {
    "fix": {
+    "lat": 30.06839,
+    "lon": 118.17117,
     "hours": "2026 年旺季門票 ¥190（至 12/19；上個冬季 ¥150，本季未查到），3 日內有效；雲谷／太平索道 ¥80、玉屏 ¥90",
     "cutoff": "須線上實名預約並選入山方向（南、北、西、東門），建議提前 3 天；西海大峽谷與觀光纜車冬季封閉（2026 年 3/14 重開）"
    },
-   "why": "hours: winter price 150 was for 20 Dec 2025-20 Jan 2026, this winter not published in what I found; \"shuttle 19 yuan\" unsupported -> dropped. cutoff: an east gate cableway opened in 2026, so four gates; canyon reopened 14 Mar 2026.",
+   "why": "lat, lon: the peaks (1.6 miles from a public road) -> the transfer centre at Tangkou, where private cars stop and the park buses start (position: Overture Maps). hours: winter price 150 was for 20 Dec 2025-20 Jan 2026, this winter not published in what I found; \"shuttle 19 yuan\" unsupported -> dropped. cutoff: an east gate cableway opened in 2026, so four gates; canyon reopened 14 Mar 2026.",
    "sources": [
     {
      "title": "光明網：黃山冬游價格政策 2025-12-19",
@@ -4291,6 +4510,10 @@
     {
      "title": "澎湃：西海大峽谷恢復開放 2026-03-14",
      "url": "https://m.thepaper.cn/newsDetail_forward_32769009"
+    },
+    {
+     "title": "黄山发布: buses to the South Gate transfer centre at Tangkou",
+     "url": "https://m.thepaper.cn/newsDetail_forward_30574432"
     }
    ]
   },
@@ -4591,16 +4814,22 @@
   },
   "tongariro": {
    "fix": {
+    "lat": -39.20132,
+    "lon": 175.54003,
     "summary": "全球十佳單日徒步「東格里羅高山越嶺（20.2km）」穿越《魔戒》末日火山與翡翠火山湖，搭配陶波湖胡卡瀑布蒂芙尼藍激流。",
     "hours": "胡卡瀑布全天免費；東格里羅越嶺旺季（10 月底–5 月中）需搭單向接駁車",
     "reserve": "越嶺接駁巴士須提前預訂；步道請先上 DOC 免費登記",
     "fact": "爬上紅火山口俯瞰三座碧綠翡翠湖與藍湖的瞬間會覺得 7–8 小時爬坡全值了，胡卡瀑布水色也極扯。"
    },
-   "why": "summary: 19.4 km -> 20.2 km; fact: 6-8 h -> 7-8 h; hours: shuttle season to end of April -> to mid-May (4-hour parking limit runs late Oct-mid May); reserve: added DOC's free online track booking, which shuttles ask for; DOC track page.",
+   "why": "lat, lon: the volcano (3.0 miles from a public road) -> the visitor centre in Whakapapa Village, the main entrance to the park (position: Overture Maps). summary: 19.4 km -> 20.2 km; fact: 6-8 h -> 7-8 h; hours: shuttle season to end of April -> to mid-May (4-hour parking limit runs late Oct-mid May); reserve: added DOC's free online track booking, which shuttles ask for; DOC track page.",
    "sources": [
     {
      "title": "DOC - Tongariro Alpine Crossing",
      "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/central-north-island/places/tongariro-national-park/things-to-do/tracks/tongariro-alpine-crossing/"
+    },
+    {
+     "title": "DOC: Tongariro National Park Visitor Centre",
+     "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/central-north-island/places/tongariro-national-park/tongariro-national-park-visitor-centre/"
     }
    ]
   },
@@ -4624,9 +4853,11 @@
   },
   "abeltasman": {
    "fix": {
+    "lat": -40.9942,
+    "lon": 173.00328,
     "hours": "觀鯨船 07:45、10:30、13:15 出發（11–3 月加 16:00），提前 30 分鐘報到；水上計程車旺季約 09:20–16:30，淡季班次少"
    },
-   "why": "hours: whale watch 07:15-15:30 (those are check-in times) -> departures 07:45/10:30/13:15 plus 16:00 Nov-Mar, per the operator's FAQ; water taxi 09:00 -> first high-season departure 09:20, last 16:30, per the Sea Shuttle timetable.",
+   "why": "lat, lon: the roadless interior (3.2 miles from a public road) -> the park entrance at Mārahau, where the road ends and the water taxis start (position: Overture Maps). hours: whale watch 07:15-15:30 (those are check-in times) -> departures 07:45/10:30/13:15 plus 16:00 Nov-Mar, per the operator's FAQ; water taxi 09:00 -> first high-season departure 09:20, last 16:30, per the Sea Shuttle timetable.",
    "sources": [
     {
      "title": "Whale Watch Kaikoura - FAQs",
@@ -4635,6 +4866,10 @@
     {
      "title": "Wilsons Abel Tasman: water taxi timetables and fares",
      "url": "https://www.abeltasman.co.nz/water-taxi/"
+    },
+    {
+     "title": "DOC: Abel Tasman National Park",
+     "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/nelson-tasman/places/abel-tasman-national-park/"
     }
    ]
   },
@@ -4710,9 +4945,11 @@
   },
   "milfordsound": {
    "fix": {
+    "lat": -44.66794,
+    "lon": 167.92723,
     "cutoff": "停車只收卡，漏繳會罰：主停車場 15:00 前進場 NZ$10/hr、之後 $5/hr，Deepwater Basin 每 30 分鐘 $3.50；Te Anau 後無加油站，冬季須帶雪鏈"
    },
-   "why": "cutoff: fixed 'NZ$75 fine' removed (that amount is DOC's Goat Island, not Milford; Milford only says breach notice and fine, payable online within 24 h); Deepwater Basin 'charges from 2026/12' -> NZ$3.50 per 30 min. NZ$10 / NZ$5 rates confirmed.",
+   "why": "lat, lon: the water of the fiord (2.4 miles from a public road) -> the visitor terminal at the end of SH94 (position: Overture Maps). cutoff: fixed 'NZ$75 fine' removed (that amount is DOC's Goat Island, not Milford; Milford only says breach notice and fine, payable online within 24 h); Deepwater Basin 'charges from 2026/12' -> NZ$3.50 per 30 min. NZ$10 / NZ$5 rates confirmed.",
    "sources": [
     {
      "title": "Milford Sound Tourism - Travel tips (parking)",
@@ -4725,6 +4962,10 @@
     {
      "title": "DOC - Milford Road",
      "url": "https://www.doc.govt.nz/milfordroad"
+    },
+    {
+     "title": "DOC: Milford Sound",
+     "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/milford-sound/"
     }
    ]
   },
@@ -4807,9 +5048,11 @@
   },
   "komodo": {
    "fix": {
+    "lat": -8.49265,
+    "lon": 119.87753,
     "reserve": "每日限 1,000 人，須先在 SiOra 訂票；船宿早訂"
    },
-   "why": "reserve: only the boat was mentioned -> since April 2026 the park admits 1,000 visitors a day and tickets are bought in advance in the SiOra app; Metro TV report and operator page.",
+   "why": "lat, lon: Komodo Island, which has no cars and no ferry for them (2.7 miles from a public road) -> the harbour of Labuan Bajo, where the boats leave (position: Overture Maps). reserve: only the boat was mentioned -> since April 2026 the park admits 1,000 visitors a day and tickets are bought in advance in the SiOra app; Metro TV report and operator page.",
    "sources": [
     {
      "title": "Metro TV - Komodo National Park limits tourist visits",
@@ -4818,6 +5061,10 @@
     {
      "title": "Komodo Resort - Entrance fees (IDR 250,000 a day)",
      "url": "https://www.komodoresort.com/blog/komodo-national-park-entrance-fees/"
+    },
+    {
+     "title": "Indonesia Travel: Labuan Bajo",
+     "url": "https://www.indonesia.travel/fr/en/destination/bali-nusa-tenggara/east-nusa-tenggara/labuan-bajo"
     }
    ]
   },
@@ -5031,9 +5278,11 @@
   },
   "petra": {
    "fix": {
+    "lat": 30.32434,
+    "lon": 35.46788,
     "hours": "佩特拉夏季 06:00–18:00，冬季約 16:00–17:00 關（來源不一）；2026 年一日票 50 JOD、二日 55、不過夜 90；Jordan Pass 70–80 JOD"
    },
-   "why": "hours: 06:00-18:00 all year -> earlier closing in winter, sources give 16:00 or 17:00; prices unchanged",
+   "why": "lat, lon: inside the ancient city, which cars cannot enter (1.1 miles from a public road) -> the Petra Visitor Center in Wadi Musa (position: Overture Maps). hours: 06:00-18:00 all year -> earlier closing in winter, sources give 16:00 or 17:00; prices unchanged",
    "sources": [
     {
      "title": "Jordan Pass prices",
@@ -5133,9 +5382,11 @@
   },
   "cusco": {
    "fix": {
+    "lat": -13.51671,
+    "lon": -71.97882,
     "hours": "馬丘比丘約 06:00–17:00（來源不一）；外國成人一般線 2026 年 S/152、2027 年起 S/163，加登山線 S/200、S/211；接駁巴士往返約 US$24"
    },
-   "why": "hours: 'S/152-163, S/200-211' as one 2026 range -> S/152 (S/200 with a mountain) in 2026, S/163 (S/211) from 1 Jan 2027; bus US$24 confirmed by a guide checked Nov 2026.",
+   "why": "lat, lon: Machu Picchu, which no road from Cusco reaches (1.3 miles from a public road) -> the Plaza de Armas of Cusco, as the way on to Machu Picchu is by train, bus or on foot. hours: 'S/152-163, S/200-211' as one 2026 range -> S/152 (S/200 with a mountain) in 2026, S/163 (S/211) from 1 Jan 2027; bus US$24 confirmed by a guide checked Nov 2026.",
    "sources": [
     {
      "title": "El Universo - Machu Picchu, tarifas 2027",
@@ -5148,6 +5399,10 @@
     {
      "title": "The Only Peru Guide - Shuttle buses",
      "url": "https://www.theonlyperuguide.com/peru-guide/machu-picchu/shuttle-buses/"
+    },
+    {
+     "title": "Wikipedia: Plaza de Armas del Cuzco",
+     "url": "https://es.wikipedia.org/wiki/Plaza_de_Armas_del_Cuzco"
     }
    ]
   },
@@ -5173,9 +5428,11 @@
   },
   "patagonia_cl": {
    "fix": {
+    "lat": -50.97955,
+    "lon": -72.80031,
     "hours": "旺季 11–3 月（日照長達 17 小時），10–4 月 07:00–21:00 開放；門票須先上網實名買，分單日票與 2 日以上（最長連續 10 天）"
    },
-   "why": "hours: ticket split 'within 3 days / over 3 days' -> one day or 2+ days (up to 10 in a row) since 1 May 2026; Oct-Apr opening hours added; El Mostrador 10 Jun 2026 and the ticket site.",
+   "why": "lat, lon: the massif (no road within 9 miles) -> the Laguna Amarga gate, open all year (position: Overture Maps). hours: ticket split 'within 3 days / over 3 days' -> one day or 2+ days (up to 10 in a row) since 1 May 2026; Oct-Apr opening hours added; El Mostrador 10 Jun 2026 and the ticket site.",
    "sources": [
     {
      "title": "El Mostrador - Torres del Paine, nuevo sistema tarifario",
@@ -5184,6 +5441,10 @@
     {
      "title": "Pases Parques - Torres del Paine",
      "url": "https://www.pasesparques.cl/es/torres-del-paine-300/parque-nacional-torres-del-paine-3412"
+    },
+    {
+     "title": "Torres del Paine: Laguna Amarga entrance",
+     "url": "https://torresdelpaine.com/en/tourist-attraction/laguna-amarga-entrance-checkpoint/"
     }
    ]
   },
@@ -5300,9 +5561,11 @@
   },
   "uyuni": {
    "fix": {
+    "lat": -20.4628,
+    "lon": -66.8239,
     "cutoff": "海拔 3,656m 須防高原反應並帶厚防風羽絨（日出／星空常在 0°C 以下）；不建議自駕（鹽沼無路標極易迷路陷車），請報當地專業 4x4 越野團"
    },
-   "why": "cutoff: self-driving 'strictly forbidden' -> 'not recommended'; no page read mentions a ban, only the danger and the custom of going with a 4x4 tour.",
+   "why": "lat, lon: the middle of the salt flat (7.2 miles from a public road) -> the town of Uyuni, where the 4x4 tours the card recommends set out. cutoff: self-driving 'strictly forbidden' -> 'not recommended'; no page read mentions a ban, only the danger and the custom of going with a 4x4 tour.",
    "sources": [
     {
      "title": "Nomades - Salar de Uyuni 2026 guide",
@@ -5311,6 +5574,10 @@
     {
      "title": "Bushop - Best time to visit the Uyuni salt flats",
      "url": "https://bushop.com/bolivia/guides/best-time-to-visit-the-uyuni-salt-flats-wet-vs-dry-season/"
+    },
+    {
+     "title": "Wikipedia: Uyuni",
+     "url": "https://en.wikipedia.org/wiki/Uyuni"
     }
    ]
   },

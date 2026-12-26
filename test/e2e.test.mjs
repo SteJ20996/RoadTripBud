@@ -700,7 +700,7 @@ test('browser', opts, async s => {
       assert.equal(await text(r, '#helloLook'), 'Back to the map');
       assert.equal(await text(r, '#originName'), 'Los Angeles', 'with the trip they had');
       await r.click('#helloLook');
-      assert.equal((await saved(r)).hello, true);
+      await r.waitForFunction(() => JSON.parse(localStorage.sjrt01_state).hello === true); // kept once the browser has told the card it is closed
       await r.reload();
       await r.waitForSelector('#dayList > *', { state: 'attached' });
       assert.ok(await r.locator('#helloDialog').isHidden(), 'and only once');
@@ -862,10 +862,10 @@ test('browser', opts, async s => {
       const state = { origin: 'kusatsu', selected: ['kusatsu', 'nagano'], startDate: '2027-01-20', states: ['EA-JP-K'] }, days = p => p.locator('#dayList').textContent();
       const p = await open(t, { state });
       assert.match(await days(p), /國道 292 號志賀草津道路.*這天通常封閉，要繞路/);
-      assert.match(await text(p, '#tripTools'), /東亞的道路與行車時間取自.*OpenStreetMap/);
+      assert.match(await text(p, '#tripTools'), /部分路段的道路與行車時間取自.*OpenStreetMap/);
       await p.click('#tripTools [data-tool=export]');
       const out = await p.inputValue('#exportText');
-      assert.match(out, /東亞的道路與行車時間取自 © OpenStreetMap contributors https/);
+      assert.match(out, /部分路段的道路與行車時間取自 © OpenStreetMap contributors https/);
       assert.match(out, /↓ 國道 292 號，.*\n.*這天通常封閉，要繞路/);
       const en = await open(t, { state: { ...state, lang: 'en' } });
       assert.match(await days(en), /Route 292, Shiga-Kusatsu Highway is usually closed that day/);
@@ -1409,11 +1409,11 @@ test('browser', opts, async s => {
       // a price from the pump, typed per gallon; Tab goes on to the next field although the list is drawn anew
       await p.fill('[data-pump=US]', '10');
       await p.keyboard.press('Tab');
-      await p.waitForFunction(() => document.querySelector('#costOut .costs b').textContent.includes('US$34'));
+      await p.waitForFunction(() => document.querySelector('#costOut .costs b').textContent.includes('US$33'));
       assert.ok(await sum() > home);
       await p.fill('[data-cost=use]', '14.7');
       await p.keyboard.press('Tab');
-      await p.waitForFunction(() => document.querySelector('#costOut .costs b').textContent.includes('US$68'));
+      await p.waitForFunction(() => document.querySelector('#costOut .costs b').textContent.includes('US$67'));
       await p.click('[data-kind=diesel]');
       assert.equal(await p.locator('[data-kind=diesel]').getAttribute('aria-pressed'), 'true');
       await p.click('#tripTools [data-tool=export]');
