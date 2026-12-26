@@ -533,6 +533,8 @@ const STRINGS = {
   roadmap: ['普通', 'Map', '일반', '標準', 'Plan', 'Mapa', 'Mapa', 'خريطة'],
   terrain: ['地形', 'Terrain', '지형', '地形', 'Relief', 'Relieve', 'Relevo', 'تضاريس'],
   satellite: ['衛星', 'Satellite', '위성', '航空写真', 'Satellite', 'Satélite', 'Satélite', 'قمر صناعي'],
+  layers: ['地圖樣式與地名', 'Map style and labels', '지도 종류와 지명', '地図の種類と地名', 'Fond de carte et noms', 'Tipo de mapa y nombres', 'Tipo de mapa e nomes', 'نوع الخريطة والأسماء'],
+  legAll: ['完整圖例', 'Full legend', '범례 전체', '凡例をすべて表示', 'Légende complète', 'Leyenda completa', 'Legenda completa', 'وسيلة الإيضاح كاملة'],
   labelsTitle: ['地圖地名', 'Map labels', '지도 지명', '地図の地名', 'Noms sur la carte', 'Nombres en el mapa', 'Nomes no mapa', 'أسماء الأماكن على الخريطة'],
   labelsSys: ['同系統語言', 'App language', '화면 언어', '表示言語', 'Langue de l’app', 'Idioma de la app', 'Idioma do app', 'لغة التطبيق'],
   labelsLocal: ['當地語言', 'Local language', '현지 언어', '現地語', 'Langue locale', 'Idioma local', 'Idioma local', 'اللغة المحلية'],

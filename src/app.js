@@ -222,7 +222,7 @@ function applyLanguage() {
     const list = groupOf[g].filter(keep);
     return list.length ? `<optgroup label="${esc(t('reg' + g))}">${list.map(p => `<option value="${p.id}">${esc(nameOf(p))}</option>`).join('')}</optgroup>` : '';
   }).join('');
-  $('flySelect').innerHTML = `<option value="">${esc(t('flyTo'))} (${Object.keys(CITY_MICRO).length})</option>` + options(p => CITY_MICRO[p.id]);
+  $('flySelect').innerHTML = `<option value="">${esc(t('flyTo'))}${isPhone() ? '' : ` (${Object.keys(CITY_MICRO).length})`}</option>` + options(p => CITY_MICRO[p.id]);
   $('langSelect').value = state.lang;
   $('helloBtn').title = t('helloOpen');
   renderHello();
@@ -3125,11 +3125,14 @@ function renderLegend({ zones, parks, cities, unis, ports, sights }) {
   const spots = [sights.length && ['spot sight clear', 'legSights'], cities.some(id => CITY_ATTRACTIONS[id]) && ['spot sight', 'attractions'], isMicro() && cities.some(id => TRANSIT.cities[id]) && ['spot lot', 'ride', 'P'], isMicro() && cities.some(id => AIR.rides[id]) && ['spot air', 'air', WINGS], (isMicro() ? unis.length : showsCampuses()) && ['dot campus', 'typeCampus'],
     (isMicro() ? ports.length : PORTS.some(isShown)) && ['dot port', 'typePort']].filter(Boolean)
     .map(([k, s, mark = '']) => `<li><i class="${k}">${mark}</i>${esc(t(s))}</li>`).join('');
-  $('legend').innerHTML = !isMicro() ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li>${plan.voyage ? `<li><i class="ln sea"></i>${esc(t('crLegend'))}</li>` : ''}${plan.days.some(d => d.legs.some(l => l.parts > 1)) ? `<li><i class="bed"></i>${esc(t('overnight'))}</li>` : ''}${spots}</ul><p id="legHint">${hintText()}</p>`
-    : (zones || !parks.length && !spots ? `<ul>${[['safe', 'legSafe'], ['warn', 'legWarn'], ['danger', 'legDanger']].map(([k, s]) => `<li class="t-${k}"><i class="box"></i>${esc(t(s))}</li>`).join('')}</ul><p>${esc(t('legApprox'))}</p>` : '') + (spots && `<ul>${spots}</ul>`)
-    + (parks.length ? `<ul>${[['gate', 'entrances'], ['scenic', 'viewpoints']].map(([k, s]) => `<li><i class="spot ${k}"></i>${esc(t(s))}</li>`).join('')}
+  const sightList = spots && `<ul>${spots}</ul>`, parkList = parks.length ? `<ul>${[['gate', 'entrances'], ['scenic', 'viewpoints']].map(([k, s]) => `<li><i class="spot ${k}"></i>${esc(t(s))}</li>`).join('')}
       ${parks.some(id => ROADS.parks[id]) ? `<li><i class="ln drive"></i>${esc(t('bestDrive'))}</li><li><i class="ln shut"></i>${esc(t('legShut'))}</li>` : ''}
-      <li><label><input type="checkbox" id="campToggle"${state.camps ? ' checked' : ''}><i class="spot camp"></i>${esc(t('showCamps'))}</label></li></ul>` : '');
+      <li><label><input type="checkbox" id="campToggle"${state.camps ? ' checked' : ''}><i class="spot camp"></i>${esc(t('showCamps'))}</label></li></ul>` : '';
+  const zoneList = zones || !parks.length && !spots ? `<ul>${[['safe', 'legSafe'], ['warn', 'legWarn'], ['danger', 'legDanger']].map(([k, s]) => `<li class="t-${k}"><i class="box"></i>${esc(t(s))}</li>`).join('')}</ul><p>${esc(t('legApprox'))}</p>` : '';
+  // On a phone only the first list shows until the button is pressed: the safety colours in a city, the entrances in a park.
+  $('legend').innerHTML = `<button type="button" class="leg-more" aria-expanded="${$('legend').classList.contains('open')}"><span class="sr">${esc(t('legAll'))}</span></button>` + (!isMicro()
+    ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li>${plan.voyage ? `<li><i class="ln sea"></i>${esc(t('crLegend'))}</li>` : ''}${plan.days.some(d => d.legs.some(l => l.parts > 1)) ? `<li><i class="bed"></i>${esc(t('overnight'))}</li>` : ''}${spots}</ul><p id="legHint">${hintText()}</p>`
+    : zoneList ? zoneList + sightList + parkList : parkList + sightList);
 }
 // How long a distance is on the screen. Both maps use Web Mercator on tiles of 256 pixels, on which a pixel is worth less
 // ground the farther it is from the equator, so the bar is right for the middle of the screen and only there.
@@ -3464,15 +3467,33 @@ probe.append(document.createElement('i'));
 new ResizeObserver(() => document.documentElement.style.setProperty('--sb', `${probe.offsetWidth - probe.firstChild.offsetWidth}px`)).observe(probe.firstChild);
 // the card stops above the legend, however many lines that takes
 new ResizeObserver(([e]) => $('stage').style.setProperty('--foot', `${e.target.offsetHeight}px`)).observe($('legend').parentElement);
+// what shows of the sheet on a phone ends with the tabs; long words take the figures to a second line
+new ResizeObserver(() => { if (phone.matches) document.documentElement.style.setProperty('--peek', `${document.querySelector('.tabs').getBoundingClientRect().bottom - $('panel').getBoundingClientRect().top}px`); }).observe(document.querySelector('.sign'));
 // and starts below the buttons, which take two rows on a narrow map
 new ResizeObserver(([e]) => $('stage').style.setProperty('--head', `${e.target.offsetHeight}px`)).observe(document.querySelector('.map-top'));
 on('zoomIn', 'click', () => engine().zoomBy(1));
 on('zoomOut', 'click', () => engine().zoomBy(-1));
+// On a phone one button holds the kind of map and the labels, which on a wide screen stand on the map.
+const baseBox = document.querySelector('.base'), phone = matchMedia('(max-width: 860px)');
+function openLayers(open) {
+  $('labelDock').classList.toggle('open', open);
+  $('layersBtn').setAttribute('aria-expanded', open);
+}
+const placeBase = () => { phone.matches ? $('labelDock').prepend(baseBox) : document.querySelector('.map-bottom').append(baseBox); openLayers(false); };
+phone.addEventListener('change', placeBase);
+placeBase();
+on('layersBtn', 'click', () => openLayers(!$('labelDock').classList.contains('open')));
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#labelDock, #layersBtn')) openLayers(false); });
+$('labelDock').addEventListener('keydown', e => { if (e.key === 'Escape' && phone.matches) { openLayers(false); $('layersBtn').focus(); } });
+on('legend', 'click', e => {
+  const b = e.target.closest('.leg-more');
+  if (b) b.setAttribute('aria-expanded', $('legend').classList.toggle('open'));
+});
 pickFrom('labelDock', 'label', m => { state.labelMode = m; save(); engine().setBase(); drawMap(); });
 // Redraw as well: on Google the China offset differs between road and satellite layers.
 pickFrom('basemap', 'base', b => { state.base = b; save(); engine().setBase(); drawMap(); });
 
-on('engineBtn', 'click', openEngineDialog);
+on('engineBtn', 'click', () => { openLayers(false); openEngineDialog(); });
 document.querySelectorAll('[name=engine]').forEach(r => r.addEventListener('change', () => {
   if (r.value === 'gmaps' && !googleReady) {
     $('keyForm').hidden = false;

@@ -876,6 +876,7 @@ legend { font-weight: 700; font-size: 16px; padding: 0; margin-bottom: 8px; }
 .map-top button, .map-top select { --in: 14px; height: 44px; padding-block: 0; font-weight: 600; border-radius: 10px; }
 .map-top button { padding-inline: var(--in); background: var(--bg); flex: none; }
 .map-top button:hover { background: var(--sunk); }
+.map-top svg, #layersBtn, .leg-more { display: none; } /* a phone has signs in place of words, and folds the rest away */
 .map-top label { display: flex; }
 .map-top label:hover { background: var(--sunk); }
 .map-top select { flex: 1; }
@@ -1145,44 +1146,78 @@ summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
 
 /* ---- phone: the map fills the screen and the planner becomes a sheet ---- */
 @media (max-width: 860px) {
-  :root { --panel: 0px; --peek: 204px; }
+  :root { --panel: 0px; --peek: 160px; --edge: max(10px, env(safe-area-inset-top)); }
   #app { display: block; }
   #stage { position: absolute; inset: 0 0 calc(var(--peek) - 16px); }
   #panel { position: absolute; inset-inline-start: 0; inset-inline-end: 0; bottom: 0; height: min(88%, 760px); border-radius: 18px 18px 0 0; translate: 0 calc(100% - var(--peek)); transition: translate .28s cubic-bezier(.3, .8, .3, 1); z-index: 4; }
   #panel.open { translate: 0 0; }
   #panel:not(.open) .panes { visibility: hidden; }
-  #sheetHandle { display: block; height: 22px; flex: none; }
-  #sheetHandle span { display: block; width: 44px; height: 5px; border-radius: 9px; background: var(--line); margin: 0 auto; }
-  .sign { margin: 0 10px; padding: 9px 14px 8px; }
+  #sheetHandle { display: block; height: 16px; flex: none; }
+  #sheetHandle span { display: block; width: 40px; height: 4px; border-radius: 9px; background: var(--line); margin: 0 auto; }
+  .sign { margin: 0 10px; padding: 7px 14px 10px; border-radius: 12px; }
   .sign-top { position: static; }
+  .brand { font-size: 13px; }
   .brand span { display: none; }
-  .ends { margin-top: -2px; }
-  .origin b { font-size: 19px; }
-  .figures { margin-top: 0; }
-  .figures dd { font-size: 21px; }
+  .lang select { --up: 3px; }
+  .ends { margin-top: 0; }
+  .origin small { font-size: 12px; line-height: 1.25; }
+  .origin b { font-size: 17px; }
+  .figures { margin-top: 2px; gap: 0 7px; }
+  .figures div { flex-direction: row; align-items: baseline; gap: 3px; }
+  .figures dd { font-size: 16px; }
+  .figures dt { font-size: 12px; }
   #figDistance { display: none; }
   .tabs { padding: 0 10px; }
-  .tabs button { padding: 11px 6px; }
-  .map-top { flex-direction: column; top: max(10px, env(safe-area-inset-top)); inset-inline-start: 10px; inset-inline-end: 10px; }
-  .map-top > div + div { margin-inline-end: 120px; } /* beside the label switch */
-  .fly { flex: 1; }
-  .map-top button, .map-top select { --in: 12px; }
-  #labelDock { top: calc(max(10px, env(safe-area-inset-top)) + 54px); inset-inline-end: 10px; padding: 4px; max-width: 112px; }
-  #labelDock strong { display: none; }
-  #labelDock button { min-height: 40px; font-size: 13px; padding: 6px 8px; }
+  .tabs button { padding: 8px 6px 7px; font-size: 14px; }
+  /* the map: one row of buttons, and one more for the kind of map and its labels */
+  .map-top { top: var(--edge); inset-inline-start: 10px; inset-inline-end: 10px; flex-wrap: nowrap; gap: 6px; }
+  .map-top > div { gap: 6px; }
+  .map-top > div:first-child { flex: 1; min-width: 0; }
+  .map-top label { min-width: 0; }
+  .fly { flex: 1 1 auto; }
+  .recent { flex: 0 1 auto; }
+  .map-top button, .map-top select { --in: 9px; height: 36px; font-size: 13px; text-overflow: ellipsis; }
+  .map-top select { background-size: 10px; padding-inline-end: calc(var(--in) + 16px); }
+  .map-top button, #layersBtn { position: relative; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; }
+  :is(.map-top button, #layersBtn)::after { content: ""; position: absolute; inset: -4px -3px; } /* a finger needs more room than the eye */
+  :is(.map-top button, #layersBtn) svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .map-top button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #layersBtn { position: absolute; top: calc(var(--edge) + 44px); inset-inline-end: 10px; }
+  #layersBtn[aria-expanded=true] { background: var(--act); color: var(--act-ink); }
+  body:has(#panel.open) #layersBtn { visibility: hidden; } /* or the sheet cuts it in half */
+  #labelDock { top: calc(var(--edge) + 44px); inset-inline-end: 52px; width: max-content; max-width: min(300px, calc(100% - 62px)); padding: 8px; display: none; z-index: 2; }
+  #labelDock.open { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  #labelDock > :is(strong, .base) { grid-column: 1 / -1; }
+  #labelDock strong { padding: 6px 8px 2px; }
+  #labelDock > button { min-height: 38px; font-size: 13px; padding: 6px 8px; }
   .map-right { display: none; }
-  .map-bottom { inset-inline-start: 10px; inset-inline-end: 10px; bottom: 34px; }
-  .map-bottom #legend { padding: 7px 10px; font-size: 13px; }
-  .map-bottom { grid-template-areas: "legend scale" "legend base"; }
-  #scale { justify-self: end; }
-  #legend ul { flex-direction: column; gap: 1px; }
-  #legHint b + span { display: none; } /* one line at a time: the legend covers part of the map here */
-  .base { flex-direction: column; flex: none; }
-  .base .segmented { flex-direction: row; }
-  .base .segmented button { padding: 9px 8px; font-size: 13px; }
-  #engineBtn { border-inline-start: 0; border-top: 1px solid var(--line); font-size: 13px; padding: 8px; }
+  .map-bottom { inset-inline-start: 10px; inset-inline-end: 10px; bottom: 34px; grid-template-areas: "legend scale"; }
+  #scale { justify-self: end; padding: 3px 8px 5px; font-size: 11.5px; }
+  #legend { position: relative; display: grid; gap: 4px; padding: 5px 9px; padding-inline-end: 28px; font-size: 12px; line-height: 1.4; }
+  #legend p { font-size: 12px; }
+  #legend ul { gap: 1px 10px; }
+  #legend li { gap: 5px; }
+  #legend .ln { width: 20px; height: 6px; border-width: 1px; }
+  #legend .ln.sea { border: 0; height: 3px; }
+  #legend:not(.open) > .leg-more ~ :nth-child(n + 3) { display: none; }
+  #legend label { position: relative; z-index: 1; }
+  .leg-more { display: block; position: absolute; inset: 0; border-radius: inherit; }
+  .leg-more::after { content: ""; position: absolute; top: 12px; inset-inline-end: 11px; width: 7px; height: 7px; border: solid var(--muted); border-width: 2px 0 0 2px; rotate: 45deg; }
+  .leg-more[aria-expanded=true]::after { top: 8px; rotate: 225deg; }
+  .base { grid-area: auto; padding: 0; box-shadow: none; background: none; }
+  .base .segmented { flex: 1; }
+  .base .segmented button, #engineBtn { padding: 9px 8px; font-size: 13px; }
+  /* the trip: the first button full width when their number is odd, the others two by two */
+  #tripTools { grid-template-columns: 1fr 1fr; grid-auto-flow: row dense; }
+  #tripTools > :not(.wide), #tripTools > .wide:first-of-type:nth-last-of-type(odd) { grid-column: 1 / -1; }
+  #tripTools > .wide { padding: 8px 10px; font-size: 14px; line-height: 1.3; }
+  #tripTools > .wide + .wide { margin: 0; }
+  #tripTools > .wide b { font-weight: inherit; }
+  #tripTools > .wide small { display: none; }
+  .segmented.dir button { padding-block: 5px; font-size: 13.5px; }
   #card { position: fixed; inset: auto 0 0; width: auto; max-width: none; max-height: 82%; border-radius: 18px 18px 0 0; z-index: 6; }
   #card footer { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  #card footer button { padding: 8px 6px; font-size: 14px; }
   body:has(#card:not([hidden])) #panel { z-index: 1; }
   body:has(#card:not([hidden])) #stage { z-index: 5; inset: 0 0 calc(var(--peek) - 16px); }
   #toast { left: 50%; bottom: calc(var(--peek) + 60px); width: max-content; }
@@ -1535,11 +1570,12 @@ dl.ride .link { padding: 0; min-height: 0; text-align: start; }
         <label class="float recent"><span class="sr" data-t="recentRoutes"></span><select id="recentSelect"></select></label>
       </div>
       <div>
-        <button type="button" class="float" id="overviewBtn" data-t="overview"></button>
-        <button type="button" class="float" id="resetBtn" data-t="resetMap"></button>
+        <button type="button" class="float" id="overviewBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span data-t="overview"></span></button>
+        <button type="button" class="float" id="resetBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4v5h5M5 9a8 8 0 1 1-1 4"/></svg><span data-t="resetMap"></span></button>
       </div>
     </div>
 
+    <button type="button" class="float" id="layersBtn" aria-controls="labelDock" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 9 5-9 5-9-5zM3 13.5l9 5 9-5"/></svg><span class="sr" data-t="layers"></span></button>
     <div id="labelDock" class="float" role="group" data-aria="labelsTitle">
       <strong data-t="labelsTitle"></strong>
       <button type="button" data-label="sys" data-t="labelsSys"></button>
@@ -3755,6 +3791,8 @@ const STRINGS = {
   roadmap: ['普通', 'Map', '일반', '標準', 'Plan', 'Mapa', 'Mapa', 'خريطة'],
   terrain: ['地形', 'Terrain', '지형', '地形', 'Relief', 'Relieve', 'Relevo', 'تضاريس'],
   satellite: ['衛星', 'Satellite', '위성', '航空写真', 'Satellite', 'Satélite', 'Satélite', 'قمر صناعي'],
+  layers: ['地圖樣式與地名', 'Map style and labels', '지도 종류와 지명', '地図の種類と地名', 'Fond de carte et noms', 'Tipo de mapa y nombres', 'Tipo de mapa e nomes', 'نوع الخريطة والأسماء'],
+  legAll: ['完整圖例', 'Full legend', '범례 전체', '凡例をすべて表示', 'Légende complète', 'Leyenda completa', 'Legenda completa', 'وسيلة الإيضاح كاملة'],
   labelsTitle: ['地圖地名', 'Map labels', '지도 지명', '地図の地名', 'Noms sur la carte', 'Nombres en el mapa', 'Nomes no mapa', 'أسماء الأماكن على الخريطة'],
   labelsSys: ['同系統語言', 'App language', '화면 언어', '表示言語', 'Langue de l’app', 'Idioma de la app', 'Idioma do app', 'لغة التطبيق'],
   labelsLocal: ['當地語言', 'Local language', '현지 언어', '現地語', 'Langue locale', 'Idioma local', 'Idioma local', 'اللغة المحلية'],
@@ -4397,7 +4435,7 @@ function applyLanguage() {
     const list = groupOf[g].filter(keep);
     return list.length ? `<optgroup label="${esc(t('reg' + g))}">${list.map(p => `<option value="${p.id}">${esc(nameOf(p))}</option>`).join('')}</optgroup>` : '';
   }).join('');
-  $('flySelect').innerHTML = `<option value="">${esc(t('flyTo'))} (${Object.keys(CITY_MICRO).length})</option>` + options(p => CITY_MICRO[p.id]);
+  $('flySelect').innerHTML = `<option value="">${esc(t('flyTo'))}${isPhone() ? '' : ` (${Object.keys(CITY_MICRO).length})`}</option>` + options(p => CITY_MICRO[p.id]);
   $('langSelect').value = state.lang;
   $('helloBtn').title = t('helloOpen');
   renderHello();
@@ -7300,11 +7338,14 @@ function renderLegend({ zones, parks, cities, unis, ports, sights }) {
   const spots = [sights.length && ['spot sight clear', 'legSights'], cities.some(id => CITY_ATTRACTIONS[id]) && ['spot sight', 'attractions'], isMicro() && cities.some(id => TRANSIT.cities[id]) && ['spot lot', 'ride', 'P'], isMicro() && cities.some(id => AIR.rides[id]) && ['spot air', 'air', WINGS], (isMicro() ? unis.length : showsCampuses()) && ['dot campus', 'typeCampus'],
     (isMicro() ? ports.length : PORTS.some(isShown)) && ['dot port', 'typePort']].filter(Boolean)
     .map(([k, s, mark = '']) => `<li><i class="${k}">${mark}</i>${esc(t(s))}</li>`).join('');
-  $('legend').innerHTML = !isMicro() ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li>${plan.voyage ? `<li><i class="ln sea"></i>${esc(t('crLegend'))}</li>` : ''}${plan.days.some(d => d.legs.some(l => l.parts > 1)) ? `<li><i class="bed"></i>${esc(t('overnight'))}</li>` : ''}${spots}</ul><p id="legHint">${hintText()}</p>`
-    : (zones || !parks.length && !spots ? `<ul>${[['safe', 'legSafe'], ['warn', 'legWarn'], ['danger', 'legDanger']].map(([k, s]) => `<li class="t-${k}"><i class="box"></i>${esc(t(s))}</li>`).join('')}</ul><p>${esc(t('legApprox'))}</p>` : '') + (spots && `<ul>${spots}</ul>`)
-    + (parks.length ? `<ul>${[['gate', 'entrances'], ['scenic', 'viewpoints']].map(([k, s]) => `<li><i class="spot ${k}"></i>${esc(t(s))}</li>`).join('')}
+  const sightList = spots && `<ul>${spots}</ul>`, parkList = parks.length ? `<ul>${[['gate', 'entrances'], ['scenic', 'viewpoints']].map(([k, s]) => `<li><i class="spot ${k}"></i>${esc(t(s))}</li>`).join('')}
       ${parks.some(id => ROADS.parks[id]) ? `<li><i class="ln drive"></i>${esc(t('bestDrive'))}</li><li><i class="ln shut"></i>${esc(t('legShut'))}</li>` : ''}
-      <li><label><input type="checkbox" id="campToggle"${state.camps ? ' checked' : ''}><i class="spot camp"></i>${esc(t('showCamps'))}</label></li></ul>` : '');
+      <li><label><input type="checkbox" id="campToggle"${state.camps ? ' checked' : ''}><i class="spot camp"></i>${esc(t('showCamps'))}</label></li></ul>` : '';
+  const zoneList = zones || !parks.length && !spots ? `<ul>${[['safe', 'legSafe'], ['warn', 'legWarn'], ['danger', 'legDanger']].map(([k, s]) => `<li class="t-${k}"><i class="box"></i>${esc(t(s))}</li>`).join('')}</ul><p>${esc(t('legApprox'))}</p>` : '';
+  // On a phone only the first list shows until the button is pressed: the safety colours in a city, the entrances in a park.
+  $('legend').innerHTML = `<button type="button" class="leg-more" aria-expanded="${$('legend').classList.contains('open')}"><span class="sr">${esc(t('legAll'))}</span></button>` + (!isMicro()
+    ? `<ul><li><i class="ln"></i>${esc(t('legRoute'))}</li><li><i class="ln sea"></i>${esc(t('legSea'))}</li>${plan.voyage ? `<li><i class="ln sea"></i>${esc(t('crLegend'))}</li>` : ''}${plan.days.some(d => d.legs.some(l => l.parts > 1)) ? `<li><i class="bed"></i>${esc(t('overnight'))}</li>` : ''}${spots}</ul><p id="legHint">${hintText()}</p>`
+    : zoneList ? zoneList + sightList + parkList : parkList + sightList);
 }
 // How long a distance is on the screen. Both maps use Web Mercator on tiles of 256 pixels, on which a pixel is worth less
 // ground the farther it is from the equator, so the bar is right for the middle of the screen and only there.
@@ -7639,15 +7680,33 @@ probe.append(document.createElement('i'));
 new ResizeObserver(() => document.documentElement.style.setProperty('--sb', `${probe.offsetWidth - probe.firstChild.offsetWidth}px`)).observe(probe.firstChild);
 // the card stops above the legend, however many lines that takes
 new ResizeObserver(([e]) => $('stage').style.setProperty('--foot', `${e.target.offsetHeight}px`)).observe($('legend').parentElement);
+// what shows of the sheet on a phone ends with the tabs; long words take the figures to a second line
+new ResizeObserver(() => { if (phone.matches) document.documentElement.style.setProperty('--peek', `${document.querySelector('.tabs').getBoundingClientRect().bottom - $('panel').getBoundingClientRect().top}px`); }).observe(document.querySelector('.sign'));
 // and starts below the buttons, which take two rows on a narrow map
 new ResizeObserver(([e]) => $('stage').style.setProperty('--head', `${e.target.offsetHeight}px`)).observe(document.querySelector('.map-top'));
 on('zoomIn', 'click', () => engine().zoomBy(1));
 on('zoomOut', 'click', () => engine().zoomBy(-1));
+// On a phone one button holds the kind of map and the labels, which on a wide screen stand on the map.
+const baseBox = document.querySelector('.base'), phone = matchMedia('(max-width: 860px)');
+function openLayers(open) {
+  $('labelDock').classList.toggle('open', open);
+  $('layersBtn').setAttribute('aria-expanded', open);
+}
+const placeBase = () => { phone.matches ? $('labelDock').prepend(baseBox) : document.querySelector('.map-bottom').append(baseBox); openLayers(false); };
+phone.addEventListener('change', placeBase);
+placeBase();
+on('layersBtn', 'click', () => openLayers(!$('labelDock').classList.contains('open')));
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#labelDock, #layersBtn')) openLayers(false); });
+$('labelDock').addEventListener('keydown', e => { if (e.key === 'Escape' && phone.matches) { openLayers(false); $('layersBtn').focus(); } });
+on('legend', 'click', e => {
+  const b = e.target.closest('.leg-more');
+  if (b) b.setAttribute('aria-expanded', $('legend').classList.toggle('open'));
+});
 pickFrom('labelDock', 'label', m => { state.labelMode = m; save(); engine().setBase(); drawMap(); });
 // Redraw as well: on Google the China offset differs between road and satellite layers.
 pickFrom('basemap', 'base', b => { state.base = b; save(); engine().setBase(); drawMap(); });
 
-on('engineBtn', 'click', openEngineDialog);
+on('engineBtn', 'click', () => { openLayers(false); openEngineDialog(); });
 document.querySelectorAll('[name=engine]').forEach(r => r.addEventListener('change', () => {
   if (r.value === 'gmaps' && !googleReady) {
     $('keyForm').hidden = false;
