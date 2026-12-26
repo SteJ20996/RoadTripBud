@@ -6,6 +6,7 @@ import { readTickets } from './tools/costs.mjs';
 import { cardTexts, readEnglish } from './tools/english.mjs';
 import { LOGO_CSS } from './tools/logo.mjs';
 import { headOf, introOf, makePages, SITE_NAME } from './tools/pages.mjs';
+import { addWinter } from './tools/winter.mjs';
 import { setSightZooms, setZooms } from './tools/zoom_from.mjs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const b64 = p => readFileSync(new URL(p, import.meta.url)).toString('base64');
@@ -67,11 +68,11 @@ movePins(data, checks); // and the corridors that end at a corrected pin
 // Park guides and campgrounds. Stations with neither simply show no park section.
 data.GUIDES = JSON.parse(read('data/parks.json')).parks;
 data.PARK_ROADS = JSON.parse(read('data/park_roads.json'));
-data.PARK_ROADS.winter = JSON.parse(read('data/winter_roads.json')).roads.map(({ name, from, to, line }) => ({ name, from, to, line }));
 data.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 data.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
 if (data.ROAD_COUNTRIES.roads.split(',').length !== data.ROAD_LINES.roads.length) throw new Error('road_countries.json is out of step with road_lines.json: run tools/road_countries.mjs');
 addRoads(data, JSON.parse(read('data/east_roads.json')), JSON.parse(read('data/gap_roads.json')), JSON.parse(read('data/road_times.json')), JSON.parse(read('data/near_roads.json')));
+addWinter(data, JSON.parse(read('data/winter_roads.json')), JSON.parse(read('data/winter_ways.json')).ways);
 data.STAYS = JSON.parse(read('data/stays.json'));
 const { top, trips } = JSON.parse(read('data/tours.json'));
 data.TOURS = { top, trips };
@@ -178,9 +179,9 @@ const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
 const script = code => `<script>\n${code.replace(/<\/script/gi, '<\\/script')}\n</script>`;
 // The data in the order they are needed, see src/load.js. What comes last leaves empty lists behind, for the app to begin with.
 const CARD_ONLY = ['sources', 'truth', 'cutoff', 'summary', 'why', 'reserve', 'resUrl', 'hours', 'tour', 'url'];
-const EMPTY = { CITY_ATTRACTIONS: {}, GUIDES: {}, PARK_ROADS: { parks: {}, winter: [] }, AIR: { rides: {}, places: {}, operators: {} }, US_CAMPS: { parks: {} }, DRIVING: { countries: {} }, TRANSIT: { cities: {} },
+const EMPTY = { CITY_ATTRACTIONS: {}, GUIDES: {}, PARK_ROADS: { parks: {} }, AIR: { rides: {}, places: {}, operators: {} }, US_CAMPS: { parks: {} }, DRIVING: { countries: {} }, TRANSIT: { cities: {} },
   CLIMATE: {}, UNI_LISTS: {}, SOS: { countries: {}, regions: {}, cities: {}, consular: [], at: {} }, CHECKS: { stops: {} }, NOTICES: {} };
-const ROUTING = { ROAD_LINES: null, ROAD_COUNTRIES: null, PORT_ROADS: null, VISIT_HOURS: {}, STAYS: { stops: {}, sights: {} }, HOPS: { airports: {}, airlines: {}, routes: {}, boats: [], eu: {} },
+const ROUTING = { ROAD_LINES: null, ROAD_COUNTRIES: null, PORT_ROADS: null, WINTER: null, VISIT_HOURS: {}, STAYS: { stops: {}, sights: {} }, HOPS: { airports: {}, airlines: {}, routes: {}, boats: [], eu: {} },
   PASSES: { atb: {}, passes: {}, stops: {} }, COSTS: { fuel: {}, tolls: {}, tickets: {}, areas: {}, crossings: [] }, CRUISE: { lines: {}, ports: {} } };
 const parts = { places: {}, routes: { SIGHT_COUNTS: Object.fromEntries(Object.entries(data.CITY_ATTRACTIONS).map(([id, list]) => [id, list.length])) }, cards: {} };
 for (const [key, value] of Object.entries(data)) {

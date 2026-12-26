@@ -250,13 +250,14 @@ const tripOpts = change => ({
 // Reordering tries many variants, so very long trips keep the shortest route.
 const canRetime = () => state.selected.length <= 30;
 function solve(opts, timed) {
-  if (!opts.origin) return { route: [], days: [], driving: 0, clock: { days: [], issues: [], score: 0 } };
+  if (!opts.origin) return { route: [], days: [], driving: 0, shut: [], clock: { days: [], issues: [], score: 0 } };
   const p = timed && canRetime() ? core.retime(opts) : core.buildItinerary(opts);
   return Object.assign(p, { clock: core.clock(p, opts) });
 }
 function replan() {
   if (state.voyage && state.origin && !voyageFits(state.origin)) state.voyage = null; // the start moved to another part of the world
   plan = solve(tripOpts(), state.timed);
+  core.season(plan.shut); // from here on every drive is shown by the roads this trip takes
   order = new Map();
   plan.route.forEach((id, i) => { if (!order.has(id)) order.set(id, i); });
   save();
@@ -490,9 +491,9 @@ function dayFacts(d, i) {
     rec, from, onWay: d.legs[0].part > 1,
     notes: [...(rec.morning ? [{ info: true, text: t('seeFirst', { h: visitText(core.planStay(rec.morning)) }) }] : []), ...bad.filter(leaving)],
     legs: d.legs.map((l, k) => ({
-      l, borders: tripLands().borders.get(l) || [], shut: state.startDate && l.part === 1 ? shutOnLeg(l, rec.day).map(r => t('tipLeg', { road: guideName(r.name) })) : [],
+      l, borders: tripLands().borders.get(l) || [], shut: winterNotes(l, rec.day),
       at: rec.stops[k], stay: rec.stays[k] ? t('stayHere', { h: visitText(rec.stays[k]) }) : '',
-      notes: l.part < l.parts ? [] : [...bad.filter(x => x.id === l.to && !leaving(x)), ...shutAt(l.to),
+      notes: l.part < l.parts ? [] : [...bad.filter(x => x.id === l.to && !leaving(x)), ...(l.at?.[l.to] ? [{ text: t('legAt', { place: guideName(l.at[l.to]) }) }] : []), ...shutAt(l.to),
         ...(TRANSIT.cities[l.to] ? [{ info: true, lot: true, id: l.to, text: t('lotTip', { name: content(TRANSIT.cities[l.to].park[0].name) }) }] : []),
         ...(l === last && rec.tomorrow ? [{ info: true, text: t(rec.tomorrow === 'shut' ? 'nextMorning' : 'nextMorningLate') }] : [])]
     }))
@@ -514,7 +515,7 @@ function renderTrip() {
     } else {
       const f = dayFacts(d, i), first = d.ashore ? [{ info: true, text: t('crAshoreGo') }, ...f.notes] : f.notes;
       rows = (f.onWay ? nightRow() : stopRow(f.from, t('leaveAt', { t: timeText(f.rec.start) }), first)) +
-        f.legs.map(({ l, borders, shut, at, stay, notes }) => legRow(l) + bordersHtml(borders) + shut.map(x => `<li class="tip bad">${esc(x)}</li>`).join('') +
+        f.legs.map(({ l, borders, shut, at, stay, notes }) => legRow(l) + bordersHtml(borders) + shutHtml(shut) +
           (l.part < l.parts ? nightRow() : stopRow(l.to, timeText(at) + (stay && ` · ${stay}`), notes))).join('');
     }
     const totals = d.stay ? '' : `<span>${dots(distText(d.miles), hoursText(d.driveHours + d.seaHours))}</span>`;
@@ -534,7 +535,7 @@ const bordersHtml = list => list.map(x => `<li class="tip"><button type="button"
 function voyageHtml(d, i) {
   const v = plan.voyage, x = voyageTrip(state.voyage), port = CRUISE.ports[v.port], last = i + v.nights - 1, back = v.to || v.port;
   const f = d.legs.length ? dayFacts(d, i) : null, [lo, hi] = nightsFor(x);
-  const rows = (f ? stopRow(f.from, t('leaveAt', { t: timeText(f.rec.start) }), f.notes) + f.legs.map(({ l, borders }) => legRow(l) + bordersHtml(borders)).join('') : '') +
+  const rows = (f ? stopRow(f.from, t('leaveAt', { t: timeText(f.rec.start) }), f.notes) + f.legs.map(({ l, borders, shut }) => legRow(l) + bordersHtml(borders) + shutHtml(shut)).join('') : '') +
     stopRow(v.port, f ? timeText(f.legs.at(-1).at) : '', [{ info: true, text: t(f ? 'crBoardSame' : 'crBoardEve') }]) +
     `<li class="leg sea"><b>${esc(t('crCruiseOf', { name: content(x.name) }))}</b><span>${dots(t('crAboard', { n: v.nights }), regionName(x.region))}</span><span>${esc(t('crMayCall') + colon() + x.calls.map(content).join(` ${arrow()} `))}</span></li>` +
     stopRow(back, '', [{ info: true, text: t('crAshoreAt', { n: last + 2, name: nameOf(POIS[back]) }) }]);
@@ -1441,11 +1442,20 @@ function parkLines(parks) {
     return [...shut.filter(l => l.kind === 'limited'), ...drive, ...shut.filter(l => l.kind === 'shut')];
   });
 }
-// Seasonal roads that carry through traffic, in the parks and elsewhere, and whether a drive between two stops follows them.
-let THROUGH = [];
-const followed = {};
-const shutOnLeg = (l, day) => l.sea ? [] : THROUGH.filter(r => core.roadSpan(r, day).shut &&
-  (followed[`${r.name}|${[l.from, l.to].sort()}`] ??= r.line.some(x => core.followsRoad(l.from, l.to, core.decodeLine(x)))));
+// Mountain roads that are shut for part of the year, on a drive: the way taken instead and how much longer it is, that there is none,
+// or, on a trip without a date, when the road is shut.
+function winterNotes(l, day) {
+  if (l.sea || l.part > 1) return [];
+  const roads = core.WINTER.roads, more = l.round && listText([l.round.miles >= 3 && distText(l.round.miles, l.from), l.round.hours >= 0.17 && hoursText(l.round.hours)].filter(Boolean));
+  const note = (i, key, bad, words) => {
+    const r = roads[i], span = core.roadSpan(r, day), s = t('spanFixed', span.allYear ? { a: roadDay(Date.parse(`2027-${r.from}`)), b: roadDay(Date.parse(`2027-${r.to}`)) } : { a: roadDay(span.from), b: roadDay(span.to) });
+    return { bad, url: r.url, text: t(key, { road: guideName(r.name), s, ...words }) };
+  };
+  if (l.blocked) return l.blocked.map(i => note(i, 'tipLeg', true));
+  if (l.round) return l.round.shut.map(i => note(i, more ? 'legRound' : 'legRoundSame', false, { more }));
+  return state.startDate ? [] : l.over.filter(i => !roads[i].year).map(i => note(i, 'legSeason'));
+}
+const shutHtml = list => list.map(x => `<li class="tip${x.bad ? ' bad' : ''}">${esc(x.text)} ${outLink(x.url, t('airSource'))}</li>`).join('');
 const listText = names => new Intl.ListFormat(locale(), { type: 'conjunction' }).format(names);
 const roadPopup = r => `<div class="zone-pop"><b>${esc(r.extra ? r.name : guideName(r.name))}</b> ${roadState(r)}${roadFacts(r)}</div>`;
 // Drawing order and look of those lines. Routes keep to the blue-violet range and red is left to safety zones, so closures are dark with a broken white centre.
@@ -2030,7 +2040,7 @@ function tripText(full = true) {
       put(and(distText(d.miles), hoursText(d.driveHours + d.seaHours)));
       if (!f.onWay) put(`${title(f.from)} ${t('leaveAt', { t: timeText(f.rec.start) })}`, d.ashore && `  - ${t('crAshoreGo')}`, ...f.notes.map(n => `  ! ${n.text}`), ...(i ? [] : facts(f.from)));
       f.legs.forEach(({ l, borders, shut, at, stay, notes }, k) => {
-        put(`  ↓ ${and(legRoad(l), distText(l.miles), hoursText(l.hours), legPart(l), legBoat(l))}`, ...borders.map(x => `  ! ${x.text}`), ...shut.map(x => `  ! ${x}`), ...(l.sea && l.part === 1 ? crossingLines(l) : []));
+        put(`  ↓ ${and(legRoad(l), distText(l.miles), hoursText(l.hours), legPart(l), legBoat(l))}`, ...borders.map(x => `  ! ${x.text}`), ...shut.map(x => `  ! ${x.text} ${x.url}`), ...(l.sea && l.part === 1 ? crossingLines(l) : []));
         if (l.part < l.parts) return put(t('overnight'));
         const home = last && k === f.legs.length - 1 && !state.end;
         put(`${timeText(at)} ${title(l.to)}${stay ? ` | ${stay}` : ''}`, ...notes.filter(n => !n.lot).map(n => `  ! ${n.text}`), ...(home ? [] : facts(l.to)));
@@ -3596,7 +3606,6 @@ document.fonts?.ready.then(() => engine().tidy());
 // ===================================================================== the rest of the data
 // Lists made from it once, and again when more has come.
 function listData() {
-  THROUGH = [...new Map([...Object.values(ROADS.parks).flatMap(g => g.roads).filter(r => r.through), ...ROADS.winter].map(r => [r.name, r])).values()]; // two parks may share a road
   sightCities = [...new Set([...Object.keys(CITY_MICRO), ...Object.keys(CITY_ATTRACTIONS)])]; // not every city has safety zones
   clearSights = Object.entries(CITY_ATTRACTIONS).flatMap(([id, list]) => list.filter(a => a.zoom).map(a => ({ id, a })));
   parkIds = Object.keys(POIS).filter(hasPark);

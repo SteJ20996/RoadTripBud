@@ -5,6 +5,7 @@ import { addStops, addAreas, addCampuses, addPorts, addRoads, addSights, markMed
 import { readTickets } from '../tools/costs.mjs';
 import { cardTexts, pageData, readEnglish, HAN } from '../tools/english.mjs';
 import { PAGES, SITE, TEXTS } from '../tools/pages.mjs';
+import { addWinter } from '../tools/winter.mjs';
 import { setZooms, setSightZooms, pixelsApart, gap, FIRST, SMALL_FROM, LAST, APART, CLOSE, WELL_KNOWN } from '../tools/zoom_from.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const EAST = JSON.parse(read('data/east_parks.json'));
@@ -16,6 +17,9 @@ movePins(D, JSON.parse(read('data/card_checks.json'))); // the other corrections
 D.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 D.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
 addRoads(D, JSON.parse(read('data/east_roads.json')), JSON.parse(read('data/gap_roads.json')), JSON.parse(read('data/road_times.json')), JSON.parse(read('data/near_roads.json')));
+const WAYS = JSON.parse(read('data/winter_ways.json'));
+D.PARK_ROADS = JSON.parse(read('data/park_roads.json'));
+addWinter(D, JSON.parse(read('data/winter_roads.json')), WAYS.ways);
 const DRIVING = JSON.parse(read('data/driving.json'));
 D.PASSES = JSON.parse(read('data/passes.json'));
 D.COSTS = JSON.parse(read('data/costs.json'));
@@ -1120,24 +1124,82 @@ test('park roads: dates, names and lines hold together', () => {
   assert.ok(!sun.line.some(l => core.followsRoad('la', 'lv', core.decodeLine(l))));
 });
 
-test('mountain roads in Japan and China that are shut in winter are named on the drives that follow them', () => {
-  const W = JSON.parse(read('data/winter_roads.json')), day = s => Date.parse(s);
+const day = s => Date.parse(s), shutOn = d => D.WINTER.roads.flatMap((r, i) => core.roadSpan(r, day(d)).shut ? [i] : []);
+const during = (d, make) => { core.season(d ? shutOn(d) : []); try { return make(); } finally { core.season([]); } };
+const roadNames = list => (list || []).map(i => D.WINTER.roads[i].name.match(/[A-Z][^\u2e80-\u9fff\uff00-\uffef]*$/)[0]);
+
+test('mountain roads that are shut in winter have dates, a source and a line, and the drives that follow them are known', () => {
+  const W = JSON.parse(read('data/winter_roads.json'));
   assert.match(W.checked, /^\d{4}-\d\d-\d\d$/);
   for (const r of W.roads) {
     assert.ok(/^\d\d-\d\d$/.test(r.from) && /^\d\d-\d\d$/.test(r.to) && !Number.isNaN(day(`2027-${r.from}`)) && !Number.isNaN(day(`2027-${r.to}`)), r.name);
     assert.ok(r.stretch && r.title && /^https:/.test(r.url) && r.line.length, r.name);
-    assert.ok(core.roadSpan(r, day('2027-01-20')).shut && !core.roadSpan(r, day('2027-07-20')).shut, r.name);
+    const south = r.name.includes('Agua Negra'); // its winter is the other half of the year
+    if (!r.year) assert.deepEqual(['2027-01-20', '2027-07-20'].map(d => core.roadSpan(r, day(d)).shut), [!south, south], r.name);
     // the lines pass the points they were drawn through; only the Duku's fifth, on the pass above its tunnel, lies off the road
     const line = r.line.flatMap(l => core.decodeLine(l)).map(([lat, lon]) => ({ lat, lon }));
     assert.ok(r.via.filter(([lat, lon]) => Math.min(...line.map(p => core.straightMiles({ lat, lon }, p))) > 3).length <= (r.ref === 'G217' ? 1 : 0), r.name);
     assert.match(r.name, /^[\u2e80-\u9fff].*[A-Z][^\u2e80-\u9fff\uff00-\uffef]+$/); // a Chinese name, then one for the other languages
   }
-  const on = (a, b) => W.roads.filter(r => r.line.some(l => core.followsRoad(a, b, core.decodeLine(l)))).map(r => r.ref || 'Aspite');
-  assert.deepEqual(on('kusatsu', 'nagano'), ['292']);
-  assert.deepEqual(on('nikko', 'oze'), ['120']);
-  assert.deepEqual(on('hachimantai', 'kakunodate'), ['Aspite', '341']);
-  assert.deepEqual(on('bayanbulak', 'kuqa'), ['G217']);
-  for (const [a, b] of [['tokyo', 'kyoto'], ['nikko', 'tokyo'], ['urumqi', 'turpan']]) assert.deepEqual(on(a, b), [], `${a} ${b}`);
+  const on = (a, b) => roadNames(core.roadBetween(a, b).over);
+  for (const [a, b, ...names] of [['kusatsu', 'nagano', 'Route 292, Shiga-Kusatsu Highway'], ['nikko', 'oze', 'Route 120, Konsei Pass'], ['bayanbulak', 'kuqa', 'Duku Highway (G217)'], ['yose', 'dv', 'Tioga Road (CA-120)'],
+    ['aspen', 'denver', 'Independence Pass (CO-82)'], ['interlaken', 'milan', 'Susten Pass'], ['tokyo', 'kyoto'], ['nikko', 'tokyo'], ['urumqi', 'turpan'], ['narati', 'urumqi'], ['la', 'lv'], ['zurich', 'milan']]) {
+    assert.deepEqual(on(a, b), names, `${a} ${b}`);
+    assert.deepEqual(on(b, a), names, `${b} ${a}`);
+  }
+});
+
+test('the ways round are true to their roads, and every drive over a shut road takes one or says there is none', () => {
+  assert.match(WAYS.checked, /^\d{4}-\d\d-\d\d$/);
+  for (const w of WAYS.ways) {
+    const [a, b, miles, minutes, , , line] = w.row.split(' '), usual = D.POIS[b] && core.roadBetween(a, b);
+    const pts = core.decodeLine(line).map(([lat, lon]) => ({ lat: lat * 10, lon: lon * 10 })), long = pts.reduce((sum, p, i) => i ? sum + core.straightMiles(pts[i - 1], p) : 0, 0);
+    assert.ok(long < miles * 1.03 && long > miles * 0.6, `${a} ${b}: ${long} of ${miles}`);
+    assert.ok(miles / minutes * 60 > 15 && miles / minutes * 60 < 75, `${a} ${b}`);
+    if (!usual) continue;
+    // It is only taken while the usual road is shut, and never runs over a road shut at the same time.
+    assert.ok(usual.over.some(i => w.instead.includes(D.WINTER.roads[i].name)), `${a} ${b}`);
+    for (const [end, id] of [[pts[0], a], [pts.at(-1), b]]) assert.ok(w.at?.[id] || core.straightMiles(end, D.POIS[id]) < 8, `${a} ${b} ${id}`);
+  }
+  const pairs = WAYS.ways.map(w => w.row.split(' ', 2)).filter(([, b]) => D.POIS[b]);
+  for (const date of ['2027-01-15', '2027-04-25', '2027-05-25', '2027-07-20', '2027-10-28', '2027-11-20']) {
+    const shut = shutOn(date), usual = new Map(pairs.map(([a, b]) => [`${a}|${b}`, core.roadBetween(a, b)]));
+    during(date, () => {
+      for (const [a, b] of pairs) {
+        const r = core.roadBetween(a, b), was = usual.get(`${a}|${b}`), key = `${date} ${a} ${b}`;
+        if (!was.over.some(i => shut.includes(i))) { assert.equal(r.miles, was.miles, key); continue; }
+        if (b === 'manali' && r.blocked) continue; // see below
+        assert.ok(r.round && !r.blocked && !r.over.some(i => shut.includes(i)), key);
+        assert.ok(Math.abs(r.miles - was.miles - r.round.miles) < 0.01 && r.round.shut.length, key);
+        assert.deepEqual([core.roadBetween(b, a).miles, core.roadBetween(b, a).round], [r.miles, r.round], key);
+      }
+    });
+  }
+  // No road leads to Leh in winter but the one through Kashmir, which no trip may take, and none at any time through Tibet.
+  for (const a of ['manali', 'delhi', 'amritsar']) during('2027-01-15', () => assert.ok(core.roadBetween(a, 'leh').blocked.length, a));
+  assert.ok(!core.roadBetween('leh', 'kathmandu').lands.some(([code]) => code === 'CN'));
+});
+
+test('a trip with a date avoids the roads that are shut then, and counts the way round', () => {
+  const drive = (startDate, more) => core.buildItinerary({ origin: 'reno', end: 'dv', selectedIds: ['reno', 'yose', 'dv'], idealHours: 6, limitHours: 9, startDate, days: 5, ...more });
+  const legs = p => p.days.flatMap(d => d.legs), sum = p => p.days.reduce((n, d) => n + d.miles, 0), has = (l, name) => roadNames([...(l.over || []), ...(l.round?.shut || [])]).some(n => n.includes(name));
+  const [winter, summer, any] = ['2027-01-15', '2027-07-15', ''].map(d => drive(d));
+  for (const p of [winter, summer, any]) assert.deepEqual(p.route, ['reno', 'yose', 'dv']);
+  assert.deepEqual([any.shut, summer.shut.filter(i => D.WINTER.roads[i].name.includes('Tioga'))], [[], []]);
+  assert.ok(legs(winter).length && legs(winter).every(l => has(l, 'Tioga') && l.round.miles > 50 && l.round.hours > 0.5 && !l.over.length));
+  assert.ok(legs(summer).every(l => has(l, 'Tioga') && !l.round));
+  assert.equal(sum(summer), sum(any));
+  assert.ok(sum(winter) > sum(any) + 150, `${sum(winter)} ${sum(any)}`);
+  assert.equal(core.roadBetween('yose', 'dv').round, undefined, 'the season of one trip does not stay for the next');
+  // A trip that sets out while a road is still open and meets it on a day it is shut goes round it as well.
+  const late = drive('2027-10-10', { origin: 'la', end: 'dv', selectedIds: ['la', 'sf', 'yose', 'dv'], limitHours: 7, days: 9 });
+  for (const [k, d] of late.days.entries()) for (const l of d.legs) assert.ok(!l.over?.some(i => core.roadSpan(D.WINTER.roads[i], day('2027-10-10') + k * 864e5).shut), l.to);
+  // The planner picks no stop whose own road is shut, unless it is asked for by name; and what it picks, it drives by open roads.
+  for (const [origin, date, days] of [['denver', '2027-01-15', 8], ['munich', '2027-01-15', 7], ['yellowstone', '2027-05-01', 9], ['sf', '2027-02-01', 10], ['urumqi', '2027-01-10', 9]]) {
+    const plan = core.planTrip({ origin, days, startDate: date, idealHours: 6, limitHours: 9, radius: 900, safetyWeight: 60, mixPct: 50 });
+    assert.ok(plan.route.length > 2 && !plan.route.includes('grossglockner'), origin);
+    for (const [k, d] of plan.days.entries()) for (const l of d.legs) assert.ok(!l.blocked && !l.over?.some(i => core.roadSpan(D.WINTER.roads[i], day(date) + k * 864e5).shut), `${origin} ${l.from} ${l.to}`);
+  }
 });
 
 const UNI = JSON.parse(read('data/universities.json'));
@@ -1789,7 +1851,7 @@ test('the page carries its data in the order they are needed, and says which ver
   assert.ok(routes.ROAD_LINES.roads.length > 900 && !places.ROAD_LINES, 'no figures without the roads');
   for (const id of ['la', 'zion']) assert.ok(places.POIS[id].name && !places.POIS[id].summary && cards.POIS[id].summary && cards.POIS[id].truth.fact, id);
   // Whatever comes last leaves an empty place for the app to begin with, or it would stop at the start.
-  for (const key of [...Object.keys(routes), ...Object.keys(cards)]) assert.ok(key in places || ['ROAD_LINES', 'ROAD_COUNTRIES', 'PORT_ROADS', 'SIGHT_COUNTS'].includes(key), key);
+  for (const key of [...Object.keys(routes), ...Object.keys(cards)]) assert.ok(key in places || ['ROAD_LINES', 'ROAD_COUNTRIES', 'PORT_ROADS', 'SIGHT_COUNTS', 'WINTER'].includes(key), key);
   assert.ok(Buffer.byteLength(page.slice(0, at('routes'))) < 2.2e6, 'what a first visit waits for stays small');
   assert.equal(page.match(/<meta name="version" content="(\w+)">/)[1], read('version.txt').trim());
   assert.ok(page.slice(0, 5000).includes('<meta name="version"') && page.trimEnd().endsWith('</html>'), 'as sw.js looks for it');

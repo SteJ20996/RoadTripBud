@@ -883,7 +883,7 @@ test('browser', opts, async s => {
 
     s.test('park roads: the drive, closures for the travel day, and a warning on the way', async t => {
       const p = await open(t, { state: { origin: 'bozeman', selected: ['bozeman', 'yellowstone'], startDate: '2027-02-10' } });
-      assert.match(await p.locator('#dayList').textContent(), /West Entrance Road.*這天通常封閉/);
+      assert.match(await p.locator('#dayList').textContent(), /West Entrance Road \/ Grand Loop：通常 .*封閉。已改走別的路.*這段時間開車只能到猛瑪溫泉/);
       assert.match(await p.locator('#dayList').textContent(), /這天通常封閉：.*South Entrance Road/);
       await p.click('#dayList [data-open=yellowstone]');
       const roads = () => p.locator('#card [data-section=roads]').textContent();
@@ -906,18 +906,24 @@ test('browser', opts, async s => {
     s.test('East Asia: road numbers in the words of each language, the source of the roads, and mountain roads shut in winter', async t => {
       const state = { origin: 'kusatsu', selected: ['kusatsu', 'nagano'], startDate: '2027-01-20', states: ['EA-JP-K'] }, days = p => p.locator('#dayList').textContent();
       const p = await open(t, { state });
-      assert.match(await days(p), /國道 292 號志賀草津道路.*這天通常封閉，要繞路/);
+      assert.match(await days(p), /國道 292 號志賀草津道路.*通常 11月11日 至 4月21日 封閉。已改走別的路，多 \d+ 公里/);
       assert.match(await text(p, '#tripTools'), /部分路段的道路與行車時間取自.*OpenStreetMap/);
       await p.click('#tripTools [data-tool=export]');
       const out = await p.inputValue('#exportText');
       assert.match(out, /部分路段的道路與行車時間取自 © OpenStreetMap contributors https/);
-      assert.match(out, /↓ 國道 292 號，.*\n.*這天通常封閉，要繞路/);
+      assert.match(out, /↓ .*\n +! 國道 292 號志賀草津道路.*已改走別的路.* https:/);
       const en = await open(t, { state: { ...state, lang: 'en' } });
-      assert.match(await days(en), /Route 292, Shiga-Kusatsu Highway is usually closed that day/);
+      assert.match(await days(en), /Route 292, Shiga-Kusatsu Highway is usually closed Nov 11 to Apr 21\. This drive goes another way: \d+ (mi|km)/);
       assert.match(await days(en), /Route \d+/);
       assert.doesNotMatch(await days(en), /JP:/);
       const summer = await open(t, { state: { ...state, startDate: '2027-07-20' } });
-      assert.doesNotMatch(await days(summer), /這天通常封閉/);
+      assert.doesNotMatch(await days(summer), /這天通常封閉|通常 11月11日/);
+      // without a date it says when; with one the road is left out, or said to be the only one
+      const any = await open(t, { state: { ...state, startDate: '' } }), miles = async p => +(await text(p, '#dayList .leg span')).match(/\d+/)[0];
+      assert.match(await days(any), /國道 292 號志賀草津道路.*通常 11月11日 至 4月21日 封閉。選好出發日期/);
+      assert.ok(await miles(p) > await miles(summer) + 20 && await miles(any) === await miles(summer));
+      const leh = await open(t, { state: { origin: 'delhi', selected: ['delhi', 'leh'], startDate: '2027-01-15', states: ['SEA-IN'] } });
+      assert.match(await days(leh), /封閉，我們查不到其他開車的路/);
       const us = await open(t);
       assert.match(await text(us, '#tripTools'), /OpenStreetMap/, 'its driving times come from there too');
     }),

@@ -249,7 +249,7 @@ function createCore(DATA) {
     if (!POIS[id]) return 40;
     if (!crow.has(id)) {
       const all = Object.values(POIS).filter(p => !isExtra(p)).map(p => [straightMiles(POIS[id], p), p.id]).filter(([d, to]) => d > 60 && d < 350 && !seaLegType(id, to))
-        .map(([d, to]) => d / legInfo(id, to).hours).sort((x, y) => x - y);
+        .map(([d, to]) => d / under([], () => legInfo(id, to)).hours).sort((x, y) => x - y);
       crow.set(id, all.length ? all[all.length >> 1] : (DATA.ROAD_LINES?.mph?.[countryOf(POIS[id])] || 50) / ROAD_FACTOR);
     }
     return crow.get(id);
@@ -276,13 +276,29 @@ function createCore(DATA) {
   // ---------------------------------------------------------------- real roads
   // Lines traced along a public road map: one for most corridors, and a network for every other pair.
   const LINES = DATA.ROAD_LINES || { corridors: {}, roads: [] };
+  // Roads shut for the winter (build.mjs, tools/winter.mjs): for each road of the page and each corridor those it runs over, as [which, from, to],
+  // the last two being parts of its length; the way round each; and the stops a car cannot reach while they are shut.
+  const WINTER = DATA.WINTER || { roads: [], rows: {}, corridors: {}, ways: [], stops: {} };
+  let shutNow = [], shutKey = ''; // the ones shut for the trip being planned or shown, see inSeason
+  const anyShut = over => !!over && over.some(i => shutNow.includes(i));
+  function under(list, make) {
+    const was = shutNow;
+    season(list);
+    try { return make(); } finally { season(was); }
+  }
+  function season(list = []) {
+    shutNow = [...new Set(list)].sort((a, b) => a - b);
+    shutKey = shutNow.join();
+  }
+  const over = list => list?.length ? [...new Set(list.map(x => x[0]))] : null;
   const ABROAD = 5; // a road through a third country counts as this many times longer
   // No way through for a holiday: war, or borders shut to visitors by car. A trip with a stop in one of them may use its roads.
   const CLOSED = ['UA', 'MM', 'VE', 'PK', 'AF', 'SY', 'IQ', 'YE', 'LY', 'SD', 'SS', 'SO'];
   // Never on any route, not even the long way round, and no stop there.
   const NEVER = ['RU', 'BY', 'KP', 'IR'];
-  // Land borders shut between two countries that are otherwise open (Thailand and Cambodia, UK Foreign Office, December 2026).
-  const SHUT = [['TH', 'KH']];
+  // Land borders shut between two countries that are otherwise open: Thailand and Cambodia (UK Foreign Office, December 2026), and India and China,
+  // whose three passes reopened in 2025 and 2026 for border trade and pilgrim groups; nothing we found lets a visitor's car across.
+  const SHUT = [['TH', 'KH'], ['IN', 'CN']];
   const DETOUR = 20;
   // From this row on the roads are those of OpenStreetMap, whose minutes are driving times. They cover these countries, where
   // Natural Earth's few roads serve only drives that leave them. Elsewhere the minutes only tell which way is quicker, but for
@@ -307,18 +323,26 @@ function createCore(DATA) {
     if (portOnly) row = row[0];
     const [a, b, miles, minutes, land, name] = row.split(' ', 6);
     const timed = !portOnly && i >= TIMED;
-    const edge = withCodes({ miles: +miles, minutes: +minutes, hours: minutes / 60, timed, fast: portOnly ? 0 : fastOf(i), whole: !portOnly && i >= GAPS, land, name: name === '-' ? '' : name.replace('_', ' '), boat: portOnly ? '' : LINES.boats?.[i], row, portOnly, through: milesIn(land === '-' ? roadLands[i] : land, +miles) });
+    const edge = withCodes({ miles: +miles, minutes: +minutes, hours: minutes / 60, timed, fast: portOnly ? 0 : fastOf(i), whole: !portOnly && i >= GAPS, land, name: name === '-' ? '' : name.replace('_', ' '), boat: portOnly ? '' : LINES.boats?.[i], row, portOnly, over: portOnly ? null : over(WINTER.rows[i]), through: milesIn(land === '-' ? roadLands[i] : land, +miles) });
     if (barred(edge.through)) return;
     for (const [from, to, back] of [[a, b, false], [b, a, true]]) {
       if (!network.has(from)) network.set(from, []);
       network.get(from).push({ ...edge, to, back });
     }
   });
+  // The ways round, each between two stops: taken only while a road the usual way needs is shut.
+  for (const w of WINTER.ways) {
+    const [a, b, miles, minutes] = w.row.split(' ', 4);
+    const edge = withCodes({ miles: +miles, minutes: +minutes, hours: minutes / 60, timed: !!w.timed, fast: w.fast ? (w.fast.charCodeAt(0) - 48) / 50 : 0, whole: true, land: '-', name: '', boat: w.boat, row: w.row,
+      over: w.over?.length ? w.over : null, instead: w.instead, at: w.at, through: milesIn(w.lands, +miles) });
+    if (!barred(edge.through)) for (const [from, to, back] of [[a, b, false], [b, a, true]]) network.get(from)?.push({ ...edge, to, back });
+  }
+  const usable = e => shutNow.length ? !anyShut(e.over) && (!e.instead || anyShut(e.instead)) : !e.instead;
   // Quickest way from one stop to the others, given the countries the trip may use. The search stops once `to` is settled
   // and is kept, so the next call from the same place carries on from there; the answers are those of a full search.
   const waysFrom = new Map();
   function ways(from, lands, to) {
-    const ends = [from, to].filter(id => POIS[id] && isExtra(POIS[id])), key = `${from} ${lands.join()} ${ends.join()}`;
+    const ends = [from, to].filter(id => POIS[id] && isExtra(POIS[id])), key = `${from} ${lands.join()} ${ends.join()} ${shutKey}`;
     let search = waysFrom.get(key);
     if (!search) waysFrom.set(key, search = { best: new Map([[from, { minutes: 0 }]]), keys: [0], nodes: [from] });
     // A binary heap kept as two arrays, minutes and places, so a long search makes no garbage.
@@ -353,7 +377,7 @@ function createCore(DATA) {
       here.done = true;
       if (at !== from && POIS[at] && isExtra(POIS[at])) continue; // a road may end at a port or a university, never pass through one
       for (const e of network.get(at) || []) {
-        if (e.portOnly && !e.portOnly.some(id => ends.includes(id)) || timedOnly && !e.timed) continue;
+        if (e.portOnly && !e.portOnly.some(id => ends.includes(id)) || timedOnly && !e.timed || !usable(e)) continue;
         const shut = (e.closed || china) && e.codes.some(barredFor);
         const m = minutes + e.cost * (shut ? DETOUR : e.land === '-' || lands.includes(e.land) || e.land === 'MO' && lands.includes('HK') ? 1 : ABROAD);
         const known = best.get(e.to);
@@ -378,7 +402,7 @@ function createCore(DATA) {
     if (!isExtra(POIS[id]) || joined.has(id)) return;
     roadLines ||= LINES.roads.map((row, i) => {
       const [a, b, miles, minutes, land, name] = row.split(' ', 6);
-      return { a, b, miles: +miles, minutes: +minutes, timed: i >= TIMED, fast: fastOf(i), land, through: milesIn(land === '-' ? roadLands[i] : land, +miles), name: name === '-' ? '' : name.replace('_', ' '), pts: decodeAt(row.slice(row.lastIndexOf(' ') + 1), 1e4) };
+      return { a, b, miles: +miles, minutes: +minutes, timed: i >= TIMED, shut: WINTER.rows[i] || [], fast: fastOf(i), land, through: milesIn(land === '-' ? roadLands[i] : land, +miles), name: name === '-' ? '' : name.replace('_', ' '), pts: decodeAt(row.slice(row.lastIndexOf(' ') + 1), 1e4) };
     }).filter(road => !barred(road.through));
     const { lat, lon } = POIS[id], k = Math.cos(lat * Math.PI / 180), gap = q => Math.hypot(q[0] - lat, (q[1] - lon) * k) * 69;
     let best = { spur: JOIN_MILES };
@@ -389,20 +413,20 @@ function createCore(DATA) {
     const { road, i } = best, spur = Math.max(0.3, best.spur * ROAD_FACTOR);
     const len = road.pts.map((q, j) => j ? straightMiles({ lat: q[0], lon: q[1] }, { lat: road.pts[j - 1][0], lon: road.pts[j - 1][1] }) : 0);
     const upTo = n => len.slice(0, n + 1).reduce((x, y) => x + y, 0) / (len.reduce((x, y) => x + y, 0) || 1);
-    const link = (to, part, extra, pts) => {
+    const link = (to, part, extra, pts, from, till) => { // from one part of the road's length to the other
       const miles = road.miles * part + extra, minutes = road.minutes * part + extra / SPUR_MPH * 60;
-      const edge = withCodes({ miles, minutes, hours: minutes / 60, timed: road.timed, fast: road.fast, land: road.land, through: road.through, name: road.name, line: pts });
+      const edge = withCodes({ miles, minutes, hours: minutes / 60, timed: road.timed, fast: road.fast, land: road.land, through: road.through, name: road.name, line: pts, over: over(road.shut.filter(x => x[1] < till && x[2] > from)) });
       for (const [from, end, back] of [[id, to, false], [to, id, true]]) {
         if (!network.has(from)) network.set(from, []);
         network.get(from).push({ ...edge, to: end, back });
       }
     };
-    link(road.a, upTo(i), spur, [[lat, lon], ...road.pts.slice(0, i + 1).reverse()]);
-    link(road.b, 1 - upTo(i), spur, [[lat, lon], ...road.pts.slice(i)]);
+    link(road.a, upTo(i), spur, [[lat, lon], ...road.pts.slice(0, i + 1).reverse()], 0, upTo(i));
+    link(road.b, 1 - upTo(i), spur, [[lat, lon], ...road.pts.slice(i)], upTo(i), 1);
     for (const [other, at] of joined) { // two on the same stretch need not go round by its end
       if (other === id || at?.road !== road) continue;
       const [lo, hi] = [i, at.i].sort((x, y) => x - y), between = road.pts.slice(lo, hi + 1);
-      link(other, Math.abs(upTo(i) - upTo(at.i)), spur + Math.max(0.3, at.spur * ROAD_FACTOR), [[lat, lon], ...(i <= at.i ? between : between.reverse()), [POIS[other].lat, POIS[other].lon]]);
+      link(other, Math.abs(upTo(i) - upTo(at.i)), spur + Math.max(0.3, at.spur * ROAD_FACTOR), [[lat, lon], ...(i <= at.i ? between : between.reverse()), [POIS[other].lat, POIS[other].lon]], ...[upTo(i), upTo(at.i)].sort((x, y) => x - y));
     }
     waysFrom.clear();
   }
@@ -415,20 +439,31 @@ function createCore(DATA) {
     if (aId > bId) {
       const r = roadBetween(bId, aId);
       if (!r) return r;
-      const back = { miles: r.miles, hours: r.hours, pts: () => r.pts().reverse() };
+      const { miles, hours, boats, over, blocked, round } = r, back = { miles, hours, boats, over, blocked, round, at: r.at, pts: () => r.pts().reverse() };
       later(back, 'names', () => [...r.names].reverse());
       return later(back, 'lands', () => [...r.lands].reverse());
     }
     const key = `${aId}|${bId}`;
-    if (!roadsKnown.has(key)) roadsKnown.set(key, findRoad(aId, bId));
-    return roadsKnown.get(key);
+    if (!roadsKnown.has(key)) roadsKnown.set(key, under([], () => findRoad(aId, bId)));
+    const usual = roadsKnown.get(key);
+    if (!usual || !anyShut(usual.over)) return usual;
+    const now = `${key} ${shutKey}`;
+    if (!roadsKnown.has(now)) roadsKnown.set(now, wayRound(usual, findRoad(aId, bId)));
+    return roadsKnown.get(now);
+  }
+  // What is taken instead of a road that is shut, and how much further it is; or, when nothing else leads there, the usual road, said to be blocked.
+  function wayRound(usual, other) {
+    const shut = usual.over.filter(i => shutNow.includes(i)), extra = other ? { round: { shut, miles: other.miles - usual.miles, hours: other.hours - usual.hours } } : { blocked: shut };
+    const road = other || usual, out = { miles: road.miles, hours: road.hours, boats: road.boats, over: road.over, at: road.at, pts: road.pts, ...extra };
+    later(out, 'names', () => road.names);
+    return later(out, 'lands', () => road.lands);
   }
   function findRoad(aId, bId) {
     if (seaLegType(aId, bId)) return null;
-    const known = LINES.corridors[`${aId}|${bId}`], turned = LINES.corridors[`${bId}|${aId}`];
-    if (known || turned) {
+    const known = LINES.corridors[`${aId}|${bId}`], turned = LINES.corridors[`${bId}|${aId}`], meets = over(WINTER.corridors[`${aId}|${bId}`] || WINTER.corridors[`${bId}|${aId}`]);
+    if ((known || turned) && !anyShut(meets)) {
       const [miles, line, minutes] = (known || turned).split(' ');
-      return later({ miles: +miles, hours: minutes / 60, names: [], pts: () => known ? decodeAt(line, 1e4) : decodeAt(line, 1e4).reverse() }, 'lands', () => {
+      return later({ miles: +miles, hours: minutes / 60, names: [], over: meets || [], pts: () => known ? decodeAt(line, 1e4) : decodeAt(line, 1e4).reverse() }, 'lands', () => {
         const lands = milesIn(THROUGH.corridors[`${aId}|${bId}`] || THROUGH.corridors[`${bId}|${aId}`], 0);
         return known ? lands : lands.reverse();
       });
@@ -437,8 +472,8 @@ function createCore(DATA) {
     joinRoad(aId);
     joinRoad(bId);
     // A road traced between these very stops is the way, though Natural Earth's minutes may promise a quicker one further round.
-    const whole = network.get(aId)?.find(e => e.whole && e.to === bId), edges = whole ? [whole] : [];
-    if (!whole && corridor(aId, bId)) return null; // a corridor that could not be traced keeps its own line
+    const whole = network.get(aId)?.filter(e => e.whole && e.to === bId && usable(e)).sort((x, y) => x.cost - y.cost)[0], edges = whole ? [whole] : [];
+    if (!whole && !shutNow.length && corridor(aId, bId)) return null; // a corridor that could not be traced keeps its own line
     if (!whole) {
       const best = ways(aId, [countryOf(a), countryOf(b)], bId);
       if (!best.has(bId)) return null;
@@ -448,10 +483,11 @@ function createCore(DATA) {
     const miles = edges.reduce((s, e) => s + e.miles, 0);
     // Grand Canyon to Zion really is 250 miles round for 99 across; much more than that is a gap in the road map.
     // OpenStreetMap's has no such gaps: Taiwan's two sides really are that far apart by road.
-    if (miles > straightMiles(a, b) * 5 + 40 && !edges.every(e => e.timed) && !LINES.round?.includes(aId < bId ? `${aId}|${bId}` : `${bId}|${aId}`)) return null;
+    // In winter the way round a mountain road may be a very long one.
+    if (miles > straightMiles(a, b) * 5 + (shutNow.length ? 250 : 40) && !edges.every(e => e.timed) && !LINES.round?.includes(aId < bId ? `${aId}|${bId}` : `${bId}|${aId}`)) return null;
     // The map was not drawn for universities and ports, so a long way round to one mostly means its own road is missing.
     if ([a, b].some(isExtra) && miles > straightMiles(a, b) * 1.8 + 10) return null;
-    const road = { miles, hours: edges.reduce((s, e) => s + e.hours, 0), boats: edges.map(e => e.boat).filter(Boolean).join(', '), pts: () => edges.flatMap((e, i) => {
+    const road = { miles, hours: edges.reduce((s, e) => s + e.hours, 0), over: [...new Set(edges.flatMap(e => e.over || []))], at: Object.assign({}, ...edges.map(e => e.at)), boats: edges.map(e => e.boat).filter(Boolean).join(', '), pts: () => edges.flatMap((e, i) => {
       const pts = e.line ? [...e.line] : decodeAt(e.row.slice(e.row.lastIndexOf(' ') + 1), 1e4);
       return (e.back ? pts.reverse() : pts).slice(i ? 1 : 0);
     }) };
@@ -663,10 +699,10 @@ function createCore(DATA) {
     for (let i = 0; i < route.length - 1; i++) {
       const from = route[i], to = route[i + 1];
       const info = legInfo(from, to);
-      const c = info.sea ? null : corridor(from, to), road = info.sea ? null : roadBetween(from, to);
+      const road = info.sea ? null : roadBetween(from, to), c = info.sea || road?.round ? null : corridor(from, to);
       const parts = !info.sea && info.hours > limit ? Math.max(Math.ceil(info.hours / limit), Math.round(info.hours / ideal)) : 1;
       for (let p = 0; p < parts; p++) {
-        legs.push({ from, to, sea: info.sea, hwy: c ? c.hwy : road ? road.names.join(' ➔ ') : '', estimated: !info.sea && !c && !road, boats: road?.boats || '',
+        legs.push({ from, to, sea: info.sea, hwy: c ? c.hwy : road ? road.names.join(' ➔ ') : '', estimated: !info.sea && !c && !road, boats: road?.boats || '', over: road?.over || [], ...(road?.round && { round: road.round, at: road.at }), ...(road?.blocked && { blocked: road.blocked }),
           miles: parts > 1 ? Math.round(info.miles / parts) : info.miles, hours: info.hours / parts,
           part: p + 1, parts, fracFrom: p / parts, fracTo: (p + 1) / parts });
       }
@@ -1022,6 +1058,24 @@ function createCore(DATA) {
     return { ...best, extraHours: drive(best) - start };
   }
 
+  // ---------------------------------------------------------------- roads shut for the winter
+  // Which roads are open depends on the day the trip gets there, and that day on the roads. So a trip with a date is planned without the
+  // roads that are shut all through it, then again without those a drive would meet on a day they are shut, until none is left. A road
+  // that opens in the middle of the trip may so be left out after all; the other way round someone would stand before a closed gate.
+  // The plan keeps the list (`shut`), for season() to show it by the same roads.
+  const inSeason = make => (opts, ...rest) => {
+    const start = opts.startDate && WINTER.roads.length ? utcDay(opts.startDate) : NaN;
+    if (Number.isNaN(start)) return Object.assign(under([], () => make(opts, ...rest)), { shut: [] });
+    const end = start + ((opts.days || 1) - 1) * DAY_MS, shutOn = (i, day) => roadSpan(WINTER.roads[i], day).shut;
+    let shut = opts.days ? WINTER.roads.flatMap((r, i) => { const span = roadSpan(r, start); return span.shut && (span.allYear || span.to >= end) ? [i] : []; }) : [];
+    for (;;) {
+      const plan = under(shut, () => make(opts, ...rest));
+      const met = plan.days.flatMap((d, k) => d.legs.flatMap(l => l.blocked ? [] : (l.over || []).filter(i => !shut.includes(i) && shutOn(i, start + k * DAY_MS))));
+      if (!met.length) return Object.assign(plan, { shut });
+      shut = [...new Set([...shut, ...met])];
+    }
+  };
+
   // ---------------------------------------------------------------- roads inside parks
   // A closure is stored as the yearly period from MM-DD to MM-DD, which may run over New Year.
   // Returns the period that covers this day, or else the next one.
@@ -1084,6 +1138,8 @@ function createCore(DATA) {
   }
 
   // ---------------------------------------------------------------- choosing stops
+  // A stop with nothing to see from where a car gets to in winter is not chosen for anyone while its road is shut.
+  const outOfReach = id => !!WINTER.stops[id]?.skip && anyShut(WINTER.stops[id].roads);
   // Universities and cruise ports are never chosen for anyone: every list below holds cities and parks only.
   const chosenFor = p => !isExtra(p) && !p.byBoat;
   // Where the UK Foreign Office advises against all but essential travel, a stop joins a trip only if the trip already goes to that country.
@@ -1235,7 +1291,7 @@ function createCore(DATA) {
     const inReach = end === origin ? p => straightMiles(POIS[origin], p) <= opts.radius
       : p => given.slice(1).some((b, i) => nearLine(POIS[given[i]], POIS[b], p, opts.radius));
     // An island that takes the whole day by boat, on the boat's own timetable, is only visited when asked for.
-    const near = opts.only ? opts.only.filter(id => !given.includes(id)).map(id => POIS[id]) : Object.values(POIS).filter(p => !given.includes(p.id) && chosenFor(p) && inReach(p) &&
+    const near = opts.only ? opts.only.filter(id => !given.includes(id)).map(id => POIS[id]) : Object.values(POIS).filter(p => !given.includes(p.id) && chosenFor(p) && inReach(p) && !outOfReach(p.id) &&
       (p.type === 'city' ? opts.mixPct > 0 : opts.mixPct < 100) &&
       // North American borders need papers and often other insurance, so crossing one is the traveller's call
       (continentOf(p) !== 'NA' || countries.has(countryOf(p))) && (!advisedAgainst(p) || countries.has(countryOf(p))));
@@ -1533,7 +1589,7 @@ function createCore(DATA) {
 
   return {
     REGION_PRESETS, continentOf, countryOf, countryAt, landsBetween, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
-    legInfo, crowMph, corridor, roadBetween, roadPath, slicePath, seaPaths, cruisePaths, optimizeRoute, buildItinerary, planTrip, waysFor, otherWays, heading, bearing, wholeTrip, TOURS, tour, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
+    legInfo, crowMph, corridor, roadBetween, roadPath, slicePath, seaPaths, cruisePaths, optimizeRoute, buildItinerary: inSeason(buildItinerary), planTrip: inSeason(planTrip), waysFor, otherWays, heading, bearing, wholeTrip: inSeason(wholeTrip), TOURS, tour, clock, retime: inSeason(retime), season, WINTER, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
     presetStops, nearbyIds, autoSelect, scoreTier, currencyOf, findPrices, tripCosts, priceOn, cheapestPasses, milesByLand, airportsOf, hopBetween
   };
 }
