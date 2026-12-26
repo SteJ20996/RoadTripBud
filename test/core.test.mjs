@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { addStops, addAreas, addCampuses, addPorts, addRoads, addSights, markMedia, movePins } from '../tools/add_stops.mjs';
 import { readTickets } from '../tools/costs.mjs';
+import { PAGES, SITE, TEXTS } from '../tools/pages.mjs';
 import { setZooms, setSightZooms, pixelsApart, gap, FIRST, SMALL_FROM, LAST, APART, CLOSE, WELL_KNOWN } from '../tools/zoom_from.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const EAST = JSON.parse(read('data/east_parks.json'));
@@ -1721,4 +1722,40 @@ test('a high limit is not used up: no day goes over nine hours where the days al
   assert.ok(live.planTrip(far).minDays > 2, via);
   const long = live.planTrip({ ...far, limitHours: 14 });
   assert.ok(long.minDays <= 2 && long.route.includes(via) && long.days.every(d => d.driveHours > 9), via);
+});
+
+test('each language has a page of its own for search engines, and they all point to one another', () => {
+  const links = html => [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => m.slice(1)), one = (html, re) => { const all = [...html.matchAll(re)]; assert.equal(all.length, 1, String(re)); return all[0][1]; };
+  const app = read('index.html'), all = [...PAGES.map(p => [p.tag, `${SITE}/${p.path}`]), ['x-default', `${SITE}/`]], n = Object.keys(D.TOURS.trips).length, titles = new Set(), descs = new Set();
+  assert.equal(PAGES.length, text.LANG_COL && Object.keys(text.LANG_COL).length);
+  assert.deepEqual(PAGES.map(p => p.lang).sort(), Object.keys(text.LANG_COL).sort());
+  const open = read('.assetsignore').split('\n').filter(l => l[0] === '!').map(l => l.slice(1));
+  for (const { path, tag, lang } of [{ path: '', tag: 'en', lang: 'en' }, ...PAGES]) {
+    const html = path ? read(`${path}.html`) : app.slice(0, app.indexOf('<div id="app">')); // of the app, what comes before it
+    assert.ok(html.includes(`<html lang="${tag}"`), path);
+    assert.deepEqual(links(html), all, path); // Google leaves out those that are not returned
+    assert.equal(one(html, /<link rel="canonical" href="([^"]+)">/g), `${SITE}/${path}`);
+    const title = one(html, /<title>([^<]+)<\/title>/g), desc = one(html, /<meta name="description" content="([^"]+)">/g);
+    assert.match(title, /^RoadTrip Butler/);
+    assert.ok(title.length <= (/^(zh|ja|ko)/.test(lang) ? 45 : 75), title);
+    assert.ok(desc.includes(n) && !/undefined|null|NaN|\{|\|/.test(title + desc), desc);
+    titles.add(title); if (path) descs.add(desc);
+    for (const [, src] of html.matchAll(new RegExp(`(?:content|href)="${SITE}/([\\w./-]+\\.(?:jpg|png))"`, 'g'))) assert.ok(existsSync(new URL('../' + src, import.meta.url)), src);
+    if (!path) continue;
+    assert.ok(open.includes(`${path}.html`), `${path}.html is not published`);
+    assert.ok(Buffer.byteLength(html) < 2e5, 'opens at once, and far below the 2 MB that Googlebot reads');
+    const body = html.slice(html.indexOf('<body>'));
+    assert.ok(!/undefined|NaN|\{\w+\}|SJRT/.test(body), path);
+    assert.deepEqual([...body.matchAll(/#go\?lang=([\w-]+)&amp;tour=(\w+)/g)].map(m => (assert.equal(m[1], lang), m[2])).sort(), Object.keys(D.TOURS.trips).sort(), 'every route once');
+    assert.equal((body.match(/<h1/g) || []).length, 1);
+    if (lang === 'zh-CN') assert.ok(![...JSON.parse(read('data/t2s_chars.json')).from].some(c => !'乾著'.includes(c) && body.replace(/繁體中文|日本語/g, '').includes(c)), 'only Simplified characters');
+  }
+  assert.equal(titles.size, PAGES.length + 1);
+  assert.equal(descs.size, PAGES.length);
+  assert.ok(Buffer.byteLength(app.slice(0, app.indexOf('<div id="app">'))) < 1e6, 'the app says what it is within the part Googlebot reads');
+  assert.equal(JSON.parse(one(app, /<script type="application\/ld\+json">(.+?)<\/script>/g)).name, 'RoadTrip Butler');
+  assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>([^<]+)</g)].map(m => m[1]), [`${SITE}/`, ...PAGES.map(p => `${SITE}/${p.path}`)]);
+  assert.ok(read('robots.txt').includes(`Sitemap: ${SITE}/sitemap.xml`) && !read('robots.txt').includes('Disallow'));
+  assert.deepEqual(Object.keys(TEXTS).sort(), Object.keys(text.LANG_COL).sort());
+  assert.deepEqual(open.filter(f => !/^share\//.test(f)).sort(), ['index.html', 'sitemap.xml', 'robots.txt', 'favicon.png', ...PAGES.map(p => `${p.path}.html`)].sort(), 'nothing else is published');
 });

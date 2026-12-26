@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoadTrip Butler 自驾游路线规划：全球自驾路线与每日开车时间</title>
+<meta name="description" content="免费规划自驾游：选好起点、终点和天数，就排出每天的路线、开车时间和过夜地点。附 168 条全球推荐自驾路线、国家公园入口、房车营地和城市治安分区，不用注册。">
+<link rel="canonical" href="https://roadtripbutler.com/zh-hans">
+<link rel="alternate" hreflang="zh-Hant" href="https://roadtripbutler.com/zh-hant">
+<link rel="alternate" hreflang="zh-Hans" href="https://roadtripbutler.com/zh-hans">
+<link rel="alternate" hreflang="en" href="https://roadtripbutler.com/en">
+<link rel="alternate" hreflang="ko" href="https://roadtripbutler.com/ko">
+<link rel="alternate" hreflang="ja" href="https://roadtripbutler.com/ja">
+<link rel="alternate" hreflang="fr" href="https://roadtripbutler.com/fr">
+<link rel="alternate" hreflang="es" href="https://roadtripbutler.com/es">
+<link rel="alternate" hreflang="pt" href="https://roadtripbutler.com/pt">
+<link rel="alternate" hreflang="ar" href="https://roadtripbutler.com/ar">
+<link rel="alternate" hreflang="x-default" href="https://roadtripbutler.com/">
+<link rel="icon" type="image/png" sizes="192x192" href="https://roadtripbutler.com/favicon.png">
+<link rel="apple-touch-icon" href="https://roadtripbutler.com/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoadTrip Butler">
+<meta property="og:url" content="https://roadtripbutler.com/zh-hans">
+<meta property="og:title" content="RoadTrip Butler 自驾游路线规划：全球自驾路线与每日开车时间">
+<meta property="og:description" content="免费规划自驾游：选好起点、终点和天数，就排出每天的路线、开车时间和过夜地点。附 168 条全球推荐自驾路线、国家公园入口、房车营地和城市治安分区，不用注册。">
+<meta property="og:image" content="https://roadtripbutler.com/share/zh-hans.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#fff, #14171c); --sunk: light-dark(#f1f2f4, #1d2127); --ink: light-dark(#15181d, #eceef1); --muted: light-dark(#5a616b, #a3abb6); --line: light-dark(#dcdfe4, #333941); --act: light-dark(#173f8a, #9dbcff); --act-ink: light-dark(#fff, #0e1a33); }
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; -webkit-text-size-adjust: 100%; }
+:root:lang(zh-Hans) body { font-family: system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--act); text-underline-offset: 3px; }
+.sign { margin: 20px 0 28px; padding: 5px; border-radius: 16px; background: #173f8a; color: #fff; }
+.sign > div { padding: 22px 24px 26px; border: 2px solid #fff; border-radius: 11px; }
+.sign b { font-size: 17px; }
+h1 { margin: 6px 0 10px; font-size: clamp(25px, 5vw, 36px); line-height: 1.25; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.sign p { margin: 0 0 18px; max-width: 62ch; color: #dbe5fa; }
+.go { display: inline-block; padding: 11px 24px; border-radius: 10px; background: #fff; color: #173f8a; font-weight: 700; text-decoration: none; }
+img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.what { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 4px 32px; margin: 20px 0 0; }
+.what h2 { margin: 14px 0 2px; font-size: 18px; }
+.what p { margin: 0; }
+h2 { margin: 40px 0 6px; font-size: 25px; line-height: 1.3; }
+h3 { margin: 34px 0 4px; font-size: 20px; }
+h4 { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+nav ul, .routes { margin: 0; padding: 0; list-style: none; }
+.routes li { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.routes a { font-weight: 700; }
+.routes span { color: var(--muted); white-space: nowrap; }
+.routes small { display: block; font-size: 14.5px; }
+.routes small + small { color: var(--muted); }
+.routes small b { font-weight: 400; white-space: nowrap; }
+.routes small + small i { display: inline-block; width: 4px; height: 4px; margin-inline: 8px 4px; border-radius: 50%; background: currentColor; vertical-align: 3px; }
+.langs, .jump { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+footer { margin-top: 44px; padding-block: 22px 40px; border-top: 1px solid var(--line); }
+footer p { margin: 0 0 14px; }
+</style>
+</head>
+<body>
+<header>
+<div class="sign"><div><b>RoadTrip Butler</b>
+<h1>免费的<wbr>全球自驾游<wbr>路线规划</h1>
+<p>免费的全球自驾规划地图：帮你排好每天开多久、在哪里过夜。免费、不用注册。行程只存在这个浏览器里；换装置时，打开「汇出文字行程」里的连结就能接着用。</p>
+<a class="go" href="/#go?lang=zh-CN">开始规划</a></div></div>
+</header>
+<main>
+<img src="/share/zh-hans.jpg" width="1200" height="630" alt="RoadTrip Butler 自驾游路线规划：全球自驾路线与每日开车时间">
+<div class="what">
+<section><h2>排行程</h2>
+<p>选好起点、终点和天数，就排出每天的路线和开车时间。可以绕一圈回到起点，也可以在别处结束，还能把邮轮排进去。</p></section>
+<section><h2>照你的习惯</h2>
+<p>在「进阶偏好」里设定每天开几小时、开车住旅馆还是开露营车住营地，以及多看城市还是自然公园。</p></section>
+<section><h2>看清楚再出发</h2>
+<p>点地图上的小点看介绍、加进行程。放大到城市或公园，会出现景点、治安分区和观景点；公园卡片还有入口、露营地和野生动物提醒。</p></section>
+<section><h2>带着走</h2>
+<p>汇出文字行程，没讯号也能看，也能传给同伴或贴给 AI；还有旅费估算和货币换算。</p></section>
+</div>
+<h2>168 条推荐自驾路线</h2>
+<p>点一条就在地图上打开，再改起点、天数和每天开车的时数。天数、里程和时数是估算，不含实时路况。</p>
+<nav class="jump"><a href="#na">北美</a> <a href="#eu">欧洲</a> <a href="#ea">东亚</a> <a href="#oc">大洋洲</a> <a href="#sea">南亚与东南亚</a> <a href="#mea">中东与非洲</a> <a href="#sa">南美洲</a></nav>
+<h3 id="na">北美</h3>
+<h4>美国</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=socal">南加州</a> <span>约 5天</span>
+<small>洛杉矶、圣塔芭芭拉、死亡谷、约书亚树、圣地牙哥</small>
+<small><b>适合 10月–4月<i></i></b> <b>5 站<i></i></b> <b>1,003英里<i></i></b> <b>开车约 19小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=westcoast3">西海岸三州 (CA/OR/WA)</a> <span>约 20天</span>
+<small>旧金山、优胜美地、火山口湖、奥林匹克国家公园</small>
+<small><b>适合 10月<i></i></b> <b>24 站<i></i></b> <b>4,111英里<i></i></b> <b>开车约 85小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=sw4">美西四州经典</a> <span>约 29天</span>
+<small>大峡谷、锡安国家公园、拱门国家公园、优胜美地</small>
+<small><b>适合 10月<i></i></b> <b>42 站<i></i></b> <b>5,411英里<i></i></b> <b>开车约 107小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=rockies">落基山与黄石</a> <span>约 18天</span>
+<small>黄石国家公园、大提顿国家公园、冰川国家公园、落基山国家公园</small>
+<small><b>适合 9月<i></i></b> <b>25 站<i></i></b> <b>4,192英里<i></i></b> <b>开车约 80小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=northeast">美东名城与枫叶</a> <span>约 17天</span>
+<small>纽约市、波士顿、阿卡迪亚国家公园、华盛顿特区</small>
+<small><b>适合 9月–10月<i></i></b> <b>23 站<i></i></b> <b>2,749英里<i></i></b> <b>开车约 57小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=midwest">五大湖与中西部</a> <span>约 24天</span>
+<small>恶地国家公园、麦基诺岛、图画岩国家湖岸、圣路易斯大拱门</small>
+<small><b>适合 6月–9月<i></i></b> <b>26 站<i></i></b> <b>5,941英里<i></i></b> <b>开车约 103小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=hawaii">夏威夷 (HI)</a> <span>约 5天</span>
+<small>檀香山 / 欧胡岛、夏威夷火山 / 大岛、哈雷阿卡拉 / 茂宜岛、茂宜岛与哈纳之路、可爱岛纳帕利海岸</small>
+<small><b>适合 5月–10月<i></i></b> <b>5 站<i></i></b> <b>713英里<i></i></b> <b>开车约 1小时<i></i></b> <b>搭机 4 段</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_ca1">加州一号公路</a> <span>约 4天</span>
+<small>旧金山、蒙特雷与卡梅尔、大苏尔、圣塔芭芭拉、洛杉矶</small>
+<small><b>适合 3月–5月、9月–11月<i></i></b> <b>5 站<i></i></b> <b>458英里<i></i></b> <b>开车约 9小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_caparks">红杉、国王峡谷与优胜美地</a> <span>约 4天</span>
+<small>洛杉矶、红杉国家公园、国王峡谷、优胜美地</small>
+<small><b>适合 5月–10月<i></i></b> <b>4 站<i></i></b> <b>717英里<i></i></b> <b>开车约 15小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_az">亚利桑那环线</a> <span>约 6天</span>
+<small>凤凰城、仙人掌国家公园、土桑、化石林、纪念碑谷、羚羊谷、马蹄湾、大峡谷、弗拉格斯塔夫、塞多纳</small>
+<small><b>适合 3月–4月、10月–11月<i></i></b> <b>10 站<i></i></b> <b>1,076英里<i></i></b> <b>开车约 22小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_ut5">犹他五大国家公园</a> <span>约 6天</span>
+<small>盐湖城、锡安国家公园、布莱斯峡谷、圆顶礁、峡谷地、拱门国家公园</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>6 站<i></i></b> <b>947英里<i></i></b> <b>开车约 18小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_circle">拉斯维加斯出发大环线</a> <span>约 5天</span>
+<small>拉斯维加斯、胡佛水坝、大峡谷、纪念碑谷、羚羊谷、马蹄湾、布莱斯峡谷、锡安国家公园、火焰谷</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>9 站<i></i></b> <b>1,027英里<i></i></b> <b>开车约 20小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_co">科罗拉多环线</a> <span>约 7天</span>
+<small>丹佛、落基山国家公园、阿斯彭与褐铃山、甘尼森黑峡谷、梅萨维德、大沙丘国家公园、众神花园</small>
+<small><b>适合 6月–9月<i></i></b> <b>7 站<i></i></b> <b>1,092英里<i></i></b> <b>开车约 24小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_nm">新墨西哥环线</a> <span>约 4天</span>
+<small>阿尔伯克基、圣塔菲、卡尔斯巴德洞窟、白沙国家公园</small>
+<small><b>适合 4月–5月、10月–11月<i></i></b> <b>4 站<i></i></b> <b>766英里<i></i></b> <b>开车约 15小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_tx">德州环线</a> <span>约 5天</span>
+<small>达拉斯、休士顿、奥斯汀、大弯曲国家公园</small>
+<small><b>适合 11月–4月<i></i></b> <b>4 站<i></i></b> <b>1,430英里<i></i></b> <b>开车约 23小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_or">奥勒冈：瀑布、火山口湖与海岸</a> <span>约 4天</span>
+<small>波特兰、佳能海滩、火山口湖、马特诺玛瀑布</small>
+<small><b>适合 7月–10月<i></i></b> <b>4 站<i></i></b> <b>699英里<i></i></b> <b>开车约 14小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_wa">华盛顿州三大国家公园</a> <span>约 4天</span>
+<small>西雅图、北瀑布国家公园、奥林匹克国家公园、雷尼尔山</small>
+<small><b>适合 7月–9月<i></i></b> <b>4 站<i></i></b> <b>574英里<i></i></b> <b>开车约 15小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_yellowstone">黄石到冰川</a> <span>约 5天</span>
+<small>杰克逊霍尔、大提顿国家公园、黄石国家公园、博兹曼、海伦娜、冰川国家公园</small>
+<small><b>适合 7月–9月<i></i></b> <b>6 站<i></i></b> <b>581英里<i></i></b> <b>开车约 12小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_id">爱达荷南部</a> <span>约 3天</span>
+<small>博伊西、肖肖尼瀑布、月球陨石坑</small>
+<small><b>适合 5月–6月<i></i></b> <b>3 站<i></i></b> <b>386英里<i></i></b> <b>开车约 7小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_dakota">达科他：总统山与恶地</a> <span>约 4天</span>
+<small>风洞与总统山、恶地国家公园、罗斯福国家公园、魔鬼塔</small>
+<small><b>适合 5月–9月<i></i></b> <b>4 站<i></i></b> <b>850英里<i></i></b> <b>开车约 15小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_mi">密西根湖岸环线</a> <span>约 4天</span>
+<small>底特律、睡熊沙丘国家湖岸、图画岩国家湖岸、麦基诺岛</small>
+<small><b>适合 6月–10月<i></i></b> <b>4 站<i></i></b> <b>933英里<i></i></b> <b>开车约 17小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_wi">威斯康辛湖岸</a> <span>约 3天</span>
+<small>密尔瓦基、多尔县与半岛州立公园、使徒群岛</small>
+<small><b>适合 6月–10月<i></i></b> <b>3 站<i></i></b> <b>887英里<i></i></b> <b>开车约 17小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_mn">明尼苏达与苏必略湖</a> <span>约 3天</span>
+<small>明尼阿波利斯、使徒群岛、探险家国家公园</small>
+<small><b>适合 6月–9月<i></i></b> <b>3 站<i></i></b> <b>805英里<i></i></b> <b>开车约 16小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_oh">俄亥俄：凯霍加谷与霍金丘陵</a> <span>约 3天</span>
+<small>克里夫兰 &amp; 凯霍加谷、哥伦布、霍金丘陵州立公园</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>3 站<i></i></b> <b>409英里<i></i></b> <b>开车约 7小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_ky">肯塔基：巨穴与红河峡谷</a> <span>约 4天</span>
+<small>路易维尔、猛犸洞国家公园、坎伯兰岬口、红河峡谷与天然桥</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>4 站<i></i></b> <b>531英里<i></i></b> <b>开车约 10小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_blueridge">蓝岭大道</a> <span>约 3天</span>
+<small>华盛顿特区、仙纳度国家公园、阿什维尔与蓝岭大道、大烟山国家公园</small>
+<small><b>适合 5月–10月<i></i></b> <b>4 站<i></i></b> <b>567英里<i></i></b> <b>开车约 11小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_lowcountry">查尔斯顿到乔治亚海岸</a> <span>约 5天</span>
+<small>查尔斯顿、萨凡纳、坎伯兰岛国家海岸、奥克弗诺基沼泽、康加里国家公园</small>
+<small><b>适合 3月–5月、10月–11月<i></i></b> <b>5 站<i></i></b> <b>667英里<i></i></b> <b>开车约 12小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_fl">佛罗里达环线</a> <span>约 6天</span>
+<small>迈阿密、比斯坎国家公园、大沼泽地国家公园、基韦斯特与七哩桥、奥兰多、卡纳维尔国家海岸</small>
+<small><b>适合 11月–4月<i></i></b> <b>6 站<i></i></b> <b>865英里<i></i></b> <b>开车约 17小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_newengland">新英格兰赏枫</a> <span>约 5天</span>
+<small>波士顿、佛蒙特绿山赏枫、弗兰科尼亚隘口、新罕布夏白山赏枫、阿卡迪亚国家公园</small>
+<small><b>适合 9月–10月<i></i></b> <b>5 站<i></i></b> <b>799英里<i></i></b> <b>开车约 15小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_ny">纽约州环线</a> <span>约 5天</span>
+<small>纽约市、沃特金斯峡谷与五指湖、莱奇沃斯州立公园、尼亚加拉瀑布、阿第伦达克公园</small>
+<small><b>适合 6月–10月<i></i></b> <b>5 站<i></i></b> <b>1,090英里<i></i></b> <b>开车约 21小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_pa">宾州环线</a> <span>约 4天</span>
+<small>费城、德拉瓦水峡、匹兹堡、盖茨堡国家军事公园</small>
+<small><b>适合 9月–10月<i></i></b> <b>4 站<i></i></b> <b>724英里<i></i></b> <b>开车约 13小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_wv">西维吉尼亚山地</a> <span>约 3天</span>
+<small>哈珀斯费里、黑水瀑布与迦南谷、新河峡谷国家公园</small>
+<small><b>适合 9月–10月<i></i></b> <b>3 站<i></i></b> <b>597英里<i></i></b> <b>开车约 11小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_ak">阿拉斯加公路：丹奈利与基奈</a> <span>约 3天</span>
+<small>安克拉治、基奈峡湾与苏厄德、丹奈利国家公园</small>
+<small><b>适合 6月–8月<i></i></b> <b>3 站<i></i></b> <b>726英里<i></i></b> <b>开车约 14小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_nv">内华达：大盆地与太浩湖</a> <span>约 4天</span>
+<small>拉斯维加斯、大盆地、雷诺、太浩湖</small>
+<small><b>适合 6月–10月<i></i></b> <b>4 站<i></i></b> <b>1,212英里<i></i></b> <b>开车约 22小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_tn">田纳西：纳许维尔到大烟山</a> <span>约 4天</span>
+<small>纳许维尔、大南叉国家河流、坎伯兰岬口、大烟山国家公园</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>4 站<i></i></b> <b>568英里<i></i></b> <b>开车约 11小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=us_nc">北卡罗来纳：高山到外滩群岛</a> <span>约 5天</span>
+<small>夏洛特 &amp; 蓝岭公路、阿什维尔与蓝岭大道、大烟山国家公园、外滩群岛与哈特拉斯角</small>
+<small><b>适合 5月–6月<i></i></b> <b>4 站<i></i></b> <b>1,096英里<i></i></b> <b>开车约 20小时</b></small></li>
+</ul>
+<h4>加拿大</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=ca_west">加西与洛矶山 (BC/AB)</a> <span>约 11天</span>
+<small>温哥华、基隆拿与欧肯纳根酒谷、幽鹤国家公园翡翠湖、德兰赫勒恐龙恶地、沃特顿湖国家公园、卡加利、班夫国家公园、贾斯珀国家公园、惠斯勒海天公路、托菲诺太平洋沿岸、维多利亚与布查特花园</small>
+<small><b>适合 6月–9月<i></i></b> <b>11 站<i></i></b> <b>3,669公里<i></i></b> <b>开车约 42小时<i></i></b> <b>渡轮 2 段</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=ca_east">加东枫叶与海洋四省</a> <span>约 19天</span>
+<small>尼亚加拉瀑布（加侧）、魁北克城、布雷顿角高地国家公园、格罗斯莫讷国家公园</small>
+<small><b>适合 6月–9月<i></i></b> <b>21 站<i></i></b> <b>8,919公里<i></i></b> <b>开车约 76小时<i></i></b> <b>搭机 2 段</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=ca_rockies">加拿大洛矶山环线</a> <span>约 6天</span>
+<small>卡加利、班夫国家公园、贾斯珀国家公园、幽鹤国家公园翡翠湖、德兰赫勒恐龙恶地、沃特顿湖国家公园</small>
+<small><b>适合 6月–9月<i></i></b> <b>6 站<i></i></b> <b>1,741公里<i></i></b> <b>开车约 22小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=ca_ontario">安大略环线</a> <span>约 7天</span>
+<small>多伦多、尼亚加拉瀑布（加侧）、布鲁斯半岛国家公园、基拉尼省立公园、阿冈昆省立公园、渥太华、千岛国家公园</small>
+<small><b>适合 6月–10月<i></i></b> <b>7 站<i></i></b> <b>2,060公里<i></i></b> <b>开车约 26小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=ca_quebec">魁北克与加斯佩半岛</a> <span>约 7天</span>
+<small>蒙特娄、翠湖山庄、莫里斯国家公园、魁北克城、佛里昂国家公园与佩尔塞</small>
+<small><b>适合 6月–9月<i></i></b> <b>5 站<i></i></b> <b>2,206公里<i></i></b> <b>开车约 28小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=ca_maritimes">加拿大滨海三省</a> <span>约 7天</span>
+<small>哈利法克斯、布雷顿角高地国家公园、夏洛特敦与爱德华王子岛、库奇布格瓦克国家公园、弗雷德里克顿、芬迪国家公园、克吉姆库吉克国家公园</small>
+<small><b>适合 6月–10月<i></i></b> <b>7 站<i></i></b> <b>2,200公里<i></i></b> <b>开车约 27小时</b></small></li>
+</ul>
+<h4>墨西哥</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=mx_yucatan">犹加敦半岛环线</a> <span>约 5天</span>
+<small>坎昆、图卢姆玛雅遗址、巴卡拉尔七色湖、梅里达、奇琴伊察</small>
+<small><b>适合 12月–4月<i></i></b> <b>5 站<i></i></b> <b>1,014公里<i></i></b> <b>开车约 13小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=mx_bajio">墨西哥中部殖民古城</a> <span>约 4天</span>
+<small>墨西哥城、特奥蒂瓦坎金字塔、圣米格尔德阿连德、瓜纳华托</small>
+<small><b>适合 11月–4月<i></i></b> <b>4 站<i></i></b> <b>769公里<i></i></b> <b>开车约 10小时</b></small></li>
+</ul>
+<h3 id="eu">欧洲</h3>
+<h4>跨国路线</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=eu_west">西欧经典 (法/瑞/意/德)</a> <span>约 16天</span>
+<small>圣米歇尔山、策马特与马特洪峰、五渔村、罗马</small>
+<small><b>适合 6月、9月<i></i></b> <b>18 站<i></i></b> <b>6,614公里<i></i></b> <b>开车约 73小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=eu_alps">阿尔卑斯自驾 (瑞/奥/多洛米蒂)</a> <span>约 8天</span>
+<small>苏黎世、因特拉肯与少女峰、策马特与马特洪峰、多洛米蒂山脉、哈尔施塔特、维也纳、慕尼黑、新天鹅堡</small>
+<small><b>适合 6月–9月<i></i></b> <b>8 站<i></i></b> <b>2,181公里<i></i></b> <b>开车约 27小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=eu_balkans">巴尔干半岛自驾</a> <span>约 14天</span>
+<small>布莱德湖与特里格拉夫、十六湖国家公园、科托湾、奥赫里德</small>
+<small><b>适合 5月–6月、9月–10月<i></i></b> <b>19 站<i></i></b> <b>3,573公里<i></i></b> <b>开车约 49小时<i></i></b> <b>渡轮 2 段</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=ie_ring">爱尔兰环岛</a> <span>约 6天</span>
+<small>都柏林、贝尔法斯特、巨人堤道、高威、莫赫悬崖与高威、基拉尼与凯里环线</small>
+<small><b>适合 5月–9月<i></i></b> <b>6 站<i></i></b> <b>1,131公里<i></i></b> <b>开车约 16小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=eu_baltic">波罗的海三国</a> <span>约 4天</span>
+<small>维尔纽斯与特拉凯、里加、高亚国家公园与锡古尔达、拉赫马国家公园、塔林</small>
+<small><b>适合 5月–9月<i></i></b> <b>5 站<i></i></b> <b>756公里<i></i></b> <b>开车约 10小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=eu_danube">布拉格、维也纳到布达佩斯</a> <span>约 4天</span>
+<small>布拉格、捷克克鲁姆洛夫、瓦豪河谷、维也纳、布达佩斯</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>5 站<i></i></b> <b>642公里<i></i></b> <b>开车约 7小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=eu_benelux">荷比卢环线</a> <span>约 6天</span>
+<small>阿姆斯特丹、鹿特丹与小孩堤防、布鲁日与根特、根特、布鲁塞尔、卢森堡市</small>
+<small><b>适合 4月–9月<i></i></b> <b>6 站<i></i></b> <b>982公里<i></i></b> <b>开车约 12小时</b></small></li>
+</ul>
+<h4>法国</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=fr_normandy">诺曼第与罗亚尔河城堡</a> <span>约 4天</span>
+<small>巴黎、罗亚尔河谷城堡、圣米歇尔山、埃特勒塔与诺曼第海岸</small>
+<small><b>适合 4月–6月、9月–10月<i></i></b> <b>4 站<i></i></b> <b>961公里<i></i></b> <b>开车约 11小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=fr_alsace">香槟与阿尔萨斯酒乡</a> <span>约 4天</span>
+<small>巴黎、汉斯与香槟区、史特拉斯堡与科尔马、科尔马</small>
+<small><b>适合 9月–10月<i></i></b> <b>4 站<i></i></b> <b>1,120公里<i></i></b> <b>开车约 11小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=fr_provence">普罗旺斯与蔚蓝海岸</a> <span>约 4天</span>
+<small>尼斯与蔚蓝海岸、韦尔东大峡谷、普罗旺斯与亚维侬、马赛与蔚蓝峡湾</small>
+<small><b>适合 4月–6月、9月–10月<i></i></b> <b>4 站<i></i></b> <b>631公里<i></i></b> <b>开车约 8小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=fr_southwest">波尔多与法国西南</a> <span>约 4天</span>
+<small>波尔多与比拉沙丘、多尔多涅与拉斯科洞窟、卡尔卡松城堡、比亚里兹</small>
+<small><b>适合 5月–6月、9月–10月<i></i></b> <b>4 站<i></i></b> <b>1,099公里<i></i></b> <b>开车约 11小时</b></small></li>
+</ul>
+<h4>意大利</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=it_lakes">北义湖区与多洛米蒂</a> <span>约 6天</span>
+<small>米兰与科莫湖、科莫湖、多洛米蒂山脉、威尼斯、维洛纳与加尔达湖、加尔达湖</small>
+<small><b>适合 6月–9月<i></i></b> <b>6 站<i></i></b> <b>941公里<i></i></b> <b>开车约 11小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=it_tuscany">托斯卡纳与五渔村</a> <span>约 5天</span>
+<small>佛罗伦斯与托斯卡纳、波隆那、五渔村、卢卡与比萨、奥尔恰谷与西恩纳</small>
+<small><b>适合 4月–6月、9月–10月<i></i></b> <b>5 站<i></i></b> <b>760公里<i></i></b> <b>开车约 9小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=it_south">南义：拿坡里到普利亚</a> <span>约 4天</span>
+<small>拿坡里与庞贝、阿马尔菲海岸与波西塔诺、马泰拉石窟城、阿尔贝罗贝洛与普利亚、莱切</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>5 站<i></i></b> <b>491公里<i></i></b> <b>开车约 7小时</b></small></li>
+</ul>
+<h4>英国</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=gb_highlands">苏格兰高地与天空岛</a> <span>约 5天</span>
+<small>爱丁堡与苏格兰高地、格伦科峡谷与威廉堡、天空岛、印威内斯与尼斯湖、凯恩戈姆国家公园</small>
+<small><b>适合 5月–9月<i></i></b> <b>5 站<i></i></b> <b>512英里<i></i></b> <b>开车约 11小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=gb_southwest">科兹窝、巴斯与康瓦尔</a> <span>约 4天</span>
+<small>伦敦、科兹窝、康瓦尔与圣艾夫斯、巴斯与科兹窝</small>
+<small><b>适合 4月–6月、9月<i></i></b> <b>4 站<i></i></b> <b>648英里<i></i></b> <b>开车约 12小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=gb_parks">英格兰与威尔斯国家公园</a> <span>约 4天</span>
+<small>约克、峰区国家公园、斯诺多尼亚国家公园、湖区国家公园</small>
+<small><b>适合 4月–9月<i></i></b> <b>4 站<i></i></b> <b>432英里<i></i></b> <b>开车约 9小时</b></small></li>
+</ul>
+<h4>德国</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=de_romantic">罗曼蒂克大道与巴伐利亚</a> <span>约 5天</span>
+<small>慕尼黑、国王湖与贝希特斯加登、新天鹅堡、罗腾堡与罗曼蒂克大道、纽伦堡</small>
+<small><b>适合 5月–10月<i></i></b> <b>5 站<i></i></b> <b>917公里<i></i></b> <b>开车约 11小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=de_rhine">莱茵河、摩泽尔河与黑森林</a> <span>约 4天</span>
+<small>科隆、科赫姆与摩泽尔河谷、莱茵河中上游河谷、海德堡、黑森林</small>
+<small><b>适合 4月–10月<i></i></b> <b>5 站<i></i></b> <b>555公里<i></i></b> <b>开车约 7小时</b></small></li>
+</ul>
+<h4>西班牙</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=es_andalusia">安达鲁西亚白色山城</a> <span>约 5天</span>
+<small>塞维利亚、隆达与白色山城、马拉加、格拉纳达阿尔罕布拉宫、哥多华</small>
+<small><b>适合 3月–5月、10月<i></i></b> <b>5 站<i></i></b> <b>655公里<i></i></b> <b>开车约 9小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=es_north">西班牙北部海岸</a> <span>约 3天</span>
+<small>圣塞巴斯提安、毕尔包与圣塞巴斯提安、欧洲之峰国家公园、圣地牙哥德孔波斯特拉</small>
+<small><b>适合 6月–9月<i></i></b> <b>4 站<i></i></b> <b>721公里<i></i></b> <b>开车约 8小时</b></small></li>
+</ul>
+<h4>阿尔巴尼亚</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=al_south">阿尔巴尼亚南部</a> <span>约 3天</span>
+<small>培拉特、吉诺卡斯特、布特林特与克萨米尔</small>
+<small><b>适合 4月–6月、9月–10月<i></i></b> <b>3 站<i></i></b> <b>364公里<i></i></b> <b>开车约 7小时</b></small></li>
+</ul>
+<h4>奥地利</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=at_alps">奥地利：维也纳到阿尔卑斯</a> <span>约 5天</span>
+<small>维也纳、瓦豪河谷、哈尔施塔特、萨尔斯堡、大钟山高山公路、因斯布鲁克</small>
+<small><b>适合 5月–10月<i></i></b> <b>6 站<i></i></b> <b>719公里<i></i></b> <b>开车约 10小时</b></small></li>
+</ul>
+<h4>保加利亚</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=bg_loop">保加利亚环线</a> <span>约 4天</span>
+<small>索菲亚与里拉修道院、里拉修道院、普罗夫迪夫、大特尔诺沃</small>
+<small><b>适合 5月–6月、9月–10月<i></i></b> <b>4 站<i></i></b> <b>793公里<i></i></b> <b>开车约 10小时</b></small></li>
+</ul>
+<h4>比利时</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=be_flanders">法兰德斯古城</a> <span>约 3天</span>
+<small>布鲁塞尔、根特、布鲁日与根特</small>
+<small><b>适合 4月–10月<i></i></b> <b>3 站<i></i></b> <b>209公里<i></i></b> <b>开车约 3小时</b></small></li>
+</ul>
+<h4>冰岛</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=is_ring">冰岛环岛</a> <span>约 5天</span>
+<small>雷克雅维克与冰岛环岛、斯奈山半岛、米湖与阿克雷里、杰古沙龙冰河湖、维克与黑沙滩</small>
+<small><b>适合 6月–9月<i></i></b> <b>5 站<i></i></b> <b>1,477公里<i></i></b> <b>开车约 20小时</b></small></li>
+</ul>
+<h4>波兰</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=pl_loop">波兰环线</a> <span>约 5天</span>
+<small>华沙、克拉科夫、札科帕内、弗罗茨瓦夫、格但斯克与马尔堡</small>
+<small><b>适合 5月–6月、9月–10月<i></i></b> <b>5 站<i></i></b> <b>1,592公里<i></i></b> <b>开车约 17小时</b></small></li>
+</ul>
+<h4>捷克</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=cz_loop">布拉格与波希米亚</a> <span>约 3天</span>
+<small>布拉格、库特纳霍拉、捷克克鲁姆洛夫</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>3 站<i></i></b> <b>422公里<i></i></b> <b>开车约 5小时</b></small></li>
+</ul>
+<h4>克罗地亚</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=hr_coast">克罗埃西亚海岸</a> <span>约 6天</span>
+<small>札格瑞布、罗维尼、十六湖国家公园、札达尔、斯普利特、赫瓦尔岛、杜布罗夫尼克</small>
+<small><b>适合 5月–9月<i></i></b> <b>7 站<i></i></b> <b>1,056公里<i></i></b> <b>开车约 10小时<i></i></b> <b>渡轮 2 段</b></small></li>
+</ul>
+<h4>罗马尼亚</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=ro_transylvania">外西凡尼亚环线</a> <span>约 5天</span>
+<small>布加勒斯特、外西凡尼亚与布朗城堡、锡吉什瓦拉、锡比乌、川斯发格拉山公路</small>
+<small><b>适合 7月–9月<i></i></b> <b>5 站<i></i></b> <b>740公里<i></i></b> <b>开车约 12小时</b></small></li>
+</ul>
+<h4>挪威</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=no_fjords">挪威峡湾环线</a> <span>约 6天</span>
+<small>奥斯陆、尤通黑门国家公园、盖伦格峡湾、奥勒松、卑尔根与松恩峡湾、圣坛岩与吕瑟峡湾</small>
+<small><b>适合 6月–9月<i></i></b> <b>6 站<i></i></b> <b>1,687公里<i></i></b> <b>开车约 29小时</b></small></li>
+</ul>
+<h4>葡萄牙</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=pt_all">葡萄牙南北纵贯</a> <span>约 4天</span>
+<small>波尔图与杜罗河谷、斗罗河谷、里斯本与辛特拉、埃武拉、阿尔加维与拉古什</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>5 站<i></i></b> <b>880公里<i></i></b> <b>开车约 10小时</b></small></li>
+</ul>
+<h4>瑞士</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=ch_grand">瑞士环线</a> <span>约 7天</span>
+<small>苏黎世、琉森、因特拉肯与少女峰、日内瓦与蒙特勒、策马特与马特洪峰、卢加诺、圣莫里兹与伯连纳山口</small>
+<small><b>适合 4月–10月<i></i></b> <b>7 站<i></i></b> <b>1,104公里<i></i></b> <b>开车约 15小时</b></small></li>
+</ul>
+<h4>斯洛文尼亚</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=si_loop">斯洛维尼亚：湖泊到海岸</a> <span>约 3天</span>
+<small>卢布亚纳、布莱德湖与特里格拉夫、皮兰</small>
+<small><b>适合 4月–6月、9月–10月<i></i></b> <b>3 站<i></i></b> <b>343公里<i></i></b> <b>开车约 4小时</b></small></li>
+</ul>
+<h4>希腊</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=gr_mainland">希腊本土环线</a> <span>约 6天</span>
+<small>雅典、纳夫普利翁与迈锡尼、札戈里与维科斯峡谷、塞萨洛尼基、梅黛奥拉修道院群、德尔菲</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>6 站<i></i></b> <b>1,484公里<i></i></b> <b>开车约 18小时</b></small></li>
+</ul>
+<h3 id="ea">东亚</h3>
+<h4>中国</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_jiangnan">江南水乡与徽州</a> <span>约 7天</span>
+<small>上海、西塘古镇、宁波与普陀山、绍兴、杭州西湖与乌镇、莫干山、千岛湖、婺源与景德镇、黄山风景区、南京、无锡与太湖、苏州与周庄</small>
+<small><b>适合 3月–5月、10月–11月<i></i></b> <b>12 站<i></i></b> <b>1,588公里<i></i></b> <b>开车约 19小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_fujian">福建土楼与海岸</a> <span>约 8天</span>
+<small>厦门与福建土楼、泉州、平潭岛、福州、霞浦与太姥山、武夷山、泰宁大金湖、永定与南靖土楼</small>
+<small><b>适合 10月–11月<i></i></b> <b>8 站<i></i></b> <b>1,522公里<i></i></b> <b>开车约 17小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_shanxi">山西与陕北古迹</a> <span>约 7天</span>
+<small>太原与晋祠、平遥古城、韩城与党家村、壶口瀑布、延安、碛口古镇、老牛湾黄河大峡谷、大同云冈石窟、雁门关、五台山</small>
+<small><b>适合 5月–10月<i></i></b> <b>10 站<i></i></b> <b>2,087公里<i></i></b> <b>开车约 27小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_chuandian">川西与滇西北</a> <span>约 11天</span>
+<small>四姑娘山、稻城亚丁、梅里雪山、泸沽湖</small>
+<small><b>适合 5月–6月、9月–10月<i></i></b> <b>13 站<i></i></b> <b>3,045公里<i></i></b> <b>开车约 49小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_guizhou">贵州山水与侗苗村寨</a> <span>约 6天</span>
+<small>贵阳、荔波小七孔、肇兴侗寨、西江千户苗寨与镇远、梵净山、遵义、赤水丹霞、织金洞与百里杜鹃、黄果树瀑布</small>
+<small><b>适合 4月–10月<i></i></b> <b>9 站<i></i></b> <b>1,925公里<i></i></b> <b>开车约 22小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_qinggan">青甘大环线</a> <span>约 7天</span>
+<small>西宁、青海湖、茶卡盐湖、大柴旦翡翠湖、敦煌与青甘大环线、嘉峪关、张掖七彩丹霞</small>
+<small><b>适合 6月–9月<i></i></b> <b>7 站<i></i></b> <b>2,057公里<i></i></b> <b>开车约 23小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_xinjiang">新疆大环线</a> <span>约 9天</span>
+<small>乌鲁木齐与天山天池、吐鲁番、库车、巴音布鲁克与独库公路、那拉提草原、赛里木湖与伊犁、喀纳斯、可可托海</small>
+<small><b>适合 6月–9月<i></i></b> <b>8 站<i></i></b> <b>3,396公里<i></i></b> <b>开车约 42小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_dianxinan">大理、腾冲与西双版纳</a> <span>约 5天</span>
+<small>昆明与石林、大理与洱海、腾冲、景迈山古茶林、西双版纳</small>
+<small><b>适合 11月–3月<i></i></b> <b>5 站<i></i></b> <b>2,013公里<i></i></b> <b>开车约 23小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_diandong">滇东南梯田与喀斯特</a> <span>约 5天</span>
+<small>昆明与石林、建水古城、元阳梯田、普者黑、罗平油菜花海与九龙瀑布</small>
+<small><b>适合 2月–3月<i></i></b> <b>5 站<i></i></b> <b>1,036公里<i></i></b> <b>开车约 15小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_jiuzhai">九寨沟与川北环线</a> <span>约 6天</span>
+<small>成都与九寨沟、四姑娘山、若尔盖草原、九寨沟与黄龙、剑门关、阆中古城</small>
+<small><b>适合 6月–10月<i></i></b> <b>6 站<i></i></b> <b>1,682公里<i></i></b> <b>开车约 23小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_xizang">西藏：拉萨、林芝与珠峰</a> <span>约 6天</span>
+<small>拉萨与布达拉宫、日喀则、珠峰大本营（北坡）、纳木错、林芝与巴松措</small>
+<small><b>适合 5月–9月<i></i></b> <b>5 站<i></i></b> <b>2,354公里<i></i></b> <b>开车约 31小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_gannan">甘南与陇东</a> <span>约 5天</span>
+<small>兰州、夏河拉卜楞寺、扎尕那、天水麦积山石窟、平凉崆峒山</small>
+<small><b>适合 6月–9月<i></i></b> <b>5 站<i></i></b> <b>1,485公里<i></i></b> <b>开车约 18小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_ningxia">宁夏：西夏陵、沙漠与石窟</a> <span>约 3天</span>
+<small>银川与西夏陵、沙坡头、固原须弥山石窟</small>
+<small><b>适合 5月–10月<i></i></b> <b>3 站<i></i></b> <b>772公里<i></i></b> <b>开车约 8小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_neimeng">内蒙古：青城、五当召与响沙湾</a> <span>约 3天</span>
+<small>呼和浩特、包头与五当召、鄂尔多斯与响沙湾</small>
+<small><b>适合 5月–10月<i></i></b> <b>3 站<i></i></b> <b>558公里<i></i></b> <b>开车约 6小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_hebei">长城、承德与塞外草原</a> <span>约 5天</span>
+<small>北京、张家口草原天路与崇礼、塞罕坝与乌兰布统草原、承德避暑山庄与金山岭长城、山海关与北戴河</small>
+<small><b>适合 7月–9月<i></i></b> <b>5 站<i></i></b> <b>1,344公里<i></i></b> <b>开车约 16小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_dongbei">哈尔滨、长白山与吉林</a> <span>约 5天</span>
+<small>哈尔滨、长春、吉林市与松花湖、长白山天池、镜泊湖</small>
+<small><b>适合 6月–9月<i></i></b> <b>5 站<i></i></b> <b>1,349公里<i></i></b> <b>开车约 15小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_liaoning">辽宁海岸环线</a> <span>约 5天</span>
+<small>沈阳、本溪水洞、丹东、大连与旅顺、盘锦红海滩</small>
+<small><b>适合 5月–10月<i></i></b> <b>5 站<i></i></b> <b>1,088公里<i></i></b> <b>开车约 13小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_shandong">山东：泰山到海岸</a> <span>约 6天</span>
+<small>济南、泰山与曲阜、青岛与崂山、烟台与蓬莱、潍坊与青州、东营黄河口湿地</small>
+<small><b>适合 5月–10月<i></i></b> <b>6 站<i></i></b> <b>1,350公里<i></i></b> <b>开车约 15小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_henan">中原古都与太行</a> <span>约 7天</span>
+<small>郑州与少林寺、嵩山少林寺、栾川老君山、洛阳龙门石窟、云台山、安阳殷墟与红旗渠、开封</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>7 站<i></i></b> <b>1,040公里<i></i></b> <b>开车约 12小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_shaanxi">陕西：关中到汉中</a> <span>约 6天</span>
+<small>西安、华山、韩城与党家村、延安、宝鸡与法门寺、汉中</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>6 站<i></i></b> <b>1,436公里<i></i></b> <b>开车约 16小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_hubei">湖北：三峡、神农架与武当山</a> <span>约 6天</span>
+<small>武汉、荆州古城、宜昌与三峡大坝、神农架、武当山、襄阳</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>6 站<i></i></b> <b>1,162公里<i></i></b> <b>开车约 15小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_hunan">湖南环线</a> <span>约 7天</span>
+<small>长沙、南岳衡山、郴州东江湖、崀山、凤凰古城、张家界、岳阳</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>7 站<i></i></b> <b>1,767公里<i></i></b> <b>开车约 21小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_jiangxi">江西名山与婺源</a> <span>约 5天</span>
+<small>南昌、庐山、婺源与景德镇、三清山、龙虎山</small>
+<small><b>适合 3月–4月、10月–11月<i></i></b> <b>5 站<i></i></b> <b>827公里<i></i></b> <b>开车约 11小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_anhui">安徽三大名山</a> <span>约 4天</span>
+<small>合肥与巢湖、天柱山、九华山、黄山风景区</small>
+<small><b>适合 4月–5月、10月–11月<i></i></b> <b>4 站<i></i></b> <b>787公里<i></i></b> <b>开车约 9小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_zhejiang">浙江山海环线</a> <span>约 8天</span>
+<small>杭州西湖与乌镇、绍兴、宁波与普陀山、雁荡山与楠溪江、神仙居与临海古城、丽水与云和梯田、衢州江郎山与廿八都、千岛湖</small>
+<small><b>适合 4月–5月、10月–11月<i></i></b> <b>8 站<i></i></b> <b>1,302公里<i></i></b> <b>开车约 16小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_jiangsu">江苏：运河、湿地与园林</a> <span>约 6天</span>
+<small>南京、扬州、淮安、盐城黄海湿地、苏州与周庄、无锡与太湖</small>
+<small><b>适合 4月–5月、9月–11月<i></i></b> <b>6 站<i></i></b> <b>940公里<i></i></b> <b>开车约 11小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_guangdong">广东环线</a> <span>约 8天</span>
+<small>广州、肇庆、开平碉楼、珠海、深圳、惠州西湖与罗浮山、潮州与汕头、丹霞山</small>
+<small><b>适合 10月–12月<i></i></b> <b>8 站<i></i></b> <b>1,539公里<i></i></b> <b>开车约 17小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_guangxi">广西环线</a> <span>约 7天</span>
+<small>桂林与阳朔、三江程阳风雨桥、柳州、南宁、德天瀑布、北海与涠洲岛、黄姚古镇</small>
+<small><b>适合 9月–11月<i></i></b> <b>7 站<i></i></b> <b>1,889公里<i></i></b> <b>开车约 23小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_hainan">海南环岛</a> <span>约 4天</span>
+<small>海口、万宁、三亚、五指山</small>
+<small><b>适合 11月–4月<i></i></b> <b>4 站<i></i></b> <b>594公里<i></i></b> <b>开车约 8小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_sanxia">重庆到三峡</a> <span>约 4天</span>
+<small>重庆与武隆天坑、武隆天生三桥与仙女山、恩施大峡谷、巫山小三峡与奉节白帝城、宜昌与三峡大坝</small>
+<small><b>适合 4月–5月、9月–10月<i></i></b> <b>5 站<i></i></b> <b>827公里<i></i></b> <b>开车约 12小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_nanjiang">南疆：独库公路到帕米尔</a> <span>约 4天</span>
+<small>乌鲁木齐与天山天池、巴音布鲁克与独库公路、库车、喀什、塔什库尔干与喀喇昆仑公路</small>
+<small><b>适合 6月–9月<i></i></b> <b>5 站<i></i></b> <b>1,659公里<i></i></b> <b>开车约 21小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_hulun">呼伦贝尔、漠河与阿尔山</a> <span>约 7天</span>
+<small>齐齐哈尔与扎龙湿地、阿尔山、呼伦贝尔草原、漠河与北极村、五大连池</small>
+<small><b>适合 6月–9月<i></i></b> <b>5 站<i></i></b> <b>2,430公里<i></i></b> <b>开车约 35小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cn_ejina">额济纳胡杨林与巴丹吉林沙漠</a> <span>约 4天</span>
+<small>张掖七彩丹霞、嘉峪关、额济纳胡杨林、巴丹吉林沙漠</small>
+<small><b>适合 10月<i></i></b> <b>4 站<i></i></b> <b>1,429公里<i></i></b> <b>开车约 20小时</b></small></li>
+</ul>
+<h4>日本</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=jp_hokkaido">北海道环岛</a> <span>约 8天</span>
+<small>札幌与北海道、小樽与积丹、二世古、函馆、洞爷湖与登别、带广与十胜、钏路湿原与阿寒摩周、知床国家公园、网走、层云峡与大雪山、旭川、富良野与美瑛</small>
+<small><b>适合 6月–10月<i></i></b> <b>12 站<i></i></b> <b>1,447公里<i></i></b> <b>开车约 25小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=jp_tohoku">日本东北一圈</a> <span>约 9天</span>
+<small>仙台与松岛、十和田湖与奥入濑溪流、弘前与白神山地、银山温泉与藏王</small>
+<small><b>适合 5月–6月、10月<i></i></b> <b>13 站<i></i></b> <b>1,455公里<i></i></b> <b>开车约 24小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=jp_chubu">信州、飞驒与北陆</a> <span>约 8天</span>
+<small>立山黑部、高山与上高地、长野与地狱谷雪猴、金泽与白川乡</small>
+<small><b>适合 5月、10月<i></i></b> <b>13 站<i></i></b> <b>1,352公里<i></i></b> <b>开车约 21小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=jp_chugoku">京阪神与山阴山阳</a> <span>约 9天</span>
+<small>姬路与神户、广岛与宫岛、出云大社与松江、天桥立与伊根</small>
+<small><b>适合 4月–5月、10月–11月<i></i></b> <b>15 站<i></i></b> <b>1,259公里<i></i></b> <b>开车约 21小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=jp_shikoku">四国一圈</a> <span>约 7天</span>
+<small>高松与直岛、祖谷溪与鸣门漩涡、室户岬、高知、四万十川与足折岬、宇和岛、松山与道后温泉</small>
+<small><b>适合 4月–5月、10月–11月<i></i></b> <b>7 站<i></i></b> <b>740公里<i></i></b> <b>开车约 14小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=jp_kyushu">九州一圈</a> <span>约 8天</span>
+<small>长崎、鹿儿岛与樱岛、阿苏与高千穗、别府与由布院</small>
+<small><b>适合 4月–5月、10月–11月<i></i></b> <b>13 站<i></i></b> <b>1,328公里<i></i></b> <b>开车约 21小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=jp_kanto">关东温泉与日光</a> <span>约 6天</span>
+<small>东京、川越、秩父与长瀞、伊香保温泉与富冈制丝场、草津温泉、日光</small>
+<small><b>适合 5月、10月–11月<i></i></b> <b>6 站<i></i></b> <b>605公里<i></i></b> <b>开车约 10小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=jp_izu">富士山与伊豆半岛</a> <span>约 6天</span>
+<small>横滨、镰仓与江之岛、伊豆半岛、静冈与久能山、甲府与升仙峡、富士山与箱根</small>
+<small><b>适合 4月–5月、10月–11月<i></i></b> <b>6 站<i></i></b> <b>459公里<i></i></b> <b>开车约 7小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=jp_kii">纪伊半岛：高野山、熊野与伊势</a> <span>约 5天</span>
+<small>大阪、奈良、伊势神宫与志摩、高野山与熊野、白滨温泉</small>
+<small><b>适合 4月–5月、10月–11月<i></i></b> <b>5 站<i></i></b> <b>707公里<i></i></b> <b>开车约 10小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=jp_golden">东京、富士山、金泽到京阪</a> <span>约 7天</span>
+<small>东京、镰仓与江之岛、富士山与箱根、高山与上高地、金泽与白川乡、京都、奈良、大阪</small>
+<small><b>适合 5月、10月<i></i></b> <b>8 站<i></i></b> <b>827公里<i></i></b> <b>开车约 12小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=jp_niigata">新潟与佐渡岛</a> <span>约 5天</span>
+<small>新潟市、越后汤泽、野泽温泉、上越与妙高高原、佐渡岛</small>
+<small><b>适合 4月–10月<i></i></b> <b>5 站<i></i></b> <b>430公里<i></i></b> <b>开车约 4小时<i></i></b> <b>渡轮 2 段</b></small></li>
+</ul>
+<h4>台湾</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=ea_tw">台湾环岛经典</a> <span>约 7天</span>
+<small>台北、九份与东北角海岸、太鲁阁与花莲、垦丁与高雄、台南、日月潭与阿里山、台中与清境农场</small>
+<small><b>适合 10月–11月<i></i></b> <b>7 站<i></i></b> <b>1,056公里<i></i></b> <b>开车约 18小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=tw_loop">台湾山海慢游</a> <span>约 10天</span>
+<small>太鲁阁与花莲、台东与东海岸、阿里山、日月潭与阿里山</small>
+<small><b>适合 10月–11月<i></i></b> <b>18 站<i></i></b> <b>1,337公里<i></i></b> <b>开车约 27小时</b></small></li>
+</ul>
+<h4>韩国</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=kr_loop">韩国海岸一圈</a> <span>约 12天</span>
+<small>束草与雪岳山、庆州、顺天湾与丽水、全州韩屋村</small>
+<small><b>适合 4月–5月、10月–11月<i></i></b> <b>19 站<i></i></b> <b>1,699公里<i></i></b> <b>开车约 25小时</b></small></li>
+</ul>
+<h3 id="oc">大洋洲</h3>
+<h4>跨国路线</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=oc_pacific">南太平洋岛国</a> <span>约 11天</span>
+<small>楠迪、苏瓦、阿皮亚、波拉波拉岛、茉莉雅岛、大溪地帕皮提、拉罗汤加岛、努美阿、维拉港、坦纳岛与亚苏尔火山、努瓜娄发</small>
+<small><b>适合 5月–10月<i></i></b> <b>11 站<i></i></b> <b>11,642公里<i></i></b> <b>开车约 3小时<i></i></b> <b>搭机 9 段<i></i></b> <b>渡轮 1 段</b></small></li>
+</ul>
+<h4>澳大利亚</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=au_ocean">大洋路：墨尔本到阿德莱德</a> <span>约 4天</span>
+<small>墨尔本、大洋路与十二门徒岩、格兰屏国家公园、巴罗莎谷、阿德莱德与袋鼠岛</small>
+<small><b>适合 3月–5月、9月–11月<i></i></b> <b>5 站<i></i></b> <b>1,053公里<i></i></b> <b>开车约 13小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=au_coast">雪梨到墨尔本</a> <span>约 7天</span>
+<small>悉尼与蓝山、杰维斯湾、坎培拉、科修斯科国家公园、布莱特、威尔逊岬国家公园、菲利普岛、墨尔本</small>
+<small><b>适合 3月–5月、10月–11月<i></i></b> <b>8 站<i></i></b> <b>1,719公里<i></i></b> <b>开车约 23小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=au_qld">昆士兰海岸</a> <span>约 7天</span>
+<small>布里斯本与阳光海岸、努沙、弗雷泽岛、阿格尼斯沃特与1770镇、圣灵群岛与白天堂沙滩、汤斯维尔、戴恩树雨林与苦难角、凯恩斯与大堡礁</small>
+<small><b>适合 5月–10月<i></i></b> <b>8 站<i></i></b> <b>2,176公里<i></i></b> <b>开车约 28小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=au_tas">塔斯马尼亚环岛</a> <span>约 7天</span>
+<small>荷巴特与酒杯湾、亚瑟港、菲欣纳国家公园、火焰湾、朗塞斯顿、摇篮山国家公园、斯特拉恩与戈登河</small>
+<small><b>适合 10月–4月<i></i></b> <b>7 站<i></i></b> <b>1,218公里<i></i></b> <b>开车约 16小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=au_swwa">西澳西南角</a> <span>约 5天</span>
+<small>珀斯与罗特尼斯岛、玛格丽特河与埃斯佩兰斯、彭伯顿、奥尔巴尼、埃斯佩兰斯与幸运湾</small>
+<small><b>适合 3月–5月、9月–11月<i></i></b> <b>5 站<i></i></b> <b>1,864公里<i></i></b> <b>开车约 21小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=au_coral">西澳珊瑚海岸</a> <span>约 6天</span>
+<small>珀斯与罗特尼斯岛、尖峰石阵、卡尔巴里国家公园、宁格鲁珊瑚礁与粉红湖、鲨鱼湾与猴子米亚</small>
+<small><b>适合 4月–10月<i></i></b> <b>5 站<i></i></b> <b>2,911公里<i></i></b> <b>开车约 31小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=au_topend">达尔文与卡卡杜</a> <span>约 4天</span>
+<small>达尔文与利奇菲尔德、利奇菲尔德国家公园、凯瑟琳峡谷、卡卡杜国家公园</small>
+<small><b>适合 5月–10月<i></i></b> <b>4 站<i></i></b> <b>1,022公里<i></i></b> <b>开车约 12小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=au_red">澳洲红土中心</a> <span>约 3天</span>
+<small>爱丽斯泉、国王峡谷、乌鲁鲁与卡塔丘塔</small>
+<small><b>适合 4月–9月<i></i></b> <b>3 站<i></i></b> <b>1,271公里<i></i></b> <b>开车约 13小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=au_sa">南澳：酒谷、弗林德斯与艾尔半岛</a> <span>约 4天</span>
+<small>阿德莱德与袋鼠岛、巴罗莎谷、弗林德斯山脉、林肯港</small>
+<small><b>适合 4月–10月<i></i></b> <b>4 站<i></i></b> <b>1,664公里<i></i></b> <b>开车约 19小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=au_pacific">雪梨到布里斯本海岸</a> <span>约 5天</span>
+<small>悉尼与蓝山、猎人谷、史蒂芬斯港、拜伦湾、黄金海岸与拜伦湾、布里斯本与阳光海岸</small>
+<small><b>适合 3月–5月、9月–11月<i></i></b> <b>6 站<i></i></b> <b>1,027公里<i></i></b> <b>开车约 12小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=au_kimberley">金伯利：布鲁姆到达尔文</a> <span>约 4天</span>
+<small>布鲁姆、波奴鲁鲁国家公园、库努纳拉、凯瑟琳峡谷、达尔文与利奇菲尔德</small>
+<small><b>适合 5月–9月<i></i></b> <b>5 站<i></i></b> <b>1,952公里<i></i></b> <b>开车约 20小时</b></small></li>
+</ul>
+<h4>新西兰</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=oc_nz">纽西兰南北岛自驾</a> <span>约 7天</span>
+<small>奥克兰、罗托鲁瓦与霍比屯、东格里罗与陶波湖、惠灵顿、亚伯塔斯曼与凯库拉、基督城、蒂卡波湖星空保护区、库克山国家公园、米尔福德峡湾、皇后镇与瓦纳卡</small>
+<small><b>适合 12月–4月<i></i></b> <b>10 站<i></i></b> <b>2,519公里<i></i></b> <b>开车约 29小时<i></i></b> <b>渡轮 1 段</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=nz_north">纽西兰北岛环线</a> <span>约 8天</span>
+<small>奥克兰、罗托鲁瓦与霍比屯、东格里罗与陶波湖、纳皮尔、惠灵顿、塔拉纳基山、怀托摩萤火虫洞、岛屿湾与怀唐伊</small>
+<small><b>适合 11月–4月<i></i></b> <b>8 站<i></i></b> <b>2,171公里<i></i></b> <b>开车约 28小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=nz_south">纽西兰南岛环线</a> <span>约 9天</span>
+<small>基督城、凯库拉、亚伯塔斯曼与凯库拉、普纳凯基薄饼岩、法兰士约瑟夫冰河、皇后镇与瓦纳卡、米尔福德峡湾、蒂阿瑙与峡湾、卡特林斯海岸、但尼丁、库克山国家公园、蒂卡波湖星空保护区</small>
+<small><b>适合 12月–4月<i></i></b> <b>12 站<i></i></b> <b>2,808公里<i></i></b> <b>开车约 36小时</b></small></li>
+</ul>
+<h3 id="sea">南亚与东南亚</h3>
+<h4>泰国</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=th_north">泰北山城环线</a> <span>约 4天</span>
+<small>清迈与清莱、拜县、清莱、素可泰历史公园</small>
+<small><b>适合 11月–2月<i></i></b> <b>4 站<i></i></b> <b>1,125公里<i></i></b> <b>开车约 17小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=th_central">曼谷近郊：大城、考艾与北碧</a> <span>约 4天</span>
+<small>曼谷、考艾国家公园、大城、北碧</small>
+<small><b>适合 11月–2月<i></i></b> <b>4 站<i></i></b> <b>620公里<i></i></b> <b>开车约 8小时</b></small></li>
+</ul>
+<h4>越南</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=vn_central">越南中部：会安、顺化与峰牙</a> <span>约 4天</span>
+<small>岘港与会安古镇、会安、峰牙己榜国家公园、顺化</small>
+<small><b>适合 3月–8月<i></i></b> <b>4 站<i></i></b> <b>660公里<i></i></b> <b>开车约 12小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=vn_north">越南北部：下龙湾、宁平与沙坝</a> <span>约 3天</span>
+<small>河内与下龙湾、宁平长安、沙坝</small>
+<small><b>适合 4月–5月、10月–11月<i></i></b> <b>3 站<i></i></b> <b>818公里<i></i></b> <b>开车约 14小时</b></small></li>
+</ul>
+<h4>柬埔寨</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=kh_south">柬埔寨：吴哥到贡布</a> <span>约 2天</span>
+<small>吴哥窟暹粒、金边、贡布</small>
+<small><b>适合 11月–2月<i></i></b> <b>3 站<i></i></b> <b>467公里<i></i></b> <b>开车约 9小时</b></small></li>
+</ul>
+<h4>老挝</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=la_north">寮国：永珍到龙坡邦</a> <span>约 2天</span>
+<small>永珍、万荣、龙坡邦</small>
+<small><b>适合 11月–3月<i></i></b> <b>3 站<i></i></b> <b>309公里<i></i></b> <b>开车约 5小时</b></small></li>
+</ul>
+<h4>马来西亚</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=my_west">马来西亚西海岸</a> <span>约 4天</span>
+<small>吉隆坡与槟城、麻六甲、金马仑高原、槟城乔治市</small>
+<small><b>适合 3月–8月<i></i></b> <b>4 站<i></i></b> <b>1,101公里<i></i></b> <b>开车约 14小时</b></small></li>
+</ul>
+<h4>尼泊尔</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=np_loop">尼泊尔三角环线</a> <span>约 3天</span>
+<small>加德满都、奇特旺国家公园、博卡拉</small>
+<small><b>适合 10月–3月<i></i></b> <b>3 站<i></i></b> <b>502公里<i></i></b> <b>开车约 13小时</b></small></li>
+</ul>
+<h4>斯里兰卡</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=lk_south">斯里兰卡：狮子岩到加勒</a> <span>约 4天</span>
+<small>锡吉里耶狮子岩、康提、埃拉、雅拉国家公园、加勒</small>
+<small><b>适合 1月–4月<i></i></b> <b>5 站<i></i></b> <b>504公里<i></i></b> <b>开车约 10小时</b></small></li>
+</ul>
+<h4>印度</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=in_rajasthan">金三角与拉贾斯坦</a> <span>约 6天</span>
+<small>德里、阿格拉与泰姬玛哈陵、伦腾波尔国家公园、乌代浦、焦特浦尔、斋浦尔</small>
+<small><b>适合 10月–3月<i></i></b> <b>6 站<i></i></b> <b>1,733公里<i></i></b> <b>开车约 27小时</b></small></li>
+</ul>
+<h4>印度尼西亚</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=id_java">爪哇、峇里岛到龙目岛</a> <span>约 4天</span>
+<small>日惹、布罗莫火山、峇里岛、龙目岛</small>
+<small><b>适合 5月–10月<i></i></b> <b>4 站<i></i></b> <b>763公里<i></i></b> <b>开车约 7小时<i></i></b> <b>渡轮 2 段</b></small></li>
+</ul>
+<h3 id="mea">中东与非洲</h3>
+<h4>跨国路线</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=af_south">南部非洲自驾</a> <span>约 18天</span>
+<small>克鲁格国家公园、索苏斯维雷、埃托沙国家公园、奥卡万戈三角洲与马翁</small>
+<small><b>适合 10月<i></i></b> <b>16 站<i></i></b> <b>8,409公里<i></i></b> <b>开车约 101小时</b></small></li>
+</ul>
+<h4>南非</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=za_garden">南非花园大道</a> <span>约 3天</span>
+<small>开普敦与花园大道、斯泰伦博斯酒乡、花园大道与克尼斯纳、阿多大象国家公园</small>
+<small><b>适合 10月–3月<i></i></b> <b>4 站<i></i></b> <b>872公里<i></i></b> <b>开车约 10小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=za_kruger">克鲁格与德拉肯斯堡</a> <span>约 4天</span>
+<small>约翰尼斯堡、克鲁格国家公园、布莱德河峡谷与全景路线、德拉肯斯堡山脉</small>
+<small><b>适合 5月–8月<i></i></b> <b>4 站<i></i></b> <b>1,719公里<i></i></b> <b>开车约 21小时</b></small></li>
+</ul>
+<h4>埃及</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=eg_nile">埃及：开罗到亚斯文</a> <span>约 2天</span>
+<small>开罗与吉萨金字塔、路克索、亚斯文</small>
+<small><b>适合 11月–3月<i></i></b> <b>3 站<i></i></b> <b>851公里<i></i></b> <b>开车约 10小时</b></small></li>
+</ul>
+<h4>摩洛哥</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=ma_loop">摩洛哥环线</a> <span>约 6天</span>
+<small>马拉喀什与撒哈拉沙漠、索维拉、舍夫沙万蓝色山城、费兹、梅如卡、艾本哈杜与瓦尔札札特</small>
+<small><b>适合 4月、10月<i></i></b> <b>6 站<i></i></b> <b>2,126公里<i></i></b> <b>开车约 33小时</b></small></li>
+</ul>
+<h4>纳米比亚</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=na_loop">纳米比亚环线</a> <span>约 4天</span>
+<small>温荷克、索苏斯维雷、斯瓦科普蒙德、埃托沙国家公园</small>
+<small><b>适合 5月–10月<i></i></b> <b>4 站<i></i></b> <b>1,625公里<i></i></b> <b>开车约 20小时</b></small></li>
+</ul>
+<h4>坦桑尼亚</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=tz_north">坦尚尼亚北部草原</a> <span>约 3天</span>
+<small>阿鲁沙、塔兰吉雷国家公园、塞伦盖蒂与恩戈罗恩戈罗</small>
+<small><b>适合 1月–2月、6月–9月<i></i></b> <b>3 站<i></i></b> <b>705公里<i></i></b> <b>开车约 14小时</b></small></li>
+</ul>
+<h4>约旦</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=jo_south">约旦：死海到佩特拉</a> <span>约 3天</span>
+<small>安曼、约旦死海与尼波山、佩特拉与瓦迪拉姆</small>
+<small><b>适合 3月–5月、9月–11月<i></i></b> <b>3 站<i></i></b> <b>499公里<i></i></b> <b>开车约 7小时</b></small></li>
+</ul>
+<h3 id="sa">南美洲</h3>
+<h4>跨国路线</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=sa_south">巴塔哥尼亚纵贯：湖区到百内</a> <span>约 6天</span>
+<small>巴拉斯港、巴里洛切、科伊艾克、莫雷诺冰川与菲茨罗伊峰、百内国家公园</small>
+<small><b>适合 11月–3月<i></i></b> <b>5 站<i></i></b> <b>2,250公里<i></i></b> <b>开车约 32小时</b></small></li>
+</ul>
+<h4>智利</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=cl_austral">智利湖区与南方公路</a> <span>约 3天</span>
+<small>普孔、巴拉斯港、科伊艾克</small>
+<small><b>适合 12月–3月<i></i></b> <b>3 站<i></i></b> <b>1,392公里<i></i></b> <b>开车约 19小时</b></small></li>
+<li><a href="/#go?lang=zh-CN&amp;tour=cl_elqui">圣地牙哥海岸与埃尔基谷</a> <span>约 3天</span>
+<small>圣地牙哥、瓦尔帕莱索、埃尔基谷</small>
+<small><b>适合 3月–5月、9月–11月<i></i></b> <b>3 站<i></i></b> <b>1,167公里<i></i></b> <b>开车约 13小时</b></small></li>
+</ul>
+<h4>阿根廷</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=ar_ruta40">阿根廷 40 号公路</a> <span>约 9天</span>
+<small>乌玛瓦卡峡谷、萨尔塔、门多萨、巴里洛切、莫雷诺冰川与菲茨罗伊峰</small>
+<small><b>适合 4月、10月–11月<i></i></b> <b>5 站<i></i></b> <b>4,197公里<i></i></b> <b>开车约 52小时</b></small></li>
+</ul>
+<h4>巴西</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=br_gold">里约、帕拉蒂与欧鲁普雷图</a> <span>约 4天</span>
+<small>里约热内卢、帕拉蒂、欧鲁普雷图</small>
+<small><b>适合 5月–9月<i></i></b> <b>3 站<i></i></b> <b>1,176公里<i></i></b> <b>开车约 20小时</b></small></li>
+</ul>
+<h4>厄瓜多尔</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=ec_andes">厄瓜多火山大道</a> <span>约 3天</span>
+<small>基多、科多帕希国家公园、巴尼奥斯、昆卡</small>
+<small><b>适合 6月–9月<i></i></b> <b>4 站<i></i></b> <b>541公里<i></i></b> <b>开车约 10小时</b></small></li>
+</ul>
+<h4>哥伦比亚</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=co_coffee">哥伦比亚咖啡区</a> <span>约 2天</span>
+<small>波哥大、萨伦托与科科拉谷、麦德林</small>
+<small><b>适合 7月–8月、12月–3月<i></i></b> <b>3 站<i></i></b> <b>570公里<i></i></b> <b>开车约 10小时</b></small></li>
+</ul>
+<h4>秘鲁</h4>
+<ul class="routes">
+<li><a href="/#go?lang=zh-CN&amp;tour=pe_south">秘鲁南部：利马到库斯科</a> <span>约 7天</span>
+<small>利马、帕拉卡斯与瓦卡奇纳、纳斯卡线、阿雷基帕、科尔卡峡谷、普诺与的的喀喀湖、圣谷与奥扬泰坦博、库斯科与马丘比丘</small>
+<small><b>适合 5月–10月<i></i></b> <b>8 站<i></i></b> <b>1,986公里<i></i></b> <b>开车约 31小时</b></small></li>
+</ul>
+</main>
+<footer>
+<p><a href="/#go?lang=zh-CN">开始规划</a></p>
+<nav class="langs" aria-label="其他语言"><a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/en" hreflang="en" lang="en">English</a> <a href="/ko" hreflang="ko" lang="ko">한국어</a> <a href="/ja" hreflang="ja" lang="ja">日本語</a> <a href="/fr" hreflang="fr" lang="fr">Français</a> <a href="/es" hreflang="es" lang="es">Español</a> <a href="/pt" hreflang="pt" lang="pt">Português</a> <a href="/ar" hreflang="ar" lang="ar">العربية</a></nav>
+</footer>
+</body>
+</html>

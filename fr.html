@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoadTrip Butler : planificateur de road trip gratuit, jour par jour</title>
+<meta name="description" content="Planificateur de road trip gratuit : choisissez un départ, une arrivée et une durée pour obtenir l’itinéraire, le temps de route et l’étape de chaque nuit. 168 itinéraires conseillés dans le monde, campings pour camping-car, entrées des parcs et zones de sécurité des villes.">
+<link rel="canonical" href="https://roadtripbutler.com/fr">
+<link rel="alternate" hreflang="zh-Hant" href="https://roadtripbutler.com/zh-hant">
+<link rel="alternate" hreflang="zh-Hans" href="https://roadtripbutler.com/zh-hans">
+<link rel="alternate" hreflang="en" href="https://roadtripbutler.com/en">
+<link rel="alternate" hreflang="ko" href="https://roadtripbutler.com/ko">
+<link rel="alternate" hreflang="ja" href="https://roadtripbutler.com/ja">
+<link rel="alternate" hreflang="fr" href="https://roadtripbutler.com/fr">
+<link rel="alternate" hreflang="es" href="https://roadtripbutler.com/es">
+<link rel="alternate" hreflang="pt" href="https://roadtripbutler.com/pt">
+<link rel="alternate" hreflang="ar" href="https://roadtripbutler.com/ar">
+<link rel="alternate" hreflang="x-default" href="https://roadtripbutler.com/">
+<link rel="icon" type="image/png" sizes="192x192" href="https://roadtripbutler.com/favicon.png">
+<link rel="apple-touch-icon" href="https://roadtripbutler.com/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoadTrip Butler">
+<meta property="og:url" content="https://roadtripbutler.com/fr">
+<meta property="og:title" content="RoadTrip Butler : planificateur de road trip gratuit, jour par jour">
+<meta property="og:description" content="Planificateur de road trip gratuit : choisissez un départ, une arrivée et une durée pour obtenir l’itinéraire, le temps de route et l’étape de chaque nuit. 168 itinéraires conseillés dans le monde, campings pour camping-car, entrées des parcs et zones de sécurité des villes.">
+<meta property="og:image" content="https://roadtripbutler.com/share/fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#fff, #14171c); --sunk: light-dark(#f1f2f4, #1d2127); --ink: light-dark(#15181d, #eceef1); --muted: light-dark(#5a616b, #a3abb6); --line: light-dark(#dcdfe4, #333941); --act: light-dark(#173f8a, #9dbcff); --act-ink: light-dark(#fff, #0e1a33); }
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; -webkit-text-size-adjust: 100%; }
+:root:lang(zh-Hans) body { font-family: system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--act); text-underline-offset: 3px; }
+.sign { margin: 20px 0 28px; padding: 5px; border-radius: 16px; background: #173f8a; color: #fff; }
+.sign > div { padding: 22px 24px 26px; border: 2px solid #fff; border-radius: 11px; }
+.sign b { font-size: 17px; }
+h1 { margin: 6px 0 10px; font-size: clamp(25px, 5vw, 36px); line-height: 1.25; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.sign p { margin: 0 0 18px; max-width: 62ch; color: #dbe5fa; }
+.go { display: inline-block; padding: 11px 24px; border-radius: 10px; background: #fff; color: #173f8a; font-weight: 700; text-decoration: none; }
+img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.what { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 4px 32px; margin: 20px 0 0; }
+.what h2 { margin: 14px 0 2px; font-size: 18px; }
+.what p { margin: 0; }
+h2 { margin: 40px 0 6px; font-size: 25px; line-height: 1.3; }
+h3 { margin: 34px 0 4px; font-size: 20px; }
+h4 { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+nav ul, .routes { margin: 0; padding: 0; list-style: none; }
+.routes li { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.routes a { font-weight: 700; }
+.routes span { color: var(--muted); white-space: nowrap; }
+.routes small { display: block; font-size: 14.5px; }
+.routes small + small { color: var(--muted); }
+.routes small b { font-weight: 400; white-space: nowrap; }
+.routes small + small i { display: inline-block; width: 4px; height: 4px; margin-inline: 8px 4px; border-radius: 50%; background: currentColor; vertical-align: 3px; }
+.langs, .jump { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+footer { margin-top: 44px; padding-block: 22px 40px; border-top: 1px solid var(--line); }
+footer p { margin: 0 0 14px; }
+</style>
+</head>
+<body>
+<header>
+<div class="sign"><div><b>RoadTrip Butler</b>
+<h1>Préparez votre road trip gratuitement, partout dans le monde</h1>
+<p>Une carte gratuite pour préparer un road trip partout dans le monde : elle calcule le temps de route de chaque jour et où passer chaque nuit. Gratuit, sans inscription. Votre trajet reste uniquement dans ce navigateur ; sur un autre appareil, ouvrez le lien contenu dans « Exporter le trajet en texte ».</p>
+<a class="go" href="/#go?lang=fr-FR">Commencer</a></div></div>
+</header>
+<main>
+<img src="/share/fr.jpg" width="1200" height="630" alt="RoadTrip Butler : planificateur de road trip gratuit, jour par jour">
+<div class="what">
+<section><h2>Organiser les journées</h2>
+<p>Choisissez un départ, une arrivée et une durée pour obtenir l’itinéraire et le temps de route de chaque jour. En boucle ou ailleurs, avec une croisière si vous voulez.</p></section>
+<section><h2>À votre façon</h2>
+<p>Dans « Préférences avancées », réglez les heures de route par jour, voiture et hôtels ou camping-car et campings, et plus de villes ou plus de parcs.</p></section>
+<section><h2>Savoir avant de partir</h2>
+<p>Sélectionnez un point sur la carte pour le découvrir et l’ajouter au trajet. Zoomez sur une ville ou un parc pour ses sites, zones de sécurité et points de vue ; les fiches des parcs ajoutent entrées, campings et animaux sauvages.</p></section>
+<section><h2>À emporter</h2>
+<p>Exportez le trajet en texte pour le lire sans réseau, l’envoyer ou le coller dans une IA. Budget estimé et conversion des devises inclus.</p></section>
+</div>
+<h2>168 idées de road trips</h2>
+<p>Choisissez un itinéraire pour l’ouvrir sur la carte, puis changez le départ, la durée ou les heures de route. Jours, distances et temps sont estimés, sans trafic en direct.</p>
+<nav class="jump"><a href="#na">Amérique du Nord</a> <a href="#eu">Europe</a> <a href="#ea">Asie de l’Est</a> <a href="#oc">Océanie</a> <a href="#sea">Asie du Sud et du Sud-Est</a> <a href="#mea">Moyen-Orient et Afrique</a> <a href="#sa">Amérique du Sud</a></nav>
+<h3 id="na">Amérique du Nord</h3>
+<h4>États-Unis</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=socal">Californie du Sud</a> <span>env. 5 jours</span>
+<small>Los Angeles, Santa Barbara, Vallée de la Mort, Joshua Tree, San Diego</small>
+<small><b>idéal oct.–avr.<i></i></b> <b>5 lieux<i></i></b> <b>1 003 mi<i></i></b> <b>env. 19 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=westcoast3">Côte Ouest (CA/OR/WA)</a> <span>env. 20 jours</span>
+<small>San Francisco, Yosemite, Crater Lake, Olympic</small>
+<small><b>idéal oct.<i></i></b> <b>24 lieux<i></i></b> <b>4 111 mi<i></i></b> <b>env. 85 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=sw4">Grand Ouest, 4 États</a> <span>env. 29 jours</span>
+<small>Grand Canyon, Zion, Arches, Yosemite</small>
+<small><b>idéal oct.<i></i></b> <b>42 lieux<i></i></b> <b>5 411 mi<i></i></b> <b>env. 107 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=rockies">Rocheuses et Yellowstone</a> <span>env. 18 jours</span>
+<small>Yellowstone, Grand Teton, Glacier, Montagnes Rocheuses</small>
+<small><b>idéal sept.<i></i></b> <b>25 lieux<i></i></b> <b>4 192 mi<i></i></b> <b>env. 80 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=northeast">Nord-Est et feuillages</a> <span>env. 17 jours</span>
+<small>New York, Boston, Acadia, Washington, DC</small>
+<small><b>idéal sept.–oct.<i></i></b> <b>23 lieux<i></i></b> <b>2 749 mi<i></i></b> <b>env. 57 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=midwest">Grands Lacs et Midwest</a> <span>env. 24 jours</span>
+<small>Badlands, Île Mackinac, Pictured Rocks, Gateway Arch</small>
+<small><b>idéal juin–sept.<i></i></b> <b>26 lieux<i></i></b> <b>5 941 mi<i></i></b> <b>env. 103 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=hawaii">Hawaï</a> <span>env. 5 jours</span>
+<small>Honolulu, Volcans d’Hawaï, Haleakala, Maui, Kauai</small>
+<small><b>idéal mai–oct.<i></i></b> <b>5 lieux<i></i></b> <b>713 mi<i></i></b> <b>env. 1 h de route<i></i></b> <b>vols : 4</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_ca1">Highway 1 en Californie</a> <span>env. 4 jours</span>
+<small>San Francisco, Monterey &amp; Carmel, Big Sur, Santa Barbara, Los Angeles</small>
+<small><b>idéal mars–mai, sept.–nov.<i></i></b> <b>5 lieux<i></i></b> <b>458 mi<i></i></b> <b>env. 9 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_caparks">Sequoia, Kings Canyon et Yosemite</a> <span>env. 4 jours</span>
+<small>Los Angeles, Sequoia, Kings Canyon, Yosemite</small>
+<small><b>idéal mai–oct.<i></i></b> <b>4 lieux<i></i></b> <b>717 mi<i></i></b> <b>env. 15 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_az">Tour de l’Arizona</a> <span>env. 6 jours</span>
+<small>Phoenix, Saguaro, Tucson, Petrified Forest, Monument Valley, Antelope Canyon, Horseshoe Bend, Grand Canyon, Flagstaff, Sedona</small>
+<small><b>idéal mars–avr., oct.–nov.<i></i></b> <b>10 lieux<i></i></b> <b>1 076 mi<i></i></b> <b>env. 22 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_ut5">Les cinq parcs de l’Utah</a> <span>env. 6 jours</span>
+<small>Salt Lake City, Zion, Bryce Canyon, Capitol Reef, Canyonlands, Arches</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>6 lieux<i></i></b> <b>947 mi<i></i></b> <b>env. 18 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_circle">Grand Circle depuis Las Vegas</a> <span>env. 5 jours</span>
+<small>Las Vegas, Hoover Dam, Grand Canyon, Monument Valley, Antelope Canyon, Horseshoe Bend, Bryce Canyon, Zion, Valley of Fire</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>9 lieux<i></i></b> <b>1 027 mi<i></i></b> <b>env. 20 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_co">Tour du Colorado</a> <span>env. 7 jours</span>
+<small>Denver, Montagnes Rocheuses, Aspen, Black Canyon, Mesa Verde, Great Sand Dunes, Garden of the Gods</small>
+<small><b>idéal juin–sept.<i></i></b> <b>7 lieux<i></i></b> <b>1 092 mi<i></i></b> <b>env. 24 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_nm">Tour du Nouveau-Mexique</a> <span>env. 4 jours</span>
+<small>Albuquerque, Santa Fe, Carlsbad Caverns, White Sands</small>
+<small><b>idéal avr.–mai, oct.–nov.<i></i></b> <b>4 lieux<i></i></b> <b>766 mi<i></i></b> <b>env. 15 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_tx">Tour du Texas</a> <span>env. 5 jours</span>
+<small>Dallas, Houston, Austin, Big Bend</small>
+<small><b>idéal nov.–avr.<i></i></b> <b>4 lieux<i></i></b> <b>1 430 mi<i></i></b> <b>env. 23 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_or">Oregon : cascades, Crater Lake et côte</a> <span>env. 4 jours</span>
+<small>Portland, Cannon Beach, Crater Lake, Multnomah Falls</small>
+<small><b>idéal juil.–oct.<i></i></b> <b>4 lieux<i></i></b> <b>699 mi<i></i></b> <b>env. 14 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_wa">Les trois parcs de l’État de Washington</a> <span>env. 4 jours</span>
+<small>Seattle, North Cascades, Olympic, Mont Rainier</small>
+<small><b>idéal juil.–sept.<i></i></b> <b>4 lieux<i></i></b> <b>574 mi<i></i></b> <b>env. 15 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_yellowstone">De Yellowstone à Glacier</a> <span>env. 5 jours</span>
+<small>Jackson Hole, Grand Teton, Yellowstone, Bozeman, Helena, Glacier</small>
+<small><b>idéal juil.–sept.<i></i></b> <b>6 lieux<i></i></b> <b>581 mi<i></i></b> <b>env. 12 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_id">Sud de l’Idaho</a> <span>env. 3 jours</span>
+<small>Boise, Shoshone Falls, Craters of the Moon</small>
+<small><b>idéal mai–juin<i></i></b> <b>3 lieux<i></i></b> <b>386 mi<i></i></b> <b>env. 7 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_dakota">Dakotas : mont Rushmore et Badlands</a> <span>env. 4 jours</span>
+<small>Black Hills, Badlands, Theodore Roosevelt, Devils Tower</small>
+<small><b>idéal mai–sept.<i></i></b> <b>4 lieux<i></i></b> <b>850 mi<i></i></b> <b>env. 15 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_mi">Tour du Michigan</a> <span>env. 4 jours</span>
+<small>Detroit, Sleeping Bear Dunes, Pictured Rocks, Île Mackinac</small>
+<small><b>idéal juin–oct.<i></i></b> <b>4 lieux<i></i></b> <b>933 mi<i></i></b> <b>env. 17 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_wi">Rives des lacs du Wisconsin</a> <span>env. 3 jours</span>
+<small>Milwaukee, Door County, Îles des Apôtres</small>
+<small><b>idéal juin–oct.<i></i></b> <b>3 lieux<i></i></b> <b>887 mi<i></i></b> <b>env. 17 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_mn">Minnesota et lac Supérieur</a> <span>env. 3 jours</span>
+<small>Minneapolis, Îles des Apôtres, Voyageurs</small>
+<small><b>idéal juin–sept.<i></i></b> <b>3 lieux<i></i></b> <b>805 mi<i></i></b> <b>env. 16 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_oh">Ohio : Cuyahoga Valley et Hocking Hills</a> <span>env. 3 jours</span>
+<small>Cuyahoga Valley, Columbus, Hocking Hills</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>3 lieux<i></i></b> <b>409 mi<i></i></b> <b>env. 7 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_ky">Kentucky : Mammoth Cave et Red River Gorge</a> <span>env. 4 jours</span>
+<small>Louisville, Mammoth Cave, Cumberland Gap, Red River Gorge</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>4 lieux<i></i></b> <b>531 mi<i></i></b> <b>env. 10 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_blueridge">Blue Ridge Parkway</a> <span>env. 3 jours</span>
+<small>Washington, DC, Shenandoah, Asheville, Great Smoky Mountains</small>
+<small><b>idéal mai–oct.<i></i></b> <b>4 lieux<i></i></b> <b>567 mi<i></i></b> <b>env. 11 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_lowcountry">Charleston et la côte de Géorgie</a> <span>env. 5 jours</span>
+<small>Charleston, Savannah, Cumberland Island, Okefenokee Swamp, Congaree</small>
+<small><b>idéal mars–mai, oct.–nov.<i></i></b> <b>5 lieux<i></i></b> <b>667 mi<i></i></b> <b>env. 12 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_fl">Tour de la Floride</a> <span>env. 6 jours</span>
+<small>Miami, Biscayne, Everglades, Key West, Orlando, Canaveral Seashore</small>
+<small><b>idéal nov.–avr.<i></i></b> <b>6 lieux<i></i></b> <b>865 mi<i></i></b> <b>env. 17 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_newengland">Automne en Nouvelle-Angleterre</a> <span>env. 5 jours</span>
+<small>Boston, Vermont, Franconia Notch, White Mountains, Acadia</small>
+<small><b>idéal sept.–oct.<i></i></b> <b>5 lieux<i></i></b> <b>799 mi<i></i></b> <b>env. 15 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_ny">Tour de l’État de New York</a> <span>env. 5 jours</span>
+<small>New York, Watkins Glen et Finger Lakes, Letchworth, Chutes du Niagara, Adirondacks</small>
+<small><b>idéal juin–oct.<i></i></b> <b>5 lieux<i></i></b> <b>1 090 mi<i></i></b> <b>env. 21 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_pa">Tour de la Pennsylvanie</a> <span>env. 4 jours</span>
+<small>Philadelphie, Delaware Water Gap, Pittsburgh, Gettysburg</small>
+<small><b>idéal sept.–oct.<i></i></b> <b>4 lieux<i></i></b> <b>724 mi<i></i></b> <b>env. 13 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_wv">Montagnes de Virginie-Occidentale</a> <span>env. 3 jours</span>
+<small>Harpers Ferry, Blackwater Falls, New River Gorge</small>
+<small><b>idéal sept.–oct.<i></i></b> <b>3 lieux<i></i></b> <b>597 mi<i></i></b> <b>env. 11 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_ak">L’Alaska par la route : Denali et Kenai</a> <span>env. 3 jours</span>
+<small>Anchorage, Kenai Fjords, Denali</small>
+<small><b>idéal juin–août<i></i></b> <b>3 lieux<i></i></b> <b>726 mi<i></i></b> <b>env. 14 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_nv">Nevada : Great Basin et lac Tahoe</a> <span>env. 4 jours</span>
+<small>Las Vegas, Great Basin, Reno, Lac Tahoe</small>
+<small><b>idéal juin–oct.<i></i></b> <b>4 lieux<i></i></b> <b>1 212 mi<i></i></b> <b>env. 22 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_tn">Tennessee : de Nashville aux Smokies</a> <span>env. 4 jours</span>
+<small>Nashville, Big South Fork, Cumberland Gap, Great Smoky Mountains</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>4 lieux<i></i></b> <b>568 mi<i></i></b> <b>env. 11 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=us_nc">Caroline du Nord : des montagnes aux Outer Banks</a> <span>env. 5 jours</span>
+<small>Charlotte, Asheville, Great Smoky Mountains, Outer Banks</small>
+<small><b>idéal mai–juin<i></i></b> <b>4 lieux<i></i></b> <b>1 096 mi<i></i></b> <b>env. 20 h de route</b></small></li>
+</ul>
+<h4>Canada</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=ca_west">Ouest canadien et Rocheuses</a> <span>env. 11 jours</span>
+<small>Vancouver, Kelowna, Parc national Yoho, Drumheller, Lacs-Waterton, Calgary, Parc national Banff, Parc national Jasper, Whistler, Tofino, Victoria</small>
+<small><b>idéal juin–sept.<i></i></b> <b>11 lieux<i></i></b> <b>3 669 km<i></i></b> <b>env. 42 h de route<i></i></b> <b>ferries : 2</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=ca_east">Est canadien et Maritimes</a> <span>env. 19 jours</span>
+<small>Chutes du Niagara (Ontario), Québec, Hautes-Terres-du-Cap-Breton, Parc national du Gros-Morne</small>
+<small><b>idéal juin–sept.<i></i></b> <b>21 lieux<i></i></b> <b>8 919 km<i></i></b> <b>env. 76 h de route<i></i></b> <b>vols : 2</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=ca_rockies">Boucle des Rocheuses canadiennes</a> <span>env. 6 jours</span>
+<small>Calgary, Parc national Banff, Parc national Jasper, Parc national Yoho, Drumheller, Lacs-Waterton</small>
+<small><b>idéal juin–sept.<i></i></b> <b>6 lieux<i></i></b> <b>1 741 km<i></i></b> <b>env. 22 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=ca_ontario">Tour de l’Ontario</a> <span>env. 7 jours</span>
+<small>Toronto, Chutes du Niagara (Ontario), Péninsule-Bruce, Killarney, Parc provincial Algonquin, Ottawa, Mille-Îles</small>
+<small><b>idéal juin–oct.<i></i></b> <b>7 lieux<i></i></b> <b>2 060 km<i></i></b> <b>env. 26 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=ca_quebec">Québec et Gaspésie</a> <span>env. 7 jours</span>
+<small>Montréal, Mont-Tremblant, La Mauricie, Québec, Forillon et Percé</small>
+<small><b>idéal juin–sept.<i></i></b> <b>5 lieux<i></i></b> <b>2 206 km<i></i></b> <b>env. 28 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=ca_maritimes">Provinces maritimes du Canada</a> <span>env. 7 jours</span>
+<small>Halifax, Hautes-Terres-du-Cap-Breton, Charlottetown et Î.-P.-É., Kouchibouguac, Fredericton, Parc national Fundy, Kejimkujik</small>
+<small><b>idéal juin–oct.<i></i></b> <b>7 lieux<i></i></b> <b>2 200 km<i></i></b> <b>env. 27 h de route</b></small></li>
+</ul>
+<h4>Mexique</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=mx_yucatan">Péninsule du Yucatán</a> <span>env. 5 jours</span>
+<small>Cancún, Tulum Ruins, Bacalar, Mérida, Chichén Itzá</small>
+<small><b>idéal déc.–avr.<i></i></b> <b>5 lieux<i></i></b> <b>1 014 km<i></i></b> <b>env. 13 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=mx_bajio">Villes coloniales du Mexique</a> <span>env. 4 jours</span>
+<small>Mexico, Teotihuacan, San Miguel de Allende, Guanajuato</small>
+<small><b>idéal nov.–avr.<i></i></b> <b>4 lieux<i></i></b> <b>769 km<i></i></b> <b>env. 10 h de route</b></small></li>
+</ul>
+<h3 id="eu">Europe</h3>
+<h4>Plusieurs pays</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=eu_west">Europe de l’Ouest (FR/CH/IT/DE)</a> <span>env. 16 jours</span>
+<small>Le Mont-Saint-Michel, Zermatt, Cinque Terre, Rome</small>
+<small><b>idéal juin, sept.<i></i></b> <b>18 lieux<i></i></b> <b>6 614 km<i></i></b> <b>env. 73 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=eu_alps">Les Alpes en voiture</a> <span>env. 8 jours</span>
+<small>Zurich, Interlaken, Zermatt, Dolomites, Hallstatt, Vienne, Munich, Château de Neuschwanstein</small>
+<small><b>idéal juin–sept.<i></i></b> <b>8 lieux<i></i></b> <b>2 181 km<i></i></b> <b>env. 27 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=eu_balkans">Les Balkans en voiture</a> <span>env. 14 jours</span>
+<small>Lac de Bled, Lacs de Plitvice, Kotor, Ohrid</small>
+<small><b>idéal mai–juin, sept.–oct.<i></i></b> <b>19 lieux<i></i></b> <b>3 573 km<i></i></b> <b>env. 49 h de route<i></i></b> <b>ferries : 2</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=ie_ring">Tour de l’Irlande</a> <span>env. 6 jours</span>
+<small>Dublin, Belfast, Chaussée des Géants, Galway, Falaises de Moher et Galway, Killarney et l'anneau du Kerry</small>
+<small><b>idéal mai–sept.<i></i></b> <b>6 lieux<i></i></b> <b>1 131 km<i></i></b> <b>env. 16 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=eu_baltic">Les trois pays baltes</a> <span>env. 4 jours</span>
+<small>Vilnius, Riga, parc national de la Gauja, parc national de Lahemaa, Tallinn</small>
+<small><b>idéal mai–sept.<i></i></b> <b>5 lieux<i></i></b> <b>756 km<i></i></b> <b>env. 10 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=eu_danube">Prague, Vienne et Budapest</a> <span>env. 4 jours</span>
+<small>Prague, Český Krumlov, Wachau, Vienne, Budapest</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>5 lieux<i></i></b> <b>642 km<i></i></b> <b>env. 7 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=eu_benelux">Tour du Benelux</a> <span>env. 6 jours</span>
+<small>Amsterdam, Rotterdam et Kinderdijk, Bruges et Gand, Gand, Bruxelles, Luxembourg</small>
+<small><b>idéal avr.–sept.<i></i></b> <b>6 lieux<i></i></b> <b>982 km<i></i></b> <b>env. 12 h de route</b></small></li>
+</ul>
+<h4>France</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=fr_normandy">Normandie et châteaux de la Loire</a> <span>env. 4 jours</span>
+<small>Paris, Châteaux de la Loire, Le Mont-Saint-Michel, Étretat et la côte normande</small>
+<small><b>idéal avr.–juin, sept.–oct.<i></i></b> <b>4 lieux<i></i></b> <b>961 km<i></i></b> <b>env. 11 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=fr_alsace">Champagne et vignobles d’Alsace</a> <span>env. 4 jours</span>
+<small>Paris, Reims et la Champagne, Strasbourg et Colmar, Colmar</small>
+<small><b>idéal sept.–oct.<i></i></b> <b>4 lieux<i></i></b> <b>1 120 km<i></i></b> <b>env. 11 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=fr_provence">Provence et Côte d’Azur</a> <span>env. 4 jours</span>
+<small>Nice, Gorges du Verdon, Provence &amp; Avignon, Marseille et les Calanques</small>
+<small><b>idéal avr.–juin, sept.–oct.<i></i></b> <b>4 lieux<i></i></b> <b>631 km<i></i></b> <b>env. 8 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=fr_southwest">Bordeaux et le Sud-Ouest</a> <span>env. 4 jours</span>
+<small>Bordeaux, Dordogne et Lascaux, Cité de Carcassonne, Biarritz</small>
+<small><b>idéal mai–juin, sept.–oct.<i></i></b> <b>4 lieux<i></i></b> <b>1 099 km<i></i></b> <b>env. 11 h de route</b></small></li>
+</ul>
+<h4>Italie</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=it_lakes">Lacs italiens et Dolomites</a> <span>env. 6 jours</span>
+<small>Milan &amp; Lac de Côme, lac de Côme, Dolomites, Venise, Vérone, lac de Garde</small>
+<small><b>idéal juin–sept.<i></i></b> <b>6 lieux<i></i></b> <b>941 km<i></i></b> <b>env. 11 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=it_tuscany">Toscane et Cinque Terre</a> <span>env. 5 jours</span>
+<small>Florence, Bologne, Cinque Terre, Lucques et Pise, Val d'Orcia</small>
+<small><b>idéal avr.–juin, sept.–oct.<i></i></b> <b>5 lieux<i></i></b> <b>760 km<i></i></b> <b>env. 9 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=it_south">Italie du Sud : de Naples aux Pouilles</a> <span>env. 4 jours</span>
+<small>Naples, Côte Amalfitaine, Matera, Alberobello, Lecce</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>5 lieux<i></i></b> <b>491 km<i></i></b> <b>env. 7 h de route</b></small></li>
+</ul>
+<h4>Royaume-Uni</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=gb_highlands">Highlands et île de Skye</a> <span>env. 5 jours</span>
+<small>Édimbourg, Glencoe et Fort William, Île de Skye, Inverness et le Loch Ness, Parc national de Cairngorms</small>
+<small><b>idéal mai–sept.<i></i></b> <b>5 lieux<i></i></b> <b>512 mi<i></i></b> <b>env. 11 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=gb_southwest">Cotswolds, Bath et Cornouailles</a> <span>env. 4 jours</span>
+<small>Londres, Cotswolds, Cornouailles et St Ives, Bath et les Cotswolds</small>
+<small><b>idéal avr.–juin, sept.<i></i></b> <b>4 lieux<i></i></b> <b>648 mi<i></i></b> <b>env. 12 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=gb_parks">Parcs d’Angleterre et du pays de Galles</a> <span>env. 4 jours</span>
+<small>York, Peak District, Snowdonia (Eryri), Lake District</small>
+<small><b>idéal avr.–sept.<i></i></b> <b>4 lieux<i></i></b> <b>432 mi<i></i></b> <b>env. 9 h de route</b></small></li>
+</ul>
+<h4>Allemagne</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=de_romantic">Route romantique et Bavière</a> <span>env. 5 jours</span>
+<small>Munich, Königssee, Château de Neuschwanstein, Rothenburg ob der Tauber, Nuremberg</small>
+<small><b>idéal mai–oct.<i></i></b> <b>5 lieux<i></i></b> <b>917 km<i></i></b> <b>env. 11 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=de_rhine">Rhin, Moselle et Forêt-Noire</a> <span>env. 4 jours</span>
+<small>Cologne, Cochem, Vallée du Haut-Rhin moyen, Heidelberg, Forêt-Noire</small>
+<small><b>idéal avr.–oct.<i></i></b> <b>5 lieux<i></i></b> <b>555 km<i></i></b> <b>env. 7 h de route</b></small></li>
+</ul>
+<h4>Espagne</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=es_andalusia">Andalousie et villages blancs</a> <span>env. 5 jours</span>
+<small>Séville, Ronda, Malaga, Grenade, Cordoue</small>
+<small><b>idéal mars–mai, oct.<i></i></b> <b>5 lieux<i></i></b> <b>655 km<i></i></b> <b>env. 9 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=es_north">Côte nord de l’Espagne</a> <span>env. 3 jours</span>
+<small>Saint-Sébastien, Bilbao, Parc national des pics d'Europe, Saint-Jacques-de-Compostelle</small>
+<small><b>idéal juin–sept.<i></i></b> <b>4 lieux<i></i></b> <b>721 km<i></i></b> <b>env. 8 h de route</b></small></li>
+</ul>
+<h4>Albanie</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=al_south">Sud de l’Albanie</a> <span>env. 3 jours</span>
+<small>Berat, Gjirokastër, Butrint</small>
+<small><b>idéal avr.–juin, sept.–oct.<i></i></b> <b>3 lieux<i></i></b> <b>364 km<i></i></b> <b>env. 7 h de route</b></small></li>
+</ul>
+<h4>Autriche</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=at_alps">Autriche : de Vienne aux Alpes</a> <span>env. 5 jours</span>
+<small>Vienne, Wachau, Hallstatt, Salzbourg, Haute route alpine du Grossglockner, Innsbruck</small>
+<small><b>idéal mai–oct.<i></i></b> <b>6 lieux<i></i></b> <b>719 km<i></i></b> <b>env. 10 h de route</b></small></li>
+</ul>
+<h4>Belgique</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=be_flanders">Villes d’art de Flandre</a> <span>env. 3 jours</span>
+<small>Bruxelles, Gand, Bruges et Gand</small>
+<small><b>idéal avr.–oct.<i></i></b> <b>3 lieux<i></i></b> <b>209 km<i></i></b> <b>env. 3 h de route</b></small></li>
+</ul>
+<h4>Bulgarie</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=bg_loop">Tour de Bulgarie</a> <span>env. 4 jours</span>
+<small>Sofia, monastère de Rila, Plovdiv, Veliko Tarnovo</small>
+<small><b>idéal mai–juin, sept.–oct.<i></i></b> <b>4 lieux<i></i></b> <b>793 km<i></i></b> <b>env. 10 h de route</b></small></li>
+</ul>
+<h4>Croatie</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=hr_coast">Côte croate</a> <span>env. 6 jours</span>
+<small>Zagreb, Rovinj, Lacs de Plitvice, Zadar, Split, Hvar, Dubrovnik</small>
+<small><b>idéal mai–sept.<i></i></b> <b>7 lieux<i></i></b> <b>1 056 km<i></i></b> <b>env. 10 h de route<i></i></b> <b>ferries : 2</b></small></li>
+</ul>
+<h4>Grèce</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=gr_mainland">Grèce continentale</a> <span>env. 6 jours</span>
+<small>Athènes, Nauplie, Zagóri, Thessalonique, Météores, Delphes</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>6 lieux<i></i></b> <b>1 484 km<i></i></b> <b>env. 18 h de route</b></small></li>
+</ul>
+<h4>Islande</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=is_ring">Tour de l’Islande</a> <span>env. 5 jours</span>
+<small>Reykjavik, Snæfellsnes, Mývatn, Jökulsárlón, Vík</small>
+<small><b>idéal juin–sept.<i></i></b> <b>5 lieux<i></i></b> <b>1 477 km<i></i></b> <b>env. 20 h de route</b></small></li>
+</ul>
+<h4>Norvège</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=no_fjords">Fjords de Norvège</a> <span>env. 6 jours</span>
+<small>Oslo, parc national de Jotunheimen, Geirangerfjord, Ålesund, Bergen, Preikestolen</small>
+<small><b>idéal juin–sept.<i></i></b> <b>6 lieux<i></i></b> <b>1 687 km<i></i></b> <b>env. 29 h de route</b></small></li>
+</ul>
+<h4>Pologne</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=pl_loop">Tour de Pologne</a> <span>env. 5 jours</span>
+<small>Varsovie, Cracovie, Zakopane, Wrocław, Gdańsk</small>
+<small><b>idéal mai–juin, sept.–oct.<i></i></b> <b>5 lieux<i></i></b> <b>1 592 km<i></i></b> <b>env. 17 h de route</b></small></li>
+</ul>
+<h4>Portugal</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=pt_all">Le Portugal du nord au sud</a> <span>env. 4 jours</span>
+<small>Porto &amp; Vallée du Douro, vallée du Douro, Lisbonne &amp; Sintra, Évora, Algarve</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>5 lieux<i></i></b> <b>880 km<i></i></b> <b>env. 10 h de route</b></small></li>
+</ul>
+<h4>Roumanie</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=ro_transylvania">Boucle de Transylvanie</a> <span>env. 5 jours</span>
+<small>Bucarest, Château de Bran, Sighișoara, Sibiu, route Transfăgăraș</small>
+<small><b>idéal juil.–sept.<i></i></b> <b>5 lieux<i></i></b> <b>740 km<i></i></b> <b>env. 12 h de route</b></small></li>
+</ul>
+<h4>Slovénie</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=si_loop">Slovénie : des lacs à la mer</a> <span>env. 3 jours</span>
+<small>Ljubljana, Lac de Bled, Piran</small>
+<small><b>idéal avr.–juin, sept.–oct.<i></i></b> <b>3 lieux<i></i></b> <b>343 km<i></i></b> <b>env. 4 h de route</b></small></li>
+</ul>
+<h4>Suisse</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=ch_grand">Tour de Suisse</a> <span>env. 7 jours</span>
+<small>Zurich, Lucerne, Interlaken, Genève et Montreux, Zermatt, Lugano, Saint-Moritz et col de la Bernina</small>
+<small><b>idéal avr.–oct.<i></i></b> <b>7 lieux<i></i></b> <b>1 104 km<i></i></b> <b>env. 15 h de route</b></small></li>
+</ul>
+<h4>Tchéquie</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=cz_loop">Prague et la Bohême</a> <span>env. 3 jours</span>
+<small>Prague, Kutná Hora, Český Krumlov</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>3 lieux<i></i></b> <b>422 km<i></i></b> <b>env. 5 h de route</b></small></li>
+</ul>
+<h3 id="ea">Asie de l’Est</h3>
+<h4>Chine</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_jiangnan">Villes d’eau du Jiangnan et Huizhou</a> <span>env. 7 jours</span>
+<small>Shanghai, Xitang, Ningbo et le mont Putuo, Shaoxing, Hangzhou &amp; Lac de l'Ouest, Mont Mogan, Lac Qiandao, Wuyuan et Jingdezhen, Mont Huangshan, Nankin, Wuxi et le lac Tai, Suzhou</small>
+<small><b>idéal mars–mai, oct.–nov.<i></i></b> <b>12 lieux<i></i></b> <b>1 588 km<i></i></b> <b>env. 19 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_fujian">Tulou et côte du Fujian</a> <span>env. 8 jours</span>
+<small>Xiamen, Quanzhou, Île de Pingtan, Fuzhou, Xiapu et mont Taimu, Monts Wuyi, Taining et lac Dajin, Tulou du Fujian</small>
+<small><b>idéal oct.–nov.<i></i></b> <b>8 lieux<i></i></b> <b>1 522 km<i></i></b> <b>env. 17 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_shanxi">Shanxi et nord du Shaanxi</a> <span>env. 7 jours</span>
+<small>Taiyuan et le temple Jinci, Pingyao, Hancheng et Dangjiacun, Chutes de Hukou, Yan'an, Vieux bourg de Qikou, Gorges du fleuve Jaune à Laoniuwan, grottes de Yungang, Passe de Yanmen, Mont Wutai</small>
+<small><b>idéal mai–oct.<i></i></b> <b>10 lieux<i></i></b> <b>2 087 km<i></i></b> <b>env. 27 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_chuandian">Ouest du Sichuan et nord-ouest du Yunnan</a> <span>env. 11 jours</span>
+<small>Mont Siguniang, Réserve naturelle de Yading, Monts Meili, Lac Lugu</small>
+<small><b>idéal mai–juin, sept.–oct.<i></i></b> <b>13 lieux<i></i></b> <b>3 045 km<i></i></b> <b>env. 49 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_guizhou">Guizhou : cascades et villages</a> <span>env. 6 jours</span>
+<small>Guiyang, Xiaoqikong (Libo), Village dong de Zhaoxing, Xijiang et Zhenyuan, Mont Fanjing, Zunyi, Danxia de Chishui, Grotte de Zhijin, Chutes de Huangguoshu</small>
+<small><b>idéal avr.–oct.<i></i></b> <b>9 lieux<i></i></b> <b>1 925 km<i></i></b> <b>env. 22 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_qinggan">Boucle Qinghai-Gansu</a> <span>env. 7 jours</span>
+<small>Xining, Lac Qinghai, lac salé de Chaka, lac Émeraude de Da Qaidam, Dunhuang &amp; Route de la Soie, Jiayuguan, Danxia de Zhangye</small>
+<small><b>idéal juin–sept.<i></i></b> <b>7 lieux<i></i></b> <b>2 057 km<i></i></b> <b>env. 23 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_xinjiang">Tour du Xinjiang</a> <span>env. 9 jours</span>
+<small>Ürümqi, Tourfan, Kucha, prairie de Bayanbulak, prairie de Nalati, Lac Sayram, Kanas, Koktokay</small>
+<small><b>idéal juin–sept.<i></i></b> <b>8 lieux<i></i></b> <b>3 396 km<i></i></b> <b>env. 42 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_dianxinan">Dali, Tengchong et Xishuangbanna</a> <span>env. 5 jours</span>
+<small>Kunming, Dali et lac Erhai, Tengchong, Mont Jingmai, Xishuangbanna</small>
+<small><b>idéal nov.–mars<i></i></b> <b>5 lieux<i></i></b> <b>2 013 km<i></i></b> <b>env. 23 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_diandong">Sud-est du Yunnan : rizières et karst</a> <span>env. 5 jours</span>
+<small>Kunming, Vieille ville de Jianshui, Rizières en terrasses de Yuanyang, Puzhehei, Champs de colza de Luoping</small>
+<small><b>idéal févr.–mars<i></i></b> <b>5 lieux<i></i></b> <b>1 036 km<i></i></b> <b>env. 15 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_jiuzhai">Jiuzhaigou et nord du Sichuan</a> <span>env. 6 jours</span>
+<small>Chengdu &amp; Jiuzhaigou, Mont Siguniang, Prairie de Zoigê, Jiuzhaigou, Passe de Jianmen, Vieille ville de Langzhong</small>
+<small><b>idéal juin–oct.<i></i></b> <b>6 lieux<i></i></b> <b>1 682 km<i></i></b> <b>env. 23 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_xizang">Tibet : Lhassa, Nyingchi et Everest</a> <span>env. 6 jours</span>
+<small>Lhassa &amp; Palais du Potala, Shigatsé, camp de base de l'Everest, lac Namtso, Nyingchi</small>
+<small><b>idéal mai–sept.<i></i></b> <b>5 lieux<i></i></b> <b>2 354 km<i></i></b> <b>env. 31 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_gannan">Sud du Gansu</a> <span>env. 5 jours</span>
+<small>Lanzhou, Monastère de Labrang, Zhagana, Grottes de Maijishan, Monts Kongtong</small>
+<small><b>idéal juin–sept.<i></i></b> <b>5 lieux<i></i></b> <b>1 485 km<i></i></b> <b>env. 18 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_ningxia">Ningxia : désert et grottes</a> <span>env. 3 jours</span>
+<small>Yinchuan, Shapotou, Guyuan et grottes du mont Xumi</small>
+<small><b>idéal mai–oct.<i></i></b> <b>3 lieux<i></i></b> <b>772 km<i></i></b> <b>env. 8 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_neimeng">Mongolie-Intérieure : de Hohhot au désert</a> <span>env. 3 jours</span>
+<small>Hohhot, Baotou, Ordos et Xiangshawan</small>
+<small><b>idéal mai–oct.<i></i></b> <b>3 lieux<i></i></b> <b>558 km<i></i></b> <b>env. 6 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_hebei">Grande Muraille, Chengde et steppes</a> <span>env. 5 jours</span>
+<small>Pékin, Route céleste de Zhangbei et Chongli, Saihanba et Ulan Butong, Résidence de montagne de Chengde, Shanhaiguan</small>
+<small><b>idéal juil.–sept.<i></i></b> <b>5 lieux<i></i></b> <b>1 344 km<i></i></b> <b>env. 16 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_dongbei">Harbin, mont Changbai et Jilin</a> <span>env. 5 jours</span>
+<small>Harbin, Changchun, Jilin, Lac du Paradis (Changbaishan), Lac Jingpo</small>
+<small><b>idéal juin–sept.<i></i></b> <b>5 lieux<i></i></b> <b>1 349 km<i></i></b> <b>env. 15 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_liaoning">Tour du Liaoning</a> <span>env. 5 jours</span>
+<small>Shenyang, Grotte d’eau de Benxi, Dandong, Dalian, Plage rouge de Panjin</small>
+<small><b>idéal mai–oct.<i></i></b> <b>5 lieux<i></i></b> <b>1 088 km<i></i></b> <b>env. 13 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_shandong">Shandong : du mont Tai à la côte</a> <span>env. 6 jours</span>
+<small>Jinan, mont Tai et Qufu, Qingdao, Yantai et Penglai, Weifang, Delta du fleuve Jaune</small>
+<small><b>idéal mai–oct.<i></i></b> <b>6 lieux<i></i></b> <b>1 350 km<i></i></b> <b>env. 15 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_henan">Anciennes capitales du Henan</a> <span>env. 7 jours</span>
+<small>Zhengzhou et Shaolin, mont Song, Mont Laojun, Luoyang, Mont Yuntai, Anyang et les ruines de Yin, Kaifeng</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>7 lieux<i></i></b> <b>1 040 km<i></i></b> <b>env. 12 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_shaanxi">Shaanxi : de Xi’an à Hanzhong</a> <span>env. 6 jours</span>
+<small>Xi'an, Mont Hua, Hancheng et Dangjiacun, Yan'an, Baoji et temple Famen, Hanzhong</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>6 lieux<i></i></b> <b>1 436 km<i></i></b> <b>env. 16 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_hubei">Hubei : des Trois Gorges aux monts Wudang</a> <span>env. 6 jours</span>
+<small>Wuhan, Vieille ville de Jingzhou, Yichang et barrage des Trois-Gorges, Shennongjia, Monts Wudang, Xiangyang</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>6 lieux<i></i></b> <b>1 162 km<i></i></b> <b>env. 15 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_hunan">Tour du Hunan</a> <span>env. 7 jours</span>
+<small>Changsha, Mont Heng (Hunan), Lac Dongjiang, Mont Langshan, Fenghuang, Zhangjiajie, Yueyang</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>7 lieux<i></i></b> <b>1 767 km<i></i></b> <b>env. 21 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_jiangxi">Jiangxi : montagnes et Wuyuan</a> <span>env. 5 jours</span>
+<small>Nanchang, Mont Lu, Wuyuan et Jingdezhen, Mont Sanqing, Mont Longhu</small>
+<small><b>idéal mars–avr., oct.–nov.<i></i></b> <b>5 lieux<i></i></b> <b>827 km<i></i></b> <b>env. 11 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_anhui">Trois monts célèbres de l’Anhui</a> <span>env. 4 jours</span>
+<small>Hefei et le lac Chao, Mont Tianzhu, Mont Jiuhua, Mont Huangshan</small>
+<small><b>idéal avr.–mai, oct.–nov.<i></i></b> <b>4 lieux<i></i></b> <b>787 km<i></i></b> <b>env. 9 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_zhejiang">Tour du Zhejiang</a> <span>env. 8 jours</span>
+<small>Hangzhou &amp; Lac de l'Ouest, Shaoxing, Ningbo et le mont Putuo, Monts Yandang, Shenxianju et Linhai, Lishui et les rizières de Yunhe, Mont Jianglang et Nianbadu, Lac Qiandao</small>
+<small><b>idéal avr.–mai, oct.–nov.<i></i></b> <b>8 lieux<i></i></b> <b>1 302 km<i></i></b> <b>env. 16 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_jiangsu">Jiangsu : canaux, marais et jardins</a> <span>env. 6 jours</span>
+<small>Nankin, Yangzhou, Huai'an, Zones humides de la mer Jaune à Yancheng, Suzhou, Wuxi et le lac Tai</small>
+<small><b>idéal avr.–mai, sept.–nov.<i></i></b> <b>6 lieux<i></i></b> <b>940 km<i></i></b> <b>env. 11 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_guangdong">Tour du Guangdong</a> <span>env. 8 jours</span>
+<small>Canton (Guangzhou), Zhaoqing, Diaolou de Kaiping, Zhuhai, Shenzhen, Huizhou, Chaozhou et Shantou, Monts Danxia</small>
+<small><b>idéal oct.–déc.<i></i></b> <b>8 lieux<i></i></b> <b>1 539 km<i></i></b> <b>env. 17 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_guangxi">Tour du Guangxi</a> <span>env. 7 jours</span>
+<small>Guilin &amp; Yangshuo, Pont couvert de Chengyang, Liuzhou, Nanning, Chutes de Detian, Beihai et île de Weizhou, Vieille ville de Huangyao</small>
+<small><b>idéal sept.–nov.<i></i></b> <b>7 lieux<i></i></b> <b>1 889 km<i></i></b> <b>env. 23 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_hainan">Tour de Hainan</a> <span>env. 4 jours</span>
+<small>Haikou, Wanning, Sanya, Mont Wuzhi</small>
+<small><b>idéal nov.–avr.<i></i></b> <b>4 lieux<i></i></b> <b>594 km<i></i></b> <b>env. 8 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_sanxia">De Chongqing aux Trois Gorges</a> <span>env. 4 jours</span>
+<small>Chongqing, Karst de Wulong, Grand Canyon d'Enshi, Petites Trois Gorges et Baidicheng, Yichang et barrage des Trois-Gorges</small>
+<small><b>idéal avr.–mai, sept.–oct.<i></i></b> <b>5 lieux<i></i></b> <b>827 km<i></i></b> <b>env. 12 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_nanjiang">Sud du Xinjiang : de la route Duku au Pamir</a> <span>env. 4 jours</span>
+<small>Ürümqi, prairie de Bayanbulak, Kucha, Kachgar, Tashkurgan</small>
+<small><b>idéal juin–sept.<i></i></b> <b>5 lieux<i></i></b> <b>1 659 km<i></i></b> <b>env. 21 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_hulun">Hulunbuir, Mohe et Arxan</a> <span>env. 7 jours</span>
+<small>Qiqihar, Arxan, Hulunbuir, Mohe, Wudalianchi</small>
+<small><b>idéal juin–sept.<i></i></b> <b>5 lieux<i></i></b> <b>2 430 km<i></i></b> <b>env. 35 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cn_ejina">Peupliers d’Ejina et désert de Badain Jaran</a> <span>env. 4 jours</span>
+<small>Danxia de Zhangye, Jiayuguan, Forêt de peupliers d'Ejina, Désert de Badain Jaran</small>
+<small><b>idéal oct.<i></i></b> <b>4 lieux<i></i></b> <b>1 429 km<i></i></b> <b>env. 20 h de route</b></small></li>
+</ul>
+<h4>Japon</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=jp_hokkaido">Tour de Hokkaidō</a> <span>env. 8 jours</span>
+<small>Sapporo &amp; Hokkaidō, Otaru et Shakotan, Niseko, Hakodate, Lac Tōya et Noboribetsu, Obihiro, Lac Akan et marais de Kushiro, parc national de Shiretoko, Abashiri, Sounkyo, Asahikawa, Furano et Biei</small>
+<small><b>idéal juin–oct.<i></i></b> <b>12 lieux<i></i></b> <b>1 447 km<i></i></b> <b>env. 25 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=jp_tohoku">Tour du Tōhoku</a> <span>env. 9 jours</span>
+<small>Sendai et Matsushima, lac Towada, Hirosaki, Ginzan Onsen et Zaō</small>
+<small><b>idéal mai–juin, oct.<i></i></b> <b>13 lieux<i></i></b> <b>1 455 km<i></i></b> <b>env. 24 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=jp_chubu">Nagano, Hida et Hokuriku</a> <span>env. 8 jours</span>
+<small>Route alpine Tateyama Kurobe, Takayama &amp; Kamikōchi, Nagano et parc de Jigokudani, Kanazawa &amp; Shirakawa-go</small>
+<small><b>idéal mai, oct.<i></i></b> <b>13 lieux<i></i></b> <b>1 352 km<i></i></b> <b>env. 21 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=jp_chugoku">Du Kansai à Hiroshima et au San’in</a> <span>env. 9 jours</span>
+<small>Himeji et Kobe, Hiroshima &amp; Miyajima, Izumo et Matsue, Amanohashidate et Ine</small>
+<small><b>idéal avr.–mai, oct.–nov.<i></i></b> <b>15 lieux<i></i></b> <b>1 259 km<i></i></b> <b>env. 21 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=jp_shikoku">Tour de Shikoku</a> <span>env. 7 jours</span>
+<small>Takamatsu et Naoshima, Vallée d’Iya et Naruto, Cap Muroto, Kochi, Rivière Shimanto et cap Ashizuri, Uwajima, Matsuyama et Dogo Onsen</small>
+<small><b>idéal avr.–mai, oct.–nov.<i></i></b> <b>7 lieux<i></i></b> <b>740 km<i></i></b> <b>env. 14 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=jp_kyushu">Tour de Kyūshū</a> <span>env. 8 jours</span>
+<small>Nagasaki, Kagoshima et Sakurajima, Mont Aso et Takachiho, Beppu et Yufuin</small>
+<small><b>idéal avr.–mai, oct.–nov.<i></i></b> <b>13 lieux<i></i></b> <b>1 328 km<i></i></b> <b>env. 21 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=jp_kanto">Sources chaudes du Kantō et Nikkō</a> <span>env. 6 jours</span>
+<small>Tokyo, Kawagoe, Chichibu, Ikaho Onsen, Kusatsu Onsen, Nikkō</small>
+<small><b>idéal mai, oct.–nov.<i></i></b> <b>6 lieux<i></i></b> <b>605 km<i></i></b> <b>env. 10 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=jp_izu">Mont Fuji et péninsule d’Izu</a> <span>env. 6 jours</span>
+<small>Yokohama, Kamakura &amp; Enoshima, Péninsule d'Izu, Shizuoka, Kōfu, Mont Fuji &amp; Hakone</small>
+<small><b>idéal avr.–mai, oct.–nov.<i></i></b> <b>6 lieux<i></i></b> <b>459 km<i></i></b> <b>env. 7 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=jp_kii">Péninsule de Kii : Koyasan, Kumano et Ise</a> <span>env. 5 jours</span>
+<small>Osaka, Nara, Ise-Shima, Mont Koya et Kumano, Shirahama</small>
+<small><b>idéal avr.–mai, oct.–nov.<i></i></b> <b>5 lieux<i></i></b> <b>707 km<i></i></b> <b>env. 10 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=jp_golden">Tokyo, mont Fuji, Kanazawa et Kyoto</a> <span>env. 7 jours</span>
+<small>Tokyo, Kamakura &amp; Enoshima, Mont Fuji &amp; Hakone, Takayama &amp; Kamikōchi, Kanazawa &amp; Shirakawa-go, Kyoto, Nara, Osaka</small>
+<small><b>idéal mai, oct.<i></i></b> <b>8 lieux<i></i></b> <b>827 km<i></i></b> <b>env. 12 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=jp_niigata">Niigata et l’île de Sado</a> <span>env. 5 jours</span>
+<small>Niigata, Echigo-Yuzawa, Nozawa Onsen, Jōetsu et Myōkō Kōgen, Île de Sado</small>
+<small><b>idéal avr.–oct.<i></i></b> <b>5 lieux<i></i></b> <b>430 km<i></i></b> <b>env. 4 h de route<i></i></b> <b>ferries : 2</b></small></li>
+</ul>
+<h4>Taïwan</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=ea_tw">Tour de Taïwan</a> <span>env. 7 jours</span>
+<small>Taipei, Jiufen &amp; Côte Nord-Est, Taroko &amp; Hualien, Kenting &amp; Kaohsiung, Tainan, Lac Sun Moon &amp; Alishan, Taichung &amp; Cingjing</small>
+<small><b>idéal oct.–nov.<i></i></b> <b>7 lieux<i></i></b> <b>1 056 km<i></i></b> <b>env. 18 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=tw_loop">Taïwan, montagnes et côtes</a> <span>env. 10 jours</span>
+<small>Taroko &amp; Hualien, Taitung, Alishan, Lac Sun Moon &amp; Alishan</small>
+<small><b>idéal oct.–nov.<i></i></b> <b>18 lieux<i></i></b> <b>1 337 km<i></i></b> <b>env. 27 h de route</b></small></li>
+</ul>
+<h4>Corée du Sud</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=kr_loop">Tour des côtes coréennes</a> <span>env. 12 jours</span>
+<small>Sokcho &amp; Seoraksan, Gyeongju, Baie de Suncheon et Yeosu, Village Hanok de Jeonju</small>
+<small><b>idéal avr.–mai, oct.–nov.<i></i></b> <b>19 lieux<i></i></b> <b>1 699 km<i></i></b> <b>env. 25 h de route</b></small></li>
+</ul>
+<h3 id="oc">Océanie</h3>
+<h4>Plusieurs pays</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=oc_pacific">Îles du Pacifique Sud</a> <span>env. 11 jours</span>
+<small>Nadi, Suva, Apia, Bora-Bora, Moorea, Papeete, Rarotonga, Nouméa, Port-Vila, Tanna, Nuku'alofa</small>
+<small><b>idéal mai–oct.<i></i></b> <b>11 lieux<i></i></b> <b>11 642 km<i></i></b> <b>env. 3 h de route<i></i></b> <b>vols : 9<i></i></b> <b>ferries : 1</b></small></li>
+</ul>
+<h4>Australie</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=au_ocean">Great Ocean Road jusqu’à Adélaïde</a> <span>env. 4 jours</span>
+<small>Melbourne, Great Ocean Road, monts Grampians, Vallée de la Barossa, Adélaïde &amp; Île Kangourou</small>
+<small><b>idéal mars–mai, sept.–nov.<i></i></b> <b>5 lieux<i></i></b> <b>1 053 km<i></i></b> <b>env. 13 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=au_coast">De Sydney à Melbourne</a> <span>env. 7 jours</span>
+<small>Sydney, baie de Jervis, Canberra, parc national du Kosciuszko, Bright, parc national du promontoire de Wilson, Phillip Island, Melbourne</small>
+<small><b>idéal mars–mai, oct.–nov.<i></i></b> <b>8 lieux<i></i></b> <b>1 719 km<i></i></b> <b>env. 23 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=au_qld">Côte du Queensland</a> <span>env. 7 jours</span>
+<small>Brisbane, Noosa, K'gari, Agnes Water, Îles Whitsundays, Townsville, forêt de Daintree, Cairns</small>
+<small><b>idéal mai–oct.<i></i></b> <b>8 lieux<i></i></b> <b>2 176 km<i></i></b> <b>env. 28 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=au_tas">Tour de Tasmanie</a> <span>env. 7 jours</span>
+<small>Hobart &amp; Baie Wineglass, Port Arthur, parc national Freycinet, Bay of Fires, Launceston, Mont Cradle, Strahan</small>
+<small><b>idéal oct.–avr.<i></i></b> <b>7 lieux<i></i></b> <b>1 218 km<i></i></b> <b>env. 16 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=au_swwa">Sud-ouest de l’Australie-Occidentale</a> <span>env. 5 jours</span>
+<small>Perth &amp; Île Rottnest, Margaret River &amp; Esperance, Pemberton, Albany, Esperance</small>
+<small><b>idéal mars–mai, sept.–nov.<i></i></b> <b>5 lieux<i></i></b> <b>1 864 km<i></i></b> <b>env. 21 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=au_coral">Côte de corail, Australie-Occidentale</a> <span>env. 6 jours</span>
+<small>Perth &amp; Île Rottnest, Désert des Pinnacles, parc national de Kalbarri, Récif de Ningaloo, baie Shark</small>
+<small><b>idéal avr.–oct.<i></i></b> <b>5 lieux<i></i></b> <b>2 911 km<i></i></b> <b>env. 31 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=au_topend">Darwin et Kakadu</a> <span>env. 4 jours</span>
+<small>Darwin, Parc national de Litchfield, Gorges de Katherine, parc national de Kakadu</small>
+<small><b>idéal mai–oct.<i></i></b> <b>4 lieux<i></i></b> <b>1 022 km<i></i></b> <b>env. 12 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=au_red">Centre rouge australien</a> <span>env. 3 jours</span>
+<small>Alice Springs, Kings Canyon, Uluru-Kata Tjuta</small>
+<small><b>idéal avr.–sept.<i></i></b> <b>3 lieux<i></i></b> <b>1 271 km<i></i></b> <b>env. 13 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=au_sa">Australie-Méridionale : vin, Flinders et Eyre</a> <span>env. 4 jours</span>
+<small>Adélaïde &amp; Île Kangourou, Vallée de la Barossa, monts Flinders, Port Lincoln</small>
+<small><b>idéal avr.–oct.<i></i></b> <b>4 lieux<i></i></b> <b>1 664 km<i></i></b> <b>env. 19 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=au_pacific">De Sydney à Brisbane par la côte</a> <span>env. 5 jours</span>
+<small>Sydney, Hunter Valley, Port Stephens, Byron Bay, Gold Coast &amp; Byron Bay, Brisbane</small>
+<small><b>idéal mars–mai, sept.–nov.<i></i></b> <b>6 lieux<i></i></b> <b>1 027 km<i></i></b> <b>env. 12 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=au_kimberley">Le Kimberley : de Broome à Darwin</a> <span>env. 4 jours</span>
+<small>Broome, Parc national de Purnululu, Kununurra, Gorges de Katherine, Darwin</small>
+<small><b>idéal mai–sept.<i></i></b> <b>5 lieux<i></i></b> <b>1 952 km<i></i></b> <b>env. 20 h de route</b></small></li>
+</ul>
+<h4>Nouvelle-Zélande</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=oc_nz">Nouvelle-Zélande, deux îles</a> <span>env. 7 jours</span>
+<small>Auckland, Rotorua &amp; Hobbiton, Tongariro &amp; Lac Taupō, Wellington, Abel Tasman &amp; Kaikōura, Christchurch, Lac Tekapo, Mont Cook, Milford Sound, Queenstown &amp; Wānaka</small>
+<small><b>idéal déc.–avr.<i></i></b> <b>10 lieux<i></i></b> <b>2 519 km<i></i></b> <b>env. 29 h de route<i></i></b> <b>ferries : 1</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=nz_north">Île du Nord, Nouvelle-Zélande</a> <span>env. 8 jours</span>
+<small>Auckland, Rotorua &amp; Hobbiton, Tongariro &amp; Lac Taupō, Napier, Wellington, mont Taranaki, Grottes de Waitomo, Bay of Islands</small>
+<small><b>idéal nov.–avr.<i></i></b> <b>8 lieux<i></i></b> <b>2 171 km<i></i></b> <b>env. 28 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=nz_south">Île du Sud, Nouvelle-Zélande</a> <span>env. 9 jours</span>
+<small>Christchurch, Kaikoura, Abel Tasman &amp; Kaikōura, Punakaiki, glacier Franz Josef, Queenstown &amp; Wānaka, Milford Sound, Te Anau, The Catlins, Dunedin, Mont Cook, Lac Tekapo</small>
+<small><b>idéal déc.–avr.<i></i></b> <b>12 lieux<i></i></b> <b>2 808 km<i></i></b> <b>env. 36 h de route</b></small></li>
+</ul>
+<h3 id="sea">Asie du Sud et du Sud-Est</h3>
+<h4>Thaïlande</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=th_north">Boucle du nord de la Thaïlande</a> <span>env. 4 jours</span>
+<small>Chiang Mai, Pai, Chiang Rai, Parc historique de Sukhothaï</small>
+<small><b>idéal nov.–févr.<i></i></b> <b>4 lieux<i></i></b> <b>1 125 km<i></i></b> <b>env. 17 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=th_central">Autour de Bangkok</a> <span>env. 4 jours</span>
+<small>Bangkok, Parc national de Khao Yai, Ayutthaya, Kanchanaburi</small>
+<small><b>idéal nov.–févr.<i></i></b> <b>4 lieux<i></i></b> <b>620 km<i></i></b> <b>env. 8 h de route</b></small></li>
+</ul>
+<h4>Viêt Nam</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=vn_central">Centre du Vietnam</a> <span>env. 4 jours</span>
+<small>Da Nang &amp; Hoi An, Hội An, Parc national de Phong Nha-Kẻ Bàng, Hué</small>
+<small><b>idéal mars–août<i></i></b> <b>4 lieux<i></i></b> <b>660 km<i></i></b> <b>env. 12 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=vn_north">Nord du Vietnam : Ha Long, Ninh Binh et Sapa</a> <span>env. 3 jours</span>
+<small>Hanoï &amp; Baie d'Ha Long, Tràng An, Sa Pa</small>
+<small><b>idéal avr.–mai, oct.–nov.<i></i></b> <b>3 lieux<i></i></b> <b>818 km<i></i></b> <b>env. 14 h de route</b></small></li>
+</ul>
+<h4>Cambodge</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=kh_south">Cambodge : d’Angkor à Kampot</a> <span>env. 2 jours</span>
+<small>Siem Reap &amp; Angkor Vat, Phnom Penh, Kampot</small>
+<small><b>idéal nov.–févr.<i></i></b> <b>3 lieux<i></i></b> <b>467 km<i></i></b> <b>env. 9 h de route</b></small></li>
+</ul>
+<h4>Inde</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=in_rajasthan">Triangle d’or et Rajasthan</a> <span>env. 6 jours</span>
+<small>Delhi, Agra, parc national de Ranthambore, Udaipur, Jodhpur, Jaipur</small>
+<small><b>idéal oct.–mars<i></i></b> <b>6 lieux<i></i></b> <b>1 733 km<i></i></b> <b>env. 27 h de route</b></small></li>
+</ul>
+<h4>Indonésie</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=id_java">Java, Bali et Lombok</a> <span>env. 4 jours</span>
+<small>Yogyakarta, Bromo, Bali, Lombok</small>
+<small><b>idéal mai–oct.<i></i></b> <b>4 lieux<i></i></b> <b>763 km<i></i></b> <b>env. 7 h de route<i></i></b> <b>ferries : 2</b></small></li>
+</ul>
+<h4>Laos</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=la_north">Laos : de Vientiane à Luang Prabang</a> <span>env. 2 jours</span>
+<small>Vientiane, Vang Vieng, Luang Prabang</small>
+<small><b>idéal nov.–mars<i></i></b> <b>3 lieux<i></i></b> <b>309 km<i></i></b> <b>env. 5 h de route</b></small></li>
+</ul>
+<h4>Malaisie</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=my_west">Côte ouest de la Malaisie</a> <span>env. 4 jours</span>
+<small>Kuala Lumpur &amp; Penang, Malacca, Cameron Highlands, George Town</small>
+<small><b>idéal mars–août<i></i></b> <b>4 lieux<i></i></b> <b>1 101 km<i></i></b> <b>env. 14 h de route</b></small></li>
+</ul>
+<h4>Népal</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=np_loop">Triangle du Népal</a> <span>env. 3 jours</span>
+<small>Katmandou, parc national de Chitwan, Pokhara</small>
+<small><b>idéal oct.–mars<i></i></b> <b>3 lieux<i></i></b> <b>502 km<i></i></b> <b>env. 13 h de route</b></small></li>
+</ul>
+<h4>Sri Lanka</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=lk_south">Sri Lanka : de Sigiriya à Galle</a> <span>env. 4 jours</span>
+<small>Sigiriya, Kandy, Ella, parc national de Yala, Galle</small>
+<small><b>idéal janv.–avr.<i></i></b> <b>5 lieux<i></i></b> <b>504 km<i></i></b> <b>env. 10 h de route</b></small></li>
+</ul>
+<h3 id="mea">Moyen-Orient et Afrique</h3>
+<h4>Plusieurs pays</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=af_south">L’Afrique australe en voiture</a> <span>env. 18 jours</span>
+<small>Parc national Kruger, Sossusvlei, parc national d'Etosha, delta de l'Okavango</small>
+<small><b>idéal oct.<i></i></b> <b>16 lieux<i></i></b> <b>8 409 km<i></i></b> <b>env. 101 h de route</b></small></li>
+</ul>
+<h4>Afrique du Sud</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=za_garden">Route des Jardins, Afrique du Sud</a> <span>env. 3 jours</span>
+<small>Le Cap, Stellenbosch, Garden Route, Parc national des Éléphants d'Addo</small>
+<small><b>idéal oct.–mars<i></i></b> <b>4 lieux<i></i></b> <b>872 km<i></i></b> <b>env. 10 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=za_kruger">Kruger et Drakensberg</a> <span>env. 4 jours</span>
+<small>Johannesbourg, Parc national Kruger, Canyon de la Blyde River, Drakensberg</small>
+<small><b>idéal mai–août<i></i></b> <b>4 lieux<i></i></b> <b>1 719 km<i></i></b> <b>env. 21 h de route</b></small></li>
+</ul>
+<h4>Égypte</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=eg_nile">Égypte : du Caire à Assouan</a> <span>env. 2 jours</span>
+<small>Le Caire &amp; Pyramides, Louxor, Assouan</small>
+<small><b>idéal nov.–mars<i></i></b> <b>3 lieux<i></i></b> <b>851 km<i></i></b> <b>env. 10 h de route</b></small></li>
+</ul>
+<h4>Jordanie</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=jo_south">Jordanie : de la mer Morte à Pétra</a> <span>env. 3 jours</span>
+<small>Amman, mont Nébo, Pétra &amp; Wadi Rum</small>
+<small><b>idéal mars–mai, sept.–nov.<i></i></b> <b>3 lieux<i></i></b> <b>499 km<i></i></b> <b>env. 7 h de route</b></small></li>
+</ul>
+<h4>Maroc</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=ma_loop">Tour du Maroc</a> <span>env. 6 jours</span>
+<small>Marrakech &amp; Sahara, Essaouira, Chefchaouen, Fès, Merzouga, Aït-Ben-Haddou</small>
+<small><b>idéal avr., oct.<i></i></b> <b>6 lieux<i></i></b> <b>2 126 km<i></i></b> <b>env. 33 h de route</b></small></li>
+</ul>
+<h4>Namibie</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=na_loop">Tour de Namibie</a> <span>env. 4 jours</span>
+<small>Windhoek, Sossusvlei, Swakopmund, parc national d'Etosha</small>
+<small><b>idéal mai–oct.<i></i></b> <b>4 lieux<i></i></b> <b>1 625 km<i></i></b> <b>env. 20 h de route</b></small></li>
+</ul>
+<h4>Tanzanie</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=tz_north">Safari dans le nord de la Tanzanie</a> <span>env. 3 jours</span>
+<small>Arusha, Parc national de Tarangire, Serengeti &amp; Ngorongoro</small>
+<small><b>idéal janv.–févr., juin–sept.<i></i></b> <b>3 lieux<i></i></b> <b>705 km<i></i></b> <b>env. 14 h de route</b></small></li>
+</ul>
+<h3 id="sa">Amérique du Sud</h3>
+<h4>Plusieurs pays</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=sa_south">Patagonie : des lacs à Torres del Paine</a> <span>env. 6 jours</span>
+<small>Puerto Varas, Bariloche, Coyhaique, El Calafate &amp; El Chaltén, Torres del Paine</small>
+<small><b>idéal nov.–mars<i></i></b> <b>5 lieux<i></i></b> <b>2 250 km<i></i></b> <b>env. 32 h de route</b></small></li>
+</ul>
+<h4>Chili</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=cl_austral">Lacs du Chili et Carretera Austral</a> <span>env. 3 jours</span>
+<small>Pucón, Puerto Varas, Coyhaique</small>
+<small><b>idéal déc.–mars<i></i></b> <b>3 lieux<i></i></b> <b>1 392 km<i></i></b> <b>env. 19 h de route</b></small></li>
+<li><a href="/#go?lang=fr-FR&amp;tour=cl_elqui">Valparaíso et vallée de l’Elqui</a> <span>env. 3 jours</span>
+<small>Santiago, Valparaíso, Vallée de l'Elqui</small>
+<small><b>idéal mars–mai, sept.–nov.<i></i></b> <b>3 lieux<i></i></b> <b>1 167 km<i></i></b> <b>env. 13 h de route</b></small></li>
+</ul>
+<h4>Argentine</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=ar_ruta40">Ruta 40, Argentine</a> <span>env. 9 jours</span>
+<small>Quebrada de Humahuaca, Salta, Mendoza, Bariloche, El Calafate &amp; El Chaltén</small>
+<small><b>idéal avr., oct.–nov.<i></i></b> <b>5 lieux<i></i></b> <b>4 197 km<i></i></b> <b>env. 52 h de route</b></small></li>
+</ul>
+<h4>Brésil</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=br_gold">Rio, Paraty et Ouro Preto</a> <span>env. 4 jours</span>
+<small>Rio de Janeiro, Paraty, Ouro Preto</small>
+<small><b>idéal mai–sept.<i></i></b> <b>3 lieux<i></i></b> <b>1 176 km<i></i></b> <b>env. 20 h de route</b></small></li>
+</ul>
+<h4>Colombie</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=co_coffee">Région du café, Colombie</a> <span>env. 2 jours</span>
+<small>Bogota, Salento et vallée de Cocora, Medellín</small>
+<small><b>idéal juil.–août, déc.–mars<i></i></b> <b>3 lieux<i></i></b> <b>570 km<i></i></b> <b>env. 10 h de route</b></small></li>
+</ul>
+<h4>Équateur</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=ec_andes">Avenue des volcans, Équateur</a> <span>env. 3 jours</span>
+<small>Quito, Parc national du Cotopaxi, Baños, Cuenca</small>
+<small><b>idéal juin–sept.<i></i></b> <b>4 lieux<i></i></b> <b>541 km<i></i></b> <b>env. 10 h de route</b></small></li>
+</ul>
+<h4>Pérou</h4>
+<ul class="routes">
+<li><a href="/#go?lang=fr-FR&amp;tour=pe_south">Sud du Pérou : de Lima à Cusco</a> <span>env. 7 jours</span>
+<small>Lima, Paracas et Huacachina, Lignes de Nazca, Arequipa, Canyon de Colca, Puno et lac Titicaca, Vallée sacrée des Incas, Cusco &amp; Machu Picchu</small>
+<small><b>idéal mai–oct.<i></i></b> <b>8 lieux<i></i></b> <b>1 986 km<i></i></b> <b>env. 31 h de route</b></small></li>
+</ul>
+</main>
+<footer>
+<p><a href="/#go?lang=fr-FR">Commencer</a></p>
+<nav class="langs" aria-label="Autres langues"><a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/en" hreflang="en" lang="en">English</a> <a href="/ko" hreflang="ko" lang="ko">한국어</a> <a href="/ja" hreflang="ja" lang="ja">日本語</a> <a href="/es" hreflang="es" lang="es">Español</a> <a href="/pt" hreflang="pt" lang="pt">Português</a> <a href="/ar" hreflang="ar" lang="ar">العربية</a></nav>
+</footer>
+</body>
+</html>

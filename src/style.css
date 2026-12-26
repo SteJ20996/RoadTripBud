@@ -26,6 +26,15 @@
 
 *, ::before, ::after { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
+/* While the app loads: its name on the road sign and what it is. A quick connection never sees it. */
+#intro { position: fixed; inset: 0; z-index: 2000; display: grid; place-content: safe center; justify-items: center; gap: 14px; padding: 24px; overflow: auto; background: var(--bg); text-align: center; animation: intro .3s .5s backwards; }
+#intro h1 { margin: 0; padding: 12px 26px; border: 2px solid #fff; border-radius: 12px; outline: 4px solid var(--sign); background: var(--sign); color: #fff; font-size: 24px; }
+#intro > i { width: 150px; height: 4px; border-radius: 2px; overflow: hidden; background: var(--line); }
+#intro > i::before { content: ""; display: block; width: 40%; height: 100%; border-radius: inherit; background: var(--act); animation: go 1.3s infinite alternate ease-in-out; }
+#intro p { margin: 0; max-width: 52ch; color: var(--muted); }
+#intro a { display: block; margin-bottom: 4px; color: var(--ink); font-weight: 700; }
+@keyframes intro { from { opacity: 0; } }
+@keyframes go { to { transform: translateX(150%); } }
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 15px/1.5 Overpass, var(--cjk); overflow: hidden; -webkit-text-size-adjust: 100%; }
 h1, h2, h3, p, dl, dd, ul, ol { margin: 0; padding: 0; }

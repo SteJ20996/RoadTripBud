@@ -1,4 +1,17 @@
-# Publish only the app and its share image. Everything else stays in the repository.
+# Publish only the app, a page per language for search engines, and their pictures. Everything else stays in the repository.
 *
 !index.html
-!share.png
+!zh-hant.html
+!zh-hans.html
+!en.html
+!ko.html
+!ja.html
+!fr.html
+!es.html
+!pt.html
+!ar.html
+!sitemap.xml
+!robots.txt
+!favicon.png
+!share/
+!share/*.jpg

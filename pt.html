@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoadTrip Butler: planejador grátis de viagem de carro, dia a dia</title>
+<meta name="description" content="Planeje de graça uma viagem de carro: escolha a partida, a chegada e os dias para ter o roteiro, o tempo ao volante e onde dormir cada noite. 168 roteiros sugeridos no mundo todo, campings para motorhome, entradas de parques e zonas de segurança.">
+<link rel="canonical" href="https://roadtripbutler.com/pt">
+<link rel="alternate" hreflang="zh-Hant" href="https://roadtripbutler.com/zh-hant">
+<link rel="alternate" hreflang="zh-Hans" href="https://roadtripbutler.com/zh-hans">
+<link rel="alternate" hreflang="en" href="https://roadtripbutler.com/en">
+<link rel="alternate" hreflang="ko" href="https://roadtripbutler.com/ko">
+<link rel="alternate" hreflang="ja" href="https://roadtripbutler.com/ja">
+<link rel="alternate" hreflang="fr" href="https://roadtripbutler.com/fr">
+<link rel="alternate" hreflang="es" href="https://roadtripbutler.com/es">
+<link rel="alternate" hreflang="pt" href="https://roadtripbutler.com/pt">
+<link rel="alternate" hreflang="ar" href="https://roadtripbutler.com/ar">
+<link rel="alternate" hreflang="x-default" href="https://roadtripbutler.com/">
+<link rel="icon" type="image/png" sizes="192x192" href="https://roadtripbutler.com/favicon.png">
+<link rel="apple-touch-icon" href="https://roadtripbutler.com/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoadTrip Butler">
+<meta property="og:url" content="https://roadtripbutler.com/pt">
+<meta property="og:title" content="RoadTrip Butler: planejador grátis de viagem de carro, dia a dia">
+<meta property="og:description" content="Planeje de graça uma viagem de carro: escolha a partida, a chegada e os dias para ter o roteiro, o tempo ao volante e onde dormir cada noite. 168 roteiros sugeridos no mundo todo, campings para motorhome, entradas de parques e zonas de segurança.">
+<meta property="og:image" content="https://roadtripbutler.com/share/pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#fff, #14171c); --sunk: light-dark(#f1f2f4, #1d2127); --ink: light-dark(#15181d, #eceef1); --muted: light-dark(#5a616b, #a3abb6); --line: light-dark(#dcdfe4, #333941); --act: light-dark(#173f8a, #9dbcff); --act-ink: light-dark(#fff, #0e1a33); }
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; -webkit-text-size-adjust: 100%; }
+:root:lang(zh-Hans) body { font-family: system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--act); text-underline-offset: 3px; }
+.sign { margin: 20px 0 28px; padding: 5px; border-radius: 16px; background: #173f8a; color: #fff; }
+.sign > div { padding: 22px 24px 26px; border: 2px solid #fff; border-radius: 11px; }
+.sign b { font-size: 17px; }
+h1 { margin: 6px 0 10px; font-size: clamp(25px, 5vw, 36px); line-height: 1.25; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.sign p { margin: 0 0 18px; max-width: 62ch; color: #dbe5fa; }
+.go { display: inline-block; padding: 11px 24px; border-radius: 10px; background: #fff; color: #173f8a; font-weight: 700; text-decoration: none; }
+img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.what { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 4px 32px; margin: 20px 0 0; }
+.what h2 { margin: 14px 0 2px; font-size: 18px; }
+.what p { margin: 0; }
+h2 { margin: 40px 0 6px; font-size: 25px; line-height: 1.3; }
+h3 { margin: 34px 0 4px; font-size: 20px; }
+h4 { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+nav ul, .routes { margin: 0; padding: 0; list-style: none; }
+.routes li { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.routes a { font-weight: 700; }
+.routes span { color: var(--muted); white-space: nowrap; }
+.routes small { display: block; font-size: 14.5px; }
+.routes small + small { color: var(--muted); }
+.routes small b { font-weight: 400; white-space: nowrap; }
+.routes small + small i { display: inline-block; width: 4px; height: 4px; margin-inline: 8px 4px; border-radius: 50%; background: currentColor; vertical-align: 3px; }
+.langs, .jump { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+footer { margin-top: 44px; padding-block: 22px 40px; border-top: 1px solid var(--line); }
+footer p { margin: 0 0 14px; }
+</style>
+</head>
+<body>
+<header>
+<div class="sign"><div><b>RoadTrip Butler</b>
+<h1>Planeje de graça sua viagem de carro pelo mundo</h1>
+<p>Um mapa gratuito para planejar viagens de carro pelo mundo: calcula quanto dirigir por dia e onde passar cada noite. Grátis e sem cadastro. Sua viagem fica só neste navegador; para continuar em outro aparelho, abra o link dentro de “Exportar a viagem em texto”.</p>
+<a class="go" href="/#go?lang=pt-BR">Começar a planejar</a></div></div>
+</header>
+<main>
+<img src="/share/pt.jpg" width="1200" height="630" alt="RoadTrip Butler: planejador grátis de viagem de carro, dia a dia">
+<div class="what">
+<section><h2>Planeje os dias</h2>
+<p>Escolha a partida, a chegada e quantos dias para ter o trajeto e o tempo ao volante de cada dia. Dê a volta ou termine em outro lugar, com um cruzeiro se quiser.</p></section>
+<section><h2>Do seu jeito</h2>
+<p>Em “Preferências avançadas”, defina as horas ao volante, carro com hotéis ou motorhome com campings, e mais cidades ou mais parques.</p></section>
+<section><h2>Saiba antes de ir</h2>
+<p>Toque em um ponto do mapa para ler sobre ele e adicioná-lo à viagem. Aproxime uma cidade ou parque para ver atrações, zonas de segurança e mirantes; os cartões dos parques trazem entradas, campings e avisos sobre animais.</p></section>
+<section><h2>Leve com você</h2>
+<p>Exporte a viagem em texto para ler sem sinal, enviar ou colar em uma IA. Há também estimativa de custos e conversão de moeda.</p></section>
+</div>
+<h2>168 roteiros de carro sugeridos</h2>
+<p>Escolha um roteiro para abri-lo no mapa e mude a partida, os dias ou as horas ao volante. Dias, distâncias e tempos são estimativas, sem trânsito ao vivo.</p>
+<nav class="jump"><a href="#na">América do Norte</a> <a href="#eu">Europa</a> <a href="#ea">Leste Asiático</a> <a href="#oc">Oceania</a> <a href="#sea">Sul e Sudeste Asiático</a> <a href="#mea">Oriente Médio e África</a> <a href="#sa">América do Sul</a></nav>
+<h3 id="na">América do Norte</h3>
+<h4>Estados Unidos</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=socal">Sul da Califórnia</a> <span>cerca de 5 dias</span>
+<small>Los Angeles, Santa Barbara, Vale da Morte, Joshua Tree, San Diego</small>
+<small><b>melhor época: out.–abr.<i></i></b> <b>5 lugares<i></i></b> <b>1.003 mi<i></i></b> <b>cerca de 19 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=westcoast3">Costa Oeste (CA/OR/WA)</a> <span>cerca de 20 dias</span>
+<small>São Francisco, Yosemite, Crater Lake, Olympic</small>
+<small><b>melhor época: out.<i></i></b> <b>24 lugares<i></i></b> <b>4.111 mi<i></i></b> <b>cerca de 85 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=sw4">Clássicos do Sudoeste (4 estados)</a> <span>cerca de 29 dias</span>
+<small>Grand Canyon, Zion, Arches, Yosemite</small>
+<small><b>melhor época: out.<i></i></b> <b>42 lugares<i></i></b> <b>5.411 mi<i></i></b> <b>cerca de 107 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=rockies">Montanhas Rochosas e Yellowstone</a> <span>cerca de 18 dias</span>
+<small>Yellowstone, Grand Teton, Glacier, Montanhas Rochosas</small>
+<small><b>melhor época: set.<i></i></b> <b>25 lugares<i></i></b> <b>4.192 mi<i></i></b> <b>cerca de 80 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=northeast">Cidades do Nordeste e cores do outono</a> <span>cerca de 17 dias</span>
+<small>Nova York, Boston, Acadia, Washington, DC</small>
+<small><b>melhor época: set.–out.<i></i></b> <b>23 lugares<i></i></b> <b>2.749 mi<i></i></b> <b>cerca de 57 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=midwest">Grandes Lagos e Meio-Oeste</a> <span>cerca de 24 dias</span>
+<small>Badlands, Ilha Mackinac, Pictured Rocks, Gateway Arch</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>26 lugares<i></i></b> <b>5.941 mi<i></i></b> <b>cerca de 103 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=hawaii">Havaí</a> <span>cerca de 5 dias</span>
+<small>Honolulu, Vulcões do Havaí, Haleakala, Maui, Kauai</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>5 lugares<i></i></b> <b>713 mi<i></i></b> <b>cerca de 1 h ao volante<i></i></b> <b>voos: 4</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_ca1">Highway 1 da Califórnia</a> <span>cerca de 4 dias</span>
+<small>São Francisco, Monterey e Carmel, Big Sur, Santa Barbara, Los Angeles</small>
+<small><b>melhor época: mar.–mai., set.–nov.<i></i></b> <b>5 lugares<i></i></b> <b>458 mi<i></i></b> <b>cerca de 9 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_caparks">Sequoia, Kings Canyon e Yosemite</a> <span>cerca de 4 dias</span>
+<small>Los Angeles, Sequoia, Kings Canyon, Yosemite</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>4 lugares<i></i></b> <b>717 mi<i></i></b> <b>cerca de 15 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_az">Volta pelo Arizona</a> <span>cerca de 6 dias</span>
+<small>Phoenix, Saguaro, Tucson, Petrified Forest, Monument Valley, Antelope Canyon, Horseshoe Bend, Grand Canyon, Flagstaff, Sedona</small>
+<small><b>melhor época: mar.–abr., out.–nov.<i></i></b> <b>10 lugares<i></i></b> <b>1.076 mi<i></i></b> <b>cerca de 22 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_ut5">Os cinco parques nacionais de Utah</a> <span>cerca de 6 dias</span>
+<small>Salt Lake City, Zion, Bryce Canyon, Capitol Reef, Canyonlands, Arches</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>6 lugares<i></i></b> <b>947 mi<i></i></b> <b>cerca de 18 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_circle">Grand Circle a partir de Las Vegas</a> <span>cerca de 5 dias</span>
+<small>Las Vegas, Represa Hoover, Grand Canyon, Monument Valley, Antelope Canyon, Horseshoe Bend, Bryce Canyon, Zion, Valley of Fire</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>9 lugares<i></i></b> <b>1.027 mi<i></i></b> <b>cerca de 20 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_co">Volta pelo Colorado</a> <span>cerca de 7 dias</span>
+<small>Denver, Montanhas Rochosas, Aspen e Maroon Bells, Black Canyon, Mesa Verde, Great Sand Dunes, Garden of the Gods</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>7 lugares<i></i></b> <b>1.092 mi<i></i></b> <b>cerca de 24 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_nm">Volta pelo Novo México</a> <span>cerca de 4 dias</span>
+<small>Albuquerque, Santa Fe, Cavernas de Carlsbad, White Sands</small>
+<small><b>melhor época: abr.–mai., out.–nov.<i></i></b> <b>4 lugares<i></i></b> <b>766 mi<i></i></b> <b>cerca de 15 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_tx">Volta pelo Texas</a> <span>cerca de 5 dias</span>
+<small>Dallas, Houston, Austin, Big Bend</small>
+<small><b>melhor época: nov.–abr.<i></i></b> <b>4 lugares<i></i></b> <b>1.430 mi<i></i></b> <b>cerca de 23 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_or">Oregon: cachoeiras, Crater Lake e costa</a> <span>cerca de 4 dias</span>
+<small>Portland, Cannon Beach, Crater Lake, Cataratas Multnomah</small>
+<small><b>melhor época: jul.–out.<i></i></b> <b>4 lugares<i></i></b> <b>699 mi<i></i></b> <b>cerca de 14 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_wa">Os três parques nacionais de Washington</a> <span>cerca de 4 dias</span>
+<small>Seattle, North Cascades, Olympic, Monte Rainier</small>
+<small><b>melhor época: jul.–set.<i></i></b> <b>4 lugares<i></i></b> <b>574 mi<i></i></b> <b>cerca de 15 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_yellowstone">De Yellowstone a Glacier</a> <span>cerca de 5 dias</span>
+<small>Jackson Hole, Grand Teton, Yellowstone, Bozeman, Helena, Glacier</small>
+<small><b>melhor época: jul.–set.<i></i></b> <b>6 lugares<i></i></b> <b>581 mi<i></i></b> <b>cerca de 12 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_id">Sul de Idaho</a> <span>cerca de 3 dias</span>
+<small>Boise, Cataratas Shoshone, Craters of the Moon</small>
+<small><b>melhor época: mai.–jun.<i></i></b> <b>3 lugares<i></i></b> <b>386 mi<i></i></b> <b>cerca de 7 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_dakota">Dakotas: Mount Rushmore e Badlands</a> <span>cerca de 4 dias</span>
+<small>Black Hills, Badlands, Theodore Roosevelt, Devils Tower</small>
+<small><b>melhor época: mai.–set.<i></i></b> <b>4 lugares<i></i></b> <b>850 mi<i></i></b> <b>cerca de 15 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_mi">Volta por Michigan</a> <span>cerca de 4 dias</span>
+<small>Detroit, Sleeping Bear Dunes, Pictured Rocks, Ilha Mackinac</small>
+<small><b>melhor época: jun.–out.<i></i></b> <b>4 lugares<i></i></b> <b>933 mi<i></i></b> <b>cerca de 17 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_wi">Margens dos lagos de Wisconsin</a> <span>cerca de 3 dias</span>
+<small>Milwaukee, Door County, Ilhas Apostle</small>
+<small><b>melhor época: jun.–out.<i></i></b> <b>3 lugares<i></i></b> <b>887 mi<i></i></b> <b>cerca de 17 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_mn">Minnesota e Lago Superior</a> <span>cerca de 3 dias</span>
+<small>Minneapolis, Ilhas Apostle, Voyageurs</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>3 lugares<i></i></b> <b>805 mi<i></i></b> <b>cerca de 16 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_oh">Ohio: Cuyahoga Valley e Hocking Hills</a> <span>cerca de 3 dias</span>
+<small>Cuyahoga Valley, Columbus, Hocking Hills</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>3 lugares<i></i></b> <b>409 mi<i></i></b> <b>cerca de 7 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_ky">Kentucky: Mammoth Cave e Red River Gorge</a> <span>cerca de 4 dias</span>
+<small>Louisville, Mammoth Cave, Cumberland Gap, Red River Gorge</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>4 lugares<i></i></b> <b>531 mi<i></i></b> <b>cerca de 10 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_blueridge">Blue Ridge Parkway</a> <span>cerca de 3 dias</span>
+<small>Washington, DC, Shenandoah, Asheville, Great Smoky Mountains</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>4 lugares<i></i></b> <b>567 mi<i></i></b> <b>cerca de 11 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_lowcountry">Charleston e a costa da Geórgia</a> <span>cerca de 5 dias</span>
+<small>Charleston, Savannah, Ilha Cumberland, Pântano Okefenokee, Congaree</small>
+<small><b>melhor época: mar.–mai., out.–nov.<i></i></b> <b>5 lugares<i></i></b> <b>667 mi<i></i></b> <b>cerca de 12 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_fl">Volta pela Flórida</a> <span>cerca de 6 dias</span>
+<small>Miami, Biscayne, Everglades, Key West, Orlando, Costa de Canaveral</small>
+<small><b>melhor época: nov.–abr.<i></i></b> <b>6 lugares<i></i></b> <b>865 mi<i></i></b> <b>cerca de 17 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_newengland">Nova Inglaterra no outono</a> <span>cerca de 5 dias</span>
+<small>Boston, Vermont, Franconia Notch, White Mountains, Acadia</small>
+<small><b>melhor época: set.–out.<i></i></b> <b>5 lugares<i></i></b> <b>799 mi<i></i></b> <b>cerca de 15 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_ny">Volta pelo estado de Nova York</a> <span>cerca de 5 dias</span>
+<small>Nova York, Watkins Glen e Finger Lakes, Letchworth, Cataratas do Niágara, Adirondacks</small>
+<small><b>melhor época: jun.–out.<i></i></b> <b>5 lugares<i></i></b> <b>1.090 mi<i></i></b> <b>cerca de 21 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_pa">Volta pela Pensilvânia</a> <span>cerca de 4 dias</span>
+<small>Filadélfia, Delaware Water Gap, Pittsburgh, Gettysburg</small>
+<small><b>melhor época: set.–out.<i></i></b> <b>4 lugares<i></i></b> <b>724 mi<i></i></b> <b>cerca de 13 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_wv">Montanhas da Virgínia Ocidental</a> <span>cerca de 3 dias</span>
+<small>Harpers Ferry, Cataratas Blackwater, New River Gorge</small>
+<small><b>melhor época: set.–out.<i></i></b> <b>3 lugares<i></i></b> <b>597 mi<i></i></b> <b>cerca de 11 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_ak">Alasca por estrada: Denali e Kenai</a> <span>cerca de 3 dias</span>
+<small>Anchorage, Kenai Fjords, Denali</small>
+<small><b>melhor época: jun.–ago.<i></i></b> <b>3 lugares<i></i></b> <b>726 mi<i></i></b> <b>cerca de 14 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_nv">Nevada: Great Basin e Lago Tahoe</a> <span>cerca de 4 dias</span>
+<small>Las Vegas, Great Basin, Reno, Lago Tahoe</small>
+<small><b>melhor época: jun.–out.<i></i></b> <b>4 lugares<i></i></b> <b>1.212 mi<i></i></b> <b>cerca de 22 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_tn">Tennessee: de Nashville às Smokies</a> <span>cerca de 4 dias</span>
+<small>Nashville, Big South Fork, Cumberland Gap, Great Smoky Mountains</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>4 lugares<i></i></b> <b>568 mi<i></i></b> <b>cerca de 11 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=us_nc">Carolina do Norte: das montanhas aos Outer Banks</a> <span>cerca de 5 dias</span>
+<small>Charlotte, Asheville, Great Smoky Mountains, Outer Banks</small>
+<small><b>melhor época: mai.–jun.<i></i></b> <b>4 lugares<i></i></b> <b>1.096 mi<i></i></b> <b>cerca de 20 h ao volante</b></small></li>
+</ul>
+<h4>Canadá</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=ca_west">Oeste do Canadá e Rochosas</a> <span>cerca de 11 dias</span>
+<small>Vancouver, Kelowna, Yoho e Lago Emerald, Drumheller, Waterton Lakes, Calgary, PN Banff, PN Jasper, Whistler, Tofino, Victoria</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>11 lugares<i></i></b> <b>3.669 km<i></i></b> <b>cerca de 42 h ao volante<i></i></b> <b>balsas: 2</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=ca_east">Leste do Canadá e Marítimas</a> <span>cerca de 19 dias</span>
+<small>Cataratas do Niágara (Canadá), Quebec City, PN Cape Breton, PN Gros Morne</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>21 lugares<i></i></b> <b>8.919 km<i></i></b> <b>cerca de 76 h ao volante<i></i></b> <b>voos: 2</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=ca_rockies">Volta pelas Rochosas canadenses</a> <span>cerca de 6 dias</span>
+<small>Calgary, PN Banff, PN Jasper, Yoho e Lago Emerald, Drumheller, Waterton Lakes</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>6 lugares<i></i></b> <b>1.741 km<i></i></b> <b>cerca de 22 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=ca_ontario">Volta por Ontário</a> <span>cerca de 7 dias</span>
+<small>Toronto, Cataratas do Niágara (Canadá), Península de Bruce, Killarney, Parque Algonquin, Ottawa, Mil Ilhas</small>
+<small><b>melhor época: jun.–out.<i></i></b> <b>7 lugares<i></i></b> <b>2.060 km<i></i></b> <b>cerca de 26 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=ca_quebec">Quebec e Gaspésia</a> <span>cerca de 7 dias</span>
+<small>Montreal, Mont-Tremblant, La Mauricie, Quebec City, Forillon e Percé</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>5 lugares<i></i></b> <b>2.206 km<i></i></b> <b>cerca de 28 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=ca_maritimes">Províncias Marítimas do Canadá</a> <span>cerca de 7 dias</span>
+<small>Halifax, PN Cape Breton, Charlottetown e Ilha do Príncipe Eduardo, Kouchibouguac, Fredericton, PN Fundy, Kejimkujik</small>
+<small><b>melhor época: jun.–out.<i></i></b> <b>7 lugares<i></i></b> <b>2.200 km<i></i></b> <b>cerca de 27 h ao volante</b></small></li>
+</ul>
+<h4>México</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=mx_yucatan">Península de Yucatán</a> <span>cerca de 5 dias</span>
+<small>Cancún, Ruínas de Tulum, Bacalar, Mérida, Chichén Itzá</small>
+<small><b>melhor época: dez.–abr.<i></i></b> <b>5 lugares<i></i></b> <b>1.014 km<i></i></b> <b>cerca de 13 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=mx_bajio">México colonial</a> <span>cerca de 4 dias</span>
+<small>Cidade do México, Teotihuacan, San Miguel de Allende, Guanajuato</small>
+<small><b>melhor época: nov.–abr.<i></i></b> <b>4 lugares<i></i></b> <b>769 km<i></i></b> <b>cerca de 10 h ao volante</b></small></li>
+</ul>
+<h3 id="eu">Europa</h3>
+<h4>Vários países</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=eu_west">Europa Ocidental (FR/CH/IT/DE)</a> <span>cerca de 16 dias</span>
+<small>Mont-Saint-Michel, Zermatt, Cinque Terre, Roma</small>
+<small><b>melhor época: jun., set.<i></i></b> <b>18 lugares<i></i></b> <b>6.614 km<i></i></b> <b>cerca de 73 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=eu_alps">Alpes de carro</a> <span>cerca de 8 dias</span>
+<small>Zurique, Interlaken, Zermatt, Dolomitas, Hallstatt, Viena, Munique, Castelo de Neuschwanstein</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>8 lugares<i></i></b> <b>2.181 km<i></i></b> <b>cerca de 27 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=eu_balkans">Os Bálcãs de carro</a> <span>cerca de 14 dias</span>
+<small>Bled, PN Lagos de Plitvice, Kotor, Ohrid</small>
+<small><b>melhor época: mai.–jun., set.–out.<i></i></b> <b>19 lugares<i></i></b> <b>3.573 km<i></i></b> <b>cerca de 49 h ao volante<i></i></b> <b>balsas: 2</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=ie_ring">Volta pela Irlanda</a> <span>cerca de 6 dias</span>
+<small>Dublin, Belfast, Calçada dos Gigantes, Galway, Falésias de Moher e Galway, Killarney e Anel de Kerry</small>
+<small><b>melhor época: mai.–set.<i></i></b> <b>6 lugares<i></i></b> <b>1.131 km<i></i></b> <b>cerca de 16 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=eu_baltic">Os três países bálticos</a> <span>cerca de 4 dias</span>
+<small>Vilnius, Riga, PN Gauja e Sigulda, PN Lahemaa, Tallinn</small>
+<small><b>melhor época: mai.–set.<i></i></b> <b>5 lugares<i></i></b> <b>756 km<i></i></b> <b>cerca de 10 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=eu_danube">Praga, Viena e Budapeste</a> <span>cerca de 4 dias</span>
+<small>Praga, Český Krumlov, Wachau, Viena, Budapeste</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>5 lugares<i></i></b> <b>642 km<i></i></b> <b>cerca de 7 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=eu_benelux">Volta pelo Benelux</a> <span>cerca de 6 dias</span>
+<small>Amsterdã, Roterdã e Kinderdijk, Bruges e Gante, Gante, Bruxelas, Cidade de Luxemburgo</small>
+<small><b>melhor época: abr.–set.<i></i></b> <b>6 lugares<i></i></b> <b>982 km<i></i></b> <b>cerca de 12 h ao volante</b></small></li>
+</ul>
+<h4>França</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=fr_normandy">Normandia e castelos do Loire</a> <span>cerca de 4 dias</span>
+<small>Paris, Castelos do Vale do Loire, Mont-Saint-Michel, Étretat e costa da Normandia</small>
+<small><b>melhor época: abr.–jun., set.–out.<i></i></b> <b>4 lugares<i></i></b> <b>961 km<i></i></b> <b>cerca de 11 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=fr_alsace">Champagne e vinhos da Alsácia</a> <span>cerca de 4 dias</span>
+<small>Paris, Reims e Champagne, Estrasburgo e Colmar, Colmar</small>
+<small><b>melhor época: set.–out.<i></i></b> <b>4 lugares<i></i></b> <b>1.120 km<i></i></b> <b>cerca de 11 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=fr_provence">Provença e Riviera</a> <span>cerca de 4 dias</span>
+<small>Nice, Gargantas do Verdon, Provença e Avignon, Marselha e Calanques</small>
+<small><b>melhor época: abr.–jun., set.–out.<i></i></b> <b>4 lugares<i></i></b> <b>631 km<i></i></b> <b>cerca de 8 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=fr_southwest">Bordeaux e o sudoeste</a> <span>cerca de 4 dias</span>
+<small>Bordeaux e Duna do Pilat, Dordonha e Lascaux, Cidadela de Carcassonne, Biarritz</small>
+<small><b>melhor época: mai.–jun., set.–out.<i></i></b> <b>4 lugares<i></i></b> <b>1.099 km<i></i></b> <b>cerca de 11 h ao volante</b></small></li>
+</ul>
+<h4>Itália</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=it_lakes">Lagos italianos e Dolomitas</a> <span>cerca de 6 dias</span>
+<small>Milão e Lago de Como, Lago de Como, Dolomitas, Veneza, Verona, Lago de Garda</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>6 lugares<i></i></b> <b>941 km<i></i></b> <b>cerca de 11 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=it_tuscany">Toscana e Cinque Terre</a> <span>cerca de 5 dias</span>
+<small>Florença, Bolonha, Cinque Terre, Lucca e Pisa, Val d'Orcia</small>
+<small><b>melhor época: abr.–jun., set.–out.<i></i></b> <b>5 lugares<i></i></b> <b>760 km<i></i></b> <b>cerca de 9 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=it_south">Sul da Itália: de Nápoles à Puglia</a> <span>cerca de 4 dias</span>
+<small>Nápoles, Costa Amalfitana e Positano, Matera, Alberobello, Lecce</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>5 lugares<i></i></b> <b>491 km<i></i></b> <b>cerca de 7 h ao volante</b></small></li>
+</ul>
+<h4>Reino Unido</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=gb_highlands">Terras Altas da Escócia e Skye</a> <span>cerca de 5 dias</span>
+<small>Edimburgo, Glencoe e Fort William, Ilha de Skye, Inverness e Lago Ness, PN Cairngorms</small>
+<small><b>melhor época: mai.–set.<i></i></b> <b>5 lugares<i></i></b> <b>512 mi<i></i></b> <b>cerca de 11 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=gb_southwest">Cotswolds, Bath e Cornualha</a> <span>cerca de 4 dias</span>
+<small>Londres, Cotswolds, St Ives e oeste da Cornualha, Bath e Cotswolds</small>
+<small><b>melhor época: abr.–jun., set.<i></i></b> <b>4 lugares<i></i></b> <b>648 mi<i></i></b> <b>cerca de 12 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=gb_parks">Parques nacionais da Inglaterra e do País de Gales</a> <span>cerca de 4 dias</span>
+<small>York, Peak District, Snowdonia (Eryri), Lake District</small>
+<small><b>melhor época: abr.–set.<i></i></b> <b>4 lugares<i></i></b> <b>432 mi<i></i></b> <b>cerca de 9 h ao volante</b></small></li>
+</ul>
+<h4>Alemanha</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=de_romantic">Rota Romântica e Baviera</a> <span>cerca de 5 dias</span>
+<small>Munique, Königssee, Castelo de Neuschwanstein, Rothenburg, Nuremberg</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>5 lugares<i></i></b> <b>917 km<i></i></b> <b>cerca de 11 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=de_rhine">Reno, Mosela e Floresta Negra</a> <span>cerca de 4 dias</span>
+<small>Colônia, Cochem e Vale do Mosela, Vale do Reno, Heidelberg, Floresta Negra</small>
+<small><b>melhor época: abr.–out.<i></i></b> <b>5 lugares<i></i></b> <b>555 km<i></i></b> <b>cerca de 7 h ao volante</b></small></li>
+</ul>
+<h4>Espanha</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=es_andalusia">Andaluzia e as aldeias brancas</a> <span>cerca de 5 dias</span>
+<small>Sevilha, Ronda, Málaga, Granada, Córdoba</small>
+<small><b>melhor época: mar.–mai., out.<i></i></b> <b>5 lugares<i></i></b> <b>655 km<i></i></b> <b>cerca de 9 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=es_north">Costa verde do norte da Espanha</a> <span>cerca de 3 dias</span>
+<small>San Sebastián, Bilbao, Picos de Europa, Santiago de Compostela</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>4 lugares<i></i></b> <b>721 km<i></i></b> <b>cerca de 8 h ao volante</b></small></li>
+</ul>
+<h4>Albânia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=al_south">Sul da Albânia</a> <span>cerca de 3 dias</span>
+<small>Berat, Gjirokastër, Butrint e Ksamil</small>
+<small><b>melhor época: abr.–jun., set.–out.<i></i></b> <b>3 lugares<i></i></b> <b>364 km<i></i></b> <b>cerca de 7 h ao volante</b></small></li>
+</ul>
+<h4>Áustria</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=at_alps">Áustria: de Viena aos Alpes</a> <span>cerca de 5 dias</span>
+<small>Viena, Wachau, Hallstatt, Salzburgo, Grossglockner, Innsbruck</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>6 lugares<i></i></b> <b>719 km<i></i></b> <b>cerca de 10 h ao volante</b></small></li>
+</ul>
+<h4>Bélgica</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=be_flanders">Cidades históricas de Flandres</a> <span>cerca de 3 dias</span>
+<small>Bruxelas, Gante, Bruges e Gante</small>
+<small><b>melhor época: abr.–out.<i></i></b> <b>3 lugares<i></i></b> <b>209 km<i></i></b> <b>cerca de 3 h ao volante</b></small></li>
+</ul>
+<h4>Bulgária</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=bg_loop">Volta pela Bulgária</a> <span>cerca de 4 dias</span>
+<small>Sófia, Mosteiro de Rila, Plovdiv, Veliko Tarnovo</small>
+<small><b>melhor época: mai.–jun., set.–out.<i></i></b> <b>4 lugares<i></i></b> <b>793 km<i></i></b> <b>cerca de 10 h ao volante</b></small></li>
+</ul>
+<h4>Croácia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=hr_coast">Costa da Croácia</a> <span>cerca de 6 dias</span>
+<small>Zagreb, Rovinj, PN Lagos de Plitvice, Zadar, Split, Hvar, Dubrovnik</small>
+<small><b>melhor época: mai.–set.<i></i></b> <b>7 lugares<i></i></b> <b>1.056 km<i></i></b> <b>cerca de 10 h ao volante<i></i></b> <b>balsas: 2</b></small></li>
+</ul>
+<h4>Eslovênia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=si_loop">Eslovênia: dos lagos à costa</a> <span>cerca de 3 dias</span>
+<small>Liubliana, Bled, Piran</small>
+<small><b>melhor época: abr.–jun., set.–out.<i></i></b> <b>3 lugares<i></i></b> <b>343 km<i></i></b> <b>cerca de 4 h ao volante</b></small></li>
+</ul>
+<h4>Grécia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=gr_mainland">Grécia continental</a> <span>cerca de 6 dias</span>
+<small>Atenas, Nafplio, Zagori e Garganta de Vikos, Tessalônica, Meteora, Delfos</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>6 lugares<i></i></b> <b>1.484 km<i></i></b> <b>cerca de 18 h ao volante</b></small></li>
+</ul>
+<h4>Islândia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=is_ring">Ring Road da Islândia</a> <span>cerca de 5 dias</span>
+<small>Reykjavík, Snæfellsnes, Mývatn e Akureyri, Jökulsárlón, Vík í Mýrdal</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>5 lugares<i></i></b> <b>1.477 km<i></i></b> <b>cerca de 20 h ao volante</b></small></li>
+</ul>
+<h4>Noruega</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=no_fjords">Fiordes da Noruega</a> <span>cerca de 6 dias</span>
+<small>Oslo, PN Jotunheimen, Fiorde de Geiranger, Ålesund, Bergen, Preikestolen</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>6 lugares<i></i></b> <b>1.687 km<i></i></b> <b>cerca de 29 h ao volante</b></small></li>
+</ul>
+<h4>Polônia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=pl_loop">Volta pela Polônia</a> <span>cerca de 5 dias</span>
+<small>Varsóvia, Cracóvia, Zakopane, Breslávia (Wrocław), Gdańsk</small>
+<small><b>melhor época: mai.–jun., set.–out.<i></i></b> <b>5 lugares<i></i></b> <b>1.592 km<i></i></b> <b>cerca de 17 h ao volante</b></small></li>
+</ul>
+<h4>Portugal</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=pt_all">Portugal de norte a sul</a> <span>cerca de 4 dias</span>
+<small>Porto e Vale do Douro, Vale do Douro, Lisboa e Sintra, Évora, Algarve</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>5 lugares<i></i></b> <b>880 km<i></i></b> <b>cerca de 10 h ao volante</b></small></li>
+</ul>
+<h4>Romênia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=ro_transylvania">Volta pela Transilvânia</a> <span>cerca de 5 dias</span>
+<small>Bucareste, Bran, Sighișoara, Sibiu, Transfăgărășan</small>
+<small><b>melhor época: jul.–set.<i></i></b> <b>5 lugares<i></i></b> <b>740 km<i></i></b> <b>cerca de 12 h ao volante</b></small></li>
+</ul>
+<h4>Suíça</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=ch_grand">Volta pela Suíça</a> <span>cerca de 7 dias</span>
+<small>Zurique, Lucerna, Interlaken, Genebra e Montreux, Zermatt, Lugano, St. Moritz e Bernina</small>
+<small><b>melhor época: abr.–out.<i></i></b> <b>7 lugares<i></i></b> <b>1.104 km<i></i></b> <b>cerca de 15 h ao volante</b></small></li>
+</ul>
+<h4>Tchéquia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=cz_loop">Praga e Boêmia</a> <span>cerca de 3 dias</span>
+<small>Praga, Kutná Hora, Český Krumlov</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>3 lugares<i></i></b> <b>422 km<i></i></b> <b>cerca de 5 h ao volante</b></small></li>
+</ul>
+<h3 id="ea">Leste Asiático</h3>
+<h4>China</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_jiangnan">Vilas aquáticas de Jiangnan e Huizhou</a> <span>cerca de 7 dias</span>
+<small>Xangai, Xitang, Ningbo e Putuoshan, Shaoxing, Hangzhou e Lago Oeste, Moganshan, Lago Qiandao, Wuyuan e Jingdezhen, Monte Huangshan, Nanquim, Wuxi, Suzhou e Zhouzhuang</small>
+<small><b>melhor época: mar.–mai., out.–nov.<i></i></b> <b>12 lugares<i></i></b> <b>1.588 km<i></i></b> <b>cerca de 19 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_fujian">Tulou de Fujian e costa</a> <span>cerca de 8 dias</span>
+<small>Xiamen e tulou de Fujian, Quanzhou, Ilha Pingtan, Fuzhou, Xiapu e Monte Taimu, Montanhas Wuyi, Taining e Lago Dajin, Tulou de Fujian</small>
+<small><b>melhor época: out.–nov.<i></i></b> <b>8 lugares<i></i></b> <b>1.522 km<i></i></b> <b>cerca de 17 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_shanxi">Shanxi e norte de Shaanxi</a> <span>cerca de 7 dias</span>
+<small>Taiyuan e Jinci, Cidade antiga de Pingyao, Hancheng e Dangjiacun, Cataratas Hukou, Yan'an, Qikou, Laoniuwan, garganta do Rio Amarelo, Grutas de Yungang, Passo de Yanmen, Monte Wutai</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>10 lugares<i></i></b> <b>2.087 km<i></i></b> <b>cerca de 27 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_chuandian">Oeste de Sichuan e noroeste de Yunnan</a> <span>cerca de 11 dias</span>
+<small>Monte Siguniang, Daocheng Yading, Montanhas nevadas Meili, Lago Lugu</small>
+<small><b>melhor época: mai.–jun., set.–out.<i></i></b> <b>13 lugares<i></i></b> <b>3.045 km<i></i></b> <b>cerca de 49 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_guizhou">Guizhou: cachoeiras e aldeias</a> <span>cerca de 6 dias</span>
+<small>Guiyang, Libo Xiaoqikong, Zhaoxing, Xijiang e Zhenyuan, Fanjingshan, Zunyi, Danxia de Chishui, Gruta Zhijin, Cataratas Huangguoshu</small>
+<small><b>melhor época: abr.–out.<i></i></b> <b>9 lugares<i></i></b> <b>1.925 km<i></i></b> <b>cerca de 22 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_qinggan">Circuito Qinghai–Gansu</a> <span>cerca de 7 dias</span>
+<small>Xining, Lago Qinghai, Lago salgado Chaka, Lago Esmeralda de Da Qaidam, Dunhuang e Rota da Seda, Jiayuguan, Danxia de Zhangye</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>7 lugares<i></i></b> <b>2.057 km<i></i></b> <b>cerca de 23 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_xinjiang">Volta por Xinjiang</a> <span>cerca de 9 dias</span>
+<small>Ürümqi e Tianchi, Turpan, Kuqa, Bayanbulak e Rodovia Duku, Pradaria de Nalati, Lago Sayram, Kanas, Koktokay</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>8 lugares<i></i></b> <b>3.396 km<i></i></b> <b>cerca de 42 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_dianxinan">Dali, Tengchong e Xishuangbanna</a> <span>cerca de 5 dias</span>
+<small>Kunming e Floresta de Pedra, Dali e Lago Erhai, Tengchong, Monte Jingmai, Xishuangbanna</small>
+<small><b>melhor época: nov.–mar.<i></i></b> <b>5 lugares<i></i></b> <b>2.013 km<i></i></b> <b>cerca de 23 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_diandong">Sudeste de Yunnan: terraços e carste</a> <span>cerca de 5 dias</span>
+<small>Kunming e Floresta de Pedra, Jianshui, Terraços de arroz de Yuanyang, Puzhehei, Luoping</small>
+<small><b>melhor época: fev.–mar.<i></i></b> <b>5 lugares<i></i></b> <b>1.036 km<i></i></b> <b>cerca de 15 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_jiuzhai">Jiuzhaigou e norte de Sichuan</a> <span>cerca de 6 dias</span>
+<small>Chengdu e Jiuzhaigou, Monte Siguniang, Pradaria de Zoigê, Jiuzhaigou e Huanglong, Passo de Jianmen, Langzhong</small>
+<small><b>melhor época: jun.–out.<i></i></b> <b>6 lugares<i></i></b> <b>1.682 km<i></i></b> <b>cerca de 23 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_xizang">Tibete: Lhasa, Nyingchi e Everest</a> <span>cerca de 6 dias</span>
+<small>Lhasa e Palácio de Potala, Shigatse, Campo Base do Everest, Namtso, Nyingchi e Basum Tso</small>
+<small><b>melhor época: mai.–set.<i></i></b> <b>5 lugares<i></i></b> <b>2.354 km<i></i></b> <b>cerca de 31 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_gannan">Sul de Gansu</a> <span>cerca de 5 dias</span>
+<small>Lanzhou, Mosteiro de Labrang, Zhagana, Grutas de Maijishan, Monte Kongtong</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>5 lugares<i></i></b> <b>1.485 km<i></i></b> <b>cerca de 18 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_ningxia">Ningxia: deserto e grutas</a> <span>cerca de 3 dias</span>
+<small>Yinchuan, Shapotou, Guyuan e Grutas de Xumishan</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>3 lugares<i></i></b> <b>772 km<i></i></b> <b>cerca de 8 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_neimeng">Mongólia Interior: de Hohhot ao deserto</a> <span>cerca de 3 dias</span>
+<small>Hohhot, Baotou e Wudangzhao, Ordos e Xiangshawan</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>3 lugares<i></i></b> <b>558 km<i></i></b> <b>cerca de 6 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_hebei">Grande Muralha, Chengde e as pradarias</a> <span>cerca de 5 dias</span>
+<small>Pequim, Zhangbei e Chongli, Saihanba e Ulan Butung, Palácio de Verão de Chengde, Shanhaiguan</small>
+<small><b>melhor época: jul.–set.<i></i></b> <b>5 lugares<i></i></b> <b>1.344 km<i></i></b> <b>cerca de 16 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_dongbei">Harbin, Montanhas Changbai e Jilin</a> <span>cerca de 5 dias</span>
+<small>Harbin, Changchun, Cidade de Jilin, Changbaishan e Lago Celestial, Lago Jingpo</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>5 lugares<i></i></b> <b>1.349 km<i></i></b> <b>cerca de 15 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_liaoning">Volta por Liaoning</a> <span>cerca de 5 dias</span>
+<small>Shenyang, Gruta aquática de Benxi, Dandong, Dalian e Lüshun, Praia Vermelha de Panjin</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>5 lugares<i></i></b> <b>1.088 km<i></i></b> <b>cerca de 13 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_shandong">Shandong: do Monte Tai à costa</a> <span>cerca de 6 dias</span>
+<small>Jinan, Monte Tai e Qufu, Qingdao e Laoshan, Yantai e Penglai, Weifang e Qingzhou, Delta do Rio Amarelo</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>6 lugares<i></i></b> <b>1.350 km<i></i></b> <b>cerca de 15 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_henan">Antigas capitais de Henan</a> <span>cerca de 7 dias</span>
+<small>Zhengzhou, Monte Song e Templo Shaolin, Monte Laojun, Luoyang e Grutas de Longmen, Yuntaishan, Anyang, Kaifeng</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>7 lugares<i></i></b> <b>1.040 km<i></i></b> <b>cerca de 12 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_shaanxi">Shaanxi: de Xi’an a Hanzhong</a> <span>cerca de 6 dias</span>
+<small>Xi'an, Monte Hua, Hancheng e Dangjiacun, Yan'an, Baoji e Templo Famen, Hanzhong</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>6 lugares<i></i></b> <b>1.436 km<i></i></b> <b>cerca de 16 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_hubei">Hubei: das Três Gargantas a Wudang</a> <span>cerca de 6 dias</span>
+<small>Wuhan, Cidade antiga de Jingzhou, Yichang e Barragem das Três Gargantas, Shennongjia, Montanhas Wudang, Xiangyang</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>6 lugares<i></i></b> <b>1.162 km<i></i></b> <b>cerca de 15 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_hunan">Volta por Hunan</a> <span>cerca de 7 dias</span>
+<small>Changsha, Monte Heng (Hunan), Lago Dongjiang, Langshan, Cidade antiga de Fenghuang, Zhangjiajie, Yueyang</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>7 lugares<i></i></b> <b>1.767 km<i></i></b> <b>cerca de 21 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_jiangxi">Jiangxi: montanhas e Wuyuan</a> <span>cerca de 5 dias</span>
+<small>Nanchang, Lushan, Wuyuan e Jingdezhen, Sanqingshan, Monte Longhu</small>
+<small><b>melhor época: mar.–abr., out.–nov.<i></i></b> <b>5 lugares<i></i></b> <b>827 km<i></i></b> <b>cerca de 11 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_anhui">As três montanhas famosas de Anhui</a> <span>cerca de 4 dias</span>
+<small>Hefei e Lago Chao, Monte Tianzhu, Jiuhuashan, Monte Huangshan</small>
+<small><b>melhor época: abr.–mai., out.–nov.<i></i></b> <b>4 lugares<i></i></b> <b>787 km<i></i></b> <b>cerca de 9 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_zhejiang">Volta por Zhejiang</a> <span>cerca de 8 dias</span>
+<small>Hangzhou e Lago Oeste, Shaoxing, Ningbo e Putuoshan, Yandang e Rio Nanxi, Shenxianju e Linhai, Lishui e terraços de Yunhe, Monte Jianglang e Nianbadu, Lago Qiandao</small>
+<small><b>melhor época: abr.–mai., out.–nov.<i></i></b> <b>8 lugares<i></i></b> <b>1.302 km<i></i></b> <b>cerca de 16 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_jiangsu">Jiangsu: canais, zonas úmidas e jardins</a> <span>cerca de 6 dias</span>
+<small>Nanquim, Yangzhou, Huai'an, Zonas úmidas do Mar Amarelo, Yancheng, Suzhou e Zhouzhuang, Wuxi</small>
+<small><b>melhor época: abr.–mai., set.–nov.<i></i></b> <b>6 lugares<i></i></b> <b>940 km<i></i></b> <b>cerca de 11 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_guangdong">Volta por Guangdong</a> <span>cerca de 8 dias</span>
+<small>Cantão (Guangzhou), Zhaoqing, Diaolou de Kaiping, Zhuhai, Shenzhen, Huizhou e Monte Luofu, Chaozhou e Shantou, Monte Danxia</small>
+<small><b>melhor época: out.–dez.<i></i></b> <b>8 lugares<i></i></b> <b>1.539 km<i></i></b> <b>cerca de 17 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_guangxi">Volta por Guangxi</a> <span>cerca de 7 dias</span>
+<small>Guilin e Yangshuo, Chengyang, Liuzhou, Nanning, Cataratas Detian, Beihai e Ilha Weizhou, Huangyao</small>
+<small><b>melhor época: set.–nov.<i></i></b> <b>7 lugares<i></i></b> <b>1.889 km<i></i></b> <b>cerca de 23 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_hainan">Volta por Hainan</a> <span>cerca de 4 dias</span>
+<small>Haikou, Wanning, Sanya, Wuzhishan</small>
+<small><b>melhor época: nov.–abr.<i></i></b> <b>4 lugares<i></i></b> <b>594 km<i></i></b> <b>cerca de 8 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_sanxia">De Chongqing às Três Gargantas</a> <span>cerca de 4 dias</span>
+<small>Chongqing e Wulong, Karst de Wulong e Monte Fairy, Grand Canyon de Enshi, Três Pequenas Gargantas de Wushan e Baidicheng, Yichang e Barragem das Três Gargantas</small>
+<small><b>melhor época: abr.–mai., set.–out.<i></i></b> <b>5 lugares<i></i></b> <b>827 km<i></i></b> <b>cerca de 12 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_nanjiang">Sul de Xinjiang: da Rodovia Duku ao Pamir</a> <span>cerca de 4 dias</span>
+<small>Ürümqi e Tianchi, Bayanbulak e Rodovia Duku, Kuqa, Kashgar, Tashkurgan e Rodovia do Karakoram</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>5 lugares<i></i></b> <b>1.659 km<i></i></b> <b>cerca de 21 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_hulun">Hulunbuir, Mohe e Arxan</a> <span>cerca de 7 dias</span>
+<small>Qiqihar e Zhalong, Arxan, Hulunbuir, Mohe e Vila Beiji, Wudalianchi</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>5 lugares<i></i></b> <b>2.430 km<i></i></b> <b>cerca de 35 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cn_ejina">Choupos de Ejina e Deserto de Badain Jaran</a> <span>cerca de 4 dias</span>
+<small>Danxia de Zhangye, Jiayuguan, Floresta de choupos de Ejina, Deserto de Badain Jaran</small>
+<small><b>melhor época: out.<i></i></b> <b>4 lugares<i></i></b> <b>1.429 km<i></i></b> <b>cerca de 20 h ao volante</b></small></li>
+</ul>
+<h4>Japão</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=jp_hokkaido">Volta por Hokkaido</a> <span>cerca de 8 dias</span>
+<small>Sapporo e Hokkaido, Otaru, Niseko, Hakodate, Lago Toya, Obihiro e Tokachi, Lago Akan, Shiretoko, Abashiri, Sounkyo e Daisetsuzan, Asahikawa, Furano</small>
+<small><b>melhor época: jun.–out.<i></i></b> <b>12 lugares<i></i></b> <b>1.447 km<i></i></b> <b>cerca de 25 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=jp_tohoku">Volta por Tohoku</a> <span>cerca de 9 dias</span>
+<small>Sendai, Lago Towada, Hirosaki, Ginzan Onsen</small>
+<small><b>melhor época: mai.–jun., out.<i></i></b> <b>13 lugares<i></i></b> <b>1.455 km<i></i></b> <b>cerca de 24 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=jp_chubu">Nagano, Hida e Hokuriku</a> <span>cerca de 8 dias</span>
+<small>Tateyama Kurobe, Takayama e Kamikochi, Nagano, Kanazawa e Shirakawa-go</small>
+<small><b>melhor época: mai., out.<i></i></b> <b>13 lugares<i></i></b> <b>1.352 km<i></i></b> <b>cerca de 21 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=jp_chugoku">De Kansai a Hiroshima e San’in</a> <span>cerca de 9 dias</span>
+<small>Himeji e Kobe, Hiroshima e Miyajima, Izumo e Matsue, Amanohashidate</small>
+<small><b>melhor época: abr.–mai., out.–nov.<i></i></b> <b>15 lugares<i></i></b> <b>1.259 km<i></i></b> <b>cerca de 21 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=jp_shikoku">Volta por Shikoku</a> <span>cerca de 7 dias</span>
+<small>Takamatsu e Naoshima, Vale de Iya, Cabo Muroto, Kochi, Shimanto e Ashizuri, Uwajima, Matsuyama</small>
+<small><b>melhor época: abr.–mai., out.–nov.<i></i></b> <b>7 lugares<i></i></b> <b>740 km<i></i></b> <b>cerca de 14 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=jp_kyushu">Volta por Kyushu</a> <span>cerca de 8 dias</span>
+<small>Nagasaki, Kagoshima, Monte Aso e Takachiho, Beppu e Yufuin</small>
+<small><b>melhor época: abr.–mai., out.–nov.<i></i></b> <b>13 lugares<i></i></b> <b>1.328 km<i></i></b> <b>cerca de 21 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=jp_kanto">Termas de Kanto e Nikko</a> <span>cerca de 6 dias</span>
+<small>Tóquio, Kawagoe, Chichibu, Ikaho Onsen e Tomioka, Kusatsu Onsen, Nikko</small>
+<small><b>melhor época: mai., out.–nov.<i></i></b> <b>6 lugares<i></i></b> <b>605 km<i></i></b> <b>cerca de 10 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=jp_izu">Monte Fuji e Izu</a> <span>cerca de 6 dias</span>
+<small>Yokohama, Kamakura e Enoshima, Península de Izu, Shizuoka e Kunozan, Kofu e Shosenkyo, Monte Fuji e Hakone</small>
+<small><b>melhor época: abr.–mai., out.–nov.<i></i></b> <b>6 lugares<i></i></b> <b>459 km<i></i></b> <b>cerca de 7 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=jp_kii">Península de Kii: Koyasan, Kumano e Ise</a> <span>cerca de 5 dias</span>
+<small>Osaka, Nara, Ise-Shima, Koyasan e Kumano, Shirahama</small>
+<small><b>melhor época: abr.–mai., out.–nov.<i></i></b> <b>5 lugares<i></i></b> <b>707 km<i></i></b> <b>cerca de 10 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=jp_golden">Tóquio, Monte Fuji, Kanazawa e Quioto</a> <span>cerca de 7 dias</span>
+<small>Tóquio, Kamakura e Enoshima, Monte Fuji e Hakone, Takayama e Kamikochi, Kanazawa e Shirakawa-go, Quioto, Nara, Osaka</small>
+<small><b>melhor época: mai., out.<i></i></b> <b>8 lugares<i></i></b> <b>827 km<i></i></b> <b>cerca de 12 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=jp_niigata">Niigata e Ilha de Sado</a> <span>cerca de 5 dias</span>
+<small>Niigata, Echigo-Yuzawa, Nozawa Onsen, Joetsu e Myoko Kogen, Ilha de Sado</small>
+<small><b>melhor época: abr.–out.<i></i></b> <b>5 lugares<i></i></b> <b>430 km<i></i></b> <b>cerca de 4 h ao volante<i></i></b> <b>balsas: 2</b></small></li>
+</ul>
+<h4>Taiwan</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=ea_tw">Volta por Taiwan</a> <span>cerca de 7 dias</span>
+<small>Taipei, Jiufen e Costa Nordeste, Taroko e Hualien, Kenting e Kaohsiung, Tainan, Lago Sol e Lua e Alishan, Taichung e Cingjing</small>
+<small><b>melhor época: out.–nov.<i></i></b> <b>7 lugares<i></i></b> <b>1.056 km<i></i></b> <b>cerca de 18 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=tw_loop">Montanhas e costa de Taiwan</a> <span>cerca de 10 dias</span>
+<small>Taroko e Hualien, Taitung, Alishan, Lago Sol e Lua e Alishan</small>
+<small><b>melhor época: out.–nov.<i></i></b> <b>18 lugares<i></i></b> <b>1.337 km<i></i></b> <b>cerca de 27 h ao volante</b></small></li>
+</ul>
+<h4>Coreia do Sul</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=kr_loop">Costas da Coreia do Sul</a> <span>cerca de 12 dias</span>
+<small>Sokcho e PN Seoraksan, Gyeongju, Baía de Suncheon, Vila Hanok de Jeonju</small>
+<small><b>melhor época: abr.–mai., out.–nov.<i></i></b> <b>19 lugares<i></i></b> <b>1.699 km<i></i></b> <b>cerca de 25 h ao volante</b></small></li>
+</ul>
+<h3 id="oc">Oceania</h3>
+<h4>Vários países</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=oc_pacific">Ilhas do Pacífico Sul</a> <span>cerca de 11 dias</span>
+<small>Nadi, Suva, Apia, Bora Bora, Moorea, Papeete, Taiti, Rarotonga, Numeá, Port Vila, Tanna e Monte Yasur, Nuku'alofa</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>11 lugares<i></i></b> <b>11.642 km<i></i></b> <b>cerca de 3 h ao volante<i></i></b> <b>voos: 9<i></i></b> <b>balsas: 1</b></small></li>
+</ul>
+<h4>Austrália</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=au_ocean">Great Ocean Road até Adelaide</a> <span>cerca de 4 dias</span>
+<small>Melbourne, Great Ocean Road, Grampians (Gariwerd), Barossa Valley, Adelaide e Ilha Kangaroo</small>
+<small><b>melhor época: mar.–mai., set.–nov.<i></i></b> <b>5 lugares<i></i></b> <b>1.053 km<i></i></b> <b>cerca de 13 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=au_coast">De Sydney a Melbourne</a> <span>cerca de 7 dias</span>
+<small>Sydney, Jervis Bay, Camberra, PN Kosciuszko, Bright, Wilsons Promontory, Ilha Phillip, Melbourne</small>
+<small><b>melhor época: mar.–mai., out.–nov.<i></i></b> <b>8 lugares<i></i></b> <b>1.719 km<i></i></b> <b>cerca de 23 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=au_qld">Costa de Queensland</a> <span>cerca de 7 dias</span>
+<small>Brisbane, Noosa, K'gari, Agnes Water e Town of 1770, Whitsundays, Townsville, Daintree e Cape Tribulation, Cairns</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>8 lugares<i></i></b> <b>2.176 km<i></i></b> <b>cerca de 28 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=au_tas">Volta pela Tasmânia</a> <span>cerca de 7 dias</span>
+<small>Hobart e Wineglass Bay, Port Arthur, PN Freycinet, Bay of Fires, Launceston, PN Cradle Mountain, Strahan e Rio Gordon</small>
+<small><b>melhor época: out.–abr.<i></i></b> <b>7 lugares<i></i></b> <b>1.218 km<i></i></b> <b>cerca de 16 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=au_swwa">Sudoeste da Austrália Ocidental</a> <span>cerca de 5 dias</span>
+<small>Perth e Ilha Rottnest, Margaret River e Esperance, Pemberton, Albany, Esperance e Lucky Bay</small>
+<small><b>melhor época: mar.–mai., set.–nov.<i></i></b> <b>5 lugares<i></i></b> <b>1.864 km<i></i></b> <b>cerca de 21 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=au_coral">Coral Coast da Austrália</a> <span>cerca de 6 dias</span>
+<small>Perth e Ilha Rottnest, Deserto dos Pináculos, PN Nambung, Kalbarri, Recife de Ningaloo e Exmouth, Shark Bay e Monkey Mia</small>
+<small><b>melhor época: abr.–out.<i></i></b> <b>5 lugares<i></i></b> <b>2.911 km<i></i></b> <b>cerca de 31 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=au_topend">Darwin e Kakadu</a> <span>cerca de 4 dias</span>
+<small>Darwin e Litchfield, PN Litchfield, PN Nitmiluk (Garganta de Katherine), PN Kakadu</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>4 lugares<i></i></b> <b>1.022 km<i></i></b> <b>cerca de 12 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=au_red">Centro Vermelho da Austrália</a> <span>cerca de 3 dias</span>
+<small>Alice Springs, Kings Canyon, PN Uluru-Kata Tjuta</small>
+<small><b>melhor época: abr.–set.<i></i></b> <b>3 lugares<i></i></b> <b>1.271 km<i></i></b> <b>cerca de 13 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=au_sa">Austrália Meridional: vinhos, Flinders e Península de Eyre</a> <span>cerca de 4 dias</span>
+<small>Adelaide e Ilha Kangaroo, Barossa Valley, Cordilheira Flinders, Port Lincoln</small>
+<small><b>melhor época: abr.–out.<i></i></b> <b>4 lugares<i></i></b> <b>1.664 km<i></i></b> <b>cerca de 19 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=au_pacific">De Sydney a Brisbane pela costa</a> <span>cerca de 5 dias</span>
+<small>Sydney, Hunter Valley, Port Stephens, Byron Bay, Gold Coast e Byron Bay, Brisbane</small>
+<small><b>melhor época: mar.–mai., set.–nov.<i></i></b> <b>6 lugares<i></i></b> <b>1.027 km<i></i></b> <b>cerca de 12 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=au_kimberley">Kimberley: de Broome a Darwin</a> <span>cerca de 4 dias</span>
+<small>Broome, PN Purnululu, Kununurra, PN Nitmiluk (Garganta de Katherine), Darwin e Litchfield</small>
+<small><b>melhor época: mai.–set.<i></i></b> <b>5 lugares<i></i></b> <b>1.952 km<i></i></b> <b>cerca de 20 h ao volante</b></small></li>
+</ul>
+<h4>Nova Zelândia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=oc_nz">Nova Zelândia, as duas ilhas</a> <span>cerca de 7 dias</span>
+<small>Auckland, Rotorua e Hobbiton, PN Tongariro e Taupo, Wellington, Abel Tasman e Kaikoura, Christchurch, Lago Tekapo, PN Monte Cook, Milford Sound, Queenstown e Wanaka</small>
+<small><b>melhor época: dez.–abr.<i></i></b> <b>10 lugares<i></i></b> <b>2.519 km<i></i></b> <b>cerca de 29 h ao volante<i></i></b> <b>balsas: 1</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=nz_north">Ilha Norte da Nova Zelândia</a> <span>cerca de 8 dias</span>
+<small>Auckland, Rotorua e Hobbiton, PN Tongariro e Taupo, Napier, Wellington, Monte Taranaki, Grutas de Waitomo, Baía das Ilhas</small>
+<small><b>melhor época: nov.–abr.<i></i></b> <b>8 lugares<i></i></b> <b>2.171 km<i></i></b> <b>cerca de 28 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=nz_south">Ilha Sul da Nova Zelândia</a> <span>cerca de 9 dias</span>
+<small>Christchurch, Kaikōura, Abel Tasman e Kaikoura, Punakaiki Pancake Rocks, Glaciar Franz Josef, Queenstown e Wanaka, Milford Sound, Te Anau e Fiordland, The Catlins, Dunedin, PN Monte Cook, Lago Tekapo</small>
+<small><b>melhor época: dez.–abr.<i></i></b> <b>12 lugares<i></i></b> <b>2.808 km<i></i></b> <b>cerca de 36 h ao volante</b></small></li>
+</ul>
+<h3 id="sea">Sul e Sudeste Asiático</h3>
+<h4>Tailândia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=th_north">Volta pelo norte da Tailândia</a> <span>cerca de 4 dias</span>
+<small>Chiang Mai e Chiang Rai, Pai, Chiang Rai, Parque Histórico de Sukhothai</small>
+<small><b>melhor época: nov.–fev.<i></i></b> <b>4 lugares<i></i></b> <b>1.125 km<i></i></b> <b>cerca de 17 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=th_central">Arredores de Bangcoc</a> <span>cerca de 4 dias</span>
+<small>Bangcoc, PN Khao Yai, Ayutthaya, Kanchanaburi</small>
+<small><b>melhor época: nov.–fev.<i></i></b> <b>4 lugares<i></i></b> <b>620 km<i></i></b> <b>cerca de 8 h ao volante</b></small></li>
+</ul>
+<h4>Vietnã</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=vn_central">Centro do Vietnã</a> <span>cerca de 4 dias</span>
+<small>Da Nang e Hoi An, Hội An, Phong Nha–Kẻ Bàng, Huế</small>
+<small><b>melhor época: mar.–ago.<i></i></b> <b>4 lugares<i></i></b> <b>660 km<i></i></b> <b>cerca de 12 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=vn_north">Norte do Vietnã: Ha Long, Ninh Binh e Sapa</a> <span>cerca de 3 dias</span>
+<small>Hanói e Baía de Ha Long, Tràng An, Sa Pa</small>
+<small><b>melhor época: abr.–mai., out.–nov.<i></i></b> <b>3 lugares<i></i></b> <b>818 km<i></i></b> <b>cerca de 14 h ao volante</b></small></li>
+</ul>
+<h4>Camboja</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=kh_south">Camboja: de Angkor a Kampot</a> <span>cerca de 2 dias</span>
+<small>Siem Reap e Angkor Wat, Phnom Penh, Kampot</small>
+<small><b>melhor época: nov.–fev.<i></i></b> <b>3 lugares<i></i></b> <b>467 km<i></i></b> <b>cerca de 9 h ao volante</b></small></li>
+</ul>
+<h4>Índia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=in_rajasthan">Triângulo Dourado e Rajastão</a> <span>cerca de 6 dias</span>
+<small>Délhi, Agra e Taj Mahal, PN Ranthambore, Udaipur, Jodhpur, Jaipur</small>
+<small><b>melhor época: out.–mar.<i></i></b> <b>6 lugares<i></i></b> <b>1.733 km<i></i></b> <b>cerca de 27 h ao volante</b></small></li>
+</ul>
+<h4>Indonésia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=id_java">Java, Bali e Lombok</a> <span>cerca de 4 dias</span>
+<small>Yogyakarta, Monte Bromo, Bali, Lombok</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>4 lugares<i></i></b> <b>763 km<i></i></b> <b>cerca de 7 h ao volante<i></i></b> <b>balsas: 2</b></small></li>
+</ul>
+<h4>Laos</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=la_north">Laos: de Vienciana a Luang Prabang</a> <span>cerca de 2 dias</span>
+<small>Vienciana, Vang Vieng, Luang Prabang</small>
+<small><b>melhor época: nov.–mar.<i></i></b> <b>3 lugares<i></i></b> <b>309 km<i></i></b> <b>cerca de 5 h ao volante</b></small></li>
+</ul>
+<h4>Malásia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=my_west">Costa oeste da Malásia</a> <span>cerca de 4 dias</span>
+<small>Kuala Lumpur e Penang, Malaca, Cameron Highlands, George Town</small>
+<small><b>melhor época: mar.–ago.<i></i></b> <b>4 lugares<i></i></b> <b>1.101 km<i></i></b> <b>cerca de 14 h ao volante</b></small></li>
+</ul>
+<h4>Nepal</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=np_loop">Triângulo do Nepal</a> <span>cerca de 3 dias</span>
+<small>Catmandu, PN Chitwan, Pokhara</small>
+<small><b>melhor época: out.–mar.<i></i></b> <b>3 lugares<i></i></b> <b>502 km<i></i></b> <b>cerca de 13 h ao volante</b></small></li>
+</ul>
+<h4>Sri Lanka</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=lk_south">Sri Lanka: de Sigiriya a Galle</a> <span>cerca de 4 dias</span>
+<small>Sigiriya, Kandy, Ella, PN Yala, Galle</small>
+<small><b>melhor época: jan.–abr.<i></i></b> <b>5 lugares<i></i></b> <b>504 km<i></i></b> <b>cerca de 10 h ao volante</b></small></li>
+</ul>
+<h3 id="mea">Oriente Médio e África</h3>
+<h4>Vários países</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=af_south">África Austral de carro</a> <span>cerca de 18 dias</span>
+<small>PN Kruger, Sossusvlei, PN Etosha, Delta do Okavango e Maun</small>
+<small><b>melhor época: out.<i></i></b> <b>16 lugares<i></i></b> <b>8.409 km<i></i></b> <b>cerca de 101 h ao volante</b></small></li>
+</ul>
+<h4>África do Sul</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=za_garden">Garden Route da África do Sul</a> <span>cerca de 3 dias</span>
+<small>Cidade do Cabo, Stellenbosch, Garden Route e Knysna, PN dos Elefantes de Addo</small>
+<small><b>melhor época: out.–mar.<i></i></b> <b>4 lugares<i></i></b> <b>872 km<i></i></b> <b>cerca de 10 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=za_kruger">Kruger e Drakensberg</a> <span>cerca de 4 dias</span>
+<small>Joanesburgo, PN Kruger, Cânion do Rio Blyde e Rota Panorama, Parque Maloti-Drakensberg</small>
+<small><b>melhor época: mai.–ago.<i></i></b> <b>4 lugares<i></i></b> <b>1.719 km<i></i></b> <b>cerca de 21 h ao volante</b></small></li>
+</ul>
+<h4>Egito</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=eg_nile">Egito: do Cairo a Assuã</a> <span>cerca de 2 dias</span>
+<small>Cairo e Pirâmides de Gizé, Luxor, Assuã</small>
+<small><b>melhor época: nov.–mar.<i></i></b> <b>3 lugares<i></i></b> <b>851 km<i></i></b> <b>cerca de 10 h ao volante</b></small></li>
+</ul>
+<h4>Jordânia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=jo_south">Jordânia: do Mar Morto a Petra</a> <span>cerca de 3 dias</span>
+<small>Amã, Monte Nebo e Mar Morto (Jordânia), Petra e Wadi Rum</small>
+<small><b>melhor época: mar.–mai., set.–nov.<i></i></b> <b>3 lugares<i></i></b> <b>499 km<i></i></b> <b>cerca de 7 h ao volante</b></small></li>
+</ul>
+<h4>Marrocos</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=ma_loop">Volta pelo Marrocos</a> <span>cerca de 6 dias</span>
+<small>Marrakech e Saara, Essaouira, Chefchaouen, Fez, Merzouga, Aït Benhaddou e Ouarzazate</small>
+<small><b>melhor época: abr., out.<i></i></b> <b>6 lugares<i></i></b> <b>2.126 km<i></i></b> <b>cerca de 33 h ao volante</b></small></li>
+</ul>
+<h4>Namíbia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=na_loop">Volta pela Namíbia</a> <span>cerca de 4 dias</span>
+<small>Windhoek, Sossusvlei, Swakopmund, PN Etosha</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>4 lugares<i></i></b> <b>1.625 km<i></i></b> <b>cerca de 20 h ao volante</b></small></li>
+</ul>
+<h4>Tanzânia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=tz_north">Safári no norte da Tanzânia</a> <span>cerca de 3 dias</span>
+<small>Arusha, PN Tarangire, Serengeti e Ngorongoro</small>
+<small><b>melhor época: jan.–fev., jun.–set.<i></i></b> <b>3 lugares<i></i></b> <b>705 km<i></i></b> <b>cerca de 14 h ao volante</b></small></li>
+</ul>
+<h3 id="sa">América do Sul</h3>
+<h4>Vários países</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=sa_south">Patagônia: dos lagos a Torres del Paine</a> <span>cerca de 6 dias</span>
+<small>Puerto Varas, Bariloche, Coyhaique, El Calafate e El Chaltén, Torres del Paine</small>
+<small><b>melhor época: nov.–mar.<i></i></b> <b>5 lugares<i></i></b> <b>2.250 km<i></i></b> <b>cerca de 32 h ao volante</b></small></li>
+</ul>
+<h4>Chile</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=cl_austral">Lagos do Chile e Carretera Austral</a> <span>cerca de 3 dias</span>
+<small>Pucón, Puerto Varas, Coyhaique</small>
+<small><b>melhor época: dez.–mar.<i></i></b> <b>3 lugares<i></i></b> <b>1.392 km<i></i></b> <b>cerca de 19 h ao volante</b></small></li>
+<li><a href="/#go?lang=pt-BR&amp;tour=cl_elqui">Valparaíso e Vale do Elqui</a> <span>cerca de 3 dias</span>
+<small>Santiago, Valparaíso, Valle del Elqui</small>
+<small><b>melhor época: mar.–mai., set.–nov.<i></i></b> <b>3 lugares<i></i></b> <b>1.167 km<i></i></b> <b>cerca de 13 h ao volante</b></small></li>
+</ul>
+<h4>Argentina</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=ar_ruta40">Ruta 40 da Argentina</a> <span>cerca de 9 dias</span>
+<small>Quebrada de Humahuaca, Salta, Mendoza, Bariloche, El Calafate e El Chaltén</small>
+<small><b>melhor época: abr., out.–nov.<i></i></b> <b>5 lugares<i></i></b> <b>4.197 km<i></i></b> <b>cerca de 52 h ao volante</b></small></li>
+</ul>
+<h4>Brasil</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=br_gold">Rio, Paraty e Ouro Preto</a> <span>cerca de 4 dias</span>
+<small>Rio de Janeiro, Paraty, Ouro Preto</small>
+<small><b>melhor época: mai.–set.<i></i></b> <b>3 lugares<i></i></b> <b>1.176 km<i></i></b> <b>cerca de 20 h ao volante</b></small></li>
+</ul>
+<h4>Colômbia</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=co_coffee">Região cafeeira da Colômbia</a> <span>cerca de 2 dias</span>
+<small>Bogotá, Salento e Vale de Cocora, Medellín</small>
+<small><b>melhor época: jul.–ago., dez.–mar.<i></i></b> <b>3 lugares<i></i></b> <b>570 km<i></i></b> <b>cerca de 10 h ao volante</b></small></li>
+</ul>
+<h4>Equador</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=ec_andes">Avenida dos Vulcões no Equador</a> <span>cerca de 3 dias</span>
+<small>Quito, PN Cotopaxi, Baños de Agua Santa, Cuenca</small>
+<small><b>melhor época: jun.–set.<i></i></b> <b>4 lugares<i></i></b> <b>541 km<i></i></b> <b>cerca de 10 h ao volante</b></small></li>
+</ul>
+<h4>Peru</h4>
+<ul class="routes">
+<li><a href="/#go?lang=pt-BR&amp;tour=pe_south">Sul do Peru: de Lima a Cusco</a> <span>cerca de 7 dias</span>
+<small>Lima, Paracas e Huacachina, Linhas de Nazca, Arequipa, Cânion do Colca, Puno e Lago Titicaca, Vale Sagrado e Ollantaytambo, Cusco e Machu Picchu</small>
+<small><b>melhor época: mai.–out.<i></i></b> <b>8 lugares<i></i></b> <b>1.986 km<i></i></b> <b>cerca de 31 h ao volante</b></small></li>
+</ul>
+</main>
+<footer>
+<p><a href="/#go?lang=pt-BR">Começar a planejar</a></p>
+<nav class="langs" aria-label="Outros idiomas"><a href="/zh-hant" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/zh-hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/en" hreflang="en" lang="en">English</a> <a href="/ko" hreflang="ko" lang="ko">한국어</a> <a href="/ja" hreflang="ja" lang="ja">日本語</a> <a href="/fr" hreflang="fr" lang="fr">Français</a> <a href="/es" hreflang="es" lang="es">Español</a> <a href="/ar" hreflang="ar" lang="ar">العربية</a></nav>
+</footer>
+</body>
+</html>

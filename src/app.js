@@ -71,18 +71,8 @@ function voyageOf(v = state.voyage) {
   return x ? { port: v.port, to: x.to || '', nights: v.nights, at: x.at } : null;
 }
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-// A first visit starts in the browser's language when it is one of the nine, in English when it is another one,
-// and in Simplified Chinese when the browser does not say (some in-app browsers name none, or only 'und' or 'C').
-function browserLang() {
-  const said = [...(navigator.languages || []), navigator.language].filter(l => /^(?!und|mul|zxx|mis)[a-z]{2,3}([-_]|$)/i.test(l || ''));
-  if (!said.length) return 'zh-CN';
-  for (const l of said) {
-    if (/^zh/i.test(l)) return /hant|-(tw|hk|mo)\b/i.test(l) ? 'zh-TW' : 'zh-CN';
-    const id = Object.keys(LANG_COL).find(x => x.slice(0, 2) === l.slice(0, 2).toLowerCase());
-    if (id) return id;
-  }
-  return 'en';
-}
+// The language settled by intro.js: the one asked for, used last time, or the browser's.
+const startLang = document.documentElement.dataset.lang;
 // What prices can be converted to. The first ones are the likeliest here; the rest follow by code.
 const CURRENCIES = ['TWD', 'CNY', 'HKD', 'MOP', 'USD', 'JPY', 'KRW', 'EUR', 'GBP', 'CAD', 'AUD', 'NZD', 'SGD', 'MYR',
   'AED', 'ARS', 'BRL', 'CHF', 'CLP', 'COP', 'CZK', 'DKK', 'EGP', 'HUF', 'IDR', 'ILS', 'INR', 'ISK', 'JOD', 'KZT', 'MAD', 'MXN', 'NOK', 'PEN', 'PHP', 'PLN', 'QAR', 'RON', 'RUB', 'SAR', 'SEK', 'THB', 'TRY', 'UAH', 'VND', 'ZAR'];
@@ -90,7 +80,7 @@ const state = { ...DEFAULTS, engine: 'leaflet', tab: 'trip', type: 'all', preset
 try {
   const saved = JSON.parse(store.get(STORE) || '{}');
   for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === typeof DEFAULTS[k] && Array.isArray(saved[k]) === Array.isArray(DEFAULTS[k])) state[k] = saved[k];
-  if (!store.get(STORE)) Object.assign(state, { lang: browserLang(), group: homeGroup() });
+  if (!store.get(STORE)) Object.assign(state, { group: homeGroup() });
   else if (saved.started === undefined) state.started = true; // visitors from before the questions existed
   // Until now everyone began with an example from Los Angeles. Whoever never changed it did not choose it.
   const example = ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'];
@@ -103,7 +93,7 @@ if (state.currency && !CURRENCIES.includes(state.currency)) state.currency = '';
 state.costs = cleanCosts(state.costs);
 if (!['km', 'mi'].includes(state.distUnit)) state.distUnit = '';
 if (!['kml', 'l100', 'mpg'].includes(state.useUnit)) state.useUnit = '';
-if (!LANG_COL.hasOwnProperty(state.lang)) state.lang = browserLang();
+state.lang = startLang;
 state.selected = state.selected.filter(id => POIS[id]);
 if (!POIS[state.end] || state.end === state.origin) state.end = '';
 if (!core.tour(state.tour)) state.tour = '';
@@ -207,6 +197,7 @@ function applyLanguage() {
   document.documentElement.lang = { 'zh-TW': 'zh-Hant', 'zh-CN': 'zh-Hans' }[state.lang] || state.lang;
   document.documentElement.dir = rtl() ? 'rtl' : 'ltr';
   document.title = `RoadTrip Butler ${t('appName')}`;
+  document.querySelector('meta[name=description]').content = t('helloLead');
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   const n = STOPS.length;
   document.querySelectorAll('[data-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.aria, { n })));
@@ -1874,6 +1865,22 @@ function openShared() {
   return true;
 }
 
+// A page of the site in one language leads here, with a suggested route or without: #go?lang=ja&tour=jp_hokkaido
+function openFromPage() {
+  if (!location.hash.startsWith('#go?')) return false;
+  const q = new URLSearchParams(location.hash.slice(4)), lang = q.get('lang'), tour = core.tour(q.get('tour'));
+  history.replaceState(null, '', location.pathname + location.search);
+  if (LANG_COL.hasOwnProperty(lang) && lang !== state.lang) { $('langSelect').value = lang; $('langSelect').dispatchEvent(new Event('change')); }
+  if (!tour) return false;
+  state.started = true;
+  document.querySelectorAll('dialog[open]').forEach(x => x.close());
+  openPlan({ origin: tour.origin });
+  chooseTour(tour.id);
+  applyPlan();
+  if (isPhone()) openSheet(false); // the map is what the page promised
+  return true;
+}
+
 function tripText(full = true) {
   const out = [], put = (...lines) => out.push(...lines.filter(x => x || x === '')), zh = /^(zh|ja)/.test(state.lang), told = new Set();
   const pair = (k, v) => v ? `${k}${zh ? '：' : ': '}${v}` : '', and = (...x) => x.filter(Boolean).join(zh ? '，' : listSep());
@@ -3311,7 +3318,7 @@ on('exportCopy', 'click', copyExport);
 on('exportSave', 'click', saveExport);
 on('exportShare', 'click', () => navigator.share({ title: `RoadTrip Butler | ${routeTitle(thisRoute())}`, text: $('exportText').value }).catch(() => {})); // closing the share sheet is no error
 on('exportDialog', 'click', e => { if (e.target === e.currentTarget || e.target.closest('[data-close]')) $('exportDialog').close(); });
-addEventListener('hashchange', openShared);
+addEventListener('hashchange', () => { openShared() || openFromPage(); });
 on('startDate', 'change', e => { state.startDate = e.target.value >= today() ? e.target.value : ''; tripChanged(); });
 document.querySelector('.tabs').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]');
@@ -3543,8 +3550,11 @@ applyLanguage();
 showTab('trip');
 leafletEngine.show(true);
 leafletEngine.setBase();
-tripChanged({ fit: true });
-if (!openShared()) {
+tripChanged();
+$('intro').remove();
+// Only one view at the start: Leaflet begins to zoom a moment later, and would leave a route opened by a link for the view before it.
+if (!openShared() && !openFromPage()) {
+  fitRoute();
   if (!state.hello) openHello();
   else if (!state.started) openPlan({ first: true });
 }
