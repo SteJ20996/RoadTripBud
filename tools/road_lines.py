@@ -64,10 +64,10 @@ AVOID_BORDERS = [('IND', 'PAK', 10), ('THA', 'KHM', 20)]  # km either side
 AVOID_COUNTRIES, SLACK = ('RUS', 'BLR', 'PRK', 'IRN', 'MNG'), 0.06  # degrees
 
 
-def avoided():
+def avoided(admin=f'{FOLDER}/admin1'):
     """The areas above as one shape, from Natural Earth's first-level regions (public domain) in admin1/."""
     regions, closed, lands = [], [], {}
-    for item in shapefile.Reader(f'{FOLDER}/admin1/ne_10m_admin_1_states_provinces', encoding='utf-8', encodingErrors='replace').iterShapeRecords():
+    for item in shapefile.Reader(f'{admin}/ne_10m_admin_1_states_provinces', encoding='utf-8', encodingErrors='replace').iterShapeRecords():
         r, shape = item.record, shapely.geometry.shape(item.shape.__geo_interface__)
         if r['iso_3166_2'] in AVOID_REGIONS or r['adm0_a3'] == 'UKR' and r['iso_3166_2'] not in UKRAINE_WEST:
             regions.append(shape)
@@ -446,4 +446,5 @@ def thin(xy):
     return np.array(shapely.LineString(xy).simplify(TOLERANCE).coords)
 
 
-finish() if sys.argv[5] == 'finish' else main(sys.argv[5])
+if __name__ == '__main__':
+    finish() if sys.argv[5] == 'finish' else main(sys.argv[5])

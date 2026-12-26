@@ -13,7 +13,7 @@ const D = [EAST, WORLD, MORE, ASIA].reduce(addStops, JSON.parse(read('data/sjrt0
 movePins(D, JSON.parse(read('data/card_checks.json'))); // the other corrections are texts
 D.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 D.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
-addRoads(D, JSON.parse(read('data/east_roads.json')), JSON.parse(read('data/gap_roads.json')), JSON.parse(read('data/road_times.json')));
+addRoads(D, JSON.parse(read('data/east_roads.json')), JSON.parse(read('data/gap_roads.json')), JSON.parse(read('data/road_times.json')), JSON.parse(read('data/near_roads.json')));
 const DRIVING = JSON.parse(read('data/driving.json'));
 D.PASSES = JSON.parse(read('data/passes.json'));
 D.COSTS = JSON.parse(read('data/costs.json'));
@@ -723,13 +723,14 @@ test('roads that the road map of the rest of the world lacks are filled in, with
   assert.equal(times.length, gaps.roads.length);
   assert.match(gaps.source, /OpenStreetMap.*ODbL/);
   assert.equal(gaps.lands.length, gaps.roads.length);
+  const better = new Set(JSON.parse(read('data/near_roads.json')).roads.map(r => r.split(' ', 2).sort().join('|'))); // found later, between all neighbours
   gaps.roads.forEach((row, i) => {
     const [a, b, , , land, name, line, ...rest] = row.split(' '), [miles, minutes] = times[i].split(' '), where = `${a} to ${b}`, straight = core.straightMiles(D.POIS[a], D.POIS[b]), leg = core.legInfo(a, b);
     assert.ok(land === '-' && name === '-' && line && !rest.length, where);
     // the drive from Sequoia to Death Valley goes round the south end of the Sierra Nevada, that to El Calafate round the ice, that to Hurricane Ridge round Puget Sound
     assert.ok(+miles >= straight && +miles < straight * (['seq', 'patagonia_cl', 'seattle'].includes(a) ? 3.4 : 2.4), `${where} ${miles} miles, ${straight.toFixed(0)} straight`);
     assert.ok(miles / minutes * 60 > 15 && miles / minutes * 60 < 68, `${where} ${(miles / minutes * 60).toFixed(0)} mph`);
-    assert.ok(core.roadBetween(a, b).miles === +miles && core.roadBetween(b, a).miles === +miles, `${where} is driven on it, both ways`);
+    assert.ok(better.has([a, b].sort().join('|')) || core.roadBetween(a, b).miles === +miles && core.roadBetween(b, a).miles === +miles, `${where} is driven on it, both ways`);
     assert.ok(leg.hours >= (0.9 * straight - 10) / 75, where); // the lower bound of planWithin
     const lands = gaps.lands[i].split(' ').map(x => x.slice(0, 2));
     for (const id of [a, b]) assert.ok(lands.includes(core.countryOf(D.POIS[id])), `${where} through ${lands}`);
@@ -738,9 +739,55 @@ test('roads that the road map of the rest of the world lacks are filled in, with
   for (const [a, b, miles] of [['krakow', 'zakopane', 66], ['launceston', 'cradlemountain', 90], ['siemreap', 'phnompenh', 195]]) assert.ok(Math.abs(core.legInfo(a, b).miles / miles - 1) < 0.1, `${a} to ${b} ${core.legInfo(a, b).miles}`);
 });
 
+test('neighbouring stops outside East Asia are joined by the quickest road, not by a way round a gap in the road map', () => {
+  const near = JSON.parse(read('data/near_roads.json')), drawn = new Set();
+  assert.match(near.source, /OpenStreetMap.*ODbL/);
+  assert.equal(near.lands.length, near.roads.length);
+  near.roads.forEach((row, i) => {
+    const [a, b, miles, minutes, land, name, line, ...rest] = row.split(' '), where = `${a} to ${b}`, straight = core.straightMiles(D.POIS[a], D.POIS[b]), key = [a, b].sort().join('|');
+    assert.ok(land === '-' && name === '-' && line && !rest.length && !drawn.has(key), where);
+    drawn.add(key);
+    assert.ok(+miles >= straight, `${where} ${miles} miles, ${straight.toFixed(0)} straight`);
+    assert.ok(miles / minutes * 60 > 12 && miles / minutes * 60 < 75, `${where} ${(miles / minutes * 60).toFixed(0)} mph`);
+    const road = core.roadBetween(a, b), lands = near.lands[i].split(' ').map(x => x.slice(0, 2));
+    assert.ok(road.miles === +miles && core.roadBetween(b, a).miles === +miles, `${where} is driven on it, both ways`);
+    assert.ok(minutes / 60 >= (0.9 * straight - 10) / 75, where); // the lower bound of planWithin
+    for (const id of [a, b]) assert.ok(lands.includes(core.countryOf(D.POIS[id])), `${where} through ${lands}`);
+    assert.ok(!lands.some(code => ['RU', 'BY', 'KP', 'IR'].includes(code)), `${where} through ${lands}`);
+  });
+  // How much of each is motorway is known too, or a toll road would count as free.
+  assert.equal(near.fast.length, near.roads.length);
+  assert.equal(near.gaps.length, JSON.parse(read('data/gap_roads.json')).roads.length);
+  const share = (a, b) => near.fast.charCodeAt(near.roads.findIndex(r => r.startsWith(`${a} ${b} `) || r.startsWith(`${b} ${a} `))) - 48;
+  assert.ok(share('florence', 'rome') > 45 && share('bruce', 'killarney') < 25, 'fiftieths of the way');
+  // Where the road map had no direct road, or none at all. Miles and hours as Google Maps and Rome2Rio had them in December 2026, roughly.
+  for (const [a, b, most] of [['hcmc', 'phnompenh', 6], ['belgrade', 'sofia', 5], ['bariloche', 'pucon', 6], ['bruce', 'killarney', 7.5]]) {
+    const leg = core.legInfo(a, b);
+    assert.ok(core.roadBetween(a, b) && leg.hours < most, `${a} to ${b} ${leg.hours} h`);
+  }
+  // Thailand and Cambodia have shut their border, but the road to the Mekong goes through Laos.
+  assert.ok(core.roadBetween('bangkok', 'mekong') && !core.roadBetween('bangkok', 'siemreap'));
+});
+
+test('a car ferry that carries the road on is named, counted in the hours and left out of the cost', () => {
+  const near = JSON.parse(read('data/near_roads.json')), { ferries } = JSON.parse(read('data/road_ferries.json')), names = new Set(ferries.map(x => x.name)), used = new Set();
+  for (const x of ferries) {
+    assert.ok(x.min >= 15 && x.min <= 100 && x.km > 0 && x.km < 40 && /^https:/.test(x.url), x.name);
+    assert.ok(Math.abs(core.straightMiles({ lat: x.a[1], lon: x.a[0] }, { lat: x.b[1], lon: x.b[0] }) * 1.609 - x.km) < 4, `${x.name} is as long as it says`);
+  }
+  for (const [i, text] of Object.entries(near.boats)) {
+    const [a, b] = near.roads[i].split(' ');
+    assert.equal(core.roadBetween(a, b).boats, text);
+    for (const name of text.split(', ')) { assert.ok(names.has(name), name); used.add(name); }
+  }
+  assert.ok(used.size > 10);
+  const [i] = Object.keys(near.boats), [a, b] = near.roads[i].split(' '), plan = core.buildItinerary({ origin: a, end: b, selectedIds: [a, b], idealHours: 6.5, limitHours: 9, departHour: 9 }), leg = plan.days.flatMap(d => d.legs).find(l => l.boats);
+  assert.ok(leg && !leg.sea, 'driven, with a boat on the way');
+});
+
 test('a mountain range or a lake is driven round, and no leg of a route is a guess where the road is known', () => {
   const miles = (a, b) => core.legInfo(a, b).miles, near = (a, b, n) => assert.ok(Math.abs(miles(a, b) - n) <= n * 0.03, `${a} to ${b}: ${miles(a, b)} miles`);
-  near('franzjosef', 'mtcook', 331); // over Haast Pass and by Cromwell; the straight line crosses the Southern Alps
+  near('franzjosef', 'mtcook', 302); // over Haast Pass, by Wānaka and Lindis Pass; the straight line crosses the Southern Alps
   near('anchorage', 'denali', 240); // National Park Service: 240 miles to the park entrance
   near('alicesprings', 'kingscanyon', 300); // 473 km by the sealed road to the park, a little more to the canyon
   assert.ok(miles('sleepingbear', 'doorcounty') > 300, 'round Lake Michigan');
@@ -954,7 +1001,7 @@ test('road lines: real roads between stops, and estimates only where the road ma
 
 test('roads in China, Japan, Korea and Taiwan carry the time they take, and stay in the country of the drive', () => {
   const LANDS = ['CN', 'HK', 'MO', 'JP', 'KR', 'TW'], { roads, timed, corridors } = D.ROAD_LINES, east = JSON.parse(read('data/east_roads.json'));
-  assert.equal(roads.length - timed, east.roads.length + JSON.parse(read('data/gap_roads.json')).roads.length);
+  assert.equal(D.ROAD_LINES.gaps - timed, east.roads.length);
   assert.match(east.source, /OpenStreetMap.*ODbL/);
   assert.match(east.checked, /^\d{4}-\d\d-\d\d$/);
   // the quickest roads in the tool's table are driven at 100 km/h; both figures are rounded
@@ -1493,7 +1540,7 @@ test('vignettes, bridges and tolls by distance', () => {
   assert.deepEqual(costOf(['munich', 'innsbruck', 'venice'], { tollRoads: false }).tolls, []);
   const both = (a, b, name) => costOf([a, b]).tolls.find(x => x.crossing?.names[1].startsWith(name))?.times;
   assert.equal(both('copenhagen', 'stockholm', 'Øresund'), 2);
-  assert.equal(both('copenhagen', 'hamburg', 'Great Belt'), 2);
+  assert.ok(!both('copenhagen', 'hamburg', 'Great Belt') && costOf(['copenhagen', 'hamburg']).left.sea, 'the ferry to Puttgarden is quicker, and its fare is not known');
   assert.equal(both('halifax', 'charlottetown', 'Confederation'), 2);
   // announced for May 2027, price unknown: named only for a trip after that
   assert.ok(!costOf(['paris', 'brussels'], { date: '2027-02-01' }).left.toll.includes('BE'));

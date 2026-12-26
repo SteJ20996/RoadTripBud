@@ -1650,6 +1650,16 @@ test('browser', opts, async s => {
       const road = await open(t, { state: { origin: 'kaohsiung', selected: ['kaohsiung', 'liuqiu'], states: [] } });
       assert.equal(await road.locator('#dayList .leg.sea').count(), 0, 'Donggang is on the main island');
     }),
+    s.test('a car ferry on the road is named in the day list and in the text, and its fare is said to be missing', async t => {
+      const p = await open(t, { state: { lang: 'zh-TW', origin: 'cliffsofmoher', end: 'kerry', selected: ['cliffsofmoher', 'kerry'], states: [] } });
+      const leg = p.locator('#dayList .leg:has(.boats)');
+      assert.equal(await leg.count(), 1);
+      assert.match(await leg.locator('.boats').innerText(), /Killimer/);
+      assert.ok(!(await leg.getAttribute('class')).includes('sea'), 'driven, not flown or shipped');
+      assert.ok(await p.evaluate(() => [...document.querySelectorAll('#leafletMap .leaflet-overlay-pane path')].every(e => !e.getAttribute('stroke-dasharray'))), 'a solid line');
+      await p.click('#tripTools [data-tool=export]');
+      assert.match(await p.inputValue('#exportText'), /Killimer/);
+    }),
     s.test('a day opens in the map service that can drive there', async t => {
       const links = async (origin, selected) => { const p = await open(t, { state: { origin, selected, states: [] } }); return p.locator('#dayList .nav a').evaluateAll(l => l.map(a => a.href)); };
       const [us, kr, cn] = [await links('la', ['la', 'lv', 'zion']), await links('seoul', ['seoul', 'jeonju', 'busan']), await links('beijing', ['beijing', 'pingyao', 'xian'])];
