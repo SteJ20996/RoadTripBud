@@ -17,7 +17,7 @@ const store = {
   set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* private mode */ } }
 };
 const DEFAULTS = {
-  lang: 'zh-TW', labelMode: 'sys', base: 'roadmap',
+  lang: '', labelMode: 'sys', base: 'roadmap',
   origin: '', selected: [], // nobody has a start until they choose one
   originPlay: false, idealHours: 6.5, limitHours: 9, colorMode: 'day',
   safetyWeight: 75, mixPct: 30, flexPct: 150,
@@ -71,9 +71,12 @@ function voyageOf(v = state.voyage) {
   return x ? { port: v.port, to: x.to || '', nights: v.nights, at: x.at } : null;
 }
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-// A first visit starts in the browser's language when it is one of the seven, otherwise in English.
+// A first visit starts in the browser's language when it is one of the seven, in English when it is another one,
+// and in Simplified Chinese when the browser does not say (some in-app browsers name none, or only 'und' or 'C').
 function browserLang() {
-  for (const l of navigator.languages || []) {
+  const said = [...(navigator.languages || []), navigator.language].filter(l => /^(?!und|mul|zxx|mis)[a-z]{2,3}([-_]|$)/i.test(l || ''));
+  if (!said.length) return 'zh-CN';
+  for (const l of said) {
     if (/^zh/i.test(l)) return /hant|-(tw|hk|mo)\b/i.test(l) ? 'zh-TW' : 'zh-CN';
     const id = Object.keys(LANG_COL).find(x => x.slice(0, 2) === l.slice(0, 2).toLowerCase());
     if (id) return id;
@@ -100,7 +103,7 @@ if (state.currency && !CURRENCIES.includes(state.currency)) state.currency = '';
 state.costs = cleanCosts(state.costs);
 if (!['km', 'mi'].includes(state.distUnit)) state.distUnit = '';
 if (!['kml', 'l100', 'mpg'].includes(state.useUnit)) state.useUnit = '';
-if (!LANG_COL.hasOwnProperty(state.lang)) state.lang = DEFAULTS.lang;
+if (!LANG_COL.hasOwnProperty(state.lang)) state.lang = browserLang();
 state.selected = state.selected.filter(id => POIS[id]);
 if (!POIS[state.end] || state.end === state.origin) state.end = '';
 if (!core.tour(state.tour)) state.tour = '';
