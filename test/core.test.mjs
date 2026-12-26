@@ -1574,3 +1574,69 @@ test('no road is shorter than the straight line between its ends, so the planner
   assert.equal(r.days.length, 60);
   assert.ok(r.days.reduce((s, d) => s + d.miles, 0) > 7000);
 });
+
+// as on the page: with how long the stops take, their opening hours and their clocks
+const live = createCore({ ...D, STAYS: JSON.parse(read('data/stays.json')), VISIT_HOURS: hours, ZONES: zones });
+const WISH = { originPlay: false, idealHours: 6.5, limitHours: 9, departHour: 9, today: '2026-12-26', safetyWeight: 75, mixPct: 30, radius: 300, widest: 1000 };
+const waysOf = (more, chosen) => {
+  const opts = { ...WISH, ...more }, first = live.planTrip(opts);
+  const tried = [[0, first], ...live.waysFor(opts).map(way => [way, live.planTrip({ ...opts, way, avoid: first.stops })])];
+  return { opts, first, tried, list: live.otherWays(opts, tried, chosen) };
+};
+test('one start and number of days gives several routes that really differ', () => {
+  const least = { beijing: 6, shanghai: 4, taipei: 3, tokyo: 5, seoul: 4, la: 4, nyc: 3, paris: 5, rome: 4, bangkok: 5, sydney: 3 };
+  for (const [origin, n] of Object.entries(least)) {
+    const { opts, first, list } = waysOf({ origin, days: 5 });
+    assert.ok(list.length >= n, `${origin}: ${list.length} routes`);
+    assert.equal(list[0][1], first, 'the trip it finds without a side stays the first');
+    for (const [way, plan] of list) {
+      assert.equal(plan.days.length, 5, `${origin} ${way}`);
+      assert.ok(plan.stops.length >= 2 && plan.route[0] === origin && plan.route.at(-1) === origin);
+      assert.ok(plan.days.every(d => d.driveHours <= 9.01), `${origin} ${way}: no day over nine hours`);
+      // every stop on the side asked for, unless it is next to the start
+      if (way) for (const id of plan.stops) {
+        const off = Math.abs((live.bearing(D.POIS[origin], D.POIS[id]) - way + 540) % 360 - 180);
+        assert.ok(off <= 50 || live.straightMiles(D.POIS[origin], D.POIS[id]) < 40, `${origin} ${way}: ${id}`);
+      }
+    }
+    for (const [i, [, a]] of list.entries()) for (const [, b] of list.slice(i + 1)) {
+      const [x, y] = [a, b].map(p => new Set(p.stops)), same = [...x].filter(id => y.has(id)).length;
+      assert.ok(same < Math.min(x.size, y.size), `${origin}: two routes with the same stops`);
+    }
+    // the same wishes give the same route again, so one that was chosen stays when it is planned anew
+    const [way, plan] = list.at(-1);
+    assert.deepEqual(live.planTrip({ ...opts, way }).stops, plan.stops);
+  }
+  // Seoul has North Korea to the north: no way there, and none by plane to China either
+  for (const [, plan] of waysOf({ origin: 'seoul', days: 3 }).list) assert.ok(plan.stops.every(id => live.countryOf(D.POIS[id]) === 'KR'), plan.stops.join());
+});
+test('a one-way trip offers the two sides of its line, and a chosen side is always listed', () => {
+  const { list } = waysOf({ origin: 'la', end: 'sf', days: 4, radius: 150, widest: 400 });
+  assert.ok(list.length >= 2);
+  for (const [, plan] of list) assert.ok(plan.route[0] === 'la' && plan.route.at(-1) === 'sf');
+  const { tried } = waysOf({ origin: 'beijing', days: 5 });
+  for (const [way] of tried) assert.ok(live.otherWays({ ...WISH, origin: 'beijing', days: 5 }, tried, way).some(([w]) => w === way), `${way}`);
+  // a ready-made route or a cruise is one trip, so there is nothing to choose
+  assert.deepEqual(live.waysFor({ origin: 'la', only: ['lv'] }), []);
+  assert.deepEqual(live.waysFor({ origin: 'la', voyage: { port: 'port_los_angeles' } }), []);
+});
+test('which way a route goes is read from its stops', () => {
+  assert.equal(Math.round(live.heading({ stops: ['shanghai'] }, 'beijing') / 45) % 8, 3);
+  assert.equal(Math.round(live.heading({ stops: ['lv'] }, 'la') / 45) % 8, 1);
+  assert.equal(Math.round(live.heading({ stops: ['sedona'] }, 'la', 'denver') / 45) % 8, 4, 'south of the line to Denver');
+});
+test('a high limit is not used up: no day goes over nine hours where the days allow it', () => {
+  for (const origin of ['beijing', 'la', 'paris']) for (const limitHours of [9, 12.5, 14]) {
+    const plan = live.planTrip({ ...WISH, origin, days: 5, limitHours, departHour: 6.5, radius: 700, widest: 0 });
+    assert.ok(Math.max(...plan.days.map(d => d.driveHours)) <= 9.01, `${origin} ${limitHours}`);
+    // what the page works out from the stops afterwards is the same trip
+    const again = live.buildItinerary({ ...WISH, origin, end: origin, selectedIds: plan.stops, days: 5, limitHours, departHour: 6.5, reverse: plan.reverse });
+    assert.deepEqual(again.days.map(d => d.driveHours), plan.days.map(d => d.driveHours));
+  }
+  // where there is no other way the limit counts: this must-visit place takes more than nine hours on some day
+  const via = P.find(p => live.countryOf(p) === 'US' && !p.minor && (h => h > 9.1 && h < 9.7)(live.legInfo('la', p.id).hours)).id;
+  const far = { ...WISH, origin: 'la', via, days: 2, radius: 1000, widest: 0 };
+  assert.ok(live.planTrip(far).minDays > 2, via);
+  const long = live.planTrip({ ...far, limitHours: 14 });
+  assert.ok(long.minDays <= 2 && long.route.includes(via) && long.days.every(d => d.driveHours > 9), via);
+});

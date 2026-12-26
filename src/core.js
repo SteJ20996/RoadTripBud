@@ -627,8 +627,18 @@ function createCore(DATA) {
   // and the visit opens the next one (`morning`); a visit and a long drive that do not fit together get a day each.
   // days spreads a short trip over that many days; it never squeezes a long one. Days that are still left are spent
   // at the stops with the most to see, unless rest is false. `driving` counts the days before those.
-  function buildItinerary(opts) {
-    if (opts.voyage) return cruiseTrip(opts, false);
+  // The limit is the most a traveller will put up with, not a day to aim for: EU rules let a lorry driver drive nine hours
+  // a day. So where the number of days is given and leaves room, no day goes over nine hours, or over the ideal if that is more.
+  const LONG_DAY = 9;
+  const buildItinerary = opts => calmly(opts, x => x.voyage ? cruiseTrip(x, false) : itinerary(x));
+  function calmly(opts, make) {
+    for (let most = Math.max(opts.idealHours, LONG_DAY); opts.days && most < opts.limitHours; most += 0.5) {
+      const plan = make({ ...opts, limitHours: most });
+      if (plan.days.length <= opts.days) return plan;
+    }
+    return make(opts);
+  }
+  function itinerary(opts) {
     const ideal = opts.idealHours, limit = Math.max(opts.idealHours, opts.limitHours);
     const route = opts.route || optimizeRoute(opts.selectedIds, opts.origin, opts.end || opts.origin);
     if (opts.reverse && !opts.route && route[0] === route[route.length - 1]) route.reverse();
@@ -966,7 +976,7 @@ function createCore(DATA) {
 
   // Moves the stops that cause trouble a few places earlier or later when that helps more than the extra driving costs.
   function retime(opts) {
-    if (opts.voyage) return cruiseTrip(opts, true);
+    if (opts.voyage) return calmly(opts, x => cruiseTrip(x, true));
     const plan = r => buildItinerary({ ...opts, route: r });
     const drive = p => p.days.reduce((s, d) => s + d.driveHours + d.seaHours, 0);
     let best = buildItinerary(opts), time = clock(best, opts);
@@ -1129,7 +1139,55 @@ function createCore(DATA) {
   const DAY_STOPS = 4; // most stops in a day
   // The days a set of stops takes at this pace, none of them free.
   const wholeTrip = (opts, ids, dayStops = DAY_STOPS) => buildItinerary({ ...opts, end: opts.end || opts.origin, selectedIds: ids, days: 0, rest: false, dayStops });
+  // Days over nine hours come in only where the trip cannot do without them.
   function planTrip(opts) {
+    if (opts.way && !opts.avoid) opts = { ...opts, avoid: planTrip({ ...opts, way: 0 }).stops };
+    const calm = Math.max(opts.idealHours, LONG_DAY);
+    if (opts.limitHours > calm) {
+      const plan = pickStops({ ...opts, limitHours: calm });
+      if (plan.minDays <= opts.days && (opts.only || []).every(id => plan.route.includes(id))) return plan;
+    }
+    return pickStops(opts);
+  }
+  // Other trips from the same start for the same days. opts.way keeps the stops to one side: for a loop a compass bearing
+  // from the start, 45 to 360, for a one-way trip 270 for the left of the line to its end and 90 for the right.
+  // What the first trip visits (opts.avoid) counts for less there, or most of them would call at the same places.
+  const WAY_HALF = 50, HOME_MILES = 40, SEEN_WORTH = 0.25;
+  const waysFor = opts => opts.only || opts.voyage ? [] : opts.end && opts.end !== opts.origin ? [270, 90] : [360, 45, 90, 135, 180, 225, 270, 315];
+  const turnOf = (a, b) => ((b.lon - a.lon + 540) % 360 + 360) % 360 - 180;
+  function bearing(a, b) {
+    const f = Math.PI / 180, [p, q, d] = [a.lat * f, b.lat * f, turnOf(a, b) * f];
+    return (Math.atan2(Math.sin(d) * Math.cos(q), Math.cos(p) * Math.sin(q) - Math.sin(p) * Math.cos(q) * Math.cos(d)) / f + 360) % 360;
+  }
+  function onWay(opts) {
+    const a = POIS[opts.origin], b = POIS[opts.end || opts.origin], apart = (x, y) => Math.abs((x - y + 540) % 360 - 180);
+    if (!opts.way) return () => true;
+    if (a === b) return p => straightMiles(a, p) < HOME_MILES || apart(bearing(a, p), opts.way) <= WAY_HALF;
+    return p => (Math.sin((bearing(a, p) - bearing(a, b)) * Math.PI / 180) > 0) === (opts.way === 90) || nearLine(a, b, p, opts.radius * 0.15);
+  }
+  // Which way a trip goes: the bearing from the start, or for a one-way trip from the middle of its line, to the middle of its stops.
+  function heading(plan, origin, end) {
+    const a = POIS[origin], b = POIS[end || origin], f = Math.PI / 180, from = { lat: (a.lat + b.lat) / 2, lon: a.lon + turnOf(a, b) / 2 };
+    let x = 0, y = 0;
+    for (const id of plan.stops) { const p = POIS[id], d = straightMiles(from, p), at = bearing(from, p) * f; x += d * Math.sin(at); y += d * Math.cos(at); }
+    return (Math.atan2(x, y) / f + 360) % 360;
+  }
+  // From [way, plan] pairs those worth showing: the first trip, the one chosen, and then the others with the most new places,
+  // each with less than two thirds of its stops in common with any shown before it, or four fifths where that leaves next to
+  // no choice. The places next to the start, which every trip may take in on its way out, count for a third.
+  const SAME_TRIP = [0.66, 0.8];
+  function otherWays(opts, tried, chosen = 0) {
+    const first = tried.find(([way]) => !way)[1], home = POIS[opts.origin], weight = id => straightMiles(home, POIS[id]) < HOME_MILES ? 1 / 3 : 1;
+    const own = plan => plan.stops.filter(id => id !== opts.via), sum = ids => ids.reduce((s, id) => s + weight(id), 0);
+    const common = (a, b) => { const [x, y] = [own(a), own(b)]; return sum(x.filter(id => y.includes(id))) / (Math.min(sum(x), sum(y)) || 1); };
+    const fresh = plan => own(plan).filter(id => !first.stops.includes(id)).reduce((s, id) => s + weight(id) * (POIS[id].minor ? 0.5 : 1), 0) + plan.driving;
+    const kept = tried.filter(([way]) => !way || way === chosen);
+    const others = tried.filter(([way, plan]) => way && way !== chosen && plan.minDays <= opts.days && own(plan).length >= Math.min(2, own(first).length) && plan.driving >= first.driving / 2);
+    others.sort((a, b) => fresh(b[1]) - fresh(a[1]));
+    for (const most of SAME_TRIP) if (most === SAME_TRIP[0] || kept.length < 3) for (const x of others) if (!kept.includes(x) && kept.every(y => common(x[1], y[1]) < most)) kept.push(x);
+    return kept.sort((a, b) => a[0] % 360 - b[0] % 360 || a[0] - b[0]);
+  }
+  function pickStops(opts) {
     if (opts.only) return planWithin({ ...opts, radius: Math.max(50, ...opts.only.map(id => straightMiles(POIS[opts.origin], POIS[id]))) });
     let best = planWithin(opts);
     for (const step of [1.35, 1.8, 2.4, 3.2]) {
@@ -1164,16 +1222,16 @@ function createCore(DATA) {
       (p.type === 'city' ? opts.mixPct > 0 : opts.mixPct < 100) &&
       // North American borders need papers and often other insurance, so crossing one is the traveller's call
       (continentOf(p) !== 'NA' || countries.has(countryOf(p))) && (!advisedAgainst(p) || countries.has(countryOf(p))));
-    const byRoad = near.filter(p => !seaLegType(origin, p.id) || !seaLegType(end, p.id));
+    const byRoad = near.filter(p => !seaLegType(origin, p.id) || !seaLegType(end, p.id)), wanted = onWay(opts);
     // The small places added to fill the map come second: they join once no better-known one fits any more.
-    const all = opts.only ? near : opts.roadOnly || byRoad.length >= 4 ? byRoad : near;
+    const all = opts.only ? near : (opts.roadOnly || byRoad.length >= 4 ? byRoad : near).filter(wanted);
     const rounds = opts.only ? [all] : [all.filter(p => !p.minor), all.filter(p => p.minor)].filter(round => round.length);
     let pool = rounds[0] || [];
 
     const weight = opts.safetyWeight / 100, stops = [...fixed];
     const worth = p => {
       const cities = stops.filter(id => POIS[id].type === 'city').length, short = cities < stops.length * opts.mixPct / 100;
-      return (1 - weight + weight * Math.max(0.1, (p.safety - 40) / 50) + (CITY_MICRO[p.id] ? 0.15 : 0)) * ((p.type === 'city') === short ? 1.4 : 1);
+      return (1 - weight + weight * Math.max(0.1, (p.safety - 40) / 50) + (CITY_MICRO[p.id] ? 0.15 : 0)) * ((p.type === 'city') === short ? 1.4 : 1) * (opts.avoid?.includes(p.id) ? SEEN_WORTH : 1);
     };
     const fits = plan => plan.days.length <= days;
     if (opts.only && fits(build([...stops, ...pool.map(p => p.id)]))) {
@@ -1458,7 +1516,7 @@ function createCore(DATA) {
 
   return {
     REGION_PRESETS, continentOf, countryOf, countryAt, landsBetween, isInMainlandChina, wgs84ToGcj02, straightMiles, seaLegType,
-    legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, cruisePaths, optimizeRoute, buildItinerary, planTrip, wholeTrip, TOURS, tour, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
+    legInfo, corridor, roadBetween, roadPath, slicePath, seaPaths, cruisePaths, optimizeRoute, buildItinerary, planTrip, waysFor, otherWays, heading, bearing, wholeTrip, TOURS, tour, clock, retime, reverseHwy, visitHours, sunTime, zoneOffset, planStay, roadSpan, decodeLine, sharesRoad, followsRoad, poisInStates,
     presetStops, nearbyIds, autoSelect, scoreTier, currencyOf, findPrices, tripCosts, priceOn, cheapestPasses, milesByLand, airportsOf, hopBetween
   };
 }
