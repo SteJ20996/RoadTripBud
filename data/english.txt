@@ -15752,3 +15752,616 @@ Wynwood Walls 街頭塗鴉藝術區	Wynwood Walls
 昌德宮與後苑 창덕궁 후원	Changdeokgung Palace and Secret Garden
 國立中央博物館 국립중앙박물관	National Museum of Korea
 西大門刑務所歷史館 서대문형무소역사관	Seodaemun Prison History Hall
+# The ferries
+廂型車和拖車最長 8 公尺；高過 3 公尺要打客服中心訂位，否則不保證能上船。訂位時填的長、高要和實車一致。從塔里法開船的班次，車輛至少提早 90 分鐘到。	Vans and caravans up to 8 m long. Vehicles over 3 m high must be booked through the call centre, or boarding is not guaranteed. The length and height you book must match the vehicle. From Tarifa, vehicles must be there at least 90 minutes before departure.
+2019 年高速船 Pinar del Río 在德尼亞防波堤擱淺，船上約 393 名乘客，無人受傷，沒有查到官方認定的原因。2021 年 Formentera Direct 在伊維薩港口外撞上小艇，小艇上一人死亡；媒體報導調查認定小艇沒開燈、違規行駛，駕駛酒測超標。2023 年法院認為有理由起訴渡輪船長，結果沒有查到。	2019: the fast ferry Pinar del Río ran aground on the Dénia breakwater with about 393 passengers. Nobody was injured and no official cause was found. 2021: Formentera Direct hit a small boat outside Ibiza harbour and one man on the boat died. Press reports say investigators found the boat unlit and breaking the rules, with its skipper over the alcohol limit. In 2023 a court found grounds to charge the ferry captain. The outcome was not found.
+禁止攜帶瓦斯瓶（露營瓦斯、丙烷、丁烷），放在車裡也不行。開車的人至少提早 60 分鐘到。	Gas cylinders (camping gas, propane, butane) are prohibited, even inside vehicles. Arrive at least 60 minutes early with a vehicle.
+沒有查到死亡事故。業界媒體提到一次沒寫日期的火災：Trasmed 營運的一艘 Grimaldi 船在瓦倫西亞到馬約卡途中起火，九名船員送醫。2015 年 Sorrento 號火災是前一家公司 Trasmediterránea 的事。	No deaths found. A trade report describes an undated fire on a Grimaldi-owned ship run by Trasmed between Valencia and Mallorca. Nine crew went to hospital. The 2015 Sorrento fire happened under the earlier operator, Trasmediterránea.
+露營車最長 9 公尺、最高 4.20 公尺。瓦斯或甲烷車要在上船時申報並關緊氣閥，船上不能使用瓦斯設備。	Campers up to 9 m long and 4.20 m high. Declare LPG or methane vehicles when boarding, with the tank valves closed. No gas appliances may be used on board.
+沒有查到乘客死亡。火災有四次：2023 年 La Superba 在巴勒摩（全員疏散）、2024 年 7 月 Tenacia 機艙在馬約卡外海（約 350 名乘客換船）、2026 年 5 月 GNV Phoenix 在拿坡里維修時、2026 年 6 月往托雷斯港途中在科西嘉外海（無人受傷）。沒有查到官方調查結論。	No passenger deaths found. Four fires: La Superba at Palermo (2023, evacuated), the engine room of Tenacia off Mallorca (July 2024, about 350 passengers transferred), GNV Phoenix during maintenance in Naples (May 2026), and an engine room off Corsica on the way to Porto Torres (June 2026, no injuries). No official findings found.
+一般車價只適用長 5 公尺、高 1.90 公尺、寬 2 公尺以下的車；更大的要申報並加價，沒申報可能不能上船。露營車有專用位置才能帶瓦斯瓶，不能帶備用瓶，瓦斯冰箱要關掉。車輛至少提早 1 小時到碼頭，旺季約 1.5 小時。	The standard car fare covers cars under 5 m long, 1.90 m high and 2 m wide. Larger vehicles must be declared and pay more, or may be refused. Gas bottles are allowed only if the camper has a dedicated place for them. No spare bottles, and the gas fridge must be off. Cars must be at the terminal at least 1 hour before, about 1.5 hours in high season.
+2014 年 Mega Express Five 離開魯斯島時擱淺，船底受損進水，沒有死亡（法國海事調查局報告）。沒有查到乘客死亡事故。	2014: Mega Express Five ran aground leaving L'Île-Rousse. The hull was damaged and took in water, with no deaths (report of the French accident board). No fatal passenger accident found.
+簡單查過，沒有找到 2005 年以來的重大事故；沒有逐一核對事故調查機關的紀錄。	A brief search found no serious accident since 2005. The archives of the accident boards were not checked one by one.
+2025 年 9 月 4 日 Landegode 在莫斯克內斯撞上碼頭，船上 232 名乘客都沒有受傷，航線停駛。2026 年 4 月 29 日 Bodø 在韋島附近觸礁，約一小時後脫困，沒有人受傷。	On September 4, 2025 the Landegode hit the quay at Moskenes. None of the 232 passengers was hurt, and the line was suspended. On April 29, 2026 the Bodø ran aground near Værøy and was refloated after about an hour, with no injuries.
+2020 年 2 月 25 日 Atlantic Express 在科洛尼亞港撞上碼頭的防撞設施，船身破洞進水，約 260 名乘客平安下船。	On February 25, 2020 the Atlantic Express struck a fender in the port of Colonia and took on water. About 260 passengers got off safely.
+2014 年 8 月 18 日 Amadeo I 在基爾克水道觸礁擱淺，船身嚴重傾斜，乘客和船員全部平安撤離，船最後報廢。	On August 18, 2014 the Amadeo I hit rocks in the Kirke Channel and was beached with a heavy list. All passengers and crew were evacuated safely, and the ship was a total loss.
+2024 年 9 月 19 日 Connemara 在庫克海峽失去動力，漂流兩個多小時，由拖船拖回惠靈頓。公司說原因是燃油受汙染。	On September 19, 2024 the Connemara lost power in Cook Strait, drifted for more than two hours and was towed back to Wellington. The company blamed contaminated fuel.
+2016 年 12 月 31 日，一輛四輪驅動車在航行中從船尾滑進海裡，車上沒有人。	On December 31, 2016 a four-wheel drive rolled off the stern during the crossing and sank. Nobody was in it.
+2009 年 5 月 6 日在茉莉雅島的水道發生一起事件，海事單位以疏失和危害他人展開調查，沒有查到結果。	After an incident in the Moorea pass on May 6, 2009 the maritime authority opened an inquiry into negligence and endangering others. We did not find the outcome.
+2014 年 1 月 12 日 Ferry Oki 在西之島的別府港弄壞登船橋；2013 年 7 月一艘高速船試航時撞上海洋生物。兩次都沒有人受傷。	On January 12, 2014 the Ferry Oki damaged the boarding ramp at Beppu on Nishinoshima, and in July 2013 a fast boat hit a sea animal on a test run. Nobody was hurt either time.
+2013 年 6 月 9 日 Olive Maru 靠岡山港時，一名小船船長被夾在船和碼頭之間死亡。2024 年 6 月 1 日 Olive Maru No. 5 出姬路港時撞上防波堤，沒有人受傷。	On June 9, 2013 the skipper of a small boat was crushed between the Olive Maru and the quay at Okayama and died. On June 1, 2024 the Olive Maru No. 5 hit a breakwater when leaving Himeji, with no injuries.
+2019 年 2 月 22 日 Manyo 在奈良尾港繫船時，一名船員重傷。沒有找到乘客受傷的紀錄。	On February 22, 2019 a crew member of the Manyo was seriously hurt while mooring at Narao. We found no record of injured passengers.
+2018 年 8 月 10 日 Taiko 和一艘漁船相撞；2021 年 12 月 8 日在 4 到 5 公尺的大浪中搖晃，車艙裡四輛卡車受損。兩次都沒有人受傷。	On August 10, 2018 the Taiko collided with a fishing boat, and on December 8, 2021 it rolled in seas of 4 to 5 metres and four trucks on board were damaged. Nobody was hurt either time.
+高速船 Venus 兩次撞上海洋生物：2014 年 3 月 18 日一名乘客輕傷，2017 年 2 月 21 日撞上鯨魚，九名乘客輕傷。	The fast boat Venus has hit sea animals twice. One passenger was slightly hurt on March 18, 2014, and nine when it struck a whale on February 21, 2017.
+2026 年 4 月 28 日屋久島 2 號往宮之浦途中主機停止，無法航行。九州運輸局檢查後，在 9 月 15 日因為沒有做港口設備的檢查紀錄發出警告。	On April 28, 2026 the main engine of the Yakushima 2 stopped on the way to Miyanoura and the ship could not sail. After an inspection the transport bureau issued a warning on September 15 because the port equipment had no inspection record.
+2023 年 8 月 14 日 Queen Coral Cross 靠名瀨港時撞上碼頭，沒有人受傷。	On August 14, 2023 the Queen Coral Cross hit the quay when berthing at Naze. Nobody was hurt.
+找到的報告都是船員在靠岸作業時受傷，例如 2022 年 12 月 30 日 Blue Happiness 在青森港一名船員輕傷。沒有找到乘客受傷的紀錄。	The reports we found are about crew hurt while berthing, such as one slight injury on the Blue Happiness at Aomori on December 30, 2022. We found no record of injured passengers.
+2024 年 7 月 2 日 Silver Breeze 進苫小牧港時撞上消波塊，船首破洞，沒有人受傷。2009 年 1 月 3 日裝車時，一名船員被兩輛大車夾住，受重傷。	On July 2, 2024 the Silver Breeze struck wave-breaking blocks when entering Tomakomai and holed its bow, with no injuries. On January 3, 2009 a crew member was seriously hurt between two large vehicles during loading.
+2018 年 4 月 5 日 Yukari 在新潟裝車時，一名船員的腿被拖車輾過，受重傷。2012 年 12 月 6 日同一艘船在小樽撞上碼頭，沒有人受傷。	On April 5, 2018 a trailer ran over the legs of a crew member of the Yukari during loading at Niigata, causing serious injuries. On December 6, 2012 the same ship hit the quay at Otaru, with no injuries.
+2016 年 6 月 25 日 Yunagi 進三崎港時撞上防波堤，兩名乘客輕傷。	On June 25, 2016 the Yunagi hit a breakwater when entering Misaki and two passengers were slightly hurt.
+2015 年 4 月 26 日 Ehime 在八幡濱港時，一名船員受重傷。沒有找到乘客受傷的紀錄。	On April 26, 2015 a crew member of the Ehime was seriously hurt at Yawatahama. We found no record of injured passengers.
+在鬼池港撞過碼頭：2013 年 6 月 26 日三名乘客輕傷，2018 年 4 月 13 日一名乘客和一名清潔人員輕傷。2018 年 8 月 15 日又因船上停電撞上護岸，沒有人受傷。	Its ships have hit the quay at Oniike. Three passengers were slightly hurt on June 26, 2013, and one passenger and one cleaner on April 13, 2018. On August 15, 2018 a power failure on board led to a collision with the seawall, with no injuries.
+2016 年 3 月 24 日 Sunflower Pearl 出大分港時撞上碼頭，船尾破洞，沒有人受傷。2019 年 9 月 15 日在別府港，一名岸上工人放纜繩時受重傷。	On March 24, 2016 the Sunflower Pearl hit the quay when leaving Oita and holed its stern, with no injuries. On September 15, 2019 a dock worker was seriously hurt while releasing a rope at Beppu.
+2025 年 6 月 16 日 Ritsurin 2 離開神戶碼頭時碰到岸上設施，沒有人受傷。	On June 16, 2025 the Ritsurin 2 touched a structure on shore when leaving the quay in Kobe. Nobody was hurt.
+2015 年 12 月 11 日 Miyazaki Express 在足摺岬外海的夜航中嚴重傾斜，一名乘客受傷，25 輛車受損。	On December 11, 2015 the Miyazaki Express heeled over badly at night off Cape Ashizuri. One passenger was hurt and 25 vehicles were damaged.
+2014 年 7 月 18 日 Ocean East 離開德島後觸礁，船底破洞，車輛泡水，沒有人受傷。	On July 18, 2014 the Ocean East ran onto a reef after leaving Tokushima. The hull was holed and cars got wet, but nobody was hurt.
+2012 年 4 月 22 日 Toppy 1 在佐多岬外海撞上鯨魚，32 名乘客輕傷，四名船員受傷，其中兩人重傷。坐著時請繫好安全帶。	On April 22, 2012 the Toppy 1 struck a whale off Cape Sata. 32 passengers were slightly hurt, as were four crew, two of them seriously. Keep the seat belt fastened while seated.
+2019 年 6 月 6 日 Hamayu 在釜山外海一具主機故障，沒有人受傷。	On June 6, 2019 one main engine of the Hamayu failed off Busan. Nobody was hurt.
+2025 年 11 月 19 日 Queen Jenuvia 2 從濟州到木浦途中撞上無人島擱淺，267 人全部獲救。受傷人數各報導不同，從 27 到 78 人，沒有重傷。海警認為駕駛台沒有及時轉向。	On November 19, 2025 the Queen Jenuvia 2 ran onto an uninhabited island on the way from Jeju to Mokpo. All 267 people were rescued. Reports of injuries range from 27 to 78, none serious. The coast guard believes the bridge missed the turn.
+2026 年 12 月 14 日停在浦項港的渡輪被強風和大浪推撞碼頭，船身受損，停航修理。	On December 14, 2026 strong wind and swell pushed the ferry against the quay at Pohang. The hull was damaged and sailings stopped for repairs.
+2021 年 10 月 9 日 Sea Star 11 從江陵到鬱陵島途中被大浪打破窗戶，一名乘客受傷，船折返江陵。	On October 9, 2021 waves broke a window of the Sea Star 11 on the way from Gangneung to Ulleungdo. One passenger was hurt and the boat turned back.
+2026 年 7 月 15 日「滿天星一號」在布袋外海擱淺，227 名乘客平安脫困，一人送醫，運安會調查中。2017 年 4 月 7 日「凱旋 3 號」船艙進水擱淺，346 人獲救，七人送醫。	On July 15, 2026 a boat of the Mantianxing line ran aground off Budai. All 227 passengers got off, one went to hospital, and the safety board is investigating. On April 7, 2017 a boat of the Kaixuan line took on water and grounded. All 346 people were rescued and seven went to hospital.
+報紙報導 2024 年 8 月 3 日澎湖輪在高雄港準備開船時碰到岸邊，沒有人受傷。沒有找到官方調查報告。	A newspaper reported that the Penghu ferry struck the shore in Kaohsiung harbour before leaving on August 3, 2024, with no injuries. We found no official report.
+2018 年 8 月 16 日「恆星號」從綠島到台東途中起火，一名船員燒傷，一名乘客嗆傷。2021 年 3 月往蘭嶼的船遇到大浪，一名解開安全帶起身的乘客腰椎骨折，法院判船公司賠償。	On August 16, 2018 a boat from Green Island to Taitung caught fire. A crew member was burned and a passenger inhaled smoke. In March 2021 a passenger who had left the seat in high waves on the way to Orchid Island broke a vertebra, and a court ordered the company to pay damages.
+2026 年 10 月 22 日公營的「琉興號」在小琉球大福漁港觸礁擱淺，船上 40 人平安下船。11 月初的報導說船還在等修理。	On October 22, 2026 the public boat ran aground at Dafu harbour on Xiaoliuqiu. All 40 people got off safely. Early in November it was still waiting for repairs.
+2023 年 8 月 25 日在南竿福澳港，協助出港的拖船擦撞新臺馬輪後沉沒，沒有人受傷。運安會有調查報告。	On August 25, 2023 a tug helping the ferry out of Fu’ao harbour on Nangan touched it and sank. Nobody was hurt. The safety board published a report.
+2020 年 8 月 1 日 Raja 4 在蘇梅島外海遇到風浪翻沉，船上 16 人中五人死亡。2018 年 11 月 16 日另一艘船機艙起火，三名船員輕傷。沒有找到翻船的官方調查結論。	On August 1, 2020 the Raja 4 capsized and sank in a storm off Koh Samui. Five of the 16 people on board died. On November 16, 2018 an engine room fire on another ship slightly hurt three crew. We did not find the official findings on the sinking.
+2026 年 12 月 19 日 Wantas RoRo 1 靠瓜拉玻璃市時失控撞上航廈，船上有 66 輛車，沒有人受傷，原因還在調查。	On December 19, 2026 the Wantas RoRo 1, with 66 vehicles on board, lost control and hit the terminal at Kuala Perlis. Nobody was hurt. The cause is still being investigated.
+簡單搜尋過，沒有找到事故報導，也沒有查到官方紀錄。	A brief search found no accident reports, and no official record either way.
+高過 2.20 公尺要申報；長度要算拖車鉤和腳踏車架。廂型車網路上最長訂到 6 公尺（利佛諾到奧爾比亞 7.5 公尺），更長要找貨運部 +39 02 57517461。瓦斯或甲烷車要申報，氣槽最多半滿。瓦斯瓶規定互相矛盾：一份說明准許露營車帶到總重 47 公斤，一般條款卻把液化瓦斯列為禁止品，請先問清楚。	Declare vehicles over 2.20 m high. Length includes the tow hitch and bike rack. Vans can be booked online up to 6 m (7.5 m between Livorno and Olbia). For longer ones call the freight office, +39 02 57517461. Declare LPG or methane vehicles. The tank may be at most half full. The rules on gas bottles conflict: one sheet allows campers up to 47 kg in total, while the general conditions list LPG among banned items. Ask first.
+2005 年以來沒有查到乘客死亡。同集團的 Tirrenia 有過三次火災：2009 年 Vincenzo Florio 在西西里外海（五名乘客送醫）、2020 年 Athara、2025 年 8 月 Raffaele Rubattino 機艙在卡布里附近（無人受傷）。2026 年 1 月 Moby Tommy 在奇維塔韋基亞撞上碼頭。更早的 1991 年，Moby Prince 事故造成 140 人死亡。	No passenger deaths found since 2005. Tirrenia, in the same group, has had three fires: Vincenzo Florio off Sicily (2009, five passengers to hospital), Athara (2020), and the engine room of Raffaele Rubattino near Capri (Aug 2025, no injuries). Moby Tommy hit the quay at Civitavecchia in January 2026. Earlier, in 1991, 140 people died on Moby Prince.
+開車至少提早 2 小時報到。瓦斯或天然氣車要申報，氣槽最多半滿，氣閥關緊。	Check in at least 2 hours before with a vehicle. Declare LPG or CNG vehicles. The tank may be at most 50% full, with the valves closed.
+2022 年 2 月 Euroferry Olympia 從伊古邁尼察開往布林迪西，在科孚島外海車輛甲板起火，失蹤的 11 人都在卡車裡被發現身亡（希臘海事調查局 2023 年 6 月期中報告，沒有查到最終報告）。	Feb 2022: the garage deck of Euroferry Olympia caught fire off Corfu on the way from Igoumenitsa to Brindisi. All 11 missing people were found dead in their trucks (interim report of the Greek accident board, June 2023, no final report found).
+沒有查到造成傷亡的重大事故。2015 年 Jean de La Valette 在西西里靠岸時受損，停駛約一週。	No serious accident with deaths or injuries found. 2015: Jean de La Valette was damaged while berthing in Sicily and was out of service for about a week.
+露營車有瓦斯瓶要告訴上船管理員，氣瓶要關緊固定，漏氣的不能上船。買車票要看行照。	Tell the boarding officer about gas cylinders in a camper. They must be closed and secured. A leaking one is refused. You need the registration document to buy a vehicle ticket.
+2024 年 8 月 11 日，渡輪 Lastovo 在洛希尼島升起的船首跳板掉落，三名船員死亡、一人受傷。海事部認為公司的安全管理有缺失，2025 年檢方起訴三名船員，沒有查到判決。	Aug 11, 2024: the raised bow ramp of the ferry Lastovo fell at Mali Lošinj, killing three crew and injuring one. The maritime ministry faulted the company's safety management. Prosecutors charged three sailors in 2025. No verdict found.
+液化瓦斯要在航程中關閉，其他替代燃料的氣槽最多半滿。露營車提早 3 小時報到，開船前 30 分鐘截止。4 月到 10 月亞得里亞海航線可以睡在自己車上，但不能煮東西或用瓦斯。	Shut off LPG during the trip. Other alternative fuel tanks at most 50% full. Campers check in 3 hours before, and check-in closes 30 minutes before. On the Adriatic you may sleep in your own camper from April to October, without cooking or using gas.
+2014 年 12 月 Norman Atlantic（ANEK 租用，帕特雷到安科納）起火，死亡人數各方說法約 28 到 31 人。2023 年義大利法院判船長等三人有罪，ANEK 公司無罪；希臘上訴法院維持 ANEK 董事長和執行長的有罪判決。2019 年 Olympic Champion 在伊古邁尼察附近車輛甲板起火。	Dec 2014: Norman Atlantic, chartered by ANEK between Patras and Ancona, caught fire. Reports put the dead at about 28 to 31. In 2023 an Italian court convicted the captain and two others and acquitted ANEK as a company. A Greek appeals court upheld the convictions of ANEK's chairman and CEO. 2019: a garage fire on Olympic Champion near Igoumenitsa.
+2023 年 9 月，Blue Horizon 離開比雷埃夫斯時，一名趕著上船的乘客在船尾跳板被推落海中溺斃；2025 年法院判船長和大副有罪。	Sept 2023: as Blue Horizon left Piraeus, a passenger trying to board was pushed off the stern ramp and drowned. A court convicted the captain and first officer in 2025.
+沒有查到死亡事故。一則沒寫日期的報導提到一艘高速雙體船碰撞受損，四名乘客受傷。	No fatal accident found. An undated report describes a high-speed catamaran damaged in a collision, with four passengers injured.
+提早 2 小時到港，露營車和大車 3 小時；開船前 1 小時停止報到。瓦斯或天然氣車的氣槽最多半滿並附證明，電動車電量要低於 40%。	Be at the port 2 hours before, or 3 hours with a camper or large vehicle. Check-in closes 1 hour before. LPG or CNG tanks at most 50% full, with a certificate. Electric cars must be charged below 40%.
+2015 年 5 月 AF Francesca 剛離開巴里開往都拉斯時機艙起火，船上 203 名乘客，無人受傷。	May 2015: the engine room of AF Francesca caught fire just after it left Bari for Durrës with 203 passengers. Nobody was injured.
+往返英法：一般車高 1.85 公尺、長 5 公尺以下；露營車高 4 公尺以下，票價分長 7、10、12 公尺三級。瓦斯每車最多 47 公斤，至少一瓶要接在設備上，報到時申報。	Between the UK and France: standard cars up to 1.85 m high and 5 m long. Motorhomes up to 4 m high, with fares for 7, 10 and 12 m. Up to 47 kg of gas per vehicle, with at least one bottle connected to an appliance, declared at check-in.
+英國海事調查局報告有兩件：2014 年 Dieppe Seaways 在多佛機艙起火，3 人受傷；同年 11 月 Dover Seaways 撞上多佛防波堤。沒有死亡。	Two reports of the UK accident board: an engine-room fire on Dieppe Seaways at Dover in 2014 (3 injured), and Dover Seaways hitting the Dover breakwater in November 2014. No deaths.
+2011 年 11 月渡輪 Pella 載著約 1,200 人，在亞喀巴外約 15 海里起火，一名乘客跳海後死亡，船後來沉沒；沒有查到最終調查結論。2006 年的 al-Salam Boccaccio 98 沉船是另一家公司。	Nov 2011: the ferry Pella caught fire about 15 nautical miles off Aqaba with about 1,200 people aboard. One passenger died after jumping into the sea and the ship later sank. No final findings found. The 2006 al-Salam Boccaccio 98 disaster was a different company.
+瓦斯最多 47 公斤，要申報並關閉。	Gas: at most 47 kg, declared and shut off.
+英國海事調查局報告有：2008 年 Pride of Canterbury 在迪爾外海擱淺、2017 年 12 月 Pride of Kent 在加萊擱淺、2018 年 12 月 European Causeway 在拉恩到凱恩賴恩途中劇烈搖晃，9 輛貨車翻倒，原因是貨物沒固定好。都沒有死亡；清單可能不完整。	Reports of the UK accident board: Pride of Canterbury aground off Deal (2008), Pride of Kent aground at Calais (Dec 2017), and European Causeway rolling heavily between Larne and Cairnryan (Dec 2018), when 9 lorries toppled because cargo was not secured. No deaths reported. The list may be incomplete.
+瓦斯最多 3 瓶、共 47 公斤，船上要關閉。	Gas: up to 3 cylinders, 47 kg in total, shut off on board.
+簡單查過，沒有找到重大事故。	A brief search found no serious accident.
+隧道裡載貨車的列車起過三次火：2006 年、2008 年 9 月、2015 年 1 月，都有官方調查，沒有死亡。	Lorry shuttles caught fire in the tunnel three times: in 2006, September 2008 and January 2015. All were investigated officially. No deaths.
+沒有找到重大事故；英國海事調查局 2015 年報告提到 Barfleur 在普爾碰到鏈式渡輪的鐵鏈。	No serious accident found. A 2015 report of the UK accident board covers Barfleur touching the chain of a chain ferry at Poole.
+瓦斯最多 3 瓶、共 47 公斤，瓶閥關閉，提早 24 小時告訴船公司。	Gas: up to 3 cylinders, 47 kg in total, valves closed. Tell the company 24 hours ahead.
+2022 年 8 月 Stena Scandica 開往文茨皮爾斯時車輛甲板起火，無人受傷；2023 年 2 月 Stena Europe 機艙起火；另有 Stena Estrid 在霍利黑德被碼頭護舷撞破船身。清單不完整。	Aug 2022: a car-deck fire on Stena Scandica on the way to Ventspils, nobody injured. Feb 2023: an engine-room fire on Stena Europe. Stena Estrid was holed by a jetty fender at Holyhead. Not a complete list.
+拖車的瓦斯瓶要關閉並固定。	Gas bottles in caravans must be closed and fastened.
+簡單查過，2005 年以來沒有找到死亡事故。	A brief search found no fatal accident since 2005.
+用液化瓦斯當燃料的車不能上船，天然氣車可以。拖車的瓦斯瓶要標示、關閉並貼住瓶閥。高過 2.4 公尺的車提早 45 分鐘報到。	Vehicles that run on LPG are not carried. Those on natural gas are. Gas bottles in caravans must be marked, closed and taped. Vehicles over 2.4 m check in 45 minutes early.
+2020 年 9 月 Amorella、11 月 Viking Grace 在奧蘭群島擱淺，沒有死亡（媒體報導）。	Amorella ran aground off Åland in September 2020 and Viking Grace at Mariehamn that November. No deaths (press reports).
+簡單查過，2005 年以來沒有找到乘客受重傷的事故。	A brief search found no accident with serious injuries to passengers since 2005.
+沒有找到官方事故報告；媒體報導過一次很快撲滅的火災，沒有查證。	No official accident report was found. The press reported one quickly extinguished fire, which we did not check.
+2007 年 11 月 Norröna 在昔德蘭外海大浪中失去動力，約 80 輛車受損（不是官方報告）。	Nov 2007: Norröna lost power in heavy seas off Shetland and about 80 cars were damaged (not from an official report).
+2006 年 3 月 22 日 Queen of the North 錯過轉向點，在吉爾島附近沉沒，2 名乘客失蹤、推定死亡。運輸安全委員會認為駕駛台沒有遵守正確的航行程序。	March 22, 2006: Queen of the North missed a course change and sank near Gil Island. Two passengers are missing and presumed dead. The safety board found that sound navigation practice was not followed on the bridge.
+簡單查過，沒有找到運輸安全委員會的事故報告。	A brief search found no accident report of the safety board.
+2022 年 7 月 Holiday Island 機艙起火進水（愛德華王子島航線）；同年 9 月 Confederation 失去舵效，在卡里布附近擱淺。運輸安全委員會都有報告。	July 2022: engine-room fire and flooding on Holiday Island, on the Prince Edward Island route. September 2022: Confederation lost steering and ran aground near Caribou. The safety board reported on both.
+美國運輸安全委員會 2018 年報告：2016 年這家公司的一艘客貨船在加勒比海起火，全員棄船（不是墨西哥航線）。	A 2018 report of the US safety board covers a 2016 fire that forced everyone to abandon one of the company's ships, in the Caribbean rather than in Mexico.
+沒有找到官方事故報告；媒體報導過擱淺和故障，沒有逐一查證。	No official accident report was found. Press reports mention groundings and breakdowns, which we did not check one by one.
+車高上限看船：Atlantic Express 3 公尺，SuperFerry Express 2.10 公尺。	Height limit by ship: 3 m on Atlantic Express, 2.10 m on SuperFerry Express.
+2023 年 1 月 Kaitaki 失去全部動力，往岸邊漂流，原因是橡膠接頭老化；2024 年 6 月 Aratere 在皮克頓附近擱淺，原因是操舵系統更新沒管理好。兩件都有官方報告，沒有死亡。	January 2023: Kaitaki lost all power and drifted towards the coast after a rubber joint failed. June 2024: Aratere ran aground near Picton after a steering upgrade that was not managed well. Official reports exist for both. No deaths.
+2025 年 3 月一名船員在吉朗的機艙內墜落重傷。2026 年 10 月和 11 月，兩艘新船各發生一次操舵異常，官方還在調查。	March 2025: a crew member was seriously injured in a fall in the engine room at Geelong. Steering problems on each of the two new ships in October and November 2026 are still under official investigation.
+日本運輸安全委員會的報告：2012 年在鴛泊港，一名拖車駕駛在船上卸車時被夾死；2023 年 1 月和 6 月各有一名乘客因船身搖晃跌倒受傷。	Reports of the Japan Transport Safety Board: in 2012 a trailer driver was crushed to death while vehicles were being unloaded at Oshidomari. In January and June 2023 a passenger was hurt in a fall as the ship rolled.
+2019 年高速船 Ginga（不是汽車渡輪）在佐渡外海撞上漂流物，乘客 108 人、船員 1 人受傷，其中 55 人重傷，沒有死亡（日本運輸安全委員會報告）。	2019: the jetfoil Ginga, not the car ferry, hit a floating object off Sado. 108 passengers and one crew member were injured, 55 of them seriously. No deaths (Japan Transport Safety Board).
+2009 年 11 月 13 日 Ariake（東京到那霸線）在三重外海傾斜後翻覆，全員獲救。日本運輸安全委員會認為是順浪中失去穩定，加上沒固定好的貨物移動。	November 13, 2009: Ariake, on the Tokyo–Naha run, heeled over and capsized off Mie. Everyone was rescued. The safety board blamed lost stability in following seas and badly secured cargo.
+2015 年 7 月 31 日 Sunflower Daisetsu 的車輛甲板在苫小牧外海起火，二副死亡，乘客和其他船員獲救（日本運輸安全委員會報告）。	July 31, 2015: a fire on the vehicle deck of Sunflower Daisetsu off Tomakomai killed the second officer. Passengers and the rest of the crew were rescued (Japan Transport Safety Board).
+2021 年 4 月 19 日客滾船「中華富強」從威海開往大連時車艙起火，船隨即返航，677 名乘客全部安全下船；隔天開艙檢查時爆炸，沒有人傷亡。沒有找到官方調查結論。	On April 19, 2021 the car deck of the Zhong Hua Fu Qiang caught fire on the way from Weihai to Dalian. The ship turned back and all 677 passengers got off safely. It exploded the next day when the deck was opened, with no casualties. We found no official findings.
+2025 年 7 月 2 日 Tunu Pratama Jaya 在這條海峽沉沒，死亡和失蹤人數各報導不同（安塔拉通訊社一篇寫 19 人死亡、16 人失蹤）。初步調查指向機艙門沒關，沒有找到最終報告。	July 2, 2025: Tunu Pratama Jaya sank in this strait. Reports differ on the toll. One by Antara counts 19 dead and 16 missing. Early findings point to an open engine-room door. No final report was found.
+多數租車公司沒有事先同意就不准上渡輪。在馬約卡，據報 Avis 要先同意而且航程中不保險，Everycar 可以，National 不准離島。請先拿到書面同意。	Most hire firms do not allow their cars on ferries without permission. In Mallorca, Avis reportedly needs prior approval and gives no cover during the crossing, Everycar allows it, and National does not let cars leave the island. Get written permission first.
+兩邊都是申根區，平時不查驗。船公司會看身分證或護照，以及行照。	Both ends are in Schengen, so there is no routine border control. The companies ask for an ID card or passport and the vehicle registration.
+各家都還沒有 2027 年冬季的時刻表。Trasmed 目前賣到 2027 年 4 月 4 日。	No company has published a timetable for winter 2027 yet. Trasmed is selling sailings up to April 4, 2027.
+通常每週 6 班（4 到 6 班）	usually 6 a week (4 to 6)
+高速船約 3.5 小時，一般船約 7 小時 15 分。	Fast ferry about 3 h 30, conventional ferry about 7 h 15.
+官網的起價，車子依大小和季節 60 到 150 歐元；頁面可能沒更新。	Starting prices on the company's site. A car costs 60 to 150 euros by size and season. The page may be old.
+每週 6 到 7 班	6 to 7 a week
+每週約 6 班	about 6 a week
+官網各頁寫的航程從 6 小時 15 分到 7.5 小時不等。	The company's own pages give crossing times from 6 h 15 to 7 h 30.
+官網的起價，沒寫適用條件。	A starting price on the company's site, without conditions.
+每週 5 到 7 班（有些月份往北只有 2、3 班）	5 to 7 a week (in some months only 2 or 3 northbound)
+高速船約 3.5 小時。	Fast ferry about 3 h 30.
+每週 1 到 2 班（7 到 9 月 2 班）	1 to 2 a week (2 in July to September)
+航程 5 小時 15 分到 7 小時。	5 h 15 to 7 h.
+每天	daily
+去程約 7 小時 15 分，回程約 7 小時 45 分。	About 7 h 15, and 7 h 45 back.
+每天（有些月份每週 6 班）	daily (6 a week in some months)
+約 7 到 8 小時，有日班和夜班。	About 7 to 8 h, by day and by night.
+每週 6 班	6 a week
+約 7 小時 15 分。	About 7 h 15.
+1 到 9 月每天；10 到 12 月每週 1 到 4 班	daily January to September, 1 to 4 a week October to December
+有些班次會停伊維薩島。	Some sailings call at Ibiza.
+看租車公司：很多先通知就可以上渡輪，有些禁止開去科西嘉（據報 Avis 如此）；沒有同意，保險可能失效。請先拿到書面同意。	Depends on the hire firm. Many allow ferries with notice. Some forbid taking cars to Corsica (reportedly Avis). Without approval the insurance may be void. Get written permission first.
+班次說法不一：官網頁面寫每週 3 班，2027 年時刻表卻少得多。排行程前先查日期。	Sources disagree: the company's page says 3 a week, but its 2027 timetable shows far fewer. Check the dates before you plan.
+每週 1 到 4 班，多半 1、2 班；2027 年時刻表目前只列出幾天（往南 6/5、7/3、7/24、8/29）	1 to 4 a week, mostly 1 or 2, and the 2027 timetable so far lists only a few dates (southbound Jun 5, Jul 3, Jul 24, Aug 29)
+冬天停航。過夜航程 13.5 到 20 小時。	No winter sailings. Overnight, 13.5 to 20 h.
+每週 1 到 7 班，依月份	1 to 7 a week, depending on the month
+從尼斯每週 1 班，回程 1 到 4 班	1 a week from Nice, 1 to 4 back
+說法不一：有的寫只開 7、8 月，班表看起來約 2 到 12 月都有。	Sources disagree: one calls it July and August only, but the schedules show roughly February to December.
+春天每週 1 班，8 月最多 4 到 5 班	1 a week in spring, up to 4 or 5 a week in August
+約 4 月或 6 月開到 10 月。	Runs from about April or June to October.
+夜班最長要 14 小時。	Night crossings can take up to 14 h.
+每天或幾乎每天	daily or nearly daily
+露營車和拖車最多帶 3 瓶丁烷或丙烷，總重 47 公斤。Corsica Linea 的露營車票分兩級：長 5.50 公尺、高 2.50 公尺以下；7 公尺、3 公尺以下則看有沒有位置。高度填錯可能不能上船，還要證明是露營車。	Caravans and motorhomes may carry up to 3 butane or propane bottles, 47 kg in total. Corsica Linea has two motorhome bands: under 5.50 m long and 2.50 m high, and under 7 m and 3 m if there is space. A wrong height can mean no boarding, and you must prove it is a camper.
+兩家都依科西嘉公共服務合約開航，期限 2023 到 2029 年。	Both sail under the Corsican public service contract for 2023 to 2029.
+通常每天（有些月份每週 4 到 6 班）	usually daily (4 to 6 a week in some months)
+過夜航程 11 小時到 13 小時 45 分。	Overnight, 11 h to 13 h 45.
+通常每週 4 班（有些月份 2、3 班）	usually 4 a week (2 or 3 in some months)
+2027 年已開放訂位，3 月起換新船。	Bookings for 2027 are open. New ships are due from March 2027.
+過夜航程約 11.5 到 14 小時。	Overnight, about 11.5 to 14 h.
+這條線的 Cors'Express 快船只載人不載車。Moby 建議車輛在利佛諾提早 90 分鐘到。	The Cors'Express fast boats on this route carry foot passengers only. Moby advises cars to be at Livorno 90 minutes early.
+1 到 3 月每週 6 班，4 到 9 月每天，秋天較少	6 a week January to March, daily April to September, fewer in autumn
+約 4 小時，有些班次 6 到 7 小時。	About 4 h. Some sailings take 6 to 7 h.
+5 月每週 4 班，6 到 9 月每天	4 a week in May, daily June to September
+約 4.5 小時。	About 4 h 30.
+比價網寫全年都有，2024 年公司公告卻說薩沃納只有夏天開船，請先確認。	A price comparison site shows sailings all year, but in 2024 the company said it sails from Savona in summer only. Check first.
+看租車公司：開去義大利的島通常可以，但要先看合約並拿到書面同意。	Depends on the hire firm. Taking cars to Italian islands is often allowed, but check the contract and get written permission.
+冬天停航。	No winter sailings.
+每週 2 到 5 班	2 to 5 a week
+5 月到 9 月底。	May to the end of September.
+看租車公司，過海前先拿到書面同意。	Depends on the hire firm. Get written permission before you cross.
+密斯托拉風大時常停航；2026 年 12 月 11 到 12 日全線停開，其中也有船隻故障的原因。Ichnusa 約 1 小時，Moby 約 50 分鐘。	A strong mistral often stops the ferries. On December 11 and 12, 2026 none sailed, partly because of a fault on a ship. Ichnusa takes about 1 hour, Moby about 50 minutes.
+2026/11/1 到 2027/1/15 只有 Moby，每天來回各 4 班；之後兩家一起開到 10/31，每天各 6 班，6/28 到 9/13 各 7 班	Nov 1, 2026 to Jan 15, 2027: Moby alone, 4 a day each way. From April both companies run until Oct 31 with 6 a day each way, 7 from Jun 28 to Sep 13
+1/16 到 3/31 換 Ichnusa 開。	Ichnusa takes over from January 16 to March 31.
+2027/1/16 到 3/31 只有這家，每天來回各 4 班；4 月起和 Moby 一起開	Jan 16 to Mar 31, 2027: Ichnusa alone, 4 a day each way, and from April together with Moby
+全年每晚一班，6 到 9 月加開日班	nightly all year, with day sailings added June to September
+通常每天（有些月份每週 5 到 6 班）	usually daily (5 to 6 a week in some months)
+每天，日班和夜班	daily, by day and by night
+每天（10 月每週 6 班）	daily (6 a week in October)
+目前沒有開航，沒有查到從哪天停的。	Not sailing at present. The date it stopped was not found.
+改走利佛諾到奧爾比亞，或夏天搭 Corsica Ferries 從皮翁比諾到 Golfo Aranci。	Take Livorno to Olbia instead, or in summer Corsica Ferries from Piombino to Golfo Aranci.
+Tirrenia 隨舊的公共服務合約結束而退出，2027 年起由 Moby 集團季節性開航。	Tirrenia leaves when the old public service contract ends. From 2027 the Moby group sails this seasonally.
+旺季最多每天一班	up to daily in season
+2027 年 5 月 13 日到 10 月 31 日，夜班。	May 13 to October 31, 2027, overnight.
+每週 4 到 5 班	4 to 5 a week
+比價網的班表很多月份都有船，但公司沒有確認冬天會開。	A price comparison site shows sailings in many months, but the company has not confirmed winter sailings.
+2026 年 12 月 31 日以前由 Tirrenia 開。	Tirrenia sails this until December 31, 2026.
+全年每晚一班	nightly all year
+2027 年 1 月 1 日起由 Moby 接手；2026 年 10 月 12 日時主管部會還沒核定，但已開放訂位。	Moby takes over on January 1, 2027. On October 12, 2026 the ministry had not confirmed it yet, but bookings were open.
+每週 3 到 5 班	3 to 5 a week
+每週 1 到 5 班（6 到 9 月 4 到 5 班）	1 to 5 a week (4 to 5 June to September)
+航程 13 到 15 小時。	13 to 15 h.
+Grimaldi 標到 2027 到 2031 年的公共服務合約（2026 年 9 月 15 日決標）。	Grimaldi won the public service contract for 2027 to 2031 (awarded September 15, 2026).
+每週 3 到 4 班	3 to 4 a week
+航程 12 到 15 小時。	12 to 15 h.
+從巴勒摩每週 1 班，回程 1 到 2 班	1 a week from Palermo, 1 to 2 back
+約 10.5 到 12 小時。	About 10.5 to 12 h.
+車高上限：兩側車道 4.35 公尺，中間車道 4.6 公尺。單軸 11 公噸、總重 40 公噸；沒有公布長度上限。瓦斯車的氣槽不能全滿，氣閥要關緊；車上有液化瓦斯，買票時就要申報。開車的人提早 1.5 小時到，開船前 30 分鐘停止報到。	Height limit: 4.35 m in the side lanes, 4.6 m in the centre lanes. 11 tonnes on one axle and 40 tonnes in total. No length limit is published. LPG vehicles: the tank must not be full and the valves must be closed. Declare liquid gas in a vehicle when you buy the ticket. Be there 1.5 hours early with a vehicle. Check-in closes 30 minutes before departure.
+Virtu 的條款沒提到租來的車，請先向租車公司拿書面同意（常會被拒絕）。	Virtu's conditions say nothing about hire cars. Ask your hire firm for written permission. Many refuse.
+兩邊都是申根區，但只收身分證或護照，駕照和居留證不行。	Both ends are in Schengen, but only ID cards and passports are accepted, not driving licences or residence cards.
+天氣不好時雙體船會停開。非上班時間電話 +356 9917 0532。	Bad weather can cancel the catamaran. Out-of-hours line: +356 9917 0532.
+每週 4 到 7 天有船，一天最多 3 班	4 to 7 days a week, up to 3 a day
+已經沒有開航，沒有查到從哪天停的。	No longer sailing. The date it stopped was not found.
+改走波札洛到瓦勒他。	Take Pozzallo to Valletta instead.
+2022 年 9 月起停航，Ponte Ferries 表示不再繼續。	Stopped since September 2022. Ponte Ferries said it would not continue.
+2026 年 7 月有報導說這條線的快船碼頭已獲准，但沒有公布開航。	In July 2026 a pier for fast craft on this route was reported approved, but no service has been announced.
+船公司准許租來的車上船，要出示租車合約正本；租車公司那邊的條款也要看。	The company accepts hire cars if you show the original rental agreement. Check the hire firm's terms too.
+斯普利特到赫瓦爾鎮的雙體船不載車。官網建議至少提早 45 分鐘到。	The catamarans from Split to Hvar Town carry no vehicles. The company advises being at the port at least 45 minutes early.
+2026/11/9 到 12/31 每天來回各 4 班	4 a day each way from Nov 9 to Dec 31, 2026
+635 號航線。班表和票價只查到 2026 年的。	Line 635. Only the 2026 timetable and price list were found.
+2026 年官方價目表的淡季單程價；車長 5 公尺、高 2 公尺以下，露營車 5.01 到 7 公尺。旺季（5/29 到 9/27）大人 8.40、車 47.60、露營車 103.60。露營車 5 公尺以下 68.80，超過 7 公尺 106.40。	One way in low season from the official 2026 price list: car up to 5 m long and 2 m high, camper 5.01 to 7 m. High season (May 29 to Sep 27): adult 8.40, car 47.60, camper 103.60. Campers up to 5 m cost 68.80, over 7 m 106.40.
+到岸的地方在赫瓦爾島最東端，離赫瓦爾鎮還有一段山路。	It lands at the far eastern end of Hvar, a long winding drive from Hvar Town.
+淡季每天約 7 班，7、8 月最多 11 班	about 7 a day in low season, up to 11 in July and August
+632 號航線，依 2026 年班表；有些節日停開。	Line 632, 2026 timetable. No sailings on some holidays.
+2026 年官方價目表的淡季單程價；車長 5 公尺、高 2 公尺以下，露營車 5.01 到 7 公尺。旺季（5/29 到 9/27）大人 4.10、車 19.70、露營車 37.10。露營車 5 公尺以下 22.50，超過 7 公尺 36.30。	One way in low season from the official 2026 price list: car up to 5 m long and 2 m high, camper 5.01 to 7 m. High season (May 29 to Sep 27): adult 4.10, car 19.70, camper 37.10. Campers up to 5 m cost 22.50, over 7 m 36.30.
+在希臘開租來的車上渡輪，通常要租車公司先同意：Hertz 要書面同意加渡輪保險，Sixt 准許但船上不保險。	Hire firms in Greece usually need to approve ferries first. Hertz wants written approval plus ferry cover. Sixt allows it but gives no cover on board.
+每天很多班，旺季兩家合計最多 25 班	many a day, up to 25 in high season for both companies together
+約 1 小時 10 分。	About 1 h 10.
+約 1 小時 20 分。	About 1 h 20.
+從科孚島開租來的車過去多半會被拒絕，據報 Ionian Seaways 不載科孚島的租車。租來的車要有租車公司的書面同意，保險也要在對岸有效；很多公司不准。	Hire cars from Corfu are generally refused. Ionian Seaways reportedly does not carry them. A hire car needs the hire firm's written permission and insurance valid on the other side. Many firms refuse.
+阿爾巴尼亞不在歐盟和申根區，要帶護照和車輛文件，開車還要有保險綠卡。	Albania is outside the EU and Schengen. Bring your passport and vehicle papers. You need an insurance green card to drive there.
+大部分的船（水翼船、雙體船）只載人。另外還有 Ionian Seaways 和 Albania Luxury Ferries。去之前先直接確認有沒有車位。	Most boats (hydrofoils and catamarans) carry foot passengers only. Ionian Seaways and Albania Luxury Ferries also sail here. Confirm a place for the car directly before you go.
+各家合計每天最多 10 班，只有部分 Finikas 班次載車	up to 10 a day for all companies, but only some Finikas sailings take cars
+30 分鐘到 1 小時 15 分；冬天沒有查到載車的班次。	30 minutes to 1 h 15. No sailings with cars are listed for winter.
+船公司准許租來的車上船，要出示租車合約正本；租車公司那邊的條款也要看。開租來的車往返義大利和克羅埃西亞，還要租車公司准許跨國。	The company accepts hire cars if you show the original rental agreement. Check the hire firm's terms too. Between Italy and Croatia you also need the hire firm's permission to cross borders.
+兩邊都是歐盟和申根區。	Both ends are in the EU and Schengen.
+冬天停航。旅遊網站說 2026 年有一段時間因船隻 Dalmacija 故障而停開，船公司沒有證實。	No winter sailings. A travel site says sailings were cancelled for part of 2026 after a fault on the ship Dalmacija. The company has not confirmed it.
+每週 1 班，夏天 2 到 3 班	1 a week, 2 to 3 in summer
+2026 年從 3 月 31 日開到 10 月 21 日，沒有查到 2027 年班表。	In 2026 it ran from March 31 to October 21. No 2027 timetable was found.
+2026 年沒有開：代理商說 Jadrolinija 派不出船。沒有查到 2027 年班表。	Did not sail in 2026: the agent said Jadrolinija had no ship for it. No 2027 timetable was found.
+以前夏天每週一班，約 8 小時。改走巴里到都拉斯，或巴里到杜布羅夫尼克。	It used to sail once a week in summer, about 8 h. Take Bari to Durrës or Bari to Dubrovnik instead.
+租來的車要有租車公司的書面同意，保險也要在對岸有效；很多公司不准。	A hire car needs the hire firm's written permission and insurance valid on the other side. Many firms refuse.
+旺季每天 3 到 6 班，其他時間 1 到 2 班（各家合計）	3 to 6 a day in high season, otherwise 1 to 2 (all companies)
+航程 7 到 10 小時。	7 to 10 h.
+航程 9 到 10 小時。	9 to 10 h.
+找不到船公司的官網，出發前務必確認有沒有開。	No website of the company was found. Make sure it is sailing before you travel.
+每週約 4 班，8 月每天	about 4 a week, daily in August
+說法不一：有的寫 1 到 9 月，有的寫 1 到 11 月，12 月都沒有。	Sources disagree: one says January to September, another January to November. None shows December.
+兩邊都是歐盟和申根區，上船前先到碼頭辦公室查驗證件。	Both ends are in the EU and Schengen. Have your documents checked at the port office before boarding.
+航程 8.5 到 9.5 小時。	8.5 to 9.5 h.
+只開 7 到 9 月，約 11 小時。	July to September only, about 11 h.
+1 到 10 月每天，11、12 月每週 3 到 4 班	daily January to October, 3 to 4 a week in November and December
+航程 7.5 到 9 小時。	7.5 to 9 h.
+每天（10 月每週 4 到 6 班）	daily (4 to 6 a week in October)
+航程 15.5 到 17 小時。	15.5 to 17 h.
+船公司准許租來的車上船，要出示租車合約正本；租車公司那邊的條款也要看。還要租車公司准許跨國。	The company accepts hire cars if you show the original rental agreement. Check the hire firm's terms too. You also need the hire firm's permission to cross borders.
+Jadrolinija 冬天有沒有開只有比價網的資料，請先查日期。	Only a price comparison site shows Jadrolinija sailing in winter. Check the dates.
+每週 2 到 5 天有船，夏天兩家合計最多每週 8 班	2 to 5 days a week, up to 8 sailings a week in summer for both companies
+航程 9 到 11.5 小時。	9 to 11.5 h.
+只在旺季開	in season only
+2027 年 4 月 12 日到 10 月 5 日。	April 12 to October 5, 2027.
+約 16.5 小時。	About 16.5 h.
+每週約 6 班（有些月份 2 到 5 班）	about 6 a week (2 to 5 in some months)
+最久 21.5 小時。	Up to 21.5 h.
+每週 5 到 7 班	5 to 7 a week
+航程 20 到 25 小時。	20 to 25 h.
+每週 2 到 3 班	2 to 3 a week
+約 25 到 27 小時。	About 25 to 27 h.
+航程 31.5 到 34 小時。	31.5 to 34 h.
+希臘的渡輪遇到強風禁航或全國罷工會停開，2026 年 2 月 28 日就停過。	Greek ferries stop in gales and during national strikes, as on February 28, 2026.
+約 5 小時 40 分到 7 小時 25 分。	About 5 h 40 to 7 h 25.
+通常每天（3 月每週 4 班，11 月每週 1 班）	usually daily (4 a week in March, 1 in November)
+高速船，4 小時 25 分到 5 小時 45 分；能不能載車看船型。	High-speed, 4 h 25 to 5 h 45. Whether it takes cars depends on the craft.
+每週 3 到 6 班	3 to 6 a week
+航程 7 到 10.5 小時。	7 to 10.5 h.
+希臘的渡輪遇到強風禁航或全國罷工會停開，2026 年 2 月 28 日就停過。Minoan 在比雷埃夫斯的 E2 門上船。	Greek ferries stop in gales and during national strikes, as on February 28, 2026. Minoan leaves from Gate E2 in Piraeus.
+每天（11、12 月每週 6 班）	daily (6 a week in November and December)
+過夜航程 8.5 到 9.5 小時。	Overnight, 8.5 to 9.5 h.
+多半每天（2027 年 8、9 月班表只有每週 2 班）	mostly daily (the 2027 table shows 2 a week in August and September)
+7.5 小時到 10 小時 20 分。	7.5 h to 10 h 20.
+每天（11 月每週 1 班）	daily (1 a week in November)
+約 7 小時 50 分。	About 7 h 50.
+約 8 小時到 9 小時 25 分，停靠蘇達港。	About 8 h to 9 h 25, to Souda.
+每週 4 到 7 班	4 to 7 a week
+約 11 到 15 小時，中途停其他島。	About 11 to 15 h, calling at other islands.
+DFDS 建議提早 90 分鐘到。	DFDS advises arriving 90 minutes early.
+租車合約寫明可以去摩洛哥才行，通常不行。	Only if the rental contract names Morocco, and it often does not.
+要護照，部分國籍要簽證。船上要辦摩洛哥入境表格；車子要行照和在摩洛哥有效的保險綠卡，入境時登記，離開時必須一起帶走。英國駕照要 1968 年版的國際駕照。	You need a passport, and some nationalities a visa. The Moroccan police form is handled on board. The car needs its registration and a green card valid for Morocco. It is recorded on entry and must leave with you. A UK licence needs the 1968 international driving permit.
+夏天摩洛哥僑民返鄉期間非常擁擠。	Very busy in summer, when Moroccans living in Europe travel home.
+每天最多 9 班	up to 9 a day
+航程 1.5 小時。	1.5 h.
+每天至少 11 班	at least 11 a day
+航程 2 小時。	2 h.
+旺季兩家合計每天最多 18 班。DFDS（原 FRS）2025 年 5 月 5 日起不再開這條線。	Up to 18 sailings a day in high season for both companies. DFDS (formerly FRS) left this route on May 5, 2025.
+每天數班，依月份每週 4 到 7 天有船	several a day, 4 to 7 days a week by month
+約 1 小時。	About 1 h.
+每天，或每週 4 天	daily or 4 days a week
+乘客提早 3 小時到港。沒有查到露營車、車長車高和瓦斯瓶的規定。	Passengers must be at the port 3 hours before departure. No rules on motorhomes, vehicle size or gas bottles were found.
+約旦和埃及的租車公司通常要另外准許才能跨國，請先問。	Hire firms in Jordan and Egypt generally have to authorise any border crossing. Ask first.
+護照效期要有 6 個月，部分國籍要簽證或安全核准。車子要有通關證（carnet）和船公司的托運許可。從亞喀巴離境要付 10 約旦第納爾（較舊的資料）。	Your passport must be valid for 6 months, and some nationalities need a visa or security approval. Each vehicle needs a carnet and a shipping permit from the company. Leaving Aqaba costs 10 JOD (from an older page).
+有一個比價網說不載車，但船公司有公布車輛票價。	One comparison site says no cars are carried, but the company publishes vehicle fares.
+每天來回各一班（官網寫從努韋巴 13:00，週四除外；從亞喀巴 22:00 到 23:30）	one a day each way (the company's page says 13:00 from Nuweiba except Thursdays, and 22:00 to 23:30 from Aqaba)
+官網時刻表是 2023 年 8 月的，請先確認。	The company's timetable dates from August 2023. Confirm the times.
+船公司阿拉伯文頁面的車價；英文價目表寫車 150、皮卡 200 美元，兩邊不一致。沒有查到大人的票價。	The car fare is from the company's Arabic page. Its English price list says 150 dollars for a car and 200 for a pick-up, so the two disagree. No adult fare was found.
+在英國租的車要出國，需要租車公司同意並開立 VE103 文件。	A car hired in the UK needs the hire firm's permission and a VE103 certificate to leave the country.
+英國不在歐盟：要護照（英國人不能用身分證）；歐盟出入境登記系統已經啟用，電子旅行許可（ETIAS）之後才會開始。自己的車帶登記證（V5C）和保險證明。	The UK is outside the EU: bring a passport. The EU Entry/Exit System is in use, and the ETIAS travel permit will follow later. For your own car, bring the V5C log book and insurance certificate.
+只有 P&O 載不開車的乘客，提早 90 分鐘報到。DFDS 和 Irish Ferries 只收開車的人。DFDS 的航程約 100 分鐘。	Only P&O takes foot passengers, who check in 90 minutes early. DFDS and Irish Ferries take vehicles only. DFDS takes about 100 minutes.
+每天最多 23 班	up to 23 a day
+每天最多 30 班	up to 30 a day
+票價含一輛車和最多 5 個人。	The fare covers a car and up to 5 people.
+每天最多 20 班	up to 20 a day
+只收開車的人，不載徒步乘客。	Vehicles only, no foot passengers.
+每天最多 22 班	up to 22 a day
+最高 4.2 公尺，超過 1.85 公尺會排到單層車廂；連拖車最長 18 公尺。用液化瓦斯當燃料的車不能上車。露營車煮食和暖氣用的瓦斯最多 47 公斤，不能裝超過八成滿，全程關閉。改裝的露營車要申報。	Height up to 4.2 m. Over 1.85 m you travel in a single-deck carriage. Up to 18 m long with a trailer. Vehicles that run on LPG are not carried. Gas for cooking or heating in a motorhome: up to 47 kg, less than 80% full, and off for the whole trip. Declare converted campervans.
+這是穿過海底隧道的火車，人留在自己車上。建議提早 60 分鐘到，最早 2 小時。	This is a train through the Channel Tunnel. You stay with your car. Arrive at least 60 minutes and no more than 2 hours early.
+一輛車的最低價，車上的人不另外收費。	The lowest fare for a car. Everyone in it is included.
+大車最高 2.7 公尺、長 7 公尺；不收 12 公尺的露營車。	Large cars up to 2.7 m high and 7 m long. No 12 m motorhomes.
+白天約 4 小時，夜班約 5 小時。還沒有確認 2027 年冬天的班表。	About 4 hours by day and 5 hours at night. The timetable for winter 2027 is not confirmed yet.
+每週 13 班，旺季更多	13 a week, more in high season
+票價含一般車和最多 4 個人；官網兩處的起價不一樣，也寫過 66 英鎊。	The fare covers a standard car and up to 4 people. The company shows two starting prices. The other is 66 pounds.
+瓦斯最多 3 瓶、共 47 公斤，要關閉；露營車高 4 公尺、長 9 公尺以下可以直接訂。	Up to 3 gas cylinders, 47 kg in total, turned off. Motorhomes up to 4 m high and 9 m long can be booked normally.
+白天約 6 小時，夜班 7 到 8 小時。	About 6 hours by day, 7 to 8 hours overnight.
+每天來回各 3 班	3 a day each way
+班表排到 2027 年 11 月 7 日。	Timetable up to November 7, 2027.
+這是不開車的人的平均起價，車票要到官網查。	This is the average starting fare for foot passengers. See the site for cars.
+瓦斯最多 3 瓶、共 47 公斤，瓶閥關閉；這條線要提早 72 小時告訴船公司，報到時再說一次。	Up to 3 gas cylinders, 47 kg in total, valves closed. On this route tell the company 72 hours ahead and again at check-in.
+英國不在歐盟：要護照。非歐盟旅客進歐盟要做出入境登記。去英國的旅客，部分國籍要先辦電子旅行許可（ETA）。自己的車帶登記證和保險證明。	The UK is outside the EU: bring a passport. Travellers from outside the EU are registered in its Entry/Exit System. Some nationalities need an electronic travel authorisation (ETA) to enter the UK. For your own car, bring the registration and insurance papers.
+最快約 6.5 小時；日班 09:00 到 17:15，夜班 23:00 到 08:00。	About 6.5 hours at the fastest. The day sailing runs 09:00 to 17:15 and the night sailing 23:00 to 08:00.
+每天來回各 2 班，日班和夜班	2 a day each way, by day and by night
+瓦斯最多 47 公斤，要申報、關閉並固定。	Gas: at most 47 kg, declared, shut off and secured.
+英國不在歐盟：要護照。	The UK is outside the EU: bring a passport.
+赫爾平日 20:30 開船，週末 20:00；14:30 開始報到。	Leaves Hull at 20:30 on weekdays and 20:00 at weekends. Check-in opens at 14:30.
+每天 1 班，過夜	1 a day, overnight
+英國不在歐盟：要護照。非歐盟旅客進歐盟要做出入境登記。去英國的旅客，部分國籍要先辦電子旅行許可（ETA）。	The UK is outside the EU: bring a passport. Travellers from outside the EU are registered in its Entry/Exit System. Some nationalities need an electronic travel authorisation (ETA) to enter the UK.
+17:30 開船，13:00 到 16:45 報到。沒有查到這條線的車輛尺寸和瓦斯規定。	Leaves at 17:30. Check in between 13:00 and 16:45. No rules on vehicle size or gas were found for this route.
+每天來回各 1 班，過夜	1 a day each way, overnight
+2027 年已開放訂位。	Bookings for 2027 are open.
+四人一間內艙房加一輛車的每人價格；人少會貴很多。	Price per person for four in an inside cabin with a car. It costs much more with fewer people.
+英國和愛爾蘭是共同旅行區。Stena 公告從 2026 年 9 月 28 日起，往返愛爾蘭的航線人人都要出示有效護照；同公司另一頁仍寫英國和愛爾蘭公民可用其他證件，訂票前先問。不是英國或愛爾蘭國籍的人進英國，可能要先辦電子旅行許可（ETA）。	The UK and Ireland form a Common Travel Area. Stena says that since September 28, 2026 everyone on its routes to Ireland must show a valid passport. Another of its pages still lists other photo ID for British and Irish citizens, so ask before you book. Visitors who are not British or Irish may need an ETA to enter the UK.
+霍利黑德港 2024 年 12 月被暴風損壞的船席，2027 年 1 月 4 日恢復使用。Irish Ferries 的車輛提早 30 分鐘報到，帶寵物 60 分鐘。	The berth at Holyhead damaged by a storm in December 2024 reopens on January 4, 2027. With Irish Ferries, cars check in 30 minutes early, or 60 minutes with pets.
+每天來回各 4 班	4 a day each way
+2027 年 1 月 5 日起換新班表。	New times from January 5, 2027.
+每天來回各 2 班	2 a day each way
+彭布羅克 02:45 和 14:45 開，羅斯萊爾 08:45 和 20:45 開（2026 年 12 月）。	From Pembroke at 02:45 and 14:45, from Rosslare at 08:45 and 20:45 (December 2026).
+12 月 25、26 日停開。	No sailings on December 25 and 26.
+離峰夜班的優惠價，含一輛車和一位大人。	An off-peak night offer for a car and one adult.
+在英國境內，沒有邊境檢查。也載不開車的乘客。	Within the UK, no border. Foot passengers are welcome.
+每天來回各 6 班	6 a day each way
+一般車長 6 公尺、高 1.83 公尺以下（另一頁寫 4.7 和 1.8 公尺）；廂型車和露營車最長 7 公尺另計。瓦斯最多 3 瓶，每瓶 11.2 公斤以下。	Standard cars under 6 m long and 1.83 m high (another page says 4.7 and 1.8 m). Vans and motorhomes up to 7 m have their own fares. Up to 3 gas cylinders of at most 11.2 kg each.
+在英國境內，不用護照，但可能要看證件。不開車的乘客提早 45 分鐘報到。	Within the UK: no passport needed, but you may be asked for ID. Foot passengers check in 45 minutes early.
+每天最多 6 到 7 班	up to 6 or 7 a day
+在英國境內，沒有邊境檢查。有日班和夜班。	Within the UK, no border. Day and night sailings.
+瓦斯最多 3 瓶、共 47 公斤；露營車高 4 公尺、長 9 公尺以下。	Up to 3 gas cylinders, 47 kg in total. Motorhomes up to 4 m high and 9 m long.
+愛爾蘭不在申根區：要護照或歐盟身分證，並確認自己的國籍進兩邊各要什麼。非歐盟旅客進法國要做出入境登記。	Ireland is not in Schengen: bring a passport or EU ID card, and check what your nationality needs on each side. Travellers from outside the EU are registered when they enter France.
+Stena Line 在 2025 年 9 月底退出這條線。	Stena Line left this route at the end of September 2025.
+每週 4 班	4 a week
+全年都開；2027 年 3 月換新船 Wexford。	Sails all year. The new ship Wexford is due in March 2027.
+過夜航程，例如都柏林 16:30 開，隔天 12:30 到瑟堡。冬天會不會停幾天沒有確認。	Overnight, for example leaving Dublin at 16:30 and reaching Cherbourg at 12:30 the next day. Whether it pauses for some days in winter is not confirmed.
+2027 年夏季班表已經公布。	The timetable for summer 2027 is out.
+短期來回優惠每車 469 歐元起，2027 年 1 月 9 日到 5 月 23 日適用；單程票價到官網查。	A short-break return offer from 469 euros per car, for travel between January 9 and May 23, 2027. See the site for one-way fares.
+瓦斯最多 3 瓶、共 47 公斤。	Up to 3 gas cylinders, 47 kg in total.
+每週 2 班	2 a week
+2027 年 3 月到 11 月。	March to November 2027.
+Tallink 准許開自己的車或租來的車上船；租車公司那邊也要同意。	Tallink accepts your own car or a hired one. The hire firm must agree too.
+兩邊都是申根區：帶護照或身分證，以及行照。	Both ends are in Schengen: carry a passport or ID card and the car's registration.
+Tallink 約 2 小時，Eckerö 約 2 小時 15 分。Viking 的車輛在開船前 30 分鐘截止報到，塔林 45 分鐘。Viking 和 TT-Line 預定 2027 年 1 月 27 日起，從赫爾辛基 Vuosaari 開往塔林旁的 Muuga。	About 2 hours with Tallink and 2 h 15 with Eckerö. With Viking, vehicle check-in closes 30 minutes before departure, or 45 in Tallinn. Viking and TT-Line plan a new service from Vuosaari in Helsinki to Muuga near Tallinn from January 27, 2027.
+每天最多 7 班	up to 7 a day
+每天最多 6 班	up to 6 a day
+Tallink 在赫爾辛基停奧林匹亞碼頭，不是西港；Viking 用自己的碼頭，出發前看清楚船票上的地址。	In Helsinki, Tallink uses Olympia Terminal, not West Harbour. Viking has its own terminal. Check the address on your ticket.
+每天從兩邊各 1 班	1 a day from each city
+班表排到 2027 年底。	Timetable up to the end of 2027.
+班表排到 2027 年底；1 月底到 2 月中、3 月中和 9 月底因船隻保養會改班次。	Timetable up to the end of 2027. Sailings change during maintenance in late January to mid-February, mid-March and late September.
+每兩天一班，傍晚開	every other evening
+2020 年起停航，沒有復航日期。	Stopped since 2020, with no date for a restart.
+改走尼奈斯港到文茨皮爾斯。	Take Nynäshamn to Ventspils instead.
+票價含一輛車、駕駛和座位。	The fare covers a car, its driver and a seat.
+每天最多來回各 3 班	up to 3 a day each way
+2027 年初主力船進塢，由租來的船代班。	A chartered ship fills in while one ship is in dock in early 2027.
+過夜航程。	Overnight.
+票價含一輛車、駕駛和艙房。	The fare covers a car, its driver and a cabin.
+挪威在申根區，但不在歐盟關稅區：帶護照或身分證，攜帶物品有免稅限額。	Norway is in Schengen but outside the EU customs area: carry a passport or ID card, and mind the customs limits.
+兩邊都是 14:00 開船，隔天 10:00 到。開車的人至少提早 2 小時到，13:30 截止報到。	Leaves both ends at 14:00 and arrives at 10:00 the next day. With a vehicle, arrive at least 2 hours early. Check-in closes at 13:30.
+單向每天 1 班	1 a day each way
+Color Line 約 3 小時 15 分；Fjord Line 約 2 小時 25 分。報到時間官網兩頁不一致：一頁寫提早 60 分鐘，一頁寫 15 分鐘，以 60 分鐘為準比較保險。	Color Line takes about 3 h 15, and Fjord Line about 2 h 25. The company's pages disagree on check-in: 60 minutes on one, 15 on another. Plan for 60.
+開車套票的每人價格，車子已含在內。	Price per person with a car, and the car is included.
+過夜航程；有些班次先停克里斯蒂安桑，時間會不同。	Overnight. Some sailings call at Kristiansand first, so times differ.
+開車套票的每人價格，含座位和車子。	Price per person with a car, seat included.
+約 17.5 小時，經過克里斯蒂安桑的班次更久。	About 17.5 hours, longer on sailings by way of Kristiansand.
+中途停法羅群島。冰島在申根區，法羅群島不在：帶護照和車輛登記文件。	It calls at the Faroe Islands. Iceland is in Schengen and the Faroes are not: bring a passport and the car's registration papers.
+2027 年夏天週二 11:30 開，週四 08:30 到；春天和秋天週日 15:00 開，週三 09:00 到。	In summer 2027 it leaves on Tuesday at 11:30 and arrives on Thursday at 08:30. In spring and autumn it leaves on Sunday at 15:00 and arrives on Wednesday at 09:00.
+每週 1 班，經過托爾斯港	1 a week, by way of Tórshavn
+2027 年 3 月 31 日到 11 月 18 日每週開到冰島，其他時間停航。	Weekly to Iceland from March 31 to November 18, 2027. No sailings to Iceland the rest of the year.
+約一半的車位可以預訂，預訂的車提早 45 分鐘排隊；其餘先到先上。夏天一定要先訂，6 到 8 月每天班次較多。天氣不好會停開。	About half the deck can be booked, and booked cars queue 45 minutes early. The rest is first come, first served. Book ahead in summer. There are more sailings from June to August. Bad weather can stop it.
+冬季班表從 2026 年 9 月 7 日開始。	The winter timetable began on September 7, 2026.
+長 6 公尺以下 605，6.01 到 8 公尺 1,302 挪威克朗；訂位費另計。	605 kroner up to 6 m, 1,302 from 6.01 to 8 m. The booking fee is extra.
+一般車長 6.1 公尺、高 2.13 公尺以下；更長的按英尺加價，超過 6.1 公尺又寬過 2.7 公尺要打電話訂。丙烷瓶要關閉並掛標籤；露營車最多 2 瓶，合計 65 公升（官方文件之間有出入）。	Standard vehicles up to 6.1 m long and 2.13 m high. Longer ones pay by the foot. Over 6.1 m long and 2.7 m wide, book by phone. Propane valves must be closed and tagged. Motorhomes may carry up to 2 cylinders, 65 litres in total (the company's documents differ).
+有訂位的車在開船前 40 到 45 分鐘要報到。	Cars with a booking must check in 40 to 45 minutes before departure.
+白天大約每小時一班	roughly hourly during the day
+2026 年 6 月 16 日起的票價。車長 6.1 公尺以下，每多 1 英尺加 8 加元；有些班次有較便宜的 Saver 票。	Fares since June 16, 2026. The car fare is for up to 6.1 m. Each extra foot costs 8 dollars. Some sailings have cheaper Saver fares.
+每天約 8 班	about 8 a day
+跨美加邊界：要護照、NEXUS 或加強版駕照，以及車輛登記和保險。	This crosses the US–Canada border: bring a passport, NEXUS card or enhanced licence, and the car's registration and insurance.
+訂位的車開船前 60 分鐘沒到，車位可能被取消。	If your car is not there 60 minutes before departure, your place may be given away.
+冬天每天 2 班，夏天 3 到 4 班	2 a day in winter, 3 to 4 in summer
+2027 年 1 月 4 日到 2 月 3 日保養停航。	No sailings from January 4 to February 3, 2027 (maintenance).
+車長 18 英尺以下，含駕駛；每多 1 英尺加 6 美元，網路訂位費 12 美元。	For up to 18 ft with the driver. Each extra foot costs 6 dollars, and booking online 12 dollars.
+2020 年起停航，華盛頓州渡輪局估計 2030 年前後才可能恢復。	Stopped since 2020. Washington State Ferries does not expect to bring it back before about 2030.
+跨美加邊界：要護照或其他過境證件。	This crosses the US–Canada border: bring a passport or another accepted document.
+只載人，不載車。	Passengers only, no cars.
+2027 年冬天 08:00 從西雅圖開。	In winter 2027 it leaves Seattle at 08:00.
+2027 年 2 月的單程票價，159 到 174 美元。	One-way fares for February 2027, 159 to 174 dollars.
+車輛按長度收費。	Vehicles pay by length.
+全年都開。	Sails all year.
+車長 21 英尺以下；21 到 30 英尺 86.33 加元。含燃油附加費。	For up to 21 ft, or 86.33 dollars from 21 to 30 ft. Fuel surcharge included.
+只開夏天，確切日期看官網。	Summer only. See the company's site for the exact dates.
+每週最多 3 班	up to 3 a week
+約 6 月中到 9 月底。	About mid-June to late September.
+車長 21 英尺以下；21 到 30 英尺 184.08 加元。含附加費。	For up to 21 ft, or 184.08 dollars from 21 to 30 ft. Surcharges included.
+旺季 2 小時 15 分，其他時間 2.5 小時。	2 h 15 in peak season, 2 h 30 otherwise.
+票價公布到 2027 年 3 月 31 日；有些日子只有一班。	Fares are published up to March 31, 2027. Some days have only one sailing.
+2027 年 3 月 31 日以前的淡季價，燃油費另加 5 加元。露營車每英尺 4.95 加元，含乘客。	Off-peak fares up to March 31, 2027, plus 5 dollars for fuel. Motorhomes pay 4.95 dollars per foot with passengers included.
+2026 到 2027 年冬天停航，2027 年 5 月 1 日復航。建議先訂位。	Closed for winter 2026–27. It sails again from May 1, 2027. Booking is recommended.
+2026 年票價，20 英尺以下的車連乘客一起算；21 到 40 英尺 58 加元，不開車的大人 11.50 加元。離開愛德華王子島時才收。	2026 fares. The car fare covers up to 20 ft and everyone in it. For 21 to 40 ft it is 58 dollars, an adult on foot 11.50. You pay when you leave Prince Edward Island.
+跨美加邊界：要護照，美國和加拿大公民可用護照卡或加強版駕照；REAL ID 不能用。免簽國家的旅客進美國要先辦 ESTA。	This crosses the US–Canada border: bring a passport. US and Canadian citizens may use a passport card or enhanced licence. A REAL ID is not enough. Visitors under the visa waiver programme need an ESTA to enter the US.
+新斯科細亞省的補助只確定到 2027 年。	Funding from Nova Scotia is only certain for the 2027 season.
+2027 年 5 月 20 日到 10 月 13 日。	May 20 to October 13, 2027.
+2027 年票價，車長 20 英尺、高 7 英尺以下；高過 7 英尺 288 美元，20 到 30 英尺 314 美元起。	2027 fares for up to 20 ft long and 7 ft high. Over 7 ft high costs 288 dollars, and 20 to 30 ft from 314.
+在墨西哥境內。外國車輛開到墨西哥本土要有臨時進口許可，沒有查證細節，請先問。	Within Mexico. Foreign cars need a temporary import permit for mainland Mexico. We did not check the details, so ask first.
+航程 12 到 16 小時，各家說法不同。TMC 主要載貨，先問收不收一般旅客。Baja Ferries：馬薩特蘭週三、五、日 16:00 開，拉巴斯週二、四、六 19:00 開（媒體報導）。	12 to 16 hours, as sources differ. TMC mainly carries freight. Ask whether it takes private travellers. Baja Ferries leaves Mazatlán on Wednesday, Friday and Sunday at 16:00, and La Paz on Tuesday, Thursday and Saturday at 19:00 (press reports).
+每週來回各 3 班	3 a week each way
+2026 年媒體報導的票價；車長 6 公尺以下，露營車 11 公尺以下。	2026 fares from press reports: cars up to 6 m, motorhomes up to 11 m.
+每週來回各 3 班：拉巴斯週一、三、五 17:00，馬薩特蘭週二、四、六 17:00	3 a week each way: from La Paz on Monday, Wednesday and Friday at 17:00, from Mazatlán on Tuesday, Thursday and Saturday at 17:00
+2024 年 1 月起的價目表，含駕駛，不含港口費；車長 6 公尺以下，露營車 10 公尺以下。	Price list since January 2024, with the driver and without port fees: cars up to 6 m, motorhomes up to 10 m.
+過夜航程約 9 小時。	About 9 hours overnight.
+幾乎每天（週六除外）	almost daily, not on Saturdays
+2026 年媒體報導的票價，車長 6 公尺以下。	2026 fares from press reports, for cars up to 6 m.
+每週來回各 3 班：拉巴斯週一、三、五 21:00，托波洛萬波週二、四、日 23:00	3 a week each way: from La Paz on Monday, Wednesday and Friday at 21:00, from Topolobampo on Tuesday, Thursday and Sunday at 23:00
+阿根廷租來的車，要租車公司已向海關登記並獲准走這條線，才能出境。	A car hired in Argentina may leave only if the hire firm is registered with customs and authorised for this crossing.
+跨國：帶護照（當地公民可用身分證）；車子要登記證、駕照、南方共同市場的責任險，開別人的車還要公證授權書。	This crosses a border: bring a passport (local citizens may use their ID). The car needs its registration, your licence and Mercosur liability insurance, plus a notarised authorisation if you are not the owner.
+約 1 小時 10 到 15 分。Buquebus 的乘客在開船前 20 到 25 分鐘截止報到，車輛要更早，先問清楚。	About 1 h 10 to 1 h 15. With Buquebus, check-in for passengers closes 20 to 25 minutes before departure. Ask how early cars must be there.
+新班表 2026 年 12 月 1 日到 2027 年 5 月 31 日。	New timetable from December 1, 2026 to May 31, 2027.
+直達船停開過（2025 年船隻故障），有些票其實是船到科洛尼亞再轉巴士。訂票前確認當天真的有載車的直達船。	Direct sailings have been suspended at times, as in 2025 after a ship broke down. Some tickets are a boat to Colonia and then a bus. Before you book, make sure there is a direct sailing that takes cars that day.
+船在智利境內，但走陸路去火地島多半要穿過阿根廷，租來的車要有跨國許可。	The ferry stays in Chile, but the road to Tierra del Fuego usually crosses Argentina, and a hire car needs a cross-border permit for that.
+船上付現（智利、阿根廷披索、美元、歐元）或網路付款。	Pay on board (Chilean or Argentine pesos, US dollars, euros) or online.
+整天來回開：蓬塔德爾加達 08:00 到 23:00，藍灣 08:30 到 24:00	back and forth all day: from Punta Delgada 08:00 to 23:00, from Bahía Azul 08:30 to midnight
+航程約 1 小時 45 到 50 分；沒有查到票價，班表看官網。	About 1 h 45 to 1 h 50. No fares were found. See the company's site for the timetable.
+多半每天 1 班，週一可能停開	mostly 1 a day, possibly none on Mondays
+車子另外收費，帶行照和車牌資料。	Vehicles cost extra. Bring the registration and plate details.
+四天三夜。報到時間在開船前 48 小時確認。	4 days and 3 nights. The check-in time is confirmed 48 hours before sailing.
+每週來回各 1 班（週五從蒙特港開）	1 a week each way, on Fridays from Puerto Montt
+旅客船季 2026 年 10 月到 2027 年 3 月。	Passenger season from October 2026 to March 2027.
+車長照實填，上船前關掉瓦斯。	Enter the true length of the vehicle and turn LPG off before boarding.
+看租車公司。Bluebridge 列出可以上船的有 Avis、Budget、GO、Omega、Apex、Enterprise、Ezi、Snap、Sixt 等；Europcar、Hertz、Thrifty、Dollar 不行，要在對岸換車。	Depends on the hire firm. Bluebridge lists Avis, Budget, GO, Omega, Apex, Enterprise, Ezi, Snap, Sixt and others as allowed. Europcar, Hertz, Thrifty and Dollar are not: change cars on the other side.
+約 3.5 小時。	About 3.5 hours.
+2029 年新船到以前，由 Kaitaki 和 Kaiarahi 兩艘船開。	Kaitaki and Kaiarahi run the route until new ships arrive in 2029.
+官網寫的一般起價。	Typical starting fares on the company's site.
+固定在車上的瓦斯瓶要關閉；拖車和露營車可以多帶一瓶 25 公斤以下、直立而且沒過期的。	Gas bottles fixed to the vehicle travel turned off. Caravans and motorhomes may carry one extra bottle up to 25 kg, upright and in test date.
+航程 9 到 11 小時。開船前 2.5 小時開始報到，45 分鐘前截止。進塔斯馬尼亞有生物檢疫，水果蔬菜不要帶。	9 to 11 hours. Check-in opens 2.5 hours before departure and closes 45 minutes before. Tasmania has biosecurity checks. Do not bring fruit or vegetables.
+多數日子每晚從兩邊各開 1 班	most nights from both ports
+2025 年起從吉朗開，不再從墨爾本。	It sails from Geelong, no longer from Melbourne.
+這是 6 公尺以下高頂露營車的淡季起價，旺季 269 到 452 澳元；一般車看長度和高度。	The low-season starting fare for a high campervan up to 6 m, or 269 to 452 dollars in high season. Cars pay by length and height.
+車長超過 5.9 公尺，或連拖車超過 9.9 公尺，要打電話訂。	Over 5.9 m long, or 9.9 m with a trailer, book by phone.
+車位不夠時，船公司建議到島上再租車；要把租來的車開過去，先問租車公司。	If deck space is short, the company suggests hiring a car on the island. Ask your hire firm before taking one across.
+新船約 35 分鐘，舊資料寫 45 分鐘。	The new ships take about 35 minutes. Older pages say 45.
+每天都開，聖誕節除外；2026 年 10 月和 12 月換了兩艘新船。	Daily except Christmas Day. Two new ships started in October and December 2026.
+車長 5 公尺以下；這份票價的有效期到 2026 年 3 月 31 日，請到官網確認。	For cars up to 5 m. These fares were valid until March 31, 2026, so check the site.
+租來的車在訂位時要註明，並先看租車合約准不准。	Say in the booking that it is a hire car, and check that the rental contract allows it.
+Vaeara'i 約 50 分鐘；Aremiti 約 30 到 45 分鐘。車位先訂。	Vaeara'i takes about 50 minutes, and Aremiti 30 to 45. Book the space for your car ahead.
+週一到週四每天 9 班，週末 6 班	9 a day Monday to Thursday, 6 at weekends
+2026 年 7 月 19 日起的旅客票價；車長 4.70 公尺以下，大小不同 3,940 到 7,740 太平洋法郎。	Fares for visitors since July 19, 2026. The car fare is for under 4.70 m. It runs from 3,940 to 7,740 francs by size.
+平日每天 5 班，週末 3 到 4 班	5 a day on weekdays, 3 or 4 at weekends
+車子按長度 4,000 到 7,020 太平洋法郎。	Cars cost 4,000 to 7,020 francs by length.
+島上全是沙路，只有四輪驅動車能開。	The island has only sand tracks: four-wheel drive is required.
+要先辦車輛通行證並訂位。原本的 SeaLink 船班改名為 Island Connections。島上有些路段會封閉，先查官網。	You need a vehicle permit and a booking. The former SeaLink ferries now run as Island Connections. Some tracks on the island are closed at times. Check first.
+從 River Heads 每天 3 班（09:00、13:00、15:45），回程 4 班	3 a day from River Heads (09:00, 13:00, 15:45), 4 back
+車長 5.3 公尺以下的單程價，每多一位乘客加 7 澳元；2027 年 4 月 1 日起調整。	One way for up to 5.3 m, plus 7 dollars for each extra passenger. Fares change on April 1, 2027.
+兩邊都是沙灘上船，只有四輪驅動車能開。	You board from the beach on both sides: four-wheel drive only.
+最後一班從 Inskip 16:45、從島上 17:00。	Last barge from Inskip at 16:45, from the island at 17:00.
+約 06:00 到 17:00 隨到隨開	back and forth from about 06:00 to 17:00
+按車計算；官網有的頁面寫 105 澳元。	Per vehicle. Other pages of the site say 105 dollars.
+票價按總長計算（含拖車和突出的東西），寬過 2.5 公尺每 25 公分加 15%。帶車檢證（日本的車輛登記文件）。	Fares go by total length, with trailer or load. Over 2.5 m wide costs 15% more for every 25 cm. Bring the vehicle inspection certificate.
+車輛要在開船前 40 分鐘辦好買票手續，不然訂位可能被取消。	Finish buying your vehicle ticket 40 minutes before departure or the booking may be cancelled.
+每天來回各 2 到 3 班，夏天較多	2 to 3 a day each way, more in summer
+2027 年：1 月 1 日到 4 月 27 日每天 2 班，4 月 28 日到 10 月每天 3 班，11 月起 2 班。	In 2027: 2 a day from January 1 to April 27, 3 a day from April 28 to October, 2 a day from November.
+車票含駕駛的 2 等艙；車長 5 公尺以下，露營車 7 公尺以下。2027 年 3 月 31 日前適用。	The vehicle fare includes the driver in 2nd class: cars under 5 m, motorhomes under 7 m. Valid until March 31, 2027.
+寬過 2.5 公尺要加價。	Over 2.5 m wide costs extra.
+噴射水翼船不載車。	The jetfoil takes no cars.
+平常每天來回各 5 班，有船進塢保養時減少	usually 5 a day each way, fewer while a ship is in refit
+2027 年班表已經公布。	The timetable for 2027 is out.
+車票含駕駛；車長 4 到 5 公尺，露營車 6 到 7 公尺。2026 年 12 月 31 日前適用，燃油費每季調整。	The vehicle fare includes the driver: cars from 4 to under 5 m, motorhomes from 6 to under 7 m. Valid until December 31, 2026. The fuel charge changes every quarter.
+冬天要走這條線，先看官網的船期；2026 年是 3 月 20 日到 11 月 23 日（來自旅遊網站，不是公司公告）。	Check the season with the company before you plan a winter crossing. In 2026 it ran from March 20 to November 23, according to a travel site.
+車票含駕駛；車長 4 到 5 公尺，露營車 6 到 7 公尺。2026 年 12 月 31 日前適用。	The vehicle fare includes the driver: cars from 4 to under 5 m, motorhomes from 6 to under 7 m. Valid until December 31, 2026.
+車位一定要先訂。寬過 2.5 公尺要加價。	Vehicle space must be booked. Over 2.5 m wide costs extra.
+每天從七類或境港開，途中可能先停島前三島，先查當天的班表。	Ships leave from Shichirui or Sakaiminato depending on the day and may call at the Dozen islands first. Check the timetable for your date.
+本土到隱岐的票價，車票含駕駛；車長 5 公尺以下，露營車 7 公尺以下。車票是 2026 年 11 月 1 日起的新價。	From the mainland to Oki, with the driver included: cars under 5 m, motorhomes under 7 m. Vehicle fares since November 1, 2026.
+按車長計價，超過 6 公尺用另一張價目表。	Vehicles pay by length. Over 6 m there is a separate table.
+可以直接到碼頭上船；車位只能在網路上訂，開船前 4 小時截止。平日高松 15:10 和土庄 19:30 是危險品專船，不載一般乘客。高速船不載車。	You can simply turn up. Car space can only be booked online, up to 4 hours ahead. On weekdays the 15:10 from Takamatsu and the 19:30 from Tonosho carry dangerous goods and take no ordinary passengers. The high-speed boat takes no cars.
+每天來回各 15 班	15 a day each way
+車票含駕駛；車長 5 公尺以下，露營車 7 公尺以下。	The vehicle fare includes the driver: cars under 5 m, motorhomes under 7 m.
+2026 年 10 月停開過一段時間，10 月 21 日公告恢復。	Interrupted in October 2026. The company announced its return on October 21.
+每天來回各 8 班	8 a day each way
+車票含駕駛；車長 4 到 5 公尺，露營車 7 公尺以下。燃油費另計，2027 年 1 到 3 月 590 日圓。	The vehicle fare includes the driver: cars from 4 to under 5 m, motorhomes under 7 m. Fuel is extra, 590 yen from January to March 2027.
+載危險品的車不能上船，帶瓦斯瓶先問船公司。	Vehicles with dangerous goods are not accepted. Ask first if you carry gas bottles.
+有訂位的車先上船，2 個月前開放訂位。	Booked vehicles board first. Booking opens 2 months ahead.
+每天來回各 7 班	7 a day each way
+車票含駕駛；車長 5 公尺以下，露營車 7 公尺以下。去程網路訂位減 5%。	The vehicle fare includes the driver: cars under 5 m, motorhomes under 7 m. Booking online takes 5% off the outward trip.
+帶車檢證到櫃檯辦理。	Bring the vehicle inspection certificate to the counter.
+開船前 30 分鐘報到，黃金週、盂蘭盆節和新年要提早 1 小時。2026 年 12 月公告車輛要加收燃油費。噴射水翼船不載車。	Check in 30 minutes before departure, or 1 hour at Golden Week, Obon and New Year. A fuel surcharge for vehicles was announced in December 2026. The jetfoil takes no cars.
+車長 4 到 5 公尺，露營車 6 到 7 公尺；沒有查到旅客票價。	Cars from 4 to under 5 m, motorhomes from 6 to under 7 m. No passenger fare was found.
+車高上限 4.1 公尺，寬過 2.5 公尺每 25 公分加 15%。車位一定要先訂。	Up to 4.1 m high. Over 2.5 m wide costs 15% more for every 25 cm. Vehicle space must be booked.
+博多 23:45 開，08:15 到福江；回程 10:10 開，17:50 到。車輛在博多 21:00 到 21:30 上船，在島上最晚提早 30 分鐘。一個月前開放車位訂位。2027 年的停航日和進塢日看官網。	Leaves Hakata at 23:45 and reaches Fukue at 08:15. The way back runs from 10:10 to 17:50. Cars board at Hakata from 21:00 to 21:30, and on the islands at least 30 minutes ahead. Vehicle booking opens one month ahead. See the company's site for days without sailings in 2027.
+每天來回各 1 班，去程過夜；有停航日	1 a day each way, overnight on the way out, some days without sailings
+車票含駕駛；車長 4 到 5 公尺，露營車 6 到 7 公尺。2026 年 9 月 30 日起的價格。	The vehicle fare includes the driver: cars from 4 to under 5 m, motorhomes from 6 to under 7 m. Fares since September 30, 2026.
+有訂位的車提早 50 分鐘報到。2027 年 2 月 1 日起換新票價。噴射水翼船不載車。	Booked vehicles check in 50 minutes ahead. New fares from February 1, 2027. The jetfoil takes no cars.
+汽車渡輪每天來回約 2 班，經過壹岐；班次看時期	car ferry about 2 a day each way by way of Iki, varying by season
+車票含駕駛；車長 4 到 5 公尺，露營車 6 到 7 公尺。2027 年 1 月 31 日前適用。	The vehicle fare includes the driver: cars from 4 to under 5 m, motorhomes from 6 to under 7 m. Valid until January 31, 2027.
+車位要打電話訂，同車的人當天買票。天氣不好會停開，出發前看官網。	Book the vehicle by phone. Passengers in the car buy tickets on the day. Bad weather can stop it. Check the site before you go.
+車票含駕駛，燃油費另計；車長 4 到 5 公尺，露營車 6 到 7 公尺，旺季較貴。這是 2025 年 8 月的價目表，之後已經改版。	The vehicle fare includes the driver, with fuel extra: cars from 4 to under 5 m, motorhomes from 6 to under 7 m, dearer in peak season. From the price list of August 2025, which has since been replaced.
+帶車檢證正本。	Bring the original vehicle inspection certificate.
+鹿兒島 08:30 開，12:30 到宮之浦；回程 13:30 開，17:40 到。車位要打電話訂，2 個月前開放，提早 1 小時報到。	Leaves Kagoshima at 08:30 and reaches Miyanoura at 12:30. The way back runs from 13:30 to 17:40. Book vehicles by phone from 2 months ahead, and check in 1 hour early.
+每天來回各 1 班	1 a day each way
+去程票價，車票含駕駛；車長 5 公尺以下，露營車 7 公尺以下。回程較便宜：21,500 和 49,500 日圓。	Outward fares with the driver included: cars under 5 m, motorhomes under 7 m. The way back costs less: 21,500 and 49,500 yen.
+車位要先訂；電話 1 個月前、網路 55 天前開放。高速船 Queen Zamami 不載車。夏天和連假常客滿。	Vehicles must be booked: by phone from 1 month ahead, online from 55 days. The high-speed Queen Zamami takes no cars. Summer and holiday sailings can be full.
+車票含駕駛；車長 4 到 5 公尺，露營車 6 到 7 公尺。另收入島稅 100 日圓。	The vehicle fare includes the driver: cars from 4 to under 5 m, motorhomes from 6 to under 7 m. An island tax of 100 yen is extra.
+6 公尺以上用貨車的價目表。訂位時告知車長和車高。	From 6 m the freight price list applies. Give the length and height when you book.
+車輛一律要先訂位，帶車檢證。船會依序停名瀨、德之島、沖永良部島、與論島、本部。	All vehicles must be booked. Bring the vehicle inspection certificate. The ship calls at Naze, Tokunoshima, Okinoerabu, Yoron and Motobu.
+兩家公司輪流開，合起來每天來回約 1 班	the two companies share the route: together about 1 a day each way
+2026 年 9 月 2 日起的價格，車票含駕駛；車長 4 到 5 公尺。沒有查到旅客票價。	Fares since September 2, 2026, with the driver included, for cars from 4 to under 5 m. No passenger fare was found.
+2026 年 9 月 2 日起的價格，車票含駕駛；車長 4 到 5 公尺，燃油費另計。	Fares since September 2, 2026, with the driver included, for cars from 4 to under 5 m. Fuel is extra.
+6 公尺以下是一般車票價，更長的看另一張價目表。	Under 6 m pays the car fare. Longer vehicles have their own price list.
+6 公尺以上的票價 2027 年 4 月 1 日起調漲。	Fares for 6 m and over go up on April 1, 2027.
+每天來回各約 8 班	about 8 a day each way
+A 期間（最便宜）的票價，車票含駕駛；車長 6 公尺以下，露營車 6 到 7 公尺。2027 年 3 月 31 日前適用。青函渡輪也開同一條線。	Fares of period A, the cheapest, with the driver included: cars under 6 m, motorhomes from 6 to under 7 m. Valid until March 31, 2027. Seikan Ferry sails the same route.
+6 公尺以上的票價 2027 年 4 月 1 日起調漲。新年和船隻檢查期間另有班表。	Fares for 6 m and over go up on April 1, 2027. Special timetables apply at New Year and during ship surveys.
+每天來回各 2 到 3 班	2 to 3 a day each way
+A 期間（最便宜）的票價，車票含駕駛；車長 6 公尺以下，露營車 6 到 7 公尺。2027 年 3 月 31 日前適用。	Fares of period A, the cheapest, with the driver included: cars under 6 m, motorhomes from 6 to under 7 m. Valid until March 31, 2027.
+6 公尺以上按貨車和巴士計價，寬過 2.5 公尺每 25 公分加 10%。	From 6 m the truck and bus fares apply. Over 2.5 m wide costs 10% more for every 25 cm.
+2027 年 1 月 1 日起換新票價。	New fares from January 1, 2027.
+車票含駕駛，車長 4 到 5 公尺，2026 年 12 月 31 日前適用；露營車是 7 公尺以下的貨車價，2027 年 1 到 3 月。	With the driver included: cars from 4 to under 5 m, valid until December 31, 2026. The motorhome figure is the freight fare under 7 m, January to March 2027.
+超過 6 公尺算貨車；車牌分類號碼開頭是 1、4、6、8 的也可能算。	Over 6 m counts as freight. Number plates of class 1, 4, 6 or 8 may too.
+大洗 19:45 開，隔天 13:30 到；深夜班 01:45 開，19:45 到，要 18 小時。下船可能要排約 1 小時。	Leaves Oarai at 19:45 and arrives at 13:30 the next day. The late boat runs from 01:45 to 19:45, 18 hours. Getting off can take about an hour.
+每天來回各 2 班，傍晚和深夜	2 a day each way, in the evening and late at night
+傍晚班最便宜日期的票價，車票含駕駛。2026 年 10 月到 2027 年 3 月適用。	Evening sailing on the cheapest dates, with the driver included. Valid from October 2026 to March 2027.
+年底到 3 月左右班次不固定，先看月曆。開車的人用車票就能睡 2 等艙或 C 臥鋪。	Sailings are irregular from year end to about March. Check the calendar. The driver may use a 2nd class or C berth on the car fare.
+最便宜的 A 期間，車長 6 公尺以下。來自公司中文頁，標的是 2025 年的日期；2027 年 1 月 7 日起調整。	Cheapest period, cars under 6 m. From the company's Chinese page, which shows dates of 2025. Fares change on January 7, 2027.
+每兩天一班，經過仙台	every other day, by way of Sendai
+每兩天一班	every other day
+露營車 6 公尺以下才算一般車。6 公尺以上每多 1 公尺加價，其他車種先詢問。	Motorhomes count as cars only under 6 m. From 6 m each extra metre costs more. Ask about other vehicles.
+班次可能變動，看每月的船期表。	Sailings can change. See the monthly calendar.
+週一到週六（往小樽），看月曆	Monday to Saturday to Otaru, see the calendar
+A 期間（2026 年 12 月到 2027 年 3 月）的票價，車票含駕駛，車長 4 到 5 公尺。	Fares of period A, December 2026 to March 2027, with the driver included, for cars from 4 to under 5 m.
+原則上每天	daily as a rule
+車高上限 3.8 公尺，寬過 2.5 公尺加價。	Up to 3.8 m high. Over 2.5 m wide costs extra.
+2027 年 1 月 13 到 21 日、1 月 26 日到 2 月 4 日船隻檢查，班次減少。	Fewer sailings on January 13–21 and January 26 to February 4, 2027, while a ship is inspected.
+每天來回各約 16 班	about 16 a day each way
+車票含駕駛和燃油費；車長 5 公尺以下，露營車 7 公尺以下。	The vehicle fare includes the driver and fuel: cars under 5 m, motorhomes under 7 m.
+每天來回各約 14 班以上	about 14 or more a day each way
+因為船員不足，目前用減班的冬季班表。	A reduced winter timetable applies because of a crew shortage.
+車票含駕駛；車長 4 到 5 公尺，露營車 6 到 7 公尺。2026 年 12 月 31 日前適用，2027 年 1 到 3 月略便宜。	The vehicle fare includes the driver: cars from 4 to under 5 m, motorhomes from 6 to under 7 m. Valid until December 31, 2026, and slightly less from January to March 2027.
+6 公尺以上每多 1 公尺加價。	From 6 m each extra metre costs more.
+新年期間時刻不同，週五、週六較晚開船。	Times differ at New Year, and ships leave later on Fridays and Saturdays.
+最便宜日期的票價，含私人床位，車票含駕駛；車長 4 公尺以下，5 到 6 公尺多 2,500 日圓。	Fares on the cheapest dates with a private bed, driver included in the vehicle fare: cars under 4 m. From 5 to under 6 m costs 2,500 yen more.
+寬過 2.5 公尺加價，長度含突出的東西。	Over 2.5 m wide costs extra. The length includes anything that sticks out.
+開車的人提早 30 分鐘到。夜班 01:00 開，05:15 到；白天經過小豆島，約 4 小時 45 分。	Drivers should arrive 30 minutes ahead. The night boat runs from 01:00 to 05:15. By day it goes by way of Shodoshima and takes about 4 h 45.
+每天來回各約 4 班，部分經過小豆島	about 4 a day each way, some by way of Shodoshima
+車長 4 到 5 公尺，露營車 6 到 7 公尺；燃油費另計（2027 年 1 到 3 月每車 1,900 日圓），週末和深夜加價。	Cars from 4 to under 5 m, motorhomes from 6 to under 7 m. Fuel is extra (1,900 yen per car from January to March 2027), as are weekends and nights.
+宮崎 19:10 開，07:30 到神戶；神戶 19:10（週日 18:00）開，08:40 到宮崎。停航日看官網的船期表。價目表只到 6 公尺以下，更長的車先問。	Leaves Miyazaki at 19:10 and reaches Kobe at 07:30. Leaves Kobe at 19:10, or 18:00 on Sundays, and reaches Miyazaki at 08:40. Days without sailings are in the company's schedule. The price list stops at under 6 m. Ask about anything longer.
+每天來回各 1 班，過夜；有停航日	1 a day each way, overnight, some days without sailings
+電話訂位價，2027 年 1 月 10 日前適用；車票含駕駛，車長 5 公尺以下。網路訂位較便宜。	Fares for booking by phone, valid until January 10, 2027, with the driver included, for cars under 5 m. Booking online costs less.
+有停航日，船期約兩個月前確定。價目表只到 6 公尺以下，更長的車先問。	There are days without sailings. The schedule is fixed about two months ahead. The price list stops at under 6 m. Ask about anything longer.
+2 等艙，車票含駕駛，車長 4 到 5 公尺，含燃油費。2027 年 3 月前適用。	2nd class, with the driver and fuel included in the car fare, for 4 to under 5 m. Valid until March 2027.
+帶身分證件；露營車先打電話問。	Bring ID. Phone first with a motorhome.
+Queen Mary（14:00 開）要 4 小時 50 分。車輛白天提早 1 小時、夜班 1 小時 30 分截止（旅遊網站）。有固定停航日。新船 Queen Mary 2026 年 4 月 30 日開始載客。珍島經楸子島到濟州的雙體船開到 2026 年 12 月 31 日為止。	Queen Mary, which leaves at 14:00, takes 4 h 50. Cars must be there 1 hour ahead by day and 1 h 30 at night (travel site). There are scheduled days without sailings. The new ship Queen Mary started on April 30, 2026. The catamaran from Jindo by way of Chuja to Jeju ends on December 31, 2026.
+每天從木浦開 3 班（01:00、08:30、14:00）	3 a day from Mokpo (01:00, 08:30, 14:00)
+來自濟州的旅遊網站，不是船公司。平日單程最低價，車票是中型轎車，小車 108,740 韓元；開車的人也要買票，燃油費和碼頭費另計。	From a Jeju travel site, not the company. Lowest one-way fares on weekdays. The car fare is for a mid-size saloon, a small car costs 108,740 won. The driver needs a ticket too. Fuel and terminal fees are extra.
+露營車和貨車先打電話問。	Phone first with a motorhome or truck.
+Silver Cloud 從莞島 02:30 和 15:00 開。Gold Stella 2025 年起也改從莞島開，原本從麗水。	Silver Cloud leaves Wando at 02:30 and 15:00. Gold Stella also sails from Wando since 2025. It used to leave from Yeosu.
+來自濟州的旅遊網站，不是船公司。平日單程最低價，車票是中型轎車，小車 90,280 韓元；開車的人也要買票，燃油費和碼頭費另計。	From a Jeju travel site, not the company. Lowest one-way fares on weekdays. The car fare is for a mid-size saloon, a small car costs 90,280 won. The driver needs a ticket too. Fuel and terminal fees are extra.
+2025 年 1 月起停航，船改從莞島開。	Stopped since January 2025. The ship now sails from Wando.
+電動車的電量要在 50% 以下（旅遊網站）。	Electric cars must be charged to 50% at most (travel site).
+三千浦 23:30 開，06:00 到濟州。車輛要提早 1 小時上船。	Leaves Samcheonpo at 23:30 and reaches Jeju at 06:00. Cars must be loaded 1 hour ahead.
+每天 1 班過夜，週六停開	1 overnight sailing a day, none on Saturdays
+來自濟州的旅遊網站，不是船公司。平日單程最低價，車票是中型轎車，小車 130,000 韓元；開車的人也要買票，燃油費、碼頭費和假日加價另計。	From a Jeju travel site, not the company. Lowest one-way fares on weekdays. The car fare is for a mid-size saloon, a small car costs 130,000 won. The driver needs a ticket too. Fuel, terminal and holiday charges are extra.
+2022 年 12 月起停航，還沒有新的公司接手。	Stopped since December 2022. No other company has taken over.
+車高上限約 4.5 公尺，底盤太低的車不收；帶車輛登記證。	Up to about 4.5 m high. Cars with a low body are refused. Bring the registration certificate.
+2026 到 2027 年冬天船況很差：只載人的快船 Eldorado Express 停到 2027 年 2 月 4 日，汽車渡輪也被暴風損壞。出發前一定要確認。	Winter 2026–27 is difficult: the fast boat Eldorado Express, which takes no cars, is off until February 4, 2027, and a storm damaged the car ferry. Check before you go.
+去程過夜（浦項 23:00 開），回程白天（鬱陵 12:00 開）	overnight on the way out (from Pohang at 23:00), by day on the way back (from Ulleung at 12:00)
+船在 2026 年 12 月 14 日受損停航，新聞說 12 月 30 日恢復；這段時間由只載人的小船代駛，浪大就停。出發前先確認。	Out of service since it was damaged on December 14, 2026. News reports expect it back on December 30. Until then a small boat without cars replaces it and stops in high seas. Check before you go.
+車票是中型轎車，輕型車 129,400 韓元；露營車指長 5.6 公尺、寬 2.1 公尺以上的。沒有查到旅客票價。	The car fare is for a mid-size saloon. A very small car costs 129,400 won. The motorhome fare is for over 5.6 m by 2.1 m. No passenger fare was found.
+2025 年 8 月左右起停航，公司因虧損停開。	Stopped since about August 2025, when the company gave up because of losses.
+車票按重量計算；至少一週前訂位。不收電動車；車裡只能留車輛用品。	Vehicle fares go by weight. Book at least a week ahead. Electric cars are not accepted. Leave nothing but car accessories inside.
+帶護照、日本和國際駕照、車檢證（回程後還要有 1 個月效期）、運輸支局開的英文登記證明，以及臨時進口文件或通關證冊；還要買韓國的強制險。	Bring your passport, Japanese and international licences, a vehicle inspection certificate valid for a month after you return, an English registration certificate from the transport office, and temporary import papers or a carnet. Korean compulsory insurance is needed too.
+在博多，當天 09:30 前把車開到碼頭。	At Hakata, bring the car by 09:30 on the day.
+2026 年 10 月 1 日起的 2 等艙票價；車重 1,501 到 2,500 公斤，露營車 2,501 到 3,500 公斤。報關、保險和港口費另計。	2nd class fares since October 1, 2026. Cars from 1,501 to 2,500 kg, motorhomes from 2,501 to 3,500 kg. Customs, insurance and port charges are extra.
+超過 5 公尺每公尺加 7,000 日圓；露營車和三輪車照一般車計價。	Over 5 m each metre costs 7,000 yen more. Motorhomes and trikes pay the car fare.
+護照和車輛的臨時進口文件，細節看公司的自駕說明。	Passport and temporary import papers for the car. See the company's pages on bringing a car.
+下關 19:45 開，08:00 到釜山；釜山 21:00 開，07:45 到下關。車輛報到：下關 15:00 到 15:30，釜山 15:30 到 16:00。這支電話是下關的車輛代理。	Leaves Shimonoseki at 19:45 and reaches Busan at 08:00. Leaves Busan at 21:00 and reaches Shimonoseki at 07:45. Vehicles check in from 15:00 to 15:30 at Shimonoseki and from 15:30 to 16:00 at Busan. The phone number is the vehicle agent at Shimonoseki.
+每天來回各 1 班，過夜；有進塢停航的日子	1 a day each way, overnight, some days off for maintenance
+2 等艙；車長 5 公尺以下，露營車 6 到 7 公尺。報關、保險和保證費另計。	2nd class. Cars under 5 m, motorhomes from 6 to under 7 m. Customs, insurance and guarantee fees are extra.
+護照，以及車輛的臨時進口手續。	Passport, and temporary import papers for the car.
+公司宣傳可以把自己的車開到韓國，但查不到車票價格。訂票代理寫大阪週一、三、五 17:00 開，隔天 10:00 到（2024 年的資料）。	The company advertises taking your own car to Korea, but no vehicle fares were found. A booking agent lists departures from Osaka on Monday, Wednesday and Friday at 17:00, arriving at 10:00 (information from 2024).
+每週來回各約 3 班	about 3 a week each way
+帶護照。	Bring your passport.
+PanStar Tsushima Link 08:40 開，10:10 到。還有其他公司的快船。這裡列的是載人的船，車子留在原地。	PanStar Tsushima Link runs from 08:40 to 10:10. Other companies run fast boats too. These boats are for passengers. Leave the car behind.
+幾乎每天	daily or nearly daily
+釜山 08:40 開，11:40 到嚴原，每週兩天。	Leaves Busan at 08:40 and reaches Izuhara at 11:40, two days a week.
+週一和週三	Mondays and Wednesdays
+車輛要先在網路上訂（琼州海峡轮渡管家），港口不賣車票；電動車和油車分開配額，連假會排好幾個小時。颱風、大霧和強風會停航。這是給中國大陸牌照的車；外國旅客要有中國駕照或臨時駕駛許可才能開車。新海港提早 40 到 120 分鐘進港，秀英港 60 到 120 分鐘。	Book the car online first (the app "琼州海峡轮渡管家"). No car tickets are sold at the port. Electric and petrol cars have separate quotas, and holidays bring queues of hours. Typhoons, fog and gales stop the ships. This is for cars registered in mainland China. Foreign visitors need a Chinese or temporary Chinese licence to drive. Enter the port 40 to 120 minutes ahead at Xinhai, 60 to 120 at Xiuying.
+24 小時都有很多班	many sailings around the clock
+來自新聞網站的票價表，不是船公司；車票含駕駛，出島 413.5、進島 415.5 人民幣。以訂票程式為準。	From a news site, not the company. The car fare includes the driver: 413.5 yuan leaving Hainan, 415.5 entering. Check the booking app.
+強風、大霧和颱風會停航。車輛要安檢，帶身分證件和行駛證，至少提早 90 分鐘到。	Gales, fog and typhoons stop the ships. Cars pass a security check. Bring ID and the vehicle licence, and arrive at least 90 minutes early.
+每天好幾班，也有過夜的	several a day, some overnight
+來自訂票和旅遊網站，不是船公司；座位約 210 到 220 元，車約 600 到 700 元。	From booking and travel sites, not the company: seats cost about 210 to 220 yuan, cars about 600 to 700.
+每天好幾班	several a day
+來自旅遊網站的最低價，沒有查到車票價格。	The lowest price on a travel site. No car fare was found.
+只載人，兩岸的車都不能過海。台灣和大陸居民各用自己的往來通行證；外國人要有護照和對方的入境許可，出發前先確認簽證。	Passengers only. Cars from neither side may cross. Residents of Taiwan and the mainland need their cross-strait permits. Foreigners need a passport and the right to enter the other side, so check visas first.
+從金門往廈門常客滿，早點訂。	Boats from Kinmen to Xiamen are often full. Book early.
+每天約 12 班	about 12 a day
+每天約 2 班	about 2 a day
+每天都有班次，春天濃霧常停航	daily, though spring fog often stops the boats
+客運還沒有恢復，2025 年 8 月只恢復了貨運。	Passenger sailings have not come back. Only freight restarted, in August 2025.
+這是只載人的快船。其中一艘「滿天星」曾擱淺停駛維修。	This is a fast boat for passengers only. One of the boats, Man Tian Xing, ran aground and was out for repairs.
+10 月到隔年 3 月大多停開或減班。	Most boats stop or sail less from October to March.
+不收瓦斯瓶和其他易燃物；沒有行照的車不收；高或寬超過 4 公尺、重過 20 噸的可能被拒。	Gas bottles and other flammables are refused, as are vehicles without a registration document. Over 4 m high or wide, or over 20 tonnes, may be refused.
+澎湖輪 2023 年起接替台華輪，是唯一直達的載車航線；車子按貨運計價，沒有查到小客車的價格。先查船期表和每年的進塢日。	The Penghu ship replaced the Tai Hua in 2023 and is the only direct crossing for cars. Vehicles are charged as freight. No price for a car was found. Check the calendar and the yearly dry dock.
+只在夏天和試辦時開，不載車；另一家的快船 6 到 8 月每週二、五開，約 2.5 小時。	It sails only in summer and on trial runs and takes no cars. Another company's fast boat runs on Tuesdays and Fridays from June to August, about 2.5 hours.
+只有試辦和夏天的班次	trial and summer sailings only
+2026 年 6 月底到 9 月初，加上 10 月的試辦航班。	In 2026 from late June to early September, plus trial sailings in October.
+只載人，車子停在碼頭。冬天班次很少，前一天先確認。	Passengers only. Leave the car at the harbour. Few sailings in winter. Check the day before.
+看天氣開船，冬天東北季風常停航，蘭嶼尤其多。	Depends on the weather. The winter monsoon often stops boats, above all to Lanyu.
+只載人，車子停在東港，島上騎機車或電動車。港口淤積和長浪會讓船停開。	Passengers only. Leave the car in Donggang and use a scooter on the island. Silting and swell can stop the boats.
+每天很多班	many a day
+新臺馬輪可載 642 人和 45 輛車。開船前 7 天開放網路訂位；沒有查到票價和車輛規定。冬天強風會停航。	The New Taima takes 642 passengers and 45 cars. Online booking opens 7 days ahead. No fares or vehicle rules were found. Winter gales cancel sailings.
+每天約 1 班過夜，單雙日輪流先停南竿或東引	about 1 overnight sailing a day, calling first at Nangan or Dongyin on alternate days
+每年進塢保養一次，2026 年是 1 月 6 日到 2 月 5 日；2027 年的日期還沒查到。	It goes into dry dock once a year, in 2026 from January 6 to February 5. No dates for 2027 were found.
+沒有查到車高和瓦斯的規定。	No rules on height or gas were found.
+兩邊同時間開船。票價表是圖片，到官網看。	Boats leave both sides at the same hours. See the company's site for fares.
+約每小時一班，05:00（蘇梅島 04:00）到 19:00，客滿會加開	about hourly from 05:00 (04:00 from Samui) to 19:00, with extra boats when full
+2026 年 10 月 23 日起的班表。	Timetable since October 23, 2026.
+超跑、改裝車、底盤低於 5 英寸、高過 3.8 公尺、有瓦斯設備的車、電動車，出事公司都不賠償；其他車損最多賠 3,000 泰銖。	The company accepts no liability for supercars, modified cars, ground clearance under 5 inches, anything over 3.8 m high, vehicles with a gas system, or electric cars. Other damage is paid up to 3,000 baht.
+人和車一起上船。2026 年因為油價，往蘭卡威的班次有減少；從瓜拉吉打也有汽車渡輪，減為每天 4 班，沒有查到航程時間。	You travel with your car. Services to Langkawi were cut in 2026 because of fuel prices. Car ferries also run from Kuala Kedah, down to 4 trips a day. No crossing time was found.
+每家公司每天 1 到 2 班，看潮汐	one or two a day per company, depending on the tide
+旅遊網站寫的小車單程價，來回 250 令吉起。	One way for a small car according to a travel site. 250 ringgit and up return.
+疫情以後停航，沒有復航。	Stopped since the pandemic and has not come back.
+開齋節和年底連假會排很久。到碼頭前先在 ferizy.com 買票。峇里島在寧靜日（Nyepi）會關閉港口。	Expect long queues at Lebaran and the year-end holidays. Buy your ticket on ferizy.com before you arrive. Bali closes its ports for Nyepi, the day of silence.
+24 小時都有船	around the clock
+2025 年 6 月優惠期間的報導，不是現在的價格；車長 5 公尺以下。	From a news report of a discount period in June 2025, not the current price, for vehicles up to 5 m.
+沒有查到車票價格。龍目海峽天氣不好會停航。	No car fare was found. Bad weather in the Lombok Strait can stop the ships.
+只載人，車子留在碼頭。鹿商海運的 Hibiscus 貨輪據旅遊網站說會載車，公司網站打不開，沒有查證。	Passengers only. Leave the car at the harbour. Travel sites say the freight ship Hibiscus carries cars, but the company's site could not be opened to check.
+每天約 4 班	about 4 a day
+班次依 2025 年 3 月的縣府資料，季節會變。	Sailings according to the prefecture in March 2025. They vary by season.
+只載人的快船。2026 年 12 月起冬季停航，通常春天恢復。	A fast boat for passengers only. Suspended for the winter since December 2026. It normally returns in spring.
+來自旅遊網站，不是船公司。	From a travel site, not the company.

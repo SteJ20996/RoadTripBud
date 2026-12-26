@@ -1905,15 +1905,70 @@ test('browser', opts, async s => {
         assert.match(text, /渡輪/);
         assert.equal(/也能飛/.test(text), flies, `${origin} to ${to}`);
       }
-      // where nobody flies, the boat, with or without the car
-      for (const [origin, to, words] of [['aomori', 'hakodate', /渡輪[\s\S]*津輕海峽[\s\S]*先問租車公司/], ['xiamen', 'kinmen', /渡輪[\s\S]*小三通[\s\S]*只載人/]]) {
-        const q = await open(t, { state: { origin, selected: [origin, to], states: [] } }), leg = q.locator('#dayList .leg.sea').first();
-        assert.match(await leg.innerText(), words);
-        await leg.locator('[data-hop]').click();
-        assert.match(await q.locator('#card').innerText(), /車子\s*(可以開上船|不能上船)/);
-      }
       const road = await open(t, { state: { origin: 'kaohsiung', selected: ['kaohsiung', 'liuqiu'], states: [] } });
       assert.equal(await road.locator('#dayList .leg.sea').count(), 0, 'Donggang is on the main island');
+    }),
+    s.test('ferries: the drive to the quay, the ship, its card, the whole list and the text', async t => {
+      const p = await open(t, { state: { origin: 'valletta', end: 'athens', selected: ['valletta', 'athens'], states: [] } }), legs = p.locator('#dayList .leg.way');
+      const all = (await legs.allInnerTexts()).join('\n');
+      assert.match(all, /瓦勒他 → 波札洛[\s\S]*Virtu Ferries[\s\S]*2 人和一輛車單程約 €[\s\S]*開到布林迪西碼頭[\s\S]*布林迪西 → 伊古邁尼察[\s\S]*先問租車公司/);
+      assert.match(await text(p, '#lands'), /馬爾他[\s\S]*義大利[\s\S]*希臘/, 'the country between two ships has its rules too');
+      // the sea is dashed, the land is not
+      const dashes = await p.evaluate(() => [...document.querySelectorAll('#leafletMap .leaflet-overlay-pane path')].map(e => !!e.getAttribute('stroke-dasharray')));
+      assert.ok(dashes.includes(true) && dashes.includes(false));
+      const card = p.locator('#card');
+      await legs.first().locator('[data-hop]').click();
+      assert.match(await card.innerText(), /瓦勒他 → 波札洛[\s\S]*渡輪[\s\S]*105 分鐘[\s\S]*可以開上船[\s\S]*Virtu Ferries[\s\S]*大人 €[\s\S]*車 €[\s\S]*查證/);
+      assert.ok(await card.locator('a[href^="https://"]').count() >= 3 && await card.locator('a[href^="tel:"]').count() >= 1);
+      await card.locator('[data-card=back]').click();
+      await p.locator('#dayList .leg.way [data-hop]').last().click();
+      await card.locator('[data-card=back]').click();
+      await card.locator('[data-card=ferries]').click();
+      const rows = p.locator('#originBody [data-ferry]');
+      assert.ok(await rows.count() >= 60, 'Europe');
+      await p.selectOption('#tourLand', 'NO');
+      const norway = await rows.count();
+      assert.ok(norway >= 4 && norway < 12, String(norway));
+      await p.click('#originRegions [data-region=EA]');
+      assert.ok(await rows.count() >= 50, 'East Asia');
+      await p.fill('#originSearch', '津輕');
+      await p.waitForFunction(() => { const l = document.querySelectorAll('#originBody [data-ferry]').length; return l > 0 && l < 6; });
+      await rows.first().click();
+      assert.match(await card.innerText(), /青森|大間/);
+      await p.locator('[data-tool=export]').first().click();
+      assert.match(await p.inputValue('#exportText'), /渡輪 瓦勒他 → 波札洛，105 分鐘[\s\S]*Virtu Ferries[\s\S]*https:\/\/[\s\S]*開到布林迪西碼頭/);
+      // people only
+      const q = await open(t, { state: { origin: 'xiamen', selected: ['xiamen', 'kinmen'], states: [] } }), leg = q.locator('#dayList .leg.sea').first();
+      assert.match(await leg.innerText(), /渡輪[\s\S]*只載人/);
+      await leg.locator('[data-hop]').first().click();
+      assert.match(await text(q, '#card'), /車子\s*不能上船/);
+    }),
+    s.test('ferries: the fare in the costs can be typed over, and the car goes along where the traveller asks for it', async t => {
+      const p = await open(t, { state: { origin: 'london', end: 'paris', selected: ['london', 'paris'], states: [] } }), sea = p.locator('#dayList .leg.sea');
+      assert.match(await sea.innerText(), /搭機/);
+      await sea.locator('[data-keepcar]').click();
+      await p.waitForSelector('#dayList .leg.way');
+      assert.match(await sea.innerText(), /載車火車[\s\S]*下船後再開|載車火車[\s\S]*LeShuttle/);
+      assert.equal(await p.evaluate(() => JSON.parse(localStorage.sjrt01_state).keepCar), true);
+      await p.locator('#costs > summary').click();
+      const own = p.locator('#costs [data-price=ferry]');
+      assert.equal(await own.getAttribute('placeholder'), '59');
+      assert.match(await text(p, '#costOut'), /渡輪[\s\S]*£59[\s\S]*最低單程票價/);
+      await own.fill('120');
+      await own.press('Tab');
+      await p.waitForFunction(() => /£120/.test(document.getElementById('costOut').innerText));
+      await p.reload();
+      await p.waitForSelector('#dayList .leg.way');
+      assert.equal(await p.evaluate(() => JSON.parse(localStorage.sjrt01_state).costs.ferries['folkestone-coquelles']), 120);
+      // a company that carries no motorhomes, or a fare nobody could tell us, is not in the sum and says so
+      const q = await open(t, { state: { origin: 'ushuaia', end: 'patagonia_cl', selected: ['ushuaia', 'patagonia_cl'], states: [] } });
+      await q.locator('#costs > summary').click();
+      assert.match(await text(q, '#costOut'), /查不到價格[\s\S]*1 段渡輪或航班/);
+      // a motorhome is not sent on a ship whose rules we could not find without a word about it
+      for (const [travel, told] of [['rv', true], ['car', false]]) {
+        const r = await open(t, { state: { origin: 'dalian', end: 'yantai', selected: ['dalian', 'yantai'], states: [], travel } });
+        assert.equal(/沒有查到露營車的規定/.test(await r.locator('#dayList .leg.way').first().innerText()), told, travel);
+      }
     }),
     s.test('a car ferry on the road is named in the day list and in the text, and its fare is said to be missing', async t => {
       const p = await open(t, { state: { lang: 'zh-TW', origin: 'cliffsofmoher', end: 'kerry', selected: ['cliffsofmoher', 'kerry'], states: [] } });

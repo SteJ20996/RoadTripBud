@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { addStops, addAreas, addCampuses, addPorts, addRoads, addSights, markMedia, movePins } from '../tools/add_stops.mjs';
 import { readTickets } from '../tools/costs.mjs';
+import { ferriesFor } from '../tools/ferries.mjs';
 import { lodgingFor, readLodging } from '../tools/lodging.mjs';
 import { cardTexts, pageData, readEnglish, HAN } from '../tools/english.mjs';
 import { PAGES, SITE, TEXTS } from '../tools/pages.mjs';
@@ -35,6 +36,7 @@ D.LODGING = {};
 D.TOURS = JSON.parse(read('data/tours.json'));
 D.AIR = JSON.parse(read('data/air_tours.json'));
 D.HOPS = JSON.parse(read('data/island_flights.json'));
+D.FERRIES = ferriesFor(JSON.parse(read('data/ferries.json')), D.POIS);
 const createCore = new Function(read('src/core.js') + ';return createCore')(), core = createCore(D);
 const FAME = Object.fromEntries(read('data/fame.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')).map(([id, , n]) => [id, +n]));
 setZooms(D, FAME);
@@ -168,6 +170,7 @@ test('the East Asia batch fills the gaps, is complete and sourced, and its small
   // whoever plans a trip gets the stops they got without the small places, and small places only besides
   const big = structuredClone(D);
   for (const p of added) if (p.minor) delete big.POIS[p.id];
+  delete big.FERRIES; // some quays belong to the small places
   const before = createCore(big), ask = { idealHours: 5, limitHours: 8, originPlay: true, safetyWeight: 75, mixPct: 50 };
   let more = 0;
   for (const [origin, days, radius, end] of [['tokyo', 5, 250], ['kyoto', 4, 150], ['fukuoka', 6, 200], ['shanghai', 5, 250], ['chengdu', 7, 300], ['seoul', 5, 200], ['taipei', 6, 250], ['beijing', 12, 200, 'guangzhou'], ['chengdu', 14, 200, 'lhasa']]) {
@@ -644,8 +647,71 @@ test('sightseeing flights: every one has a source, a take-off point near its sto
   for (const id of ['hanoi', 'dc', 'yellowstone']) assert.ok(places[id].note && !rides[id], `${id}: says why there is nothing to book`);
   for (const [stop, x] of Object.entries(places)) assert.ok(D.POIS[stop] && x.rules.every(r => r.what && link.test(r.url)), stop);
 });
+test('ferries: every line has a company, a page and a believable speed, and every crossing on the map finds its ship', () => {
+  const { ports, firms, lines } = D.FERRIES, raw = JSON.parse(read('data/ferries.json')), day = /^20\d\d-\d\d-\d\d$/;
+  assert.ok(Object.keys(ports).length >= 250 && Object.keys(firms).length >= 100 && lines.length >= 175, `${Object.keys(ports).length} ports, ${Object.keys(firms).length} companies, ${lines.length} lines`);
+  for (const [key, p] of Object.entries(ports)) {
+    const near = D.POIS[p.near], land = p.land || core.countryOf(near);
+    assert.ok(core.straightMiles(p, near) < 450 && !['RU', 'BY', 'KP', 'IR'].includes(land), `${key} by ${p.near}`);
+    assert.ok(!p.land || p.land !== core.countryOf(near) && !core.seaLegType(p.near, p.near), key);
+  }
+  for (const l of lines) {
+    const name = `${l.a}-${l.b}`, [a, b] = [l.a, l.b].map(k => ports[k].near);
+    assert.ok(day.test(l.checked) && l.checked <= '2026-12-31' && (l.stopped || l.min >= 5 && l.min <= 72 * 60), name);
+    if (l.rv) assert.ok(l.car, `${name}: what takes motorhomes takes cars`);
+    if (l.stopped) assert.match(l.stopped, /20\d\d|沒有|停/, name);
+    if (l.months) assert.ok(l.months.length && l.months.length < 12, name);
+    // from two people and a car upwards, never cheaper for more people
+    if (l.fare) { const one = core.partyFare(l, l.fare, 1, false), two = core.partyFare(l, l.fare, 2, false); assert.ok(one === null || two === null || two >= one && one >= 0, name); }
+  }
+  assert.ok(!/留空|座標|自動讀取|待查|null|quote|undefined|TODO/.test(JSON.stringify(raw)), 'written for travellers, not for whoever collected it');
+  // every pair of stops that a ferry joins within 700 miles, wherever we send people by sea
+  const all = P.filter(p => p.type !== 'campus'), bare = [];
+  let crossings = 0;
+  for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+    const [a, b] = [all[i], all[j]];
+    if (Math.abs(a.lat - b.lat) > 10.2 || core.seaLegType(a.id, b.id) !== 'ferry' || core.straightMiles(a, b) > 700) continue;
+    crossings++;
+    const way = core.legInfo(a.id, b.id).way;
+    if (!way) { bare.push(`${a.id} ${b.id}`); continue; }
+    assert.ok(way.some(x => !x.road) && way.every(x => x.hours >= 0 && Number.isFinite(x.miles)), `${a.id} ${b.id}`);
+    assert.ok(way.every(x => x.road || !lines[x.line].stopped), `${a.id} ${b.id} sails with a line that has stopped`);
+  }
+  assert.ok(crossings > 1300, String(crossings));
+  assert.deepEqual(bare, []);
+  const ships = (a, b) => core.legInfo(a, b).way.filter(x => !x.road).map(x => `${x.from.port}>${x.to.port}`).join(' ');
+  assert.equal(ships('split', 'hvar'), 'split>stari_grad');
+  assert.equal(ships('hvar', 'split'), 'stari_grad>split');
+  assert.equal(ships('wellington', 'abeltasman'), 'wellington>picton');
+  // on foot where the car would go a day's way round, unless the traveller wants to keep it
+  assert.equal(ships('tanegashima', 'yakushima'), 'nishinoomote>miyanoura');
+  core.keepCar(true);
+  assert.equal(ships('tanegashima', 'yakushima'), 'nishinoomote>kagoshima_s kagoshima_s>miyanoura');
+  assert.equal(core.legInfo('london', 'paris').sea, 'ferry');
+  core.keepCar(false);
+  assert.equal(core.legInfo('siemreap', 'kohsamui').sea, 'flight', 'the border is shut');
+});
+test('ferry fares: everyone pays, the driver only where the vehicle fare leaves them out, and what is not known stays out of the sum', () => {
+  const car = { car: 1 }, foot = {}, pay = (l, f, n, rv) => core.partyFare(l, f, n, rv);
+  assert.equal(pay(car, { cur: 'EUR', person: 10, car: 50, rv: 90 }, 2, false), 70);
+  assert.equal(pay(car, { cur: 'EUR', person: 10, car: 50, rv: 90 }, 2, true), 110);
+  assert.equal(pay(car, { cur: 'JPY', person: 10, car: 50, driver: 1 }, 2, false), 60);
+  assert.equal(pay(car, { cur: 'JPY', car: 50, driver: 1 }, 1, false), 50, 'the driver alone, though the fare of a second person is not known');
+  assert.equal(pay(car, { cur: 'JPY', car: 50, driver: 1 }, 2, false), null);
+  assert.equal(pay(car, { cur: 'GBP', person: 0, car: 59 }, 5, false), 59);
+  assert.equal(pay(car, { cur: 'EUR', person: 10 }, 2, false), null, 'no fare for the car');
+  assert.equal(pay(foot, { cur: 'EUR', person: 10 }, 3, true), 30);
+  assert.equal(pay(car, undefined, 2, false), null);
+  // on a trip: the sum, the fare typed in, and the motorhome kept apart from the car
+  const plan = core.buildItinerary({ origin: 'split', selectedIds: ['hvar'], idealHours: 6, limitHours: 9 }), ask = { people: 2, litres: 7, tollRoads: true, beds: null, dated: false, clock: core.clock(plan, { origin: 'split' }) };
+  const line = D.FERRIES.lines.findIndex(l => l.a === 'split' && l.b === 'stari_grad'), l = D.FERRIES.lines[line], usual = core.tripCosts(plan, ask), one = core.partyFare(l, l.fare, 2, false);
+  assert.deepEqual([usual.ferries.length, usual.ferries[0].line, usual.ferries[0].times, usual.ferries[0].cost], [1, line, 2, 2 * one]);
+  const own = core.tripCosts(plan, { ...ask, ferries: { 'split-stari_grad': 100 } });
+  assert.ok(own.ferries[0].cost === 200 && Math.abs(own.sums.EUR - usual.sums.EUR - 200 + 2 * one) < 1e-6 && own.ferries[0].usual === one);
+  assert.notEqual(core.tripCosts(plan, { ...ask, rv: true, ferries: { 'split-stari_grad': 100 } }).ferries[0].cost, 200);
+});
 test('flights between islands: every fact has a page, and the trip uses the airports', () => {
-  const { airports, airlines, routes, boats, eu } = D.HOPS, link = /^https?:\/\/[^\s]+$/, day = /^20\d\d-\d\d-\d\d$/;
+  const { airports, airlines, routes, eu } = D.HOPS, link = /^https?:\/\/[^\s]+$/, day = /^20\d\d-\d\d-\d\d$/;
   assert.ok(Object.keys(routes).length >= 140 && Object.keys(airlines).length >= 80, `${Object.keys(routes).length} routes, ${Object.keys(airlines).length} airlines`);
   assert.match(eu.date, day);
   for (const [code, a] of Object.entries(airports)) {
@@ -677,7 +743,6 @@ test('flights between islands: every fact has a page, and the trip uses the airp
     assert.ok(o.accidents.length || o.safety_note, `${code}: no accident found, so it says where we looked`);
     assert.equal(!!o.banned, o.country === 'TZ', `${code}: the EU bans every airline of Tanzania`);
   }
-  for (const b of boats) assert.ok([...b.a, ...b.b].every(id => D.POIS[id]) && b.name && link.test(b.url) && day.test(b.checked) && core.seaLegType(b.a[0], b.b[0]) === 'ferry', b.name);
   assert.ok(!/留空(?!檔)|座標|自動讀取|待查|null|quote/.test(JSON.stringify(D.HOPS)), 'written for travellers, not for whoever collected it');
 
   // The time from stop to stop covers the airport as well, not only the flight.
