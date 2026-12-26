@@ -2151,11 +2151,12 @@ function saveExport() {
 // Sources speak of half days (4 h), full days (8 h) and several days.
 function stayText({ min, max }) {
   const short = h => h < 1 || (h < 2 && h * 2 % 1 > 0); // 75 minutes, not 1.3 hours
-  const unit = h => h >= 8 ? daysText(Math.round(h / 4) / 2) : short(h) ? minutesText(Math.round(h * 60)) : hoursText(h);
+  const minutes = h => Math.round(h * 12) * 5; // The data say 1.7 hours for 100 minutes, which would become 102
+  const unit = h => h >= 8 ? daysText(Math.round(h / 4) / 2) : short(h) ? minutesText(minutes(h)) : hoursText(h);
   if (!max || max === min) return t(max ? 'stayAbout' : 'stayLeast', { h: unit(min) });
   const same = (min >= 8) === (max >= 8) && short(min) === short(max);
   if (!same) return t('stayRange', { a: unit(min), b: unit(max) });
-  const number = h => (h >= 8 ? Math.round(h / 4) / 2 : short(h) ? Math.round(h * 60) : h).toLocaleString(locale(), { maximumFractionDigits: 2 });
+  const number = h => (h >= 8 ? Math.round(h / 4) / 2 : short(h) ? minutes(h) : h).toLocaleString(locale(), { maximumFractionDigits: 2 });
   return unit(max).replace(number(max), `${number(min)}–${number(max)}`);
 }
 function stayHtml(s, id) {
@@ -2307,7 +2308,7 @@ function briefCard(a, city) {
       ${a.note ? `<h3>${esc(t('beforeYouGo'))}</h3><p>${esc(content(a.note))}</p>` : ''}
       <p class="hint">${esc(t(a.sources ? 'briefChecked' : 'briefUnread'))}</p>${siteLink(a.url)}
       ${a.sources ? sourceHtml(a) : `<small class="src">${esc(t('sources'))}: <a href="https://en.wikivoyage.org/" target="_blank" rel="noopener">Wikivoyage</a> (CC BY-SA)</small>`}
-      <p class="acts">${directions(a)}</p>${noteHtml(false)}</div>
+      <p class="acts">${directions(a)}</p>${noteHtml(false, 'englishNote')}</div>
      <footer><button type="button" data-card="show">${esc(t('showPlace'))}</button><button type="button" data-card="back">${esc(t('back', { name: city }))}</button></footer>`;
 }
 function campusCard(id) {
@@ -2725,7 +2726,7 @@ function sightCard(cityId, sightId) {
   const a = CITY_ATTRACTIONS[cityId].find(x => x.id === sightId), city = nameOf(POIS[cityId]);
   if (a.brief) return briefCard(a, city);
   return cardHead(sightName(a), esc(t('attractionIn', { city }))) +
-    `<div class="body"><p>${esc(content(a.review.replace(/^客觀真實評價：/, '')))}</p>${stayHtml(DATA.STAYS.sights[a.id])}${factsHtml(a)}${a.official === false ? `<p class="hint">${esc(t('unofficial'))}</p>` : ''}${sourceHtml(a)}${socialHtml(a.tags)}${noteHtml(a.sources)}</div>
+    `<div class="body"><p>${esc(content(a.review.replace(/^客觀真實評價：/, '')))}</p>${stayHtml(DATA.STAYS.sights[a.id])}${factsHtml(a)}${a.official === false ? `<p class="hint">${esc(t('unofficial'))}</p>` : ''}${sourceHtml(a)}${socialHtml(a.tags)}${noteHtml(a.sources, 'englishNote')}</div>
      <footer><button type="button" data-card="back">${esc(t('back', { name: city }))}</button></footer>`;
 }
 // A stop too small for this zoom is on the map while its card is open.
