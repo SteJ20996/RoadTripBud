@@ -1,6 +1,6 @@
 // The Chinese texts that data/english.txt gives in English: everything on the cards of stops and universities, the safety zones, the
-// driving rules, the emergency numbers, the park guides, park-and-ride and the ferries. Exactly as the page asks for them, so a text that changes loses its translation, and
-// `node build.mjs` stops until it has a new one. What the sights, flights and cruises say is not translated yet.
+// driving rules, the emergency numbers, the park guides, park-and-ride, the ferries and the sights. Exactly as the page asks for them, so a text that changes loses its translation, and
+// `node build.mjs` stops until it has a new one. What the flights and cruises say is not translated yet.
 //   node build.mjs && node tools/english.mjs      lists what has no translation, by stop or country
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -46,7 +46,8 @@ export function cardTexts(d) {
   add('roads shut in winter', d.WINTER.roads.map(r => ['road', only(r.name)]));
   add('ferry companies', Object.values(d.FERRIES.firms).flatMap(c => [['vehicle rules', c.limits], ['safety record', c.safety]]));
   for (const l of d.FERRIES.lines) add(`ferry ${l.a}-${l.b}`, [['no longer sails', l.stopped], ['vehicle rules', l.limits], ['rental car', l.rental], ['border', l.border], ['note', l.note], ...l.firms.flatMap(f => [['how often', f.often], ['season', f.season], ['fare', f.price]])]);
-  add('sights', Object.values(d.CITY_ATTRACTIONS).flat().map(x => ['sight', only(x.name)]));
+  for (const [id, list] of Object.entries(d.CITY_ATTRACTIONS)) add(`sights ${id}`, list.flatMap(x => [['sight', only(x.name)], ['sight why', x.why], ['sight note', x.note],
+    ['sight review', x.review?.replace(/^客觀真實評價：/, '')], ['sight hours', x.hours], ['sight last entry', x.cutoff], ['sight booking', x.reserve], ['sight time to allow', d.STAYS.sights[x.id]?.note]]));
   add('road numbers', Object.values(d.HWY_CORRIDORS).map(c => ['road', c.hwy]));
   return groups;
 }

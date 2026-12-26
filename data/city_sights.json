@@ -1908,7 +1908,7 @@
     "lat": 38.29403,
     "lon": -122.45596,
     "kind": "landmark",
-    "why": "1823 年建立，是加州最後一座西班牙傳教所，也是 1846 年熊旗起義發生地；就在索諾瑪廣場旁，可順便逛街。",
+    "why": "1823 年建立，是加州最後建立的方濟會傳教所，也是 1846 年熊旗起義發生地；就在索諾瑪廣場旁，可順便逛街。",
     "url": "https://www.parks.ca.gov/?page_id=479",
     "note": "感恩節、耶誕節與元旦休館",
     "sources": [
@@ -7599,7 +7599,7 @@
     "lon": -75.16373,
     "kind": "landmark",
     "why": "市中心的石造第二帝國式建築，高 167 公尺，塔頂站著約十一公尺高的威廉佩恩銅像。",
-    "note": "塔頂曾因維修關閉，行前先查（2025/1 公告）",
+    "note": "塔頂導覽週一至五 10:00–14:45，天候不佳可能取消",
     "sources": [
      {
       "title": "City Hall Tower Tour - Philadelphia Visitor Center",
@@ -10678,11 +10678,17 @@
     "lat": 45.9593,
     "lon": -66.6361,
     "kind": "landmark",
-    "why": "1882 年啟用的第二帝國式砂岩建築，三層樓配複斜屋頂，中央八角圓頂塔比屋頂高出 41 公尺，可入內參觀。",
+    "why": "1882 年啟用的第二帝國式砂岩建築，三層樓配複斜屋頂，中央八角圓頂塔的塔頂離地約 41 公尺，可入內參觀。",
     "i18n": {
      "fr": "édifice de l'Assemblée législative du Nouveau-Brunswick",
      "es": "Edificio Legislativo de Nuevo Brunswick"
-    }
+    },
+    "sources": [
+     {
+      "title": "Wikipedia：New Brunswick Legislative Building",
+      "url": "https://en.wikipedia.org/wiki/New_Brunswick_Legislative_Building"
+     }
+    ]
    },
    {
     "name": "舊總督府 Old Government House",
@@ -14748,7 +14754,7 @@
     "lat": 50.08972,
     "lon": 14.41722,
     "kind": "landmark",
-    "why": "空間不夠，墓碑疊了約十二層，歪斜擠在一起；同一張票可進平卡斯會堂，牆上寫滿77,297位大屠殺死難者的名字。",
+    "why": "空間不夠，墳墓一層疊一層，最多約十二層，地面上的墓碑歪斜擠在一起；同一張票可進平卡斯會堂，牆上寫滿77,297位大屠殺死難者的名字。",
     "url": "https://www.jewishmuseum.cz/en/",
     "book": "advised",
     "note": "週六與猶太節日休館；11至15點人最多",
@@ -15610,13 +15616,17 @@
     "lon": 135.80778,
     "q": "Q61094",
     "kind": "landmark",
-    "why": "十圓硬幣上的鳳凰堂，1053年由藤原賴通把父親的別墅改成佛寺，歷經戰火只有這座堂留下來；門票含收藏寺寶的博物館。",
+    "why": "十圓硬幣上的鳳凰堂。藤原賴通1052年把父親的別墅改成佛寺，隔年蓋了這座堂，歷經戰火只有它留下來；門票含收藏寺寶的博物館。",
     "url": "https://www.byodoin.or.jp/",
     "note": "進鳳凰堂內部要另付300圓",
     "sources": [
      {
       "title": "京都府山城広域振興局：平等院",
       "url": "https://www.pref.kyoto.jp/kyotoyamashirokanko/treasure_1.html"
+     },
+     {
+      "title": "Wikipedia：Byōdō-in",
+      "url": "https://en.wikipedia.org/wiki/By%C5%8Dd%C5%8D-in"
      }
     ]
    },
@@ -16925,7 +16935,7 @@
     "lon": 121.51189,
     "q": "Q10928336",
     "kind": "nature",
-    "why": "北投溫泉的發源地，青磺泉水溫約90至100度，池面煙霧繚繞，又叫地獄谷；旁邊就能煮溫泉蛋，逛完再去泡湯。",
+    "why": "北投溫泉的發源地，青磺泉水溫約90至100度，池面煙霧繚繞，又叫地獄谷；水會燙傷，只能看不能泡，也不准煮蛋，泡湯要去附近的浴場。",
     "note": "週一休；北投溫泉博物館整修到2027年10月下旬",
     "sources": [
      {
@@ -16935,6 +16945,10 @@
      {
       "title": "北投一日遊：2026北投景點與步行路線",
       "url": "https://gofunit.com/%e5%8c%97%e6%8a%95%e4%b8%80%e6%97%a5%e9%81%8a/"
+     },
+     {
+      "title": "臺北旅遊網：地熱谷",
+      "url": "https://www.travel.taipei/en/attraction/details/536"
      }
     ]
    },
@@ -17255,7 +17269,7 @@
     "lon": 113.90514,
     "kind": "landmark",
     "why": "大嶼山上的露天青銅坐佛，重逾 250 公噸，爬上 268 級石階可俯瞰島上群山；可搭昂坪 360 纜車或巴士上山。",
-    "note": "纜車每年排期停駛檢修（2026 年為 6 月、9 月），先查公告",
+    "note": "纜車每年會排期停駛檢修，先查公告",
     "sources": [
      {
       "title": "香港昂坪360與天壇大佛攻略",
@@ -18369,7 +18383,7 @@
     "lat": 34.255,
     "lon": 108.94806,
     "kind": "museum",
-    "why": "收藏約 4,000 方石碑，從經典、詩文到帝王功績，包括記錄景教傳入中國的 7 世紀石碑。",
+    "why": "收藏約 4,000 方石碑，從經典、詩文到帝王功績，包括記錄景教傳入中國的石碑（781 年立）。",
     "url": "https://www.beilin-museum.com/",
     "book": "must",
     "note": "實名分時預約，17:00 停止檢票；2025 年起週一也開",
@@ -19550,7 +19564,7 @@
     "lat": 45.47,
     "lon": 9.17861,
     "kind": "landmark",
-    "why": "米蘭公爵的城堡，四角圓塔圍著免費開放的大草坪中庭；裡面有古代藝術、樂器、埃及文物等好幾間博物館。",
+    "why": "米蘭公爵的城堡，四角有塔樓，圍著免費開放的大草坪中庭；裡面有古代藝術、樂器、埃及文物等好幾間博物館。",
     "url": "https://www.milanocastello.it/en",
     "note": "博物館週一休；木板廳整修中（2026年5月資訊）",
     "sources": [
@@ -20118,7 +20132,7 @@
     "kind": "museum",
     "why": "拉古薩共和國時期的宮殿，現在是城市歷史博物館，展出共和國時代的文物、畫作與家具。",
     "url": "https://dumus.hr/en",
-    "note": "11至3月週一休館，16:00關門",
+    "note": "4–10月每天 9:00–18:00；11–3月 9:00–16:00、週一休",
     "sources": [
      {
       "title": "Opening Hours • Dubrovnik Museums",
@@ -21639,7 +21653,7 @@
     "why": "1861年開園，是澳洲最老的動物園，有320多種動物，獅子、蝴蝶館、鳥舍和海狗區都很受歡迎。",
     "url": "https://www.zoo.org.au/melbourne",
     "book": "advised",
-    "note": "每天9:00–17:00；週末和假日兒童免費",
+    "note": "每天9:00–17:00；週末、維州國定假日和公立學校假期，未滿16歲免費，要有大人陪同",
     "sources": [
      {
       "title": "Entry",
@@ -21648,6 +21662,10 @@
      {
       "title": "Melbourne Zoo prices",
       "url": "https://www.zoo.org.au/melbourne/melbourne-zoo-prices/"
+     },
+     {
+      "title": "Zoos Victoria：Kids visit free",
+      "url": "https://www.zoo.org.au/kids-visit-free"
      }
     ],
     "i18n": {
@@ -24613,13 +24631,19 @@
     "lat": 29.97527,
     "lon": 31.13768,
     "kind": "landmark",
-    "why": "人頭獅身的巨像，用一整塊岩石雕成，長45公尺、寬22公尺，一般認為是照卡夫拉王的容貌雕刻。",
+    "why": "人頭獅身的巨像，用一整塊岩石雕成，長73公尺、高20公尺，一般認為是照卡夫拉王的容貌雕刻。",
     "i18n": {
      "ko": "기자의 대스핑크스",
      "ja": "ギザの大スフィンクス",
      "fr": "Sphinx de Gizeh",
      "es": "Gran Esfinge de Guiza"
-    }
+    },
+    "sources": [
+     {
+      "title": "Wikipedia：Great Sphinx of Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
+     }
+    ]
    },
    {
     "name": "埃及文明博物館 National Museum of Egyptian Civilization",
@@ -25314,7 +25338,7 @@
     "lon": -70.6355,
     "kind": "view",
     "why": "搭纜索鐵路、空中纜車或步行上山，山頂能看整座城市和安地斯山，園內還有日本庭園和動物園。",
-    "note": "週一纜索鐵路13:00才開，首個週一停駛；空中纜車週一停",
+    "note": "週一纜索鐵路13:00才開，每月第一個週一停駛；空中纜車週一停",
     "sources": [
      {
       "title": "Parquemet implementa su horario de verano",
@@ -25645,7 +25669,7 @@
     "lat": -34.63565,
     "lon": -58.36465,
     "kind": "landmark",
-    "why": "博卡青年隊的主場，馬拉度納曾在此踢球，平日可以參觀更衣室、看台，還能走到球場邊。",
+    "why": "博卡青年隊的主場，馬拉度納曾在此踢球。球場裡的博物館每天10:00–18:00開放，也有參觀更衣室、看台和球場邊的導覽；比賽日先查官網。",
     "url": "https://www.bocajuniors.com.ar/la-bombonera",
     "i18n": {
      "ko": "라 봄보네라",
@@ -26332,7 +26356,7 @@
     "lon": -5.65128,
     "q": "Q1752774",
     "kind": "show",
-    "why": "蓋在花崗岩海崖上的露天劇場，演出季約從復活節到 10 月底，平日可入內參觀。",
+    "why": "蓋在花崗岩海崖上的露天劇場，演出季約從復活節到 10 月底，沒有演出時也可入內參觀。",
     "url": "https://minack.com/",
     "book": "advised",
     "note": "11–2 月週一、二休；路到教堂為止，不通大巴",
@@ -31322,7 +31346,7 @@
     "why": "河口的鐵架渡橋，吊艙載人車過河，是世界遺產；也能上橋頂走道看海口。",
     "q": "Q331996",
     "url": "https://puente-colgante.com/en/",
-    "note": "2026/12 電梯故障，中午 14:00–16:00 停、人數減半",
+    "note": "2026/12 電梯故障，暫時只在 10:00–14:00、16:00–20:00 運行，人數限一半",
     "sources": [
      {
       "title": "Puente Colgante – Transbordador de Bizkaia",
@@ -32662,7 +32686,7 @@
     "lat": 42.48627,
     "lon": 18.69886,
     "kind": "area",
-    "why": "海灣邊的安靜小鎮，沿岸是石造宅邸與教堂，搭小船去湖中的礁石聖母島。",
+    "why": "海灣邊的安靜小鎮，沿岸是石造宅邸與教堂，搭小船去海灣裡的礁石聖母島。",
     "q": "Q998789",
     "note": "夏季外車不能進鎮，要停兩端入口的收費停車場",
     "sources": [
@@ -36858,7 +36882,7 @@
     "why": "展出湖北各地出土文物，重點是保存完好的古代樂器，包括曾侯乙編鐘。",
     "url": "https://www.hbww.org.cn/home/",
     "book": "must",
-    "note": "免費；5 天內預約、17:18 放票；週一休",
+    "note": "免費；最多提前 5 天預約，每天 17:18 放票；週一休",
     "sources": [
      {
       "title": "全部免費！武漢這些免費室內場館（騰訊新聞，2026-04）",
@@ -39606,7 +39630,7 @@
     "why": "50分鐘繞松島灣一圈，近看長著松樹的大小島嶼，白天每小時一班。",
     "url": "https://www.matsushima.or.jp/",
     "book": "advised",
-    "note": "10:00至15:00整點；冬季沒有16:00班次",
+    "note": "10:00至15:00整點，另有9:00和16:00兩班；冬季沒有16:00班次，天候不佳會停航",
     "sources": [
      {
       "title": "松島島嶼觀光船 時刻表",
@@ -40047,10 +40071,10 @@
     "lon": 136.72283,
     "q": "Q11261371",
     "kind": "market",
-    "why": "內宮前厄除町老街裡的一區，重建的木造店屋賣小吃、伊勢烏龍麵與土產。",
+    "why": "內宮前御祓町老街裡的一區，重建的木造店屋賣小吃、伊勢烏龍麵與土產。",
     "url": "https://okageyokocho.com/",
     "book": "none",
-    "note": "新年期間厄除町假日9:00至18:00禁止車輛進入",
+    "note": "新年期間御祓町假日9:00至18:00禁止車輛進入",
     "sources": [
      {
       "title": "托福橫丁官網",
@@ -48019,7 +48043,7 @@
     "lat": 30.77271,
     "lon": 111.66956,
     "kind": "landmark",
-    "why": "在當陽，創建於東漢末年，約 1,700 年歷史，是中國最早的佛寺之一，離市區約 40 公里。"
+    "why": "在當陽，創建於東漢末年，約 1,800 年歷史，是中國最早的佛寺之一，離市區約 40 公里。"
    }
   ],
   "enshi": [
@@ -48924,7 +48948,7 @@
     "kind": "landmark",
     "why": "海拔 2,336 公尺的石峰，80–90 度的陡階要手腳並用拉著鐵鍊爬，上去約一小時。",
     "book": "must",
-    "note": "另約時段；不適合 8 歲以下孩子",
+    "note": "另約時段；不建議帶未滿 8 歲的孩子",
     "sources": [
      {
       "title": "Mount Fanjing（China Highlights）",
@@ -55998,7 +56022,7 @@
     "lon": 126.91677,
     "q": "Q27953190",
     "kind": "museum",
-    "why": "用照片、日記和影像講 1980 年 5 月的光州，館藏列入聯合國世界記憶名錄。"
+    "why": "用照片、日記和影像講 1980 年 5 月的光州，館藏列入聯合國教科文組織的世界記憶名錄。"
    },
    {
     "name": "竹綠苑 Juknokwon",
@@ -62266,7 +62290,7 @@
     "why": "埃爾喬羅峽谷崖壁上的懸空步道，從馬拉加開車往西北約50分鐘",
     "url": "https://www.caminitodelrey.info/en/",
     "book": "advised",
-    "note": "一般票10歐元、導覽18歐元；8歲以下禁入",
+    "note": "一般票10歐元、導覽18歐元；未滿8歲禁入，孩子要帶證件",
     "sources": [
      {
       "title": "Caminito del Rey – Official website",
@@ -66785,7 +66809,7 @@
     "kind": "museum",
     "why": "收藏西元前478或474年的德爾菲御者青銅像，門票與遺址共用。",
     "book": "none",
-    "note": "夏季週二10–17時；冬季8:30–15:30",
+    "note": "夏季8:00–20:00，週二10:00–17:00；冬季8:30–15:30",
     "sources": [
      {
       "title": "Archaeological Museum of Delphi – Hellenic Ministry of Culture",
@@ -68028,7 +68052,7 @@
     "why": "溪水終年不斷的沙漠綠洲，植物茂密，峽谷間可見多種野生動物",
     "url": "https://en.parks.org.il/reserve-park/en-gedi-nature-reserve/",
     "book": "must",
-    "note": "須預先登記；大衛泉與大衛洞10:00後停止進入",
+    "note": "須預先登記；大衛泉與山上洞穴10:00後停止進入",
     "sources": [
      {
       "title": "Ein Gedi Nature Reserve - Israel Nature and Parks Authority",
@@ -72359,7 +72383,13 @@
     "lon": 72.8347,
     "q": "Q864862",
     "kind": "landmark",
-    "why": "1911年為紀念英王喬治五世來訪而建的印度撒拉森式拱門，面向港口，去象島的渡輪就在旁邊碼頭開。"
+    "why": "為紀念英王喬治五世1911年來訪而建的印度撒拉森式拱門，1924年完工，面向港口，去象島的渡輪就在旁邊碼頭開。",
+    "sources": [
+     {
+      "title": "Wikipedia：Gateway of India",
+      "url": "https://en.wikipedia.org/wiki/Gateway_of_India"
+     }
+    ]
    },
    {
     "name": "象島石窟 Elephanta Caves",
@@ -74016,7 +74046,7 @@
     "lat": 19.90295,
     "lon": 99.79385,
     "kind": "area",
-    "why": "兩座湖、撣族風格建築與金色廳堂，收藏詩琳通公主蒐集的蘭納木作與工藝品。"
+    "why": "兩座湖、撣族風格建築與金色廳堂，收藏蘭納木作與工藝品。"
    },
    {
     "name": "清萊夜市 Chiang Rai Night Bazaar",
@@ -75123,7 +75153,7 @@
     "lat": 11.94508,
     "lon": 108.44872,
     "kind": "nature",
-    "why": "市中心的公共湖泊，長約5公里，1930年代暴風雨沖毀水壩後形成；西北端有花園。",
+    "why": "市中心的人工湖，長約2公里，1930年代暴風雨沖毀水壩後重建；西北端有花園。",
     "sources": [
      {
       "title": "Da Lat – Wikivoyage",
@@ -75132,6 +75162,10 @@
      {
       "title": "Hồ Xuân Hương – OpenStreetMap",
       "url": "https://www.openstreetmap.org/relation/2390139"
+     },
+     {
+      "title": "Wikipedia：Xuân Hương Lake",
+      "url": "https://en.wikipedia.org/wiki/Xu%C3%A2n_H%C6%B0%C6%A1ng_Lake"
      }
     ]
    },
@@ -76095,7 +76129,7 @@
     "lat": 9.54845,
     "lon": 123.77339,
     "kind": "beach",
-    "why": "邦勞島東南岸的海灘，島上度假村與觀光設施集中在這一帶，邦勞島以潛水聞名。",
+    "why": "邦勞島西南端的海灘，島上度假村與觀光設施集中在這一帶，邦勞島以潛水聞名。",
     "sources": [
      {
       "title": "Panglao Island – Wikivoyage",
@@ -76104,6 +76138,10 @@
      {
       "title": "Alona Beach – OpenStreetMap",
       "url": "https://www.openstreetmap.org/relation/1239802"
+     },
+     {
+      "title": "Wikipedia：Alona Beach",
+      "url": "https://en.wikipedia.org/wiki/Alona_Beach"
      }
     ]
    }
@@ -76735,7 +76773,7 @@
     "why": "澳洲大陸最東點，百年燈塔立在崖頂；沿岬角步道看海景，5–11月座頭鯨遷徙時是賞鯨點。",
     "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/walgun-cape-byron-state-conservation-area",
     "book": "none",
-    "note": "草坪08:00至日落；停車每天限1小時",
+    "note": "燈塔草坪08:00至日落；每輛車每天限停1小時",
     "sources": [
      {
       "title": "Walgun Cape Byron State Conservation Area – NSW National Parks",
@@ -81495,7 +81533,7 @@
     "why": "市區東郊的大區博物館，免費參觀，展覽附語音導覽；1–2月週日下午也開放。",
     "url": "https://www.museoregionalaysen.gob.cl/",
     "book": "none",
-    "note": "週一與假日休；1–2月週六日15:00–19:00",
+    "note": "週一與國定假日休；1–2月週六日15:00–19:00",
     "sources": [
      {
       "title": "Comienza el verano en el Museo Regional de Aysén (2026-12-21)",
@@ -81536,7 +81574,7 @@
     "why": "海拔2,200公尺的研究天文台，每週六免費導覽約2.5小時，在Ruta 41公路51公里處大門換搭接駁車上山。",
     "url": "https://noirlab.edu/public/visits/cerro-tololo-chile",
     "book": "must",
-    "note": "至少24小時前預約；6歲以下不可",
+    "note": "至少24小時前預約；未滿6歲不能參加",
     "sources": [
      {
       "title": "Public Visits to Cerro Tololo telescopes, Chile (NOIRLab)",
@@ -82373,7 +82411,13 @@
     "lat": -34.7928,
     "lon": -56.3343,
     "kind": "family",
-    "why": "城西北50多公頃的保育區，像半開放式動物園，可看到美洲駝、水豚和鴕鳥等動物。"
+    "why": "城西北120公頃的保育區，像半開放式動物園，養了33種、500多隻動物，例如美洲駝和水豚。",
+    "sources": [
+     {
+      "title": "Intendencia de Montevideo：Parque Lecocq",
+      "url": "https://montevideo.gub.uy/parque-lecocq"
+     }
+    ]
    }
   ],
   "colonia": [

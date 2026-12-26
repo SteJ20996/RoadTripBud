@@ -2052,6 +2052,16 @@ test('browser', opts, async s => {
         // what visitors tag on Chinese sites stays as it is, and so do names of sources
         const left = card.split('\n').filter(l => han.test(l) && !/^#|: .*(Checked|vérifié|\d{4})/i.test(l) && !l.startsWith('\u2068#'));
         assert.deepEqual(left, [], lang);
+        // the sights too, both the full cards and the short ones
+        await shown(p, 'denver');
+        for (const i of [0, 7]) {
+          await p.evaluate(i => document.querySelectorAll('#card [data-sight]')[i].click(), i);
+          const sight = await text(p, '#card');
+          assert.match(sight, own);
+          assert.match(sight, /[a-z]{3,} [a-z]+ [^\n]*\./, 'a sentence of English');
+          assert.deepEqual(sight.split('\n').filter(l => han.test(l) && !/^#|: .*(Checked|vérifié|\d{4})/i.test(l) && !l.startsWith('\u2068#')), [], `${lang}, sight ${i}`);
+          await p.click('#card [data-card=back]');
+        }
       }
       const p = await open(t, { state: { ...state, lang: 'zh-TW' } });
       await p.click('#tab-trip');
