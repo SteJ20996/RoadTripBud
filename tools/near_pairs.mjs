@@ -5,7 +5,8 @@
 // page plans them now and as it did before the last run, whose new roads change the order of a few.
 import { readFileSync, writeFileSync } from 'node:fs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
-const page = read('index.html'), at = page.indexOf('const DATA = ') + 13, data = () => JSON.parse(page.slice(at, page.indexOf(';\nconst EXTRA_NAMES')));
+const page = read('index.html'), store = part => { const open = `id="data-${part}">`, at = page.indexOf(open) + open.length; return JSON.parse(page.slice(at, page.indexOf('</script>', at))); };
+const data = () => ({ ...store('places'), ...store('routes') });
 const D = data(), createCore = new Function(read('src/core.js') + ';return createCore')(), now = createCore(data());
 // Without what the last run added.
 if (D.ROAD_LINES.near && process.argv[3] !== 'now') {

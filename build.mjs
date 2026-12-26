@@ -1,7 +1,9 @@
 // Assembles src/, data/ and vendor/ into one self-contained HTML file: node build.mjs
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { addStops, addAreas, addCampuses, addNames, addPorts, addRoads, addSights, markMedia, movePins } from './tools/add_stops.mjs';
 import { readTickets } from './tools/costs.mjs';
+import { LOGO_CSS } from './tools/logo.mjs';
 import { headOf, introOf, makePages, SITE_NAME } from './tools/pages.mjs';
 import { setSightZooms, setZooms } from './tools/zoom_from.mjs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
@@ -173,14 +175,44 @@ const leafletCss = read('vendor/leaflet/leaflet.css').replace(/background-image:
 
 const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
 const script = code => `<script>\n${code.replace(/<\/script/gi, '<\\/script')}\n</script>`;
-const app = `(() => {\n'use strict';\nconst DATA = ${json(data)};\nconst EXTRA_NAMES = ${json(names)};\nconst STATES = ${json(states)};\nconst T2S = ${read('data/t2s_chars.json').trim()};\n${read('src/core.js')}\n${read('src/i18n.js')}\n${read('src/app.js')}\n})();`;
+// The data in the order they are needed, see src/load.js. What comes last leaves empty lists behind, for the app to begin with.
+const CARD_ONLY = ['sources', 'truth', 'cutoff', 'summary', 'why', 'reserve', 'resUrl', 'hours', 'tour', 'url'];
+const EMPTY = { CITY_ATTRACTIONS: {}, GUIDES: {}, PARK_ROADS: { parks: {}, winter: [] }, AIR: { rides: {}, places: {}, operators: {} }, US_CAMPS: { parks: {} }, DRIVING: { countries: {} }, TRANSIT: { cities: {} },
+  CLIMATE: {}, UNI_LISTS: {}, SOS: { countries: {}, regions: {}, cities: {}, consular: [], at: {} }, CHECKS: { stops: {} }, NOTICES: {} };
+const ROUTING = { ROAD_LINES: null, ROAD_COUNTRIES: null, PORT_ROADS: null, VISIT_HOURS: {}, STAYS: { stops: {}, sights: {} }, HOPS: { airports: {}, airlines: {}, routes: {}, boats: [], eu: {} },
+  PASSES: { atb: {}, passes: {}, stops: {} }, COSTS: { fuel: {}, tolls: {}, tickets: {}, areas: {}, crossings: [] }, CRUISE: { lines: {}, ports: {} } };
+const parts = { places: {}, routes: { SIGHT_COUNTS: Object.fromEntries(Object.entries(data.CITY_ATTRACTIONS).map(([id, list]) => [id, list.length])) }, cards: {} };
+for (const [key, value] of Object.entries(data)) {
+  if (key === 'POIS') {
+    const pick = keep => Object.fromEntries(Object.entries(value).map(([id, p]) => [id, Object.fromEntries(Object.entries(p).filter(([k]) => CARD_ONLY.includes(k) !== keep))]));
+    parts.places.POIS = pick(true);
+    parts.cards.POIS = pick(false);
+  } else if (key === 'STAYS') {
+    const { sights, ...rest } = value;
+    parts.places.STAYS = ROUTING.STAYS;
+    parts.routes.STAYS = rest;
+    parts.cards.STAYS = { sights };
+  } else if (key in EMPTY) {
+    parts.places[key] = EMPTY[key];
+    parts.cards[key] = value;
+  } else if (key in ROUTING) {
+    if (ROUTING[key]) parts.places[key] = ROUTING[key];
+    parts.routes[key] = value;
+  } else parts.places[key] = value;
+}
+const store = part => `<script type="application/json" id="data-${part}">${json(parts[part])}</script>`;
+const later = part => `${store(part)}\n<script>dispatchEvent(new CustomEvent('data', { detail: '${part}' }))</script>`;
+const app = `(() => {\n'use strict';\nfunction startApp() {\nconst EXTRA_NAMES = ${json(names)};\nconst STATES = ${json(states)};\nconst T2S = ${read('data/t2s_chars.json').trim()};\n${read('src/core.js')}\n${read('src/i18n.js')}\n${read('src/app.js')}\n}\n${read('src/load.js')}\n})();`;
 
 const routes = Object.keys(trips).length;
-const html = read('src/index.html')
-  .replace('<!-- build:head -->', () => `${headOf({ lang: 'en', tag: 'en', title: 'RoadTrip Butler: Free Road Trip Planner and Map' }, routes)}\n${SITE_NAME}`)
+const page = read('src/index.html')
+  .replace('<!-- build:head -->', () => `${headOf({ lang: 'en', tag: 'en', title: 'RoadTrip Butler: Free Road Trip Planner and Map' }, routes)}\n<link rel="manifest" href="manifest.webmanifest">\n${SITE_NAME}`)
   .replace('<!-- build:intro -->', () => `${introOf(routes)}\n${script(read('src/intro.js'))}`)
-  .replace('<!-- build:styles -->', () => `<style>\n${leafletCss}\n${fonts}\n${read('src/style.css')}</style>`)
-  .replace('<!-- build:scripts -->', () => `${script(read('vendor/leaflet/leaflet.js').replace(/\/\/# sourceMappingURL.*/, ''))}\n${script(app)}`);
+  .replace('<!-- build:styles -->', () => `<style>\n${leafletCss}\n${fonts}\n:root { --logo: ${LOGO_CSS}; }\n${read('src/style.css')}</style>`)
+  .replace('<!-- build:scripts -->', () => `${script(read('vendor/leaflet/leaflet.js').replace(/\/\/# sourceMappingURL.*/, ''))}\n${store('places')}\n${script(app)}\n${later('routes')}\n${later('cards')}`);
+// Which version this is, for sw.js to see that there is a new one without fetching it.
+const version = createHash('sha256').update(page).digest('hex').slice(0, 12), html = page.replace('<meta charset="UTF-8">\n', m => `${m}<meta name="version" content="${version}">\n`);
+writeFileSync(new URL('version.txt', import.meta.url), `${version}\n`);
 writeFileSync(new URL('index.html', import.meta.url), html); // the site root is the app itself
 console.log(`index.html  ${(html.length / 1024).toFixed(0)} KB`);
 

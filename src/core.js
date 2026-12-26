@@ -767,9 +767,9 @@ function createCore(DATA) {
 
   // Whole days a stop is worth beyond the hours a driving day leaves for it: what its sources suggest, or for a city
   // one day for every five sights we list.
-  const SIGHTS = DATA.CITY_ATTRACTIONS || {}, REST_MOST = 2;
+  const SIGHTS = DATA.CITY_ATTRACTIONS || {}, sightsAt = id => DATA.SIGHT_COUNTS?.[id] ?? (SIGHTS[id] || []).length, REST_MOST = 2;
   const restRoom = id => Math.min(REST_MOST, STAYS[id] ? Math.round(((STAYS[id].max || STAYS[id].min) - planStay(id)) / 8)
-    : POIS[id].type === 'city' ? Math.floor((SIGHTS[id] || []).length / 5) : 0);
+    : POIS[id].type === 'city' ? Math.floor(sightsAt(id) / 5) : 0);
   // Puts up to `spare` days without driving after the days that end at a stop. Nobody needs a day off at home.
   function restDays(days, spare, home) {
     const room = new Map(), extra = new Map(), share = ([id, left]) => left / (1 + (extra.get(id) || 0)); // spread over the stops

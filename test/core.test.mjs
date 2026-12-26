@@ -1757,5 +1757,22 @@ test('each language has a page of its own for search engines, and they all point
   assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>([^<]+)</g)].map(m => m[1]), [`${SITE}/`, ...PAGES.map(p => `${SITE}/${p.path}`)]);
   assert.ok(read('robots.txt').includes(`Sitemap: ${SITE}/sitemap.xml`) && !read('robots.txt').includes('Disallow'));
   assert.deepEqual(Object.keys(TEXTS).sort(), Object.keys(text.LANG_COL).sort());
-  assert.deepEqual(open.filter(f => !/^share\//.test(f)).sort(), ['index.html', 'sitemap.xml', 'robots.txt', 'favicon.png', ...PAGES.map(p => `${p.path}.html`)].sort(), 'nothing else is published');
+  assert.deepEqual(open.filter(f => !/^share\//.test(f)).sort(), ['index.html', 'version.txt', 'sw.js', 'manifest.webmanifest', 'icon-512.png', 'icon-mask-512.png', 'sitemap.xml', 'robots.txt', 'favicon.png', ...PAGES.map(p => `${p.path}.html`)].sort(), 'nothing else is published');
+});
+
+test('the page carries its data in the order they are needed, and says which version it is', () => {
+  const page = read('index.html'), at = part => page.indexOf(`<script type="application/json" id="data-${part}">`), part = p => JSON.parse(page.slice(page.indexOf('>', at(p)) + 1, page.indexOf('</script>', at(p))));
+  const [places, routes, cards] = ['places', 'routes', 'cards'].map(part);
+  assert.ok(at('places') > 0 && at('places') < page.indexOf('function startApp()') && page.indexOf('function startApp()') < at('routes') && at('routes') < at('cards'));
+  assert.deepEqual(Object.keys(places.POIS), Object.keys(cards.POIS));
+  assert.ok(Object.keys(D.POIS).every(id => id in places.POIS));
+  assert.ok(routes.ROAD_LINES.roads.length > 900 && !places.ROAD_LINES, 'no figures without the roads');
+  for (const id of ['la', 'zion']) assert.ok(places.POIS[id].name && !places.POIS[id].summary && cards.POIS[id].summary && cards.POIS[id].truth.fact, id);
+  // Whatever comes last leaves an empty place for the app to begin with, or it would stop at the start.
+  for (const key of [...Object.keys(routes), ...Object.keys(cards)]) assert.ok(key in places || ['ROAD_LINES', 'ROAD_COUNTRIES', 'PORT_ROADS', 'SIGHT_COUNTS'].includes(key), key);
+  assert.ok(Buffer.byteLength(page.slice(0, at('routes'))) < 2.2e6, 'what a first visit waits for stays small');
+  assert.equal(page.match(/<meta name="version" content="(\w+)">/)[1], read('version.txt').trim());
+  assert.ok(page.slice(0, 5000).includes('<meta name="version"') && page.trimEnd().endsWith('</html>'), 'as sw.js looks for it');
+  const { icons } = JSON.parse(read('manifest.webmanifest'));
+  for (const { src } of icons) assert.ok(existsSync(new URL(`..${src}`, import.meta.url)), src);
 });

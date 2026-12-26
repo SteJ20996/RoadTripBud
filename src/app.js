@@ -1,4 +1,5 @@
-// UI and map engines. Expects DATA, EXTRA_NAMES and T2S from the build, plus core.js and i18n.js.
+// UI and map engines. Runs inside startApp(), with EXTRA_NAMES and T2S from the build, core.js and i18n.js before it, and DATA from load.js,
+// which may still be filling up: HERE says what has come, and arrived() at the end takes in the rest.
 const core = createCore(DATA);
 const { POIS, CITY_MICRO, CITY_ATTRACTIONS } = DATA;
 const $ = id => document.getElementById(id);
@@ -103,6 +104,7 @@ state.trips = state.trips.filter(r => POIS[r?.origin] && Array.isArray(r.selecte
 state.voyage = cleanVoyage(state.voyage);
 const save = () => store.set(STORE, JSON.stringify(Object.fromEntries(Object.keys(DEFAULTS).map(k => [k, state[k]]))));
 
+let kept = false; // whether this page is stored on the device, see keepPage
 let plan = null;
 let order = new Map(); // station id -> position in the route
 
@@ -217,6 +219,8 @@ function applyLanguage() {
   $('langSelect').value = state.lang;
   $('helloBtn').title = t('helloOpen');
   renderHello();
+  renderNews();
+  renderKept();
 }
 
 // ===================================================================== toast
@@ -250,6 +254,11 @@ function replan() {
 }
 function tripChanged({ fit = false } = {}) {
   replan();
+  redraw();
+  if (fit) fitRoute();
+  loadTripWeather();
+}
+function redraw() {
   renderSummary();
   renderTrip();
   renderPlaces();
@@ -257,8 +266,13 @@ function tripChanged({ fit = false } = {}) {
   renderCard();
   renderRecent();
   drawMap();
-  if (fit) fitRoute();
-  loadTripWeather();
+}
+// What is still on its way, did not come, or needs a signal. A part of the page that waits for its data says so by itself.
+const waiting = part => HERE.has(part) ? '' : `<p class="empty">${esc(t(HERE.has('end') ? 'loadingCut' : 'loading'))}</p>`;
+function renderNews() {
+  const cut = HERE.has('end') && !HERE.has('cards'), text = cut ? 'loadingCut' : !HERE.has('cards') ? 'loadingMore' : navigator.onLine === false ? 'offline' : '';
+  $('news').hidden = !text;
+  $('news').innerHTML = text && `${esc(t(text))}${cut ? ` <button type="button" class="link">${esc(t('reload'))}</button>` : ''}`;
 }
 // The route stays the same; only what is shown about nights and campgrounds changes.
 function travelChanged() {
@@ -798,6 +812,8 @@ function renderOrigin() {
   $('originRegions').hidden = !!(far || q || area && !tours);
   $('originBack').hidden = !far && (!area || !!q) || tours;
   $('originTitle').textContent = tours ? t(pick.title) : far ? t('farTitle', { name: nameOf(POIS[far]) }) : area && !q ? stateName(area) : t(pick.title);
+  const wait = air ? waiting('cards') : tours || hops ? waiting('routes') : '';
+  if (wait) { $('originBody').innerHTML = wait; return; }
   if (tours) return renderTours(q);
   if (air) return renderAir(q);
   if (hops) return renderHops(q);
@@ -962,7 +978,7 @@ function renderPlan() {
   const start = loop ? draft.radius : draft.detour, ready = origin && (loop || end);
   const wishes = { ...tripOpts(), ...prefs, origin, end: loop ? '' : end, via, days, radius: start, widest: draft.rangeSet ? 0 : loop ? WIDEST_LOOP : WIDEST_LINE,
     only: tour?.stops, voyage: !tour && voyageFits(origin) ? voyageOf() : null, way: draft.way };
-  const r = draft.result = !ready ? null : core.planTrip(wishes);
+  const r = draft.result = !ready || !HERE.has('routes') ? null : core.planTrip(wishes);
   if (draft.way && r && (r.route.length < 2 || tour || wishes.voyage)) { draft.way = 0; return renderPlan(); } // nothing on that side any more
   // More than a month only once the drive is long enough. A change that shortens it brings the days down with it.
   const total = r ? r.days.reduce((s, x) => s + x.miles, 0) : 0, fitted = !!r && r.route.length > 1 && r.minDays <= days;
@@ -1004,7 +1020,7 @@ function renderPlan() {
   $('planPreview').innerHTML = '';
   $('planLimitNote').hidden = prefs.limitHours <= Math.max(9, prefs.idealHours);
   if (use) showWays($('planWays'), wishes, draft.way ? null : r); else { $('planWays').job = 0; $('planWays').innerHTML = ''; }
-  if (!r) return say(esc(t(origin ? 'planPickEnd' : 'planPickStart')));
+  if (!r) return say(ready ? waiting('routes') : esc(t(origin ? 'planPickEnd' : 'planPickStart')));
   if (r.minDays > days) {
     return say(`${esc(t('planLong', { days: daysText(r.minDays) }))} ${r.minDays <= MOST_DAYS ? `<button type="button" class="link" data-days="${r.minDays}">${esc(t('planUseDays', { days: daysText(r.minDays) }))}</button>` : ''}`);
   }
@@ -1415,7 +1431,8 @@ function parkLines(parks) {
   });
 }
 // Seasonal roads that carry through traffic, in the parks and elsewhere, and whether a drive between two stops follows them.
-const THROUGH = [...new Map([...Object.values(ROADS.parks).flatMap(g => g.roads).filter(r => r.through), ...ROADS.winter].map(r => [r.name, r])).values()], followed = {}; // two parks may share a road
+let THROUGH = [];
+const followed = {};
 const shutOnLeg = (l, day) => l.sea ? [] : THROUGH.filter(r => core.roadSpan(r, day).shut &&
   (followed[`${r.name}|${[l.from, l.to].sort()}`] ??= r.line.some(x => core.followsRoad(l.from, l.to, core.decodeLine(x)))));
 const listText = names => new Intl.ListFormat(locale(), { type: 'conjunction' }).format(names);
@@ -2032,7 +2049,8 @@ function openExport() {
   $('exportTitle').focus();
 }
 function renderExport() {
-  const text = tripText(exporting.full);
+  const wait = !HERE.has('cards'), text = wait ? t(HERE.has('end') ? 'loadingCut' : 'loading') : tripText(exporting.full);
+  for (const id of ['exportCopy', 'exportShare', 'exportSave']) $(id).disabled = wait;
   press('#exportSize button', 'size', exporting.full ? 'full' : 'short');
   $('exportText').value = text;
   $('exportText').scrollTop = 0;
@@ -2276,7 +2294,7 @@ function cruiseHtml(x, i, id) {
 }
 // ===================================================================== sightseeing flights: helicopters, small planes, seaplanes and balloons
 const AIR = DATA.AIR, AIR_KINDS = ['helicopter', 'plane', 'seaplane', 'balloon'];
-const RIDES = Object.entries(AIR.rides).flatMap(([stop, list]) => list.map((r, i) => ({ ...r, stop, i })));
+let RIDES = [];
 const rideName = r => state.lang.startsWith('zh') ? content(r.name) : r.latin || content(r.name);
 const flyer = r => AIR.operators[r.op], flyerName = o => state.lang.startsWith('zh') ? content(o.name) : o.latin;
 const ridePrice = r => t(r.price.per === 'person' ? 'airFrom' : 'airFromAll', { p: new Intl.NumberFormat(locale(), { style: 'currency', currency: r.price.cur, maximumFractionDigits: 0 }).format(r.price.amount) });
@@ -2342,7 +2360,8 @@ function chooseRide(key) {
 }
 
 // ===================================================================== scheduled flights between islands
-const HOPS = DATA.HOPS, HOP_KEYS = Object.keys(HOPS.routes).filter(k => HOPS.routes[k].airlines.length);
+const HOPS = DATA.HOPS;
+let HOP_KEYS = [];
 const airportName = code => { const { city } = HOPS.airports[code]; return state.lang.startsWith('zh') ? content(city[0]) : city[1]; };
 const airportText = code => `${airportName(code)} ${code}`;
 const flightName = c => `${airportText(c.from)} ${arrow()} ${airportText(c.to)}`;
@@ -2562,7 +2581,7 @@ function renderCard() {
   el.hidden = !c;
   if (!c) return;
   const top = el.querySelector('.body')?.scrollTop || 0;
-  el.innerHTML = c.sight ? sightCard(c.id, c.sight) : c.line ? lineCard(c.id, c.line) : c.ride != null ? rideCard(c.id, c.ride) : c.hop ? hopCard(c.id, c.hop) : isCampus(POIS[c.id]) ? campusCard(c.id) : isPort(POIS[c.id]) ? portCard(c.id) : poiCard(c.id);
+  el.innerHTML = !HERE.has('cards') ? `${cardHead(nameOf(POIS[c.id]), esc(placeLine(POIS[c.id])))}<div class="body">${waiting('cards')}</div>` : c.sight ? sightCard(c.id, c.sight) : c.line ? lineCard(c.id, c.line) : c.ride != null ? rideCard(c.id, c.ride) : c.hop ? hopCard(c.id, c.hop) : isCampus(POIS[c.id]) ? campusCard(c.id) : isPort(POIS[c.id]) ? portCard(c.id) : poiCard(c.id);
   el.dataset.key = `${c.id}/${c.sight || c.line || c.ride || c.hop || ''}`;
   cardPrices(el.querySelector('.body'), c.id);
   el.querySelector('.body').scrollTop = top;
@@ -2643,7 +2662,7 @@ function halfWay(path) {
   let left = step.reduce((a, b) => a + b, 0) / 2;
   return path[Math.max(0, step.findIndex(s => (left -= s) <= 0))];
 }
-const sightCities = [...new Set([...Object.keys(CITY_MICRO), ...Object.keys(CITY_ATTRACTIONS)])]; // not every city has safety zones
+let sightCities = [];
 function microCities(center) {
   return sightCities.filter(id => {
     const [lat, lon] = CITY_MICRO[id]?.center || [POIS[id].lat, POIS[id].lon];
@@ -2651,14 +2670,14 @@ function microCities(center) {
   });
 }
 // Between a country and a city: the sights inside the map that stand clear of every stop and of each other (tools/zoom_from.mjs).
-const clearSights = Object.entries(CITY_ATTRACTIONS).flatMap(([id, list]) => list.filter(a => a.zoom).map(a => ({ id, a })));
+let clearSights = [];
 function sightsInView() {
   const z = Math.round(state.zoom);
   if (isMicro() || z < 7) return [];
   const seen = engine().sees();
   return clearSights.filter(({ a }) => a.zoom <= z && seen(a));
 }
-const parkIds = Object.keys(POIS).filter(hasPark);
+let parkIds = [];
 function microParks(center) {
   return parkIds.filter(id => Math.abs(POIS[id].lat - center[0]) < 1.5 && Math.abs(POIS[id].lon - center[1]) < 2);
 }
@@ -3550,6 +3569,7 @@ applyLanguage();
 showTab('trip');
 leafletEngine.show(true);
 leafletEngine.setBase();
+listData();
 tripChanged();
 $('intro').remove();
 // Only one view at the start: Leaflet begins to zoom a moment later, and would leave a route opened by a link for the view before it.
@@ -3560,3 +3580,55 @@ if (!openShared() && !openFromPage()) {
 }
 loadRates();
 document.fonts?.ready.then(() => engine().tidy());
+
+// ===================================================================== the rest of the data
+// Lists made from it once, and again when more has come.
+function listData() {
+  THROUGH = [...new Map([...Object.values(ROADS.parks).flatMap(g => g.roads).filter(r => r.through), ...ROADS.winter].map(r => [r.name, r])).values()]; // two parks may share a road
+  sightCities = [...new Set([...Object.keys(CITY_MICRO), ...Object.keys(CITY_ATTRACTIONS)])]; // not every city has safety zones
+  clearSights = Object.entries(CITY_ATTRACTIONS).flatMap(([id, list]) => list.filter(a => a.zoom).map(a => ({ id, a })));
+  parkIds = Object.keys(POIS).filter(hasPark);
+  RIDES = Object.entries(AIR.rides).flatMap(([stop, list]) => list.map((r, i) => ({ ...r, stop, i })));
+  HOP_KEYS = Object.keys(HOPS.routes).filter(k => HOPS.routes[k].airlines.length);
+}
+// More data has come: what is on the screen is drawn again with it.
+function arrived(part) {
+  listData();
+  sightIndex = landsFor = null;
+  if (part === 'routes') {
+    Object.assign(core, createCore(DATA));
+    tourTrips.clear();
+    tripChanged();
+    if ($('planDialog').open) renderPlan();
+  } else {
+    if (state.card) { loadLive(state.card.id); loadWeather(state.card.id); }
+    loadTripWeather();
+    redraw();
+  }
+  if ($('originDialog').open) renderOrigin();
+  if ($('exportDialog').open) renderExport();
+  renderNews();
+}
+on('news', 'click', e => { if (e.target.closest('button')) location.reload(); });
+for (const x of ['online', 'offline']) addEventListener(x, () => { renderNews(); if (x === 'online') { tileErrors = 0; engine().setBase(); } });
+
+// ===================================================================== without a signal
+// The page keeps itself on the device, see sw.js.
+async function keepPage() {
+  if (!navigator.serviceWorker || !/^https?:$/.test(location.protocol)) return;
+  try {
+    navigator.serviceWorker.addEventListener('message', e => { kept = !!e.data.kept; renderKept(); });
+    await navigator.serviceWorker.register('sw.js');
+    (await navigator.serviceWorker.ready).active.postMessage({ version: document.querySelector('meta[name=version]').content, spare: !!navigator.connection?.saveData });
+  } catch { /* the site works without it */ }
+}
+function renderKept() {
+  const apple = /iPhone|iPad/.test(navigator.userAgent) || /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+  $('kept').hidden = !kept;
+  $('kept').textContent = [t('keptNote'), apple && !navigator.standalone && t('keptApple')].filter(Boolean).join(' ');
+}
+function ended() {
+  renderNews();
+  if (HERE.has('cards')) keepPage();
+}
+return { arrived, ended };

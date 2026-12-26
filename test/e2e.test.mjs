@@ -2,10 +2,12 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 // Served from a made-up https address, as on the live site: scripts that run before a file:// page cannot see its saved state.
 const PAGE = 'https://page.test/', HTML = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const VERSION = readFileSync(new URL('../version.txt', import.meta.url), 'utf8');
 const FAKE = readFileSync(new URL('fake-google.js', import.meta.url), 'utf8');
 const D = JSON.parse(readFileSync(new URL('../data/sjrt01_full_geo_data.json', import.meta.url), 'utf8'));
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
@@ -30,7 +32,7 @@ const ADDED = BATCHES.flat().length, ADVISED = BATCHES.flat().filter(p => p.advi
 // Most tests begin with a trip. `state: null` is a first visit, which has none.
 const TRIP = { hello: true, lang: 'zh-TW', rangeSet: false, origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'], states: ['CA', 'NV', 'UT', 'AZ'] };
 async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CLOSED, weather = true, rates = true, tilesUpTo = 99, hash = '', ...more } = {}) {
-  const ctx = await browser.newContext({ locale, ...(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } }) });
+  const ctx = await browser.newContext({ locale, serviceWorkers: 'block', ...(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } }) });
   ctx.setDefaultTimeout(8000);
   const page = await ctx.newPage(), errors = [], urls = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -72,6 +74,37 @@ async function useGoogle(page) {
   await page.click('#keyForm button[type=submit]');
   await page.waitForFunction(() => document.getElementById('engineName').textContent === 'Google');
 }
+// The page from a server of its own, for what depends on how it arrives and on the worker that keeps it. `on.page` answers for the page.
+async function serve(t, page) {
+  const on = { page: page || (r => r.end(HTML)), version: r => r.end(VERSION), asked: [] }, file = p => readFileSync(new URL(`../${p}`, import.meta.url));
+  const srv = createServer((q, r) => {
+    const path = q.url.split('?')[0];
+    on.asked.push(path);
+    r.setHeader('content-type', path === '/' ? 'text/html; charset=utf-8' : path === '/sw.js' ? 'text/javascript' : 'text/plain');
+    r.setHeader('cache-control', 'public, max-age=0, must-revalidate'); // as Cloudflare sends it
+    if (path === '/') return on.page(r);
+    if (path === '/version.txt') return on.version(r);
+    if (path === '/sw.js') return r.end(file('sw.js'));
+    r.statusCode = 404;
+    r.end();
+  });
+  await new Promise(ok => srv.listen(0, ok));
+  on.url = `http://localhost:${srv.address().port}/`;
+  on.close = () => { srv.closeAllConnections(); srv.close(); };
+  t.after(on.close);
+  return on;
+}
+async function visitor(t, state, more = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...more }), errors = [];
+  ctx.setDefaultTimeout(8000);
+  await ctx.route(/^https:/, r => r.request().url().includes('arcgisonline') ? r.fulfill({ contentType: 'image/png', body: PNG }) : r.abort());
+  if (state) await ctx.addInitScript(x => { if (!localStorage.sjrt01_state) localStorage.sjrt01_state = JSON.stringify(x); }, { ...TRIP, ...state });
+  const page = await ctx.newPage();
+  page.on('pageerror', e => errors.push(e.message));
+  t.after(async () => { await ctx.close(); assert.deepEqual(errors, []); });
+  return page;
+}
+const kept = page => page.waitForSelector('#kept:not([hidden])');
 const opts = { concurrency: 4 };
 
 test('browser', opts, async s => {
@@ -1858,6 +1891,121 @@ test('browser', opts, async s => {
       assert.equal(await p.evaluate(() => localStorage.sjrt01_gmaps_key), undefined);
       assert.ok(await p.locator('#leafletMap .leaflet-zones-pane path').count() > 0);
       await useGoogle(p); // a second key can be tried
+    }),
+    s.test('the map and the plan can be used while the rest of the page is on its way', async t => {
+      const [roads, cards] = ['routes', 'cards'].map(x => HTML.indexOf(`<script type="application/json" id="data-${x}"`)), go = [];
+      const s = await serve(t, async r => {
+        r.write(HTML.slice(0, roads));
+        await new Promise(ok => go.push(ok));
+        r.write(HTML.slice(roads, cards));
+        await new Promise(ok => go.push(ok));
+        r.end(HTML.slice(cards));
+      });
+      const p = await visitor(t, { origin: '', selected: [], states: [] }, { serviceWorkers: 'block' });
+      await p.goto(s.url, { waitUntil: 'commit' });
+      await p.waitForSelector('#news:not([hidden])');
+      assert.equal(await text(p, '#news'), '其餘資料載入中…');
+      // A plan waits for the roads instead of giving figures without them.
+      await p.click('[data-tool="plan"]');
+      await p.click('[data-field="planOrigin"]');
+      await p.fill('#originSearch', '西雅圖');
+      await p.locator('#originBody [data-origin="seattle"]').first().click();
+      assert.match(await text(p, '#planSummary'), /資料載入中/);
+      assert.ok(await p.isDisabled('#planApply'));
+      go[0]();
+      await p.waitForSelector('#planApply:enabled');
+      assert.match(await text(p, '#planSummary'), /天.*站/);
+      await p.click('#planApply');
+      await p.waitForSelector('#dayList .day');
+      // A card says that its text is still to come, and fills in by itself.
+      await p.locator('#dayList [data-open]').first().click();
+      assert.match(await text(p, '#card'), /資料載入中/);
+      assert.ok(await p.locator('#news').isVisible());
+      go[1]();
+      await p.waitForSelector('#news', { state: 'hidden' });
+      assert.doesNotMatch(await text(p, '#card'), /資料載入中/);
+      assert.ok((await text(p, '#card')).length > 500);
+      assert.ok(await p.locator('#lands').count(), 'the driving rules of the trip have come too');
+    }),
+    s.test('a connection that breaks off leaves a usable trip, and says what may be missing', async t => {
+      const s = await serve(t, r => r.end(HTML.slice(0, HTML.indexOf('id="data-cards"') + 5e5)));
+      const p = await visitor(t, {}, { serviceWorkers: 'block' });
+      await p.goto(s.url);
+      assert.ok(await p.locator('#dayList .day').count() > 2);
+      assert.match(await text(p, '#news'), /封閉與安全資訊可能不齊/);
+      await p.locator('#dayList [data-open]').first().click();
+      assert.match(await text(p, '#card'), /可能不齊/);
+      s.page = r => r.end(HTML);
+      await Promise.all([p.waitForNavigation(), p.click('#news button')]);
+      await p.waitForSelector('#news', { state: 'hidden' });
+    }),
+    s.test('after one visit the site opens without a signal, and a new version shows at once', async t => {
+      const s = await serve(t), p = await visitor(t, {}), days = () => p.locator('#dayList .day').count(), title = () => p.title();
+      await p.goto(s.url);
+      await kept(p);
+      const before = await days();
+      // The next opening only asks which version is current.
+      s.asked.length = 0;
+      await p.reload();
+      await kept(p);
+      assert.deepEqual(s.asked.filter(x => x !== '/sw.js'), ['/version.txt']);
+      // A new version is there on the very next opening.
+      const next = HTML.replace(VERSION.trim(), 'abcdef123456').replace('</head>', '<meta name="fresh"></head>');
+      s.page = r => r.end(next);
+      s.version = r => r.end('abcdef123456\n');
+      await p.reload();
+      assert.equal(await p.locator('meta[name=fresh]').count(), 1);
+      await kept(p);
+      // No answer in time: the kept page opens, and the newer one the time after.
+      s.page = r => r.end(HTML);
+      s.version = r => setTimeout(() => r.end(VERSION), 2500);
+      const from = Date.now();
+      await p.reload({ waitUntil: 'domcontentloaded' });
+      assert.ok(Date.now() - from < 12e3);
+      assert.equal(await p.locator('meta[name=fresh]').count(), 1);
+      const stored = () => p.evaluate(async () => (await (await caches.open('page')).match(location.href)).headers.get('x-version'));
+      for (let i = 0; i < 60 && await stored() !== VERSION.trim(); i++) await p.waitForTimeout(100);
+      assert.equal(await stored(), VERSION.trim());
+      // Nobody answers at all.
+      s.close();
+      await p.context().setOffline(true);
+      await p.reload();
+      assert.equal(await p.locator('meta[name=fresh]').count(), 0);
+      assert.equal(await days(), before);
+      assert.match(await text(p, '#news'), /目前沒有網路/);
+      await p.locator('#dayList [data-open]').first().click();
+      assert.ok((await text(p, '#card')).length > 500);
+      assert.match(await text(p, '#lands'), /911/);
+      // A language page leads to the app as well.
+      await p.goto(`${s.url}en`);
+      assert.equal(p.url(), s.url);
+      assert.equal(await days(), before);
+    }),
+    s.test('the address without https leads on, with the trips saved there and without a key', async t => {
+      const p = await visitor(t, null, { serviceWorkers: 'block' }), old = 'http://roadtripbutler.com/', now = 'https://roadtripbutler.com/';
+      await p.context().route(/^https?:\/\/roadtripbutler\.com\/(plain)?$/, r => r.fulfill({ contentType: 'text/html; charset=utf-8', body: r.request().url().endsWith('plain') ? '<p>' : HTML }));
+      const trips = [{ origin: 'seattle', end: '', selected: ['seattle', 'rainier'], days: 2 }];
+      await p.goto(`${old}plain`);
+      await p.evaluate(x => { localStorage.sjrt01_state = JSON.stringify(x); localStorage.sjrt01_gmaps_key = 'secret'; }, { ...TRIP, trips });
+      await p.goto(old).catch(() => { /* sent on before it was done */ });
+      await p.waitForURL(now);
+      await p.waitForSelector('#dayList .day');
+      const saved = await p.evaluate(() => ({ state: JSON.parse(localStorage.sjrt01_state), key: localStorage.sjrt01_gmaps_key }));
+      assert.deepEqual([saved.state.origin, saved.state.selected.length, saved.state.trips[0]?.origin, saved.key], ['la', TRIP.selected.length, 'seattle', undefined]);
+      // Anyone can write such a link: it changes nothing for who has trips here, and brings nothing that could be read as markup.
+      const link = x => `${now}#moved=${encodeURIComponent(JSON.stringify(x))}`, state = () => p.evaluate(() => localStorage.sjrt01_state);
+      await p.goto(`${now}plain`);
+      await p.goto(link({ ...TRIP, origin: 'nyc' }));
+      await p.waitForSelector('#dayList .day');
+      assert.equal(JSON.parse(await state()).origin, 'la');
+      for (const bad of [{ ...TRIP, preset: '<img src=x onerror=alert(1)>' }, { ...TRIP, 'a"b': 1 }]) {
+        await p.goto(`${now}plain`);
+        await p.evaluate(() => localStorage.clear());
+        await p.goto(link(bad));
+        await p.waitForSelector('#dayList > *');
+        assert.equal(JSON.parse(await state()).origin, '');
+        assert.equal(p.url(), now);
+      }
     })
   ]);
 });

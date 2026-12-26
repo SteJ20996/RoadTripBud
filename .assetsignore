@@ -13,5 +13,10 @@
 !sitemap.xml
 !robots.txt
 !favicon.png
+!icon-512.png
+!icon-mask-512.png
+!manifest.webmanifest
+!sw.js
+!version.txt
 !share/
 !share/*.jpg
