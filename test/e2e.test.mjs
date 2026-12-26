@@ -874,7 +874,7 @@ test('browser', opts, async s => {
       const summer = await open(t, { state: { ...state, startDate: '2027-07-20' } });
       assert.doesNotMatch(await days(summer), /這天通常封閉/);
       const us = await open(t);
-      assert.doesNotMatch(await text(us, '#tripTools'), /OpenStreetMap/);
+      assert.match(await text(us, '#tripTools'), /OpenStreetMap/, 'its driving times come from there too');
     }),
     s.test('a link to a news report or a ticket seller is not called the official site', async t => {
       const p = await open(t, { state: { lang: 'zh-TW' } });
@@ -922,12 +922,14 @@ test('browser', opts, async s => {
       const second = [...new Set(await names())];
       assert.equal(second[1], first.at(-1));
       assert.ok(await p.locator('#dayList .tip.bad').count());
-      const problems = async () => +(await text(p, '#tripTools .dir [aria-pressed=true]')).match(/(\d+) 處/)?.[1] || 0;
+      // set out at ten, and another order of the stops fits the clock better
+      const late = await open(t, { state: { startDate: '2099-12-07', departHour: 10 } });
+      const problems = async () => +(await text(late, '#tripTools .dir [aria-pressed=true]')).match(/(\d+) 處/)?.[1] || 0;
       const before = await problems();
-      await p.click('#tripTools [data-tool=timed]');
+      await late.click('#tripTools [data-tool=timed]');
       assert.ok(await problems() < before);
-      assert.match(await text(p, '#tripTools'), /已依開放時間/);
-      assert.match(await text(p, '#dayList .day-head'), /12月7日/);
+      assert.match(await text(late, '#tripTools'), /已依開放時間/);
+      assert.match(await text(late, '#dayList .day-head'), /12月7日/);
     }),
 
     s.test('trip and language survive a reload', async t => {

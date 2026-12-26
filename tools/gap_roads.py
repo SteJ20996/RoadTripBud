@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Trace the roads that Natural Earth's road map lacks outside East Asia, so that a leg does not go hundreds of miles round.
 
-  python3 -I tools/gap_roads.py <python packages: pyarrow requests numpy scipy shapely pyshp> <Natural Earth admin1 folder> <out folder> <pairs.json>
+  python3 -I tools/gap_roads.py <python packages: pyarrow requests numpy scipy shapely pyshp> <Natural Earth admin1 folder> <out folder> <pairs.json> [only these: seattle-olympic,oslo-bergen]
 
 pairs.json is the output of tools/road_pairs.mjs, read for the places of the stops. Uses the same open Overture Maps data as
 tools/east_roads_fetch.py (© OpenStreetMap contributors, Overture Maps Foundation, ODbL) and keeps what it fetched in the out
-folder, so a broken run can go on; after a change to the pairs start with an empty one. Writes data/gap_roads.json: one road between the two stops of each pair below, with its
+folder, so a broken run can go on; after a change to the pairs start with an empty one. With a list of pairs it traces only those and
+keeps the others as they are. Writes data/gap_roads.json: one road between the two stops of each pair below, with its
 miles, free-flow minutes and the countries it runs through. The minutes are estimates: speeds by class, less on winding roads.
 """
-import concurrent.futures as cf, glob, io, json, os, pickle, sys
+import concurrent.futures as cf, functools, glob, io, json, os, pickle, sys
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ADMIN, OUT, STOPS = sys.argv[2], sys.argv[3], json.load(open(sys.argv[4]))['stops']
+ONLY = {tuple(p.split('-')) for p in sys.argv[5].split(',')} if len(sys.argv) > 5 else None
 del sys.argv[4:]  # the next module would take it for the release to read
 import east_roads_fetch as src
 import numpy as np
@@ -27,22 +29,36 @@ krakow zakopane, ceskykrumlov wachau, wachau hallstatt, matera alberobello, chit
 launceston cradlemountain, greatoceanroad grampians, siemreap phnompenh, seville ronda, ronda malaga, granada cordoba_es,
 piran ljubljana, rio paraty, paraty ouropreto, riga sigulda, zadar split, salento medellin, athens nafplio, bangkok khaoyai,
 milan como, lugano engadin, zermatt chamonix'''
-# Preset corridors that tools/road_lines.py could not trace along the roads they name; without a road the app only has a guess.
-PAIRS += ''', hb mv, jt lv, dv rrc, dv lv, seq dv, patagonia_cl elcalafate'''
-PAIRS = [tuple(p.split()) for p in PAIRS.replace('\n', ' ').split(',')]
+# Preset corridors that tools/road_lines.py could not trace along the roads they name; without a road the app only has a guess. Two more
+# go by a ferry or a car train, which this cannot follow: tools/road_times.py sets their hours.
+PAIRS += ''', hb mv, jt lv, dv rrc, dv lv, seq dv, patagonia_cl elcalafate, seattle olympic, orlando everglades,
+munich neuschwanstein, oslo bergen, hobart cradlemountain, atacama uyuni, buenosaires iguazu'''
+# Found by checking the hours against published ones (data/drive_checks.json): the direct road is missing. The last two lines are neighbours with a way round
+# that is a fifth or more longer than the road signs say.
+PAIRS += ''', bogota medellin, kotor durmitor, launceston strahan, hanoi sapa,
+windhoek swakopmund, manali rishikesh, colca puno, durmitor sarajevo, durmitor mostar,
+kotor sarajevo, provence verdon, cologne luxembourg, brussels champagne, zagreb plitvice, napier taranaki, belgrade durmitor'''
+PAIRS = ALL = [tuple(p.split()) for p in PAIRS.replace('\n', ' ').split(',')]
+if ONLY:
+    PAIRS = [p for p in ALL if p in ONLY]
 # The South African park service asks drivers to keep off these two (UK Foreign Office, December 2026).
 AVOID = {('addo', 'gardenroute'): 'R335', ('kruger', 'drakensberg'): 'R538', ('kruger', 'eswatini'): 'R538'}
-WIDE = {('siemreap', 'phnompenh'): 1.1, ('seq', 'dv'): 1.4, ('patagonia_cl', 'elcalafate'): 1.3, ('dv', 'lv'): 0.7, ('dv', 'rrc'): 0.7}  # degrees to either side, where the road swings far out
+WIDE = {('siemreap', 'phnompenh'): 1.1, ('seq', 'dv'): 1.4, ('patagonia_cl', 'elcalafate'): 1.3, ('dv', 'lv'): 0.7, ('dv', 'rrc'): 0.7,
+        ('seattle', 'olympic'): 0.8, ('orlando', 'everglades'): 1.6, ('buenosaires', 'iguazu'): 2}  # degrees to either side, where the road swings far out
 SPEED = {'motorway': 112, 'trunk': 92, 'primary': 80, 'secondary': 68, 'tertiary': 52}  # km/h
 SLOW = {'chitwan': 0.55, 'siemreap': 0.8}  # road works and poor surfaces, set against published driving times
 WINDING, CROSSING = 560, 3  # degrees of turning in a km that double the time; seconds for each junction with another main road
 MILE = 1.609344
-VIA = {('seq', 'dv'): (-117.95, 36.07)}  # the corridor goes by US-395 and CA-190, not by Trona, which is a little shorter
+INSIDE = {('buenosaires', 'iguazu'): 'AR'}  # shorter through Uruguay and Brazil, but the corridor stays in the country
+# The corridors go by US-395 and CA-190, not by Trona, which is a little shorter, and by Alligator Alley, not by Miami.
+VIA = {('seq', 'dv'): (-117.95, 36.07), ('orlando', 'everglades'): (-81.35, 26.155)}
 
 
+@functools.cache
 def area(pair):
     a, b = [(STOPS[i]['lon'], STOPS[i]['lat']) for i in pair]
-    return shapely.LineString([a, b]).buffer(WIDE.get(pair) or max(0.35, 0.28 * np.hypot(a[0] - b[0], a[1] - b[1])))
+    near = shapely.LineString([a, b]).buffer(WIDE.get(pair) or max(0.35, 0.28 * np.hypot(a[0] - b[0], a[1] - b[1])))
+    return shapely.intersection(near, shapely.union_all([r[1] for r in REGIONS if r[0] == INSIDE[pair]])) if pair in INSIDE else near
 
 
 def files(near):
@@ -178,6 +194,7 @@ def encode(points):
     return ''.join(out)
 
 
+REGIONS = [(r.record['iso_a2'], shapely.geometry.shape(r.shape.__geo_interface__)) for r in shapefile.Reader(f'{ADMIN}/ne_10m_admin_1_states_provinces', encoding='utf-8', encodingErrors='replace').iterShapeRecords()]
 if __name__ == '__main__':
     near = shapely.union_all([area(p) for p in PAIRS])
     shapely.prepare(near)
@@ -185,13 +202,16 @@ if __name__ == '__main__':
     ROWS = [r for f in sorted(glob.glob(OUT + '/*.pickle')) for r in pickle.load(open(f, 'rb'))]
     TREE = shapely.STRtree(shapely.box(*np.array([[*r[2].min(0), *r[2].max(0)] for r in ROWS]).T))
     src.say(len(ROWS), 'roads')
-    regions = [(r.record['iso_a2'], shapely.geometry.shape(r.shape.__geo_interface__)) for r in shapefile.Reader(f'{ADMIN}/ne_10m_admin_1_states_provinces', encoding='utf-8', encodingErrors='replace').iterShapeRecords()]
     roads, codes = [], []
     with Pool(4) as pool:
         for pair, (miles, minutes, points, spur) in zip(PAIRS, pool.imap(trace, PAIRS)):
             line = shapely.get_coordinates(shapely.LineString(points).simplify(0.002))
             roads.append(f'{pair[0]} {pair[1]} {miles:.1f} {minutes:.0f} - - {encode(line)}')
-            codes.append(lands(line, [r for r in regions if shapely.intersects(r[1], area(pair))]))
+            codes.append(lands(line, [r for r in REGIONS if shapely.intersects(r[1], area(pair))]))
             src.say(*pair, f'{miles:.0f} mi, {miles * MILE:.0f} km, {minutes / 60:.1f} h, stops off the road by', *(f'{s:.1f}' for s in spur), 'mi,', codes[-1])
-    text = json.dumps({'checked': '2026-12-25', 'source': f'Overture Maps {src.RELEASE}, © OpenStreetMap contributors (ODbL)', 'lands': codes, 'roads': roads}, ensure_ascii=False, indent=0)
+    if ONLY:
+        old = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../data/gap_roads.json')))
+        known = {**{tuple(r.split(' ', 2)[:2]): (r, c) for r, c in zip(old['roads'], old['lands'])}, **{p: x for p, x in zip(PAIRS, zip(roads, codes))}}
+        roads, codes = zip(*(known[p] for p in ALL if p in known))
+    text = json.dumps({'checked': '2026-12-26', 'source': f'Overture Maps {src.RELEASE}, © OpenStreetMap contributors (ODbL)', 'lands': codes, 'roads': roads}, ensure_ascii=False, indent=0)
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../data/gap_roads.json'), 'w').write(text + '\n')

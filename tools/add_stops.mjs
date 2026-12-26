@@ -106,14 +106,15 @@ const PORT_STATES = { AU: 'OC-AU', NZ: 'OC-NZ', SG: 'SEA-SG', GB: 'EU-UK', CN: '
 const portState = c => c.startsWith('US-') ? c.slice(3) : c.startsWith('CA-') ? c : PORT_STATES[c.split('-')[0]] || `EU-${c}`;
 const countryOf = state => !state.includes('-') ? 'US' : state;
 // calls: data/cruise_calls.json, where each call of each cruise lies; every trip then carries `at`, a [lat, lon] for each call.
-export function addPorts(data, cruise, roads = null, calls = null) {
+export function addPorts(data, cruise, roads = null, calls = null, times = null) {
   const stops = Object.values(data.POIS).filter(p => p.type !== 'campus' && p.type !== 'port');
   const { ports, ...rest } = cruise;
   data.CRUISE = { ...rest, ports: {} };
   // Roads traced from each port to its nearest stops (tools/port_roads.mjs): every row is in one country, so none needs road_countries.json.
   if (roads) {
     if (roads.roads.some(r => r.split(' ')[4] === '-')) throw new Error('port_roads.json: every road needs its country');
-    data.PORT_ROADS = { roads: roads.roads, ports: roads.ports };
+    if (times && times.ports.length !== roads.roads.length) throw new Error('road_times.json is out of step with port_roads.json: run tools/road_times.py');
+    data.PORT_ROADS = { roads: times ? roads.roads.map((row, i) => withTime(row, times.ports[i])) : roads.roads, ports: roads.ports };
   }
   for (const [key, port] of Object.entries(ports)) {
     const id = `port_${key}`, state = portState(port.country), at = port.terminals[0];
@@ -153,17 +154,37 @@ export function markMedia(data) {
 }
 
 // The roads of China, Japan, Korea and Taiwan (data/east_roads.json, traced from OpenStreetMap) follow those traced from Natural Earth.
-// Their minutes are driving times; the minutes of the others only tell which way is quicker. After them come the few roads elsewhere
-// that Natural Earth lacks (data/gap_roads.json), from the same source.
-export function addRoads(data, east, gaps) {
-  const { roads, corridors } = data.ROAD_LINES;
+// Their minutes are driving times. Those of the others come from data/road_times.json, which follows each of them on OpenStreetMap.
+// After them come the few roads elsewhere that Natural Earth lacks (data/gap_roads.json), from the same source.
+const withTime = (row, time) => { const [a, b, was, minutes] = row.split(' ', 4); return `${a} ${b} ${time}${row.slice(a.length + b.length + was.length + minutes.length + 3)}`; };
+export function addRoads(data, east, gaps, times) {
+  const { roads, corridors } = data.ROAD_LINES, lands = data.ROAD_COUNTRIES.roads.split(',');
+  if (times.roads.length !== roads.length) throw new Error('road_times.json is out of step with road_lines.json: run tools/road_times.py');
+  // How much of each road is expressway, in fiftieths, can be read back from the minutes it was drawn with: those came from 65 mph on
+  // expressways and about 45 elsewhere (68 and 55 in North America). Then the real miles and minutes take their place.
+  data.ROAD_LINES.fast = roads.map((row, i) => {
+    const [, , miles, minutes, land] = row.split(' ', 5), [slow, top] = land === '-' ? [45, 65] : [55, 68], [d] = times.roads[i].split(' ');
+    roads[i] = withTime(row, times.roads[i]);
+    if (/\d/.test(lands[i])) lands[i] = lands[i].replace(/[\d.]+/g, x => (x * d / miles).toFixed(1));
+    return String.fromCharCode(48 + Math.round(50 * Math.max(0, Math.min(1, (1 / slow - minutes / 60 / miles) / (1 / slow - 1 / top) || 0))));
+  }).join('');
+  const sums = {};
+  for (const row of east.roads) { const [, , miles, minutes, land] = row.split(' ', 5), s = sums[land] ||= [0, 0]; s[0] += +miles; s[1] += +minutes; }
+  data.ROAD_LINES.mph = { ...times.mph, ...Object.fromEntries(Object.entries(sums).map(([land, [miles, minutes]]) => [land, Math.round(miles / minutes * 60)])) };
+  data.ROAD_LINES.set = times.set;
+  for (const [key, text] of Object.entries(times.corridors)) {
+    const [miles, minutes] = text.split(' '), [was, line] = corridors[key].split(' ');
+    corridors[key] = `${miles} ${line} ${minutes}`;
+    if (data.ROAD_COUNTRIES.corridors[key]) data.ROAD_COUNTRIES.corridors[key] = data.ROAD_COUNTRIES.corridors[key].replace(/(?<=[A-Z]{2})[\d.]+/g, x => (x * miles / was).toFixed(1));
+  }
   data.ROAD_LINES.timed = roads.length;
   roads.push(...east.roads);
   data.ROAD_LINES.gaps = roads.length;
-  roads.push(...gaps.roads);
+  if (times.gaps.length !== gaps.roads.length) throw new Error('road_times.json is out of step with gap_roads.json: run tools/road_times.py');
+  roads.push(...gaps.roads.map((row, i) => withTime(row, times.gaps[i])));
   Object.assign(corridors, east.corridors);
   for (const [a, b] of gaps.roads.map(r => r.split(' ', 2))) { delete corridors[`${a}|${b}`]; delete corridors[`${b}|${a}`]; } // it knows better
-  data.ROAD_COUNTRIES.roads += ','.repeat(east.roads.length) + ',' + gaps.lands; // the rows of the first name their country themselves
+  data.ROAD_COUNTRIES.roads = lands.join() + ','.repeat(east.roads.length) + ',' + gaps.lands; // the rows of the first name their country themselves
   return data;
 }
 

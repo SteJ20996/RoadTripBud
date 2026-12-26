@@ -852,7 +852,7 @@ const roundUp = mi => Math.ceil(mi / 25) * 25;
 const DAY_TIERS = [[7000, 90], [5000, 60], [3000, 45], [0, 30]];
 const MOST_DAYS = DAY_TIERS[0][1], BASE_DAYS = DAY_TIERS[DAY_TIERS.length - 1][1];
 const mostDays = mi => DAY_TIERS.find(([least]) => mi >= least)[1];
-const rangeText = (loop, mi, id) => loop ? t('planDrive', { d: distText(mi, id), h: hoursText(mi * 1.24 / 58) }) : t('planLine', { d: distText(mi, id) });
+const rangeText = (loop, mi, id) => loop ? t('planDrive', { d: distText(mi, id), h: hoursText(mi / core.crowMph(id)) }) : t('planLine', { d: distText(mi, id) });
 // The numbers beside the sliders, which follow a finger at once even while the plan waits.
 function prefLabels(prefs) {
   const mix = t('mixValue', { p: 100 - prefs.mixPct, c: prefs.mixPct });
@@ -1247,7 +1247,7 @@ function landHtml(p) {
   const code = core.countryAt(p), c = RULES[code];
   return c ? `<div class="guide"><details><summary>${esc(t('drvIn', { name: landName(code) }))}<small>${dots(t(c.side === 'L' ? 'sideL' : 'sideR'), c.emergency.all || c.emergency.police)}</small></summary>${rulesHtml(code)}</details></div>` : '';
 }
-const onOsm = () => plan.days.some(d => d.legs.some(l => !l.sea && core.roadBetween(l.from, l.to)?.osm)); // the trip drives on roads whose data need a credit
+const onOsm = () => plan.days.some(d => d.legs.some(l => !l.sea && core.roadBetween(l.from, l.to))); // the trip drives on roads whose data need a credit
 const OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
 // Added places were located with OpenStreetMap, whose licence asks for a credit.
 const noteHtml = added => `<p class="hint">${esc(`${t('contentNote')} ${t('refNote')}`.trim())}${added ? `<br>${esc(t('placeData'))} ${OSM}` : ''}</p>`;
