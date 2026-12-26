@@ -5,6 +5,8 @@ const LANGS = [
 ];
 // column order of data/states.txt
 const LANG_IDS = ['zh-TW', 'zh-CN', 'en', 'ko', 'ja', 'fr-FR', 'es-MX', 'pt-BR', 'ar'];
+// Under what a Chinese text of the data has its English in the page: short, so that the page need not carry the Chinese twice.
+const textKey = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
 const LANG_COL = { 'zh-TW': 0, 'zh-CN': 0, en: 1, ko: 2, ja: 3, 'fr-FR': 4, 'es-MX': 5, 'pt-BR': 6, ar: 7 };
 
 const STRINGS = {
@@ -804,7 +806,8 @@ const STRINGS = {
   checkedOn: ['{d} 查證', 'Checked {d}', '{d} 확인', '{d} 確認', 'Vérifié le {d}', 'Verificado el {d}', 'Conferido em {d}', 'تم التحقق في {d}'],
   scoreRule: ['分數依來源分級換算，不是犯罪統計', 'Scores follow a source-based scale, not crime statistics', '점수는 출처 기준 등급이며 범죄 통계가 아닙니다', 'スコアは出典に基づく段階評価で、犯罪統計ではありません', 'Scores selon les sources, pas des statistiques de criminalité', 'Puntajes según las fuentes, no estadísticas de delitos', 'As notas seguem uma escala baseada nas fontes, não estatísticas de crime', 'الدرجات وفق مقياس مبني على المصادر، لا على إحصاءات الجريمة'],
   unofficial: ['開放資訊未能在官方網站完全確認', 'Hours could not be fully confirmed on the official site', '운영 정보를 공식 사이트에서 모두 확인하지 못했습니다', '営業情報は公式サイトで完全には確認できていません', 'Horaires non entièrement confirmés sur le site officiel', 'Horarios no confirmados por completo en el sitio oficial', 'Os horários não puderam ser totalmente confirmados no site oficial', 'تعذّر تأكيد الأوقات كاملة من الموقع الرسمي'],
-  contentNote: ['', 'Station details are written in Chinese.', '장소 상세 정보는 중국어로 제공됩니다.', '各スポットの詳細は中国語で表示されます。', 'Les fiches détaillées sont rédigées en chinois.', 'Los detalles de cada lugar están en chino.', 'Os detalhes das paradas estão em chinês.', 'تفاصيل المحطات مكتوبة بالصينية.'],
+  contentNote: ['', 'Some of these details are still in Chinese only.', '일부 정보는 아직 중국어로만 제공됩니다.', '一部の情報はまだ中国語のみです。', 'Certaines informations ne sont encore qu’en chinois.', 'Algunos detalles siguen solo en chino.', 'Alguns detalhes ainda estão só em chinês.', 'بعض التفاصيل ما زالت بالصينية فقط.'],
+  englishNote: ['', 'AI translated these texts from Chinese, and no one has proofread them. Where it matters, follow the official source.', '설명은 AI가 중국어에서 영어로 옮긴 것이며 교정을 거치지 않았습니다. 중요한 내용은 공식 출처를 따르세요.', '説明は AI が中国語から英語に訳したもので、校正を受けていません。大切な点は公式情報に従ってください。', 'Textes traduits du chinois en anglais par une IA, sans relecture. Pour ce qui compte, suivez la source officielle.', 'Una IA tradujo estos textos del chino al inglés y nadie los ha revisado. En lo importante, sigue la fuente oficial.', 'Uma IA traduziu estes textos do chinês para o inglês, sem revisão. No que for importante, siga a fonte oficial.', 'تُرجمت هذه النصوص من الصينية إلى الإنجليزية بالذكاء الاصطناعي دون مراجعة. في الأمور المهمة اتبع المصدر الرسمي.'],
   refNote: ['評價、安全分與開放時間僅供參考，請以官方公告為準。', 'Reviews, scores and hours are for reference. Official notices take priority.', '평가, 점수, 시간은 참고용이며 공식 공지가 우선합니다.', '評価・スコア・時間は参考情報です。公式発表を優先してください。', 'Avis, scores et horaires à titre indicatif. Les annonces officielles priment.', 'Reseñas, puntajes y horarios son de referencia. Prevalecen los avisos oficiales.', 'Avaliações, notas e horários são apenas referência. Avisos oficiais têm prioridade.', 'التقييمات والدرجات والأوقات للاسترشاد فقط. الأولوية للإعلانات الرسمية.'],
   addStop: ['加入行程', 'Add to trip', '일정에 추가', '旅程に追加', 'Ajouter au trajet', 'Agregar al viaje', 'Adicionar à viagem', 'أضف إلى الرحلة'],
   removeStop: ['從行程移除', 'Remove from trip', '일정에서 제거', '旅程から削除', 'Retirer du trajet', 'Quitar del viaje', 'Remover da viagem', 'أزِل من الرحلة'],

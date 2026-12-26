@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { addStops, addAreas, addCampuses, addNames, addPorts, addRoads, addSights, markMedia, movePins } from './tools/add_stops.mjs';
 import { readTickets } from './tools/costs.mjs';
+import { cardTexts, readEnglish } from './tools/english.mjs';
 import { LOGO_CSS } from './tools/logo.mjs';
 import { headOf, introOf, makePages, SITE_NAME } from './tools/pages.mjs';
 import { setSightZooms, setZooms } from './tools/zoom_from.mjs';
@@ -200,6 +201,14 @@ for (const [key, value] of Object.entries(data)) {
     parts.routes[key] = value;
   } else parts.places[key] = value;
 }
+// The English of what the cards say, for everyone who does not read Chinese. A text without one stops the build.
+const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LANG_COL, textKey }')();
+const english = readEnglish(read('data/english.txt')), texts = [...new Set(cardTexts(data).flatMap(([, rows]) => rows.map(([, zh]) => zh)))], bare = texts.filter(zh => !english.get(zh));
+if (bare.length) throw new Error(`data/english.txt: ${bare.length} texts have no English, first: ${bare[0]}`);
+const ENGLISH = Object.fromEntries(texts.map(zh => [text.textKey(zh), english.get(zh)]));
+if (Object.keys(ENGLISH).length !== texts.length) throw new Error('two texts share a key: change textKey in src/i18n.js');
+parts.places.ENGLISH = {};
+parts.english = { ENGLISH };
 const store = part => `<script type="application/json" id="data-${part}">${json(parts[part])}</script>`;
 const later = part => `${store(part)}\n<script>dispatchEvent(new CustomEvent('data', { detail: '${part}' }))</script>`;
 const app = `(() => {\n'use strict';\nfunction startApp() {\nconst EXTRA_NAMES = ${json(names)};\nconst STATES = ${json(states)};\nconst T2S = ${read('data/t2s_chars.json').trim()};\n${read('src/core.js')}\n${read('src/i18n.js')}\n${read('src/app.js')}\n}\n${read('src/load.js')}\n})();`;
@@ -209,7 +218,7 @@ const page = read('src/index.html')
   .replace('<!-- build:head -->', () => `${headOf({ lang: 'en', tag: 'en', title: 'RoadTrip Butler: Free Road Trip Planner and Map' }, routes)}\n<link rel="manifest" href="manifest.webmanifest">\n${SITE_NAME}`)
   .replace('<!-- build:intro -->', () => `${introOf(routes)}\n${script(read('src/intro.js'))}`)
   .replace('<!-- build:styles -->', () => `<style>\n${leafletCss}\n${fonts}\n:root { --logo: ${LOGO_CSS}; }\n${read('src/style.css')}</style>`)
-  .replace('<!-- build:scripts -->', () => `${script(read('vendor/leaflet/leaflet.js').replace(/\/\/# sourceMappingURL.*/, ''))}\n${store('places')}\n${script(app)}\n${later('routes')}\n${later('cards')}`);
+  .replace('<!-- build:scripts -->', () => `${script(read('vendor/leaflet/leaflet.js').replace(/\/\/# sourceMappingURL.*/, ''))}\n${store('places')}\n${script(app)}\n${later('routes')}\n${later('cards')}\n${later('english')}`);
 // Which version this is, for sw.js to see that there is a new one without fetching it.
 const version = createHash('sha256').update(page).digest('hex').slice(0, 12), html = page.replace('<meta charset="UTF-8">\n', m => `${m}<meta name="version" content="${version}">\n`);
 writeFileSync(new URL('version.txt', import.meta.url), `${version}\n`);
@@ -224,7 +233,6 @@ for (const p of Object.values(data.POIS)) {
   p.zh = m ? m[1] : p.name;
   p.latinName = p.latin || (m ? m[2] : p.name);
 }
-const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LANG_COL }')();
 for (const [file, body] of Object.entries(makePages({ core, POIS: data.POIS, names, text, t2s: JSON.parse(read('data/t2s_chars.json')) }))) {
   writeFileSync(new URL(file, import.meta.url), body);
   console.log(`${file}  ${(Buffer.byteLength(body) / 1024).toFixed(0)} KB`);

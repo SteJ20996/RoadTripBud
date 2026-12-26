@@ -11213,7 +11213,7 @@
     },
     {
      "name": "飲水公告",
-     "note": "Fort Pickens 自來水三鹵甲烷超標（2026-11-18），不必煮沸"
+     "note": "Fort Pickens 自來水三鹵甲烷超標（2026-11-18）。公告說不必煮沸；孕婦、嬰兒、長者和免疫力低的人先問醫師"
     }
    ],
    "sources": [
@@ -12325,7 +12325,7 @@
     },
     {
      "name": "水母",
-     "note": "獅鬃水母會刺痛；官方說用濕沙搓揉可緩解。"
+     "note": "獅鬃水母會刺痛。別空手碰觸鬚，用海水沖洗，不要用淡水；呼吸困難或胸痛就打 911。"
     },
     {
      "name": "蜱與蚊蚋",
@@ -12399,6 +12399,10 @@
     {
      "title": "Top tips to respect wildlife (Parks Canada)",
      "url": "https://parks.canada.ca/voyage-travel/conseils-tips/faune-wildlife"
+    },
+    {
+     "title": "NHS: Jellyfish stings",
+     "url": "https://www.nhs.uk/conditions/jellyfish-and-other-sea-creature-stings/"
     }
    ]
   },

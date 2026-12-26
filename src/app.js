@@ -113,8 +113,17 @@ const t2s = new Map([...T2S.from].map((c, i) => [c, [...T2S.to][i]]));
 // 著 becomes 着 as a particle, but stays in words such as 著名. 乾 stays in names such as 乾隆, and 計畫 is written 计划.
 const toSimplified = s => Array.from(s, c => t2s.get(c) || c).join('')
   .replace(/着(?=[名作称者])|(?<=[显原名巨编卓])着/g, '著').replace(/干(?=[坤隆陵州])/g, '乾').replace(/计画/g, '计划');
-// Station content exists only in Traditional Chinese, so other languages show it as is.
-const content = s => state.lang === 'zh-CN' ? toSimplified(s) : apart(s);
+// The texts of the data are in Traditional Chinese. Other languages get the English one where there is one, see data/english.txt.
+const inChinese = () => state.lang.startsWith('zh');
+let chineseLeft = false; // set when a reader of another language gets Chinese, so that a text can say so
+const content = s => {
+  if (inChinese()) return state.lang === 'zh-CN' ? toSimplified(s) : apart(s);
+  const english = s && DATA.ENGLISH[textKey(s)];
+  if (!english && /[\u3400-\u9fff]/.test(s) && !/[\u3040-\u30ff]/.test(s)) chineseLeft = true;
+  return apart(english || s);
+};
+// Whether a part of the data has come; whoever does not read Chinese waits for the English of the cards.
+const here = part => HERE.has(part) && (part !== 'cards' || inChinese() || HERE.has('english'));
 const noEmoji = s => s.replace(/^[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\s★]+/u, '');
 
 // Arabic runs from right to left. Figures stay as on the road signs and in the map apps: 120, not ١٢٠.
@@ -268,9 +277,9 @@ function redraw() {
   drawMap();
 }
 // What is still on its way, did not come, or needs a signal. A part of the page that waits for its data says so by itself.
-const waiting = part => HERE.has(part) ? '' : `<p class="empty">${esc(t(HERE.has('end') ? 'loadingCut' : 'loading'))}</p>`;
+const waiting = part => here(part) ? '' : `<p class="empty">${esc(t(HERE.has('end') ? 'loadingCut' : 'loading'))}</p>`;
 function renderNews() {
-  const cut = HERE.has('end') && !HERE.has('cards'), text = cut ? 'loadingCut' : !HERE.has('cards') ? 'loadingMore' : navigator.onLine === false ? 'offline' : '';
+  const cut = HERE.has('end') && !here('cards'), text = cut ? 'loadingCut' : !here('cards') ? 'loadingMore' : navigator.onLine === false ? 'offline' : '';
   $('news').hidden = !text;
   $('news').innerHTML = text && `${esc(t(text))}${cut ? ` <button type="button" class="link">${esc(t('reload'))}</button>` : ''}`;
 }
@@ -464,7 +473,7 @@ function nightHtml(d) {
   if (n.remote) return `<div class="sleep"><b>${esc(t('nightArea'))}</b><span>${esc(n.remote)}</span></div>`;
   if (n.zones) return n.zones.length ? `<div class="sleep"><b>${esc(t('nightArea'))}</b><button type="button" class="link" data-open="${n.id}">${dots(...n.zones.map(z => content(z.name)))}</button></div>` : '';
   const body = !n.any ? `<span>${esc(t('noCampData', within))}</span>`
-    : (n.camps.length ? `<ul>${n.camps.map(x => `<li>${goTo(x.c, x.c.name)}<small>${dots(...campLine(x))}</small></li>`).join('')}</ul>` : `<span>${esc(t('noCampFit', within))}</span>`) +
+    : (n.camps.length ? `<ul>${n.camps.map(x => `<li>${goTo(x.c, guideName(x.c.name))}<small>${dots(...campLine(x))}</small></li>`).join('')}</ul>` : `<span>${esc(t('noCampFit', within))}</span>`) +
       (campsOf(n.id).length > 3 ? `<button type="button" class="link" data-open="${n.id}">${esc(t('seeAll', { n: campsOf(n.id).length }))}</button>` : '');
   return `<div class="sleep"><b>${esc(t('nightCamp'))}</b>${body}</div>`;
 }
@@ -532,13 +541,13 @@ function voyageHtml(d, i) {
   const nights = lo < hi ? `<p><label>${esc(t('crOnBoard'))} <select data-voyage-nights>${Array.from({ length: hi - lo + 1 }, (_, k) => lo + k).map(n => `<option value="${n}"${n === v.nights ? ' selected' : ''}>${esc(t('crNights', { n }))}</option>`).join('')}</select></label></p>` : '';
   const lines = [...(x.lines || []).map(k => `<button type="button" class="link" data-cruise-line="${k}">${esc(lineName(k))}</button>`), ...(x.others || []).map(esc)];
   const car = v.to ? `<p>${esc(t('crNoCar', { name: nameOf(POIS[v.to]) }))}</p>`
-    : `<p><b>${esc(t('crParkWhile'))}</b> ${port.parking ? `${esc(content(port.parking.text))} ${outLink(port.parking.url, port.parking.title)}` : esc(content(port.parking_none))}</p>`;
+    : `<p><b>${esc(t('crParkWhile'))}</b> ${port.parking ? `${esc(content(port.parking.text))} ${outLink(port.parking.url, pageName(port.parking))}` : esc(content(port.parking_none))}</p>`;
   const dates = state.startDate ? dateText(plan.clock.days[i].day) + (last > i ? ` – ${dateText(plan.clock.days[last].day)}` : '') : '';
   return `<section class="day" style="--c:${d.color}">
       <button type="button" class="day-head" data-ship title="${esc(t('showDay', { n: i + 1 }))}"><b>${esc(last > i ? t('crSpan', { a: i + 1, b: last + 1 }) : t('dayN', { n: i + 1 }))}</b>${dates ? `<span>${esc(dates)}</span>` : ''}<span>${esc(t('crAboard', { n: v.nights }))}</span></button>
       <ol class="strip" style="--c:${d.color}">${rows}</ol>
       <div class="cruise-box">${nights}<p>${esc(t('crLines') + colon())}${lines.join(listSep())}</p>${car}${x.to_note ? `<p>${esc(content(x.to_note))}</p>` : ''}${x.plan_note ? `<p>${esc(content(x.plan_note))}</p>` : ''}
-        ${x.price ? fareHtml(x.price) : ''}<p>${outLink(x.url, x.title)}</p><p class="hint">${esc(t('crSketch'))} ${outLink('https://www.geonames.org/', 'GeoNames')} · ${outLink('https://www.wikidata.org/', 'Wikidata')}</p><button type="button" class="link" data-voyage="remove">${esc(t('crRemove'))}</button></div>${navHtml(d)}
+        ${x.price ? fareHtml(x.price) : ''}<p>${outLink(x.url, pageName(x))}</p><p class="hint">${esc(t('crSketch'))} ${outLink('https://www.geonames.org/', 'GeoNames')} · ${outLink('https://www.wikidata.org/', 'Wikidata')}</p><button type="button" class="link" data-voyage="remove">${esc(t('crRemove'))}</button></div>${navHtml(d)}
     </section>`;
 }
 // The morning the ship comes in, when nothing is left to drive.
@@ -1206,11 +1215,13 @@ function socialHtml(tags) {
     <div class="social">${links.map(([k, url, tag, label]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(k ? t(k) : label)}<small>#${esc(tag)}</small></a>`).join('')}</div>
     <div class="tags">${rest.map(x => `<a href="${esc(href(x))}" target="_blank" rel="noopener">#${esc(x)}</a>`).join('')}</div>`;
 }
+// Many sources are named in Chinese. Who does not read it gets the site's address instead, except Japanese titles in Japanese.
+const pageName = ({ url, title }) => inChinese() || !/[\u3400-\u9fff]/.test(title) || state.lang === 'ja' && /[\u3040-\u30ff]/.test(title) ? content(title) : new URL(url).host.replace(/^www\./, '');
 // Entries added after the original catalogue carry their sources and the day they were checked.
 function sourceHtml(x) {
   if (!x.sources?.length) return '';
   const day = new Intl.DateTimeFormat(locale(), { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(x.checked));
-  const links = x.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(content(s.title))}</a>`).join('<i class="sep"></i>');
+  const links = x.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(pageName(s))}</a>`).join('<i class="sep"></i>');
   return `<small class="src">${esc(t('sources'))}: ${links} (${esc(t('checkedOn', { d: day }))})</small>`;
 }
 const zoneTip = z => `${esc(t(z.advice ? 'advice' : 'hotels'))}: ${esc(content(z.advice || z.hotels))}`;
@@ -1225,7 +1236,7 @@ function licenceHtml(p) {
   const n = LICENCE_NOTES[core.countryOf(p)];
   if (!n) return '';
   const s = n.text[LANG_COL[state.lang]];
-  return `<h3>${esc(t('licence'))}</h3><p>${esc(content(s))}</p><p>${outLink(n.url, n.site)}</p>`;
+  return `<h3>${esc(t('licence'))}</h3><p>${esc(content(s))}</p><p>${outLink(n.url, content(n.site))}</p>`;
 }
 // ===================================================================== emergency numbers
 // The country's numbers, then whatever the stop's state, province or city adds, and the lines travellers' own countries keep open.
@@ -1240,8 +1251,8 @@ function sosFor(p) {
   return { code, here: SOS.countries[code], local: [SOS.cities[p.id] && { ...SOS.cities[p.id], label: nameOf(p) }, r && { ...r, label: regionName }].filter(Boolean) };
 }
 const homeLines = () => { const first = HOME[state.lang] || []; return [...SOS.consular].sort((a, b) => (first.indexOf(a.for) + 1 || 99) - (first.indexOf(b.for) + 1 || 99)); };
-// The names of these offices are in Chinese; the country in the reader's language tells whose they are.
-const homeName = x => state.lang.startsWith('zh') ? content(x.name) : `${countryName(x.for)} ${apart(x.name)}`;
+// The names of these offices are in Chinese or English; the country in the reader's language tells whose they are.
+const homeName = x => /^(zh|en)/.test(state.lang) ? content(x.name) : `${countryName(x.for)} ${content(x.name)}`;
 function sosNumbers(e) {
   return [e.all && [e.all, t('sosAllShort')], ...[['police', 'sosPolice'], ['ambulance', 'sosAmbulance'], ['fire', 'sosFire']].filter(([k]) => e[k] && e[k] !== e.all).map(([k, label]) => [e[k], t(label)])].filter(Boolean);
 }
@@ -1251,8 +1262,8 @@ function sosHtml(p) {
   const nums = sosNumbers(e), local_ = local.flatMap(x => x.lines || []), known = new Set(local_.map(x => x.tel));
   const lines = [...local_, ...(here?.lines || []).filter(x => !known.has(x.tel))];
   const road = (h, name) => `<p><b>${esc(t('sosRoadIn', { name }))}</b><br>${esc(content(h.how))}<br>${esc(content(h.cost))}</p>`;
-  // The names are in Chinese and say what each line is for; other languages get the kind of line above it.
-  const row = x => `<li>${x.kind && !state.lang.startsWith('zh') ? `<span>${esc(t(`sosKind_${x.kind}`))}</span> ` : ''}<b>${esc(x.for ? homeName(x) : content(x.name))}</b> ${telLink(x.tel, x.show)}${x.note ? `<small>${esc(content(x.note))}</small>` : ''}</li>`;
+  // The names say what each line is for, in Chinese or English; other languages get the kind of line above it.
+  const row = x => `<li>${x.kind && !/^(zh|en)/.test(state.lang) ? `<span>${esc(t(`sosKind_${x.kind}`))}</span> ` : ''}<b>${esc(x.for ? homeName(x) : content(x.name))}</b> ${telLink(x.tel, content(x.show || ''))}${x.note ? `<small>${esc(content(x.note))}</small>` : ''}</li>`;
   const cited = [...local, here].filter(Boolean).flatMap(x => [...(x.lines || []), ...(x.highway ? [x.highway, { url: x.highway.url2, title: x.highway.title2 }] : [])]).filter(x => x.url);
   const home = homeLines();
   return `<div class="guide sos"><details data-section="sos"${openSections.has('sos') ? ' open' : ''}><summary>${esc(t('sosTitle'))}<small>${esc(nums.map(([n]) => n).join(' / '))}</small></summary>
@@ -1272,7 +1283,7 @@ function landHtml(p) {
 const onOsm = () => plan.days.some(d => d.legs.some(l => !l.sea && core.roadBetween(l.from, l.to))); // the trip drives on roads whose data need a credit
 const OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
 // Added places were located with OpenStreetMap, whose licence asks for a credit.
-const noteHtml = added => `<p class="hint">${esc(`${t('contentNote')} ${t('refNote')}`.trim())}${added ? `<br>${esc(t('placeData'))} ${OSM}` : ''}</p>`;
+const noteHtml = (added, texts = 'contentNote') => `<p class="hint">${esc(`${[texts].flat().map(x => t(x)).join(' ')} ${t('refNote')}`.trim())}${added ? `<br>${esc(t('placeData'))} ${OSM}` : ''}</p>`;
 const cardHead = (title, sub) => `<header><div><h2 id="cardTitle">${esc(title)}</h2><p class="sub">${sub}</p></div><button type="button" class="x" data-card="close" aria-label="${esc(t('close'))}">×</button></header>`;
 
 // ===================================================================== park guides and campgrounds
@@ -1280,7 +1291,7 @@ const { GUIDES, US_CAMPS } = DATA;
 const campsOf = id => GUIDES[id]?.camps?.length ? GUIDES[id].camps : US_CAMPS.parks[id] || [];
 const hasPark = id => id in GUIDES || campsOf(id).length > 0;
 // Guide names read "中文名 English name". Other interface languages get the English part.
-const guideName = s => state.lang.startsWith('zh') ? content(s) : s.match(new RegExp(`[A-Za-zÀ-ž][^${CJK}]*$`))?.[0] || s;
+const guideName = s => state.lang.startsWith('zh') ? content(s) : s.match(new RegExp(`[A-Za-zÀ-ž][^${CJK}]*$`))?.[0] || content(s);
 const oneDecimal = n => new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 }).format(n);
 // Limits are rounded down, never up: a vehicle has to fit.
 function lengthText(ft, m) {
@@ -1464,7 +1475,7 @@ function parkHtml(id) {
     html += section('entrances', g.entrances.length, rows(g.entrances, e => goTo(e, guideName(e.name)) + entranceFacts(e)));
     html += section('viewpoints', g.viewpoints.length, rows(g.viewpoints, v => `${goTo(v, guideName(v.name))}<span>${esc(content(v.note))}</span>${viewFacts(v)}`));
   }
-  if (camps.length) html += section('camps', camps.length, rows(camps, c => goTo(c, c.name) + campHtml(c)) + (US_CAMPS.parks[id] === all ? sourceHtml({ checked: US_CAMPS.checked, sources: [{ title: US_CAMPS.source, url: US_CAMPS.url }] }) + `<p class="hint">${esc(t('campSource'))}</p>` : ''));
+  if (camps.length) html += section('camps', camps.length, rows(camps, c => goTo(c, guideName(c.name)) + campHtml(c)) + (US_CAMPS.parks[id] === all ? sourceHtml({ checked: US_CAMPS.checked, sources: [{ title: US_CAMPS.source, url: US_CAMPS.url }] }) + `<p class="hint">${esc(t('campSource'))}</p>` : ''));
   return `${html}</div>${g ? sourceHtml(g) : ''}${g?.access && !POIS[id].estimated && (!DATA.CHECKS.stops[id] || DATA.CHECKS.stops[id].open) ? `<p class="hint">${esc(t('olderData'))}</p>` : ''}`;
 }
 
@@ -1500,7 +1511,7 @@ function passHtml(id) {
   const others = (p.passes || []).map(k => PASSES.passes[k]);
   return `<h3>${esc(t('passes'))}</h3>${p.atb ? `<p><b class="atb ${p.atb}">${esc(t('atb_' + p.atb))}</b></p>` : ''}
     ${lines.length ? `<ul class="lines">${lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${p.note ? `<p>${esc(content(p.note))}</p>` : ''}
-    ${others.length ? `<ul class="passes">${others.map(o => `<li><b>${outLink(o.url, o.name)}</b><span>${esc(content(o.price))}</span><span>${esc(content(o.covers))}</span>${unreadNote(o)}</li>`).join('')}</ul>` : ''}
+    ${others.length ? `<ul class="passes">${others.map(o => `<li><b>${outLink(o.url, content(o.name))}</b><span>${esc(content(o.price))}</span><span>${esc(content(o.covers))}</span>${unreadNote(o)}</li>`).join('')}</ul>` : ''}
     ${p.atb === 'yes' ? `<p class="hint">${esc(t('passCovers'))}</p>` : ''}${unreadNote(p)}${sourceHtml({ checked: PASSES.checked, sources: [{ title: p.title || t('officialSite'), url: p.url }, ...(p.more || []).map(url => ({ title: new URL(url).hostname.replace(/^www\./, ''), url }))] })}`;
 }
 // Adds up what one car would pay on this trip, and sets it against the price of the pass.
@@ -1636,7 +1647,7 @@ function ruleRows(code) {
     ['side', t(c.side === 'L' ? 'sideL' : 'sideR')],
     ['alc', plus(a.limit === null ? t('alcUnknown') : bloodText(a.limit) + (a.novice === null || a.novice === a.limit ? '' : ` / ${t('alcNovice')} ${bloodText(a.novice)}`), a.note)],
     ['spd', plus(speeds && `${speeds} ${v.unit}`, v.note)],
-    ['toll', plus([...c.toll.kinds.map(k => tollKind(c, k)), tollPlanned(c)].filter(Boolean).join(' / '), c.toll.text), c.toll.url && [c.toll.url, c.toll.site]],
+    ['toll', plus([...c.toll.kinds.map(k => tollKind(c, k)), tollPlanned(c)].filter(Boolean).join(' / '), c.toll.text), c.toll.url && [c.toll.url, content(c.toll.site)]],
     ...c.rules.map(x => ['drvFine', content(x.text), [x.url, t('details')]])
   ].filter(([, text]) => text);
 }
@@ -1644,7 +1655,7 @@ function rulesHtml(code) {
   const rows = ruleRows(code), one = ([, text, link]) => `${esc(text)}${link ? ` ${outLink(link[0], link[1])}` : ''}`, fines = rows.filter(([k]) => k === 'drvFine'), n = LICENCE_NOTES[code];
   return rows.filter(([k]) => k !== 'drvFine').map(x => `<p><b>${esc(t(x[0]))}</b><br>${one(x)}</p>`).join('') +
     (fines.length ? `<p><b>${esc(t('drvFine'))}</b></p><ul class="lines">${fines.map(x => `<li>${one(x)}</li>`).join('')}</ul>` : '') +
-    (n ? `<p><b>${esc(t('licence'))}</b><br>${esc(content(n.text[LANG_COL[state.lang]]))} ${outLink(n.url, n.site)}</p>` : '') +
+    (n ? `<p><b>${esc(t('licence'))}</b><br>${esc(content(n.text[LANG_COL[state.lang]]))} ${outLink(n.url, content(n.site))}</p>` : '') +
     sourceHtml({ checked: DATA.DRIVING.checked, sources: RULES[code].sources });
 }
 // The countries of this trip in driving order, and what changes at every border. A country without a stop is only passed.
@@ -1676,7 +1687,7 @@ function tripLands() {
 }
 function landsHtml() {
   const { order, stops } = tripLands();
-  if (!order.length) return '';
+  if (!order.length || !here('cards')) return '';
   const abroad = order.some(code => !stops.has(code));
   // A long tour would push its first day off the screen, so its list starts closed.
   return `<details id="lands"${order.length > MANY_LANDS ? '' : ' open'}><summary>${esc(t('drv'))}<small>${esc(new Intl.NumberFormat(locale()).format(order.length))}</small></summary><div class="guide">${order.map(code => {
@@ -1900,6 +1911,7 @@ function openFromPage() {
 
 function tripText(full = true) {
   const out = [], put = (...lines) => out.push(...lines.filter(x => x || x === '')), zh = /^(zh|ja)/.test(state.lang), told = new Set();
+  chineseLeft = false;
   const pair = (k, v) => v ? `${k}${zh ? '：' : ': '}${v}` : '', and = (...x) => x.filter(Boolean).join(zh ? '，' : listSep());
   const place = o => digits(`${(+o.lat).toFixed(4)}, ${(+o.lon).toFixed(4)}`);
   // Prices also in the traveller's own money, as on the cards.
@@ -1918,8 +1930,8 @@ function tripText(full = true) {
     if (p.advisory) row(t(`warn_${p.advisory.level}`), `${say(p.advisory.text, id)} (GOV.UK ${p.advisory.updated})`);
     if (DATA.NOTICES?.[id]) row(t('notice'), say(DATA.NOTICES[id].text, id));
     for (const x of sosFor(p).local) {
-      if (x.highway) row(t('sosRoadIn', { name: x.label }), say(`${x.highway.how} ${x.highway.cost}`, id));
-      if (x.lines?.length) row(`${t('sosLines')} (${x.label})`, x.lines.map(l => `${content(l.name)} ${digits(l.show)}`).join(semi()));
+      if (x.highway) row(t('sosRoadIn', { name: x.label }), `${say(x.highway.how, id)} ${say(x.highway.cost, id)}`);
+      if (x.lines?.length) row(`${t('sosLines')} (${x.label})`, x.lines.map(l => `${content(l.name)} ${digits(content(l.show))}`).join(semi()));
     }
     if (full && (p.summary || p.why)) rows.push(`  - ${say(p.summary || p.why, id)}`);
     row(t('xpPlace'), place(p));
@@ -1990,7 +2002,7 @@ function tripText(full = true) {
   };
   const sum = k => plan.days.reduce((s, d) => s + d[k], 0);
   put(`RoadTrip Butler | ${routeTitle(thisRoute())}`, and(distText(sum('miles')), `${Math.round(sum('driveHours'))} ${t('driveUnit')}`, sum('seaHours') && t('seaHours', { h: sum('seaHours').toFixed(1) }), plan.voyage && t('crInPlan', { name: content(voyageTrip(state.voyage).name), n: plan.voyage.nights }), t('leaveAt', { t: timeText(state.departHour) }), isRv() && pair(t('travelRv'), lengthText(state.rvFt))),
-    t('xpMade', { d: new Intl.DateTimeFormat(locale(), { dateStyle: 'medium' }).format(new Date()) }), t('xpOffline'), pair(t('xpOpen'), shareLink()), t('contentNote'));
+    t('xpMade', { d: new Intl.DateTimeFormat(locale(), { dateStyle: 'medium' }).format(new Date()) }), t('xpOffline'), pair(t('xpOpen'), shareLink()), t('englishNote'), '{chinese}');
   if (state.currency && rates) put(t('fxRate', { d: new Intl.DateTimeFormat(locale(), { dateStyle: 'medium' }).format(rates.at) }) + ' Rates By Exchange Rate API https://www.exchangerate-api.com');
   if (onOsm()) put(`${t('roadData')} © OpenStreetMap contributors https://www.openstreetmap.org/copyright`);
   put('', `== ${t('xpOverview')} ==`);
@@ -2030,7 +2042,7 @@ function tripText(full = true) {
     const n = i < plan.days.length - 1 && !d.cruise && nightPicks(d);
     if (n?.remote) put(pair(t('nightArea'), n.remote));
     if (n?.zones?.length) put(pair(t('nightArea'), n.zones.map(z => content(z.name)).join(zh ? '、' : semi())));
-    if (n?.camps) put(pair(t('nightCamp'), n.camps.map(x => `${x.c.name} (${place(x.c)}; ${campLine(x).filter(Boolean).join(semi())})`).join(semi()) || t(n.any ? 'noCampFit' : 'noCampData', { d: distText(NIGHT_MILES) })));
+    if (n?.camps) put(pair(t('nightCamp'), n.camps.map(x => `${guideName(x.c.name)} (${place(x.c)}; ${campLine(x).filter(Boolean).join(semi())})`).join(semi()) || t(n.any ? 'noCampFit' : 'noCampData', { d: distText(NIGHT_MILES) })));
     dayLinks(d).forEach(x => put(`${pair(t('directions'), x.name)} ${x.url}`));
   });
   if (plan.days.some(d => d.legs.length)) {
@@ -2041,7 +2053,7 @@ function tripText(full = true) {
     put(free, `${t('costLeft')}${zh ? '：' : ':'}`, ...left.map(x => `  - ${x}`), costNotes(c));
   }
   put('', `== ${t('xpAiTitle')} ==`, t('xpAi', { site: SITE }));
-  return out.join('\n').replace(/\n{3,}/g, '\n\n') + '\n';
+  return out.filter(x => x !== '{chinese}' || chineseLeft).join('\n').replace('{chinese}', t('contentNote')).replace(/\n{3,}/g, '\n\n') + '\n';
 }
 function openExport() {
   $('exportDialog').showModal();
@@ -2049,7 +2061,7 @@ function openExport() {
   $('exportTitle').focus();
 }
 function renderExport() {
-  const wait = !HERE.has('cards'), text = wait ? t(HERE.has('end') ? 'loadingCut' : 'loading') : tripText(exporting.full);
+  const wait = !here('cards'), text = wait ? t(HERE.has('end') ? 'loadingCut' : 'loading') : tripText(exporting.full);
   for (const id of ['exportCopy', 'exportShare', 'exportSave']) $(id).disabled = wait;
   press('#exportSize button', 'size', exporting.full ? 'full' : 'short');
   $('exportText').value = text;
@@ -2199,7 +2211,7 @@ function poiCard(id) {
   const unis = campusesBy([id], NEAR_CAMPUS), ports = portsBy([id], NEAR_PORT);
   if (unis.length) body += `<h3>${esc(t('uniNear'))}</h3>${campusRows(unis)}`;
   if (ports.length) body += `<h3>${esc(t('crNear'))}</h3>${portRows(ports)}`;
-  body += socialHtml(socialTags(p)) + noteHtml(CITY_ATTRACTIONS[id] || GUIDES[id]);
+  body += socialHtml(socialTags(p)) + noteHtml(CITY_ATTRACTIONS[id] || GUIDES[id], 'englishNote');
 
   const isOrigin = id === state.origin, on = order.has(id);
   const sub = `<span>${esc(placeLine(p))}</span><span>${esc(t(p.type === 'city' ? 'typeCity' : 'typePark'))}</span><span>${esc(t(p.estimated ? 'safetyGuess' : 'safetyScore'))} ${score(p.safety)}</span>`;
@@ -2222,7 +2234,7 @@ function sightsHtml(id) {
 // The Chinese part of a sight's name, or the name visitors with another language will find on signs.
 function sightName(a) {
   if (state.lang.startsWith('zh')) return content(a.name);
-  return apart(a.i18n?.[I18N_FIELD[state.lang]] || a.name.match(NAME_SPLIT)?.[2] || a.name);
+  return apart(a.i18n?.[I18N_FIELD[state.lang]] || a.name.match(NAME_SPLIT)?.[2] || content(a.name));
 }
 const siteLink = url => url ? `<p><a href="${esc(url)}" target="_blank" rel="noopener">${esc(t('officialSite'))}</a></p>` : '';
 // Shorter entries: what is there, whether to book, and the official page for the hours of the day.
@@ -2244,7 +2256,7 @@ function campusCard(id) {
     <h3>${esc(t('uniRank'))}</h3><ul class="lines">${['qs', 'us'].filter(k => p[k]).map(k => `<li><a href="${esc(lists[k].url)}" target="_blank" rel="noopener">${esc(lists[k].title)}</a>: ${esc(t('uniPlace', { n: p[k] }))}</li>`).join('')}</ul>
     ${weatherHtml(id)}
     <h3>${esc(t('uniStop'))}</h3><ul class="links"><li><button type="button" data-open="${near.x.id}">${esc(nameOf(near.x))}</button><small>${esc(distText(Math.max(1, near.d)))}</small></li></ul>
-    <p class="hint">${esc(t('uniNoScore'))}</p><p class="acts">${directions(p)}</p>${sourceHtml(p)}${noteHtml(true)}`;
+    <p class="hint">${esc(t('uniNoScore'))}</p><p class="acts">${directions(p)}</p>${sourceHtml(p)}${noteHtml(true, 'englishNote')}`;
   const foot = id === state.origin ? `<p>${esc(t('isOrigin'))}</p>`
     : id === state.end ? `<button type="button" data-card="loop">${esc(t('makeLoop'))}</button>`
     : `<button type="button" data-card="toggle"${on ? '' : ' class="primary"'}>${esc(t(on ? 'removeStop' : 'addStop'))}</button>`;
@@ -2290,7 +2302,7 @@ function cruiseHtml(x, i, id) {
     ${content(x.name).includes(regionName(x.region)) ? '' : `<small>${esc(regionName(x.region))}</small>`}
     <p>${esc(t('crCalls') + colon())}${esc(x.calls.map(content).join(` ${arrow()} `))}</p>${x.scenic?.length ? `<p>${esc(t('crScenic') + colon())}${esc(x.scenic.map(content).join(listSep()))}</p>` : ''}
     ${x.to ? `<p>${esc(t('crOneWay', { name: nameOf(POIS[x.to]) }))}${x.to_note ? ` ${esc(content(x.to_note))}` : ''}</p>` : ''}${x.plan_note ? `<p class="hint">${esc(content(x.plan_note))}</p>` : ''}
-    <p>${esc(t('crLines') + colon())}${lines.join(listSep())}</p>${x.price ? fareHtml(x.price) : ''}<p>${outLink(x.url, x.title)}</p>${act}</li>`;
+    <p>${esc(t('crLines') + colon())}${lines.join(listSep())}</p>${x.price ? fareHtml(x.price) : ''}<p>${outLink(x.url, pageName(x))}</p>${act}</li>`;
 }
 // ===================================================================== sightseeing flights: helicopters, small planes, seaplanes and balloons
 const AIR = DATA.AIR, AIR_KINDS = ['helicopter', 'plane', 'seaplane', 'balloon'];
@@ -2390,7 +2402,7 @@ function hopsHtml(id) {
   return `<div class="row-between"><h3>${esc(t('hops'))} ${list.length}</h3><button type="button" class="link" data-card="hops">${esc(t('airAll'))}</button></div>
     <ul class="links air">${list.map(c => `<li><button type="button" data-hop="${c.from}-${c.to}">${esc(flightName(c))}</button><small>${dots(...hopFacts(c.key))}</small></li>`).join('')}</ul>`;
 }
-const eventRow = x => `<li><b>${esc(dayOf(x.date))}</b> <span>${esc([x.deaths ? t('crDeaths', { n: x.deaths }) : '', x.missing ? t('airMissing', { n: x.missing }) : '', x.injured ? t('airHurt', { n: x.injured }) : ''].filter(Boolean).join(listSep()))}</span> <small>${airText(x.what)} ${outLink(x.url, x.title)}${x.news ? ` ${esc(t('airNews'))}` : ''}</small></li>`;
+const eventRow = x => `<li><b>${esc(dayOf(x.date))}</b> <span>${esc([x.deaths ? t('crDeaths', { n: x.deaths }) : '', x.missing ? t('airMissing', { n: x.missing }) : '', x.injured ? t('airHurt', { n: x.injured }) : ''].filter(Boolean).join(listSep()))}</span> <small>${airText(x.what)} ${outLink(x.url, pageName(x))}${x.news ? ` ${esc(t('airNews'))}` : ''}</small></li>`;
 const factRow = (key, text) => text ? `<dt>${esc(t(key))}</dt><dd>${text}</dd>` : '';
 const weekdays = list => listText(list.map(d => new Intl.DateTimeFormat(locale(), { weekday: 'short', timeZone: 'UTC' }).format(Date.UTC(2024, 0, d)))); // 1 January 2024 was a Monday
 // An airline: how it flies this route, then what holds for all its flights.
@@ -2515,9 +2527,9 @@ function portCard(id) {
     <h3>${esc(t('crLinesHere'))}</h3><p class="chips">${linesFrom(port).map(chip).join('')}</p><p class="hint">${esc(t('crLineHint'))}</p>
     <details class="more-lines"><summary>${esc(t('crOtherLines'))}</summary><p class="chips">${Object.keys(CRUISE.lines).filter(k => !linesFrom(port).includes(k)).map(chip).join('')}</p></details>
     <h3>${esc(t('crTerminals'))}</h3><ul class="links">${port.terminals.map(terminal).join('')}</ul>
-    <h3>${esc(t('crParking'))}</h3>${port.parking ? `<p>${esc(content(port.parking.text))}</p><p>${outLink(port.parking.url, port.parking.title)}</p>` : `<p>${esc(content(port.parking_none))}</p>`}
+    <h3>${esc(t('crParking'))}</h3>${port.parking ? `<p>${esc(content(port.parking.text))}</p><p>${outLink(port.parking.url, pageName(port.parking))}</p>` : `<p>${esc(content(port.parking_none))}</p>`}
     ${port.tips?.length ? `<h3>${esc(t('crTips'))}</h3><ul class="lines">${port.tips.map(x => `<li>${esc(content(x))}</li>`).join('')}</ul>` : ''}
-    <h3>${esc(t('crSchedule'))}</h3>${port.schedule ? `<p>${outLink(port.schedule.url, port.schedule.title)}</p>` : `<p>${esc(content(port.schedule_none))}</p>`}
+    <h3>${esc(t('crSchedule'))}</h3>${port.schedule ? `<p>${outLink(port.schedule.url, pageName(port.schedule))}</p>` : `<p>${esc(content(port.schedule_none))}</p>`}
     <h3>${esc(t('crNearStop'))}</h3><ul class="links"><li><button type="button" data-open="${near.id}">${esc(nameOf(near))}</button><small>${esc(distText(Math.max(1, core.straightMiles(p, near))))}</small></li></ul>
     ${sosHtml(p)}<p class="hint">${esc(t('crHint'))}</p>${sourceHtml(p)}`;
   const foot = (id === state.origin ? `<p>${esc(t('isOrigin'))}</p>` : `<button type="button" data-card="origin">${esc(t('crStart'))}</button>`) +
@@ -2534,14 +2546,14 @@ function helpLines(list, row) {
 }
 function lineCard(portId, id) {
   const l = CRUISE.lines[id], v = CRUISE.vsp, c = CRUISE.cvssa, mine = c.lines[id];
-  const help = (e, i, all) => `<li>${telLink(e.tel, e.show)}${e.hours ? ` <span>${esc(content(e.hours))}</span>` : ''}<small>${esc(content(e.note))}${i && all[i - 1].url === e.url ? '' : ` ${outLink(e.url, e.title)}`}</small></li>`;
-  const event = x => `<li><b>${x.year}${x.ship ? ` ${esc(x.ship)}` : ''}</b>${x.deaths ? ` <span>${esc(t('crDeaths', { n: x.deaths }))}</span>` : ''}<small>${esc(content(x.what))} ${outLink(x.url, x.title)}</small></li>`;
+  const help = (e, i, all) => `<li>${telLink(e.tel, e.show)}${e.hours ? ` <span>${esc(content(e.hours))}</span>` : ''}<small>${esc(content(e.note))}${i && all[i - 1].url === e.url ? '' : ` ${outLink(e.url, pageName(e))}`}</small></li>`;
+  const event = x => `<li><b>${x.year}${x.ship ? ` ${esc(x.ship)}` : ''}</b>${x.deaths ? ` <span>${esc(t('crDeaths', { n: x.deaths }))}</span>` : ''}<small>${esc(content(x.what))} ${outLink(x.url, pageName(x))}</small></li>`;
   const ships = l.vsp || [];
   const quarters = c.quarters.map(q => q.q);
   const body = `${siteLink(l.url)}
     <h3>${esc(t('crRegions'))}</h3><p>${esc(l.regions.map(regionName).join(listSep()))}${l.ships ? ` · ${esc(t('crShips', { n: l.ships }))}` : ''}</p>
     <h3>${esc(t('crEmergency'))}</h3>${l.emergency.length ? helpLines(l.emergency, help) : `<p>${esc(l.emergency_note ? content(l.emergency_note) : t('crEmergencyNone'))}</p>`}
-    ${l.onboard ? `<p><b>${esc(t('crOnboard'))}</b> ${esc(content(l.onboard.text))} ${outLink(l.onboard.url, l.onboard.title)}</p>` : ''}
+    ${l.onboard ? `<p><b>${esc(t('crOnboard'))}</b> ${esc(content(l.onboard.text))} ${outLink(l.onboard.url, pageName(l.onboard))}</p>` : ''}
     <h3>${esc(t('crSafety'))}</h3><p class="hint">${esc(t('crSafetyNote'))}</p>
     <div class="guide"><details data-section="vsp"${openSections.has('vsp') ? ' open' : ''}><summary>${esc(t('crVsp'))}<small>${ships.length ? esc(t('crVspSum', { n: ships.length, lo: Math.min(...ships.map(x => x.score)), hi: Math.max(...ships.map(x => x.score)) })) : ''}</small></summary>
       <p class="hint">${esc(t('crVspNote'))}</p>
@@ -2581,7 +2593,7 @@ function renderCard() {
   el.hidden = !c;
   if (!c) return;
   const top = el.querySelector('.body')?.scrollTop || 0;
-  el.innerHTML = !HERE.has('cards') ? `${cardHead(nameOf(POIS[c.id]), esc(placeLine(POIS[c.id])))}<div class="body">${waiting('cards')}</div>` : c.sight ? sightCard(c.id, c.sight) : c.line ? lineCard(c.id, c.line) : c.ride != null ? rideCard(c.id, c.ride) : c.hop ? hopCard(c.id, c.hop) : isCampus(POIS[c.id]) ? campusCard(c.id) : isPort(POIS[c.id]) ? portCard(c.id) : poiCard(c.id);
+  el.innerHTML = !here('cards') ? `${cardHead(nameOf(POIS[c.id]), esc(placeLine(POIS[c.id])))}<div class="body">${waiting('cards')}</div>` : c.sight ? sightCard(c.id, c.sight) : c.line ? lineCard(c.id, c.line) : c.ride != null ? rideCard(c.id, c.ride) : c.hop ? hopCard(c.id, c.hop) : isCampus(POIS[c.id]) ? campusCard(c.id) : isPort(POIS[c.id]) ? portCard(c.id) : poiCard(c.id);
   el.dataset.key = `${c.id}/${c.sight || c.line || c.ride || c.hop || ''}`;
   cardPrices(el.querySelector('.body'), c.id);
   el.querySelector('.body').scrollTop = top;
@@ -2718,7 +2730,7 @@ function parkItems(parks) {
       shut.add(name);
       items.push({ lat, lon, z: 260, title: name, popup: roadPopup(x), html: `<div class="item spot noentry"></div>${label('near', `${name} ${t('stShut')}`, 7)}` });
     });
-    if (state.camps) campsOf(id).forEach(c => pin(c, 'camp', c.name, c.rv ? 13 : 14, campHtml(c), isRv() && campFit(c) === 2));
+    if (state.camps) campsOf(id).forEach(c => pin(c, 'camp', guideName(c.name), c.rv ? 13 : 14, campHtml(c), isRv() && campFit(c) === 2));
   }
   return items;
 }
@@ -3593,6 +3605,7 @@ function listData() {
 }
 // More data has come: what is on the screen is drawn again with it.
 function arrived(part) {
+  if (part === 'english' && inChinese()) return renderNews();
   listData();
   sightIndex = landsFor = null;
   if (part === 'routes') {
@@ -3629,6 +3642,6 @@ function renderKept() {
 }
 function ended() {
   renderNews();
-  if (HERE.has('cards')) keepPage();
+  if (HERE.has('english')) keepPage();
 }
 return { arrived, ended };

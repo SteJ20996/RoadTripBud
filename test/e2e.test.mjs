@@ -155,7 +155,7 @@ test('browser', opts, async s => {
       for (const l of ['zh-TW', 'zh-CN', 'en', 'ko', 'ja', 'fr-FR', 'es-MX', 'pt-BR', 'ar']) {
         await p.selectOption('#langSelect', l);
         seen.add(await text(p, '#tab-prefs') + await text(p, '#overviewBtn'));
-        assert.equal(await p.evaluate(() => [...document.querySelectorAll('[data-t]')].filter(e => !e.textContent && e.dataset.t !== 'contentNote').length), 0);
+        assert.equal(await p.evaluate(() => [...document.querySelectorAll('[data-t]')].filter(e => !e.textContent && !['contentNote', 'englishNote'].includes(e.dataset.t)).length), 0);
       }
       assert.equal(seen.size, 9);
       assert.equal(await p.locator('#langSelect option').count(), 9);
@@ -1176,7 +1176,7 @@ test('browser', opts, async s => {
       await p.waitForTimeout(1200);
       const pins = await p.$$eval('#leafletMap .spot', all => all.map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => r.left)), left = (await box(p, '#card')).left;
       assert.ok(pins.filter(x => x < left).length > pins.length / 2, 'most sights are beside the card, not under it');
-      // western figures, Chinese texts and telephone numbers in one piece, the way with an arrow to the left
+      // western figures, English texts and telephone numbers in one piece, the way with an arrow to the left
       await p.click('#card .x');
       await p.click('#tab-trip');
       assert.match(await text(p, '.figures'), /\d/);
@@ -1184,7 +1184,7 @@ test('browser', opts, async s => {
       await p.click('#tripTools [data-tool=export]');
       const out = await p.inputValue('#exportText');
       assert.match(out, /باريس ← شاموني/);
-      assert.ok(!out.includes('→') && /\u2068[^\u2069]*[\u4e00-\u9fff][^\u2069]*\u2069/.test(out) && /\u2066\+971 80024\u2069/.test(out));
+      assert.ok(!out.includes('→') && /\u2068[^\u2069]*[a-z]{4} [a-z]{2}[^\u2069]*\u2069/.test(out) && !/[\u4e00-\u9fff]/.test(out) && /\u2066\+971 80024\u2069/.test(out));
       for (const line of out.split('\n')) assert.equal((line.match(/[\u2066-\u2068]/g) || []).length, (line.match(/\u2069/g) || []).length, line);
       assert.doesNotMatch(out, /undefined|null|NaN|\{\w+\}/);
       // back in another language everything stands where it was
@@ -1648,7 +1648,7 @@ test('browser', opts, async s => {
       await p.locator('#dayList [data-open=kyoto]').first().click();
       await p.waitForFunction(() => /can’t be reached/.test(document.querySelector('#card .fx-row').textContent));
       assert.equal(await p.locator('#card .fx').count(), 0);
-      assert.match(await p.locator('#card .body').innerText(), /日圓/);
+      assert.match(await p.locator('#card .body').innerText(), /¥\d/);
     }),
     s.test('the trip as text: complete for a reader without a signal and for another AI', async t => {
       const p = await open(t, { state: { origin: 'phx', selected: ['phx', 'sedona', 'gc', 'mv', 'fourcorners'], states: [], startDate: '2099-01-06' } });
@@ -1926,6 +1926,59 @@ test('browser', opts, async s => {
       assert.doesNotMatch(await text(p, '#card'), /資料載入中/);
       assert.ok((await text(p, '#card')).length > 500);
       assert.ok(await p.locator('#lands').count(), 'the driving rules of the trip have come too');
+    }),
+    s.test('the cards are in English for everyone who does not read Chinese, and say who translated them', async t => {
+      const han = /[\u3400-\u9fff]/, state = { origin: 'denver', selected: ['denver', 'yellowstone', 'zion'], states: [] };
+      const shown = async (p, id) => {
+        await p.evaluate(() => document.querySelector('#card .x')?.click());
+        await p.locator(`#dayList [data-open=${id}]`).first().click();
+        await p.evaluate(() => document.querySelectorAll('#card details').forEach(d => { d.open = true; }));
+        return text(p, '#card');
+      };
+      for (const [lang, own] of [['en', /AI translated these texts/], ['fr-FR', /sans relecture/], ['ar', /بالذكاء الاصطناعي/]]) {
+        const p = await open(t, { state: { ...state, lang } });
+        await p.click('#tab-trip');
+        const card = await shown(p, 'yellowstone');
+        assert.match(card, own);
+        assert.match(card, /Old Faithful/);
+        assert.match(card, /do not|Do not/); // the warnings about animals
+        // what visitors tag on Chinese sites stays as it is, and so do names of sources
+        const left = card.split('\n').filter(l => han.test(l) && !/^#|: .*(Checked|vérifié|\d{4})/i.test(l) && !l.startsWith('\u2068#'));
+        assert.deepEqual(left, [], lang);
+      }
+      const p = await open(t, { state: { ...state, lang: 'zh-TW' } });
+      await p.click('#tab-trip');
+      const card = await shown(p, 'yellowstone');
+      assert.ok(han.test(card) && !/translated/.test(card));
+      // from one language to the other and back, the card that is open changes with it
+      await p.selectOption('#langSelect', 'en');
+      assert.match(await text(p, '#card'), /AI translated these texts/);
+      await p.selectOption('#langSelect', 'zh-CN');
+      assert.doesNotMatch(await text(p, '#card'), /AI translated/);
+    }),
+    s.test('a reader of English waits for the English of the cards, not a reader of Chinese', async t => {
+      const at = HTML.indexOf('<script type="application/json" id="data-english"'), go = [];
+      const s = await serve(t, async r => { r.write(HTML.slice(0, at)); await new Promise(ok => go.push(ok)); r.end(HTML.slice(at)); });
+      for (const [lang, wait] of [['zh-TW', null], ['en', /still loading|Loading/]]) {
+        const p = await visitor(t, { lang, origin: 'denver', selected: ['denver', 'yellowstone'], states: [], travel: 'rv' }, { serviceWorkers: 'block' });
+        await p.goto(s.url, { waitUntil: 'commit' });
+        await p.click('#tab-trip');
+        await p.locator('#dayList [data-open=yellowstone]').first().click();
+        if (!wait) { await p.waitForFunction(() => document.getElementById('card').innerText.length > 1500); continue; }
+        await p.waitForTimeout(600);
+        assert.match(await text(p, '#card'), wait);
+        for (const at of ['#card', '#pane-trip', '.leaflet-marker-pane']) assert.doesNotMatch(await text(p, at), /[\u3400-\u9fff]/, at);
+        go.forEach(ok => ok());
+        await p.waitForFunction(() => /Old Faithful/.test(document.getElementById('card').innerText));
+        await p.waitForSelector('#lands');
+        await p.click('#card .x');
+        await p.click('#tripTools [data-tool=export]');
+        const out = await p.inputValue('#exportText');
+        assert.match(out, /AI translated these texts/);
+        assert.doesNotMatch(out, /[\u3400-\u9fff]|still in Chinese/);
+        await p.keyboard.press('Escape');
+        await p.waitForSelector('#news', { state: 'hidden' });
+      }
     }),
     s.test('a connection that breaks off leaves a usable trip, and says what may be missing', async t => {
       const s = await serve(t, r => r.end(HTML.slice(0, HTML.indexOf('id="data-cards"') + 5e5)));

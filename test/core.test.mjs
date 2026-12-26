@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { addStops, addAreas, addCampuses, addPorts, addRoads, addSights, markMedia, movePins } from '../tools/add_stops.mjs';
 import { readTickets } from '../tools/costs.mjs';
+import { cardTexts, pageData, readEnglish, HAN } from '../tools/english.mjs';
 import { PAGES, SITE, TEXTS } from '../tools/pages.mjs';
 import { setZooms, setSightZooms, pixelsApart, gap, FIRST, SMALL_FROM, LAST, APART, CLOSE, WELL_KNOWN } from '../tools/zoom_from.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
@@ -29,7 +30,7 @@ D.HOPS = JSON.parse(read('data/island_flights.json'));
 const createCore = new Function(read('src/core.js') + ';return createCore')(), core = createCore(D);
 const FAME = Object.fromEntries(read('data/fame.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')).map(([id, , n]) => [id, +n]));
 setZooms(D, FAME);
-const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LICENCE_NOTES, LANG_COL }')();
+const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LICENCE_NOTES, LANG_COL, textKey }')();
 const P = Object.values(D.POIS);
 
 test('nothing from the catalogue is missing', () => {
@@ -361,10 +362,29 @@ test('islands that take a whole day by boat are visited only when asked for', ()
   assert.ok(plan({ origin: 'chicago', via: 'mackinac' }).includes('mackinac'));
 });
 
+test('every text on the cards of the stops is there in English, with the same figures, prices and prohibitions', () => {
+  const page = pageData(read('index.html')), english = readEnglish(read('data/english.txt')), groups = cardTexts(page), used = new Set(), wrong = [];
+  // The English may name the money where the Chinese leaves it out, never the other way round.
+  const priced = (s, cur) => core.findPrices(s, cur).map(x => `${x.code} ${x.low} ${x.high || ''}`), kept = (zh, en) => { const left = [...en]; return zh.every(x => left.includes(x) && left.splice(left.indexOf(x), 1)); };
+  const figures = s => new Set((s.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').match(/\d+/g) || []).map(Number));
+  for (const [id, rows] of groups) for (const [kind, zh] of rows) {
+    const en = english.get(zh), cur = page.POIS[id] ? core.currencyOf(page.POIS[id]) : null;
+    if (!en) { wrong.push(`${id}: no English for ${zh}`); continue; }
+    used.add(zh);
+    if (page.ENGLISH[text.textKey(zh)] !== en) wrong.push(`${id}: not in the page: ${en}`);
+    if (HAN.test(en.replace(/["“][^"”]*["”]/g, '')) || /[—;\t]|undefined/.test(en) || en !== en.trim()) wrong.push(`${id}: ${en}`);
+    if (cur && !kept(priced(zh, cur), priced(en, cur))) wrong.push(`${id} ${kind}: prices [${priced(zh, cur)}] and [${priced(en, cur)}] in ${zh} / ${en}`);
+    if (/^(region|city|country)|offices/.test(id) && kind === 'number') { const a = figures(zh), b = figures(en); if (a.size !== b.size || [...a].some(x => !b.has(x))) wrong.push(`${id}: ${zh} / ${en}`); }
+  }
+  assert.deepEqual(wrong, []);
+  assert.deepEqual([...english.keys()].filter(zh => !used.has(zh)), [], 'lines nothing asks for any more');
+  assert.equal(new Set([...used].map(text.textKey)).size, used.size);
+});
+
 test('every string, preset and station has a name in every language', () => {
   for (const [k, v] of Object.entries(text.STRINGS)) {
     assert.equal(v.length, 8, k);
-    if (k !== 'contentNote') assert.ok(v.every(Boolean), k);
+    if (!['contentNote', 'englishNote'].includes(k)) assert.ok(v.every(Boolean), k);
     const vars = s => [...s.matchAll(/\{\w+\}/g)].map(m => m[0]).sort().join();
     assert.ok(v.every(s => !s || vars(s) === vars(v[0])), `placeholders differ: ${k}`);
   }
