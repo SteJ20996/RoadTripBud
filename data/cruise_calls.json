@@ -1,7 +1,8 @@
 {
  "checked": "2026-12-25",
- "sources": {"geonames.org": "GeoNames cities500, CC BY 4.0", "wikidata.org": "Wikidata, CC0", "stop:/port:": "our own stops and ports"},
+ "sources": {"geonames.org": "GeoNames cities500, CC BY 4.0", "wikidata.org": "Wikidata, CC0", "ports.marinelink.com": "MarineLink port directory", "stop:/port:": "our own stops and ports"},
  "places": {
+  "https://ports.marinelink.com/ports/port/nawiliwili": [21.9533, -159.3543],
   "https://www.geonames.org/11001656": [26.659, 127.9067],
   "https://www.geonames.org/1151254": [7.8906, 98.3981],
   "https://www.geonames.org/11612334": [32.5572, 130.6529],
@@ -227,7 +228,6 @@
   "stop:ishigaki": [24.3371, 124.1556],
   "stop:kagoshima": [31.5968, 130.5571],
   "stop:kangarooisland": [-35.6525, 137.6368],
-  "stop:kauai": [22.0964, -159.5261],
   "stop:keywest": [24.5551, -81.78],
   "stop:kgari": [-25.4134, 152.9135],
   "stop:kochi": [33.5588, 133.5312],
@@ -268,7 +268,7 @@
   "seattle": {
    "阿拉斯加內灣航線（來回）": ["https://www.geonames.org/5554072", "https://www.geonames.org/5557317", "https://www.geonames.org/5557293", "https://www.geonames.org/5554428", "stop:victoria_bc"],
    "阿拉斯加長程航線（來回）": ["https://www.geonames.org/5866583", "https://www.geonames.org/5877389", "https://www.geonames.org/6113406"],
-   "夏威夷（來回）": ["stop:honolulu", "https://www.geonames.org/5855927", "stop:kauai", "https://www.geonames.org/5847411", "stop:victoria_bc"]
+   "夏威夷（來回）": ["stop:honolulu", "https://www.geonames.org/5855927", "https://ports.marinelink.com/ports/port/nawiliwili", "https://www.geonames.org/5847411", "stop:victoria_bc"]
   },
   "vancouver": {
    "阿拉斯加內灣航線（來回）": ["https://www.geonames.org/5554072", "https://www.geonames.org/5557317", "https://www.geonames.org/5554428", "https://www.geonames.org/6113406"],
@@ -277,7 +277,7 @@
   },
   "sanfrancisco": {
    "阿拉斯加內灣航線（來回）": ["https://www.geonames.org/5554072", "https://www.geonames.org/5557317", "https://www.geonames.org/5554428", "https://www.geonames.org/5557293", "https://www.geonames.org/6113406"],
-   "夏威夷（來回）": ["https://www.geonames.org/5855927", "stop:honolulu", "stop:kauai", "https://www.geonames.org/5847411", "https://www.geonames.org/4006702"],
+   "夏威夷（來回）": ["https://www.geonames.org/5855927", "stop:honolulu", "https://ports.marinelink.com/ports/port/nawiliwili", "https://www.geonames.org/5847411", "https://www.geonames.org/4006702"],
    "墨西哥下加州短程": ["https://www.wikidata.org/entity/Q695715", "https://www.geonames.org/4006702"],
    "墨西哥里維耶拉": ["https://www.geonames.org/3996663", "stop:puertovallarta", "https://www.geonames.org/3996322", "https://www.geonames.org/3985710"],
    "加州沿岸（來回）": ["https://www.geonames.org/5368361", "https://www.geonames.org/5391811", "https://www.wikidata.org/entity/Q695715", "https://www.geonames.org/4006702"],
@@ -290,12 +290,12 @@
   "longbeach": {
    "墨西哥下加州短程": ["https://www.wikidata.org/entity/Q695715", "https://www.geonames.org/4006702"],
    "墨西哥里維耶拉": ["https://www.geonames.org/3985710", "https://www.geonames.org/4000900", "https://www.geonames.org/3996322", "stop:puertovallarta", "https://www.geonames.org/4006702"],
-   "夏威夷（來回）": ["https://www.geonames.org/5847411", "stop:honolulu", "stop:kauai", "https://www.geonames.org/5855927", "https://www.wikidata.org/entity/Q627970", "https://www.geonames.org/4006702"]
+   "夏威夷（來回）": ["https://www.geonames.org/5847411", "stop:honolulu", "https://ports.marinelink.com/ports/port/nawiliwili", "https://www.geonames.org/5855927", "https://www.wikidata.org/entity/Q627970", "https://www.geonames.org/4006702"]
   },
   "sandiego": {
    "墨西哥下加州短程": ["https://www.wikidata.org/entity/Q695715", "https://www.geonames.org/4006702"],
    "墨西哥里維耶拉": ["https://www.geonames.org/3985710", "stop:puertovallarta", "https://www.geonames.org/3996322", "https://www.geonames.org/4000900", "https://www.geonames.org/4006702"],
-   "夏威夷環島（來回）": ["stop:kauai", "stop:honolulu", "https://www.geonames.org/5847411", "https://www.wikidata.org/entity/Q627970", "https://www.geonames.org/5855927", "https://www.geonames.org/4006702"],
+   "夏威夷環島（來回）": ["https://ports.marinelink.com/ports/port/nawiliwili", "stop:honolulu", "https://www.geonames.org/5847411", "https://www.wikidata.org/entity/Q627970", "https://www.geonames.org/5855927", "https://www.geonames.org/4006702"],
    "夏威夷、大溪地與馬克薩斯": ["https://www.wikidata.org/entity/Q18094", "https://www.wikidata.org/entity/Q130800", "https://www.wikidata.org/entity/Q3109320"],
    "加州沿岸（來回）": ["stop:sb", "stop:sf", "https://www.geonames.org/4006702"],
    "太平洋沿岸北上（往溫哥華）": ["stop:sb", "stop:sf", "https://www.geonames.org/5711847", "stop:victoria_bc", "port:vancouver"]

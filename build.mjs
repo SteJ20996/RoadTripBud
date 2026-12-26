@@ -1,6 +1,6 @@
 // Assembles src/, data/ and vendor/ into one self-contained HTML file: node build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
-import { addStops, addAreas, addCampuses, addPorts, addRoads, addSights, markMedia } from './tools/add_stops.mjs';
+import { addStops, addAreas, addCampuses, addPorts, addRoads, addSights, markMedia, movePins } from './tools/add_stops.mjs';
 import { readTickets } from './tools/costs.mjs';
 import { setSightZooms, setZooms } from './tools/zoom_from.mjs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
@@ -58,6 +58,7 @@ for (const [id, c] of Object.entries(checks.stops)) {
   if (c.notice) (data.NOTICES ||= {})[id] = { ...c.notice, checked: checks.checked };
   data.CHECKS.stops[id] = { ...(c.sources && { sources: c.sources }), ...(c.open && { open: true }) };
 }
+movePins(data, checks); // and the corridors that end at a corrected pin
 
 // Park guides and campgrounds. Stations with neither simply show no park section.
 data.GUIDES = JSON.parse(read('data/parks.json')).parks;

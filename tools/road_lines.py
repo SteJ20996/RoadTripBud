@@ -53,6 +53,9 @@ AVOID_REGIONS = {
     # by Arad, as rental cars must anyway. Only the Latrun salient, which Highway 1 crosses, is let back in (EXCEPT).
     'PS-WBK': 'the West Bank', 'PS-GZZ': 'Gaza',
 }
+# A line of the map that is no road: straight over the mountains from Torres del Paine to El Calafate. Overture Maps has none there,
+# and with it the drive was 81 miles instead of 166.
+NOT_THERE = shapely.Point(-72.459, -50.942).buffer(0.02)
 EXCEPT = [(34.90, 31.80, 35.06, 31.88)]  # west, south, east, north
 UKRAINE_WEST = ('UA-46', 'UA-21', 'UA-26', 'UA-61', 'UA-77')  # Lviv, Zakarpattia, Ivano-Frankivsk, Ternopil, Chernivtsi
 AVOID_BORDERS = [('IND', 'PAK', 10), ('THA', 'KHM', 20)]  # km either side
@@ -89,6 +92,9 @@ def read(name, keep, avoid=None):
         for i, j in zip(parts, parts[1:]):
             if j - i > 1 and (local(what) or shapely.intersects_xy(NEAR, *item.shape.points[i]) or shapely.intersects_xy(NEAR, *item.shape.points[j - 1])):
                 line = shapely.LineString(np.round(item.shape.points[i:j], 5))
+                if NOT_THERE.intersects(line):
+                    say('not a road:', name, line.coords[0], line.coords[-1])
+                    continue
                 if avoid is not None and avoid.intersects(line):
                     left += 1
                     continue

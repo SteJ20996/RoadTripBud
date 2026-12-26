@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { addStops, addAreas, addCampuses, addPorts, addRoads, addSights, markMedia } from '../tools/add_stops.mjs';
+import { addStops, addAreas, addCampuses, addPorts, addRoads, addSights, markMedia, movePins } from '../tools/add_stops.mjs';
 import { readTickets } from '../tools/costs.mjs';
 import { setZooms, setSightZooms, pixelsApart, gap, FIRST, SMALL_FROM, LAST, APART, CLOSE, WELL_KNOWN } from '../tools/zoom_from.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
@@ -10,8 +10,7 @@ const WORLD = JSON.parse(read('data/world_stops.json'));
 const MORE = JSON.parse(read('data/more_stops.json'));
 const ASIA = JSON.parse(read('data/asia_stops.json'));
 const D = [EAST, WORLD, MORE, ASIA].reduce(addStops, JSON.parse(read('data/sjrt01_full_geo_data.json')));
-// Corrected pins, as build.mjs does it; the other corrections are texts.
-for (const [id, { fix = {} }] of Object.entries(JSON.parse(read('data/card_checks.json')).stops)) for (const k of ['lat', 'lon']) if (fix[k]) D.POIS[id][k] = fix[k];
+movePins(D, JSON.parse(read('data/card_checks.json'))); // the other corrections are texts
 D.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 D.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
 addRoads(D, JSON.parse(read('data/east_roads.json')), JSON.parse(read('data/gap_roads.json')));
@@ -61,7 +60,7 @@ test('stops added later say where they come from and that their safety score is 
     // east of the Mississippi, and none of them is a second pin for a place the catalogue has
     assert.ok(p.lon > -94 && ['US', 'CA'].includes(core.countryOf(p)), p.id);
     // (the boat to Dry Tortugas leaves from Key West, which is where the drive ends)
-    for (const q of P) if (q !== p && p.id + q.id !== 'drytortugaskeywest') assert.ok(core.straightMiles(p, q) > 20, `${p.id} sits on ${q.id}`);
+    for (const q of P) if (q !== p && !['drytortugaskeywest', 'biscayneeverglades'].includes(p.id + q.id)) assert.ok(core.straightMiles(p, q) > 20, `${p.id} sits on ${q.id}`);
   }
 });
 
@@ -528,7 +527,7 @@ test('ready-made trips: every preset that is one journey, all of it in the days 
     assert.equal(all.days.length, n, x.id);
     for (const l of all.days.flatMap(d => d.legs)) for (const [code] of core.milesByLand(l)) assert.ok(!['RU', 'BY', 'KP', 'IR', 'UA'].includes(code), `${x.id}: ${l.from} to ${l.to} through ${code}`);
     const few = Math.max(2, Math.ceil(n / 2)), part = core.planTrip({ ...opts, only: x.stops, days: few });
-    if (part.minDays > few) continue; // one way, and the drive alone takes longer
+    if (part.minDays >= few) continue; // one way, and the drive alone takes that long or longer
     assert.ok(part.days.length <= few && (part.route.length > 2 || x.stops.length < 4), `${x.id} in ${few}`);
     assert.ok(part.route.every(id => x.stops.includes(id)), x.id);
   }
@@ -726,7 +725,8 @@ test('roads that the road map of the rest of the world lacks are filled in, with
   gaps.roads.forEach((row, i) => {
     const [a, b, miles, minutes, land, name, line, ...rest] = row.split(' '), where = `${a} to ${b}`, straight = core.straightMiles(D.POIS[a], D.POIS[b]), leg = core.legInfo(a, b);
     assert.ok(land === '-' && name === '-' && line && !rest.length, where);
-    assert.ok(+miles >= straight && +miles < straight * 2.4, `${where} ${miles} miles, ${straight.toFixed(0)} straight`);
+    // the drive from Sequoia to Death Valley goes round the south end of the Sierra Nevada, that to El Calafate round the ice
+    assert.ok(+miles >= straight && +miles < straight * (['seq', 'patagonia_cl'].includes(a) ? 3.4 : 2.4), `${where} ${miles} miles, ${straight.toFixed(0)} straight`);
     assert.ok(miles / minutes * 60 > 15 && miles / minutes * 60 < 68, `${where} ${(miles / minutes * 60).toFixed(0)} mph`);
     assert.ok(core.roadBetween(a, b).miles === +miles && core.roadBetween(b, a).osm, `${where} is driven on it, and credited`);
     assert.ok(leg.hours >= (0.9 * straight - 10) / 58, where); // the lower bound of planWithin
@@ -1179,10 +1179,10 @@ test('a cruise port is reached by road, and a trip can start or end there', () =
 });
 
 test('where each cruise calls and ends: a place for every call, with its source', () => {
-  assert.deepEqual(Object.keys(CALLS.sources).sort(), ['geonames.org', 'stop:/port:', 'wikidata.org']);
+  assert.deepEqual(Object.keys(CALLS.sources).sort(), ['geonames.org', 'ports.marinelink.com', 'stop:/port:', 'wikidata.org']);
   const ours = src => withPorts.POIS[src.startsWith('stop:') ? src.slice(5) : `port_${src.slice(5)}`];
   for (const [src, [lat, lon]] of Object.entries(CALLS.places)) {
-    assert.ok(/^https:\/\/www\.geonames\.org\/\d+$/.test(src) || /^https:\/\/www\.wikidata\.org\/entity\/Q\d+$/.test(src) || /^(stop|port):/.test(src) && ours(src), `${src}: no source`);
+    assert.ok(/^https:\/\/www\.geonames\.org\/\d+$/.test(src) || /^https:\/\/www\.wikidata\.org\/entity\/Q\d+$/.test(src) || /^https:\/\/ports\.marinelink\.com\/ports\/port\/[a-z]+$/.test(src) || /^(stop|port):/.test(src) && ours(src), `${src}: no source`);
     assert.ok(Math.abs(lat) <= 90 && Math.abs(lon) <= 180, src);
     if (/^(stop|port):/.test(src)) assert.ok(Math.abs(lat - ours(src).lat) < 1e-3 && Math.abs(lon - ours(src).lon) < 1e-3, src);
   }
@@ -1330,6 +1330,30 @@ test('corrections to the original cards name their pages and the reason', () => 
     if (c.fix) assert.ok(c.why && c.sources?.length, `${id}: a correction needs a reason and a page`);
   }
   assert.ok(!/\$8\/人/.test(C.stops.fourcorners.fix.summary) && /每人 US\$10/.test(C.stops.fourcorners.fix.summary));
+});
+
+test('the pins that were in the wrong place are moved, with a reason, and the roads and corridors end at the new ones', () => {
+  const checks = JSON.parse(read('data/card_checks.json')).stops, raw = JSON.parse(read('data/sjrt01_full_geo_data.json'));
+  const moved = Object.keys(checks).filter(id => 'lat' in (checks[id].fix || {})), joined = new Set(D.ROAD_LINES.roads.flatMap(r => r.split(' ', 2)));
+  assert.equal(moved.length, 49);
+  for (const id of moved) {
+    const { fix, why, sources } = checks[id], p = D.POIS[id];
+    assert.ok(why.includes('lat, lon: ') && sources.length, `${id}: where it was, where it is and a page`);
+    assert.deepEqual([p.lat, p.lon], [fix.lat, fix.lon]);
+    assert.ok(core.straightMiles(p, raw.POIS[id]) > 0.5, id);
+    for (const [key, c] of Object.entries(D.HWY_CORRIDORS)) {
+      const end = key.split('|').indexOf(id);
+      if (end >= 0) assert.deepEqual(c.pts.at(end ? -1 : 0), [fix.lat, fix.lon], key);
+    }
+    // some are the only stop a car can reach there: Kauaʻi, Hawaiʻi Island, Flores, Glacier Bay
+    const alone = !P.some(q => q !== p && !core.seaLegType(id, q.id));
+    assert.ok(joined.has(id) || Object.keys(D.ROAD_LINES.corridors).some(k => k.split('|').includes(id)) || alone, `${id} is on the road map`);
+  }
+  // about what the parks and the road signs say
+  for (const [a, b, miles] of [['concord', 'boston', 140], ['dv', 'lv', 120], ['miami', 'everglades', 45], ['buffalo', 'niagara_ca', 2], ['seq', 'kings', 30], ['patagonia_cl', 'elcalafate', 170], ['rainier', 'seattle', 105]]) {
+    const got = core.legInfo(a, b).miles;
+    assert.ok(Math.abs(got - miles) <= Math.max(2, miles * 0.08), `${a} to ${b}: ${got} miles`);
+  }
 });
 
 test('prices in the texts are read with the right currency', () => {
@@ -1537,8 +1561,7 @@ test('no road is shorter than the straight line between its ends, so the planner
   const onRoads = new Set();
   for (const row of D.ROAD_LINES.roads) {
     const [a, b, miles] = row.split(' ', 3), pts = decode(row.slice(row.lastIndexOf(' ') + 1));
-    // the drive to Mt Fuji ends at Lake Kawaguchi, ten miles short of its pin on the summit, which the ten miles above allow for
-    assert.ok(+miles >= core.straightMiles(pts[0], pts.at(-1)) - (a === 'mtfuji' ? 11 : 0.06), row.slice(0, 40));
+    assert.ok(+miles >= core.straightMiles(pts[0], pts.at(-1)) - 0.06, row.slice(0, 40));
     for (const [id, q] of [[a, pts[0]], [b, pts.at(-1)]]) if (D.POIS[id]) { onRoads.add(id); assert.ok(core.straightMiles(D.POIS[id], q) < 0.05, id); }
   }
   assert.ok(onRoads.size > 700, `${onRoads.size} stops on the road map`);

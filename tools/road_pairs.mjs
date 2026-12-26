@@ -4,17 +4,15 @@
 // nearest ones and, if it is well known, to the other well-known ones up to 500 miles away; longer trips are put together
 // from these. Everything else, and the roads that leave China, comes from Natural Earth.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { addPorts, addStops } from './add_stops.mjs';
+import { addPorts, addStops, movePins } from './add_stops.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8'), folder = process.argv[2];
-const D = ['east_parks', 'world_stops', 'more_stops', 'asia_stops'].reduce((d, f) => addStops(d, JSON.parse(read(`data/${f}.json`))), JSON.parse(read('data/sjrt01_full_geo_data.json')));
+const D = movePins(['east_parks', 'world_stops', 'more_stops', 'asia_stops'].reduce((d, f) => addStops(d, JSON.parse(read(`data/${f}.json`))), JSON.parse(read('data/sjrt01_full_geo_data.json'))), JSON.parse(read('data/card_checks.json')));
 addPorts(D, JSON.parse(read('data/cruise.json')));
 const core = new Function(read('src/core.js') + ';return createCore')()(D), P = D.POIS, ids = Object.keys(P).filter(i => P[i].type !== 'port');
 export const EAST = ['CN', 'HK', 'MO', 'JP', 'KR', 'TW'];
 const east = id => EAST.includes(core.countryAt(P[id])), miles = (a, b) => core.straightMiles(P[a], P[b]);
 const NEAR = 12, KNOWN = 500, ACROSS = 500;
-// Where the drive to a pin on a summit ends, if that is not the nearest road: Lake Kawaguchi, not the far side of Mt Fuji.
-const DOORS = { mtfuji: [35.4983, 138.7689] };
-const stops = list => Object.fromEntries(list.map(i => [i, { lat: P[i].lat, lon: P[i].lon, c: core.countryAt(P[i]), n: P[i].name, door: DOORS[i] }]));
+const stops = list => Object.fromEntries(list.map(i => [i, { lat: P[i].lat, lon: P[i].lon, c: core.countryAt(P[i]), n: P[i].name }]));
 const cor = keep => Object.entries(D.HWY_CORRIDORS).filter(([k]) => k.split('|').every(east) === keep).map(([k, v]) => ({ k, hwy: v.hwy, pts: v.pts }));
 
 const world = [];

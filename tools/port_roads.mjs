@@ -10,7 +10,7 @@
 // are dead ends at the ports, so they change no road between two other stops (the planner never routes through a port).
 // Ports in China, Japan, Korea and Taiwan are not among them: tools/road_pairs.mjs gives them to tools/east_roads.py.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { addStops, addPorts } from './add_stops.mjs';
+import { addStops, addPorts, movePins } from './add_stops.mjs';
 
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const [, , mode, pairsFile, linesFile] = process.argv;
@@ -19,6 +19,7 @@ const miles = (p, q) => Math.hypot(p.lat - q.lat, (p.lon - q.lon) * Math.cos(p.l
 if (mode === 'pairs') {
   let D = JSON.parse(read('data/sjrt01_full_geo_data.json'));
   for (const f of ['east_parks', 'world_stops', 'more_stops', 'asia_stops']) D = addStops(D, JSON.parse(read(`data/${f}.json`)));
+  movePins(D, JSON.parse(read('data/card_checks.json')));
   const cruise = JSON.parse(read('data/cruise.json'));
   const P = addPorts({ ...D, POIS: { ...D.POIS }, ZONES: {} }, cruise).POIS;
   const stops = {}, pairs = [];

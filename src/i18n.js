@@ -34,7 +34,7 @@ const STRINGS = {
   flightLeg: ['搭機', 'Flight', '항공편', '空路', 'Vol', 'Vuelo'],
   ferryLeg: ['渡輪', 'Ferry', '페리', 'フェリー', 'Ferry', 'Ferry'],
   mainRoads: ['沿主要公路', 'Main roads', '주요 도로 이용', '主要道路経由', 'Routes principales', 'Carreteras principales'],
-  roadData: ['東亞的道路與行車時間取自', 'East Asian roads and driving times:', '동아시아 도로와 주행 시간 출처:', '東アジアの道路と所要時間の出典:', 'Routes et temps de trajet en Asie de l’Est :', 'Carreteras y tiempos de viaje en Asia oriental:'],
+  roadData: ['部分路段的道路與行車時間取自', 'Roads and driving times on part of this trip:', '일부 구간의 도로와 주행 시간 출처:', '一部区間の道路と所要時間の出典:', 'Routes et temps de trajet d’une partie du voyage :', 'Carreteras y tiempos de manejo de una parte del viaje:'],
   // Road numbers as the road map keeps them (JP:33, KR:E50, TW:7甲, TW:F3); G318, E1 or I-80 need no words.
   roadJP: ['國道 {n} 號', 'Route {n}', '국도 {n}호선', '国道{n}号', 'Route {n}', 'Ruta {n}'],
   roadKR: ['國道 {n} 號', 'National Route {n}', '국도 {n}호선', '国道{n}号線', 'Route nationale {n}', 'Ruta nacional {n}'],
