@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "roads": [
   {
    "name": "國道 292 號志賀草津道路 Route 292, Shiga-Kusatsu Highway",
@@ -26,7 +26,8 @@
    "line": [
     "cpp~EsmzlY_UiQqXrW_@de@`R{XrKbp@wO~Jj^t{@cA`z@aWPm@a^sUxPfNhL}{@|oE_Iw^so@qAwi@mXgAa\\ad@yLeKxeAc\\td@hQl^md@fBxCr_@uVqH~ElL{eAnkAgaCbj@qWmj@wb@jO~_@ao@"
    ],
-   "km": 32
+   "km": 32,
+   "checked": "2026-12-25"
   },
   {
    "name": "國道 120 號金精峠 Route 120, Konsei Pass",
@@ -53,7 +54,8 @@
    "line": [
     "sav_F}blqYcEsX}XgFvRmn@wNsR~b@p`@dYc]uNlGjHi_@}s@kRqMq[qC{mAvZas@m\\apAhoAim@}JuElCqQlAhMhGqAvNmuC~c@}H`L~AcXtV"
    ],
-   "km": 18
+   "km": 18,
+   "checked": "2026-12-25"
   },
   {
    "name": "八幡平 Aspite Line（岩手秋田縣道 23 號）Hachimantai Aspite Line",
@@ -79,7 +81,8 @@
    "line": [
     "e}srF{~l{Yw^oSrI~u@ka@vrAaz@yNcYx^g]lvCr`@h_@mErd@lOfD|DqTdk@jp@}eA`Zwg@bhAoYlbAhUdE~FzlDcj@tbAuC`r@}b@sHbHvYc[|o@eQg@zN|p@ik@`EdPfX{DfhA}]|Ui^cO"
    ],
-   "km": 30
+   "km": 30,
+   "checked": "2026-12-25"
   },
   {
    "name": "國道 341 號玉川溫泉路段 Route 341 at Tamagawa Onsen",
@@ -106,11 +109,12 @@
    "line": [
     "o_bsFysezY_J~gAfUngAvb@`VfGz`@nRB`G~c@nV}@rOdWn^wI|Et`B`aAffB~_B}Sbx@un@vv@tH|lA`vAfvCxaAhs@bsAtSrC"
    ],
-   "km": 22
+   "km": 22,
+   "checked": "2026-12-25"
   },
   {
    "name": "獨庫公路（國道 G217）Duku Highway (G217)",
-   "stretch": "獨山子經喬爾瑪、巴音布魯克、鐵力買提達坂到庫車，全線封閉；開通日每年另行公告",
+   "stretch": "獨山子經喬爾瑪到那拉提零公里、零公里到巴音布魯克鎮東北的路口、巴音布魯克鎮經鐵力買提達坂到庫車。與國道 218 共用的零公里路口，以及從東邊進巴音布魯克鎮的最後約 9 英里，這裡當作可通行。開通日每年另行公告",
    "from": "10-08",
    "to": "05-31",
    "guess": true,
@@ -144,9 +148,601 @@
     ]
    ],
    "line": [
-    "u~`mG}i~dOxuLv`FnfAxCfuBaa@jhBhaAt{ApJuMxa@jn@tAfh@rp@eKWgDnHls@zRra@`v@{G}ByDjHxEhTpi@oTf@v\\fPbCzCkZpKiKwGbrAuNtVgEiZsTpj@zSxa@ip@vsB}DdbE||@f`@|`@cKbl@nOfGaMhg@zt@|uBfx@dzA~vAzw@npE~x@bGx]nXbVz~@fZgEzK~c@h}@jg@zk@hjAf{@jCpPpXveAbTrmAl}BlZldDpuA|nAtv@z{CroA~~@tx@lCbd@ho@rmBddAk@~p@lg@dgAxuBqJx{@lY}EcFG}JdMdJ~cAky@`v@ra@|IaIpErR|kC|\\ny@llA|SpB_O{GuB_Izh@rNl[rgAvNoN~Zhb@xg@`@aPgW`i@nv@mDgWx@}@f^zcA_OyFc@nAjeA|gAa_@oXra@zaAbYgOqC{}@jGrRhZG~d@}sCtOgFdJ}WfJuEk\\z|@k@zQhm@qsA|g@m@zJkb@wD~e@{QtWvbB~lBdd@vsBaE|`@z@xTzJiqB|v@hp@pqBhUwt@bE|kAniA~`@bmCsRjgAzAnnBpZxcEfm@~^bvB_oB`hEghAl~@ui@~qBynBt[yz@v_CkuCbo@wmBjXccDhjAkmEoN|cD`bAlg@c]lPgJx]tO}XjdA{S`eGaUzLxoBxu@`j@|@z]t`@bJ[n`AxfAdaBtoBvt@rmB~LshA_t@_ZpEoAiX_s@_MftEzk@|w@y]xz@`~@pD|i@oYxKnYmDfLcMi@qY~K~Yo|@ht@dqAii@pm@s@jd@nc@vmBli@zxCbeCfnAjhCfo@vyDto@ik@zFu^bkBqhA|uBsoCjyBxiByH_d@c`Aoq@fuAsy@dl@fEeF{iB|d@rTxc@cFgBnw@b]|fBlHm^r]iCgG_i@la@qc@wBmg@d\\eBQ_`@jb@B}Yiz@pe@hQnBec@s[ek@b`Aiw@l^rc@zV_XlItp@iNjZtTxEbLtfAgGtn@~[lAbGny@h`D`m@vyGjTpcAt}FlR`eG`r@plFrcDjjLxx@t{@tbAyEf~@jzA`rPjwkAbo@jKrsJyg@~sBhb@byKnZrsFjnAbjCvpAlbE`K|g@aPl`Ez_CdlA`xBrsCxyCfc@hfBh~DpaGrb@~yAkBboCxq@`m@bj@z~AzpAvgApSds@aOt^pFztAr{@|iCkDwm@~s@ryAviB~^a@q]xb@fsBrTr\\aNuaAj^l|@lJn}@zBkq@pXfoEqNli@zxA|~GeXhqIhQxqArVkAzSfXuZwPoDjJ^jH~KgJxd@xt@`w@{JrZ{s@jg@gBqAgZxg@uWx`@~PptAwOzeAfTbm@qGxIfQlw@akAzv@xxAndBdFpCxj@r}@yr@vJpu@ra@bZ~Xc{@phAab@lc@|Hj^{u@~SqD|IhQpd@wZjfBtzApv@hHpNjb@vfCndB|p@dGxrA|r@jzB|cHfWfvCfr@blAtb@bdCby@zm@|jB~b@t_BaH~^alAqWsmCh[kx@~`D|sA~JrgBuy@pzB|`@dsCyOn_D~e@nbBhdBrNh|DisBbaCnU`qAgn@f_AqBfdCz_@fpClrAn\\|{@taBb~Z`uGpuMzrCvuAtaBmVzNe{A`t@azBtd@sGdn@yq@pxAypCbiD_rAvjA_z@taEsmAlnBkPtGodNgQsYyhPc_G"
+    "u~`mG}i~dOxuLv`FnfAxCfuBaa@jhBhaAt{ApJuMxa@jn@tAfh@rp@eKWgDnHls@zRra@`v@{G}ByDjHxEhTpi@oTf@v\\fPbCzCkZpKiKwGbrAuNtVgEiZsTpj@zSxa@ip@vsB}DdbE||@f`@|`@cKbl@nOfGaMhg@zt@|uBfx@dzA~vAzw@npE~x@bGx]nXbVz~@fZgEzK~c@h}@jg@zk@hjAf{@jCpPpXveAbTrmAl}BlZldDpuA|nAtv@z{CroA~~@tx@lCbd@ho@rmBddAk@~p@lg@dgAxuBqJx{@lY}EcFG}JdMdJ~cAky@`v@ra@|IaIpErR|kC|\\ny@llA|SpB_O{GuB_Izh@rNl[rgAvNoN~Zhb@xg@`@aPgW`i@nv@mDgWx@}@f^zcA_OyFc@nAjeA|gAa_@oXra@zaAbYgOqC{}@jGrRhZG~d@}sCtOgFdJ}WfJuEk\\z|@k@zQhm@qsA|g@m@zJkb@wD~e@{QtWvbB~lBdd@vsBaE|`@z@xTzJiqB|v@hp@pqBhUwt@bE|kAniA~`@bmCsRjgAzAnnBpZxcEfm@~^bvB_oB`hEghAl~@ui@~qBynBt[yz@v_CkuCbo@wmBjXccDhjAkmEoN|cD`bAlg@c]lPgJx]tO}XjdA{S`eGaUzLxoBxu@`j@|@z]t`@bJ[n`AxfAdaBtoBvt@rmB~LshA_t@_ZpEoAiX_s@_MftEzk@|w@y]xz@`~@pD|i@oYxKnYmDfLcMi@qY~K~Yo|@ht@dqAii@pm@s@jd@nc@vmBli@zxCbeCfnAjhC",
+    "sc_gG__paOzgC{`DnyBfiBgkA_tAbj@oi@vwAgJoF{iB~iAjMzYr_D~f@gc@nUwuBv~@gc@{Ykz@ve@vQvBgc@w[kk@~_Agw@j\\fc@fY_XfTvjEj\\nAbGby@zbM~nA",
+    "gzqeGcyo`Oxx@t{@tbAyEf~@jzA`rPjwkAbo@jKrsJyg@~sBhb@byKnZrsFjnAbjCvpAlbE`K|g@aPl`Ez_CdlA`xBrsCxyCfc@hfBh~DpaGrb@~yAkBboCxq@`m@bj@z~AzpAvgApSds@aOt^pFztAr{@|iCkDwm@~s@ryAviB~^a@q]xb@fsBrTr\\aNuaAj^l|@lJn}@zBkq@pXfoEqNli@zxA|~GeXhqIhQxqArVkAzSfXuZwPoDjJ^jH~KgJxd@xt@`w@{JrZ{s@jg@gBqAgZxg@uWx`@~PptAwOzeAfTbm@qGxIfQlw@akAzv@xxAndBdFpCxj@r}@yr@vJpu@ra@bZ~Xc{@phAab@lc@|Hj^{u@~SqD|IhQpd@wZjfBtzApv@hHpNjb@vfCndB|p@dGxrA|r@jzB|cHfWfvCfr@blAtb@bdCby@zm@|jB~b@t_BaH~^alAqWsmCh[kx@~`D|sA~JrgBuy@pzB|`@dsCyOn_D~e@nbBhdBrNh|DisBbaCnU`qAgn@f_AqBfdCz_@fpClrAn\\|{@taBb~Z`uGpuMzrCvuAtaBmVzNe{A`t@azBtd@sGdn@yq@pxAypCbiD_rAvjA_z@taEsmAlnBkPtGodNgQsYyhPc_G"
    ],
-   "km": 528
+   "km": 514,
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "獨立山口 Independence Pass (CO-82)",
+   "stretch": "阿斯彭東側閘門到雙子湖西側閘門",
+   "from": "10-25",
+   "to": "05-30",
+   "url": "https://www.codot.gov/news/2026/november2026news/co82-independencepass-close-for-winter",
+   "title": "科羅拉多州交通廳：獨立山口 2026–2027 年冬季封閉",
+   "ref": "82",
+   "seen": "2021–2026 年：10 月 25 日到 11 月 17 日之間封閉，5 月 21 日到 31 日之間開放",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     39.1395,
+     -106.717
+    ],
+    [
+     39.1085,
+     -106.564
+    ],
+    [
+     39.079,
+     -106.433
+    ]
+   ],
+   "line": [
+    "swwmFdyjjSzLeeDsp@o_CdGs^aEkgDzZkhBeHuP|PrDh{@wa@|KmUpIc}@sCou@id@{kAuZqMig@pIpKgg@pJmFvWmJni@tIlGe{@iN}Wh_@yj@{Ixb@hRdJv_@~aAoS}{B}x@oh@yWmZmA{Jjw@~e@`{AsWl_@hBl`@oZbeA}}B|QmmB}XawBfG{o@_IsYt@qiCfMs[Du^"
+   ],
+   "km": 39
+  },
+  {
+   "name": "熊牙公路 Beartooth Highway (US-212)",
+   "stretch": "紅屋鎮南側越過山口到懷俄明州 296 號公路路口",
+   "from": "10-07",
+   "to": "05-27",
+   "url": "https://www.nps.gov/yell/planyourvisit/parkroads.htm",
+   "title": "國家公園管理局：黃石公園道路，含熊牙公路 2027 年開放日期",
+   "ref": "212",
+   "seen": "2021–2026 年：最早 9 月 30 日因雪暫時封閉，5 月 22 日到 28 日之間開放；2027 年公布為 5 月 28 日到 10 月 11 日",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     45.056,
+     -109.408
+    ],
+    [
+     44.969,
+     -109.471
+    ],
+    [
+     44.942,
+     -109.65
+    ]
+   ],
+   "line": [
+    "{q`rGjquzSnQjHjv@h|Ala@vf@d`AvXbe@f]mOg_@un@qYiRuUtd@`VxWxCnVuH{@dSzi@xk@ka@kp@`Age@a`@bI_RyFad@et@fj@a_@cWn`@zPjN@nKnStFbOaElLuW~[uEpFoSbTsL`c@mFf[~h@tTnMfi@dgAtTvCv_@t`@~hAtCdE|PtJiY~Brs@ld@tMeh@lsC`GwQdBt]YkQbR`UpQ`nAuPxRhn@gPuSdLqKxSxHiLjQqAzPfKuQzNbJoAxZnTtNmUn]oEnImQuP|o@|QfKzgAdwCiK`PrT~oAix@~tF`M|qAi@feAz]|xAyInb@jP`sAp\\jeAnSae@jRbFbVmWfBbJuk@v_AmCpf@}OdY"
+   ],
+   "km": 54
+  },
+  {
+   "name": "熊牙公路西端 Beartooth Highway, Cooke City to Pilot Creek (US-212)",
+   "stretch": "庫克城到飛行員溪",
+   "from": "11-05",
+   "to": "05-15",
+   "guess": true,
+   "url": "https://www.nps.gov/yell/planyourvisit/parkroads.htm",
+   "title": "國家公園管理局：黃石公園道路，含熊牙公路 2027 年開放日期",
+   "ref": "212",
+   "seen": "通常 5 月中到 11 月初開放",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     45.0195,
+     -109.92
+    ],
+    [
+     44.956,
+     -109.806
+    ]
+   ],
+   "line": [
+    "cvxqGvf{}SwKwa@oHmxAxHyrAfY{q@|_@ib@z_@aNtZii@nUuKbHcUhgAkIjNoWrVaHv{@s|Ah{AcnB|Ikt@"
+   ],
+   "km": 13
+  },
+  {
+   "name": "富爾卡山口 Furka Pass",
+   "stretch": "雷阿爾普到格萊奇與上瓦爾德；冬天可改搭載車火車",
+   "from": "10-27",
+   "to": "06-20",
+   "url": "https://www.ur.ch/_doc/462856",
+   "title": "烏里州：2000 年以來山口開放與封閉日期 Passöffnungen und Passschliessungen seit 2000",
+   "ref": "19",
+   "seen": "2021–2026 年：10 月 27 日到 11 月 11 日之間封閉，5 月 25 日到 6 月 21 日之間開放",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     46.5975,
+     8.496
+    ],
+    [
+     46.5725,
+     8.415
+    ],
+    [
+     46.5615,
+     8.362
+    ],
+    [
+     46.536,
+     8.356
+    ]
+   ],
+   "line": [
+    "euk{Givzr@xUvXjFaEnFlMoLnEfXfJ_L}BwPbKbS{CzOnYcTwI`Qjb@qBfRsLaObDjTya@`aC~QpNzSfaAhEfhA~YbXdOf@jr@lpAlArWkPjd@gIxqA|FiHyKbY|NeO{KrXrQaVlCk`@a@tg@dNqn@fEdx@~\\zu@bUhkA^hNaJsZtNzk@x@nRyK{\\u@lHlKnUvGvJfG}BUxG~LJmFcBro@e\\f[ba@`FqPd]rn@oDyP"
+   ],
+   "km": 26
+  },
+  {
+   "name": "格里姆瑟爾山口 Grimsel Pass",
+   "stretch": "古坦嫩到格萊奇",
+   "from": "10-27",
+   "to": "06-13",
+   "url": "https://alpen-paesse.ch/en/alpenpaesse/grimselpass/",
+   "title": "瑞士高山山口：格里姆瑟爾山口狀態與歷年日期",
+   "ref": "6",
+   "seen": "2021–2026 年：10 月 27 日到 11 月 11 日之間封閉，5 月 25 日到 6 月 14 日之間開放",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     46.648,
+     8.299
+    ],
+    [
+     46.561,
+     8.337
+    ],
+    [
+     46.5615,
+     8.362
+    ]
+   ],
+   "line": [
+    "cav{Gersq@dTkYvoAuPza@tF~TiSbi@nIhEaMzA~Qt@{Q`OaJfM|A`[qWBwTeNM`r@qa@nMoXpNhRnV}M{IzAcHoInLlDvTqf@ll@cIrTgYdViAlClGiCmNaMgCnTwCbPnF`Ulu@_Gas@jPbe@}Cgg@t]xKsIgVvEcj@sd@ejArc@dr@oL}j@~Qld@sEcv@"
+   ],
+   "km": 23
+  },
+  {
+   "name": "蘇斯滕山口 Susten Pass",
+   "stretch": "加德門上方的奧伯馬德到烏里州邁恩谷",
+   "from": "10-27",
+   "to": "06-27",
+   "url": "https://www.ur.ch/_doc/462856",
+   "title": "烏里州：2000 年以來山口開放與封閉日期 Passöffnungen und Passschliessungen seit 2000",
+   "ref": "11",
+   "seen": "2021–2026 年：10 月 27 日到 11 月 10 日之間封閉，6 月 3 日到 28 日之間開放",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     46.736,
+     8.39
+    ],
+    [
+     46.729,
+     8.447
+    ],
+    [
+     46.733,
+     8.52
+    ]
+   ],
+   "line": [
+    "qyg|Gcwer@dM}p@|NuHkAmm@bVeUjBudBkHrUn@fv@uDbJuFesAhLsy@la@ed@aOQwFbLdHeb@}Mqd@oc@qBoKqMiCcR~HpS`_@iAyWaD}\\gn@ga@uM_@sv@xPebBpW_~@{Pgr@zYq^`Ta{@"
+   ],
+   "km": 18
+  },
+  {
+   "name": "努芬嫩山口 Nufenen Pass",
+   "stretch": "烏爾里興到阿拉誇",
+   "from": "10-27",
+   "to": "06-20",
+   "url": "https://alpen-paesse.ch/en/alpenpaesse/nufenenpass/",
+   "title": "瑞士高山山口：努芬嫩山口狀態與歷年日期",
+   "ref": "",
+   "seen": "2021–2026 年：10 月 27 日到 11 月 11 日之間封閉，5 月 25 日到 6 月 21 日之間開放",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     46.499,
+     8.321
+    ],
+    [
+     46.4776,
+     8.388
+    ],
+    [
+     46.49,
+     8.48
+    ]
+   ],
+   "line": [
+    "ukyzGc_xq@gZCp`@gc@rAu`@fFzGsDyy@tfAkaB|Bmf@pRqUtm@yWxL_S`Or@fB~HnAqFsFwQqV}@bRwHiWDwF{QbR~DnPcPr@oGsUpLke@mj@dJpFbUmGiAox@sNkPwAaSdHtKkBiP`HfLzGkB{L{YpGwf@kGew@jMsdAnDzu@hP{IkGuCtCevBeL__@zG`Bqs@a}Awh@sdB"
+   ],
+   "km": 24
+  },
+  {
+   "name": "上阿爾卑斯山口 Oberalp Pass",
+   "stretch": "安德馬特到恰穆特；冬天可改搭載車火車",
+   "from": "11-08",
+   "to": "05-01",
+   "url": "https://www.ur.ch/_doc/462856",
+   "title": "烏里州：2000 年以來山口開放與封閉日期 Passöffnungen und Passschliessungen seit 2000",
+   "ref": "19",
+   "seen": "2021–2026 年：11 月 8 日到 12 月 2 日之間封閉，4 月 22 日到 5 月 2 日之間開放",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     46.638,
+     8.608
+    ],
+    [
+     46.659,
+     8.671
+    ],
+    [
+     46.656,
+     8.706
+    ]
+   ],
+   "line": [
+    "kbt{Gg`ps@kF~WUwr@_ExU{K}nAekAmoBih@qcDnE}c@vKeC|f@m`ATdMjEe\\^jRdEug@vGvCoCaf@aY_a@yGso@"
+   ],
+   "km": 13
+  },
+  {
+   "name": "大鐘山高山公路 Grossglockner High Alpine Road",
+   "stretch": "費爾萊滕收費站到聖血鎮收費站；開放季節夜間也不開",
+   "from": "11-02",
+   "to": "04-30",
+   "url": "https://www.grossglockner.at/en/for-your-visit/prices-opening-times",
+   "title": "大鐘山高山公路：票價與開放時間",
+   "ref": "",
+   "seen": "營運方寫 5 月初到 11 月初開放；2025 與 2026 年 4 月下旬就開了",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     47.17,
+     12.817
+    ],
+    [
+     47.082,
+     12.843
+    ],
+    [
+     47.048,
+     12.841
+    ]
+   ],
+   "line": [
+    "_y{~GeuemA~k@kHl\\bQvIeKnAxJbb@zOyNqTzP`DaUcXdf@dQtTuKjE~Rl\\~V|XnFuH}Kf_@xLpe@mEgGgCnOi@z@qGqf@mGeBiF|UmB{TwKtOcA~E}R~SaFg@gO`RcJ}DyO`JyDlFzYhGV}K{x@`_@pN_BgI|hAq]|WlX|MgBjNcS|[}ErBoObCbHlJsSzSo@lLdYhDqXxB~HdVh@zKjLfOyImLyFtYuAPzm@~StWuDjb@pG}FkF`TaYhSna@dIzUkwApU{@`KcKpVad@hIgp@"
+   ],
+   "km": 29
+  },
+  {
+   "name": "川斯發格拉山公路 Transfăgărășan (DN7C)",
+   "stretch": "皮斯庫內格魯到伯利亞瀑布；冬天從瀑布搭纜車上伯利亞湖",
+   "from": "10-20",
+   "to": "06-27",
+   "guess": true,
+   "url": "https://www.puterea.ro/transfagarasan-inchis-piscul-negru-balea-cascada/",
+   "title": "Puterea：羅馬尼亞國家公路公司封閉川斯發格拉山公路",
+   "ref": "7C",
+   "seen": "2021–2026 年：10 月 20 日到 11 月 17 日之間封閉，6 月 6 日到 28 日之間開放",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     45.545,
+     24.633
+    ],
+    [
+     45.6,
+     24.618
+    ],
+    [
+     45.636,
+     24.607
+    ]
+   ],
+   "line": [
+    "{{auGsoeuCmbAsQ`HjRs]a`@MoTaD~Dyd@g_Ai@gaAfE|@{LwRkHbgBvJfIyQaAU_a@qPiG~GwMkUpJrOyNmPPuH~IzFjU|QnFgYlTcDbUko@h_@iMFcG}e@zAbe@wC`G}AoX{U{OuC~@bPzPyJv[hCoTwFzOlBkJ}EcLO~RsTbD~BaJuUvQpBkIgH`GnAsHgqAgOsZhUeFuCgJpVqVyHaDpGmn@uDiM`Enz@tLdIgDjDlHb]{A"
+   ],
+   "km": 26
+  },
+  {
+   "name": "杜米托爾山路 Durmitor road over Sedlo (P14)",
+   "stretch": "扎布利亞克西側越過塞德洛山口到特爾薩",
+   "from": "11-01",
+   "to": "05-20",
+   "guess": true,
+   "url": "https://sharemontenegro.me/durmitorski-prsten-prohodan-voznja-kroz-srce-divlje-ljepote/",
+   "title": "Share Montenegro：杜米托爾環線通車到 10 月",
+   "ref": "P14",
+   "seen": "2026 年 5 月 21 日開放，園方說可通行到 10 月；查不到封閉日期",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     43.13,
+     19.11
+    ],
+    [
+     43.093,
+     19.049
+    ],
+    [
+     43.135,
+     18.965
+    ]
+   ],
+   "line": [
+    "knffGaovsBxlAvUhLjUrUwBlI|Sdz@ff@dB~NfSKPfTnPfIbAzJ{Htm@dHhS{C|ZhK~TiGpXe^jd@iT|y@rD`p@pPkK{\\l}@q@nJpPuUg]zcAaQtlAlPtc@eX|`AzBlZrGn@i]x`A_j@jCoPvc@oJk@pDuK_QfLaQeG}LtGgSr]aNrdA"
+   ],
+   "km": 22
+  },
+  {
+   "name": "松恩山路 Sognefjellet (Fv55)",
+   "stretch": "洛姆一側的山地旅館到圖爾塔格勒",
+   "from": "11-17",
+   "to": "04-30",
+   "url": "https://www.yr.no/en/mountain-passes/south/19/Fv.%2055%20Sognefjellet",
+   "title": "挪威氣象服務 Yr（轉載公路局）：松恩山路冬季封閉",
+   "ref": "55",
+   "seen": "以往在 11 月 17 日到 12 月 17 日之間封閉，4 月 12 日到 5 月 1 日之間開放；2027 年預定 5 月 1 日開放",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     61.599,
+     8.03
+    ],
+    [
+     61.565,
+     7.997
+    ],
+    [
+     61.51,
+     7.813
+    ]
+   ],
+   "line": [
+    "ww}vJs`ap@|MwBpdA~[bk@qK~KdMVtVzVFoJnIne@z~@|HhpCpU`o@zLhaEhh@roBxMlqBpE|kHxp@pgB~\\d`@lIYjPfSj[eNxUbh@_Ifj@lSjj@|o@`e@h[nH`JdZkKhQ~IdO"
+   ],
+   "km": 20
+  },
+  {
+   "name": "蓋倫格山路 Geiranger–Langvatnet (Fv63)",
+   "stretch": "朗瓦特湖路口到蓋倫格",
+   "from": "11-13",
+   "to": "05-20",
+   "url": "https://www.yr.no/en/mountain-passes/south/20/Fv.%2063%20Geiranger%20-%20Langvatnet",
+   "title": "挪威氣象服務 Yr（轉載公路局）：蓋倫格山路冬季封閉",
+   "ref": "63",
+   "seen": "以往開放日在 4 月 27 日到 6 月 17 日之間；2027 年預定 5 月 21 日開放",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     62.006,
+     7.405
+    ],
+    [
+     62.048,
+     7.272
+    ],
+    [
+     62.095,
+     7.212
+    ]
+   ],
+   "line": [
+    "cnnyJ_ybl@wNo^GvdC_XnoCgaAhjCt@zq@yYn`@}EjqB`KldCfJxXqb@`rAag@n`@a_@nDsk@z^pHgk@sd@cj@`D~[oO}GpAfJ}CsGhKgmAsVt|@f@sPaHrTqDgIoOzBpIxBs]tJmKrRqHp`@fGhCoB~Xis@dmBer@f_@cSgCuFqNoRhOm@xGdIuHcFfOtFaFlMhMuDcDnDtKeS~V`A~P"
+   ],
+   "km": 23
+  },
+  {
+   "name": "馬納利—列城公路 Manali–Leh Highway (NH3)",
+   "stretch": "達爾恰越過巴拉拉恰山口到烏普希",
+   "from": "11-13",
+   "to": "06-05",
+   "guess": true,
+   "url": "https://www.newsonair.gov.in/leh-manali-national-highway-closed-for-all-vehicles-due-to-winter-conditions/",
+   "title": "印度國營廣播：馬納利到列城的公路因冬季封閉",
+   "ref": "3",
+   "seen": "2024–2026 年：11 月 13 日到 12 月 8 日之間封閉，5 月 15 日到 6 月 6 日之間對私人汽車開放",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     32.678,
+     77.207
+    ],
+    [
+     32.758,
+     77.418
+    ],
+    [
+     33.08,
+     77.61
+    ],
+    [
+     33.508,
+     77.77
+    ],
+    [
+     33.828,
+     77.815
+    ]
+   ],
+   "line": [
+    "iemfEakfvMcKg]{YaXkpAmp@m\\mAy{@gg@cXiByg@_WuuAev@yqA}dA{WoAk@eNoXcHSeIme@eDw[jI{fAeZ_KiOo\\adAVu^}[g_@eEiU`Ek[gMaRjGo_AiFo}@~Qtm@oGo[xEuVyFe]_NyIfOZqK_J`J`@cI{LdFl@i@{Wra@yfAqJqOtGaK|GlS|J_l@sPkC|Q{TeQvEpUcWw@wN~\\_\\c\\`Nho@}w@nd@qZmm@`Sxb@e_@fJVnNsq@fEpMlHwQmAxR|GuLmJs{@lp@yrAeT~KjLyMcGgq@gb@kIep@jF}aByi@s[c@y[ug@cYnCgJ_HwBca@aP{Wuf@mc@mIcy@wNnC`J}KqM~H_PhZqDjn@uZLtOcm@iHmNoi@mNaj@sp@oOcxBc[ok@mEe`@u_CskAivAe_CzEmKsd@oXeZwh@ou@yk@wk@opAsLkwAbYiQ{]e@kWmm@olAwuAi@}a@lJv@yN_YtDuh@fe@_tBh@ih@s_@xbBiZdk@_pAzlAggAzXii@v@awChmAeyFtPiBiQcOxV_n@k@cj@gPv]}B~E`FyDqH_Ik@f@eBdR~FwK_KhUnGcN{H`b@w@sCmCmQ|AeD{@x_@cXAgb@qBpXkT~JdQsM~Boe@tYy[]gz@oU{]oW^gJcKi_@rSkVqJgNzCOaGwGmHdB|FkJbFuT{\\uKvSs[eLdSjM{GfBsRsFE_QmOhB}AmKu\\`LwUuCcH{NxEzHpVqFg[mI_NpPkJwEk[hGrI}G_GaWgXr\\kGi@`UiSiPnLuNsEaa@v]}IdAps@yv@qwAdx@_`@nHpCmQqQcQg`@eGuL|EdLya@sRs_@oCy]lHc~C_H_NgEsgA|X}z@h]}Tvx@kfAj`@u~@}AeRjUur@kJ`RbAmIqRsX`Eyb@eOqZwO_wAci@aVoa@of@{s@eNqSpFhBsLkj@yaB`HdjAwHoIiF}u@RneAuQeXfFcAx@w]sBi[eLoEi_DeKkzAfJa_D_F}i@{HsqCwjA_qBwgE}Igi@iuAqmCmeA_uAag@obAilA{jAcnBqdAmzAsZw_@K{nFvhA}oA`Ccd@lTkzApyAk{@bmB{B`z@ocAh}BiaAb]cwBhRkVfYkCbl@cP~[oiBn}@w}@{i@aRuZ_@~b@`\\ddAsZxVwUhEq[}I_S{ZwPq@bCpo@oc@y@yZf_@vj@te@oFbp@|b@paAeYj_@`CdHuFEKyQvKeLg{@i\\fAm\\mIy[kPkK{Xh[oG{AuQjZga@wFeWxLgJzTw]|JgVlp@oQlNa[yf@hOfg@tMnFvZ{NbU_a@t_@qL}]~PqNpd@kOhDsPh\\kPBpWtAxOeVjTkATsIfOcNeLf_@ow@xe@yp@cX{BwJsHfNsNBdNfCfEmF`StVmQgJhFdIid@gBqhB`Twg@c[mTaa@c]sPoGeBsGjJmNqCwV_[ydAgMw\\tJ{Vre@sBho@uTt_@qWdPmY}EiXlHme@d^sU|@el@l\\ohArAeYdSkWaEkh@cs@}o@u^ip@|GseByFgSpLgn@HyU_\\}KccAo[`Dqu@k]i]nCufAg^uT_^q@}RseAoKoJwUsMyAcNokAwk@R}q@gi@_y@_kAqCy\\iYkg@{IjIci@nEoD`P"
+   ],
+   "km": 275
+  },
+  {
+   "name": "新庫拉山口 Shinku La, Darcha–Padum road",
+   "stretch": "達爾恰越過新庫拉山口到桑斯卡的帕杜姆一側",
+   "from": "11-13",
+   "to": "05-31",
+   "guess": true,
+   "url": "https://www.tribuneindia.com/news/himachal/darcha-sarchu-road-shut-till-next-summer",
+   "title": "The Tribune：達爾恰到薩爾楚與新庫拉山口的道路封閉到明年夏天",
+   "ref": "",
+   "seen": "2024 年 12 月 8 日起封閉到隔年夏天；2026 年 11 月 13 日起警方在達爾恰攔車。開放日說法不一：2024 年 4 月 4 日就開過，也有旅遊網站寫 6 月中",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     32.678,
+     77.207
+    ],
+    [
+     32.909,
+     77.2
+    ],
+    [
+     33.09,
+     77.17
+    ]
+   ],
+   "line": [
+    "iemfEakfvMm@bw@wVpx@mh@pVka@fj@i{@xc@{Q{A_KxHyHZfHaC~BcGkOhCc[~V|BiHoHvDoIsHgh@hgA_v@dh@uKhWgt@xH_T`Mol@yDic@vJm`A`h@{g@xl@q_@pE{o@rg@wcAhZuTv[^eVch@hj@bFaRdRiWd@wF{k@}RkDyOyk@ub@waCibGs`Ba_AgiBed@_n@aa@ck@kAaR`^gKg\\qj@oUgCiRoOcFiNfViLqSsB~DgOwNgl@iK~PeBe_AgJbKyBsTgDlXgCZqFcUy}@bAiQgS_RcBig@qHfByB_`@vJwFmP~BpN{Ge\\b@o_@{`@wg@zEqd@qT}Xu@gmAox@m`AfSmBpJhKiBqQbSuuAzKuq@zQ}iARwg@fQsc@`d@amBp_@in@uDwn@lGgfAfy@wxBrc@"
+   ],
+   "km": 70
+  },
+  {
+   "name": "黑水山口 Paso de Agua Negra",
+   "stretch": "阿根廷佩尼亞斯基托到智利拉古納水庫",
+   "from": "04-18",
+   "to": "11-25",
+   "guess": true,
+   "url": "https://www.diarioeldia.cl/noticias/2026/10/25/154872-paso-agua-negra-sigue-en-suspenso-turismo-regional-afina-sus-apuestas-para-el-verano",
+   "title": "El Día：黑水山口延到 2027 年 1 月才開",
+   "ref": "",
+   "seen": "2023–2025 年：11 月 20 日到 26 日之間開放，4 月 18 日到 6 月 9 日之間封閉",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     -30.37,
+     -69.6
+    ],
+    [
+     -30.19,
+     -69.82
+    ],
+    [
+     -30.21,
+     -70.04
+    ]
+   ],
+   "line": [
+    "xonxDrpvgLlF{AsFvd@c^he@{@vk@wi@ts@qTds@fJthAwG~s@fJcI_X~d@gVrNmBvUlClStCy^t@j`@g]~wAuMhPhU}Se_A`qBYlOhKsJsQnYpJQqJfS~Av^gh@zh@{Fth@gm@ra@c_@dg@}z@zmBsh@|f@iTzE{`@tj@mYnx@gq@lf@cfArV_kBz{AyHwBNuQaUyOgoAkHqh@bKs\\}Eou@lIolBb]qhAlm@_dAgHfH~I`i@zHnDzJnPuH|^dDpKoVjQiCpHgNzv@iF|Wlx@oIyBuOan@io@dI}DjVwKvBcZtc@kx@lZ{d@blAoXf@gMlMbNvEwUjKvN`D}c@jKs_AjbAkYjnA{VzS{K`m@sY{^~B~`@uKdGnU|LoN|b@dZiMhKjC~fDr~Ex\\_ArmCvi@hl@MbbE|rAnMzk@ph@`HgNrLpT{BaB~Hlb@nn@hJ`hB}o@d|B`BlNga@jd@qIxzBiVrJ_WcNsSbNiNnp@swA`r@qChKiKeIa[nC_u@x_@yUgEHd]_S{WkM["
+   ],
+   "km": 94
+  },
+  {
+   "name": "黑水山口（2026–2027 年延後開放）Paso de Agua Negra, late opening",
+   "stretch": "阿根廷佩尼亞斯基托到智利拉古納水庫",
+   "from": "11-26",
+   "to": "01-31",
+   "guess": true,
+   "url": "https://www.diarioeldia.cl/noticias/2026/10/25/154872-paso-agua-negra-sigue-en-suspenso-turismo-regional-afina-sus-apuestas-para-el-verano",
+   "title": "El Día：黑水山口延到 2027 年 1 月才開",
+   "ref": "",
+   "seen": "2026 年 12 月 26 日仍封閉；地方政府只說 2027 年 1 月，沒有日期",
+   "checked": "2026-12-26",
+   "via": [
+    [
+     -30.37,
+     -69.6
+    ],
+    [
+     -30.19,
+     -69.82
+    ],
+    [
+     -30.21,
+     -70.04
+    ]
+   ],
+   "year": 2026,
+   "line": [
+    "xonxDrpvgLlF{AsFvd@c^he@{@vk@wi@ts@qTds@fJthAwG~s@fJcI_X~d@gVrNmBvUlClStCy^t@j`@g]~wAuMhPhU}Se_A`qBYlOhKsJsQnYpJQqJfS~Av^gh@zh@{Fth@gm@ra@c_@dg@}z@zmBsh@|f@iTzE{`@tj@mYnx@gq@lf@cfArV_kBz{AyHwBNuQaUyOgoAkHqh@bKs\\}Eou@lIolBb]qhAlm@_dAgHfH~I`i@zHnDzJnPuH|^dDpKoVjQiCpHgNzv@iF|Wlx@oIyBuOan@io@dI}DjVwKvBcZtc@kx@lZ{d@blAoXf@gMlMbNvEwUjKvN`D}c@jKs_AjbAkYjnA{VzS{K`m@sY{^~B~`@uKdGnU|LoN|b@dZiMhKjC~fDr~Ex\\_ArmCvi@hl@MbbE|rAnMzk@ph@`HgNrLpT{BaB~Hlb@nn@hJ`hB}o@d|B`BlNga@jd@qIxzBiVrJ_WcNsSbNiNnp@swA`r@qChKiKeIa[nC_u@x_@yUgEHd]_S{WkM["
+   ],
+   "km": 94
   }
- ]
+ ],
+ "stops": {
+  "yellowstone": {
+   "roads": [
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "at": [
+    [
+     "老忠實 Old Faithful",
+     44.4605,
+     -110.8281
+    ],
+    [
+     "猛瑪溫泉 Mammoth Hot Springs",
+     44.9766,
+     -110.701
+    ]
+   ]
+  },
+  "glacier": {
+   "roads": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": [
+    [
+     "麥當勞湖旅館 Lake McDonald Lodge",
+     48.6172,
+     -113.8786
+    ]
+   ]
+  },
+  "lassen": {
+   "roads": [
+    "拉森公園公路 Lassen Park Highway (CA-89)"
+   ],
+   "at": [
+    [
+     "西南遊客中心 Kohm Yah-mah-nee Visitor Center",
+     40.4372,
+     -121.5335
+    ]
+   ]
+  },
+  "grossglockner": {
+   "roads": [
+    "大鐘山高山公路 Grossglockner High Alpine Road"
+   ],
+   "skip": true,
+   "at": [
+    [
+     "聖血鎮 Heiligenblut",
+     47.04,
+     12.841
+    ]
+   ]
+  },
+  "transfagarasan": {
+   "roads": [
+    "川斯發格拉山公路 Transfăgărășan (DN7C)"
+   ],
+   "at": [
+    [
+     "伯利亞瀑布纜車站 Bâlea Cascadă",
+     45.637,
+     24.605
+    ]
+   ]
+  },
+  "hachimantai": {
+   "roads": [
+    "八幡平 Aspite Line（岩手秋田縣道 23 號）Hachimantai Aspite Line"
+   ],
+   "at": [
+    [
+     "御在所 Gozaisho",
+     39.919,
+     140.97
+    ]
+   ]
+  }
+ }
 }

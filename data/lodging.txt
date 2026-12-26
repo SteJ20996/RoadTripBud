@@ -1,0 +1,539 @@
+# 每一站附近住一晚大約多少錢。格式見 tools/lodging.mjs。
+# @來源 | 貨幣 | 係數 | 日期 | 標題 | 網址 | 數字是什麼、為什麼乘這個係數
+# 地點 | 來源 | 金額 | 說明      地點：站點、ISO 3166-2 地區或國家；最接近的一行優先。金額可以分月：350;7-9:420
+# camp 國家 | 來源 | 金額 | 說明  一輛露營車、兩位成人住一晚
+@gsa | USD | 1.05 | 2026-09-01 | FY 2027 Per Diem Rates (GSA) | https://www.gsa.gov/travel/plan-book/per-diem-rates | 美國總務署 2027 財政年度的住宿標準，是中價位旅館平均房價打九五折，所以乘回 1.05；未含稅
+@dod | USD | 1 | 2026-10-13 | Non-foreign Overseas Per Diem Rates (Department of Defense, Federal Register) | https://public-inspection.federalregister.gov/2026-21079.pdf | 國防部訂的阿拉斯加與夏威夷住宿上限；未含稅
+@mof | CNY | 0.85 | 2016-04-13 | 中央和国家机关工作人员赴地方差旅住宿费标准明细表（财行〔2016〕71号） | https://www.mof.gov.cn/gp/xxgkml/xzzfs/201604/P020160413407739028766.xls | 財政部訂的出差住宿上限（其他人員），按城市和旺季分列。與文化和旅遊部 2024 年第三季各省星級飯店均價比，三、四星平均是上限的 0.74 倍，全部星級是 0.95 倍，取中間的 0.85
+@jp | JPY | 1.2 | 2026-04-01 | 国家公務員等の旅費支給規程 別表第二 | https://laws.e-gov.go.jp/law/325M50000040045 | 日本財務省訂的一人一晚宿泊費基準額（十級以下）。乘 1.2 後，全國中位數 14,400 日圓，與上市商務旅館 2025 年度平均 14,463 日圓相當；京都市實測 21,286
+levels | 0.7 | 1 | 1.5 | 按有分級統計的國家估的：中國三星與五星是平均的 0.64 與 1.67 倍，西班牙三星與五星 0.81 與 2.27，法國經濟型 0.62，美國平價連鎖 0.54、高檔 1.73。舒適指好一點的四星，不是五星
+US | gsa | 113 | standard rate
+abq | gsa | 154;10-3:208 | Albuquerque
+asheville | gsa | 125;10-12:145 | Asheville
+aspen | gsa | 217;10-11:173;12-3:419 | Aspen
+atlanta | gsa | 188;1-3:207 | Atlanta
+austin | gsa | 184 | Austin
+baltimore,port_baltimore | gsa | 166 | Baltimore City
+acadia | gsa | 137;5-6:212;7-8:320;9-10:276 | Bar Harbor / Rockport
+jt | gsa | 129 | Barstow / Ontario / Victorville
+bozeman | gsa | 169;6-9:326 | Big Sky / West Yellowstone/Gardiner
+boise | gsa | 176;6-10:201 | Boise
+boston,port_boston | gsa | 305;9-10:365;11-2:213 | Boston / Cambridge
+carlsbad | gsa | 164 | Carlsbad
+harpersferry | gsa | 128 | Charles Town
+charleston | gsa | 244;11-2:218;3-5:288 | Charleston
+charlotte | gsa | 143 | Charlotte
+chicago | gsa | 148;4-6:238;7-8:213;9-11:232 | Chicago
+cleveland | gsa | 167 | Cleveland
+canaveral,port_canaveral | gsa | 166;2-3:212 | Cocoa Beach
+yellowstone | gsa | 128;6-9:213 | Cody
+gardengods | gsa | 128;6-8:176 | Colorado Springs
+congaree | gsa | 115 | Columbia
+columbus | gsa | 138 | Columbus
+concord | gsa | 131;6-10:168 | Conway
+mesaverde | gsa | 113;5-10:140 | Cortez
+dallas | gsa | 184 | Dallas
+dv | gsa | 154 | Death Valley
+denver | gsa | 227;11-3:170 | Denver / Aurora
+desmoines | gsa | 122 | Des Moines
+detroit | gsa | 160 | Detroit
+dc | gsa | 203;3-6:295;7-8:192;9-10:287 | District of Columbia
+redwood | gsa | 130;6-8:181 | Eureka / Arcata / McKinleyville
+rmnp | gsa | 120;6-8:157 | Fort Collins / Loveland
+port_ftlauderdale | gsa | 150;10-12:180;1-4:232 | Fort Lauderdale
+port_galveston | gsa | 116;6-7:154 | Galveston
+gettysburg | gsa | 120 | Gettysburg
+flag,gc,hb,ac | gsa | 152;11-2:113 | Grand Canyon / Flagstaff
+gulfislands | gsa | 131;3-5:164;6-7:210 | Gulf Breeze
+hartford | gsa | 146 | Hartford
+helena | gsa | 140 | Helena
+windcave | gsa | 113;6-9:161 | Hot Springs
+hotsprings | gsa | 115 | Hot Springs
+houston | gsa | 133 | Houston
+capecod | gsa | 131;7-8:220 | Hyannis
+reno | gsa | 156;6-8:183 | Incline Village / Reno / Sparks
+indianapolis | gsa | 140 | Indianapolis / Carmel
+grandteton,jacksonhole | gsa | 215;6-9:441 | Jackson / Pinedale
+kansascity | gsa | 139 | Kansas City
+keywest,drytortugas | gsa | 267;10-11:279;12-1:383;2-4:452 | Key West
+outerbanks | gsa | 120;4-5:190;6-8:267;9-10:166 | Kill Devil Hills
+adirondacks | gsa | 170;3-6:145;7-8:225 | Lake Placid
+lv,vof,rrc,hoover | gsa | 120;9-12:147;1-3:173 | Las Vegas
+franconia | gsa | 150;6-10:186 | Lebanon / Lincoln / West Lebanon
+la,port_losangeles,port_longbeach | gsa | 199 | Los Angeles
+louisville | gsa | 185;6-8:158;9-10:180;11-1:132 | Louisville
+miami,everglades,biscayne,port_miami | gsa | 151;12-1:219;2-3:244;4-5:194 | Miami
+milwaukee | gsa | 144 | Milwaukee
+minneapolis | gsa | 153 | Minneapolis / St. Paul
+arches,canyonlands | gsa | 113;3-6:212;7-8:165;9-10:223 | Moab
+port_mobile | gsa | 126 | Mobile
+pinnacles,bigsur,monterey | gsa | 196;2-6:209;7-8:293 | Monterey
+montpelier | gsa | 167;6-7:209;8-10:227 | Montpelier
+blackcanyon | gsa | 143;6-10:194 | Montrose
+napa | gsa | 266;12-3:194 | Napa
+nashville | gsa | 230 | Nashville
+neworleans,port_neworleans | gsa | 162;2-5:188;6-8:138 | New Orleans
+nyc,port_newyork | gsa | 296;7-8:250;9-12:358;1-2:189 | New York City
+jerseycity,port_capeliberty | gsa | 164;9-12:175 | Newark
+buffalo | gsa | 113;6-8:148 | Niagara Falls
+assateague | gsa | 115;6-8:306 | Ocean City
+okc | gsa | 121 | Oklahoma City
+omaha | gsa | 128 | Omaha
+orlando | gsa | 145;1-3:178 | Orlando
+palmsprings | gsa | 141;10-1:186;2-4:192 | Palm Springs
+parkcity | gsa | 227;12-3:499 | Park City
+mackinac | gsa | 123;6-8:230;9-10:179 | Petoskey
+philadelphia | gsa | 185;7-8:174;9-11:227 | Philadelphia
+phx | gsa | 165;2-3:232;4-5:171;6-8:122 | Phoenix / Scottsdale
+pittsburgh | gsa | 144 | Pittsburgh
+olympic | gsa | 131;6-9:252 | Port Angeles / Port Townsend
+portland,multnomah | gsa | 161 | Portland
+providence | gsa | 161 | Providence / Bristol
+slc,bonn | gsa | 152 | Salt Lake City
+sd,port_sandiego | gsa | 208;6-7:249 | San Diego
+sf,port_sanfrancisco | gsa | 232;9-12:279;1-3:325 | San Francisco
+sb | gsa | 214;7-8:277 | Santa Barbara
+santafe | gsa | 175;11-12:148;1-2:129 | Santa Fe
+savannah | gsa | 153;3-4:186 | Savannah
+cannonbeach | gsa | 145;7-8:237 | Seaside
+seattle,port_seattle | gsa | 188;6-10:255 | Seattle
+sedona | gsa | 189;9-12:220;1-2:172;3-4:282 | Sedona
+stlouis | gsa | 156 | St. Louis
+doorcounty | gsa | 113;6-10:139 | Sturgeon Bay
+rainier | gsa | 143 | Tacoma
+port_tampa | gsa | 155;2-4:212 | Tampa / St. Petersburg
+tucson,saguaro | gsa | 154;1-3:208 | Tucson
+seq,kings | gsa | 136 | Visalia
+yose | gsa | 184;12-4:212 | Yosemite National Park
+US-AK | dod | 239 | Alaska [Other]
+US-HI | dod | 242 | Hawaii [Other]
+anchorage | dod | 239;4-9:329 | Anchorage
+denali | dod | 199;5-9:275 | Denali National Park
+glacierbay | dod | 239 | Alaska [Other]
+kenaifjords,port_seward | dod | 199;4-9:284 | Seward
+port_whittier | dod | 239;4-9:329 | Anchorage
+honolulu | dod | 202 | Isle of Oahu
+haleakala,maui | dod | 354 | Isle of Maui
+hawaiivolcanoes | dod | 199 | Hilo
+kauai | dod | 350 | Isle of Kauai
+CN | mof | 330 | 多數省份「其他地區」的標準
+CN-BJ | mof | 500 | 北京
+CN-TJ | mof | 380 | 天津
+CN-HE | mof | 350 | 石家莊、保定
+zhangjiakou | mof | 350;7-9:525;11-3:525 | 張家口
+shanhaiguan | mof | 350;7-8:500 | 秦皇島
+chengde,saihanba | mof | 350;7-9:580 | 承德
+CN-SX | mof | 240 | 山西其他地區
+taiyuan,datong | mof | 350 | 太原、大同
+pingyao | mof | 310 | 晉中
+CN-NM | mof | 320 | 內蒙古其他地區
+hohhot | mof | 350 | 呼和浩特
+hulunbuir,arxan | mof | 320;7-9:480 | 海拉爾、阿爾山
+ejina | mof | 320;9-10:480 | 額濟納旗
+CN-LN | mof | 330 | 遼寧其他地區
+shenyang | mof | 350 | 瀋陽
+dalian | mof | 350;7-9:420 | 大連
+CN-JL | mof | 350 | 長春
+jilincity,changbaishan | mof | 350;7-9:420 | 吉林市、長白山
+CN-HL | mof | 300 | 黑龍江其他地區
+harbin | mof | 350;7-9:420 | 哈爾濱
+jingpolake,xuexiang,wudalianchi,mohe | mof | 300;6-8:360 | 牡丹江、黑河、大興安嶺
+CN-SH | mof | 500 | 上海
+CN-JS | mof | 360 | 江蘇其他地區
+nanjing,suzhou,wuxi | mof | 380 | 南京、蘇州、無錫
+CN-ZJ | mof | 340 | 浙江其他地區
+hangzhou,qiandaohu | mof | 400 | 杭州
+ningbo | mof | 350 | 寧波
+CN-AH | mof | 350 | 安徽
+CN-FJ | mof | 350 | 福建其他地區
+fuzhou,quanzhou,pingtan | mof | 380 | 福州、泉州、平潭
+xiamen | mof | 400 | 廈門
+CN-JX | mof | 350 | 江西
+CN-SD | mof | 380 | 濟南、泰安、濰坊、東營
+qingdao,yantai | mof | 380;7-9:450 | 青島、煙台
+CN-HA | mof | 330 | 河南其他地區
+zhengzhou,songshan | mof | 380 | 鄭州
+luoyang,laojunshan | mof | 330;4-5:500 | 洛陽（旺季到五月上旬）
+CN-HB | mof | 320 | 湖北其他地區
+wuhan | mof | 350 | 武漢
+CN-HN | mof | 330 | 湖南其他地區
+changsha | mof | 350 | 長沙
+CN-GD | mof | 420 | 廣東其他地區
+guangzhou,shenzhen,zhuhai,kaiping | mof | 450 | 廣州、深圳、珠海、江門
+CN-GX | mof | 330 | 廣西其他地區
+nanning | mof | 350 | 南寧
+guilin,beihai | mof | 330;1-2:430;7-9:430 | 桂林、北海
+CN-HI | mof | 350 | 五指山
+haikou | mof | 350;11-2:450 | 海口
+wanning | mof | 350;11-3:450 | 萬寧
+sanya | mof | 400;10-4:480 | 三亞
+CN-CQ | mof | 300 | 重慶其他地區
+chongqing | mof | 370 | 重慶中心城區
+CN-SC | mof | 300 | 四川其他地區
+chengdu | mof | 370 | 成都
+jiuzhaigou,siguniang,ruoergai,daocheng,kangding,danba,hailuogou,xichang | mof | 330 | 阿壩、甘孜、涼山
+leshan | mof | 320 | 樂山
+guangwushan | mof | 310 | 巴中
+CN-GZ | mof | 300 | 貴州其他地區
+guiyang | mof | 370 | 貴陽
+CN-YN | mof | 330 | 雲南其他地區
+kunming,dongchuan,dali,yunnan,luguhu,shangrila,meili,xishuangbanna | mof | 380 | 昆明、大理、麗江、迪慶、西雙版納
+CN-XZ | mof | 300;6-9:350 | 西藏其他地區
+lhasa,namtso | mof | 350;6-9:530 | 拉薩
+CN-SN | mof | 260 | 韓城、渭南、寶雞
+xian | mof | 350 | 西安
+yanan,yulincity | mof | 300 | 延安、榆林
+hanzhong | mof | 230 | 陝西其他地區
+hukou | mof | 300 | 延安宜川
+CN-GS | mof | 310 | 甘肅其他地區
+lanzhou | mof | 350 | 蘭州
+CN-QH | mof | 250;5-9:375 | 海北、海南州
+xining | mof | 350;6-9:530 | 西寧
+chaka,daqaidam | mof | 200;5-9:300 | 海西州
+CN-NX | mof | 330 | 寧夏其他地區
+yinchuan | mof | 350 | 銀川
+CN-XJ | mof | 340 | 阿勒泰、吐魯番、博州、伊犁、巴州
+urumqi | mof | 350 | 烏魯木齊
+kashgar,taxkorgan,kuqa | mof | 300 | 喀什、阿克蘇
+JP | jp | 12000 | 47 個都道府縣的中位數
+JP-13 | jp | 21000 | 東京都
+JP-26 | jp | 20000 | 京都府
+JP-12,JP-28,JP-40 | jp | 17000 | 千葉県、兵庫県、福岡県
+JP-11,JP-14,JP-15,JP-27 | jp | 16000 | 埼玉県、神奈川県、新潟県、大阪府
+JP-01,JP-37 | jp | 15000 | 北海道、香川県
+JP-33,JP-34,JP-43 | jp | 14000 | 岡山県、広島県、熊本県
+JP-19,JP-20,JP-21,JP-42 | jp | 13000 | 山梨県、長野県、岐阜県、長崎県
+JP-02,JP-04,JP-10,JP-22,JP-23,JP-24,JP-29,JP-32,JP-38,JP-39,JP-47 | jp | 12000 | 青森県、宮城県、群馬県、静岡県、愛知県、三重県、奈良県、島根県、愛媛県、高知県、沖縄県
+JP-05,JP-08,JP-09,JP-16,JP-25,JP-30,JP-41,JP-44,JP-45,JP-46 | jp | 11000 | 秋田県、茨城県、栃木県、富山県、滋賀県、和歌山県、佐賀県、大分県、宮崎県、鹿児島県
+JP-03,JP-06,JP-17,JP-18,JP-36 | jp | 10000 | 岩手県、山形県、石川県、福井県、徳島県
+JP-07,JP-31,JP-35 | jp | 9000 | 福島県、鳥取県、山口県
+@cbre | CAD | 1 | 2025-12-31 | CBRE Hotels National Market Report, December 2025 | https://s3.ca-central-1.amazonaws.com/gananoque.ca/s3fs-public/meetings/supporting-materials/CBRE%20Hotels%20National%20Market%20Report%20-%20December%202025.pdf | 2025 年實際平均房價（CBRE 抽樣的旅館）；未含稅
+@ontario | CAD | 1 | 2025-12-31 | Hotel Statistics, December 2025 (Government of Ontario) | https://data.ontario.ca/dataset/hotel-statistics | 安大略省各旅遊區 2025 年實際平均房價；未含稅
+@dbc | CAD | 1 | 2024-12-31 | Regional Profiles 2026 (Destination British Columbia) | https://www.destinationbc.ca/content/uploads/2026/08/DBC-Regional-Profile-KR-2026.pdf | 卑詩省各區 2024 年實際平均房價（CoStar 抽樣）；未含稅
+CA | cbre | 213 | 全國
+CA-AB | cbre | 161 | 省平均，不含山區度假村
+banff,jasper,waterton | cbre | 573 | 亞伯達省度假村（班夫、露易絲湖、坎莫爾、賈斯珀）；沃特頓沒有單獨數字
+calgary | cbre | 191 | 卡加利
+CA-BC | cbre | 252 | 省平均
+vancouver,port_vancouver | cbre | 287 | 大溫哥華
+whistler | cbre | 434 | 惠斯勒
+victoria_bc | cbre | 273 | 大維多利亞
+tofino | cbre | 272 | 溫哥華島其他地方
+kelowna | cbre | 203 | 基洛納
+yoho | dbc | 185 | 庫特尼落磯山區
+CA-MB | cbre | 185 | 溫尼伯
+CA-SK | cbre | 149 | 省平均
+regina | cbre | 142 | 里賈納
+saskatoon | cbre | 162 | 薩斯卡通
+CA-ON | cbre | 211 | 省平均
+toronto | cbre | 241 | 大多倫多
+ottawa | cbre | 210 | 渥太華
+niagara_ca | cbre | 216 | 尼加拉瀑布
+algonquin | ontario | 227 | 馬斯科卡、阿岡昆
+bruce | ontario | 171 | 布魯斯半島、喬治亞灣
+killarney | ontario | 173 | 北安大略
+thousandislands | ontario | 169 | 安大略東南
+CA-QC | cbre | 208 | 蒙特婁與魁北克市以外
+montreal | cbre | 237 | 大蒙特婁
+quebec_city,port_quebec | cbre | 245 | 大魁北克市
+CA-NB | cbre | 160 | 省平均
+CA-NS | cbre | 167 | 哈利法克斯以外
+halifax | cbre | 222 | 哈利法克斯
+CA-PE | cbre | 218 | 省平均
+CA-NL | cbre | 182 | 省平均
+stjohns | cbre | 185 | 聖約翰斯
+@ine | EUR | 1 | 2025-12-31 | Coyuntura Turística Hotelera, año 2025 (INE) | https://www.ine.es/prensa/anexo_tablas/es/CTH2025.xlsx | 西班牙統計局：2025 年各自治區所有旅館的實際平均房價
+ES | ine | 128 | 全國
+ES-B | ine | 133 | 加泰隆尼亞
+ES-M | ine | 148 | 馬德里
+ES-CO,ES-GR,ES-MA,ES-SE | ine | 122 | 安達魯西亞
+ES-BI,ES-SS | ine | 122 | 巴斯克
+ES-C | ine | 76.9 | 加利西亞
+ES-O | ine | 83.2 | 阿斯圖里亞斯
+ES-PM | ine | 158 | 巴利阿里群島
+ES-TF | ine | 142 | 加那利群島
+ES-SG | ine | 72.1 | 卡斯提亞—萊昂
+ES-TO | ine | 73 | 卡斯提亞—拉曼查
+ES-V | ine | 105 | 瓦倫西亞
+@extenso | EUR | 1.1 | 2025-12-31 | Année 2025 : bilan de l'hôtellerie française (In Extenso, HR-Infos) | https://hr-infos.fr/annee-2025-solide-pour-lhotellerie-francaise-et-optimisme-prudent-pour-2026-in-extenso-tch/ | 2025 年法國旅館的實際平均房價，未含一成增值稅，所以乘 1.1
+FR | extenso | 133 | 全國
+FR-75 | extenso | 239 | 巴黎
+FR-91 | extenso | 105 | 法蘭西島，巴黎以外
+FR-06 | extenso | 226 | 蔚藍海岸
+@ssb | NOK | 1 | 2025-12-31 | Table 14169: Revenue and utilisation of rooms at hotels (Statistics Norway) | https://www.ssb.no/en/statbank/table/14169 | 挪威統計局：2025 年各郡旅館的實際平均房價
+NO | ssb | 1471 | 全國
+NO-03 | ssb | 1631 | 奧斯陸
+NO-05 | ssb | 1293 | 內陸郡
+NO-11 | ssb | 1374 | 羅加蘭
+NO-12 | ssb | 1574 | 西部郡
+NO-15 | ssb | 1527 | 默勒—魯姆斯達爾
+NO-16 | ssb | 1398 | 特倫德拉格
+NO-18 | ssb | 1309 | 諾蘭
+NO-19 | ssb | 1740 | 特羅姆斯
+@taiwan | TWD | 1 | 2026-09-30 | 2026年1-9月旅館業（一般旅館）營運報表（交通部觀光署） | https://admin.taiwan.net.tw/fapi/AttFile?type=AttFile&id=43044 | 觀光署：2026 年 1–9 月各縣市一般旅館的實際平均房價；觀光旅館平均 4,692 元，貴約七成五
+TW | taiwan | 2683 | 全國
+TW-TPE | taiwan | 3152 | 臺北市
+TW-TPQ | taiwan | 2562 | 新北市
+TW-TAO | taiwan | 2156 | 桃園市
+TW-TXG | taiwan | 2554 | 臺中市
+TW-TNN | taiwan | 2621 | 臺南市
+TW-KHH | taiwan | 2240 | 高雄市
+TW-ILA | taiwan | 3279 | 宜蘭縣
+TW-HSZ | taiwan | 2105 | 新竹市
+TW-MIA | taiwan | 2907 | 苗栗縣
+TW-CHA | taiwan | 2367 | 彰化縣
+TW-NAN | taiwan | 2968 | 南投縣
+TW-CYI | taiwan | 2459 | 嘉義市
+TW-CYQ | taiwan | 3003 | 嘉義縣
+TW-PIF | taiwan | 2797 | 屏東縣
+TW-TTT | taiwan | 2435 | 臺東縣
+TW-HUA | taiwan | 2378 | 花蓮縣
+TW-PEN | taiwan | 2778 | 澎湖縣
+TW-KEE | taiwan | 1995 | 基隆市
+TW-KIN | taiwan | 2272 | 金門縣
+TW-LIE | taiwan | 2522 | 連江縣
+@statfi | EUR | 1 | 2025-12-31 | Accommodation, average annual capacity and utilisation (Statistics Finland 11iy) | https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__matk/ | 芬蘭統計局：2025 年各區旅館的實際平均房價
+FI | statfi | 126.62 | 全國
+FI-18 | statfi | 120.09 | 赫爾辛基所在的新地區
+FI-10 | statfi | 207 | 拉普蘭；聖誕季更貴
+@savills_pt | EUR | 1 | 2025-09-30 | Portugal Tourism Market Q3 2025 (Savills, Turismo de Portugal) | https://quintaproperty.com/wp-content/uploads/2026/01/Savills-Market-Outlook-Q3-2025-Tourism.pdf | 葡萄牙旅遊局 2025 年 1–9 月的平均房價，經 Savills 整理
+PT | savills_pt | 133.75 | 全國
+PT-11 | savills_pt | 155.18 | 大里斯本
+PT-13,PT-17 | savills_pt | 112.12 | 北部
+PT-08 | savills_pt | 126.44 | 阿爾加維
+@boi | EUR | 1.135 | 2025-12-31 | Hotel Sector Insights Outlook 2026 (Bank of Ireland, CoStar) | https://www.thinkbusiness.ie/app/uploads/2026/02/Hotel-Sector-Insights-Outlook.pdf | 2025 年實際平均房價（CoStar 抽樣），未含稅，所以乘 13.5% 加值稅
+IE | boi | 168 | 都柏林以外
+IE-D | boi | 174 | 都柏林
+IE-G | boi | 186 | 戈爾韋
+@costar_uk | GBP | 1.2 | 2026-09-30 | UK hotel performance, January to September 2026 (CoStar, Huck) | https://www.huck.agency/journal/uk-hotel-performance-costar-2027-marketing-plan | 2026 年 1–9 月實際平均房價（CoStar 抽樣），未含稅，所以乘兩成加值稅
+GB | costar_uk | 125 | 全國；蘇格蘭高地、湖區等鄉間沒有單獨數字
+GB-WSM | costar_uk | 191 | 倫敦
+GB-EDH | costar_uk | 177 | 愛丁堡
+@iha | EUR | 1.07 | 2025-12-31 | Branchenreport Hotelmarkt Deutschland 2026 (IHA) | https://gastgewerbe-magazin.de/neuer-iha-branchenreport-hotelmarkt-deutschland-2026-erschienen-zurueck-im-spiel-gefordert-im-ergebnis-72459 | 德國旅館協會：2025 年實際平均房價，未含稅，所以乘 7% 加值稅
+DE | iha | 109 | 全國
+@hosta | EUR | 1.17 | 2025-12-31 | HOSTA 2026 (Horwath HTL, Koninklijke Horeca Nederland) | https://khn.nl/nieuws/hotellerie-presteert-nog-sterk-in-2025-maar-marges-staan-verder-onder-druk-cijfers-hosta-2026-gepresenteerd | 荷蘭 2025 年實際平均房價，未含稅。2026 年住宿稅率由 9% 升到 21%，同時未稅房價約降 3–4%，合起來乘 1.17
+NL | hosta | 155 | 全國；阿姆斯特丹更貴，但沒有公開的數字
+@bfs | CHF | 1.8 | 2025-12-31 | Beherbergungsertrag 2025 (Bundesamt für Statistik, SWI swissinfo) | https://www.swissinfo.ch/eng/tourism-trends/swiss-hotel-industry-increases-turnover-last-year/91341136 | 瑞士統計局：每位客人每晚的住宿收入。一間房平均不到兩人住，乘 1.8 換成一間房；與業界引用的平均房價 270 歐元相近
+CH | bfs | 139.8 | 全國
+CH-GE,CH-ZH | bfs | 152 | 大城市
+CH-BE,CH-GR,CH-LU,CH-VS | bfs | 145 | 山區
+@stat_ee | EUR | 1.8 | 2025-12-31 | TU110: Accommodation by county (Statistics Estonia) | https://andmed.stat.ee/en/stat/majandus__turism-ja-majutus__majutus/TU110 | 愛沙尼亞統計局：每人每晚的平均價，乘 1.8 換成一間房
+EE | stat_ee | 51 | 全國
+EE-37 | stat_ee | 56 | 塔林
+EE-59 | stat_ee | 49 | 東維魯縣
+@horwath_hu | EUR | 1.05 | 2025-12-31 | Budapest hotel demand hits record in 2025 (Horwath HTL) | https://horwathhtl.com/insight/budapest-hotel-demand-hits-record-9-83-million-guest-nights-in-2025/ | 布達佩斯 2025 年實際平均房價，未含稅，所以乘 5% 加值稅
+budapest | horwath_hu | 109.84 | 布達佩斯
+@cw_cz | EUR | 1.12 | 2025-06-30 | Czech hotels, first half of 2025 (Cushman & Wakefield, STR) | https://www.cushmanwakefield.com/en/czech-republic/news/2025/09/czech-hotels-attract-record-investment-in-first-half-of-2025 | 布拉格 2025 年上半年實際平均房價，未含稅，所以乘 12% 加值稅
+prague | cw_cz | 116 | 布拉格
+@cw_it | EUR | 1.1 | 2025-12-31 | Market Beat Italy FY 2025 (Cushman & Wakefield) | https://www.hospitalitynet.org/opinion/4132409/market-beat-italy-fy-2025 | 2025 年實際平均房價，未含稅，所以乘一成加值稅；另有按人收的城市稅
+rome | cw_it | 247 | 羅馬
+milan | cw_it | 216 | 米蘭
+@horwath_pl | PLN | 1.08 | 2025-12-31 | Poland Hotel Chains Report 2026 (Horwath HTL) | https://horwathhtl.com/wp-content/uploads/2026/05/Poland-Hotel-Chains-Report-2026-1.pdf | 2025 年連鎖旅館的實際平均房價，未含稅，所以乘 8% 加值稅
+warsaw | horwath_pl | 434 | 華沙
+krakow | horwath_pl | 426 | 克拉科夫
+@exa | EUR | 1 | 2025-07-31 | Athens hotels, January to July 2025 (EXA, INSETE) | https://www.iefimerida.gr/english/greek-tourism-arrivals-and-revenues-pressure-athens-hotels | 雅典旅館公會：2025 年 1–7 月的平均房價
+GR-A1 | exa | 176.18 | 雅典
+@mhra | EUR | 1 | 2025-12-31 | Malta hotel survey 2025 (MHRA, Deloitte) | https://maltainvest.mt/average-daily-rate-for-maltese-five-star-hotels-rises-to-e219/ | 馬爾他旅館公會：2025 年四星旅館的平均房價
+MT | mhra | 115.2 | 全國
+@ey_ua | USD | 1 | 2025-03-31 | Hotel market in Q1 2025 (EY Ukraine, Interfax-Ukraine) | https://en.interfax.com.ua/news/economic/1095018.html | 2025 年第一季利沃夫的平均房價，西部其他城市用同一個數字
+UA | ey_ua | 75 | 利沃夫
+@det | AED | 1 | 2025-12-31 | Dubai tourism 2025 (Department of Economy and Tourism) | https://www.mediaoffice.ae/en/news/2026/february/09-02/dubais-tourism-industry-achieves-third-successive-record-breaking-year | 杜拜旅遊局：2025 年所有旅館的平均房價；夏天便宜很多，冬天更貴
+AE | det | 579 | 杜拜；阿布達比沒有單獨數字，用同一個
+@inextenso_ma | MAD | 1 | 2025-12-31 | Hôtellerie au Maroc en 2025 (In Extenso, Le360) | https://fr.le360.ma/economie/recettes-une-annee-2025-record-pour-lhotellerie_NF6TVEFX7JARTCFHZ5XK6AS6SE/ | 2025 年摩洛哥三、四星旅館的平均房價
+MA | inextenso_ma | 919 | 全國
+@cbre_za | ZAR | 1 | 2025-12-31 | South Africa Investment Review 2023-2025 (CBRE Excellerate) | https://cbreexcellerate.com/wp-content/themes/excellerate-cbre/assets/img/articles/sa-investment-review/sa-investment-review-2023-2025.pdf | 2025 年旅館抽樣的平均房價
+ZA | cbre_za | 1739 | 豪登省；其他省沒有數字，先用這個
+ZA-WC | cbre_za | 3293 | 西開普省；開普敦夏天偏貴
+ZA-NL | cbre_za | 1628 | 夸祖魯—納塔爾省
+@cbre_io | USD | 1 | 2025-12-31 | Indian Ocean Hotel Markets 2025 Performance Review (CBRE Excellerate) | https://cbreexcellerate.com/article/indian-ocean-hotel-markets-2025/ | 2025 年旅館抽樣的平均房價，以度假村為主，民宿便宜很多
+MU | cbre_io | 333 | 模里西斯
+zanzibar | cbre_io | 233 | 尚吉巴
+@mvs | BRL | 1 | 2026-12-01 | Hotelaria brasileira 2026 (MVS Consultoria, Correio Braziliense) | https://www.correiobraziliense.com.br/turismo/2026/12/7558159-hotelaria-brasileira-encerra-a-ano-com-indicadores-positivos-porem-menor-crescimento.html | 2026 年至今 17 個首府 577 家旅館的平均房價
+BR | mvs | 444 | 17 個首府
+rio | mvs | 615 | 里約熱內盧
+@ine_cl | CLP | 1 | 2026-10-31 | Encuesta Mensual de Alojamiento Turístico, abril–octubre 2026 (INE Chile) | https://www.ine.gob.cl/docs/default-source/actividad-del-turismo/boletines/2026/maqueta_emat_dataoctubre2026.pdf | 智利統計局：2026 年 4、5、6、7、8、10 月公報的平均房價。1–3 月的公報沒有找到，夏天可能更貴
+CL | ine_cl | 86366 | 全國
+CL-VS | ine_cl | 108746 | 瓦爾帕萊索大區；復活節島也算在內，但島上更貴
+CL-RM | ine_cl | 97160 | 聖地牙哥
+CL-AR | ine_cl | 85426 | 阿勞卡尼亞
+CL-AN | ine_cl | 83669 | 安托法加斯塔（阿塔卡馬沙漠）
+CL-LL | ine_cl | 78664 | 湖大區
+CL-CO | ine_cl | 65390 | 科金博
+CL-AI | ine_cl | 63172 | 艾森：1、7、8 月
+CL-MA | ine_cl | 209000;5-5:113000;6-8:64800 | 麥哲倫（百內）：4、10 月平均 20.9 萬，冬天只要三分之一
+@ispf | XPF | 1 | 2025-06-30 | Tableau de bord du tourisme, 2e trimestre 2025 (ISPF) | https://www.ispf.pf/content/uploads/TDB_Tourisme_2025_T2_dc64439055.pdf | 法屬玻里尼西亞統計局：2025 年第二季各島旅館的平均房價，未含稅；以度假村為主，民宿便宜很多
+PF,tahiti | ispf | 31698 | 大溪地
+moorea | ispf | 57151 | 茉莉雅島
+borabora | ispf | 125815 | 波拉波拉島，水上屋為主
+@mhra_cabo | USD | 1 | 2025-12-31 | Average daily rate in Los Cabos (Los Cabos Tourism Board, The Cabo Sun) | https://thecabosun.com/this-is-the-average-daily-rate-of-a-hotel-in-los-cabos-for-2026/ | 洛斯卡沃斯旅遊局：平均房價，含全包式度假村
+loscabos | mhra_cabo | 440 | 洛斯卡沃斯
+@hkcsd | HKD | 1 | 2026-10-31 | Average achieved hotel room rate (Hong Kong Tourism Commission) | https://www.tourism.gov.hk/datagovhk/hotelroomrate/average_achieved_hotel_room_rate_en.csv | 香港旅遊事務署：2025 年 11 月到 2026 年 10 月每月的實際平均房價
+HK | hkcsd | 1443;1-1:1343;2-2:1432;3-3:1410;4-4:1356;5-5:1227;6-6:1108;7-7:1205;8-8:1253;9-9:1211;10-10:1523;12-12:1502 | 全港
+@mha | MOP | 1 | 2025-12-31 | Macau hotel room rates 2025 (Macau Hotel Association) | https://news.worldcasinodirectory.com/macau-hotel-prices-slide-while-tourism-remains-strong-121443 | 澳門酒店協會：2025 年會員旅館的平均房價，以大型度假村為主
+MO | mha | 1353 | 澳門
+@lobin | KRW | 1 | 2024-12-31 | 2024 Korea lodging report (Lobin) | https://lobin.co/insight/report/2024-korea/ | 2024 年各道所有住宿的平均價，含汽車旅館；只算旅館的話約貴一倍
+KR | lobin | 111980 | 全國
+KR-11 | lobin | 126370 | 首爾
+KR-26 | lobin | 108407 | 釜山
+KR-27 | lobin | 86132 | 大邱
+KR-28 | lobin | 97863 | 仁川
+KR-30 | lobin | 73740 | 大田
+KR-31 | lobin | 64096 | 蔚山
+KR-41 | lobin | 81509 | 京畿
+KR-42 | lobin | 146495 | 江原
+KR-43 | lobin | 87432 | 忠清北道
+KR-44 | lobin | 127675 | 忠清南道
+KR-45 | lobin | 111183 | 全羅北道
+KR-46 | lobin | 151655 | 全羅南道
+KR-47 | lobin | 113508 | 慶尚北道
+KR-48 | lobin | 108530 | 慶尚南道
+KR-49 | lobin | 103175 | 濟州
+gwangju | lobin | 85295 | 光州
+@mystate | MYR | 1 | 2024-12-31 | Paid Accommodation Survey, January to December 2024 (Tourism Malaysia) | https://data.tourism.gov.my/frontend/pdf/infographic_paid_accommodation_survey_performance_january-december_2024_final.pdf | 馬來西亞旅遊局：2024 年各州旅館的實際平均房價
+MY | mystate | 236.3 | 全國
+MY-02 | mystate | 189.4 | 吉打（蘭卡威）
+MY-04 | mystate | 167.1 | 馬六甲
+MY-06 | mystate | 264.4 | 彭亨
+MY-07 | mystate | 282 | 檳城
+MY-12 | mystate | 280.8 | 沙巴
+MY-13 | mystate | 214.5 | 砂拉越
+MY-14 | mystate | 346.9 | 吉隆坡
+@singstat | SGD | 1 | 2025-12-31 | Hotel statistics of gazetted hotels (Singapore Department of Statistics) | https://data.gov.sg/datasets/d_a728577abbe4ff3f3409b9129be28a53/view | 新加坡統計局：2025 年公告旅館的實際平均房價
+SG | singstat | 272.7 | 新加坡
+@horwath_in | INR | 1 | 2025-12-31 | India Hotel Market Review 2025 (Horwath HTL) | https://www.hotelnewsresource.com/article139860.html | 2025 年連鎖旅館的實際平均房價；當地小旅館便宜很多
+IN | horwath_in | 8624 | 全國
+udaipur | horwath_in | 15900 | 烏代浦
+@hvs_in | INR | 1 | 2025-06-30 | India Hospitality Industry Overview 2025 (HVS ANAROCK) | https://websitemedia.anarock.com/media/HVS_Anarock_India_Hospitality_Overview_2025_11709bdbf3.pdf | 2025 年第二季連鎖旅館的平均房價，原文說「超過」這個數字
+IN-DL | hvs_in | 9600 | 德里
+IN-MH | hvs_in | 11000 | 孟買
+@kf_th | THB | 1 | 2025-12-31 | Bangkok and Phuket hotel market, 2H 2025 (Knight Frank) | https://content.knightfrank.com/research/2972/documents/en/bangkok-phuket-hotel-market-2h-2025-12677.pdf | 2025 年旅館抽樣的平均房價
+bangkok | kf_th | 4182 | 曼谷
+phuket,krabi,kohsamui | kf_th | 5788 | 普吉；喀比和蘇梅島用同一個
+@dnsw | AUD | 1.1 | 2026-09-30 | Australia’s leading hotel market (Destination NSW, CBRE) | https://www.destinationnsw.com.au/newsroom/australias-leading-hotel-market | 雪梨到 2026 年 9 月止一年的平均房價，未含稅，所以乘一成消費稅
+sydney,port_sydney | dnsw | 346 | 雪梨
+@pca_qld | AUD | 1.1 | 2026-03-31 | 2026 Queensland Hotels Outlook (Property Council, CBRE) | https://www.propertycouncil.com.au/wp-content/uploads/2026/05/2026-Queensland-Hotels-Outlook_PCA-1.pdf | 到 2026 年 3 月止一年的平均房價，未含稅，所以乘一成消費稅
+brisbane,port_brisbane | pca_qld | 255 | 布里斯本
+goldcoast | pca_qld | 288 | 黃金海岸
+townsville | pca_qld | 186 | 湯斯維爾
+@satc | AUD | 1.1 | 2025-12-31 | South Australian Accommodation Summary 2025 (South Australian Tourism Commission, STR) | https://tourism.sa.gov.au/media/hyfo0jmt/south-australian-accommodation-summary-2025.pdf | 2025 年的平均房價，未含稅，所以乘一成消費稅
+AU | satc | 225 | 南澳偏遠地區；全國沒有找到能打開核對的數字，先用這個
+adelaide | satc | 206 | 阿德雷德
+@colliers | AUD | 1.1 | 2026-09-30 | Canberra hotels, January to September 2026 (Colliers, Region Canberra) | https://region.com.au/national-tourism-growth-fails-to-lift-canberras-hotel-sector/1025142/ | 2026 年 1–9 月的平均房價，未含稅，所以乘一成消費稅
+canberra | colliers | 189.13 | 坎培拉
+@jll_nz | NZD | 1.15 | 2025-07-31 | New Zealand Hotel Market Perspectives 2025 (JLL, Hotel Data New Zealand) | https://www.tourismticker.com/wp-content/uploads/2025/08/25-insights-new-zealand-hotel-market-perspectives-2025.pdf | 2025 年 1–7 月的平均房價，未含稅，所以乘 15% 消費稅；沒有分月，南半球夏天更貴
+NZ | jll_nz | 223 | 全國
+NZ-AUK | jll_nz | 206 | 奧克蘭
+rotorua | jll_nz | 205 | 羅托路亞
+NZ-WGN | jll_nz | 189 | 威靈頓
+christchurch | jll_nz | 202 | 基督城
+queenstown | jll_nz | 328 | 皇后鎮
+@jpeu | EUR | ~0.00548 | 2026-04-01 | 国家公務員等の旅費支給規程 別表第二（外国） | https://laws.e-gov.go.jp/law/325M50000040045 | 推估：日本財務省訂的海外出差一晚住宿標準（十級以下），乘 0.95（歐洲 28 個有實測房價的地方的中位數；一半的地方差不到 11%，八成差不到三分之一），再按 2026-12-26 的匯率換算
+@jpus | USD | ~0.00494 | 2026-04-01 | 国家公務員等の旅費支給規程 別表第二（外国） | https://laws.e-gov.go.jp/law/325M50000040045 | 推估：日本財務省訂的海外出差一晚住宿標準（十級以下），乘 0.8（歐洲以外 39 個有實測房價的地方的中位數；一半的地方差不到 27%，八成差不到五成），再按 2026-12-26 的匯率換算
+@jpth | THB | ~0.16771 | 2026-04-01 | 国家公務員等の旅費支給規程 別表第二（外国） | https://laws.e-gov.go.jp/law/325M50000040045 | 推估：日本財務省訂的海外出差一晚住宿標準（十級以下），乘 0.8（歐洲以外 39 個有實測房價的地方的中位數；一半的地方差不到 27%，八成差不到五成），再按 2026-12-26 的匯率換算
+@jppl | PLN | ~0.02425 | 2026-04-01 | 国家公務員等の旅費支給規程 別表第二（外国） | https://laws.e-gov.go.jp/law/325M50000040045 | 推估：日本財務省訂的海外出差一晚住宿標準（十級以下），乘 0.95（歐洲 28 個有實測房價的地方的中位數；一半的地方差不到 11%，八成差不到三分之一），再按 2026-12-26 的匯率換算
+AT | jpeu | 24000 | 日本財務省的標準（日圓）
+vienna | jpeu | 27000 | 日本財務省的標準（日圓）
+SE | jpeu | 27000 | 日本財務省的標準（日圓）
+stockholm | jpeu | 34000 | 日本財務省的標準（日圓）
+DK | jpeu | 34000 | 日本財務省的標準（日圓）
+IS | jpeu | 47000 | 日本財務省的標準（日圓）
+HR | jpeu | 26000 | 日本財務省的標準（日圓）
+zagreb | jpeu | 24000 | 日本財務省的標準（日圓）
+BE | jpeu | 26000 | 日本財務省的標準（日圓）
+brussels | jpeu | 36000 | 日本財務省的標準（日圓）
+LV | jpeu | 19000 | 日本財務省的標準（日圓）
+riga | jpeu | 20000 | 日本財務省的標準（日圓）
+LT | jpeu | 20000 | 日本財務省的標準（日圓）
+SI | jpeu | 23000 | 日本財務省的標準（日圓）
+ljubljana | jpeu | 25000 | 日本財務省的標準（日圓）
+SK | jpeu | 19000 | 日本財務省的標準（日圓）
+BG | jpeu | 19000 | 日本財務省的標準（日圓）
+sofia | jpeu | 20000 | 日本財務省的標準（日圓）
+AL | jpeu | 19000 | 日本財務省的標準（日圓）
+ME | jpeu | 23000 | 日本財務省的標準（日圓）
+BA | jpeu | 21000 | 日本財務省的標準（日圓）
+sarajevo | jpeu | 23000 | 日本財務省的標準（日圓）
+RS | jpeu | 21000 | 日本財務省的標準（日圓）
+belgrade | jpeu | 28000 | 日本財務省的標準（日圓）
+MK | jpeu | 24000 | 日本財務省的標準（日圓）
+CY | jpeu | 31000 | 日本財務省的標準（日圓）
+LU | jpeu | 35000 | 日本財務省的標準（日圓）
+CZ | jpeu | 19000 | 日本財務省的標準（日圓）
+RO | jpeu | 17000 | 日本財務省的標準（日圓）
+bucharest | jpeu | 26000 | 日本財務省的標準（日圓）
+IT | jpeu | 24000 | 日本財務省的標準（日圓）
+GR | jpeu | 27000 | 日本財務省的標準（日圓）
+HU | jpeu | 20000 | 日本財務省的標準（日圓）
+barcelona,port_barcelona | jpeu | 34000 | 日本財務省的標準（日圓）
+RE | jpeu | 25000 | 日本財務省的標準（日圓）
+AR | jpus | 23000 | 日本財務省的標準（日圓）
+buenosaires | jpus | 25000 | 日本財務省的標準（日圓）
+PE | jpus | 22000 | 日本財務省的標準（日圓）
+lima | jpus | 23000 | 日本財務省的標準（日圓）
+CO | jpus | 21000 | 日本財務省的標準（日圓）
+EC | jpus | 24000 | 日本財務省的標準（日圓）
+quito | jpus | 27000 | 日本財務省的標準（日圓）
+BO | jpus | 17000 | 日本財務省的標準（日圓）
+UY | jpus | 23000 | 日本財務省的標準（日圓）
+montevideo | jpus | 22000 | 日本財務省的標準（日圓）
+IL | jpus | 32000 | 日本財務省的標準（日圓）
+telaviv | jpus | 34000 | 日本財務省的標準（日圓）
+JO | jpus | 21000 | 日本財務省的標準（日圓）
+TR | jpus | 21000 | 日本財務省的標準（日圓）
+istanbul | jpus | 23000 | 日本財務省的標準（日圓）
+NA | jpus | 22000 | 日本財務省的標準（日圓）
+windhoek | jpus | 19000 | 日本財務省的標準（日圓）
+BW | jpus | 21000 | 日本財務省的標準（日圓）
+KE | jpus | 31000 | 日本財務省的標準（日圓）
+ZM | jpus | 32000 | 日本財務省的標準（日圓）
+SZ | jpus | 25000 | 日本財務省的標準（日圓）
+LK | jpus | 22000 | 日本財務省的標準（日圓）
+LA | jpus | 17000 | 日本財務省的標準（日圓）
+NP | jpus | 12000 | 日本財務省的標準（日圓）
+BN | jpus | 29000 | 日本財務省的標準（日圓）
+KH | jpus | 21000 | 日本財務省的標準（日圓）
+VU | jpus | 26000 | 日本財務省的標準（日圓）
+WS | jpus | 26000 | 日本財務省的標準（日圓）
+TO | jpus | 26000 | 日本財務省的標準（日圓）
+NC | jpus | 25000 | 日本財務省的標準（日圓）
+CK | jpus | 25000 | 日本財務省的標準（日圓）
+FJ | jpus | 34000 | 日本財務省的標準（日圓）
+EG | jpus | 30000 | 日本財務省的標準（日圓）
+cairo | jpus | 31000 | 日本財務省的標準（日圓）
+TZ | jpus | 28000 | 日本財務省的標準（日圓）
+MX | jpus | 19000 | 日本財務省的標準（日圓）
+VN | jpus | 14000 | 日本財務省的標準（日圓）
+hanoi,hcmc | jpus | 15000 | 日本財務省的標準（日圓）
+PH | jpus | 22000 | 日本財務省的標準（日圓）
+manila | jpus | 23000 | 日本財務省的標準（日圓）
+ID | jpus | 13000 | 日本財務省的標準（日圓）
+bali | jpus | 12000 | 日本財務省的標準（日圓）
+TH | jpth | 19000 | 日本財務省的標準（日圓）
+PL | jppl | 15000 | 日本財務省的標準（日圓）
+@insiderperks | USD | 1 | 2026-02-01 | Study of 600,000 camping prices (Insider Perks) | https://www.prnewswire.com/news-releases/insider-perks-releases-new-study-of-600-000-camping-prices-ranks-every-us-state-from-most-to-least-expensive-302698076.html | 露營車營位的中位價，以私人營地為主；聯邦與州的公營營地平均只要 34 美元
+camp US | insiderperks | 62 | 全國
+@ontarioparks | CAD | 1 | 2026-01-01 | Ontario Parks Camping Fees 2026 | https://www.ontarioparks.ca/fees/camping/2026 | 安大略省立公園有供電的營位，兩個價位（49.44 與 59.33）的平均，含稅。各國家公園約 40；私人營地較貴
+camp CA | ontarioparks | 54.4 | 全國用安大略省的
+@ciaa | AUD | 1 | 2025-12-31 | Industry statistics (Caravan Industry Association of Australia) | https://www.caravanindustry.com.au/insights-campaigns/industry-statistics/ | 澳洲露營車協會：2025 年有供電營位的實際平均價
+camp AU | ciaa | 62.27 | 全國
+@hipcamp | NZD | 1 | 2026-12-26 | Kaikoura TOP 10 Holiday Park; Lake Taupo Holiday Resort (Hipcamp) | https://www.hipcamp.com/en-AU/land/kaikoura-top-10-holiday-park-ozxhzpmo.md | 只找到兩處營地的價格（60 與 90），取中間
+camp NZ | hipcamp | 75 | 兩處營地
+@autocamp | JPY | 1 | 2025-07-01 | オートキャンプ白書2025 (日本オートキャンプ協会) | https://www.autocamp.or.jp/2020/wp-content/uploads/2025/07/e2e423b946154eebea89bed69c38ea27.pdf | 日本自動車露營協會：2024 年平均每次的營地費；RV 停車場約 2,000–3,000 日圓
+camp JP | autocamp | 5246 | 全國
+@knps | KRW | 1 | 2026-01-01 | Campsite fees (Korea National Park Service) | https://reservation.knps.or.kr/foreigner/information/campStatInfo.do | 韓國國家公園汽車營地：平日淡季 20,000、週末與旺季 30,000，取中間；用電另計
+camp KR | knps | 25000 | 國家公園
+@pincamp | EUR | 1 | 2026-03-12 | Preisanalyse 2026 (PiNCAMP, ADAC) | https://www.pincamp.de/unternehmen/wp-content/uploads/sites/3/2026/04/260312_DE_Pressemitteilung_Preisanalyse-2026.pdf | 德國汽車協會：2026 年旺季露營車營位的牌價，兩位成人加一個 10 歲以下的孩子；淡季較便宜
+camp NO | pincamp | 38 | 全國
+camp SE | pincamp | 40 | 全國
+camp DE | pincamp | 41 | 全國
+camp NL | pincamp | 43 | 全國
+camp FR | pincamp | 46 | 全國
+camp DK | pincamp | 51 | 全國
+camp GB | pincamp | 53 | 全國
+camp AT | pincamp | 56 | 全國
+camp ES | pincamp | 58 | 全國
+camp CH | pincamp | 61 | 全國
+camp IT | pincamp | 63 | 全國
+camp HR | pincamp | 73 | 全國
+@tourism_ie | EUR | 1 | 2026-12-26 | Guide to camper van holidays in Ireland (Tourism Ireland) | https://www.ireland.com/en/plan-your-trip/travel/guide-to-camper-van-holidays-in-ireland/ | 愛爾蘭旅遊局說每晚 35 到 60 歐元，取中間
+camp IE | tourism_ie | 47.5 | 全國

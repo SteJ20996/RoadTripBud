@@ -1122,7 +1122,8 @@
      "kind": "shut",
      "line": [
       "_m~eGxyihV|vB~S|qAdQlI_@jYyLbXwIvYqE|b@Oj\\dEt`@dNjhB|fAfMtFpbA~OhFjHjB`SbCdGtDxChRzG|KzHlFzOdFjGbC`HdCdDpPhB"
-     ]
+     ],
+     "through": true
     },
     {
      "name": "西環湖路 West Rim Drive",
@@ -1136,7 +1137,8 @@
      "kind": "shut",
      "line": [
       "{xfeGlvphVlF`ElFhM`IhJdElRtAvNtG`HvAxC`AzPp@lCtAjBhM`GlBbE|AhL~@vBfFtBjI{@|QwLzHaLhCg@lB`@zAfBn@|CU`OfE`YjJnOxCrAfBa@xA{Bx@iPfF_TnCyFnFcFbUaJnBT|NbIlE[lBeB`EgKvDmEv\\qKdCaBjEcN`I}G~Bg@`Hl@`HiDfD{JPs]t@aIxCuJdH{L"
-     ]
+     ],
+     "through": true
     },
     {
      "name": "東環湖路 East Rim Drive",
@@ -1388,7 +1390,8 @@
       "epo|Grg`fV`BsB~AGzCvGlCtBfCrE~LlJxSaApDkBXsDcBiP~@yQYiLp@uDjEcKbAgIe@yJuCgKEwFfBoF|FmF|FgUc@_E{DsGiTkL{@qAM_CvAoCzIwBzCwEr@{GoAoOXyWtBoFlOmR~EmLKmBm@EgApEaFnIuNvF_HxGqDbJsA|PoBfCoBRuBkA{@{Bu@aIkAoBqBi@oHRoAkAe@yCxC}KfA}LlOy\\`GcQdDgm@I_IdDaJn@mMjGeQtCyEl@_K|JeY`GgGzB}UF{JnBiJbCcGfAuPnBiKdFcPdB_Nd@mXwCiPeEyDwTsG_DiCoBeE_AiF|@eJrMeLdIcEvGcPb^yPhKmN~G{E`SmFvH{@tNLtDyBzCwFvDiOrLqOvDw@hDVhDrB~GxIhDf@dBw@pDqFpi@yj@`GsE|Km@vHiChGJlYuMpj@iKbBaBl@yCaBqUoAsDwBkByXIyVqDsHeCcLyIgC_KcBsCsY{HsNyHib@_[mOoFuFiEmKYkMuHeUgJ}@kC`AsEtAMvI~ChAuBMcD_CcD_D_ByRUgCy@aCsFmAcRsBqDmCW{IxCuB}AE{B|@iB~LnAd@gBi@yBmW^iKsLkKeEsBgDZkErDwBzGu@zGfB",
       "oak|Ghy|dVjDVpBiE",
       "qxj|Gvs|dVoBrBmD|@"
-     ]
+     ],
+     "through": true
     },
     {
      "name": "日出路 Sunrise Road",
@@ -1923,7 +1926,8 @@
      ],
      "line": [
       "g_eiGt`fcTqEIeSmEaJsE{IsJ}G{@qJoDGaDy@mCmDqGwDk@sD~@mEmLgIuLyFm@oBgD_@aCr@{CmBgPiCyK_RcL}E}FmEuCwCo@cC{ByHmAgGeR"
-     ]
+     ],
+     "through": true
     },
     {
      "name": "穆斯—威爾遜路施工 Moose-Wilson Road Phase II",
@@ -1938,7 +1942,8 @@
      "kind": "shut",
      "line": [
       "ochiGlzccToCuEyFm@oBgD_@aCr@{CmBgPiCyK_RcL}E}FmEuCwCo@cC{ByHmAi@u@oKi]{GqKqG{GeN{Z}FsEsJyZ}AqNwEuDeJ_a@g@oHmEsIeOoSwLcU@sPl@_FjIuRdKeJX_EgAeD"
-     ]
+     ],
+     "through": true
     },
     {
      "name": "穆斯—威爾遜路車長限制 Moose-Wilson Road size limit",
@@ -3451,7 +3456,8 @@
       "c}ojH~|ouTzRrHdH^`WmM`CgGgBmUsGifC|Asv@kAsa@T_KtFcWvDmIfGsFlPqH|HuKnCkJtDaZ~AmCzGwDnBiElGup@m@uIwGwL{DuXeOaOmDcLIoSdAyHxFoRt@c^`AsEfEcDpGNdTvIlFM`RmO~@eEhCk]hCoGdCuBjg@kTrf@wCdj@kS~]kOnH{HrOsJtg@}NnVeUjf@cPjFyC",
       "ecajH`qvtTtG{D",
       "sz`jHvjvtTqGhE"
-     ]
+     ],
+     "through": true
     }
    ],
    "gate": {

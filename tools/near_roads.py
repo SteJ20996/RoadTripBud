@@ -223,6 +223,7 @@ def abroad(code, home):
     return np.inf if code in ('RU', 'BY', 'KP', 'IR') else SHUT if code in CLOSED else NORTH_AMERICA if code in ('US', 'CA', 'MX') else ABROAD
 
 
+BARRED = np.zeros(0, int)  # stretches no way may use: tools/winter_ways.py puts the roads here that are shut in winter
 ON_THE_WAY = 20  # miles: the places a corridor names are towns, and its motorway may pass well outside them (the A1 and Siena)
 
 
@@ -259,7 +260,7 @@ def way(pair, wide=False):
     home = {STOPS[i].get(k, STOPS[i]['c']) for i in (a, b) for k in ('c', 'by')}
     factor = np.array([abroad(str(c), home) for c in CODES])
     pick = inside(area(a, b, pair[6], wide))
-    pick = pick[np.isfinite(factor[LAND[pick]]) & (A[pick] != B[pick])]
+    pick = pick[np.isfinite(factor[LAND[pick]]) & (A[pick] != B[pick]) & ~np.isin(pick, BARRED)]
     if len(pick) < 5:
         return None
     ids, inv = np.unique(np.concatenate([A[pick], B[pick]]), return_inverse=True)
@@ -331,7 +332,7 @@ def way(pair, wide=False):
         else:
             lands.append([str(c), float(d)])
     return {'cost': float(dist[k + 1]), 'miles': float(KM[e].sum() + more + sum(x['km'] for x in aboard)) / MILE, 'minutes': float(MIN[e].sum() + more / 40 * 60 + sum(x['min'] for x in aboard)), 'boats': [x['name'] for x in aboard], 'rough': float((KM[e] * ROUGH[e]).sum()) / MILE, 'fast': float((KM[e] * FAST[e]).sum()) / MILE, 'off': [round(float(g), 1) for g in off],
-            'lands': lands, 'line': np.vstack([*line, pins[1:]])}
+            'lands': lands, 'edges': e, 'line': np.vstack([*line, pins[1:]])}
 
 
 def traces(more=False):

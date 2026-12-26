@@ -3,7 +3,11 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { addStops, addAreas, addCampuses, addPorts, addRoads, addSights, markMedia, movePins } from '../tools/add_stops.mjs';
 import { readTickets } from '../tools/costs.mjs';
+import { ferriesFor } from '../tools/ferries.mjs';
+import { lodgingFor, readLodging } from '../tools/lodging.mjs';
+import { cardTexts, pageData, readEnglish, HAN } from '../tools/english.mjs';
 import { PAGES, SITE, TEXTS } from '../tools/pages.mjs';
+import { addWinter } from '../tools/winter.mjs';
 import { setZooms, setSightZooms, pixelsApart, gap, FIRST, SMALL_FROM, LAST, APART, CLOSE, WELL_KNOWN } from '../tools/zoom_from.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const EAST = JSON.parse(read('data/east_parks.json'));
@@ -15,7 +19,12 @@ movePins(D, JSON.parse(read('data/card_checks.json'))); // the other corrections
 D.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 D.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
 addRoads(D, JSON.parse(read('data/east_roads.json')), JSON.parse(read('data/gap_roads.json')), JSON.parse(read('data/road_times.json')), JSON.parse(read('data/near_roads.json')));
+const WAYS = JSON.parse(read('data/winter_ways.json'));
+D.PARK_ROADS = JSON.parse(read('data/park_roads.json'));
+addWinter(D, JSON.parse(read('data/winter_roads.json')), WAYS.ways);
 const DRIVING = JSON.parse(read('data/driving.json'));
+const LODGING = read('data/lodging.txt'), REGIONS = Object.fromEntries(read('data/admin1.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')));
+
 D.PASSES = JSON.parse(read('data/passes.json'));
 D.COSTS = JSON.parse(read('data/costs.json'));
 D.COSTS.tickets = readTickets(read('data/tickets.txt'));
@@ -23,14 +32,17 @@ D.COSTS.tickets = readTickets(read('data/tickets.txt'));
 const SEE = JSON.parse(read('data/city_sights.json')), SEE_ASIA = JSON.parse(read('data/asia_sights.json'));
 const FIRST_SIGHTS = structuredClone(SEE.cities);
 for (const [id, list] of Object.entries(SEE_ASIA.cities)) SEE.cities[id] = [...(SEE.cities[id] || []), ...list];
+D.LODGING = {};
 D.TOURS = JSON.parse(read('data/tours.json'));
 D.AIR = JSON.parse(read('data/air_tours.json'));
 D.HOPS = JSON.parse(read('data/island_flights.json'));
+D.FERRIES = ferriesFor(JSON.parse(read('data/ferries.json')), D.POIS);
 const createCore = new Function(read('src/core.js') + ';return createCore')(), core = createCore(D);
 const FAME = Object.fromEntries(read('data/fame.txt').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')).map(([id, , n]) => [id, +n]));
 setZooms(D, FAME);
-const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LICENCE_NOTES, LANG_COL }')();
+const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LICENCE_NOTES, LANG_COL, textKey }')();
 const P = Object.values(D.POIS);
+Object.assign(D.LODGING, lodgingFor(LODGING, REGIONS, Object.fromEntries(P.map(p => [p.id, core.countryAt(p)])))); // which country a stop is in, the core says
 
 test('nothing from the catalogue is missing', () => {
   const original = P.filter(p => !p.estimated);
@@ -158,6 +170,7 @@ test('the East Asia batch fills the gaps, is complete and sourced, and its small
   // whoever plans a trip gets the stops they got without the small places, and small places only besides
   const big = structuredClone(D);
   for (const p of added) if (p.minor) delete big.POIS[p.id];
+  delete big.FERRIES; // some quays belong to the small places
   const before = createCore(big), ask = { idealHours: 5, limitHours: 8, originPlay: true, safetyWeight: 75, mixPct: 50 };
   let more = 0;
   for (const [origin, days, radius, end] of [['tokyo', 5, 250], ['kyoto', 4, 150], ['fukuoka', 6, 200], ['shanghai', 5, 250], ['chengdu', 7, 300], ['seoul', 5, 200], ['taipei', 6, 250], ['beijing', 12, 200, 'guangzhou'], ['chengdu', 14, 200, 'lhasa']]) {
@@ -361,10 +374,29 @@ test('islands that take a whole day by boat are visited only when asked for', ()
   assert.ok(plan({ origin: 'chicago', via: 'mackinac' }).includes('mackinac'));
 });
 
+test('every text on the cards of the stops is there in English, with the same figures, prices and prohibitions', () => {
+  const page = pageData(read('index.html')), english = readEnglish(read('data/english.txt')), groups = cardTexts(page), used = new Set(), wrong = [];
+  // The English may name the money where the Chinese leaves it out, never the other way round.
+  const priced = (s, cur) => core.findPrices(s, cur).map(x => `${x.code} ${x.low} ${x.high || ''}`), kept = (zh, en) => { const left = [...en]; return zh.every(x => left.includes(x) && left.splice(left.indexOf(x), 1)); };
+  const figures = s => new Set((s.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').match(/\d+/g) || []).map(Number));
+  for (const [id, rows] of groups) for (const [kind, zh] of rows) {
+    const en = english.get(zh), cur = page.POIS[id] ? core.currencyOf(page.POIS[id]) : null;
+    if (!en) { wrong.push(`${id}: no English for ${zh}`); continue; }
+    used.add(zh);
+    if (page.ENGLISH[text.textKey(zh)] !== en) wrong.push(`${id}: not in the page: ${en}`);
+    if (HAN.test(en.replace(/["“][^"”]*["”]/g, '')) || /[—;\t]|undefined/.test(en) || en !== en.trim()) wrong.push(`${id}: ${en}`);
+    if (cur && !kept(priced(zh, cur), priced(en, cur))) wrong.push(`${id} ${kind}: prices [${priced(zh, cur)}] and [${priced(en, cur)}] in ${zh} / ${en}`);
+    if (/^(region|city|country)|offices/.test(id) && kind === 'number') { const a = figures(zh), b = figures(en); if (a.size !== b.size || [...a].some(x => !b.has(x))) wrong.push(`${id}: ${zh} / ${en}`); }
+  }
+  assert.deepEqual(wrong, []);
+  assert.deepEqual([...english.keys()].filter(zh => !used.has(zh)), [], 'lines nothing asks for any more');
+  assert.equal(new Set([...used].map(text.textKey)).size, used.size);
+});
+
 test('every string, preset and station has a name in every language', () => {
   for (const [k, v] of Object.entries(text.STRINGS)) {
     assert.equal(v.length, 8, k);
-    if (k !== 'contentNote') assert.ok(v.every(Boolean), k);
+    if (!['contentNote', 'englishNote'].includes(k)) assert.ok(v.every(Boolean), k);
     const vars = s => [...s.matchAll(/\{\w+\}/g)].map(m => m[0]).sort().join();
     assert.ok(v.every(s => !s || vars(s) === vars(v[0])), `placeholders differ: ${k}`);
   }
@@ -615,8 +647,71 @@ test('sightseeing flights: every one has a source, a take-off point near its sto
   for (const id of ['hanoi', 'dc', 'yellowstone']) assert.ok(places[id].note && !rides[id], `${id}: says why there is nothing to book`);
   for (const [stop, x] of Object.entries(places)) assert.ok(D.POIS[stop] && x.rules.every(r => r.what && link.test(r.url)), stop);
 });
+test('ferries: every line has a company, a page and a believable speed, and every crossing on the map finds its ship', () => {
+  const { ports, firms, lines } = D.FERRIES, raw = JSON.parse(read('data/ferries.json')), day = /^20\d\d-\d\d-\d\d$/;
+  assert.ok(Object.keys(ports).length >= 250 && Object.keys(firms).length >= 100 && lines.length >= 175, `${Object.keys(ports).length} ports, ${Object.keys(firms).length} companies, ${lines.length} lines`);
+  for (const [key, p] of Object.entries(ports)) {
+    const near = D.POIS[p.near], land = p.land || core.countryOf(near);
+    assert.ok(core.straightMiles(p, near) < 450 && !['RU', 'BY', 'KP', 'IR'].includes(land), `${key} by ${p.near}`);
+    assert.ok(!p.land || p.land !== core.countryOf(near) && !core.seaLegType(p.near, p.near), key);
+  }
+  for (const l of lines) {
+    const name = `${l.a}-${l.b}`, [a, b] = [l.a, l.b].map(k => ports[k].near);
+    assert.ok(day.test(l.checked) && l.checked <= '2026-12-31' && (l.stopped || l.min >= 5 && l.min <= 72 * 60), name);
+    if (l.rv) assert.ok(l.car, `${name}: what takes motorhomes takes cars`);
+    if (l.stopped) assert.match(l.stopped, /20\d\d|沒有|停/, name);
+    if (l.months) assert.ok(l.months.length && l.months.length < 12, name);
+    // from two people and a car upwards, never cheaper for more people
+    if (l.fare) { const one = core.partyFare(l, l.fare, 1, false), two = core.partyFare(l, l.fare, 2, false); assert.ok(one === null || two === null || two >= one && one >= 0, name); }
+  }
+  assert.ok(!/留空|座標|自動讀取|待查|null|quote|undefined|TODO/.test(JSON.stringify(raw)), 'written for travellers, not for whoever collected it');
+  // every pair of stops that a ferry joins within 700 miles, wherever we send people by sea
+  const all = P.filter(p => p.type !== 'campus'), bare = [];
+  let crossings = 0;
+  for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+    const [a, b] = [all[i], all[j]];
+    if (Math.abs(a.lat - b.lat) > 10.2 || core.seaLegType(a.id, b.id) !== 'ferry' || core.straightMiles(a, b) > 700) continue;
+    crossings++;
+    const way = core.legInfo(a.id, b.id).way;
+    if (!way) { bare.push(`${a.id} ${b.id}`); continue; }
+    assert.ok(way.some(x => !x.road) && way.every(x => x.hours >= 0 && Number.isFinite(x.miles)), `${a.id} ${b.id}`);
+    assert.ok(way.every(x => x.road || !lines[x.line].stopped), `${a.id} ${b.id} sails with a line that has stopped`);
+  }
+  assert.ok(crossings > 1300, String(crossings));
+  assert.deepEqual(bare, []);
+  const ships = (a, b) => core.legInfo(a, b).way.filter(x => !x.road).map(x => `${x.from.port}>${x.to.port}`).join(' ');
+  assert.equal(ships('split', 'hvar'), 'split>stari_grad');
+  assert.equal(ships('hvar', 'split'), 'stari_grad>split');
+  assert.equal(ships('wellington', 'abeltasman'), 'wellington>picton');
+  // on foot where the car would go a day's way round, unless the traveller wants to keep it
+  assert.equal(ships('tanegashima', 'yakushima'), 'nishinoomote>miyanoura');
+  core.keepCar(true);
+  assert.equal(ships('tanegashima', 'yakushima'), 'nishinoomote>kagoshima_s kagoshima_s>miyanoura');
+  assert.equal(core.legInfo('london', 'paris').sea, 'ferry');
+  core.keepCar(false);
+  assert.equal(core.legInfo('siemreap', 'kohsamui').sea, 'flight', 'the border is shut');
+});
+test('ferry fares: everyone pays, the driver only where the vehicle fare leaves them out, and what is not known stays out of the sum', () => {
+  const car = { car: 1 }, foot = {}, pay = (l, f, n, rv) => core.partyFare(l, f, n, rv);
+  assert.equal(pay(car, { cur: 'EUR', person: 10, car: 50, rv: 90 }, 2, false), 70);
+  assert.equal(pay(car, { cur: 'EUR', person: 10, car: 50, rv: 90 }, 2, true), 110);
+  assert.equal(pay(car, { cur: 'JPY', person: 10, car: 50, driver: 1 }, 2, false), 60);
+  assert.equal(pay(car, { cur: 'JPY', car: 50, driver: 1 }, 1, false), 50, 'the driver alone, though the fare of a second person is not known');
+  assert.equal(pay(car, { cur: 'JPY', car: 50, driver: 1 }, 2, false), null);
+  assert.equal(pay(car, { cur: 'GBP', person: 0, car: 59 }, 5, false), 59);
+  assert.equal(pay(car, { cur: 'EUR', person: 10 }, 2, false), null, 'no fare for the car');
+  assert.equal(pay(foot, { cur: 'EUR', person: 10 }, 3, true), 30);
+  assert.equal(pay(car, undefined, 2, false), null);
+  // on a trip: the sum, the fare typed in, and the motorhome kept apart from the car
+  const plan = core.buildItinerary({ origin: 'split', selectedIds: ['hvar'], idealHours: 6, limitHours: 9 }), ask = { people: 2, litres: 7, tollRoads: true, beds: null, dated: false, clock: core.clock(plan, { origin: 'split' }) };
+  const line = D.FERRIES.lines.findIndex(l => l.a === 'split' && l.b === 'stari_grad'), l = D.FERRIES.lines[line], usual = core.tripCosts(plan, ask), one = core.partyFare(l, l.fare, 2, false);
+  assert.deepEqual([usual.ferries.length, usual.ferries[0].line, usual.ferries[0].times, usual.ferries[0].cost], [1, line, 2, 2 * one]);
+  const own = core.tripCosts(plan, { ...ask, ferries: { 'split-stari_grad': 100 } });
+  assert.ok(own.ferries[0].cost === 200 && Math.abs(own.sums.EUR - usual.sums.EUR - 200 + 2 * one) < 1e-6 && own.ferries[0].usual === one);
+  assert.notEqual(core.tripCosts(plan, { ...ask, rv: true, ferries: { 'split-stari_grad': 100 } }).ferries[0].cost, 200);
+});
 test('flights between islands: every fact has a page, and the trip uses the airports', () => {
-  const { airports, airlines, routes, boats, eu } = D.HOPS, link = /^https?:\/\/[^\s]+$/, day = /^20\d\d-\d\d-\d\d$/;
+  const { airports, airlines, routes, eu } = D.HOPS, link = /^https?:\/\/[^\s]+$/, day = /^20\d\d-\d\d-\d\d$/;
   assert.ok(Object.keys(routes).length >= 140 && Object.keys(airlines).length >= 80, `${Object.keys(routes).length} routes, ${Object.keys(airlines).length} airlines`);
   assert.match(eu.date, day);
   for (const [code, a] of Object.entries(airports)) {
@@ -648,7 +743,6 @@ test('flights between islands: every fact has a page, and the trip uses the airp
     assert.ok(o.accidents.length || o.safety_note, `${code}: no accident found, so it says where we looked`);
     assert.equal(!!o.banned, o.country === 'TZ', `${code}: the EU bans every airline of Tanzania`);
   }
-  for (const b of boats) assert.ok([...b.a, ...b.b].every(id => D.POIS[id]) && b.name && link.test(b.url) && day.test(b.checked) && core.seaLegType(b.a[0], b.b[0]) === 'ferry', b.name);
   assert.ok(!/留空(?!檔)|座標|自動讀取|待查|null|quote/.test(JSON.stringify(D.HOPS)), 'written for travellers, not for whoever collected it');
 
   // The time from stop to stop covers the airport as well, not only the flight.
@@ -1100,24 +1194,82 @@ test('park roads: dates, names and lines hold together', () => {
   assert.ok(!sun.line.some(l => core.followsRoad('la', 'lv', core.decodeLine(l))));
 });
 
-test('mountain roads in Japan and China that are shut in winter are named on the drives that follow them', () => {
-  const W = JSON.parse(read('data/winter_roads.json')), day = s => Date.parse(s);
+const day = s => Date.parse(s), shutOn = d => D.WINTER.roads.flatMap((r, i) => core.roadSpan(r, day(d)).shut ? [i] : []);
+const during = (d, make) => { core.season(d ? shutOn(d) : []); try { return make(); } finally { core.season([]); } };
+const roadNames = list => (list || []).map(i => D.WINTER.roads[i].name.match(/[A-Z][^\u2e80-\u9fff\uff00-\uffef]*$/)[0]);
+
+test('mountain roads that are shut in winter have dates, a source and a line, and the drives that follow them are known', () => {
+  const W = JSON.parse(read('data/winter_roads.json'));
   assert.match(W.checked, /^\d{4}-\d\d-\d\d$/);
   for (const r of W.roads) {
     assert.ok(/^\d\d-\d\d$/.test(r.from) && /^\d\d-\d\d$/.test(r.to) && !Number.isNaN(day(`2027-${r.from}`)) && !Number.isNaN(day(`2027-${r.to}`)), r.name);
     assert.ok(r.stretch && r.title && /^https:/.test(r.url) && r.line.length, r.name);
-    assert.ok(core.roadSpan(r, day('2027-01-20')).shut && !core.roadSpan(r, day('2027-07-20')).shut, r.name);
+    const south = r.name.includes('Agua Negra'); // its winter is the other half of the year
+    if (!r.year) assert.deepEqual(['2027-01-20', '2027-07-20'].map(d => core.roadSpan(r, day(d)).shut), [!south, south], r.name);
     // the lines pass the points they were drawn through; only the Duku's fifth, on the pass above its tunnel, lies off the road
     const line = r.line.flatMap(l => core.decodeLine(l)).map(([lat, lon]) => ({ lat, lon }));
     assert.ok(r.via.filter(([lat, lon]) => Math.min(...line.map(p => core.straightMiles({ lat, lon }, p))) > 3).length <= (r.ref === 'G217' ? 1 : 0), r.name);
     assert.match(r.name, /^[\u2e80-\u9fff].*[A-Z][^\u2e80-\u9fff\uff00-\uffef]+$/); // a Chinese name, then one for the other languages
   }
-  const on = (a, b) => W.roads.filter(r => r.line.some(l => core.followsRoad(a, b, core.decodeLine(l)))).map(r => r.ref || 'Aspite');
-  assert.deepEqual(on('kusatsu', 'nagano'), ['292']);
-  assert.deepEqual(on('nikko', 'oze'), ['120']);
-  assert.deepEqual(on('hachimantai', 'kakunodate'), ['Aspite', '341']);
-  assert.deepEqual(on('bayanbulak', 'kuqa'), ['G217']);
-  for (const [a, b] of [['tokyo', 'kyoto'], ['nikko', 'tokyo'], ['urumqi', 'turpan']]) assert.deepEqual(on(a, b), [], `${a} ${b}`);
+  const on = (a, b) => roadNames(core.roadBetween(a, b).over);
+  for (const [a, b, ...names] of [['kusatsu', 'nagano', 'Route 292, Shiga-Kusatsu Highway'], ['nikko', 'oze', 'Route 120, Konsei Pass'], ['bayanbulak', 'kuqa', 'Duku Highway (G217)'], ['yose', 'dv', 'Tioga Road (CA-120)'],
+    ['aspen', 'denver', 'Independence Pass (CO-82)'], ['interlaken', 'milan', 'Susten Pass'], ['tokyo', 'kyoto'], ['nikko', 'tokyo'], ['urumqi', 'turpan'], ['narati', 'urumqi'], ['la', 'lv'], ['zurich', 'milan']]) {
+    assert.deepEqual(on(a, b), names, `${a} ${b}`);
+    assert.deepEqual(on(b, a), names, `${b} ${a}`);
+  }
+});
+
+test('the ways round are true to their roads, and every drive over a shut road takes one or says there is none', () => {
+  assert.match(WAYS.checked, /^\d{4}-\d\d-\d\d$/);
+  for (const w of WAYS.ways) {
+    const [a, b, miles, minutes, , , line] = w.row.split(' '), usual = D.POIS[b] && core.roadBetween(a, b);
+    const pts = core.decodeLine(line).map(([lat, lon]) => ({ lat: lat * 10, lon: lon * 10 })), long = pts.reduce((sum, p, i) => i ? sum + core.straightMiles(pts[i - 1], p) : 0, 0);
+    assert.ok(long < miles * 1.03 && long > miles * 0.6, `${a} ${b}: ${long} of ${miles}`);
+    assert.ok(miles / minutes * 60 > 15 && miles / minutes * 60 < 75, `${a} ${b}`);
+    if (!usual) continue;
+    // It is only taken while the usual road is shut, and never runs over a road shut at the same time.
+    assert.ok(usual.over.some(i => w.instead.includes(D.WINTER.roads[i].name)), `${a} ${b}`);
+    for (const [end, id] of [[pts[0], a], [pts.at(-1), b]]) assert.ok(w.at?.[id] || core.straightMiles(end, D.POIS[id]) < 8, `${a} ${b} ${id}`);
+  }
+  const pairs = WAYS.ways.map(w => w.row.split(' ', 2)).filter(([, b]) => D.POIS[b]);
+  for (const date of ['2027-01-15', '2027-04-25', '2027-05-25', '2027-07-20', '2027-10-28', '2027-11-20']) {
+    const shut = shutOn(date), usual = new Map(pairs.map(([a, b]) => [`${a}|${b}`, core.roadBetween(a, b)]));
+    during(date, () => {
+      for (const [a, b] of pairs) {
+        const r = core.roadBetween(a, b), was = usual.get(`${a}|${b}`), key = `${date} ${a} ${b}`;
+        if (!was.over.some(i => shut.includes(i))) { assert.equal(r.miles, was.miles, key); continue; }
+        if (b === 'manali' && r.blocked) continue; // see below
+        assert.ok(r.round && !r.blocked && !r.over.some(i => shut.includes(i)), key);
+        assert.ok(Math.abs(r.miles - was.miles - r.round.miles) < 0.01 && r.round.shut.length, key);
+        assert.deepEqual([core.roadBetween(b, a).miles, core.roadBetween(b, a).round], [r.miles, r.round], key);
+      }
+    });
+  }
+  // No road leads to Leh in winter but the one through Kashmir, which no trip may take, and none at any time through Tibet.
+  for (const a of ['manali', 'delhi', 'amritsar']) during('2027-01-15', () => assert.ok(core.roadBetween(a, 'leh').blocked.length, a));
+  assert.ok(!core.roadBetween('leh', 'kathmandu').lands.some(([code]) => code === 'CN'));
+});
+
+test('a trip with a date avoids the roads that are shut then, and counts the way round', () => {
+  const drive = (startDate, more) => core.buildItinerary({ origin: 'reno', end: 'dv', selectedIds: ['reno', 'yose', 'dv'], idealHours: 6, limitHours: 9, startDate, days: 5, ...more });
+  const legs = p => p.days.flatMap(d => d.legs), sum = p => p.days.reduce((n, d) => n + d.miles, 0), has = (l, name) => roadNames([...(l.over || []), ...(l.round?.shut || [])]).some(n => n.includes(name));
+  const [winter, summer, any] = ['2027-01-15', '2027-07-15', ''].map(d => drive(d));
+  for (const p of [winter, summer, any]) assert.deepEqual(p.route, ['reno', 'yose', 'dv']);
+  assert.deepEqual([any.shut, summer.shut.filter(i => D.WINTER.roads[i].name.includes('Tioga'))], [[], []]);
+  assert.ok(legs(winter).length && legs(winter).every(l => has(l, 'Tioga') && l.round.miles > 50 && l.round.hours > 0.5 && !l.over.length));
+  assert.ok(legs(summer).every(l => has(l, 'Tioga') && !l.round));
+  assert.equal(sum(summer), sum(any));
+  assert.ok(sum(winter) > sum(any) + 150, `${sum(winter)} ${sum(any)}`);
+  assert.equal(core.roadBetween('yose', 'dv').round, undefined, 'the season of one trip does not stay for the next');
+  // A trip that sets out while a road is still open and meets it on a day it is shut goes round it as well.
+  const late = drive('2027-10-10', { origin: 'la', end: 'dv', selectedIds: ['la', 'sf', 'yose', 'dv'], limitHours: 7, days: 9 });
+  for (const [k, d] of late.days.entries()) for (const l of d.legs) assert.ok(!l.over?.some(i => core.roadSpan(D.WINTER.roads[i], day('2027-10-10') + k * 864e5).shut), l.to);
+  // The planner picks no stop whose own road is shut, unless it is asked for by name; and what it picks, it drives by open roads.
+  for (const [origin, date, days] of [['denver', '2027-01-15', 8], ['munich', '2027-01-15', 7], ['yellowstone', '2027-05-01', 9], ['sf', '2027-02-01', 10], ['urumqi', '2027-01-10', 9]]) {
+    const plan = core.planTrip({ origin, days, startDate: date, idealHours: 6, limitHours: 9, radius: 900, safetyWeight: 60, mixPct: 50 });
+    assert.ok(plan.route.length > 2 && !plan.route.includes('grossglockner'), origin);
+    for (const [k, d] of plan.days.entries()) for (const l of d.legs) assert.ok(!l.blocked && !l.over?.some(i => core.roadSpan(D.WINTER.roads[i], day(date) + k * 864e5).shut), `${origin} ${l.from} ${l.to}`);
+  }
 });
 
 const UNI = JSON.parse(read('data/universities.json'));
@@ -1336,7 +1488,8 @@ test('a cruise in the trip: the drive stops at the port, a day for each night on
   const clock = sea.clock(want, { ...base, origin: 'la', startDate: '2027-03-10' });
   assert.equal(clock.days.length, want.days.length);
   want.days.forEach((d, i) => d.legs.forEach((l, k) => { if (withPorts.POIS[l.to].type === 'port') assert.equal(clock.days[i].stays[k], 0); }));
-  const cost = sea.tripCosts(want, { people: 2, usHome: false, litres: 8, diesel: false, own: {}, tollRoads: true, rv: false, dated: true, clock });
+  const cost = sea.tripCosts(want, { people: 2, usHome: false, litres: 8, diesel: false, own: {}, tollRoads: true, rv: false, dated: true, clock, beds: { rooms: 0, level: 1, own: {} } });
+  assert.equal(cost.beds.reduce((s, b) => s + b.nights, 0), want.days.length - 1 - lb.nights, 'the nights on board are paid with the cruise');
   assert.ok(!cost.tickets.some(x => withPorts.POIS[x.id]?.type === 'port'));
   // without a cruise nothing changes
   assert.equal(JSON.stringify(sea.buildItinerary({ ...base, origin: 'la', selectedIds: ['sd', 'lv'], voyage: null })), JSON.stringify(sea.buildItinerary({ ...base, origin: 'la', selectedIds: ['sd', 'lv'] })));
@@ -1605,6 +1758,73 @@ test('tickets: seasons, passes, and one ticket for places that share it', () => 
   near(c.sums.EUR, [...c.fuel, ...c.tolls, ...c.tickets].reduce((s, x) => s + (x.cost && x.cur === 'EUR' ? x.cost : 0), 0));
 });
 
+test('a night: read by stop, region and country, by month, and only with a source', () => {
+  const src = '@a | EUR | 0.5 | 2026-01-01 | A | https://a.example | why\nlevels | 0.7 | 1 | 1.5 | why\n';
+  const L = lodgingFor(`${src}FR | a | 100 |\nFR-75 | a | 200;11-2:100 |\nnice | a | 300 |\ncamp FR | a | 60 |`, { paris: 'FR-75', nice: 'FR-06', lyon: 'FR-69', rome: 'IT-RM' }, { paris: 'FR', nice: 'FR', lyon: 'FR', rome: 'IT' });
+  assert.deepEqual(L.rates[L.stops.paris], ['EUR', [50, 50, 100, 100, 100, 100, 100, 100, 100, 100, 50, 50]]);
+  assert.deepEqual([L.rates[L.stops.nice], L.rates[L.stops.lyon], L.stops.rome, L.camps, L.links], [['EUR', 150], ['EUR', 50], undefined, { FR: ['EUR', 30] }, { FR: 'https://a.example' }]);
+  assert.equal(L.rates[L.rest.FR][1], 50);
+  // an estimate is rounded and named as one, and a country keeps to one currency
+  const guess = lodgingFor('@b | USD | ~0.011 | 2026-01-01 | B | https://b.example | why\nlevels | 0.7 | 1 | 1.5 | why\nHR | b | 12345 |', {}, { split: 'HR' });
+  assert.deepEqual([guess.rates, L.campLinks], [[['USD', 140, 1]], { FR: 'https://a.example' }]);
+  assert.throws(() => lodgingFor(`@b | USD | 1 | 2026-01-01 | B | https://b.example | why\n${src}FR | a | 100 |\nparis | b | 90 |`, { paris: 'FR-75' }, { paris: 'FR' }), /paris is in USD/);
+  for (const bad of ['FR | b | 100 |', 'FR | a | x |', 'FR | a | 100;13-2:5 |', 'FR | a | 1 |\nFR | a | 2 |', 'nowhere | a | 1 |']) assert.throws(() => lodgingFor(src + bad, {}, { paris: 'FR' }), /lodging\.txt/, bad);
+});
+
+// Rough exchange rates of December 2026, only to see whether a price is plausible.
+const PER_USD = { AED: 3.67, AUD: 1.53, BRL: 5.65, CAD: 1.43, CHF: 0.864, CLP: 1010, CNY: 6.69, EUR: 0.935, GBP: 0.782, HKD: 7.84, INR: 92.9, JPY: 162, KRW: 1340, MAD: 10.3, MOP: 8.07, MYR: 4.16, NOK: 9.95, NZD: 1.86, PLN: 4.13, SGD: 1.3, THB: 33.9, TWD: 33, USD: 1, XPF: 112, ZAR: 17.7 };
+test('every stop has a price for a night, plausible and sourced', () => {
+  const { sources, lines, of } = readLodging(LODGING, REGIONS), inUsd = PER_USD;
+  for (const [key, s] of Object.entries(sources)) {
+    assert.match(s.url, /^https:/, key);
+    assert.match(s.date, /^20(1[6-9]|2\d)-\d\d-\d\d$/, key);
+    assert.ok(s.title && s.why && (s.rough || s.factor >= 0.3 && s.factor <= 2), key);
+  }
+  for (const code of new Set(P.map(core.countryAt))) assert.ok(lines[code], `no line for ${code}`);
+  // a place without a published average says so, and nobody is told that a measured price is a guess
+  const rough = id => !!core.nightPrice({ id, land: core.countryAt(D.POIS[id]) }, false)[2];
+  assert.deepEqual(['zagreb', 'naples', 'cancun', 'rome', 'paris', 'zion', 'beijing', 'tokyo'].map(rough), [true, true, true, false, false, false, false, false]);
+  for (const p of P) {
+    const [cur, price] = of(p.id, core.countryAt(p)), all = [price].flat().map(n => n / inUsd[cur]);
+    assert.ok(all.every(n => n >= 20 && n <= (p.id === 'borabora' ? 1300 : 560)), `${p.id}: ${Math.min(...all)} to ${Math.max(...all)} US$`);
+  }
+});
+
+test('nights of a trip: how many, where, and what they cost', () => {
+  const beds = { rooms: 0, level: 1, own: {} }, ids = ['lv', 'zion', 'bryce', 'gc', 'mv'], c = costOf(ids, { beds }), L = D.LODGING;
+  const nights = core.nightsOf(c.plan), usual = n => { const [, p] = L.rates[L.stops[n.id] ?? L.rest[n.land]]; return Array.isArray(p) ? p.reduce((a, b) => a + b) / 12 : p; };
+  assert.equal(nights.length, c.plan.days.length - 1);
+  assert.deepEqual(c.beds.map(b => [b.code, b.nights, b.many]), [['US', nights.length, 1]]);
+  near(c.beds[0].cost, nights.reduce((s, n) => s + usual(n), 0));
+  near(c.sums.USD, costOf(ids).sums.USD + c.beds[0].cost);
+  assert.deepEqual(costOf(ids).beds, [], 'left out when not asked for');
+  // a room for two, unless they say how many; a class of hotel; and their own price, whatever the class
+  const cost = (more, opts) => costOf(ids, { beds: { ...beds, ...more }, ...opts }).beds[0].cost, one = c.beds[0].cost;
+  near(cost({}, { people: 3 }), one * 2);
+  near(cost({ rooms: 3 }), one * 3);
+  near(cost({ level: 0 }), one * L.levels[0]);
+  near(cost({ level: 2, own: { US: 90 } }), 90 * nights.length);
+  // the season counts once there is a date
+  assert.ok(costOf(['slc', 'grandteton'], { beds, date: '2027-07-10' }).beds[0].cost > costOf(['slc', 'grandteton'], { beds, date: '2027-11-10' }).beds[0].cost);
+  // a motorhome needs one pitch, whoever is in it, and its price is not that of a room
+  const rv = costOf(ids, { beds: { ...beds, own: { US: 90 } }, rv: true, people: 4 });
+  near(rv.beds[0].cost, L.camps.US[1] * nights.length);
+  near(costOf(ids, { beds: { ...beds, own: { rv_US: 40 } }, rv: true }).beds[0].cost, 40 * nights.length);
+  // the nights that are only a rough estimate are marked, until the traveller types a price
+  const croatia = more => costOf(['zagreb', 'plitvice', 'split', 'dubrovnik'], { beds: { ...beds, ...more } }).beds[0];
+  assert.deepEqual([croatia({}).rough, croatia({ own: { HR: 90 } }).rough, c.beds[0].rough], [true, undefined, undefined]);
+  // a drive cut in two is slept on halfway, at the price of the country's ordinary places
+  const far = costOf(['lisbon', 'warsaw'], { beds }), cut = core.nightsOf(far.plan).filter(n => !n.id);
+  assert.ok(cut.length && cut.every(n => far.plan.days[n.day].legs.at(-1).part < far.plan.days[n.day].legs.at(-1).parts));
+  assert.equal(core.nightPrice(cut[0], false)[0], L.rates[L.rest[cut[0].land]][0]);
+  // no price is said, not hidden
+  const camps = L.camps;
+  L.camps = {};
+  assert.deepEqual(costOf(ids, { beds, rv: true }).left.beds, ['US']);
+  assert.deepEqual(costOf(ids, { beds: { ...beds, own: { rv_US: 40 } }, rv: true }).left.beds, []);
+  L.camps = camps;
+});
+
 test('the figures behind the cost estimate are complete, plausible and sourced', () => {
   const { fuel, tolls, tickets, areas, checked } = D.COSTS, places = Object.keys(DRIVING.countries);
   assert.match(checked, /^\d{4}-\d\d-\d\d$/);
@@ -1757,5 +1977,22 @@ test('each language has a page of its own for search engines, and they all point
   assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>([^<]+)</g)].map(m => m[1]), [`${SITE}/`, ...PAGES.map(p => `${SITE}/${p.path}`)]);
   assert.ok(read('robots.txt').includes(`Sitemap: ${SITE}/sitemap.xml`) && !read('robots.txt').includes('Disallow'));
   assert.deepEqual(Object.keys(TEXTS).sort(), Object.keys(text.LANG_COL).sort());
-  assert.deepEqual(open.filter(f => !/^share\//.test(f)).sort(), ['index.html', 'sitemap.xml', 'robots.txt', 'favicon.png', ...PAGES.map(p => `${p.path}.html`)].sort(), 'nothing else is published');
+  assert.deepEqual(open.filter(f => !/^share\//.test(f)).sort(), ['index.html', 'version.txt', 'sw.js', 'manifest.webmanifest', 'icon-512.png', 'icon-mask-512.png', 'sitemap.xml', 'robots.txt', 'favicon.png', ...PAGES.map(p => `${p.path}.html`)].sort(), 'nothing else is published');
+});
+
+test('the page carries its data in the order they are needed, and says which version it is', () => {
+  const page = read('index.html'), at = part => page.indexOf(`<script type="application/json" id="data-${part}">`), part = p => JSON.parse(page.slice(page.indexOf('>', at(p)) + 1, page.indexOf('</script>', at(p))));
+  const [places, routes, cards] = ['places', 'routes', 'cards'].map(part);
+  assert.ok(at('places') > 0 && at('places') < page.indexOf('function startApp()') && page.indexOf('function startApp()') < at('routes') && at('routes') < at('cards'));
+  assert.deepEqual(Object.keys(places.POIS), Object.keys(cards.POIS));
+  assert.ok(Object.keys(D.POIS).every(id => id in places.POIS));
+  assert.ok(routes.ROAD_LINES.roads.length > 900 && !places.ROAD_LINES, 'no figures without the roads');
+  for (const id of ['la', 'zion']) assert.ok(places.POIS[id].name && !places.POIS[id].summary && cards.POIS[id].summary && cards.POIS[id].truth.fact, id);
+  // Whatever comes last leaves an empty place for the app to begin with, or it would stop at the start.
+  for (const key of [...Object.keys(routes), ...Object.keys(cards)]) assert.ok(key in places || ['ROAD_LINES', 'ROAD_COUNTRIES', 'PORT_ROADS', 'SIGHT_COUNTS', 'WINTER', 'LODGING'].includes(key), key);
+  assert.ok(Buffer.byteLength(page.slice(0, at('routes'))) < 2.2e6, 'what a first visit waits for stays small');
+  assert.equal(page.match(/<meta name="version" content="(\w+)">/)[1], read('version.txt').trim());
+  assert.ok(page.slice(0, 5000).includes('<meta name="version"') && page.trimEnd().endsWith('</html>'), 'as sw.js looks for it');
+  const { icons } = JSON.parse(read('manifest.webmanifest'));
+  for (const { src } of icons) assert.ok(existsSync(new URL(`..${src}`, import.meta.url)), src);
 });

@@ -1278,7 +1278,7 @@
    "type": "park",
    "lat": 50.15054,
    "lon": 7.71489,
-   "summary": "科布倫茨到賓根之間的城堡峽谷，世界遺產。沿左岸B9開，看羅蕾萊岩、萊茵岩城堡與馬克斯堡。",
+   "summary": "科布倫茨到賓根之間的城堡峽谷，世界遺產。沿左岸B9開，看羅蕾萊岩與萊茵岩城堡。馬克斯堡在右岸的布勞巴赫，從科布倫茨走B42到。",
    "hours": "馬克斯堡夏季10–17點、冬季11–16點；萊茵岩城堡3–10月每日，11–2月只開週五至日。",
    "cutoff": "右岸B42在羅蕾萊岩（St. Goarshausen–Kaub）因落石全線封閉，2027年春起另有約兩年工程，請走左岸B9，要過河搭汽車渡輪。",
    "reserve": "無需預約",
@@ -1313,6 +1313,10 @@
     {
      "title": "ingenieur.de: Felssturz an der Loreley",
      "url": "https://www.ingenieur.de/technik/fachbereiche/bau/felssturz-an-der-loreley-warum-selbst-ueberwachte-haenge-gefaehrlich-bleiben/"
+    },
+    {
+     "title": "Marksburg: directions",
+     "url": "https://www.marksburg.de/en/visitor-information/directions.html"
     }
    ]
   },
@@ -6039,7 +6043,7 @@
    "resUrl": "https://himejicastle-ticket.jp/",
    "truth": {
     "badge": "外地人門票2,500日圓",
-    "fact": "2026年3月起市民1,000日圓、外地人2,500日圓、18歲以下免費；大天守周邊到2027年7月下旬搭鷹架修理，部分參觀路線變窄。"
+    "fact": "2026年3月起市民1,000日圓、外地人2,500日圓、未滿18歲免費；大天守周邊到2027年7月下旬搭鷹架修理，部分參觀路線變窄。"
    },
    "i18n": {
     "ko": "히메지・고베",

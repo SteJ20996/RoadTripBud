@@ -2,10 +2,12 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 // Served from a made-up https address, as on the live site: scripts that run before a file:// page cannot see its saved state.
 const PAGE = 'https://page.test/', HTML = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const VERSION = readFileSync(new URL('../version.txt', import.meta.url), 'utf8');
 const FAKE = readFileSync(new URL('fake-google.js', import.meta.url), 'utf8');
 const D = JSON.parse(readFileSync(new URL('../data/sjrt01_full_geo_data.json', import.meta.url), 'utf8'));
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
@@ -30,7 +32,7 @@ const ADDED = BATCHES.flat().length, ADVISED = BATCHES.flat().filter(p => p.advi
 // Most tests begin with a trip. `state: null` is a first visit, which has none.
 const TRIP = { hello: true, lang: 'zh-TW', rangeSet: false, origin: 'la', selected: ['la', 'lv', 'vof', 'zion', 'bryce', 'hb', 'ac', 'mv', 'gc', 'sedona', 'phx', 'hoover'], states: ['CA', 'NV', 'UT', 'AZ'] };
 async function open(t, { state = {}, phone, locale = 'en-US', google, roads = CLOSED, weather = true, rates = true, tilesUpTo = 99, hash = '', ...more } = {}) {
-  const ctx = await browser.newContext({ locale, ...(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } }) });
+  const ctx = await browser.newContext({ locale, serviceWorkers: 'block', ...(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } }) });
   ctx.setDefaultTimeout(8000);
   const page = await ctx.newPage(), errors = [], urls = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -72,6 +74,37 @@ async function useGoogle(page) {
   await page.click('#keyForm button[type=submit]');
   await page.waitForFunction(() => document.getElementById('engineName').textContent === 'Google');
 }
+// The page from a server of its own, for what depends on how it arrives and on the worker that keeps it. `on.page` answers for the page.
+async function serve(t, page) {
+  const on = { page: page || (r => r.end(HTML)), version: r => r.end(VERSION), asked: [] }, file = p => readFileSync(new URL(`../${p}`, import.meta.url));
+  const srv = createServer((q, r) => {
+    const path = q.url.split('?')[0];
+    on.asked.push(path);
+    r.setHeader('content-type', path === '/' ? 'text/html; charset=utf-8' : path === '/sw.js' ? 'text/javascript' : 'text/plain');
+    r.setHeader('cache-control', 'public, max-age=0, must-revalidate'); // as Cloudflare sends it
+    if (path === '/') return on.page(r);
+    if (path === '/version.txt') return on.version(r);
+    if (path === '/sw.js') return r.end(file('sw.js'));
+    r.statusCode = 404;
+    r.end();
+  });
+  await new Promise(ok => srv.listen(0, ok));
+  on.url = `http://localhost:${srv.address().port}/`;
+  on.close = () => { srv.closeAllConnections(); srv.close(); };
+  t.after(on.close);
+  return on;
+}
+async function visitor(t, state, more = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...more }), errors = [];
+  ctx.setDefaultTimeout(8000);
+  await ctx.route(/^https:/, r => r.request().url().includes('arcgisonline') ? r.fulfill({ contentType: 'image/png', body: PNG }) : r.abort());
+  if (state) await ctx.addInitScript(x => { if (!localStorage.sjrt01_state) localStorage.sjrt01_state = JSON.stringify(x); }, { ...TRIP, ...state });
+  const page = await ctx.newPage();
+  page.on('pageerror', e => errors.push(e.message));
+  t.after(async () => { await ctx.close(); assert.deepEqual(errors, []); });
+  return page;
+}
+const kept = page => page.waitForSelector('#kept:not([hidden])');
 const opts = { concurrency: 4 };
 
 test('browser', opts, async s => {
@@ -122,7 +155,7 @@ test('browser', opts, async s => {
       for (const l of ['zh-TW', 'zh-CN', 'en', 'ko', 'ja', 'fr-FR', 'es-MX', 'pt-BR', 'ar']) {
         await p.selectOption('#langSelect', l);
         seen.add(await text(p, '#tab-prefs') + await text(p, '#overviewBtn'));
-        assert.equal(await p.evaluate(() => [...document.querySelectorAll('[data-t]')].filter(e => !e.textContent && e.dataset.t !== 'contentNote').length), 0);
+        assert.equal(await p.evaluate(() => [...document.querySelectorAll('[data-t]')].filter(e => !e.textContent && !['contentNote', 'englishNote'].includes(e.dataset.t)).length), 0);
       }
       assert.equal(seen.size, 9);
       assert.equal(await p.locator('#langSelect option').count(), 9);
@@ -850,7 +883,7 @@ test('browser', opts, async s => {
 
     s.test('park roads: the drive, closures for the travel day, and a warning on the way', async t => {
       const p = await open(t, { state: { origin: 'bozeman', selected: ['bozeman', 'yellowstone'], startDate: '2027-02-10' } });
-      assert.match(await p.locator('#dayList').textContent(), /West Entrance Road.*這天通常封閉/);
+      assert.match(await p.locator('#dayList').textContent(), /West Entrance Road \/ Grand Loop：通常 .*封閉。已改走別的路.*這段時間開車只能到猛瑪溫泉/);
       assert.match(await p.locator('#dayList').textContent(), /這天通常封閉：.*South Entrance Road/);
       await p.click('#dayList [data-open=yellowstone]');
       const roads = () => p.locator('#card [data-section=roads]').textContent();
@@ -873,18 +906,24 @@ test('browser', opts, async s => {
     s.test('East Asia: road numbers in the words of each language, the source of the roads, and mountain roads shut in winter', async t => {
       const state = { origin: 'kusatsu', selected: ['kusatsu', 'nagano'], startDate: '2027-01-20', states: ['EA-JP-K'] }, days = p => p.locator('#dayList').textContent();
       const p = await open(t, { state });
-      assert.match(await days(p), /國道 292 號志賀草津道路.*這天通常封閉，要繞路/);
+      assert.match(await days(p), /國道 292 號志賀草津道路.*通常 11月11日 至 4月21日 封閉。已改走別的路，多 \d+ 公里/);
       assert.match(await text(p, '#tripTools'), /部分路段的道路與行車時間取自.*OpenStreetMap/);
       await p.click('#tripTools [data-tool=export]');
       const out = await p.inputValue('#exportText');
       assert.match(out, /部分路段的道路與行車時間取自 © OpenStreetMap contributors https/);
-      assert.match(out, /↓ 國道 292 號，.*\n.*這天通常封閉，要繞路/);
+      assert.match(out, /↓ .*\n +! 國道 292 號志賀草津道路.*已改走別的路.* https:/);
       const en = await open(t, { state: { ...state, lang: 'en' } });
-      assert.match(await days(en), /Route 292, Shiga-Kusatsu Highway is usually closed that day/);
+      assert.match(await days(en), /Route 292, Shiga-Kusatsu Highway is usually closed Nov 11 to Apr 21\. This drive goes another way: \d+ (mi|km)/);
       assert.match(await days(en), /Route \d+/);
       assert.doesNotMatch(await days(en), /JP:/);
       const summer = await open(t, { state: { ...state, startDate: '2027-07-20' } });
-      assert.doesNotMatch(await days(summer), /這天通常封閉/);
+      assert.doesNotMatch(await days(summer), /這天通常封閉|通常 11月11日/);
+      // without a date it says when; with one the road is left out, or said to be the only one
+      const any = await open(t, { state: { ...state, startDate: '' } }), miles = async p => +(await text(p, '#dayList .leg span')).match(/\d+/)[0];
+      assert.match(await days(any), /國道 292 號志賀草津道路.*通常 11月11日 至 4月21日 封閉。選好出發日期/);
+      assert.ok(await miles(p) > await miles(summer) + 20 && await miles(any) === await miles(summer));
+      const leh = await open(t, { state: { origin: 'delhi', selected: ['delhi', 'leh'], startDate: '2027-01-15', states: ['SEA-IN'] } });
+      assert.match(await days(leh), /封閉，我們查不到其他開車的路/);
       const us = await open(t);
       assert.match(await text(us, '#tripTools'), /OpenStreetMap/, 'its driving times come from there too');
     }),
@@ -1143,7 +1182,7 @@ test('browser', opts, async s => {
       await p.waitForTimeout(1200);
       const pins = await p.$$eval('#leafletMap .spot', all => all.map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => r.left)), left = (await box(p, '#card')).left;
       assert.ok(pins.filter(x => x < left).length > pins.length / 2, 'most sights are beside the card, not under it');
-      // western figures, Chinese texts and telephone numbers in one piece, the way with an arrow to the left
+      // western figures, English texts and telephone numbers in one piece, the way with an arrow to the left
       await p.click('#card .x');
       await p.click('#tab-trip');
       assert.match(await text(p, '.figures'), /\d/);
@@ -1151,7 +1190,7 @@ test('browser', opts, async s => {
       await p.click('#tripTools [data-tool=export]');
       const out = await p.inputValue('#exportText');
       assert.match(out, /باريس ← شاموني/);
-      assert.ok(!out.includes('→') && /\u2068[^\u2069]*[\u4e00-\u9fff][^\u2069]*\u2069/.test(out) && /\u2066\+971 80024\u2069/.test(out));
+      assert.ok(!out.includes('→') && /\u2068[^\u2069]*[a-z]{4} [a-z]{2}[^\u2069]*\u2069/.test(out) && !/[\u4e00-\u9fff]/.test(out) && /\u2066\+971 80024\u2069/.test(out));
       for (const line of out.split('\n')) assert.equal((line.match(/[\u2066-\u2068]/g) || []).length, (line.match(/\u2069/g) || []).length, line);
       assert.doesNotMatch(out, /undefined|null|NaN|\{\w+\}/);
       // back in another language everything stands where it was
@@ -1615,7 +1654,7 @@ test('browser', opts, async s => {
       await p.locator('#dayList [data-open=kyoto]').first().click();
       await p.waitForFunction(() => /can’t be reached/.test(document.querySelector('#card .fx-row').textContent));
       assert.equal(await p.locator('#card .fx').count(), 0);
-      assert.match(await p.locator('#card .body').innerText(), /日圓/);
+      assert.match(await p.locator('#card .body').innerText(), /¥\d/);
     }),
     s.test('the trip as text: complete for a reader without a signal and for another AI', async t => {
       const p = await open(t, { state: { origin: 'phx', selected: ['phx', 'sedona', 'gc', 'mv', 'fourcorners'], states: [], startDate: '2099-01-06' } });
@@ -1656,8 +1695,54 @@ test('browser', opts, async s => {
       const s = await q.evaluate(() => JSON.parse(localStorage.sjrt01_state));
       assert.deepEqual([s.selected, s.tripDays, s.idealHours, s.startDate, s.lang], [['la', 'lv'], 0, 6.5, '', 'zh-TW']);
     }),
+    s.test('trip cost: nights by room, class of hotel, own price and season', async t => {
+      const p = await open(t, { state: { origin: 'slc', selected: ['slc', 'grandteton', 'yellowstone'], states: [], startDate: '2027-07-10' } });
+      const num = s => Number(s.replace(/[^\d.]/g, '')), out = p.locator('#costOut'), sum = async () => num(await p.locator('#costSum').innerText());
+      await p.click('#costs > summary');
+      const beds = async () => num(await out.locator('h3 b').first().innerText()), usual = await beds(), all = await sum(), nights = +(await out.locator('.costs small').first().innerText()).match(/^(\d+) 晚$/)[1];
+      assert.match(await out.locator('h3').first().innerText(), /住宿/);
+      assert.equal(nights, await p.locator('#dayList .day').count() - 1);
+      const line = p.locator('[data-room]').first(), room = num(await line.innerText());
+      assert.match(await line.innerText(), /^一間房約 US\$\d+$/);
+      const until = f => p.waitForFunction(([was]) => +document.querySelector('#costOut h3 b').textContent.replace(/[^\d.]/g, '') !== was, [f]);
+      await p.click('[data-level="2"]');
+      await until(usual);
+      const comfort = await beds();
+      assert.ok(comfort > usual * 1.2 && num(await line.innerText()) > room * 1.2, 'the line under each day changes with it');
+      assert.equal(await p.locator('[data-level="2"]').getAttribute('aria-pressed'), 'true');
+      // five people take three rooms, or as many as they say
+      await p.fill('[data-cost=people]', '5');
+      await p.keyboard.press('Tab');
+      await until(comfort);
+      assert.ok(Math.abs(await beds() - comfort * 3) <= 3 && await p.locator('[data-cost=rooms]').getAttribute('placeholder') === '3');
+      const three = await beds();
+      await p.fill('[data-cost=rooms]', '2');
+      await p.keyboard.press('Tab');
+      await until(three);
+      const two = await beds();
+      // their own price for a night counts for every night there; Tab goes on although the list is drawn anew
+      await p.fill('[data-price=bed][data-key=US]', '100');
+      await p.keyboard.press('Tab');
+      await until(two);
+      assert.equal(await beds(), 200 * nights);
+      assert.equal(num(await line.innerText()), 100);
+      await p.reload();
+      await p.waitForSelector('.day', { state: 'attached' });
+      assert.deepEqual([await p.locator('[data-price=bed][data-key=US]').inputValue(), await p.locator('[data-cost=rooms]').inputValue()], ['100', '2']);
+      await p.click('#costs > summary');
+      await p.uncheck('[data-cost=costBeds]');
+      await p.waitForFunction(() => /油錢/.test(document.querySelector('#costOut h3').textContent));
+      assert.ok(await sum() < all && await p.locator('#bedForm').isHidden());
+      assert.match(await out.innerText(), /沒有算進去[^]*住宿/);
+      // a motorhome pays for a pitch, and no class of hotel is asked for
+      const q = await open(t, { state: { origin: 'la', selected: ['la', 'sf'], states: [], travel: 'rv', lang: 'en' } });
+      await q.click('#costs > summary');
+      assert.match(await q.locator('#costOut h3').first().innerText(), /RV sites/);
+      assert.equal(await q.locator('[data-level], [data-cost=rooms]').count(), 0);
+      assert.equal(await q.locator('[data-price=bed]').getAttribute('data-key'), 'rv_US');
+    }),
     s.test('trip cost: fuel, tolls and tickets follow the traveller\'s own figures', async t => {
-      const p = await open(t, { state: { origin: 'lv', selected: ['lv', 'zion', 'bryce', 'gc', 'mv'], states: [] } });
+      const p = await open(t, { state: { origin: 'lv', selected: ['lv', 'zion', 'bryce', 'gc', 'mv'], states: [], costs: { noBeds: true } } });
       const sum = async () => Number((await p.locator('#costSum').innerText()).replace(/[^\d.]/g, ''));
       const first = await sum();
       assert.ok(first > 250, 'the total shows before the panel is opened');
@@ -1668,7 +1753,7 @@ test('browser', opts, async s => {
       const home = await sum();
       assert.ok(Math.abs(first - home - 170) <= 2);
       // a price from the pump, typed per gallon; Tab goes on to the next field although the list is drawn anew
-      await p.fill('[data-pump=US]', '10');
+      await p.fill('[data-price=pump][data-key=US]', '10');
       await p.keyboard.press('Tab');
       await p.waitForFunction(() => document.querySelector('#costOut .costs b').textContent.includes('US$33'));
       assert.ok(await sum() > home);
@@ -1678,16 +1763,16 @@ test('browser', opts, async s => {
       await p.click('[data-kind=diesel]');
       assert.equal(await p.locator('[data-kind=diesel]').getAttribute('aria-pressed'), 'true');
       await p.click('#tripTools [data-tool=export]');
-      assert.match(await p.inputValue('#exportText'), /== 旅費估算 ==\n合計：US\$[^]*柴油[^]*沒有算進去：\n {2}- 住宿/);
+      assert.match(await p.inputValue('#exportText'), /== 旅費估算 ==\n合計：US\$[^]*柴油[^]*沒有算進去：\n {2}- 住宿\n {2}- 餐飲/);
       await p.keyboard.press('Escape');
       // kept for the next visit, and never part of a shared link
       await p.reload();
       await p.waitForSelector('.day', { state: 'attached' });
       assert.equal(await p.locator('[data-cost=use]').inputValue(), '14.7');
-      assert.equal(await p.locator('[data-pump=US]').inputValue(), '10');
+      assert.equal(await p.locator('[data-price=pump][data-key=US]').inputValue(), '10');
 
       // several currencies stay apart until one is chosen
-      const q = await open(t, { state: { origin: 'munich', selected: ['munich', 'zurich', 'innsbruck'], states: [] } });
+      const q = await open(t, { state: { origin: 'munich', selected: ['munich', 'zurich', 'innsbruck'], states: [], costs: { noBeds: true } } });
       assert.match(await q.locator('#costSum').innerText(), /€[\d,.]+ \+ CHF|CHF [\d,.]+ \+ €/);
       await q.click('#costs > summary');
       const tolls = q.locator('#costOut .costs').nth(1);
@@ -1820,15 +1905,70 @@ test('browser', opts, async s => {
         assert.match(text, /渡輪/);
         assert.equal(/也能飛/.test(text), flies, `${origin} to ${to}`);
       }
-      // where nobody flies, the boat, with or without the car
-      for (const [origin, to, words] of [['aomori', 'hakodate', /渡輪[\s\S]*津輕海峽[\s\S]*先問租車公司/], ['xiamen', 'kinmen', /渡輪[\s\S]*小三通[\s\S]*只載人/]]) {
-        const q = await open(t, { state: { origin, selected: [origin, to], states: [] } }), leg = q.locator('#dayList .leg.sea').first();
-        assert.match(await leg.innerText(), words);
-        await leg.locator('[data-hop]').click();
-        assert.match(await q.locator('#card').innerText(), /車子\s*(可以開上船|不能上船)/);
-      }
       const road = await open(t, { state: { origin: 'kaohsiung', selected: ['kaohsiung', 'liuqiu'], states: [] } });
       assert.equal(await road.locator('#dayList .leg.sea').count(), 0, 'Donggang is on the main island');
+    }),
+    s.test('ferries: the drive to the quay, the ship, its card, the whole list and the text', async t => {
+      const p = await open(t, { state: { origin: 'valletta', end: 'athens', selected: ['valletta', 'athens'], states: [] } }), legs = p.locator('#dayList .leg.way');
+      const all = (await legs.allInnerTexts()).join('\n');
+      assert.match(all, /瓦勒他 → 波札洛[\s\S]*Virtu Ferries[\s\S]*2 人和一輛車單程約 €[\s\S]*開到布林迪西碼頭[\s\S]*布林迪西 → 伊古邁尼察[\s\S]*先問租車公司/);
+      assert.match(await text(p, '#lands'), /馬爾他[\s\S]*義大利[\s\S]*希臘/, 'the country between two ships has its rules too');
+      // the sea is dashed, the land is not
+      const dashes = await p.evaluate(() => [...document.querySelectorAll('#leafletMap .leaflet-overlay-pane path')].map(e => !!e.getAttribute('stroke-dasharray')));
+      assert.ok(dashes.includes(true) && dashes.includes(false));
+      const card = p.locator('#card');
+      await legs.first().locator('[data-hop]').click();
+      assert.match(await card.innerText(), /瓦勒他 → 波札洛[\s\S]*渡輪[\s\S]*105 分鐘[\s\S]*可以開上船[\s\S]*Virtu Ferries[\s\S]*大人 €[\s\S]*車 €[\s\S]*查證/);
+      assert.ok(await card.locator('a[href^="https://"]').count() >= 3 && await card.locator('a[href^="tel:"]').count() >= 1);
+      await card.locator('[data-card=back]').click();
+      await p.locator('#dayList .leg.way [data-hop]').last().click();
+      await card.locator('[data-card=back]').click();
+      await card.locator('[data-card=ferries]').click();
+      const rows = p.locator('#originBody [data-ferry]');
+      assert.ok(await rows.count() >= 60, 'Europe');
+      await p.selectOption('#tourLand', 'NO');
+      const norway = await rows.count();
+      assert.ok(norway >= 4 && norway < 12, String(norway));
+      await p.click('#originRegions [data-region=EA]');
+      assert.ok(await rows.count() >= 50, 'East Asia');
+      await p.fill('#originSearch', '津輕');
+      await p.waitForFunction(() => { const l = document.querySelectorAll('#originBody [data-ferry]').length; return l > 0 && l < 6; });
+      await rows.first().click();
+      assert.match(await card.innerText(), /青森|大間/);
+      await p.locator('[data-tool=export]').first().click();
+      assert.match(await p.inputValue('#exportText'), /渡輪 瓦勒他 → 波札洛，105 分鐘[\s\S]*Virtu Ferries[\s\S]*https:\/\/[\s\S]*開到布林迪西碼頭/);
+      // people only
+      const q = await open(t, { state: { origin: 'xiamen', selected: ['xiamen', 'kinmen'], states: [] } }), leg = q.locator('#dayList .leg.sea').first();
+      assert.match(await leg.innerText(), /渡輪[\s\S]*只載人/);
+      await leg.locator('[data-hop]').first().click();
+      assert.match(await text(q, '#card'), /車子\s*不能上船/);
+    }),
+    s.test('ferries: the fare in the costs can be typed over, and the car goes along where the traveller asks for it', async t => {
+      const p = await open(t, { state: { origin: 'london', end: 'paris', selected: ['london', 'paris'], states: [] } }), sea = p.locator('#dayList .leg.sea');
+      assert.match(await sea.innerText(), /搭機/);
+      await sea.locator('[data-keepcar]').click();
+      await p.waitForSelector('#dayList .leg.way');
+      assert.match(await sea.innerText(), /載車火車[\s\S]*下船後再開|載車火車[\s\S]*LeShuttle/);
+      assert.equal(await p.evaluate(() => JSON.parse(localStorage.sjrt01_state).keepCar), true);
+      await p.locator('#costs > summary').click();
+      const own = p.locator('#costs [data-price=ferry]');
+      assert.equal(await own.getAttribute('placeholder'), '59');
+      assert.match(await text(p, '#costOut'), /渡輪[\s\S]*£59[\s\S]*最低單程票價/);
+      await own.fill('120');
+      await own.press('Tab');
+      await p.waitForFunction(() => /£120/.test(document.getElementById('costOut').innerText));
+      await p.reload();
+      await p.waitForSelector('#dayList .leg.way');
+      assert.equal(await p.evaluate(() => JSON.parse(localStorage.sjrt01_state).costs.ferries['folkestone-coquelles']), 120);
+      // a company that carries no motorhomes, or a fare nobody could tell us, is not in the sum and says so
+      const q = await open(t, { state: { origin: 'ushuaia', end: 'patagonia_cl', selected: ['ushuaia', 'patagonia_cl'], states: [] } });
+      await q.locator('#costs > summary').click();
+      assert.match(await text(q, '#costOut'), /查不到價格[\s\S]*1 段渡輪或航班/);
+      // a motorhome is not sent on a ship whose rules we could not find without a word about it
+      for (const [travel, told] of [['rv', true], ['car', false]]) {
+        const r = await open(t, { state: { origin: 'dalian', end: 'yantai', selected: ['dalian', 'yantai'], states: [], travel } });
+        assert.equal(/沒有查到露營車的規定/.test(await r.locator('#dayList .leg.way').first().innerText()), told, travel);
+      }
     }),
     s.test('a car ferry on the road is named in the day list and in the text, and its fare is said to be missing', async t => {
       const p = await open(t, { state: { lang: 'zh-TW', origin: 'cliffsofmoher', end: 'kerry', selected: ['cliffsofmoher', 'kerry'], states: [] } });
@@ -1858,6 +1998,174 @@ test('browser', opts, async s => {
       assert.equal(await p.evaluate(() => localStorage.sjrt01_gmaps_key), undefined);
       assert.ok(await p.locator('#leafletMap .leaflet-zones-pane path').count() > 0);
       await useGoogle(p); // a second key can be tried
+    }),
+    s.test('the map and the plan can be used while the rest of the page is on its way', async t => {
+      const [roads, cards] = ['routes', 'cards'].map(x => HTML.indexOf(`<script type="application/json" id="data-${x}"`)), go = [];
+      const s = await serve(t, async r => {
+        r.write(HTML.slice(0, roads));
+        await new Promise(ok => go.push(ok));
+        r.write(HTML.slice(roads, cards));
+        await new Promise(ok => go.push(ok));
+        r.end(HTML.slice(cards));
+      });
+      const p = await visitor(t, { origin: '', selected: [], states: [] }, { serviceWorkers: 'block' });
+      await p.goto(s.url, { waitUntil: 'commit' });
+      await p.waitForSelector('#news:not([hidden])');
+      assert.equal(await text(p, '#news'), '其餘資料載入中…');
+      // A plan waits for the roads instead of giving figures without them.
+      await p.click('[data-tool="plan"]');
+      await p.click('[data-field="planOrigin"]');
+      await p.fill('#originSearch', '西雅圖');
+      await p.locator('#originBody [data-origin="seattle"]').first().click();
+      assert.match(await text(p, '#planSummary'), /資料載入中/);
+      assert.ok(await p.isDisabled('#planApply'));
+      go[0]();
+      await p.waitForSelector('#planApply:enabled');
+      assert.match(await text(p, '#planSummary'), /天.*站/);
+      await p.click('#planApply');
+      await p.waitForSelector('#dayList .day');
+      // A card says that its text is still to come, and fills in by itself.
+      await p.locator('#dayList [data-open]').first().click();
+      assert.match(await text(p, '#card'), /資料載入中/);
+      assert.ok(await p.locator('#news').isVisible());
+      go[1]();
+      await p.waitForSelector('#news', { state: 'hidden' });
+      assert.doesNotMatch(await text(p, '#card'), /資料載入中/);
+      assert.ok((await text(p, '#card')).length > 500);
+      assert.ok(await p.locator('#lands').count(), 'the driving rules of the trip have come too');
+    }),
+    s.test('the cards are in English for everyone who does not read Chinese, and say who translated them', async t => {
+      const han = /[\u3400-\u9fff]/, state = { origin: 'denver', selected: ['denver', 'yellowstone', 'zion'], states: [] };
+      const shown = async (p, id) => {
+        await p.evaluate(() => document.querySelector('#card .x')?.click());
+        await p.locator(`#dayList [data-open=${id}]`).first().click();
+        await p.evaluate(() => document.querySelectorAll('#card details').forEach(d => { d.open = true; }));
+        return text(p, '#card');
+      };
+      for (const [lang, own] of [['en', /AI translated these texts/], ['fr-FR', /sans relecture/], ['ar', /بالذكاء الاصطناعي/]]) {
+        const p = await open(t, { state: { ...state, lang } });
+        await p.click('#tab-trip');
+        const card = await shown(p, 'yellowstone');
+        assert.match(card, own);
+        assert.match(card, /Old Faithful/);
+        assert.match(card, /do not|Do not/); // the warnings about animals
+        // what visitors tag on Chinese sites stays as it is, and so do names of sources
+        const left = card.split('\n').filter(l => han.test(l) && !/^#|: .*(Checked|vérifié|\d{4})/i.test(l) && !l.startsWith('\u2068#'));
+        assert.deepEqual(left, [], lang);
+      }
+      const p = await open(t, { state: { ...state, lang: 'zh-TW' } });
+      await p.click('#tab-trip');
+      const card = await shown(p, 'yellowstone');
+      assert.ok(han.test(card) && !/translated/.test(card));
+      // from one language to the other and back, the card that is open changes with it
+      await p.selectOption('#langSelect', 'en');
+      assert.match(await text(p, '#card'), /AI translated these texts/);
+      await p.selectOption('#langSelect', 'zh-CN');
+      assert.doesNotMatch(await text(p, '#card'), /AI translated/);
+    }),
+    s.test('a reader of English waits for the English of the cards, not a reader of Chinese', async t => {
+      const at = HTML.indexOf('<script type="application/json" id="data-english"'), go = [];
+      const s = await serve(t, async r => { r.write(HTML.slice(0, at)); await new Promise(ok => go.push(ok)); r.end(HTML.slice(at)); });
+      for (const [lang, wait] of [['zh-TW', null], ['en', /still loading|Loading/]]) {
+        const p = await visitor(t, { lang, origin: 'denver', selected: ['denver', 'yellowstone'], states: [], travel: 'rv' }, { serviceWorkers: 'block' });
+        await p.goto(s.url, { waitUntil: 'commit' });
+        await p.click('#tab-trip');
+        await p.locator('#dayList [data-open=yellowstone]').first().click();
+        if (!wait) { await p.waitForFunction(() => document.getElementById('card').innerText.length > 1500); continue; }
+        await p.waitForTimeout(600);
+        assert.match(await text(p, '#card'), wait);
+        for (const at of ['#card', '#pane-trip', '.leaflet-marker-pane']) assert.doesNotMatch(await text(p, at), /[\u3400-\u9fff]/, at);
+        go.forEach(ok => ok());
+        await p.waitForFunction(() => /Old Faithful/.test(document.getElementById('card').innerText));
+        await p.waitForSelector('#lands');
+        await p.click('#card .x');
+        await p.click('#tripTools [data-tool=export]');
+        const out = await p.inputValue('#exportText');
+        assert.match(out, /AI translated these texts/);
+        assert.doesNotMatch(out, /[\u3400-\u9fff]|still in Chinese/);
+        await p.keyboard.press('Escape');
+        await p.waitForSelector('#news', { state: 'hidden' });
+      }
+    }),
+    s.test('a connection that breaks off leaves a usable trip, and says what may be missing', async t => {
+      const s = await serve(t, r => r.end(HTML.slice(0, HTML.indexOf('id="data-cards"') + 5e5)));
+      const p = await visitor(t, {}, { serviceWorkers: 'block' });
+      await p.goto(s.url);
+      assert.ok(await p.locator('#dayList .day').count() > 2);
+      assert.match(await text(p, '#news'), /封閉與安全資訊可能不齊/);
+      await p.locator('#dayList [data-open]').first().click();
+      assert.match(await text(p, '#card'), /可能不齊/);
+      s.page = r => r.end(HTML);
+      await Promise.all([p.waitForNavigation(), p.click('#news button')]);
+      await p.waitForSelector('#news', { state: 'hidden' });
+    }),
+    s.test('after one visit the site opens without a signal, and a new version shows at once', async t => {
+      const s = await serve(t), p = await visitor(t, {}), days = () => p.locator('#dayList .day').count(), title = () => p.title();
+      await p.goto(s.url);
+      await kept(p);
+      const before = await days();
+      // The next opening only asks which version is current.
+      s.asked.length = 0;
+      await p.reload();
+      await kept(p);
+      assert.deepEqual(s.asked.filter(x => x !== '/sw.js'), ['/version.txt']);
+      // A new version is there on the very next opening.
+      const next = HTML.replace(VERSION.trim(), 'abcdef123456').replace('</head>', '<meta name="fresh"></head>');
+      s.page = r => r.end(next);
+      s.version = r => r.end('abcdef123456\n');
+      await p.reload();
+      assert.equal(await p.locator('meta[name=fresh]').count(), 1);
+      await kept(p);
+      // No answer in time: the kept page opens, and the newer one the time after.
+      s.page = r => r.end(HTML);
+      s.version = r => setTimeout(() => r.end(VERSION), 2500);
+      const from = Date.now();
+      await p.reload({ waitUntil: 'domcontentloaded' });
+      assert.ok(Date.now() - from < 12e3);
+      assert.equal(await p.locator('meta[name=fresh]').count(), 1);
+      const stored = () => p.evaluate(async () => (await (await caches.open('page')).match(location.href)).headers.get('x-version'));
+      for (let i = 0; i < 60 && await stored() !== VERSION.trim(); i++) await p.waitForTimeout(100);
+      assert.equal(await stored(), VERSION.trim());
+      // Nobody answers at all.
+      s.close();
+      await p.context().setOffline(true);
+      await p.reload();
+      assert.equal(await p.locator('meta[name=fresh]').count(), 0);
+      assert.equal(await days(), before);
+      assert.match(await text(p, '#news'), /目前沒有網路/);
+      await p.locator('#dayList [data-open]').first().click();
+      assert.ok((await text(p, '#card')).length > 500);
+      assert.match(await text(p, '#lands'), /911/);
+      // A language page leads to the app as well.
+      await p.goto(`${s.url}en`);
+      assert.equal(p.url(), s.url);
+      assert.equal(await days(), before);
+    }),
+    s.test('the address without https leads on, with the trips saved there and without a key', async t => {
+      const p = await visitor(t, null, { serviceWorkers: 'block' }), old = 'http://roadtripbutler.com/', now = 'https://roadtripbutler.com/';
+      await p.context().route(/^https?:\/\/roadtripbutler\.com\/(plain)?$/, r => r.fulfill({ contentType: 'text/html; charset=utf-8', body: r.request().url().endsWith('plain') ? '<p>' : HTML }));
+      const trips = [{ origin: 'seattle', end: '', selected: ['seattle', 'rainier'], days: 2 }];
+      await p.goto(`${old}plain`);
+      await p.evaluate(x => { localStorage.sjrt01_state = JSON.stringify(x); localStorage.sjrt01_gmaps_key = 'secret'; }, { ...TRIP, trips });
+      await p.goto(old).catch(() => { /* sent on before it was done */ });
+      await p.waitForURL(now);
+      await p.waitForSelector('#dayList .day');
+      const saved = await p.evaluate(() => ({ state: JSON.parse(localStorage.sjrt01_state), key: localStorage.sjrt01_gmaps_key }));
+      assert.deepEqual([saved.state.origin, saved.state.selected.length, saved.state.trips[0]?.origin, saved.key], ['la', TRIP.selected.length, 'seattle', undefined]);
+      // Anyone can write such a link: it changes nothing for who has trips here, and brings nothing that could be read as markup.
+      const link = x => `${now}#moved=${encodeURIComponent(JSON.stringify(x))}`, state = () => p.evaluate(() => localStorage.sjrt01_state);
+      await p.goto(`${now}plain`);
+      await p.goto(link({ ...TRIP, origin: 'nyc' }));
+      await p.waitForSelector('#dayList .day');
+      assert.equal(JSON.parse(await state()).origin, 'la');
+      for (const bad of [{ ...TRIP, preset: '<img src=x onerror=alert(1)>' }, { ...TRIP, 'a"b': 1 }]) {
+        await p.goto(`${now}plain`);
+        await p.evaluate(() => localStorage.clear());
+        await p.goto(link(bad));
+        await p.waitForSelector('#dayList > *');
+        assert.equal(JSON.parse(await state()).origin, '');
+        assert.equal(p.url(), now);
+      }
     })
   ]);
 });

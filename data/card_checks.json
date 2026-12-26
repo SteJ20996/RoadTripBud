@@ -2050,9 +2050,10 @@
   "acadia": {
    "fix": {
     "lat": 44.409286,
-    "lon": -68.247501
+    "lon": -68.247501,
+    "fact": "Bar Harbor 吃剛撈上岸的熱騰騰龍蝦配 Jordan Pond 的 popover（空心鬆餅）＋海崖聽濤，是美東最頂級的國家公園體驗。"
    },
-   "why": "lat, lon: the hills by Somes Sound (1.1 miles from a public road) -> Hulls Cove Visitor Center, at the coordinates the park gives.",
+   "why": "lat, lon: the hills by Somes Sound (1.1 miles from a public road) -> Hulls Cove Visitor Center, at the coordinates the park gives. fact: scones -> popovers, as the restaurant says.",
    "sources": [
     {
      "title": "Cadillac vehicle reservations",
@@ -2065,18 +2066,27 @@
     {
      "title": "NPS: Acadia directions",
      "url": "https://www.nps.gov/acad/planyourvisit/directions.htm"
+    },
+    {
+     "title": "Jordan Pond House",
+     "url": "https://jordanpondhouse.com/"
     }
    ]
   },
   "anchorage": {
    "fix": {
-    "hours": "安克拉治博物館 5-9 月每日 10:00-18:00；10-4 月 週二-六 10:00-18:00、週日 12:00-18:00（週一休）；Tony Knowles 海岸單車道沿海灣而行"
+    "hours": "安克拉治博物館 5-9 月每日 10:00-18:00；10-4 月 週二-六 10:00-18:00、週日 12:00-18:00（週一休）；Tony Knowles 海岸單車道沿海灣而行",
+    "fact": "城市本身不大但作為阿拉斯加門戶極方便，往南開 Seward Highway 順遊 Exit Glacier 與基奈峽灣的冰川遊船超震撼。"
    },
-   "why": "hours: 'museum 10:00-18:00' -> winter schedule added (closed Monday, Sunday from noon, Oct-Apr) per the museum's hours page; '24h' for the coastal trail dropped because no source for it was found",
+   "why": "hours: 'museum 10:00-18:00' -> winter schedule added (closed Monday, Sunday from noon, Oct-Apr) per the museum's hours page; '24h' for the coastal trail dropped because no source for it was found fact: the boat tours from Seward go to the tidewater glaciers of Kenai Fjords, not to Exit Glacier.",
    "sources": [
     {
      "title": "Anchorage Museum: Hours & Tickets",
      "url": "https://www.anchoragemuseum.org/visit/hours-tickets"
+    },
+    {
+     "title": "NPS: Kenai Fjords boat tours",
+     "url": "https://www.nps.gov/kefj/planyourvisit/boattours.htm"
     }
    ]
   },
@@ -2576,9 +2586,10 @@
     "lon": -57.87504,
     "hours": "公園全年 24h；成人每日 CA$12.25（11/1–5/15 減為 CA$10）；峽灣遊船約 5 月中至 10 月中",
     "cutoff": "Western Brook Pond 遊船建議先訂票；停車場到碼頭要走 3 公里、約 45 分鐘，請預留時間",
-    "reserve": "建議提前預約（峽灣遊船）"
+    "reserve": "建議提前預約（峽灣遊船）",
+    "fact": "紅褐色裸露地函山脈與有600公尺高瀑布的冰蝕峽灣實景極度震撼，唯一門檻是路途遙遠且渡輪＋船票都要提早規劃。"
    },
-   "why": "lat, lon: the roadless Long Range (8.0 miles from a public road) -> the Visitor Centre at Rocky Harbour, open all year (position: data/parks.json). hours: reduced winter fee added; boat season \"end of May\" -> mid-May (checked_access; last 2026 sailing 10 Oct). cutoff: \"no refund if late\" unsupported -> removed. reserve: \"must\" -> recommended, as in checked_access.",
+   "why": "lat, lon: the roadless Long Range (8.0 miles from a public road) -> the Visitor Centre at Rocky Harbour, open all year (position: data/parks.json). hours: reduced winter fee added; boat season \"end of May\" -> mid-May (checked_access; last 2026 sailing 10 Oct). cutoff: \"no refund if late\" unsupported -> removed. reserve: \"must\" -> recommended, as in checked_access. fact: cliffs of 1,000 m had no source -> the 2,000 ft (600 m) waterfalls the park names.",
    "sources": [
     {
      "title": "Parks Canada: Gros Morne fees",
@@ -2591,6 +2602,10 @@
     {
      "title": "Parks Canada: Gros Morne hours",
      "url": "https://parks.canada.ca/pn-np/nl/grosmorne/visit/heures-hours"
+    },
+    {
+     "title": "Parks Canada: Gros Morne",
+     "url": "https://parks.canada.ca/pn-np/nl/grosmorne"
     }
    ]
   },

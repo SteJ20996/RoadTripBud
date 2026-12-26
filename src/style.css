@@ -78,6 +78,8 @@ a { color: var(--act); text-underline-offset: 3px; }
 .sign-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .brand { font-weight: 600; font-size: 14px; }
 .brand b { font-weight: 800; margin-inline-end: 4px; }
+/* The pin with a bow tie, from tools/logo.mjs. */
+:is(.brand b, .hello-sign h2, #intro h1)::before { content: ""; display: inline-block; width: .98em; height: 1.15em; margin-inline-end: .38em; vertical-align: -.2em; background: var(--logo) center / contain no-repeat; }
 .sign select, #helloLang { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E"); --in: 4px; --up: 6px; color: #fff; }
 .sign select option { color: #15181d; background: #fff; }
 .lang { flex: none; }
@@ -99,6 +101,7 @@ a { color: var(--act); text-underline-offset: 3px; }
 .tabs button { flex: 1; padding: 12px 6px; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; }
 .tabs [aria-selected=true] { color: var(--ink); border-color: var(--act); }
 .panes { flex: 1; min-height: 0; }
+#news { margin: 0; padding: 9px 16px; background: var(--sunk); color: var(--ink); font-size: 13px; }
 .panes > section { padding-block: 16px; padding-inline: 16px max(0px, calc(16px - var(--sb))); }
 .panes h2 { font-size: 14px; font-weight: 700; margin: 16px 0 8px; }
 
@@ -655,7 +658,7 @@ dl.ride .link { padding: 0; min-height: 0; text-align: start; }
 .segmented.kinds { flex-wrap: wrap; margin-top: 12px; }
 .segmented.kinds button { flex: 1 0 auto; padding-inline: 6px; white-space: nowrap; }
 #airBtn { margin-top: 12px; }
-#hopBtn { margin-top: 8px; }
+#hopBtn, #ferryBtn { margin-top: 8px; }
 .strip .leg .link { display: block; padding: 3px 0; text-align: start; font-size: inherit; line-height: 1.4; }
 .strip .leg small { display: block; font-size: 13px; line-height: 1.45; }
 .record summary { padding: 8px 0; font-size: 14px; }

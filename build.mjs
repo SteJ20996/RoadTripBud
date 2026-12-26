@@ -1,8 +1,14 @@
 // Assembles src/, data/ and vendor/ into one self-contained HTML file: node build.mjs
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { addStops, addAreas, addCampuses, addNames, addPorts, addRoads, addSights, markMedia, movePins } from './tools/add_stops.mjs';
 import { readTickets } from './tools/costs.mjs';
+import { ferriesFor } from './tools/ferries.mjs';
+import { lodgingFor } from './tools/lodging.mjs';
+import { cardTexts, readEnglish } from './tools/english.mjs';
+import { LOGO_CSS } from './tools/logo.mjs';
 import { headOf, introOf, makePages, SITE_NAME } from './tools/pages.mjs';
+import { addWinter } from './tools/winter.mjs';
 import { setSightZooms, setZooms } from './tools/zoom_from.mjs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const b64 = p => readFileSync(new URL(p, import.meta.url)).toString('base64');
@@ -64,11 +70,11 @@ movePins(data, checks); // and the corridors that end at a corrected pin
 // Park guides and campgrounds. Stations with neither simply show no park section.
 data.GUIDES = JSON.parse(read('data/parks.json')).parks;
 data.PARK_ROADS = JSON.parse(read('data/park_roads.json'));
-data.PARK_ROADS.winter = JSON.parse(read('data/winter_roads.json')).roads.map(({ name, from, to, line }) => ({ name, from, to, line }));
 data.ROAD_LINES = JSON.parse(read('data/road_lines.json'));
 data.ROAD_COUNTRIES = JSON.parse(read('data/road_countries.json'));
 if (data.ROAD_COUNTRIES.roads.split(',').length !== data.ROAD_LINES.roads.length) throw new Error('road_countries.json is out of step with road_lines.json: run tools/road_countries.mjs');
 addRoads(data, JSON.parse(read('data/east_roads.json')), JSON.parse(read('data/gap_roads.json')), JSON.parse(read('data/road_times.json')), JSON.parse(read('data/near_roads.json')));
+addWinter(data, JSON.parse(read('data/winter_roads.json')), JSON.parse(read('data/winter_ways.json')).ways);
 data.STAYS = JSON.parse(read('data/stays.json'));
 const { top, trips } = JSON.parse(read('data/tours.json'));
 data.TOURS = { top, trips };
@@ -77,11 +83,13 @@ data.TOURS = { top, trips };
   const { rides, places, operators } = JSON.parse(read('data/air_tours.json'));
   data.AIR = { rides, places, operators };
 }
-// Scheduled flights to and between islands, and the boats where nobody flies.
+// Scheduled flights to and between islands.
 {
-  const { airports, airlines, routes, boats, eu } = JSON.parse(read('data/island_flights.json'));
-  data.HOPS = { airports, airlines, routes, boats, eu };
+  const { airports, airlines, routes, eu } = JSON.parse(read('data/island_flights.json'));
+  data.HOPS = { airports, airlines, routes, eu };
 }
+// The ferries: ports, companies and lines.
+data.FERRIES = ferriesFor(JSON.parse(read('data/ferries.json')), data.POIS);
 // Every sight needs a time: from a page that says so (it has an address), or our estimate.
 for (const line of read('data/sight_times.txt').split('\n')) {
   if (!line || line[0] === '#') continue;
@@ -145,6 +153,9 @@ for (const [id, p] of Object.entries(data.POIS)) {
   const [code, wide] = own ? [own, ''] : regionOf[id], key = sos.regions[code] ? code : wide && sos.regions[`${code.slice(0, 2)}:${wide}`] ? `${code.slice(0, 2)}:${wide}` : '';
   if (key) data.SOS.at[id] = key;
 }
+// What a night costs around every stop: the line of the stop itself, of its region or of its country.
+const landOf = p => p.id === 'macau' ? 'MO' : !p.state.includes('-') ? 'US' : /^(CA|MX)-/.test(p.state) ? p.state.slice(0, 2) : p.state.split('-')[1].replace(/^UK$/, 'GB');
+data.LODGING = lodgingFor(read('data/lodging.txt'), Object.fromEntries(Object.entries(regionOf).map(([id, [code]]) => [id, code])), Object.fromEntries(Object.values(data.POIS).map(p => [p.id, landOf(p)])));
 for (const id of Object.keys(sos.cities)) if (!data.POIS[id]) throw new Error(`emergency.json: unknown city ${id}`);
 for (const [code, c] of Object.entries(sos.countries)) {
   if (!data.DRIVING.countries[code]) throw new Error(`emergency.json: ${code} has no driving rules`);
@@ -173,14 +184,52 @@ const leafletCss = read('vendor/leaflet/leaflet.css').replace(/background-image:
 
 const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
 const script = code => `<script>\n${code.replace(/<\/script/gi, '<\\/script')}\n</script>`;
-const app = `(() => {\n'use strict';\nconst DATA = ${json(data)};\nconst EXTRA_NAMES = ${json(names)};\nconst STATES = ${json(states)};\nconst T2S = ${read('data/t2s_chars.json').trim()};\n${read('src/core.js')}\n${read('src/i18n.js')}\n${read('src/app.js')}\n})();`;
+// The data in the order they are needed, see src/load.js. What comes last leaves empty lists behind, for the app to begin with.
+const CARD_ONLY = ['sources', 'truth', 'cutoff', 'summary', 'why', 'reserve', 'resUrl', 'hours', 'tour', 'url'];
+const EMPTY = { CITY_ATTRACTIONS: {}, GUIDES: {}, PARK_ROADS: { parks: {} }, AIR: { rides: {}, places: {}, operators: {} }, US_CAMPS: { parks: {} }, DRIVING: { countries: {} }, TRANSIT: { cities: {} },
+  CLIMATE: {}, UNI_LISTS: {}, SOS: { countries: {}, regions: {}, cities: {}, consular: [], at: {} }, CHECKS: { stops: {} }, NOTICES: {} };
+const ROUTING = { ROAD_LINES: null, ROAD_COUNTRIES: null, PORT_ROADS: null, WINTER: null, LODGING: null, VISIT_HOURS: {}, STAYS: { stops: {}, sights: {} }, HOPS: { airports: {}, airlines: {}, routes: {}, eu: {} }, FERRIES: { ports: {}, firms: {}, lines: [] },
+  PASSES: { atb: {}, passes: {}, stops: {} }, COSTS: { fuel: {}, tolls: {}, tickets: {}, areas: {}, crossings: [] }, CRUISE: { lines: {}, ports: {} } };
+const parts = { places: {}, routes: { SIGHT_COUNTS: Object.fromEntries(Object.entries(data.CITY_ATTRACTIONS).map(([id, list]) => [id, list.length])) }, cards: {} };
+for (const [key, value] of Object.entries(data)) {
+  if (key === 'POIS') {
+    const pick = keep => Object.fromEntries(Object.entries(value).map(([id, p]) => [id, Object.fromEntries(Object.entries(p).filter(([k]) => CARD_ONLY.includes(k) !== keep))]));
+    parts.places.POIS = pick(true);
+    parts.cards.POIS = pick(false);
+  } else if (key === 'STAYS') {
+    const { sights, ...rest } = value;
+    parts.places.STAYS = ROUTING.STAYS;
+    parts.routes.STAYS = rest;
+    parts.cards.STAYS = { sights };
+  } else if (key in EMPTY) {
+    parts.places[key] = EMPTY[key];
+    parts.cards[key] = value;
+  } else if (key in ROUTING) {
+    if (ROUTING[key]) parts.places[key] = ROUTING[key];
+    parts.routes[key] = value;
+  } else parts.places[key] = value;
+}
+// The English of what the cards say, for everyone who does not read Chinese. A text without one stops the build.
+const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LANG_COL, textKey }')();
+const english = readEnglish(read('data/english.txt')), texts = [...new Set(cardTexts(data).flatMap(([, rows]) => rows.map(([, zh]) => zh)))], bare = texts.filter(zh => !english.get(zh));
+if (bare.length) throw new Error(`data/english.txt: ${bare.length} texts have no English, first: ${bare[0]}`);
+const ENGLISH = Object.fromEntries(texts.map(zh => [text.textKey(zh), english.get(zh)]));
+if (Object.keys(ENGLISH).length !== texts.length) throw new Error('two texts share a key: change textKey in src/i18n.js');
+parts.places.ENGLISH = {};
+parts.english = { ENGLISH };
+const store = part => `<script type="application/json" id="data-${part}">${json(parts[part])}</script>`;
+const later = part => `${store(part)}\n<script>dispatchEvent(new CustomEvent('data', { detail: '${part}' }))</script>`;
+const app = `(() => {\n'use strict';\nfunction startApp() {\nconst EXTRA_NAMES = ${json(names)};\nconst STATES = ${json(states)};\nconst T2S = ${read('data/t2s_chars.json').trim()};\n${read('src/core.js')}\n${read('src/i18n.js')}\n${read('src/app.js')}\n}\n${read('src/load.js')}\n})();`;
 
 const routes = Object.keys(trips).length;
-const html = read('src/index.html')
-  .replace('<!-- build:head -->', () => `${headOf({ lang: 'en', tag: 'en', title: 'RoadTrip Butler: Free Road Trip Planner and Map' }, routes)}\n${SITE_NAME}`)
+const page = read('src/index.html')
+  .replace('<!-- build:head -->', () => `${headOf({ lang: 'en', tag: 'en', title: 'RoadTrip Butler: Free Road Trip Planner and Map' }, routes)}\n<link rel="manifest" href="manifest.webmanifest">\n${SITE_NAME}`)
   .replace('<!-- build:intro -->', () => `${introOf(routes)}\n${script(read('src/intro.js'))}`)
-  .replace('<!-- build:styles -->', () => `<style>\n${leafletCss}\n${fonts}\n${read('src/style.css')}</style>`)
-  .replace('<!-- build:scripts -->', () => `${script(read('vendor/leaflet/leaflet.js').replace(/\/\/# sourceMappingURL.*/, ''))}\n${script(app)}`);
+  .replace('<!-- build:styles -->', () => `<style>\n${leafletCss}\n${fonts}\n:root { --logo: ${LOGO_CSS}; }\n${read('src/style.css')}</style>`)
+  .replace('<!-- build:scripts -->', () => `${script(read('vendor/leaflet/leaflet.js').replace(/\/\/# sourceMappingURL.*/, ''))}\n${store('places')}\n${script(app)}\n${later('routes')}\n${later('cards')}\n${later('english')}`);
+// Which version this is, for sw.js to see that there is a new one without fetching it.
+const version = createHash('sha256').update(page).digest('hex').slice(0, 12), html = page.replace('<meta charset="UTF-8">\n', m => `${m}<meta name="version" content="${version}">\n`);
+writeFileSync(new URL('version.txt', import.meta.url), `${version}\n`);
 writeFileSync(new URL('index.html', import.meta.url), html); // the site root is the app itself
 console.log(`index.html  ${(html.length / 1024).toFixed(0)} KB`);
 
@@ -192,7 +241,6 @@ for (const p of Object.values(data.POIS)) {
   p.zh = m ? m[1] : p.name;
   p.latinName = p.latin || (m ? m[2] : p.name);
 }
-const text = new Function(read('src/i18n.js') + ';return { STRINGS, PRESET_NAMES, LANG_COL }')();
 for (const [file, body] of Object.entries(makePages({ core, POIS: data.POIS, names, text, t2s: JSON.parse(read('data/t2s_chars.json')) }))) {
   writeFileSync(new URL(file, import.meta.url), body);
   console.log(`${file}  ${(Buffer.byteLength(body) / 1024).toFixed(0)} KB`);

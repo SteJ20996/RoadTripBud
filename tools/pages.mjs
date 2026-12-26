@@ -1,6 +1,7 @@
 // One small page per language, for search engines and for whoever comes from them: what the site is, and the suggested
 // routes, each a link that opens it on the map. The app itself is one address in nine languages, and more bytes than
 // Googlebot reads of a page, so a search can find neither its words nor its other languages.
+import { LOGO_CSS } from './logo.mjs';
 export const SITE = 'https://roadtripbutler.com';
 // address, language tag for browsers and Google, language of the app, its own name
 export const PAGES = [
@@ -68,7 +69,7 @@ export function headOf(page, n) {
 <link rel="canonical" href="${url}">
 ${ALTERNATES}
 <link rel="icon" type="image/png" sizes="192x192" href="${SITE}/favicon.png">
-<link rel="apple-touch-icon" href="${SITE}/favicon.png">
+<link rel="apple-touch-icon" href="${SITE}/icon-mask-512.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RoadTrip Butler">
 <meta property="og:url" content="${url}">
@@ -94,6 +95,7 @@ a { color: var(--act); text-underline-offset: 3px; }
 .sign { margin: 20px 0 28px; padding: 5px; border-radius: 16px; background: #173f8a; color: #fff; }
 .sign > div { padding: 22px 24px 26px; border: 2px solid #fff; border-radius: 11px; }
 .sign b { font-size: 17px; }
+.sign b::before { content: ""; display: inline-block; width: .98em; height: 1.15em; margin-inline-end: .38em; vertical-align: -.2em; background: ${LOGO_CSS} center / contain no-repeat; }
 h1 { margin: 6px 0 10px; font-size: clamp(25px, 5vw, 36px); line-height: 1.25; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
 .sign p { margin: 0 0 18px; max-width: 62ch; color: #dbe5fa; }
 .go { display: inline-block; padding: 11px 24px; border-radius: 10px; background: #fff; color: #173f8a; font-weight: 700; text-decoration: none; }

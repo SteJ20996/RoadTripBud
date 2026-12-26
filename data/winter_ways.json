@@ -1,0 +1,1556 @@
+{
+ "checked": "2026-12-26",
+ "source": "Overture Maps 2026-12-16.0, © OpenStreetMap contributors (ODbL)",
+ "none": [
+  "agra|leh",
+  "amritsar|leh",
+  "delhi|leh",
+  "leh|manali",
+  "leh|rishikesh"
+ ],
+ "ways": [
+  {
+   "row": "alesund jotunheimen 181.9 268 - - cdce@yewBn@_zBaI{qAx@g\\kCmm@lEkc@kF}b@nAsB|CjJYw_BmRkUaMm`@_MoOqHsfAkCgCoQx@g@eYcF}ZnGe]sCsNrFad@hP{[|Ge_@rIsLtCHjBsFD{n@fRiIpA{Fa@}FeE_AcXiw@{B{@e@eTbCuJ~HkHzAwMfO_IhEhDhGoApGg^`PgQpEurAfCuJhQaJhKgNtIgBhRqTla@yt@dBaP|KwSdHquB|Oun@pLalA|_@olAbEecAk@_i@rNohA|Dgs@hD}FzFjDjCiCpVcw@|Vo^dIoA~N}XlFQnEkX`HiIhFwSvCJvDkIhE~K|HwSMxErCbEgAhm@kGh}@{EnJkClw@xF`TvGbv@tAjjB{D`eB`@x]rH~b@",
+   "lands": "NO",
+   "fast": "0",
+   "instead": [
+    "蓋倫格山路 Geiranger–Langvatnet (Fv63)"
+   ]
+  },
+  {
+   "row": "aspen badlands 646.8 665 - - mm|V|ge`AmHtXej@vTqN|UiMzIqDxXeS|[g@nReQdP}NnwAoNdMgMpCoKdSgL|C{DbHgPp@?h@c@@SXEX{EqID{Q_CgDtDeQyJ_LAqGa]ku@WcI{JqOmAeJvAsTiFa^f@{uAgJmUmFi[iLkQcCoOvJgUxF{HpIgCzCiGTwNpIqc@OmLbRsm@iVae@pA{P{Ag]dJmS~PqCbDgOhGjAhRmQtLuAnIyG`CcVeA_KsGTwDaDuE|AmNqGk^oa@eG_AiFmM}M}g@yEmFiDyp@iKiQ`Ew_@s@ir@qGiPkTmHsIkQcCmOz@y]lL}a@oAat@vMuNpEkd@dEkJyFcNdJq_A{LoJoPoV_SqE}Dql@mWwjAe^k_@wByLqQ{`@ax@qbAel@kh@{O}ZiCkOBsWuD_P{[qg@oCm_Aad@ojBa@{p@eF{OgBoYhCwcAuLk\\j@qbAyBq_BsCsPcrAckC}nAqiAmt@ga@kQmOa_AeiB{f@s~AkaAajFIa~@sFgZc]{x@{OmReM}W}NwbAsIqwA_H?sO_rA}ZyBw@wp@oNeFaJjGoTnByY|_@{U@iHoCuFhCiYD{BsD_N`@wG_H_XjKkH}BaTVmC}CqOl@kEsN}F}C_[pE}YBsMfLeIqG{IbGaHTsBdFuLtB{Jq@cL~NiXjHcN{@cWmTgNB{EwIi]rIsB~RsDf@uDaDmZcFcHqJ_SaEgl@xEc]eJ{q@dFsXu@aIdEog@bA{JgOe^{Bie@jF}HuDsd@lDec@x@yNkCuWtBmKcAePeOqHfGaIHkKo@aDeFiHMqFhGo_@g@kZzIsIaGk_@GoVpMul@vBI}a@{J_NoMc]Oew@i{ApBqPeK}ZoCq[dDq^?aNjJmL^gEGuKqIgHZcGaDySvLsEfMw]CkGqHyEe@mYrD{GqEoQLJliFhYrCvF}@jHvLtDdA_@hDnFeBNdE",
+   "lands": "US",
+   "fast": "M",
+   "instead": [
+    "獨立山口 Independence Pass (CO-82)"
+   ]
+  },
+  {
+   "row": "aspen denver 206.2 228 - - mm|V|ge`AmHtXej@vTqN|UiMzIqDxXeS|[g@nReQdP}NnwAoNdMgMpCoKdSgL|C{DbHgPp@?h@c@@SXEX{EqID{Q_CgDtDeQyJ_LAqGa]ku@WcI{JqOmAeJvAsTiFa^f@{uAgJmUmFi[iLkQcCoOvJgUxF{HpIgCzCiGTwNpIqc@OmLbRsm@iVae@pA{P{Ag]dJmS~PqCbDgOhGjAhRmQtLuAnIyG`CcVeA_KsGTwDaDuE|AmNqGk^oa@eG_AiFmM}M}g@yEmFiDyp@iKiQ`Ew_@s@ir@qGiPkTmHsIkQcCmOz@y]lL}a@oAat@vMuNpEkd@dEkJyFcNxJi}@__@gd@_SqEmBuItBufC|HqABmL",
+   "lands": "US",
+   "fast": "W",
+   "instead": [
+    "獨立山口 Independence Pass (CO-82)"
+   ]
+  },
+  {
+   "row": "aspen gardengods 262.5 281 - - mm|V|ge`AmHtXej@vTqN|UiMzIqDxXeS|[g@nReQdP}NnwAoNdMgMpCoKdSgL|C{DbHgPp@?h@c@@SXEX{EqID{Q_CgDtDeQyJ_LAqGa]ku@WcI{JqOmAeJvAsTiFa^f@{uAgJmUmFi[iLkQcCoOvJgUxF{HpIgCzCiGTwNpIqc@OmLbRsm@iVae@pA{P{Ag]dJmS~PqCbDgOhGjAhRmQtLuAnIyG`CcVeA_KsGTwDaDuE|AmNqGk^oa@eG_AiFmM}M}g@yEmFiDyp@iKiQ`Ew_@s@ir@qGiPkTmHsIkQcCmOz@y]lL}a@oAat@vMuNpEkd@hEaL}FmLxJi}@yQ{TCmdBvTaW~CeUdDuDd|@wa@~KwAnU_ArIlCtl@|AlT}JtHLrw@xTfJZzP{JrNKpFaJhIyDpk@tHr_@}DhaAoa@xEfFvR`A|EpEhQxDrCrMwDnE",
+   "lands": "US",
+   "fast": "Z",
+   "instead": [
+    "獨立山口 Independence Pass (CO-82)"
+   ]
+  },
+  {
+   "row": "aspen greatsanddunes 272.2 328 - - mm|V|ge`AmHtXej@vTqN|UiMzIqDxXeS|[g@nReQdP}NnwAoNdMgMpCoKdSgL|C{DbHgPp@s@nBaF{IDaR}BeDlDqQsJsKAuGc]iu@WgI{JsOLu_@iFa^bB_lAuSu{@gLgQaCgOlRi_@dLmFtLix@YyKbMmg@|HcNhHmC~EcLfLcC}@{AdH|@vAmDvIm@~NiLpKqBbJcQ|Cv@xR}JpUNlHyDnJ`NxObAfZgGxA{LlDaElF@zBbIjBwApJ|[~I_BbPsLpFnAbTmEjViP~`@_N~KwN~DlAdFgLvKiCt[sRnUcE|n@{`@vTqBpQyRtYbErSFx^aHvThClq@}ChUdFdPrJtJgDdIyOzH{Bh~AaiAzd@_ClIgGtzH}a@aAavD}h@mh@",
+   "lands": "US",
+   "fast": ":",
+   "instead": [
+    "獨立山口 Independence Pass (CO-82)"
+   ]
+  },
+  {
+   "row": "aspen rmnp 245.2 294 - - mm|V|ge`AmHtXej@vTqN|UiMzIqDxXeS|[g@nReQdP}NnwAoNdMgMpCoKdSgL|C{DbHgPp@?h@c@@SXEX{EqID{Q_CgDtDeQyJ_LAqGa]ku@WcI{JqOmAeJvAsTiFa^f@{uAgJmUmFi[iLkQcCoOvJgUxF{HpIgCzCiGTwNpIqc@OmLbRsm@iVae@pA{P{Ag]dJmS~PqCbDgOhGjAhRmQtLuAnIyG`CcVeA_KsGTwDaDuE|AmNqGk^oa@eG_AiFmM}M}g@yEmFiDyp@iKiQ`Ew_@s@ir@qGiPkTmHsIkQcCmOz@y]lL}a@_Auu@dMoMnEad@dEmJyF_NtI{_AwGuE{Fr@gRpVaJA}XcHuPfGeHk@uEbDwWBg]cE}HrBwNzMa`@c@wMzNco@s@gQiPkSeBwJ~UyIb@KpKpEbJ}[nWA~DkN|HkHhRcMlHsOp`@gBhP",
+   "lands": "US",
+   "fast": "N",
+   "instead": [
+    "獨立山口 Independence Pass (CO-82)"
+   ]
+  },
+  {
+   "row": "aspen windcave 553.7 552 - - mm|V|ge`AmHtXej@vTqN|UiMzIqDxXeS|[g@nReQdP}NnwAoNdMgMpCoKdSgL|C{DbHgPp@?h@c@@SXEX{EqID{Q_CgDtDeQyJ_LAqGa]ku@WcI{JqOmAeJvAsTiFa^f@{uAgJmUmFi[iLkQcCoOvJgUxF{HpIgCzCiGTwNpIqc@OmLbRsm@iVae@pA{P{Ag]dJmS~PqCbDgOhGjAhRmQtLuAnIyG`CcVeA_KsGTwDaDuE|AmNqGk^oa@eG_AiFmM}M}g@yEmFiDyp@iKiQ`Ew_@s@ir@qGiPkTmHiK{VwAoNdAgYzLye@mAyq@dMoMnEad@dEmJyF_NxJm}@__@{c@eS}E_Eml@aRks@_x@fCim@u@mIqCurEO_ZdGemAc@e`@dEesAUmh@kDurAiZwKgGeq@iP_NmA}TqJgRmSyT[eJqEgdAg@cv@rPo~@vEwXbK_Y|@wjBik@uHvCyLoCmNt@gI{TaIgBaGtAoc@bl@eLtG}Xlc@_MpDup@|He]ZoObLcUhG}b@bAsv@tZw|@k@{k@gFiFiC_OjBqSiCcOnEms@vfAqEhUmG|G@mLwHeb@iN{Mca@u}@iFul@fBaiBuJmp@AaXVkHfPyc@Bun@uCeU}FHkFoFsLsAiWiNoj@m@yVs[kaAjCgZiBe|Aal@eb@lCcn@qo@|a@sx@nJsg@Jaw@lJoWsAga@gPim@eLgMsKoB}LwI_GyHu@mU{T}Is@oNbC{i@bDiKByUmEkK^aKk@eGmCAf@_Ei_@kKyIIyHfFQtGiEjG_IcLyDa@",
+   "lands": "US",
+   "fast": "Q",
+   "instead": [
+    "獨立山口 Independence Pass (CO-82)"
+   ]
+  },
+  {
+   "row": "banff glacier 349.0 389 - - oqf^vfpeAwDdFkDyRsFqGnEaWzPgStC_NzUu`@fWu\\pQwMlJ_\\k@uS{GmWnCeHc@yKoKqZl@oTwEcPwGwCgUgw@gTwuBz]{kAbLmj@`AssEzF{Ed]fC|Lmh@rID~OwL~Qs@jSoIfDgl@f[eTjgAosAhWw@`JaHdI{QdXC|H_Dz|BaA~V{TrYqh@rS{JlPyZxm@{AvfDonAjrAqBzg@ap@{F_UdEw@DyI`QOf^mSpLExO_Fpg@QnJaF|O{QlK|Ets@qAnLyEleBtAnKuHvVKzf@th@vO`@hXpNdZlInV~VrQrB~Q_A~HqKlMlAlPcGxRxDlIzFjHgG~Nc@r@{LtDeEj@uRtBfCnFqGnEq@lDkLxNsFjTqU|K`CnMwCP`DdCZuBbFhBrAm@rCpHdBtG}Qr_@i`@`GRlNyGdNpXvJrLpHtCtY|h@pKfI`Fz]~Zld@tF`x@oGToHdF{BxNaInAyZzR{JbBkI|JgA|Ha^b_@aCfe@ch@|j@Wr\\wDnMjD`JsCfVkLPCuCwI{HwV{c@_XiP",
+   "lands": "CA234.6 US114.3",
+   "fast": "?",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "banff rainier 673.1 804 - - oqf^vfpeAqDhGpFxd@dJfVuApU_c@fq@aUhz@uEbl@xJhf@jX|_@nW|j@dKH~]wq@vVa\\tDeAbOaXn^{SjLpHjCnLnNpQzB~JjHM`IvIbS}RdT}AvIqG|Q_^~UkWnc@}Ll@~c@hO|LfG~s@pFlIpMiHfBqE`ZoNrDsF|h@{Mr\\wg@rk@}c@xJmAtEzB~E|H|AdMvG_F|XyCzr@wP`J_Nt@wOz^y[|r@_BrO~EtJ_CfDlA|]gPzAvCdIqEzPmBb`@xYrFsHvg@{SvdAey@~GdKlE|S|CvCbMh@~JvZpE|BjWhb@|RzShM~ZhH?zL_OrCnFpBMlEiE`EcOzIgAfNj@~B`CpXf@dLdFhBrG`Ff@rJbZpMxy@`LnJ|GsChF|@zStPvUv[rKtk@nPzA`JjWdHwJx\\}ExD~Cf@bCeJxJIfEjKdv@bN|ZzNzCdMwHtKmBrGjB|GyC`JChJyRfWiE`RpLzC}BrElEdB_BhMxOnFXlI`GtNV|JhNd_@fQlRvVbz@l`@pHzPhOnJh|@vBvKgF~QZfUrR|ErKl^hDrn@fYpUxB|QvRrCdJdm@v@dw@`u@vlAbBkE~g@oBr`AzA`WjZvpAaElrAhAhQbJvTT||@dB|K~_@ndAbQrS|Vfh@|u@|mAhj@ny@tT|TfQbf@rDz]nPtUjNf_@vUfiAd{@xyAThwBvG``@Tjf@~D~Sh@|rCu@h~A}HhgBI|uI~KvWjl@nv@dCvJ|b@_FfBhKpAnf@kDz]`CzTiBzL\\ve@gIzaAiGvUd@r|AfQ^lGiD|Vcj@vH}DtRm\\bReLvJzBxY|Q|Ka@nInXtH`HpJzVzObIlGjObFgFhAba@kCzHc`@~i@gFj@mJ`ImGtMgMhv@FxCpFz@lI`Pk@xNrDjW~DdIvCRBjKzMp`@eBx|@zDpLh@rRrEvBpD~Ir@zRi@tx@gFrTu@vShUb}@q[z\\aEb^sIlQtCjFtB_BjD`Avf@x{@_GxEgE{CnB`F{BvK{O~G{Qxn@sU`Rb@n\\eEzL]vp@wKL?mBrC}[`FyJcAuM`DmH~@wWkMcK}L}RQlCoBwN`GtEoD}GdAmFyE{E",
+   "lands": "CA222.9 US449.2",
+   "fast": "C",
+   "instead": [
+    "史蒂文斯峽谷路 Stevens Canyon Road",
+    "卡尤斯山口 SR-123 Cayuse Pass"
+   ]
+  },
+  {
+   "row": "banff rainier 692.7 816 - - oqf^vfpeAqDhGpFxd@dJfVuApU_c@fq@ak@b|Bek@~~@wTrVyAxHuGjHmG~AeHrPy@~ZmGpKbPpyAjTtr@rh@zd@lC~JfX|C~FvH|NsJ~KaC`CpEmB`UwSbl@kBxVwKlb@t@~M_Ppg@tCjVk@j^ge@l^_T~IsQvPwd@d`AZhLmFhVrBbC~EmEtAjC{Jpj@rGdi@yR`q@zDtJ~OnLfh@cF|LgMjC|AtTsJtHzFdJri@lF~AxQ_IzMpqAvD`PzJdMdHrb@pHrCjJ`StOvf@|BzT`JfCfWbXzOhDnUhyArN|d@}Cd[sE~M~H~SxRhvAdO`]rDvY_DzDcHU{NfX`Bvf@kGlW{IxPHjNxJbXpJfIrIbWz[~YtEzI]rStDlZ~Yj_@tDf`@tXjg@uBrYpEjXzVre@nUx@|@xSxGp[iB~LqIcGcHs@aP~DmJpHeT}KiJB}H~DcGnVcMrP`@no@uHb\\hQvn@~Rf_@~AfMfLbQlG~@pIxIlFnLjV|N~W`^jXpx@gDfaB}Ov_CzI~Zj@pW~C|H_Gh]KnRdGzQpGbAdKoGdOpBzO_OxFq@dM`Q`WfNzD`b@|IhO~LrD|MpNvj@xCjZjHxV{H~VfB~DxGhHnCdFxMvg@fi@jCnHfTyDxJrWbWpQrEf@rCl\\vZl\\rLgEdMfCbGcDdO}@~E|HtJFpDbFtWxMr`@ld@zo@~@`RcGrDfCpYlq@kCd]vAhNlK|JhYlMnSm@pC|YrV`HlKb]zJ|D~UvA\\dXpF}BlAlCgF~n@rCjIfAvaA~k@f`AdKdDfQj@`NzGvb@zaAlBdOE`z@fFz]O`_@pCv]tH|QzSxOfQf]dN`b@v@pTlWIlOdEr@lT~CB`CvEdQ`@DlNfIxPb}@h@H~KrL~SnEjRfi@tFnEeO|Bs_@lEkAnEsKbe@_Ppl@zBfTgIlKjC~[[vPoEnO~Ax\\{@hKmGdu@q{@b[kPj[iDjq@Y`TaE~JQbTvNfTy@vS~InNjQvWhJzK}QrGaDpGmOvNwF|UbB~KeEdStCpc@b@bT_HvQhLnXn@|H}BtL~GpAhFde@~@xKxM`k@PdJ`FfRdB|WaHvIEtCdSfJxAnB~FtjCJfGiIbHPtJbI|P~AzAcC_AwLfEkDv@sFlH`JTsKxB{@`YhPzGyKbMif@`Ecr@aCal@~Aew@jImVcAuM`DmH~@wWkMcK}L}RQlCoBwN`GtEoD}GdAmFyE{E",
+   "lands": "CA483.6 US208.2",
+   "fast": "G",
+   "instead": [
+    "史蒂文斯峽谷路 Stevens Canyon Road",
+    "卡尤斯山口 SR-123 Cayuse Pass"
+   ]
+  },
+  {
+   "row": "belgrade transfagarasan 305.1 365 - - cjjZqpnKGeS}JuAkEkN_SkvAegAcqAkn@qbBdKkf@uBwPvFieAwNcYyKqe@qLoCcAyLk~@_H}FlN{GzFyEaBu^xK_]gAaFdA}DzF_Gl@iGcCwJvDav@mDu[fIsJ`Je[hDyPlKmVhCoAqYpAa`@cZoMyKyA_HiT{IrAu@wg@wGoPoE`BkDwe@\\ae@pG{xAlNks@sJ{i@cMcqAg@uh@jD{x@kMou@cSk\\{Nkq@s@kUfDmLd@kk@mKwXoR{TaEgXmBuj@n@wl@pF{UbMwRgJci@x@uEnHyFh@cTlGyOpEqYhIqU|I{KvGag@y@eHmT}^mK{bAoPwc@kU__AgM}~@vEk]zNYvJkOt@mt@hLw`@hH{v@jLyR`ObIxHgAnQyj@dH}JaNm|@sLcRnAal@`PgWpQuEjJbCl[k]~@sLiPah@[oPkEmHyLqi@iA}kA|UmAnHhC|Y{DgEeGzEgAHdBn@b@e@kBbEkEvJm@",
+   "lands": "RS58.5 RO246.5",
+   "fast": "J",
+   "instead": [
+    "川斯發格拉山公路 Transfăgărășan (DN7C)"
+   ],
+   "at": {
+    "transfagarasan": "伯利亞瀑布纜車站 Bâlea Cascadă"
+   }
+  },
+  {
+   "row": "berchtesgaden grossglockner 137.1 163 - - wn`\\wu|FuUmEsHqIwHkRgGuFaCcOoAuAQDaB`AlA}FmB{F`BqCjSqIrL|Adg@yWr^Tzl@}^bFak@rEwMwC{RzDaX`SwGhGfCjl@j@tKsJdRoHzFlB`[eEzIqKlVgx@dXih@bEj@dEhGpIr@~LeBxO}MdWiA|TfJ`Vvn@nHjIbZzHxF|G_Bv~@kU|[_Hhd@qLdIuIlN{I`_@bBhy@xEjGjHjDnBs@xGhMdJpi@rDnGzBf`@aHlSyFkAqFuJkKoFyOzF_QtAsH~JaHHmRlHyDtK",
+   "lands": "DE7.2 AT130.0",
+   "fast": "M",
+   "instead": [
+    "大鐘山高山公路 Grossglockner High Alpine Road"
+   ],
+   "at": {
+    "grossglockner": "聖血鎮 Heiligenblut"
+   }
+  },
+  {
+   "row": "bergen geiranger 311.3 599 - - spzc@s~fBaDrD{AiD}C^mFhJ_JcMyInCmIwI}@yQkEiEsLpW]p\\kE`O{CdCyDuAaNul@KiT}A_BiNjGy@qUiFNiB_HlAq_@qGyAuKgSuJlH_Ukb@k@mb@uJ}Vo_@fGaImAuYpHgFxSmR}FgCpFhAjIgBtO}HnHyJ_FwJ|SwRvFeZXqG}DcMvE_DyOEnBg^u@|@qF}CcQcTmf@aEyB`EoGwBcKf@ePeJgZu@uWyX}d@}Nc@sMcEiG`C_JyB_HdVsTbXcGwDaFmLcHoBuDsJeL{DmG~@qD{CkAlCkDeBiApAn@_E_ELWgDrD_d@~FmB`A_]_FmKfBgHiL{RgI}Y{GcG}AeWoLe_@oImk@vAil@oQad@kCgq@{DyT_Xy_@}[nHqO{@eMoHcOhQeCeAeBv[iJaXiCc@oCpDcC_CqD~Ce@gWkAtH_@{FmCtEg[uz@iHrScCmh@hEebA`FoUxIiGeAuBiLoAyC{Dc@sOaCbHrBvYuDbQq@|^sHjCqBcFTrHpGrNsBti@wAwCgEhJwWnrAsDmA}Cy_@cEY{JvJgXtr@uLtK_C|a@cCvLoEvCuCtR{A`g@aExEgGuIKiGYkAJnASpA@aBsGQwEwHuDhKyGtD_LrRRhSiKz[wFt~@{LxEgGbU}H}F_VqdAeEgGcO}{@iJsR{@cXyGmb@iYnAeExG{AaYgEkC{PdE}HaqAx@g\\kCmm@lEkc@kF}b@nAsB|CjJMgqAdAwAxGpF^eYbDwCVsL|@hBdF_I|CeO`F_E`R}ChB_u@tGgYhFAnI}FzFjUvG|DfIy|@rFcVdc@x]hEeApHtC`EcMfH_EvCtB|T}JhCrANpE^mI~ArBfJeQ",
+   "lands": "NO",
+   "fast": "1",
+   "instead": [
+    "蓋倫格山路 Geiranger–Langvatnet (Fv63)"
+   ],
+   "boat": "Lavik – Oppedal, Festøya – Solavågen, Eidsdal – Linge"
+  },
+  {
+   "row": "bergen jotunheimen 257.0 436 - - spzc@s~fBaDrD{AiD}C^mFhJ_JcMyInCmIwI}@yQkEiEsLpW]p\\kE`O{CdCyDuAaNul@KiT}A_BiNjGy@qUiFNiB_HlAq_@qGyAuKgSuJlH_Ukb@k@mb@uJ}Vo_@fGaImAuYpHgFxSmR}FgCpFhAjIgBtO}HnHyJ_FoIzR_TxGeZXqG}DcMvE_DyOEnBg^u@|@qF}CcQcTmf@aEyB`EoGwBcKf@ePeJgZu@uWyX}d@}Nc@sMcEiG`C_JyB_HdVsTbXcGwDaFmLcHoBuDsJeL{DmG~@qD{CkAlCkDeBiApAn@_E_ELzCgi@~FmB`A_]_FmKfBgHiL{RgI}Y{GcG}AeWoLe_@oImk@vAil@oQad@{Cut@eIaYeScX}[nHqO{@eMoHcOhQeCeAeBv[iJaXiCc@oCpDcC_CqD~Ce@gWkAtH_@{FmCtEg[uz@iHrScCmh@hEebA`FoUvIwGmNwDyC{Dq@wOsBfHlBh\\oDpNq@|^sHjCsJaa@}Ja`At@}g@iCeUnAeUpMeX`Jie@eNwR{Bin@wEqLPmK}NisA}N}w@?{NhEcNaHgy@oHgFqDf@KeZlFaSuFwx@tBqh@|HoJ`TiIbEuSfCat@~AuGzDBhBqEvPe|BfFkPhDgdBxUorA",
+   "lands": "NO",
+   "fast": "1",
+   "instead": [
+    "松恩山路 Sognefjellet (Fv55)"
+   ],
+   "boat": "Lavik – Oppedal"
+  },
+  {
+   "row": "bergen trondheim 478.0 714 - - spzc@s~fBaDrD{AiD}C^mFhJsGaLeLlBmIwIF}HlI{RdBkc@pVwL{EgjArAe]cKwAeGaXjA_ZaFcNcI@aCpEwLzDiTl@eKuVyIgIkDmX_NqHqLe{@q@aVoDsEe@cUdC}UeC{IOoXLkW`EcPzAc[iAeMvLkjAiPam@wK[}[g]uG}B_K`@uEuEiCbEeCm@uEpD_HmMUuTbEsGLyNcSw`AcFWeBxDyEyCuJmiAmKs[kFa|B_DsEjK{XjFkFnC`E~@sHkD}KcSyPK{[}x@{~BuS}[mVcRrEi[tBgm@oFeZxEw~@sE_]iLiUnEyi@qB{^eMcN_EiYoBc@qFrJ}B[cDbEwIaHeDD}Ga_@Ggi@mNku@oAsnApCkMtFmGtGbEjCyBvFi|@hQmm@}@aVkKq\\}AgU~CuSqC}YxH{[hAk_@sAwLtDii@lC{FbPqHpUii@jNiJfEeQ`YgZUaSpCaPyAsWwBqAXiKna@__BzQy\\fB{OnPwb@jAks@lB{AwCeFDq]hBmHxGiEhJm`@m@cZmGsa@vBea@kCy_@~Gw{@a`@lKgMkRsJ_[aE}@}FfEcE}@uDnDoCWmLtQaCiB?}VqQ{c@nAoOaE_a@uEuRuEwBWkSbG_q@kA}JgXtAgQkH_P|RyCi@iFvCkJqEuG`AkMeQsDg@aF|DaE?mPz^wB~f@cWrSwZ~@yIxKqCrP_GfFqJr@iElK{FrA}DnIcLsCmXlOwHfLkRzl@eSbJ_BaIgKsEwBkIcMr@OwJsGyFsG~DiHcO}AuMmHq@oQmMwFk@{IqMg@uFcEv@gAuBgQlK{LoPoGdAuD~MqOpV{BpZmQfn@}OlWeVeIiHdIiNa@}JpJqHu@eKzWiDs@sO{]{IbH_IziAcM`a@sKhQQxQtDhTwHhb@c@nb@yIjImBp]gGzKoJ_I{FsUqDiAoAqG{G~AkNwOuMn@qJwJeKaAmUfBcT|d@_NNqKmHeGDgDeJ}b@iYmh@qaBqJ}o@wMiYoUwV}SwJwBqEiL|ByO_\\gECuExOuXsJ@i_@aUwU}L_V_BmQyToNkOmYkEdE_KwDyJ{^wEcA}GnFiCrLeQtT}VmLmHsUyKcO_NlH}JcBgJtTaWgHwDhGiDLmPcPuC}[iJ_MkNsEmFzAaP{MeNjCkCgD",
+   "lands": "NO",
+   "fast": "2",
+   "instead": [
+    "松恩山路 Sognefjellet (Fv55)"
+   ]
+  },
+  {
+   "row": "bigsur seq 272.3 340 - - _lcU`ajiAkQdi@kI~HuEr@aCiDsMrIaXJiGbFiI]kc@jNgRScOyP{SlAyKuZc_@o_@_ZsCcSkIiRqOoH{LyKql@iFwCoJkRyUJyCuGLiUlLgZY{q@uWoOwL_CyEmReV_F}Ud@mIeIoDkP}JsJuGwWj@uKyWmk@y@mQyI{QrJ}KdQgj@r@eqFzByc@yBiXmGaK{Hc\\KemDt}@klAbrAgvAlf@sw@`[cVvBeGdtBa`Cj[ma@~JcT~iA}p@dJyBvJyKp@ajEkQeVw[}OwA_NrD@m@cJlFwMwI`AuDiOkXaSyAuKyKkTaE}@uFcNcHaE{AqRoH~Bf@mCmDjDnBx@uDk@bA|BsIp@qBcI",
+   "lands": "US",
+   "fast": "B",
+   "instead": [
+    "將軍公路北段 Generals Highway"
+   ]
+  },
+  {
+   "row": "bled grossglockner 105.3 125 - - esh[utrGzAmUaBuD{XxVaZvpAgZ}OwTiGwFxCwD~HoK|@gJtM[tOiMb\\uLvHiG|JxDff@u@`PaDjW_J`S{Hr_@kd@jq@eThTwFlNmIhAwJbVeBb}@kU|[_Hhd@qLdIuIlN{I`_@bBhy@xEjGjHjDnBs@|CrD`Nfr@rDnGnCbUwDpZ}B~BwDc@sH}KkKoFyOzF_QtAsH~JaHHmRlHyDtK",
+   "lands": "SI12.9 AT92.3",
+   "fast": "K",
+   "instead": [
+    "大鐘山高山公路 Grossglockner High Alpine Road"
+   ],
+   "at": {
+    "grossglockner": "聖血鎮 Heiligenblut"
+   }
+  },
+  {
+   "row": "boise craterlake 418.8 480 - - qprYrb}eAmBn\\rCzFlAv~AyDhxAgW~c@aLjHyIfQwz@zTsSfQs^`JsLfP{M`Hij@h`A{I`I{SnIAba@jU`@Fnr@lCzNCttAb[`e@y@jc@~^`w@bAtZfFjOgDlEpOfg@xh@ts@j@rTx@bDxC`@aApF|ErFvAbLs@nFqF}@AnSgK|[n@zJ}ChHVbTvE`GwArHlFxEcFtFDdIjDpBl@vFdKnE}@xHlM`RuOvZrDhQiG|Q`EdQsKzT`A`VoCvQhI|i@lLrPFpn@r^zUbUjl@~EnB|CpMlSvWHn`FpInPlEf@bC|HbJzFbS[`JdXKbc@_Flg@p@pN}Fzc@gDnnBbe@pRfv@xgAhUzLfQnSrs@poBxHvEzHiFhKlCdBfMfRhUeQh]g]|`Adb@vnAmWno@aLrLC`wErZBXjUxDz@dFdXlLbZrN|LfA`QbChC_Ib[v@dbBiC~D}Aza@lG|Ma@lVbIzWtAffBpInLdL|DxA~`@`UtHxNlOdCnZ|OzEzRaAzLbBhF|E|HjTeFfNlS|oBdnAlCvk@vKzDvI|h@pAQjH_FxFfBhKmSxD_RjP_SxCwBrMgSrGO~KiEtIuc@pQeGbWqGbEqC~IeLvEcCzGkCRv@sN}^}G",
+   "lands": "US",
+   "fast": "6",
+   "instead": [
+    "北入口路 North Entrance Road",
+    "西環湖路 West Rim Drive"
+   ]
+  },
+  {
+   "row": "boise glacier 513.6 653 - - qprYrb}eAaApGkLo@uNbW_KKiIfXmU?{DiHwL_IaEaMw^ZuYo\\aJyDmAyFyHbFkW{LwEhDqM{C_IfBeN_HkM{ZyLa@oJyGiFl@oJ}NiCIsFvIoJrAuFyA_KpDwXsGiToAsJuNEqE}T~KeEOcFeOoH{CcAgMmh@eRsn@QgXd\\kMgK{N~@kRvJu~@tAcQ|Nkx@AsPzFg\\pBWrQaHBiJxVkOxByDhEbFt^sHb^sk@O_`@|OmM}A}IoKuGjGge@nIix@p]_PgH_PnGkGm@_K{D{C_I_Cf@{LiMiEnCaIiFiIy@wKjGyJcNkFdFeJl@sLeEmF`CmHwEuF}LeFhAgGdPuGiK_EdEeHUyGbJcDs@iHzDmKu@wDwFgGvE_XkGcViNmH}SeWcBsMs]iQaViAwj@iTa[xBmFsAoKtE{IuCgN}SxAoQuBeA`HeGlCiIkEcEzDwCwCcm@nBzDcQqIeHAcR~CwDpAqNeDeWvFoU~H{H}Qs`@dG_Z`@cm@aKqNeBxCcBm@eAiJ_Hj@oEmP_J{@iIqKf@oNcCkE`CyNUaTkCuLu]eIm_@a[l@yFkC}JqGmDyDqSmCmF}BDp@{CuDyAIoGsJ_QsFgV{EkDt@qGgD_G^aJaJaMZ}EuCI`@eFoE{KbAyGmCgb@mFyGjG}RgHmJ~BaMaBcJcD\\qKs_@z@aE_DmKHwQaCeCl@oV_DcWiQgDeR{i@s_@iNsNbAaIyCoNwTaVqEcQe]aAyUcFaMg@iMfNqq@gC{]tKyr@ZqUeGuSGaUgGu@gKhMwJmAmI}MeF}T{h@CiEgBoRlt@cDhF_IFqFuCuJ`AkGqBgOcW{OsEsG{Pmc@MoLpWuGfH_NbDg[te@sE~A}B_BeLzI{EmGoHm\\eLeP}|BDyIzHqeA?{EeCcJbKMml@uNoCuJwIkQgGoTCePzDgIlH}GIoJsFqj@j@oPpF}Hm@qW|RiPl@mDtD_K{@sIvGyTfAmNbJgMoBkCpFiArV{Q@sApBknAmB{Q{WqBwn@}M|BmOkDuMeX_LD{EaKmCnC}I\\{b@ks@_XiP",
+   "lands": "US",
+   "fast": "1",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "boise lassen 566.9 582 - - qprYrb}eAmBn\\rCzFlAv~AuCvsAuCrJzBrxB~^VrB`H?|ZfNA`c@bH`Y}DjElB~N|[xJvDzYp_@lIzFhKhArNlLdU|[bb@eJd~@bT|c@kAxUcGmGjf@MhSlo@fjAnDfg@tMjc@r@dgA|N`~@~CdBdNtl@Z~KzP|_@pEvTn@zc@h_EfQfnAs\\tIgEjKqPdsD{q@nLv@pZwEfx@Vt}Adh@r{CpJdb@}Cfd@oc@hFyJ|IgAnEeFnkA{G~jBd`@dGsGdL~NxLfGfm@xoBn\\vWlyAdt@`VdjAjFjOjRfXf\\bPl~@bEtbAtNrv@nf@p`@d_@`InVjb@x`@di@npA|WbO~TxDbQxMj[beApYnh@|_@nbAhpAxhAfm@b~@g@fx@rO`j@Lvt@xLxIGza@pM~d@bRxZfAjLkIv[sEfq@oKlAm^lb@kKlr@cNz_@q_@n_@_TpB{k@qB}YjDs`@aQgQnCyp@zr@mK~CqZbYak@~yAoKjk@gFlJy~@~~@cTp_@qGtA{DdHeE_AmLpJiMl]uJtHgAjO_D~FzHls@lTd_@pGb^fDdFeAvElI|TxLtNfCf~@cB`d@~Gv\\wGhLv@j[n^nY|@nfAYnIaGtJeDtDwLaAcLh]}VjQrGzZsViJm^nD",
+   "lands": "US",
+   "fast": "A",
+   "instead": [
+    "拉森公園公路 Lassen Park Highway (CA-89)"
+   ],
+   "at": {
+    "lassen": "西南遊客中心 Kohm Yah-mah-nee Visitor Center"
+   }
+  },
+  {
+   "row": "boise northcascades 601.0 632 - - qprYrb}eAqBd_@vCnFjAn{AwC|tAkXfh@{K`HgHhPk|@|UuSfQ}^hJqh@vi@sPr_@_PbTk_@pPibAn{AoSdRoSzFaWnRoFRol@t_AyXtHiG`GuLnA{DaBeSbMoKbBsH|E_@`GsSbIeI~T_SxLie@zm@a{@ffDsNzQiCbBocB~D}i@jl@}VxRsnAj\\uHoCk[de@eIuG_h@vNmZxXmDp\\T~W_EpMjFr[eRhh@}NxSaxAfnAwDdAwPeEiFlHuDfTjJlr@KtTaBViC}EiDfToETeY~f@cEp`@hAlTcJ~b@t@xOeh@d~BsLfiAwTjOsUhb@{r@nJCfI{OxGoApf@uDhFvEpTrEhaBuzCE[||@_J|AnBjDwD`Gr@zKyCeBoBlCy@zWoHrOoThdA{S|Y]dk@oLlYkFbs@}IxScU`YkQly@kLfFec@f}@iIhEaClGaj@tBgP`LsHnO{FmNyPcJkJkV}F{CeKs\\oK`@eU}JsD{FyDz@wE}CgRpMaQlZmItEuTfg@sGxEuRtAeD`[se@fl@oZvcAuMtPeFdS_WjPyAhUwMnZgEz_@xFnp@oFrFoOr|@{Tb]}Hrl@}N|Ia[nm@u[zIyGxMyLdC_BzDrDbNtIrAbCnMk@vo@oOr\\wB`W{FpPMjOoKzK_EbSQhWaXja@tCdg@mN`[cBrh@xAfHqFvIcTzu@aCl[iP~Eqc@c@eSuC_LdE}UcBwNvFqGlOsG`D{K|QwWiJoNkQwS_JgTx@cTwNa`@rEaz@`A_P~AuGrDSqc@_EuDm@sHqMgIsFiX}V}g@zB}UcCc`@tB{OcDgXSkp@~DeUuA{l@`J{]qIoA{QiYqXoA_AeFaNNaEnGcGyA_K|BoWbUqDyByN|CkM}jA{ImJIcMw_@mNgGoRuLsGsJyVmXaa@K}MoGaDsF_V",
+   "lands": "US",
+   "fast": "W",
+   "instead": [
+    "北瀑布公路 SR-20 North Cascades Highway"
+   ]
+  },
+  {
+   "row": "boise rainier 460.6 521 - - qprYrb}eAqBd_@vCnFjAn{AwC|tAkXfh@{K`HgHhPk|@|UuSfQ}^hJqh@vi@sPr_@_PbTk_@pPibAn{AoSdRoSzFaWnRoFRol@t_AyXtHiG`GuLnA{DaBeSbMoKbBsH|E_@`GsSbIeI~T_SxLie@zm@a{@ffDsNzQiCbBocB~D}i@jl@}VxRsnAj\\uHoCk[de@qKiG_j@vPeWfXsBvs@_EpMjFr[eRhh@}NxSaxAfnAwDdAkNmE{EfCoGtYjJlr@KtTaBViC}EiDfToETeY~f@cEp`@hAlTcJ~b@t@xOeh@d~BsLfiAwTjOsUhb@{r@nJCfI{OxGoApf@uDhFvEpTrEhaBuzCE[||@_J|AnBjDwD`Gr@zKyCeBoBlCy@zWoHrOoThdA{S|Y]dk@oLlYkFbs@}IxScU`YkQly@kLfFec@f}@iIhEoAtFwd@v@cWvN_BtGjA`a@oDfK__@vg@wFt@aJ~HoGhM_Mb{@pFz@lI`Pk@xNrDjW~DdIvCRBjKzMp`@eBx|@zDpLh@rRrEvBpD~Ir@zRi@tx@gFrTu@vShUb}@q[z\\aEb^sIlQtCjFtB_BjD`A|f@hy@eGhHgE{CnB`F{BvK{O~G{Qxn@sU`Rb@n\\eEzL]vp@wKL?mBrC}[`FyJcAuM`DmH~@wWkMcK}L}RQlCoBwN`GtEoD}GdAmFyE{E",
+   "lands": "US",
+   "fast": "P",
+   "instead": [
+    "史蒂文斯峽谷路 Stevens Canyon Road",
+    "卡尤斯山口 SR-123 Cayuse Pass"
+   ]
+  },
+  {
+   "row": "boise rainier 573.0 594 - - qprYrb}eAqBd_@vCnFjAn{AwC|tAkXfh@{K`HgHhPk|@|UuSfQ}^hJqh@vi@sPr_@_PbTk_@pPibAn{AoSdRoSzFaWnRoFRol@t_AyXtHiG`GuLnA{DaBeSbMoKbBsH|E_@`GsSbIeI~T_SxLie@zm@a{@ffDsNzQiCbBocB~D}i@jl@}VxRsnAj\\uHoCk[de@qKiG_j@vPeWfXsBvs@_EpMjFr[eRhh@}NxSaxAfnAwDdAwPeEkGjKsChQjJlr@KtTaBViC}EiDfToETeY~f@cEp`@hAlTcJ~b@t@xOqj@`jC_z@fcJxJneC|LzjAhNza@bDh`@vHh[lQlWbQxrB|Ad|@_F|RqSb[_DlR?jUbRzc@jWh{AbSfd@j@fLmJtPrEnSwA~s@nFlRpPtQdD`VgHh[aGnBiGiBeHfAwDjD}Ftg@sIdL]vk@dEzIS~P}Ltg@kAp^`ObhBwDtjAbGdH|HpZnPd[bc@thBpDt_@nM|YzE`kAcCpm@pB~a@mDxbAuDtCyIwK}Dm@ck@nNqNrJwXxg@g|A~a@cIvLg[lPsSx^cVdTid@rMuP|@_X|PwYvBiPsFq_@mDw]fP{JbAwn@}GmGwEks@_Gm`@[dAgn@dFw_@O{qAjKkWsBoImIaFx@i`@gEkYlEmf@cLss@^wPaI{CgDoIgLmI{L}B_EgIqLaFyOaBsN~@wLnKcKoLuJqB`Ecr@aCal@~Aew@jImVcAuM`DmH~@wWkMcK}L}RQlCoBwN`GtEoD}GdAmFyE{E",
+   "lands": "US",
+   "fast": "[",
+   "instead": [
+    "史蒂文斯峽谷路 Stevens Canyon Road",
+    "卡尤斯山口 SR-123 Cayuse Pass"
+   ]
+  },
+  {
+   "row": "boise redwood 615.4 721 - - qprYrb}eAmBn\\rCzFlAv~AyDhxAgW~c@aLjHyIfQwz@zTsSfQs^`JsLfP{M`Hij@h`A{I`I{SnIAba@jU`@Fnr@lCzNCttAb[`e@y@jc@~^`w@bAtZfFjOgDlEpOfg@xh@ts@j@rTx@bDxC`@aApF|ErFvAbLs@nFqF}@AnSgK|[n@zJ}ChHVbTvE`GwArHlFxEcFtFDdIjDpBl@vFdKnE}@xHlM`RuOvZrDhQiG|Q`EdQsKzT`A`VoCvQhI|i@lLrPFpn@r^zUbUjl@~EnB|CpMlSvWHn`FpInPlEf@bC|HbJzFbS[`JdXKbc@_Flg@p@pN}Fzc@gDnnBbe@pRfv@xgAhUzLfQnSrs@poBxHvEzHiFhKlCdBfMfRhUeQh]g]|`Adb@vnAmWno@aLrLC`wErZBXjUxDz@dFdXlLbZrN|LfA`QbChC_Ib[v@dbBiC~D}Aza@lG|Ma@lVbIzWtAffBpInLdL|DxA~`@`UtHxNlOdCnZ|OzEzRaAzLbBhF|E|HjTeFfNlS|oBdnAlCvk@vKzDvI|h@pAQjH_FxFfBhKmSxDiUzQ?xPoC@AbKlClHRra@jF\\dIoEtNrIlKgCpb@bAbIyBjUP`LzPxOrB|Cv_@nLtAlEtHxAzPvDnFoGbo@vGla@{Drg@lAfYcGne@wOze@{Bj\\kQna@iAxJ~Ux^~CpXmAno@uC~@zCbi@zBXpGkGyNbpAjCtWtInNaBjHyKpKnFvUwBhVuDdJBf[|D~DbJveA|GpP|EtBbA|MhJrOOnMtNjXnP`P~_@lElRlP|i@`@nh@nUzf@h[zYiFzIdQnHqAdTpNhJV~Hrb@dI~CsCrD`FrGzOfr@oDtQzBnh@dIiAdHpKpI~C}@~JkAdBuCw@qBnFBrRxCxLbXh^fE_BtMa]zJsIxAbA~H}M|CpCf]b@rVcHlJmOvb@gYzDoAdPzLtV{QzFPbFgNbE|BtEoElXs@p@tKfFnJxBzAnFiAfZvRg@fQ",
+   "lands": "US",
+   "fast": "6",
+   "instead": [
+    "北入口路 North Entrance Road",
+    "西環湖路 West Rim Drive"
+   ]
+  },
+  {
+   "row": "boise waterton 846.1 765 - - qprYrb}eAbO{B~DkShKoPpYeOlj@qp@bJaR~jCcuC|FkMjGub@bJaUz]q^~v@um@f\\ud@fH}o@uJqn@hA}a@gGuh@tIqRnBic@rFa\\d@miAvdB{nCd[qhBdDaGhXmRdP{UnVo`AfWkq@D}iGpCsMDuxDeUccFiXezAen@shA_k@kq@mU}b@gKoEyO{i@sV_|AiA}_A}QiBkd@mPi^s@ef@eJmb@uAi|@us@auAwuAiq@yaAyRvAyOzFio@fDkS`OgnBpx@uq@pF}a@jJs^lCq`B`Bkk@eGiYcJyW}TkOfGuIo@q`Ad^iGT_TfQwPl\\ic@|xBy@lb@kIdSiM|Fea@|r@yc@vb@qeAri@qWzDyKzGka@vFwV_OsO_OyHuAcDkKgFKqHmMcj@}f@cIkQ_VwLkcAlc@gVhFqe@cAye@lEyx@m`@eRjGeVz@cE|EoLv@gNhMuQvHoRaFgj@_[gl@]sm@gNaEmGvA}e@zFkKJwMtFmRk@wJ_NuJ_Rm@aNiLi_Akd@sF{RsPmCwEbEeZ{C}D_RfBgNqCuBm@q\\v@qHnBl@lBaC@iPjLsSyDySa]kNcD}FsIcDgJsNmKaB}g@_\\{a@cLwLqNoPqFyRxGeQhYyM|GavAdAkGbI}IvAcQcTmLtBcR|SyGt^gM~RcE_DkOrFoUqZgGwCsJdBAwJiRoV{@wKiXoXgWoKgHa\\XgOqCcM{HYsAqOoOeEuHwMkMeGaNid@_PsCk`BcxBqUyxAmIqMyK{@}CxCgRtt@}Ib{@mVdUaYhLap@fn@}y@HcSbV_\\bFsr@r\\mWn^seB`lAmNqE}LjFmwAKq\\cPqM_N{[|@kTmDaW~bCw@fYml@zuBsBdEeEmFyy@@A|VoEnJyC~Wg]l^cVzb@kFfh@qAdo@aNxQeCr_@}j@dAwLlTm[F{@bxAxBfZgHpt@lFzKIp_@eh@|x@av@fl@gKjAAtj@nFte@fFpFxBpTlDzCpSzm@M`iAtD`X}E~MiA|\\|MdS`BrN|PvK`OzZ",
+   "lands": "US779.6 CA66.4",
+   "fast": "Z",
+   "instead": [
+    "酋長山公路 Chief Mountain Highway"
+   ]
+  },
+  {
+   "row": "boise yellowstone 418.3 402 - - qprYrb}eAbO{B~DkShKoPpYeOlj@qp@bJaR~jCcuC|FkMjGub@bJaUz]q^~v@um@n]{g@JsQrFcZuJqn@hA}a@gGuh@tIqRnBic@rFa\\d@miAvdB{nCd[qhBdDaGhXmRdP{UtXueAtT_h@hDmvMeUccF{GyWoCm\\mQsq@aWm\\sOo]_k@kq@kUcc@kKyEuO}i@kV{zA_AaaAeRyAgh@mQiZUcf@eJu^[uPmLon@}g@stA_uAmp@gaAgIi@s[ac@{oAex@oMaEwu@an@mH_DwYwBqJmXqRmSgWsReM_DwEwa@k\\kjAs^ke@cQO{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVsd@|C{a@q@gU_OcMkZkAmNtU{pB^u_@{@oFwFkAqAiGbKcM~Dae@eB}TbBv@xDiCfCdBfFuB`HyL|IGtEaH`K{ErHrFhBrIhF}Dd\\nShDaCr@sM",
+   "lands": "US",
+   "fast": "V",
+   "instead": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "over": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop"
+   ],
+   "at": {
+    "yellowstone": "老忠實 Old Faithful"
+   }
+  },
+  {
+   "row": "boise yellowstone 558.4 546 - - qprYrb}eAbO{B~DkShKoPpYeOlj@qp@bJaR~jCcuC|FkMjGub@bJaUz]q^~v@um@f\\ud@fH}o@uJqn@hA}a@gGuh@tIqRnBic@rFa\\d@miAvdB{nCd[qhBdDaGhXmRdP{UtXueApSsc@lEyzMeUccF{GyWoCm\\mQsq@aWm\\}KmXun@mv@kUcc@kKyEuO}i@kV{zA_AaaAeRyAgh@mQiZUcf@eJu^[uPmLon@}g@stA_uAmp@gaAgIi@s[ac@{oAex@oMaEwu@an@mH_DwYwBqJmXqRmSgWsReM_DwEwa@k\\kjAs^ke@cQO{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVsd@|Ccc@}@_TsNyNkc@LoSxM_iAcc@hAuKdE{[AoEwDkBdBiCiGaXyPgJmM{KjEqTa@qPfCaJ|JqZ|@qOvVmWfu@cr@lYoUiFsNjGg[n@}G}NgHkFkBcIqMeN}UsAmJ~@iAxJaTxW_T~AwLrRkKdAqQcLoX_a@wn@EmS}E?gaAwCqGIwZjJoi@~FgHlDkNyD__@{IqRUoNbFyRwB}TDs|@dJak@|M`DlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGpYnQnDaAbIiM|BwT~DcIvb@gZnU}HnQac@tJaD|G|CxM{A",
+   "lands": "US",
+   "fast": "N",
+   "instead": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "at": {
+    "yellowstone": "猛瑪溫泉 Mammoth Hot Springs"
+   }
+  },
+  {
+   "row": "bonn seq 795.4 793 - - sc{W|oodAxLpHeCh|@vD|UeDdc@{N`TegAvfAuNve@qcB~oCeBlPnF|S{Cj`@eWphAHfb@|GjbAeG|~@fNztAh@|s@de@foAbKtNbVzOdDrJrDbb@VpcAxPp`@hi@le@pJf\\hX`b@hT`s@dRxMvGjM_Hpb@~E``AjHjPnIpHpDjSzGpKnNd}@eNtp@Y`PqQx`@mClUlOt_A|@zo@jKl[zQ~O`EhM}@pm@}Jlb@iQdLysBjtC{h@pvAyEvu@gK~d@oWz`@}U`Vo@jF|T|u@bEb\\~DzHxLfG`j@~jBt_@p\\lyAdt@`VdjAtWrf@h^bRl~@bEtbAtNrv@nf@p`@d_@`InVjb@x`@di@npA|WbO~TxDbQxMj[beApYnh@|_@nbAhpAxhAfm@b~@g@fx@rO`j@Lvt@xLxIGza@pM~d@bRxZfAjLkIv[gEbs@xMlhAKbq@jCzFzNwAtUzH~K|NpNsGbLj@pDpMiGnRBtHjJlMtBtMzT`c@cDjc@hA|YmGxFa@lKjIpYr@jXjE`TLlh@|CrKaOj^fSju@hJhWdh@xg@`G|TdGhFp@tL`I|OzExAxOrc@`k@bSbWpEvc@lZhLtOvX|MbKbSjB`NrHtBt{@hkAlNjIx_AzeAtFdRnVbRtA~GhOdFzJOtOqGjZ}Zbe@_Qx\\yYly@gZ|a@gUlm@gCppA@|_A_Vzl@eA~NuNvLwCvXkh@tm@ex@lD[bLgObH}BpAwFbo@ev@nb@qQvMib@xh@yj@f~@mmDlyAsmBxYee@`I{Cv}@ulAprAwvAlf@sw@n[wVjBsFtuBy`C@oCtU{V`OqYj_B{}@bBwmEkQeVw[}OwA_NrD@m@cJlFwMwI`AuDiOkXaSyAuKyKkTaE}@uFcNcHaE{AqRoH~Bf@mCmDjDnBx@uDk@bA|BsIp@qBcI",
+   "lands": "US",
+   "fast": "_",
+   "instead": [
+    "將軍公路北段 Generals Highway"
+   ]
+  },
+  {
+   "row": "bozeman glacier 339.3 337 - - _e{ZjvwbAmBE?rCoE?eC~FgIvEsOh_@mNpj@oKdIea@n`A{AdOmL|[mQtzAaJtRc@huAxB|b@dLbx@`JnXsCtL|FxTgCfa@dB~TmB|d@uUlkBzBt`@aG~bAuNzQeU~ImFdl@qFhK{B~sAmR|QuQ`ZgZdIo]sDmy@mS}HsE{{@oCsFgH}IwC{ElBco@p@oHfMcChU}GpHsIscAyCwFeFd@mD{HcD|@qHeGiBgPp@eTuUjVsQtF_CrEed@zIyM`TuGj@_Fl`@oM`WqUb}@{IbDqLnOeQpLcQDoDcCgVbZ{Ubr@yA`^eNlg@hAxShFlK~Apk@bFxFtE|\\cIFwXdN{DgFwDRkOpLyGnVqGtAoHzJqW|JeSlUgt@j_@cb@zIuA|G_UjW_VdNu^~BkObJi\\p]y_@xIei@x]m}@`LubAJsWpGgDbEFzFmL~HeCnIoQxQgGjMmNzB}FjHaLIuBpBoLeCg@lgAkW|CmNbJmNsAsC`]wRHaBpBooAaCiPgWqBwn@}M|BmOkDuMeX_LD{EaKmCnC}I\\{b@ks@_XiP",
+   "lands": "US",
+   "fast": "C",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "bozeman grandteton 229.1 288 - - _e{ZjvwbAXxOvCpG?faAlS|Evn@DnX~`@pQbLjKeAvLsR~S_B`TyWhAyJlJ_A|UrApMdNjBbIfHjF|G|Nf[o@rNkGjSbFlIq@rCsDde@aRlWgu@pOwVpZ}@`J}JpPgCpT`@zKkEfJlM`XxPhChGjBeBnEvDz[@tKeEbc@iAyM~hAMnSxNjc@~SrNbc@|@rd@}Cli@fVzTvD`\\fQxV|[|^nJvq@oN|DaHfHiCdHLz`@tRxNF@sKd]x@zAgGfKmAHun@fQ{_@qAyFhAem@jH}CPuInLsA~aAdATeKbGaA~Ba\\d`CCrOcVhJyFvYen@pDuBxAwTcEkKvDCpB}EeEiM\\{\\fAyG|FiAfBcJe@wFhCmCcBiOiOuAqYwNyPDan@}Nq@xE",
+   "lands": "US",
+   "fast": "0",
+   "instead": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "南口路與 Craig Pass South Entrance Road"
+   ]
+  },
+  {
+   "row": "bozeman waterton 394.2 395 - - _e{ZjvwbAmBE?rCoE?eC~FgIvEsOh_@mNpj@oKdIea@n`A{AdOmL|[mQtzA_IdNOdYm^?yp@sPyqAinAye@~O}cAxk@}jA|dAgKjQ{V~UiQre@oL~j@kDt|AsL~DavAdAkGbI}IvAmNiRuHYkIpDeN`QyGt^gM~RcE_DkOrFoUqZgGwCsJdBAwJiRoV{@wKiXoXgWoKgHa\\XgOqCcM{HYsAqOoOeEuHwMkMeGaNid@_PsCk`BcxBqTcvAgMqQcMhAaSrv@}Ib{@mVdUaYhLap@fn@}y@HcSbV_\\bFsr@r\\mWn^seB`lAmNqE}LjFmwAKq\\cPqM_N{[|@kTmDaW~bCw@fYml@zuBsBdEeEmFyy@@A|VoEnJyC~Wg]l^cVzb@kFfh@qAdo@aNxQeCr_@}j@dAwLlTm[F{@bxAxBfZgHpt@lFzKIp_@eh@|x@av@fl@gKjAAtj@nFte@fFpFxBpTlDzCpSzm@M`iAtD`X}E~MiA|\\|MdS`BrN|PvK`OzZ",
+   "lands": "US327.7 CA66.4",
+   "fast": "J",
+   "instead": [
+    "酋長山公路 Chief Mountain Highway"
+   ]
+  },
+  {
+   "row": "bozeman yellowstone 120.3 156 - - _e{ZjvwbAXxOvCpG?faAlS|Evn@Dhe@zl@bQ]vLsR~S_B`TyWhAyJlJ_A|UrApMdNjBbIfHjF|G|Nf[o@rNkGnUhFbr@mYlWgu@pOwVpZ}@`J}JpPgCpT`@zKkEfJlM`XxPjB`GhC}AnEvDz[@tKeEhe@iApDoy@{@oFwFkAqAiGbKcM~Dae@eB}TbBv@xDiCfCdBfFuB`HyL|IGtEaH`K{ErHrFhBrIhF}Dd\\nShDaCr@sM",
+   "lands": "US",
+   "fast": "0",
+   "instead": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "over": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop"
+   ],
+   "at": {
+    "yellowstone": "老忠實 Old Faithful"
+   }
+  },
+  {
+   "row": "bozeman yellowstone 82.4 92 - - _e{ZjvwbAzJmt@~FgHlDkNyD__@{IqRUoNbFyRwB}TDs|@dJak@|M`DlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGpYnQnDaAbIiM|BwT~DcIvb@gZnU}HnQac@tJaD|G|CxM{A",
+   "lands": "US",
+   "fast": ">",
+   "instead": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "at": {
+    "yellowstone": "猛瑪溫泉 Mammoth Hot Springs"
+   }
+  },
+  {
+   "row": "bucharest transfagarasan 185.6 264 - - kmbZcv|N{ElCRzI_FtGyAllAaPlo@uA|l@jCdg@yHpYwIpt@}^ds@qRdVsXlS{Nj^}M`t@_Qhe@iDbr@}Zdi@yPjv@g_BziCcOlMwHP{RbOkIdT{JhBsQzMsPr@cDjDuEH{KpSIxSnCzFoAxJkNgCuJpEiNnA_H{BkNpKcFr[vCxPmIpNzA|HoSq@eGnCeImCaXzIeDrIl@b\\yIp\\_BkBiQ|F_OqHmEvHyD|@{R{I}CnK}E\\yBrEeVlBgD~HgQeFgIf@aB_CmItCoHiDoA`C}AgAkC}[yJeBjCyIsAiGyNaM}LiDqQ}j@iA}kA|UmAnHhC|Y{DgEeGzEgAHdBn@b@e@kBbEkEvJm@",
+   "lands": "RO",
+   "fast": "G",
+   "instead": [
+    "川斯發格拉山公路 Transfăgărășan (DN7C)"
+   ],
+   "at": {
+    "transfagarasan": "伯利亞瀑布纜車站 Bâlea Cascadă"
+   }
+  },
+  {
+   "row": "calgary glacier 275.5 311 - - k`d^f}rdANi_@`H{KhKzCtCrLxPxFrMiG~Dk[jC{BbYIzOaG~`@xM~t@m~@`XgA`JeHxFuPjZWvIaDl{BiA~V{TrYqh@rS{J|R{[hk@y@vfDonAjrAqBzg@ap@{F_UdEw@DyI`QOf^mSpLExO_Fpg@QnJaF|O{QlK|Ets@qAnLyEleBtAnKuHvVKzf@th@vO`@hXpNdZlInV~VrQrB~Q_A~HqKlMlAlPcGxRxDlIzFjHgG~Nc@r@{LtDeEj@uRtBfCnFqGnEq@lDkLxNsFjTqU|K`CnMwCP`DdCZuBbFhBrAm@rCpHdBtG}Qr_@i`@`GRlNyGdNpXvJrLpHtCtY|h@pKfI`Fz]~Zld@tF`x@oGToHdF{BxNaInAyZzR{JbBkI|JgA|Ha^b_@aCfe@ch@|j@Wr\\wDnMjD`JsCfVkLPCuCwI{HwV{c@_XiP",
+   "lands": "CA161.1 US114.3",
+   "fast": "6",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "cannonbeach craterlake 354.8 421 - - wp_[rbtjAoFyLoL{IfC{JxLeKlC_IgDs_@pCqb@aEg^r@{HbFiF_BcI~Go[`NoP{@oInJy[`L{RxHgDfVyi@n@oS}CoXdJkSdDaRlRcZbFg@lLcOd[wm@xtA_~EhDvEpGv@tVaEbSoW`n@rNnd@Nls@zg@nkAjlAjk@fWb`AcGnEnFlQfHpNs@`JvHve@jOtf@b@f]fEx`Hg@lk@cIjg@lBpCcBp@sGzQ}FnBwD|f@ifB|KmVtB{d@bIaG`Ps\\rEmKlA{OxBwElIoBjKia@nN{SbMc@lEkD~@g`@|HuR`@{k@tJqm@fOq[bNiJpGwOlHsa@~HkG|@wI{Dw\\~BHfJaVzJ{_@bP{Ot]iLlJ_R~{AowAhLjDxHsApf@nOxOyEjKh@z`AjZpsErGvk@vKzDvI|h@pAQjH_FxFfBhKmSxD_RjP_SxCwBrMgSrGO~KiEtIuc@pQeGbWqGbEqC~IeLvEcCzGkCRv@sN}^}G",
+   "lands": "US",
+   "fast": "B",
+   "instead": [
+    "北入口路 North Entrance Road",
+    "西環湖路 West Rim Drive"
+   ]
+  },
+  {
+   "row": "chernivtsi transfagarasan 284.4 498 - - wdn\\_pyNnj@w\\fF_@bGpCbKiJlPxGbLeHnl@_FnI{Cl_@k]lNgDft@xM|d@gFdD`CxVwFtMiRta@iiAbJ~GhDm@`F`CvE{A|CxDjFqZl`@uWnQbBhKqHjNbAjC_EdF?tHaFpKhDpFqA|OiOnJdE~NqQlCtDhLmMxJFhWwP|NrH~OC|CqBrFlNgH`RoMlu@dH~]cDvPb@nm@|CfGdJxDjIrWzXbNrKaB~LbDtGnSpNrHjFvZlInCjCbIxQvOzPt]VzNpA`H|`@vLhG|HvPz^nApo@pCJt@`FrLdH[rErAUfNhf@ha@{NbBgGfZnQ`NoGpEsVrWoHvPfGJhBfVnFdOd^dLbMf@pOv\\`Q?jHbGT|CpDjJNdc@nQ`IjHlHIfV|`@fI_@lD~CzCw_@dLuWlGeGfZxBxKtJnA_ApEdYbSfT`N`GtSc@dM{DLpYvAiAdBfYnEbHdFhh@tEjO}Dt[|Qvi@jPdTbNjDkA|IfJxVYfH|KnKAdD`DXvG`Ll_@qJlL`aAxDdr@bN~q@dVaAnHhC|Y{DgEeGzEgAHdBn@b@e@kBbEkEvJm@",
+   "lands": "UA23.9 RO260.5",
+   "fast": "0",
+   "instead": [
+    "川斯發格拉山公路 Transfăgărășan (DN7C)"
+   ],
+   "at": {
+    "transfagarasan": "伯利亞瀑布纜車站 Bâlea Cascadă"
+   }
+  },
+  {
+   "row": "como interlaken 171.6 218 - - cea[uzsDxVp]rGjc@fh@yA|FrIOjNlLfHzF|LdEi@V|EeEbDeEjPyBDaBdSiIhQgKeDgHtAiNaDeMfJ_EDuGxW{KcCsGzIgVqG_FtAeMoAcGzCgMmE{LhGyGcDgHcf@wHcAmN{JmI}NoH~@kKxLko@`SoLjHi`@p{@}M|EeKdNwKfFqLp[iAhS_MbZ}Gx{@cJbIm^fLei@iP{LJyIuCcYa[eGyBqE{JoHEaOpDaFnJcPrDwGw@kP`IKvL}VpNcQbVoH~|@jCpc@s@pP_FrLrAzMhK~NjOb@hZjQ|Jf@zHbU`S`VnCy@jChCtJgCnEhTdEmA~BtA~DdL`E|r@h_@phAbBhP_AfN",
+   "lands": "IT22.8 CH148.2",
+   "fast": "N",
+   "instead": [
+    "蘇斯滕山口 Susten Pass"
+   ]
+  },
+  {
+   "row": "copenhagen geiranger 725.5 903 - - ql~`@qntFzJyUfErC|IeBw@ik@l^ylAjGye@tAqh@tHoSc@u{@cMm[kKyGqQ`BqPfG{`@ZuIlCyEfH_L|l@uLdQ_NdFqTrTqOnYeYjK{SjZo_@xWu]iB}\\bCcc@yf@e\\yEoSyYo]z@ek@aMeHuJyKPkf@kKeP~Fmk@{Pa\\lNgMzNeShIuL_A_IrEwXnEcRrPoIvX_OnQkLti@eMdFaDzEwWdv@iUle@aNtf@}Vtc@oj@xd@kc@`Rcr@po@i\\~Ssx@rHyMeAaZvLyRhQkHp]sT~g@gOqDcc@E_N{EwUlPwi@tV{JVmH~Hwm@sO}Xn@}Th[sVbl@{`@r\\mk@_CuOaZi\\rEw\\iD_MuKmHFwJsDuOdDyQ`LaNpOqKpBuFrLcOlKu\\nm@wVfWuC|QoVvZkAr]c^r_@oQxg@kEbDkTcAwLpJ_Hz@cHbKmKbBoKvP_BpLqHvFuEdXkMxOaInBwZcEgHlCkGmCiXlHsIu@aJvGmM\\oIfLaMx@kUyCgKsJoOhFsSeBaKwJmDHcVr^cRjL}c@~z@eI|BaO|Q_J|Uo@f`@mDlTwKbLmEdl@iLfp@eTxi@gFwC_WpDke@cRwX|CmRcJ{JdCk^gGqOlFeJuAoSeZ}E{AcDcScIcLqTKeDiCa]vIsLjNwG}HqC~@wAzAg@lAwKmu@m@cXqNu]sI{GaBkO{SgZcOcf@{ImL_VpEiNyLwPxHsXmXqSdIqMiDaWn]}LaEcIeZkJmLyKrA{HiCcJyMkGcCkYb@kJkCsGjE}e@cF_LaIwSw[aH~D_q@hN_Rzb@{SjSiLt`@c[nZyE~LoHfr@kOne@oHnp@oIjVnAzo@_JjZm@dPwKjIgHnMuH`VwIfm@{K|ZuFnIyPlFyQFgQkH_P|RyCi@iFvCkJqEuG`AkMeQsDg@aF|DaE?mPz^AzYyDhN_UlQwZ~@yIxKqCrP_GfFqJr@iElK{FrA}DnIcLsC}[vRyPf{@d@z`@yC~i@kGlWd@zRiGx_AoG|YiT`HqS`TLdg@qItb@oDfA}IkCcIdIcK_LeHjGaOTcKgEcI`Bk[xzAeBf@}CaKwDjIwCKiFvSaHhIoEjXmFP_O|XeInA}Vn^qVbw@kChC{FkDiD|F}Dfs@sNnhAj@~h@cEdcA}_@nlAqL`lA}Otn@eHpuB}KvSeB`Pma@xt@iRpTuIfBiKfNiQ`JgCtJqEtrAaPfQqGf^iGnAiEiDgO~H{AvM_IjHcCtJd@dTzBz@bXhw@dE~@`@|FqAzFgRhIEzn@kBrFuCIsIrL}Gd_@iPz[sF`d@rCrNoGd]bF|Zf@dY`UNjIphA~LnO`Ml`@zFrErAjGjJjF~A~N|DhB^eYbDwCVsL|@hBdF_I|CeOpZeMx@mq@vGqYhFAnI}FzFjU~GlD~Hi|@rFcVdc@x]hEeApHtC`EcMfH_EvCtB|T}JhCrANpE^mI~ArBfJeQ",
+   "lands": "DK10.8 SE292.1 NO421.0",
+   "fast": "O",
+   "instead": [
+    "蓋倫格山路 Geiranger–Langvatnet (Fv63)"
+   ],
+   "boat": "Eidsdal – Linge"
+  },
+  {
+   "row": "craterlake lassen 264.0 321 - - _heYfjpiA|^|Gw@rNtBCxCkHdLwEpC_JpGcEdGcWtc@qQhEuIN_LfSsGvBsM~RyC~QkP``@iH~\\oUpy@cKdU{XjJkF|WrHvH}Ejf@mClH}HnHj@dOgEtLzGrS[~O|Njf@lO`OdLn]dN~LzGJlCnuAru@vk@pd@lh@iNh\\bw@vBrc@dK|EjUwChFtAnTdWh@`T`HxUjY~Y`QxG~DrMvEj@`IwDnFl@`EuCxIMtWoXjZmNhKuQnMcL|IzIzPv@dP|JvJq@tBdL`VrEjLjOdNhE`MrR|Jr@rTrQ~O`HtBsB~Fd@dDiMhFiAbGoNfQqAjWi`@d\\gCvEeGbRjG~F_Db]bRzc@lMz\\kC|P_i@_AgYdEm`@bGuMfCud@nH{Kv@_j@lCkM`BmCvFlDxEmAnStCWaDlFyJbF|C~I}DMhDvVwf@tKqGvEzAwCyLu@{YrDqEyJyTtF{[Z_dAeCcHnBeP{D{PwEoFxBi@iDePoOoEaWxF}A}@",
+   "lands": "US",
+   "fast": ">",
+   "instead": [
+    "拉森公園公路 Lassen Park Highway (CA-89)"
+   ],
+   "at": {
+    "lassen": "西南遊客中心 Kohm Yah-mah-nee Visitor Center"
+   }
+  },
+  {
+   "row": "craterlake multnomah 313.0 365 - - _heYfjpiA|^|Gw@rNjCSbC{GdLwEpC_JpGcEdGcWtc@qQhEuIN_LfSsGvBsM~RyC~QkPlSyDgBiK~EyFPkH}h@qA{DwIwk@wKqsEsG{`AkZkKi@yOxEqf@oOyHrAwJgEq}AjxAmJ~Qu]hLcPzO{Jz_@gJ`V_CIzDv\\}@vI_IjGmHra@qGvOcNhJgOp[uJpm@a@zk@}HtR_Af`@}K`FmDuA_PrTkKja@cJxC{K`c@aPr\\cI`GuBzd@}KlVej@rkBeRhG{@fHeCjAmg@oBme@xHghHp@qX_Eei@g@cf@eOaKcIgNp@{OmGmFcGmn@jBwMhEsn@_YojAokAit@uh@_e@Qag@iNmSCiHaJaJe]mHXiWcH_EsTdC}MaDqJrAyIaIcK`Dq_AoBy^bC{l@oAgl@mCs_@kM{YeAiP",
+   "lands": "US",
+   "fast": "G",
+   "instead": [
+    "北入口路 North Entrance Road",
+    "西環湖路 West Rim Drive"
+   ]
+  },
+  {
+   "row": "craterlake portland 285.1 334 - - _heYfjpiA|^|Gw@rNjCSbC{GdLwEpC_JpGcEdGcWtc@qQhEuIN_LfSsGvBsM~RyC~QkPlSyDgBiK~EyFPkH}h@qA{DwIwk@wKqsEsG{`AkZkKi@yOxEqf@oOyHrAiLkD_|AnwAmJ~Qu]hLcPzO{Jz_@gJ`V_CIzDv\\}@vI_IjGmHra@qGvOcNhJgOp[uJpm@a@zk@}HtR_Af`@mEjDcMb@oNzSkKha@mInByBvEmAzOsElKaPr\\cI`GuBzd@}KlVej@rkBeRhG{@fHeCjAmg@oBkk@bIibHf@qX_Eei@g@cf@eOaKcIgNp@{OmGmFcGmn@jBwMhEsn@_YojAokAit@uh@_e@Qag@iNmSCiHaJaJe]wRsAwEvHmCeD",
+   "lands": "US",
+   "fast": "D",
+   "instead": [
+    "北入口路 North Entrance Road",
+    "西環湖路 West Rim Drive"
+   ]
+  },
+  {
+   "row": "craterlake rainier 437.3 520 - - _heYfjpiA|^|Gw@rNjCSbC{GdLwEpC_JpGcEdGcWtc@qQhEuIN_LfSsGvBsM~RyC~QkPlSyDgBiK~EyFPkH}h@qA{DwIwk@wKqsEsG{`AkZkKi@yOxEqf@oOyHrAiLkD_|AnwAmJ~Qu]hLcPzO{Jz_@gJ`V_CIzDv\\}@vI_IjGmHra@qGvOcNhJgOp[uJpm@a@zk@}HtR_Af`@mEjDcMb@oNzSkKha@mInByBvEmAzOsElKaPr\\cI`GuBzd@}KlVej@rkBeRhG{@fHeCjAmg@oBkk@bIibHf@qX_Eei@g@cf@eOaKcIgNp@{OmGmFcGmn@jBwMhEsn@_YojAokAit@uh@_e@Qag@iNmSCiHaJaJe]mHX}MuFaMa@eIjG{]rBcXcMyPfBa[}Get@`N}l@xRcIvLg[lPsSx^cVdTid@rMuP|@_X|PwYvBiPsFq_@mDw]fP{JbAwn@}GmGwEks@_Gm`@[dAgn@dFw_@O{qAjKkWsBoImIaFx@i`@gEkYlEmf@cLss@^wPaI{CgDoIgLmI{L}B_EgIqLaFyOaBsN~@wLnKcKoLuJqB`Ecr@aCal@~Aew@jImVcAuM`DmH~@wWkMcK}L}RQlCoBwN`GtEoD}GdAmFyE{E",
+   "lands": "US",
+   "fast": "F",
+   "instead": [
+    "北入口路 North Entrance Road",
+    "西環湖路 West Rim Drive"
+   ]
+  },
+  {
+   "row": "craterlake shoshone 544.2 586 - - _heYfjpiA|^|Gw@rNjCSbC{GdLwEpC_JpGcEdGcWtc@qQhEuIN_LfSsGvBsM~RyC~QkPlSyDgBiK~EyFPkH}h@qA{DwIwk@wKenAmCmS}oBdFgN}HkTiF}E{LcB{R`A}O{EeCoZyNmOaUuHyA_a@eL}DqIoLuAgfBcI{W`@mVmG}M|A{a@hC_Ew@ebB~Hc[cCiCgAaQsN}LmLcZeFeXyD{@YkUsZCBawE`LsLlWoo@eb@wnAf]}`AdQi]gRiUeBgMiKmC{HhFyHwEss@qoBgQoSiU{Lgv@ygAce@qRfDonB|F{c@q@qN~Emg@Jcc@aJeXcSZcJ{FcC}HmEg@qIoPIo`FmSwW}CqM_FoBcUkl@s^{UGqn@mLsPiI}i@nCwQaAaVrK{TaEeQhG}QsDiQtOwZmMaR|@yHeKoEm@wFkDqBEeIbFuFmFyEvAsHwEaGWcT|CiHo@{JfK}[@oSpF|@r@oFwAcL}EsF`AqFyCa@y@cDk@sTyh@us@qOgg@fDmEgFkOcAuZ__@aw@x@kc@c[ae@ButAmC{NGor@kUa@m@wWn@kHzSoIzIaIp\\co@fi@oj@r^aJrSgQvz@{TxIgQ`LkHjXqh@tCwsAeAu{AfNkb@lD_\\tNuS|ToJhk@cq@pIkQ~lC}wCxF}NfGwa@rKeVrsAejAl\\}d@bH{p@uJgn@hAoa@eGwi@tImQpBqc@zFo]TegAbfBsqCl[iiB|\\sX~Xmf@vPlBzBgXtCsE",
+   "lands": "US",
+   "fast": "@",
+   "instead": [
+    "北入口路 North Entrance Road",
+    "西環湖路 West Rim Drive"
+   ]
+  },
+  {
+   "row": "cratersmoon glacier 509.2 509 - - qzoYv_idAmEoIkJwDmi@kd@eJmRyRijAwDeJiKsCrOkVz@m{@aGqIsTaw@yVaPka@qBgUsLSoc@gMqdAnHet@qSaNmIcLB}qF^en@lDoZaxBlWq`B`Bkk@eGiYcJyW}TkOfGuIo@q`Ad^iGT_TfQwPl\\kEbQ}\\xfBeBvf@aJ~PgKxDyb@xt@eb@z`@}cAvh@eYvEyKzGs^nFoYwNsO_OyHuAcDkKgFKqHmMcj@}f@cIkQ_VwLkcAlc@gVhFqe@cAye@lEyx@m`@eRjGeVz@cE|EoLv@gNhMuQvHoRaFgj@_[gl@]y\\aJ{JOaHiHoBvk@sQjPuQ`ZgZdIeq@_Juo@uT{{@oCqNaM{HnBco@p@oHfMcChU}GpH}IodAoC{EoGLcCcHcD|@qHeGiBgPp@eTyAZ{RnUsQtF_CrEed@zIyM`TuGj@_Fl`@oM`WqUb}@{IbDqLnOeQpLcQDoDcCgVbZ{Ubr@yA`^eNlg@hAxShFlK~Apk@bFxFtE|\\cIFwXdN{DgFwDRkOpLyGnVqGtAoHzJqW|JeSlUgt@j_@cb@zIuA|G_UjW_VdNu^~BkObJi\\p]y_@xIei@x]m}@`LubAJsWpGgDbEFzFmL~HeCnIoQxQgGjMmNzB}FjHaLIuBpBoLeCg@lgAkW|CmNbJmNsAsC`]wRHaBpBooAaCiPgWqBwn@}M|BmOkDuMeX_LD{EaKmCnC}I\\{b@ks@_XiP",
+   "lands": "US",
+   "fast": "E",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "cratersmoon grandteton 187.8 218 - - qzoYv_idAmEoIkJwDmi@kd@eJmRyRijAwDeJiKsCrOkVnA_`Ahc@g_BzU}a@tCq}@gDqm@sXm~A`@{sAqBc]|TsaClNut@Lid@qC}ASuNeLkQBuTuf@q`AmJa^cBmv@bBmo@jKqYdCka@pz@goAjLoCxGuSj@kPgCmOfA_DcEkGuEJeEpLaMhDg]}e@aF}Qp@mFsFoJ|@_YsC{FaHgBEiZcEmKvRiVhJyFvYen@pDuBxAwTcEkKvDCpB}EeEiM\\{\\fAyG|FiA`A{QhCmCcBiOiOuAmMiJcKmCyPDan@}Nq@xE",
+   "lands": "US",
+   "fast": "0",
+   "instead": [
+    "穆斯—威爾遜路 Moose-Wilson Road",
+    "穆斯—威爾遜路施工 Moose-Wilson Road Phase II"
+   ]
+  },
+  {
+   "row": "cratersmoon yellowstone 224.2 252 - - qzoYv_idAmEoIkJwDmi@kd@eJmRyRijAwDeJiKsCrOkVnA_`Ahc@g_BzU}a@tCq}@gDqm@sXm~A`@{sAqBc]|TsaCrNav@F}b@qC}ASuNa[{a@{oAex@oMaEwu@an@mH_DwYwBqJmXqRmSgWsReM_DwEwa@k\\kjAs^ke@cQO{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVsd@|C{a@q@gU_OcMkZkAmNtU{pB^u_@{@oFwFkAqAiGbKcM~Dae@eB}TbBv@xDiCfCdBfFuB`HyL|IGtEaH`K{ErHrFhBrIhF}Dd\\nShDaCr@sM",
+   "lands": "US",
+   "fast": "9",
+   "instead": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "over": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop"
+   ],
+   "at": {
+    "yellowstone": "老忠實 Old Faithful"
+   }
+  },
+  {
+   "row": "cratersmoon yellowstone 364.2 396 - - qzoYv_idAmEoIkJwDmi@kd@eJmRyRijAwDeJiKsCrOkVnA_`Ahc@g_BbUw_@n@sH|Bcv@gDqm@eYccBr@eoAqBc]|TsaCtNov@Dob@qC}ASuNcQiXyyAwaAoMaEwu@an@mH_DwYwBqJmXqRmSgWsReM_DwEwa@k\\kjAs^ke@cQO{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVsd@|C{a@q@gU_OcMkZkAmN|NawAcc@hAuKdE{[AoEwDiC|AkBaGaXyPgJmM{KjEqTa@qPfCaJ|JqZ|@qOvVmWfu@cr@lYoUiFsNjGg[n@}G}NgHkFkBcIqMeN}UsAmJ~@iAxJaTxW_T~AwLrRkKdAqQcLoX_a@wn@EmS}E?gaAwCqGIwZjJoi@~FgHlDkNyD__@{IqRUoNbFyRwB}TDs|@dJak@|M`DlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGpYnQnDaAbIiM|BwT~DcIvb@gZnU}HnQac@tJaD|G|CxM{A",
+   "lands": "US",
+   "fast": "9",
+   "instead": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "at": {
+    "yellowstone": "猛瑪溫泉 Mammoth Hot Springs"
+   }
+  },
+  {
+   "row": "devilstower glacier 713.6 709 - - c|eZ~e|~@~@mJhXkJtTvH|DkAw@~MpDxI~@za@|EvJ~Du@lObJpD{@dC|Z~e@fSlNnOzYuDdGhO`N|FoIfWoBbtAuCbOoA~`BvCzYqBx`AnHnKJfOoGzPo@n^xZza@fDzT_Ax^rJbT~Gho@bTja@j@rR{IrPwN`q@FfdAdCnMoBhVnMxg@mLrSGvb@_Rtb@cWbiBwi@lg@iTfg@kYxRe^fb@eX?{]bHcSrRqQzD{k@|`@_TlDeNzIqb@bAaOzYg`@dS}ElNwDxd@Urj@{DrD}S|p@gLtS_NvCiPnKkEvHs\\~GuN}DsNpTqc@kIgPtCa[aLs^]ga@jN}YzE}d@s@oDjHai@`b@qu@jOsj@bg@gEfI_LdXD|vCaG|RaDdb@_GhQq@zwAvBtv@oPbpAcHhPoCd^~Qte@`@dN_E{@vAdTcFvdAkD`FaVbI_LlKq]A_JlUgpAzaB}gB~k@sg@b@rBhiBwG|N}A~RxLdk@}@jx@wFxZqJ|kAor@hcCcFbn@_F`RiVm\\gbBIm_@mG}MiH{`@xJ}r@zDcg@Fsa@aLcJB{Gv`@{Cjj@gIhBcSnS[fcBiArO{I|MSnOaJbHqd@zn@kGve@i[foAyYth@a@nsBqC|Nh@jHgItVgGrj@kG~CsXpd@{K|IsH|VeXpIeOpe@{E`x@uOfc@gCl`AsFA_@ne@}Tdx@yJz|@|Hnj@bBfz@sa@|hBQp}@oLzImU{A_D`NedAxxAwg@nd@iKdRiB|LoYh@qeA~i@aF`GqGPcV{IkDdJsGdBqEzJeGn@uOn]mElXqMhTmNdEoM~Mwk@IcLxIsRlEeSdU}@xLu]x`AsUx{@cI|g@aZj_Aq@zJoGx@ExGxFlC~Zju@xRfVlKvd@zC~@tI{B|LrWvJrLpHtCtY|h@pKfI`Fz]~Zld@tF`x@oGToHdF{BxNaInAyZzR{JbBkI|JgA|Ha^b_@aCfe@ch@|j@Wr\\wDnMjD`JsCfVkLPCuCwI{HwV{c@_XiP",
+   "lands": "US",
+   "fast": "C",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "devilstower yellowstone 519.3 520 - - c|eZ~e|~@~@mJhXkJtTvH|DkAw@~MpDxI~@za@|EvJ~Du@lObJpD{@dC|Z~e@fSlNnOzYuDdGhO`N|FoIfWoBbtAuCbOoA~`BvCzYqBx`AnHnKJfOoGzPo@n^xZza@fDzT_Ax^rJbT~Gho@bTja@N~V_IfLwN`q@FfdAdCnMoBhVlJzWnA`R{KnPGvb@_Rtb@}P~uAwHbXe[xT_JrKiTfg@kYxRe^fb@eX?{]bHcSrRqQzD{k@|`@_TlDeNzIqb@bAaOzYg`@dS}ElNwDxd@Jxg@}ElG}S|p@wMpUoLzAiPnKkEvHs\\~G}OkDkM~Sqc@kIgPtCa[aLs^]ga@jN}YzE}d@s@oDjHai@`b@qu@jOqj@zf@wPz\\k@d{CmT|jA{@vuAfCtw@aIns@kG|^mFzJyDba@tKbT~In^hSzHdDxm@~d@nlAxKja@jClRoA|Gfj@nyDyEfj@wMbUgNhh@}B|f@mIdQwG~DeEhMnKb^}DvXiItNbAd\\qCnRvAnNsOrr@Gdf@y[`_@i`@b|@zDpo@xb@xcAnS`wAjJrRnGa@rCxBU~WkJ`{@PnTnNxf@xXx]NnMfOnBlO_DdRjLlpA|[xNne@rf@dc@fR`c@lVxXnUjGzWbQjEc@|I{M|BwT~DcIvb@gZlS_GpHqJ~ImYtJaD|G|CrJ}CjCzBlFq@|@|@iCl@rArArHv@nKnJjYQvGlCb_@sE|J~IdDuCbF`A|L_F|K{RbHIbIj\\d^FcAxJzElEsApYnAvQlD~G`EiCfCdBfFuB`HyL|IGtEaH`K{ErHrFhBrIhF}Dd\\nShDaCr@sM",
+   "lands": "US",
+   "fast": "T",
+   "instead": [
+    "東口路 East Entrance Road (Sylvan Pass)",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "over": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "大環路中段 Madison–Norris–Canyon–Mammoth"
+   ],
+   "at": {
+    "yellowstone": "老忠實 Old Faithful"
+   }
+  },
+  {
+   "row": "devilstower yellowstone 467.9 432 - - c|eZ~e|~@~@mJhXkJtTvH|DkAw@~MpDxI~@za@|EvJ~Du@lObJpD{@dC|Z~e@fSlNnOzYuDdGhO`N|FoIfWoBbtAuCbOoA~`BvCzYqBx`AnHnKJfOoGzPo@n^xZza@fDzT_Ax^rJbT~Gho@bTja@j@rR{IrPwN`q@FfdAdCnMoBhVnMxg@mLrSGvb@_Rtb@cWbiBwi@lg@iTfg@kYxRe^fb@eX?{]bHcSrRqQzD{k@|`@_TlDeNzIqb@bAaOzYg`@dS}ElNwDxd@Urj@{DrD}S|p@gLtS_NvCiPnKkEvHs\\~GuN}DsNpTqc@kIgPtCa[aLs^]ga@jN}YzE}d@s@oDjHai@`b@qu@jOqj@zf@mRnb@HpuCmT|jA{@vuAfCtw@aIns@kG|^mFzJyDba@tKbT~In^hSzHdDxm@~d@nlAxKja@jClRoA|Gjj@rvD}Ebm@wMbUqO`m@sAdb@mIdQwG~DeEhMnKb^}DvXiItNbAd\\qCnRvAnNsOrr@Gdf@y[`_@i`@b|@zDpo@xb@xcAnS`wAjJrRnGa@hDpEwKhqAj@jXtM|b@xXx]NnMfOnBlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGzWbQdFu@bIiM|BwT~DcIvb@gZnU}HnQac@tJaD|G|CxM{A",
+   "lands": "US",
+   "fast": "X",
+   "instead": [
+    "東口路 East Entrance Road (Sylvan Pass)",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "at": {
+    "yellowstone": "猛瑪溫泉 Mammoth Hot Springs"
+   }
+  },
+  {
+   "row": "dolomites grossglockner 72.0 109 - - q|k[{alFqSvKiS~EAsSuLc`@PkR}LaDmNbFkd@qAfAsO{DsSbC_SsLcdA`@}g@mDsOi@uWqD{JmNe}AuEiJsMuE_Aup@iCnDa@B|BgKgAhCcAoDoP{K~BsBoK_CqFuJkKoFyOzF_QtAsH~JaHHmRlHyDtK",
+   "lands": "IT26.1 AT45.9",
+   "fast": "0",
+   "instead": [
+    "大鐘山高山公路 Grossglockner High Alpine Road"
+   ],
+   "at": {
+    "grossglockner": "聖血鎮 Heiligenblut"
+   }
+  },
+  {
+   "row": "drumheller glacier 332.8 378 - - ycl^dkxcAna@gy@lLxF~i@iAfq@nCzoBM`OrMhzBt@Mb~AmPpZMz|AtFtJd@dP~DH~MbM|SNvHti@x\\h@^~yAvAkDv[KhJeMrwCqAhH_GnT{DfQExLeO~OeI~\\i\\xt@EfQ}Lb_AErDyRrHiBb`A|@nl@kA|EeD}B~NzKfVOvnAjTr\\tThn@`QMf^mSpLExO_Fpg@QnJaF|O{QlK|Ets@qAnLyEleBtAnKuHvVKzf@th@vO`@hXpNdZlIvUrVjR~BdR_AxHqKlMlAlPcGxRxDpGtFhLyGdLBjAkMtDeEj@uRtBfCnFqGnEq@lDkLxNsFjTqU|K`CnMwCP`DdCZuBbFhBrAm@rCpHdBtG}Qr_@i`@`GRlNyGdNpXvJrLpHtCtY|h@pKfI`Fz]~Zld@tF`x@oGToHdF{BxNaInAyZzR{JbBkI|JgA|Ha^b_@aCfe@ch@|j@Wr\\wDnMjD`JsCfVkLPCuCwI{HwV{c@_XiP",
+   "lands": "CA218.5 US114.3",
+   "fast": "0",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "durmitor sarajevo 100.4 228 - - {ziYomtJ}Bi@_GtJ`CxIoCj@fBnB_MlM`BxCcDbByEfPtBlE~FLbDsAf@VmE`CnAKwCpEhDs@w@nAaIj@gFra@}AhA_JaCeHaH}Il@aGvFcRxEw@hMoFbEeKcEOyG{Ap@n@~h@cClPmT|SiO`DyY|PuHmAkLnFkCpYgI~VzEbPsPpWtBbMeJfHuF_F}GVyBzVwGbIgElQ_Es@t@lCaJnEv@_BiAz@aAxEsLxFcXs@}MzEkEtQuUZkCfDsB~T_HGuGvHiKoKsQ{\\",
+   "lands": "ME35.3 BA2.1 ME1.8 BA61.1",
+   "fast": "0",
+   "instead": [
+    "杜米托爾山路 Durmitor road over Sedlo (P14)"
+   ]
+  },
+  {
+   "row": "dv yose 433.4 502 - - ocgUvpifAyOf@mi@xNwRx]eDdOiZ`g@|V`e@iBj_@hYp_@zT~K|s@|N|QlQj^tFbJnHrCjkAdm@sg@|j@mPlOaRplAaLxG~A`IzY`SpJ|OcGfEfAjNaCfv@|Cll@bUnF`LvHxCpP{BxC{F|ET|Nh_@hElVpE`w@hIxT@~k@bIb@vO`XvEj@pJO|CcNbg@{TdOTxJlItCnHO`UnEn_@tMdNtIhl@tf@jgApXt[fb@nLlfApv@kHxZu@bTzF|RfDr]aGtKeG|s@}H`Om@lTcUtGc\\ft@mH`FsMtYeClo@_Q|h@qRfW{Lly@s@`wAc]dCoLnIcq@fbAqSrM_zInoAqi@vEuc@i@{z@~f@mStQeJxB_jA|p@_KbTk[la@ezA~dByOjMoF{CkPk@eG~D{k@?iFvB{cBp@e`Agb@af@qDmHkBgF{GuYuAyBgBs@_MgD_E{CVaEmKiGj@eIhGaHaJyNS_B_H_FsAqGjDoOiD{E~F}DKeCbHsCwDeIXeJoGaQj@uE}HoJj`@sKrLwF{BYyDmFnFoDuCwLtCeImCqBv@p@fEcI`DgAdDmNk@oBkEyHvFcFcCnAcZgD}Gc@aPmBmG{IiG",
+   "lands": "US",
+   "fast": "D",
+   "instead": [
+    "泰奧加路 Tioga Road (CA-120)"
+   ]
+  },
+  {
+   "row": "elqui salta 935.8 1212 - - friQlbdj@jDlEsHfb@CxVkNrMiJhe@Hp]cG`IxRr\\{BfVaHjGkLja@qMrO}TpcAq[q@qIbB{u@|i@gUoKqa@McOgIgCeFeFlBiEqOeMgEgGvAlFaGcLrCKfDoAqCi^kIogA}h@wP{RrGoJb@{MgQc^m\\qDiQ|Au^oNgSpEgKuJoOiAu@_DrDgFxA|AJyCuZaa@{r@}LgVrEgUsFqZ{\\ua@mSgPZqV_Ui_@aEqTwJcSnHmGyDgh@vFkKlGyGeFcGgN{t@kP_cAqEsF_Dmv@iEawB_cAywCwp@_h@iPwNoAqTlB{GwDkjAqRoH|@{MaIuNyUwFwSmLsFsJ{NwSeM~DwFOmIc\\}Q{Via@wEuKiAa[ee@szAsXw\\i^mSgMeZc@yX}HcTaGa`@}GsFsEP_O}IqCkG}UeKkHiJ_AkMsMiKoL_WsOaPw`@_Wf@e[iDwl@dDqLSgIbIyPdBm^qEiQeEaCiF`@RqAeMtAsDwD|AQmEWZgEaDm@ZqInSsYkGgx@~EkDjnBeXpXyLvGkPaCkHhB`@?gDwIyEcHaOma@oIwNgVyLyl@{Qeg@gDmb@dE}q@oPg\\DsVrGkRjAon@qP_VsC_c@uEuNtBY|GmXOeKhG{DdJeUB_VjLa_@lKeCr]|JhN_AhPbGlZv@x_A~NtQK~EzD~r@xE`FdDhWtBbQq@nIsD~EgI|UuBpqAdb@xNcB`b@zFrQsC`AqH~EmFxPuAzS_WqAuGbC_@i@gEtIkXmh@uQwUwUM}w@_Gcj@yEeOqMoHeSoZ}GsBi@{Gpr@{b@t@yF~T~DlNtIzb@|G|_@RrI|FrTgIlJgLtt@qKx@aSh^sWpRqWhTgJ~KnBxNsIxa@{DdDcNvEkExC_P{@oFbWkQnJ{ZiJqg@pAad@oCsOkIcOWmR~CaQsOoFwEbEgMjAgWb[igCpk@oaCkWwO`AcM{JR{ToDwPeVg_@sq@qOsC}EoD`AeAyA}DrEqFoCyBtAgSeNqQ{BqXdDuMgPe_@mUkY{OoLToLeHmB}Ek]oNgAaU_FmGMeH}HwL{JgEgLwg@uK_QiSeJ}f@gpAg\\qrCdHeNoAg[sH}\\yf@}W{n@kJyXuNh@aCeJ{BaJn@{PuC_MdBoJaC{@tHwIwDmF|AwWmGiFb@mP}KsReFgVi@mh@oRcO`ByJeAs[gQy[Tc\\qEiu@sCg@bDqN~A_M`Iuh@~AmCmApA}a@uGgGlA_Ko]qk@dC_H}B{FcO_DcC}PgKbBaI}SkEv@}KuFmLTeHuE_Xt@_IyFe^sCkJn@ySzIsQgCNgGmGm@{VwQw@eRoOkIyCyHeIeGmIhAk\\kPq^pGey@gNkMyFsCaKe}@g[eIlI{YbJwj@eFuRdAIjDgEP_Tg@aE}DgUpBw^uBqNpAgMiDk@wDePsHaLqMyVyIqI_@ZuA",
+   "lands": "CL416.6 AR519.2",
+   "fast": ":",
+   "instead": [
+    "黑水山口 Paso de Agua Negra",
+    "黑水山口（2026–2027 年延後開放）Paso de Agua Negra, late opening"
+   ]
+  },
+  {
+   "row": "engadin grossglockner 217.2 325 - - wck[sc_E}GqX}JbCyL_LyQmUiQce@c_@o_@_JwUcKkIpCqZjH}Lk@eBlGApGiGqE}NdB_UxPwu@zMo]xBgVeGyO}T_OkKg[mAme@hUqSvKsgAmHa[dCiChB{f@eBwYeRygAPeO{Oak@t@}PfDwHfYwXt[uErJ{N`ZmRxSqYpDgKb@gC??Z}@Wq@n@~@KTw@a@m@i@uBuDsBwOkAm_@`BqJaN}]qUmVui@sPqXwg@qMqIiDwHeIyDi]dHiLaTmHh@mLwLoAuKhDm`@Tii@hJgT`Eeb@mG{[`@qQ|HsL`AaN~EoCJaZhNei@hEqs@}D{XbC_SsLcdA`@}g@mDsOi@uWqD{JeIieA{Ha`@uOyG_Aup@iCnDa@B|BgKgAhCcAoDoP{K~BsBoK_CqFuJmJkFec@tIeHvJaHHmRlHyDtK",
+   "lands": "CH46.7 IT123.1 AT47.5",
+   "fast": "7",
+   "instead": [
+    "大鐘山高山公路 Grossglockner High Alpine Road"
+   ],
+   "at": {
+    "grossglockner": "聖血鎮 Heiligenblut"
+   }
+  },
+  {
+   "row": "engadin zermatt 199.7 327 - - wck[sc_ExTjZqAGtAvC_F~g@pDlIXx]iIfGeHeAaE|AmKrK_`@aBiNbSqYdDwElE{BsC}FnLeKni@cCrNv@`LdEtDnCiEvIb@lDwB|StJvXfBF|DtFhHqAtStMdc@dDzr@bHxYbXjB|YsE`CiB_BuHrDsHjE_BkBxBvCFh@cD|@fCnAyEYnCtBb@hJWa@yAjHlElStCz[|T|LzCnYzZu@z]lEbWdSxUdH~a@a@tf@tCJEjImI`b@rBrHnJpJgGpRuA~[|Mx|@fFpErHt^}Cd{@~Ery@sDlLfCvGw@dCuO}AmFpAaCbOyMzGeDzOQbYfF`\\k@fUjGt[`C?d@ZwLlF}BxHiJ`GgB~IaJ}EwBcOyQjG}F{OFzXuCn@}HgHyFnBlDbBnGfP`Bva@xM|SdApN|V|BzC~C^wA~Pt_@vOpK`L|DbLe@jPdF`VdBtZtO",
+   "lands": "CH121.7 IT24.5 CH49.4",
+   "fast": "5",
+   "instead": [
+    "上阿爾卑斯山口 Oberalp Pass",
+    "富爾卡山口 Furka Pass"
+   ]
+  },
+  {
+   "row": "geiranger jotunheimen 198.4 334 - - u|{d@owkCgJdQ_BsB_@lIOqEiCsA}T|JwCuBgH~DaEbMqHuCiEdAec@y]sFbV_Ih|@_HmD{FkUoI|FiF@wGpYy@lq@qZdM}CdOeF~H}@iBWrLcDvC_@dY}DiB_B_OkJkFsAkG{FsEaMm`@_MoOkIqhAaUOg@eYcF}ZnGe]sCsNrFad@hP{[|Ge_@rIsLtCHjBsFD{n@fRiIpA{Fa@}FeE_AcXiw@{B{@e@eTbCuJ~HkHzAwMfO_IhEhDhGoApGg^`PgQpEurAfCuJhQaJhKgNtIgBhRqTla@yt@dBaP|KwSdHquB|Oun@pLalA|_@olAbEecAk@_i@rNohA|Dgs@hD}FzFjDjCiCpVcw@|Vo^dIoA~N}XlFQnEkX`HiIhFwSvCJvDkIhE~K|HwSMxErCbEgAhm@kGh}@{EnJkClw@xF`TvGbv@tAjjB{D`eB`@x]rH~b@",
+   "lands": "NO",
+   "fast": "0",
+   "instead": [
+    "蓋倫格山路 Geiranger–Langvatnet (Fv63)"
+   ],
+   "boat": "Eidsdal – Linge"
+  },
+  {
+   "row": "geiranger oslo 354.3 518 - - u|{d@owkCgJdQ_BsB_@lIOqEiCsA}T|JwCuBgH~DaEbMqHuCiEdAec@y]sFbV_Ih|@_HmD{FkUoI|FiF@wGpYy@lq@qZdM}CdOeF~H}@iBWrLcDvC_@dY}DiB_B_OkJkFsAkG{FsEaMm`@_MoOkIqhAaUOg@eYcF}ZnGe]sCsNrFad@hP{[|Ge_@rIsLtCHjBsFD{n@fRiIpA{Fa@}FeE_AcXiw@{B{@e@eTbCuJ~HkHzAwMfO_IhEhDhGoApGg^`PgQpEurAfCuJhQaJhKgNtIgBhRqTla@yt@dBaP|KwSdHquB|Oun@pLalA|_@olAbEecAk@_i@rNohA|Dgs@hD}FzFjDjCiCpVcw@|Vo^dIoA~N}XlFQnEkX`HiIhFwSvCJvDkI|C`KdBg@j[yzAbIaBbKfE`OUdHkGbK~KbIeI|IjCnDgApIub@Meg@pSaThTaHnG}YhGy_Ae@{RjGmWxC_j@e@{`@xNkx@|]sUbLrC|DoIzFsAhEmKpJs@~FgFpCsPxIyKvZ_A~TmQxDiN@{YlP{^`E?`F}DrDf@jMdQtGaAjJpEhFwCxCh@~O}RrW~H`U{A`IeFtQuc@vIgm@xImXzSoUl@eP~IkZoA{o@nIkVnHop@jOoe@nHgr@xE_Mb[oZhLu`@zSkSnPsa@dOaGhb@oG`H_EvSv[~K`I|e@bFdKqExFpCl[KlPdQzHhCnNOtGhJbIdZ|L`E`Wo]pMhDpSeIrXlXvPyHhNxL~UqEzIlLbObf@zSfZ`BjOrIzGlO~_@PxUdIfj@nM~b@}CzMw@{A",
+   "lands": "NO",
+   "fast": "=",
+   "instead": [
+    "蓋倫格山路 Geiranger–Langvatnet (Fv63)"
+   ],
+   "boat": "Eidsdal – Linge"
+  },
+  {
+   "row": "geiranger preikestolen 470.9 897 - - u|{d@owkCgJdQ_BsB_@lIOqEiCsA}T|JwCuBgH~DaEbMqHuCiEdAec@y]sFbVgIx|@wG}D{FkUoI|FiF@uGfYiB~t@aR|CaF~D}CdOeF~H}@iBWrLcDvC_@dYyGqFeAvALfqA}CkJoArBjF|b@mEjc@jClm@y@f\\|H`qAzPeEfEjCzA`YdEyGhYoAxGlb@z@bXhJrRfA~Prh@xtBtItI|G}TzLyEvFu~@hK{[MuSxKgRhHmEdDqJvEvHrGPA`BFaD|BrOnDvCdBy@jEao@`CuOnEwCbCwL~B}a@tLuKfXur@zJwJbEX|Cx_@rDlAvWorAfEiJvAvCrBui@qGsNWiHrBxErHkCp@}^nDqNmBi\\rBgHp@vOxCzDhLnAdAtByIhGaFnUiEdbAbClh@hHsSf[tz@lCuE^zFjAuHd@fWpD_DbC~BnCqDhCb@hJ`XdBw[dCdAvOkQpLpHrKv@z_@kHdU~\\pJ|G~WoqBt@cB|Cf@tDuIhJ}k@bRv@tGmM`a@zB~RkaA~Bm^vJeGvAea@zKcKxEtBtOiLbD|ApAiJvHiFlAg`@pBwDdIv[|C|BrBzO|S~YIfd@{F|NGpP_GtRrA`kAaJhKoAzG{Bt\\r@jVdS_XzPpF`OzLfMfA~D|JfJbAJxOhDnFbCS}@uPlC`I~KbHxCwChIdBlEgBxF|EhGbP@rG~Rl^lHgC|Fp@CwEzD{DWyJzKsMvDfFzH`A`LxW`@iChIiBtEeRhGgF|HdNtEqDdCl@hCcEtEtE~Ja@l^jWdExHrMFbFyw@jL{GrFmPd@uPlLmq@{@kXbJ{F`HxEb_@a_AbKqHlLnTbIn]bNhJlFzNbL}F^`FyEzMhThPvHlDfEqBpEbBzTtTfJ_B`EfDrH}AlG`I`I`@jb@bShE[pD~EpJCtHfG`OkBz@nC|Eg@nBmFdJeBrFvC|GW`FaEfHp@z[sMfEbHlAeNrLaPjHuSdLkMpA_IpUeWpAuH\\`CdDcJqAiEzLtBjW}Lf@bGlQd^bGeHpDRlFaKpCt@`D}B`MoTlGpOnD_DfDh@lJbJSnJjG~STjLjGrLhG`_@rJBjGzKhKjFr@tRzEzIbG|g@EhKlJhUlAmInDtA@{ChF_@|HaLdCpCpKd@bCYxB_HrChIN_GLzDlP}EpFf@bCdDrEd|@lH`KzBvK`Tx}AvQoCfL~ZnFk@vIiQ?zEv@cBnG`CiBwNrFcEnDrCb@gU`M}]zYdoBlExIXhUzEzC|Crp@lDpDtIaQTgu@zHaH|FePeAw`@tDgC",
+   "lands": "NO",
+   "fast": "0",
+   "instead": [
+    "松恩山路 Sognefjellet (Fv55)",
+    "蓋倫格山路 Geiranger–Langvatnet (Fv63)"
+   ],
+   "boat": "Eidsdal – Linge, Festøya – Solavågen, Hella – Vangsnes, Hjelmeland – Nesvik"
+  },
+  {
+   "row": "geiranger stockholm 621.6 858 - - u|{d@owkCgJdQ_BsB_@lIOqEiCsA}T|JwCuBgH~DaEbMqHuCiEdAec@y]sFbV_Ih|@_HmD{FkUoI|FiF@wGpYy@lq@qZdM}CdOeF~H}@iBWrLcDvC_@dY}DiB_B_OkJkFsAkG{FsEaMm`@_MoOkIqhAaUOg@eYcF}ZnGe]sCsNrFad@hP{[|Ge_@rIsLtCHjBsFD{n@fRiIpA{Fa@}FeE_AcXiw@{B{@e@eTbCuJ~HkHzAwMfO_IhEhDhGoApGg^`PgQpEurAfCuJhQaJhKgNtIgBhRqTla@yt@dBaP|KwSdHquB|Oun@pLalA|_@olAbEecAk@_i@rNohA|Dgs@hD}FzFjDjCiCpVcw@|Vo^dIoA~N}XlFQnEkX`HiIhFwSvCJvDkI|C`KdBg@j[yzAbIaBbKfE`OUdHkGbK~KbIeI|IjCnDgApIub@Meg@pSaThTaHnG}YhGy_Ae@{RjGmWxC_j@e@{`@xPg{@|[wRbLrC|DoIzFsAhEmKpJs@~FgFpCsPxIyKvZ_A~TmQxDiN@{YlP{^`E?`F}DrDf@jMdQtGaAjJpEhFwCxCh@~O}RfQjHxQGxPmFtFoIzK}ZvIgm@tHaVfHoMvKkIl@ePfJe]sAum@pImVhH{o@tOag@zGap@fFyMb[uZ|Ka`@|SiSbOg_@aE}GnFgYxLwO~HgT|JeEbPch@jKSdIuMjBaLrIiCdPjCdOgApJzFzOkFdEdG|BMpE{GnI]tPmPtD@lMqc@fYeMtGuIrSuFnJ}k@dIohAzMu]^m_@fNum@`LgG|MDnI}LjDr@`_@am@vKe@nPfIpNh@dKgYfRi[ImMrJca@`\\wIfTiQ~Dx@dDwG~GhEnJgOlPuc@dBsn@hPwJfI}YrAeS~IgJ`JaAvD}J`JgeAgNcr@d@k}@dEeS`PmEnPc]`UsNzEyIjYusAxAwi@rOkbAfFyGjMyErJqQpY{GrCgEcBa_@kGwIQmr@sCkb@sHgVH_MdWcsBjDifAxKan@jOwQnG_e@bAirAwG_g@AoyAmCeWxCkYxN{a@jAmRlFyFxCem@pLef@_@kg@bF}qA_Bg[bDug@mK_UiPiJ{BaGs@gVeF{VRy{@_Fqz@kIsg@eWwd@iC}c@aOcaAqIkSkCs|@}E{FwQe@_Y}YkV{l@gMgq@sKuuA`Gsf@Oi_@oFaj@sRcbAE{JzIqg@kIke@FmwAsIsj@Rkb@eEoXbBcg@_FaT`QorDlQes@|Jwt@p]c|@dJma@z@kShLkT`He`@zM{PnTkHxC{DvI}o@}F{PbGoQ|c@wi@",
+   "lands": "NO358.4 SE261.6",
+   "fast": ">",
+   "instead": [
+    "蓋倫格山路 Geiranger–Langvatnet (Fv63)"
+   ],
+   "boat": "Eidsdal – Linge"
+  },
+  {
+   "row": "geiranger trondheim 199.2 418 - - u|{d@owkCgJdQ_BsB_@lIOqEiCsA}T|JwCuBgH~DaEbMqHuCiEdAec@y]sFbVoHh{@oHmC{FkUoI|FiF@wGpYy@lq@aYfKmEbQeF~H}@iBWrLgDjDm@`YgGaGCwJkJkFsAkG{FsEaMm`@_MoOkIqhAaUGwMtMcKaFet@os@wM{}BgOoyAgIqa@gL{RsNfCqC_CwSim@_AoAqF`ByLoRoOod@cF]wE{IrBkQaCiY}HyOwCad@yE}MSiSiRi\\sB_RkPavCoFiTwJfC}JcRuCea@Uma@rBcPkGaKeAeWeGhCeCsGkKouAfAyN{G{vB{Hcs@v@}c@uCuW~C{a@sEqYoEubAY_eAmDei@zBuWyPw_@qCRyHwLb@u`@uMy|@a@{k@kCuC^iIkJwc@Scf@fFa]_Bui@tJcn@sI_Yn@{u@aBeWiJ_MkNsEmFzAaP{MeNjCkCgD",
+   "lands": "NO",
+   "fast": "1",
+   "instead": [
+    "蓋倫格山路 Geiranger–Langvatnet (Fv63)"
+   ],
+   "boat": "Eidsdal – Linge, Molde – Vestnes, Halsa – Kanestraum"
+  },
+  {
+   "row": "glacier helena 224.6 241 - - wpt\\beodA~WhPzb@js@|I]lCoCzE`K~KEtMdXlOjD|M}BpBvn@hPfWnoA`C`BqBvRIrCa]lNrAlNcJjW}Cf@mgAnLdCtBqB`LH|FkHlN{BfGkMnQyQdCoIlL_IG{FfDcErWqGtbAKl}@aLdi@y]x_@yIh\\q]jOcJt^_C~UeN~TkWtA}Gbb@{Ift@k_@dSmUpW}JnH{JpGuAxGoVjOqLvDSzDfFvXeNbIGuE}\\cFyF_Bqk@iFmKiAySdNmg@xAa^zUcr@fVcZnDbCbQEdQqLpLoOzIcDpUc}@nMaW~Em`@tGk@xMaTdd@{I~BsErQuFtUkVdIk`@lMemA}B{TdCoHK}T{AcKqFcEsDqQ}Bg@jDuCtCmOaBgr@qQao@vEa`@",
+   "lands": "US",
+   "fast": "0",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "glacier kelowna 471.7 559 - - wpt\\beodA~WhPzb@js@|I]lCoCzE`K~KEtMdXlOjD|M}BpBvn@hPfWppA`CfDrc@cCtRxJnYbDdo@dGbUt\\j]bPtFzHvRl@|PyFl`@{EjINnKnI~Rle@jf@xDdy@k@dGeIlKfLrtAiAnPfDlFgOlj@iXdc@}@jYjKfq@xMzI`Khf@kEjHwc@bL}@zFaO~PaObIaPjB_IqAsUvU{MnBqRtNsLtE}XyAiF`I_PhHeOl_@oFlE{Kr^iDfaAlG|j@s@dTsHzKiZzP_SzRq`@`SgOzY_XlTaEvI_OxGaEhOcOpJVlQmElKpB~J{Aly@yQeFoPlEiJxRih@~CqPrRiU~JkGvMaNlIcEfI`ApRwG~KuSdHgk@xEoIrGa@x_@}EhZgHbLvAfg@iC|Y`ZpnA[v[`DrNd@p^lUzQ{BfPfBpTvZhl@u`@fl@{CvPy[iNsCrD_M|AoWzK?fh@|CrVaG~h@oJ`GcKzY{Dhb@dB~G}ApQdCzKqDbBeGgIgK`@wG~F_CrIpNdIz@nFyCz\\iJlWa@zq@rDz^t\\zl@iB`F`A~MeG|BU~MjLpKhFQdCjJeFjJ`FYxCvGlJ?rAnBnOmHpC\\nHzPvBbh@vEtI`KtI|AkElJcD`Nj@dGuCdNpIpEnWl@jReDh^aHrPdCvWuFbNnRb~@sVl@mHfDgPO}F}IkCAuLjIcNuHyAfIbKv_@`Dje@xIlJbMOpQ`J|GZdBdMnS~XuEvWDz]yO~NwBlOk@|t@qFlIaH\\wPoFqHjA}]iMqM|F_NdOkTkEqG|G_SfEeDdEaPr@aCnD{AzTwK|E_JMmGvCiV{FcG}EoNjFwOdTkEiBeMsV}UkKoQkCsLfD{Ku@mYdXaTzDkCcC_J`MaJLwJeM_HeEoChAcFyFkPnA{M|UwCnRtEddAy@`DoCMnD|HmE|m@}FrCtCnKwB~LFnm@",
+   "lands": "US202.4 CA269.4",
+   "fast": "0",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "glacier multnomah 598.6 639 - - wpt\\beodA~WhPzb@js@|I]lCoCzE`K~KEtMdXlOjD|M}BpBvn@lQxWxnAnBrAqBzQAhAsVjCqFfMnBlNcJxTgAvCnPkApgAjI{CbAbIvIeA~F{GzSiBtOaN`M_E`HxAfQcJ|HdYfJoAnE~DfDpe@jIoC~EjC`B~u@dHfL~@rSLpd@iI`}@tA~Fx_A`K~BrCbzA`@tHfF|CrHNzTzFn\\vElDzDzn@lN`Hx@lDvCmAxFjBdHtNp_@cd@pYcO|@}ChKBfKjS|FvAkEnHbB|F}Ifc@kG`D|A~K}Ejd@jBpMxEtDMpQrCdMnNdNaArQhC|MgD|[kEbFwArRyV|^}Mje@x@dNqI`Vg@bU}Mns@A|u@sF|J{@lPaErKuJ|Ar@|RoE|UrDtd@mGr^p@`ZoKvUKtJkHnKuCrU{IbPh@hRkJt`@lB~|@uDz[tBz`@}Ize@qH`KrAxKsIl]gGnDaCtJsCL_B~Ep@v\\aEvRjC|`@gDlX{JhEaFvHG`I_ShNkGdr@sB~bAbB`XdZnoA_EvrAhAdQ~IpSz@ldAjb@zkAlPpRfWrh@hv@nnArj@xy@bThThQrf@pDl]pWpa@|]j}Aby@hsAfEhVlVzA|ElC~g@~sAp^pQtTnQlJ|Az[bQvJvPlDxTzTjd@hd@dh@zMb@f`@|LhXzi@jDrQhOtT`TdMd`@sAd`@|HhD|Hx_@fXlOdEha@PtUkFRdZzRdGh@`KvIr@|SvZ|Ym@zP|K~j@j@|KrRnNjo@pGfDjZsKdFjgArGvh@hd@pjAiC~]hJb`CjM`mA`Oze@`Mvy@lRr\\bPfoB|Ad|@uFdT}R|Y_Dxg@fR~d@rWv{AzRnc@h@hLmJtPpEnSeAns@dHrTrNfP|CtV{FfYoHxCoGiB{GbAyDlD{Fjg@mJtPIve@dE|JIlP_Ntl@s@`OhDrz@zIpw@kEldAnQfj@vP`[pf@|xB",
+   "lands": "US",
+   "fast": "Q",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "glacier northcascades 534.2 633 - - wpt\\beodA~WhPzb@js@|I]lCoCzE`K~KEtMdXlOjD|M}BpBvn@lQxWxnAnBrAqBzQAhAsVjCqFfMnBlNcJxTgAvCnPkApgAjI{CbAbIvIeA~F{GzSiBtOaN`M_E`HxAfQcJ|HdYfJoAnE~DfDpe@jIoC~EjC`B~u@dHfL~@rSLpd@iI`}@tA~Fx_A`K~BrCbzA`@tHfF|CrHNzTzFn\\vElDzDzn@lN`Hx@lDvCmAxFjBdHtNp_@cd@pYcO|@}ChKBfKjS|FvAkEnHbB|F}Ifc@kG`D|A~K{Eje@hBpLxEtDMpQrCdMnNdNaArQhC|MkMtv@yV|^}Mje@x@dNqI`Vg@bU}Mns@A|u@sF|J{@lPaErKuJ|Ar@|RoE|UrDtd@mGr^p@`ZoKvUKtJkHnKuCrU{IbPh@hRkJt`@lB~|@uDz[tBz`@}Ize@qH`KrAxKsIl]gGnDaCtJsCL_B~Ep@v\\aEvRjC|`@gDlX{JhEaFvHG`I_ShNkGdr@sB~bAbB`XdZnoAqD|yAzKp^j@zaAtIf[iDnOOxoD_Ojp@`F~q@\\vqBrGjr@e@f~@ew@|_BkHrDkDpNcBrXlCdgAgC~c@}Dt@ybAdnAcKjFaKhZt@vWsBhAsFl_@aEnAkHmByGhH_CjSlC~j@y@hg@dY|{AFdQhHfSs@nYaQ~o@vCb_@qE~m@wJnG_H_BsE|CuD{@mLnMu]mIuKfCiCrJa_@wLmMlAiWvZaPvFyLcBcGgHeI`A}OuWwLhQwIbDoA`[oG`UUzV}HnX~C`TpHvIrA~IW|b@bEf[xHbG[fQoHbZu\\`LcKxKkKVaOfGeHx^aS~[eSxn@iZbq@hEd`@{Fn]t@ji@vKjQrFrBnHkBjNfHdEw@kEdKnMhZoA~MqJjBoFrKmOjIqe@hi@cg@p\\eJtPNl_@}Mzt@bKfQNpGrIi@r@xBoLhLUnW|Eb\\PyC",
+   "lands": "US",
+   "fast": "<",
+   "instead": [
+    "北瀑布公路 SR-20 North Cascades Highway",
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "over": [
+    "北瀑布公路 SR-20 North Cascades Highway"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "glacier northcascades 673.5 737 - - wpt\\beodA~WhPzb@js@|I]lCoCzE`K~KEtMdXlOjD|M}BpBvn@lQxWxnAnBrAqBzQAhAsVjCqFfMnBlNcJxTgAvCnPkApgAjI{CbAbIvIeA~F{GzSiBtOaN`M_E`HxAfQcJ|HdYfJoAnE~DfDpe@jIoC~EjC`B~u@dHfL~@rSLpd@iI`}@tA~Fx_A`K~BrCbzA`@tHfF|CrHNzTzFn\\vElDzDzn@lN`Hx@lDvCmAxFjBdHtNp_@cd@pYcO|@}ChKBfKjS|FvAkEnHbB|F}Ifc@kG`D|A~K}Ejd@jBpMxEtDMpQrCdMnNdNaArQhC|MgD|[kEbFwArRyV|^}Mje@x@dNqI`Vg@bU}Mns@A|u@sF|J{@lPaErKuJ|Ar@|RoE|UrDtd@mGr^p@`ZoKvUKtJkHnKuCrU{IbPh@hRkJt`@lB~|@uDz[tBz`@}Ize@qH`KrAxKsIl]gGnDaCtJsCL_B~Ep@v\\aEvRjC|`@gDlX{JhEaFvHG`ImGnBuKvMwFzs@cBj~@bB`XdZnoA_EvrAhAdQ~IpSvBrjAn`@teAlPpRfWrh@hv@nnArj@xy@bThThQrf@pDl]pWpa@|]j}Abz@xuAt@d{BtGz_@F~c@nE`Vj@daDs@bpA}H`hBIvtIvKlXjm@fx@dBxIbc@uFhDpr@kDx^jCnTwBvSAxk@sGnt@iG`V`@`fBwBhSef@pm@sZ|cAkMbPuEvRsWvPaBpUuMxZeEx_@vFvp@sFzFkOd|@oYzg@gCbJWjVwO~JmZ`m@u[zIyGxMyLdC_BzDrDbNtIrAbCnMk@vo@oOr\\wB`W{FpPMjOoKzK_EbSQhWaXja@tCdg@mN`[cBrh@xAfHcV|p@qDtNaA`YoBpByNxDqc@c@eSuC_LdE}UcBwNvFqGlOsG`D{K|QwWiJoNkQwS_JgTx@cTwNa`@rEaz@`A_P~AuGrDSqc@_EuDm@sHqMgIsFiX}V}g@zB}UcCc`@tB{OcDgXSkp@~DeUuA{l@`J{]qIoA{QiYqXoA_AeFaNNaEnGcGyA_K|BoWbUqDyByN|CkM}jA{ImJIcMw_@mNgGoRuLsGsJyVmXaa@K}MoGaDsF_V",
+   "lands": "US",
+   "fast": "Q",
+   "instead": [
+    "北瀑布公路 SR-20 North Cascades Highway",
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "glacier rainier 570.6 644 - - wpt\\beodA~WhPzb@js@|I]lCoCzE`K~KEtMdXlOjD|M}BpBvn@lQxWxnAnBrAqBzQAhAsVjCqFfMnBlNcJxTgAvCnPkApgAjI{CbAbIvIeA~F{GzSiBtOaN`M_E`HxAfQcJ|HdYfJoAnE~DfDpe@jIoC~EjC`B~u@dHfL~@rSLpd@iI`}@tA~Fx_A`K~BrCbzA`@tHfF|CrHNzTzFn\\vElDzDzn@lN`Hx@lDvCmAxFjBdHtNp_@cd@pYcO|@}ChKBfKjS|FvAkEnHbB|F}Ifc@kG`D|A~K{Eje@hBpLxEtDMpQrCdM`OxNkAbQtC~NyDzZkEdFuAnRsVr^yMde@p@`NeHxQyAbZ{Mfs@A|u@uIlSd@bH}DjKaKzBz@|QmExUpDzd@{FzYPda@_K`SMfKeH~JwCzU{IzOd@bSiJx_@jBr}@uD`[tBna@{Ize@qHbKrAhKsI|]sGxDcCzJsCDcAnC`@~^aEvRjCz`@iDnX{JjE_FtHGbIwHvCmJzLeF`q@oBr`AzA`WjZvpAaElrAhAhQbJvTT||@dB|K~_@ndAbQrS|Vfh@|u@|mAhj@ny@tT|TfQbf@rDz]nPtUjNf_@vUfiAd{@xyAThwBvG``@Tjf@~D~Sh@|rCu@h~A}HhgBI|uI~KvWjl@nv@dCvJ|b@_FfBhKpAnf@kDz]`CzTiBzL\\ve@gIzaAiGvUd@r|AfQ^lGiD|Vcj@vH}DtRm\\bReLvJzBxY|Q|Ka@nInXtH`HpJzVzObIlGjObFgFhAba@kCzHc`@~i@gFj@mJ`ImGtMgMhv@FxCpFz@lI`Pk@xNrDjW~DdIvCRBjKzMp`@eBx|@zDpLh@rRrEvBpD~Ir@zRi@tx@gFrTu@vShUb}@q[z\\aEb^gI~MhEjIcHdAoEkCqDf@cKuIeLk@dGbI~V~MoOdIaBm@_OvKxBxGoIfa@fBrAjCmEmCxI`BnBgAhNeI_C",
+   "lands": "US",
+   "fast": "M",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road",
+    "史蒂文斯峽谷路 Stevens Canyon Road",
+    "卡尤斯山口 SR-123 Cayuse Pass"
+   ],
+   "over": [
+    "史蒂文斯峽谷路 Stevens Canyon Road",
+    "卡尤斯山口 SR-123 Cayuse Pass"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "glacier rainier 608.4 713 - - wiw\\zkmdAzDGbHuN~D[rPxa@~LvBrSlPr@rG~Ca@bXtQbb@dp@jGtEBtCdK?lCoCzE`K`JgA~PzZ`NvCfMqCfCjo@lQxWxnAnBrAqBzQAhAsVjCqFfMnBlNcJxTgAvCnPkApgAjI{CbAbIvIeA~F{GzSiBtOaN`M_E`HxAfQcJ|HdYfJoAnE~DfDpe@jIoC~EjC`B~u@dHfL~@rSLpd@iI`}@tA~Fx_A`K~BrCbzA`@tHfF|CrHNzTzFn\\vElDzDzn@lN`Hx@lDvCmAxFjBdHtNp_@cd@pYcO|@}ChKBfKjS|FvAkEnHbB|F}Ifc@kG`D|A~K{Eje@hBpLxEtDMpQrCdM`OxNkAbQtC~NyDzZkEdFuAnRsVr^yMde@p@`NeHxQyAbZ{Mfs@A|u@uIlSd@bH}DjKaKzBz@|QmExUpDzd@{FzYPda@_K`SMfKeH~JwCzU{IzOd@bSiJx_@jBr}@uD`[tBna@{Ize@qHbKrAhKsI|]sGxDcCzJsCDcAnC`@~^aEvRjCz`@iDnX{JjE_FtHGbIwHvCmJzLeF`q@oBr`AzA`WjZvpAaElrAhAhQbJvTT||@dB|K~_@ndAbQrS|Vfh@|u@|mAhj@ny@tT|TfQbf@rDz]nPtUjNf_@vUfiAd{@xyAThwBvG``@Tjf@~D~Sh@|rCu@h~A}HhgBI|uI~KvWjl@nv@dCvJ|b@_FfBhKpAnf@kDz]`CzTiBzL\\ve@gIzaAiGvUd@r|AfQ^lGiD|Vcj@vH}DtRm\\bReLvJzBxY|Q|Ka@nInXtH`HpJzVzObIlGjObFgFhAba@kCzHc`@~i@gFj@mJ`ImGtMgMhv@FxCpFz@lI`Pk@xNrDjW~DdIvCRBjKzMp`@eBx|@zDpLh@rRrEvBpD~Ir@zRi@tx@gFrTu@vShUb}@q[z\\aEb^sIlQtCjFtB_BjD`Avf@x{@_GxEgE{CnB`F{BvK{O~G{Qxn@sU`Rb@n\\eEzL]vp@wKL?mBrC}[`FyJcAuM`DmH~@wWkMcK}L}RQlCoBwN`GtEoD}GdAmFyE{E",
+   "lands": "US",
+   "fast": "K",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road",
+    "史蒂文斯峽谷路 Stevens Canyon Road",
+    "卡尤斯山口 SR-123 Cayuse Pass"
+   ],
+   "over": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ]
+  },
+  {
+   "row": "glacier rainier 595.0 688 - - wpt\\beodA~WhPzb@js@|I]lCoCzE`K~KEtMdXlOjD|M}BpBvn@lQxWxnAnBrAqBzQAhAsVjCqFfMnBlNcJxTgAvCnPkApgAjI{CbAbIvIeA~F{GzSiBtOaN`M_E`HxAfQcJ|HdYfJoAnE~DfDpe@jIoC~EjC`B~u@dHfL~@rSLpd@iI`}@tA~Fx_A`K~BrCbzA`@tHfF|CrHNzTzFn\\vElDzDzn@lN`Hx@lDvCmAxFjBdHtNp_@cd@pYcO|@}ChKBfKjS|FvAkEnHbB|F}Ifc@kG`D|A~K{Eje@hBpLxEtDMpQrCdM`OxNkAbQtC~NyDzZkEdFuAnRsVr^yMde@p@`NeHxQyAbZ{Mfs@A|u@uIlSd@bH}DjKaKzBz@|QmExUpDzd@{FzYPda@_K`SMfKeH~JwCzU{IzOd@bSiJx_@jBr}@uD`[tBna@{Ize@qHbKrAhKsI|]sGxDcCzJsCDcAnC`@~^aEvRjCz`@iDnX{JjE_FtHGbIwHvCmJzLeF`q@oBr`AzA`WjZvpAaElrAhAhQbJvTT||@dB|K~_@ndAbQrS|Vfh@|u@|mAhj@ny@tT|TfQbf@rDz]nPtUjNf_@vUfiAd{@xyAThwBvG``@Tjf@~D~Sh@|rCu@h~A}HhgBI|uI~KvWjl@nv@dCvJ|b@_FfBhKpAnf@kDz]`CzTiBzL\\ve@gIzaAiGvUd@r|AfQ^lGiD|Vcj@vH}DtRm\\bReLvJzBxY|Q|Ka@nInXtH`HpJzVzObIlGjObFgFhAba@kCzHc`@~i@gFj@mJ`ImGtMgMhv@FxCpFz@lI`Pk@xNrDjW~DdIvCRBjKzMp`@eBx|@zDpLh@rRrEvBpD~Ir@zRi@tx@gFrTu@vShUb}@q[z\\aEb^sIlQtCjFtB_BjD`Avf@x{@_GxEgE{CnB`F{BvK{O~G{Qxn@sU`Rb@n\\eEzL]vp@wKL?mBrC}[`FyJcAuM`DmH~@wWkMcK}L}RQlCoBwN`GtEoD}GdAmFyE{E",
+   "lands": "US",
+   "fast": "L",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road",
+    "史蒂文斯峽谷路 Stevens Canyon Road",
+    "卡尤斯山口 SR-123 Cayuse Pass"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "glacier rainier 636.7 713 - - wpt\\beodA~WhPzb@js@|I]lCoCzE`K~KEtMdXlOjD|M}BpBvn@lQxWxnAnBrAqBzQAhAsVjCqFfMnBlNcJxTgAvCnPkApgAjI{CbAbIvIeA~F{GzSiBtOaN`M_E`HxAfQcJ|HdYfJoAnE~DfDpe@jIoC~EjC`B~u@dHfL~@rSLpd@iI`}@tA~Fx_A`K~BrCbzA`@tHfF|CrHNzTzFn\\vElDzDzn@lN`Hx@lDvCmAxFjBdHtNp_@cd@pYcO|@}ChKBfKjS|FvAkEnHbB|F}Ifc@kG`D|A~K{Eje@hBpLxEtDMpQrCdM`OxNkAbQtC~NyDzZkEdFuAnRsVr^yMde@p@`NeHxQyAbZ{Mfs@A|u@uIlSd@bH}DjKaKzBz@|QmExUpDzd@{FzYPda@_K`SMfKeH~JwCzU{IzOd@bSiJx_@jBr}@uD`[tBna@{Ize@qHbKrAhKsI|]sGxDcCzJsCDcAnC`@~^aEvRjCz`@iDnX{JjE_FtHGbIwHvCmJzLeF`q@oBr`AzA`WjZvpAaElrAhAhQbJvTT||@dB|K~_@ndAbQrS|Vfh@|u@|mAhj@ny@tT|TfQbf@rDz]nPtUjNf_@vUfiAd{@xyAThwBvG``@Tjf@~D~Sh@|rCu@h~A}HhgBI|uI~KvWjl@nv@dCvJvc@mD~Cfq@kDz]`CzTiBzLExu@cHxq@iGvU`@`fBcB~P_g@jp@oZvcAuMtPeFdS_WjPyAhUwMnZgEz_@xFnp@oFrFoOr|@{Tb]}Hrl@}N|Iy[nn@_[fIsGpM_NtDVjJtOlI`BpKgBdr@qO`]sLj|@sI|GaEvRUrWsWz`@fAtVz@lE~RlF~G`_@|MhKhQ~l@pKjJxYxt@p[zV}Ah_@tCzLfRdB|WaHvIEtCdSfJxAnB~FtjCJfGiIbHPtJbI|P~AzAcC_AwL~GmMjFfKhByCq@qFxB{@`YhPzGyKbMif@`Ecr@aCal@~Aew@jImVcAuM`DmH~@wWkMcK}L}RQlCoBwN`GtEoD}GdAmFyE{E",
+   "lands": "US",
+   "fast": "P",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road",
+    "史蒂文斯峽谷路 Stevens Canyon Road",
+    "卡尤斯山口 SR-123 Cayuse Pass"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "glacier regina 565.9 613 - - wpt\\beodA~WhPvVzc@vIzHBtCjLQrCgVkDaJvDoMVs\\bh@}j@`Cge@`^c_@fA}HjI}JzJcBxZ{R`IoAzByNnHeFnGUuFax@_[md@aF{]qKgIuY}h@qHuCwJsL}LsWyDK{IfGaGSs_@h`@uG|QqHeBl@sCiBsAtBcFeC[QaDoMvC}KaCkTpUyNrFmDjLoEp@oFpGuBgCk@tRuDdEkAjMeLCiLxGqGuFyRyDmPbGmMmA_IpK_R~@sQsBoV_WeZmIiXqNwOa@{f@uh@wVJoKtHkKuAkx@ijB_DkWsRaTq[kv@cE_[cMmMqHkZsIuHyDi^aoAcFmXjAaKrHmJV_AoIiSo@{a@wvDn@uhCcF{Pk]s`DJqiAyGyoBM_pBcEyYsPci@yB}V[qiGaImTcYoXqd@_`AcDuCmK_@{CyOrGwInIg]|QqYmCwTeDgvA|Oor@Sm^`KkoAc@w`AcL{f@OyiD{Gk`@gCcdEqLktAKgt@yYccBS__@eLyc@OciDuRk~@eUci@iKgqAca@ciAw]}cBkQeh@h@ykAcf@akBwB_^gRinAaAqiBePw`@_Du[r@ov@dGg]a@{{@yOaa@Yga@_Jeg@cB_f@pDi^_Ge|@`AozIwKypA~b@eeBDooBbDeUzJgKlBcPcAcjDhBiMgBgROoqHe^gAw@oM",
+   "lands": "US114.3 CA451.6",
+   "fast": "1",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "glacier saskatoon 555.7 639 - - wpt\\beodA~WhPvVzc@vIzHBtCrM{@jB}TkDaJvDoMVs\\bh@}j@`Cge@`^c_@fA}HjI}JzJcBxZ{R`IoAzByNnHeFnGUuFax@_[md@aF{]qKgIuY}h@qHuCwJsLeNqXmNxGaGSs_@h`@uG|QqHeBl@sCiBsAtBcFeC[QaDoMvC}KaCkTpUyNrFmDjLoEp@oFpGuBgCk@tRuDdEs@zL_Ob@kHfGmI{FyRyDmPbGmMmAyHpKwZh@kJuBeUgVeZmIiXqNwOa@{f@uh@gU?_M`IsHIc{@ulB_DkWsRaTq[kv@cE_[cMmMqHkZsIuHyDi^aoAcFmXjAaKrHmJV_AoI{RKib@{wDn@uhCcF{Pk]s`DJqiAyGyoBM_pBcEyYsPci@yB}V}A_oG_G_OcYoXqd@_`A{QcGmKi`@lDaE~BaOwBqKCgz@q|@w~@gH}Ye\\ev@iNkEuYs@qM}\\uo@o{@{KgUalDACq}IqpCB_MyC{f@ZqJsCic@skAyfBUAyLsGSwBqCIg}Bo_AjBkGgDuDxAiw@CyIqMBagKaHebAIo`@qG{[Iu}@kCsHQoTwKg\\Ug_@_H_h@il@}~CifBakCcj@wcDqz@wgB}KmNyI{a@oIsGwCgIgDwYgQm^}OwOaZuv@sDDOuz@",
+   "lands": "US114.3 CA441.3",
+   "fast": "0",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "glacier theodoreroosevelt 613.3 612 - - wpt\\beodA~WhPvVzc@vIzHBtCjLQrCgVkDaJvDoMVs\\bh@}j@`Cge@`^c_@fA}HjI}JzJcBxZ{R`IoAzByNnHeFnGUuFax@_[md@aF{]qKgIuY}h@qHuCwJsL}LsWuIzB{C_AmKwd@yRgV_[ku@yFmCDyGnGy@p@{J`Zk_AbI}g@rUy{@t]y`A|@yLdSeUrRmEbLyIvk@HnM_NlNeEpMiTlEmXtOo]dGo@pE{JrGeBjDeJbVzIpGQ`FaGpeA_j@nYi@hB}LhKeRvg@od@ddAyxA~CaNlUzAnL{IPq}@ra@}hBcBgz@}Hoj@xJ{|@|Tex@^oe@rF@fCm`AtOgc@zEax@dOqe@dXqIrH}VzK}IrXqd@jG_DfGsj@fIuVi@kHpC}N`@osBxYuh@h[goAjGwe@pd@{n@`JcHRoOzI}MhAsOZgcBbSoSfIiBzCkj@pG{\\Qaj@qOs_@mQuXkHsVGon@qHsKrAsR}Aoo@rFmVsIwX~Iy|@_AsaBvGac@rCoyAyKcV`Awi@fKgx@bFi_A`Hy]UisAlEyU}Dup@iAquAlAi\\|Jke@Koo@rCqXgb@{kByGig@_MeUoCgWeUy`AoGqp@ka@okAwf@{{@{SicAcMe_AsHgCeDeg@vA{g@uCc_AjDye@sIsX}A_n@dHwvBbDiNf@unCvGevBKuiA{FaQwo@oeAuJsGmAaJToJ~Ki_@xNy[xc@ur@fNia@pS_`@~u@}lCtBkWh_@eaArHe`@Y{h@oKy_@m@uQlGg]zDkG}A__@~P_i@lZy_B`Oo^r@yi@jHac@pEoRbUc[bFub@KsrAyEa]u@}_AaDyRvB{w@xIwZ\\{VrGiM",
+   "lands": "US",
+   "fast": "6",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "glacier waterton 142.5 172 - - wpt\\beodA~WhPvVzc@vIzHBtCjLQrCgVkDaJvDoMVs\\bh@}j@`Cge@`^c_@fA}HjI}JzJcBxZ{R`IoAzByNnHeFnGUuFax@_[md@aF{]qKgIuY}h@qHuCwJsLeNqXmNxGaGSs_@h`@uG|QqHeBl@sCiBsAtBcFeC[QaDoMvC}KaCkTpUyNrFmDjLoEp@oFpGuBgCk@tRuDdEkAjMeLCiLxGqGuFyRyDmPbGmMmA_IpK_R~@sQsB}A|Dx@dMsIlBuD`P_DViHxQ{DjT~An`@{ChAE~IyElJe`@`PkBnEeCWq@zFxB~GiG|OZpYsEXeFpIiF`@sF~KbAbK|PvK`OzZ",
+   "lands": "US122.2 CA20.3",
+   "fast": "0",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road",
+    "酋長山公路 Chief Mountain Highway"
+   ],
+   "over": [
+    "酋長山公路 Chief Mountain Highway"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "glacier waterton 93.5 135 - - wiw\\zkmdAlDgApF{V`G_A_@yIvJwCxEbCjAa]uCaD~EVdFwG`BiXkB}T{HgVzBgHkOi^wTuQ~BgJ{HyFyRyDmPbGmMmA_IpK_R~@sQsBoV_WeZmIiXqNwOa@{c@}f@wYk@oKtHuGBAtj@nFte@fFpFxBpTlDzCpSzm@M`iAtD`X}E~MiA|\\|MdS`BrN|PvK`OzZ",
+   "lands": "US43.6 CA49.1",
+   "fast": "0",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road",
+    "酋長山公路 Chief Mountain Highway"
+   ],
+   "over": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ]
+  },
+  {
+   "row": "glacier waterton 163.5 193 - - wpt\\beodA~WhPvVzc@vIzHBtCjLQrCgVkDaJvDoMVs\\bh@}j@`Cge@`^c_@fA}HjI}JzJcBxZ{R`IoAzByNnHeFnGUuFax@_[md@aF{]qKgIuY}h@qHuCwJsLeNqXmNxGaGSs_@h`@uG|QqHeBl@sCiBsAtBcFeC[QaDoMvC}KaCkTpUyNrFmDjLoEp@oFpGuBgCk@tRuDdEs@zL_Ob@kHfGmI{FyRyDmPbGmMmAyHpKwZh@kJuBeUgVeZmIiXqNwOa@{f@uh@gU?_M`IuGBAtj@nFte@fFpFxBpTlDzCpSzm@M`iAtD`X}E~MiA|\\|MdS`BrN|PvK`OzZ",
+   "lands": "US114.3 CA49.1",
+   "fast": "0",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road",
+    "酋長山公路 Chief Mountain Highway"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "glacier yoho 337.7 421 - - wpt\\beodA~WhPzb@js@|I]lCoCzE`K~KEtMdXlOjDxJkDfChBlAzl@fKvPNpFmCbMGlqAoCdLeSC@hRxDvIm@|MdClOmCrJwSjPwIrBkm@rn@kc@hUw`@jbAyEjUme@pf@sGl]cH|MyUbPeMvZoPzD_IvJ_T~m@mHdBex@PoWuF{FnFs_AvWiLfTsDnP}GdFkOoBIdNgHjMwWfNcU~X_KhIgLoDqD`AW~CiNjB{IvS_DrT_h@x|@cCn_@aEdOsZbl@k^xg@gHWwLk`@kEwAmbAby@wg@zSsFrHc`@yY{PlBeIpE{AwC}]fPgDmAuJ~BsO_Feu@tBs\\b[u@vOaJ~M{r@vP}XxCwG~EeCcPsGoHcQdAci@xb@s\\vg@}h@zMkl@nc@{WfH{SxUcGh@qOzOqFnP}J|KiE@_O`L_MhYsRzOqIbS_SxViTrQaBbFyCGaKrJoCvMyYx`@OvH{GlL}I~a@m\\xz@y]fn@mWzv@gSt[kF?qSbLeJvJqHdQcE`@qBnDdC}d@uCkV~Oqg@u@_NvKmb@nCgZrRuh@bBqWwBaC_L`C}NrJ_GwHgX}CmC_Kab@g`@zB~G_C`LwUaBmEjB_EwC",
+   "lands": "US95.5 CA241.3",
+   "fast": "0",
+   "instead": [
+    "向陽大道高山段 Going-to-the-Sun Road"
+   ],
+   "at": {
+    "glacier": "麥當勞湖旅館 Lake McDonald Lodge"
+   }
+  },
+  {
+   "row": "grandteton helena 294.5 344 - - krsYbnqbAp@yE`n@|NxPEpYvNhOtAbBhOiClCd@vFgBbJ}FhAgAxG]z\\dEhMqB|EwDBbEjKyAvTqDtBwYdn@iJxFsObVe`CB_C`\\cG`AUdK_bAeAoLrAQtIkH|CiAdm@pAxFgQz_@Itn@gKlAiA~Fw]q@ArKyNG{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVuh@|Cy]q@eDuC_PxT{BbTiRre@gIhGo]qAij@jLcCzNsR~]wYzVaVbHwIbNcHvCugAPm^rQ{qAj@sTlJgJr@iIhRocAm@gT}SuK_EiLbGsTaEq[zUaYzMuTxRoItB{YsL_d@}IyBcT_KcLuVip@sUgJob@Cyp@sP_kA}iAiGcCid@vO}cAxk@}jA|dAgKjQ{V~UiQre@oL~j@wDry@L~m@oBZ",
+   "lands": "US",
+   "fast": "0",
+   "instead": [
+    "南口路與 Craig Pass South Entrance Road",
+    "西口路與大環路西段 West Entrance Road / Grand Loop"
+   ]
+  },
+  {
+   "row": "grandteton yellowstone 171.3 235 - - krsYbnqbAp@yE`n@|NxPEpYvNhOtAbBhOiClCd@vFgBbJ}FhAgAxG]z\\dEhMqB|EwDBbEjKyAvTqDtBwYdn@iJxFsObVe`CB_C`\\cG`AUdK_bAeAoLrAQtIkH|CiAdm@pAxFgQz_@Itn@gKlA{AfGe]y@ArKyNG{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVsd@|C{a@q@gU_OcMkZkAmNtU{pB^u_@{@oFwFkAqAiGbKcM~Dae@eB}TbBv@xDiCfCdBfFuB`HyL|IGtEaH`K{ErHrFhBrIhF}Dd\\nShDaCr@sM",
+   "lands": "US",
+   "fast": "0",
+   "instead": [
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "over": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop"
+   ],
+   "at": {
+    "yellowstone": "老忠實 Old Faithful"
+   }
+  },
+  {
+   "row": "grandteton yellowstone 311.4 380 - - krsYbnqbAp@yE`n@|NxPEpYvNhOtAbBhOiClCd@vFgBbJ}FhAgAxG]z\\dEhMqB|EwDBbEjKyAvTqDtBwYdn@iJxFsObVe`CB_C`\\cG`AUdK_bAeAoLrAQtIkH|CiAdm@pAxFgQz_@Itn@gKlA{AfGe]y@ArKyNG{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVsd@|Ccc@}@_TsNyNkc@LoSxM_iAcc@hAuKdE{[AoEwDkBdBiCiGaXyPgJmM{KjEqTa@qPfCaJ|JqZ|@qOvVmWfu@cr@lYoUiFsNjGg[n@}G}NgHkFkBcIqMeN}UsAmJ~@iAxJaTxW_T~AwLrRkKdAqQcLoX_a@wn@EmS}E?gaAwCqGIwZjJoi@~FgHlDkNyD__@{IqRUoNbFyRwB}TDs|@dJak@|M`DlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGpYnQnDaAbIiM|BwT~DcIvb@gZnU}HnQac@tJaD|G|CxM{A",
+   "lands": "US",
+   "fast": "4",
+   "instead": [
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "at": {
+    "yellowstone": "猛瑪溫泉 Mammoth Hot Springs"
+   }
+  },
+  {
+   "row": "greatbasin kings 726.1 750 - - qyxVjzudAoGeTnCgf@hQwGjYqm@`OqCj[gQf^sFlw@y]bFuHjgAgv@xNmR~i@csBl@sKoFsb@nq@qoCDkSsMsLUyI|f@okClDhAr@wCv^kS|[mCvi@}YfEEzc@hUtKC|L}F~HtArUlJpLbQ`SGpY|EzS~Lfk@HlLpJz`AhAzQtLbXdBxG|CvPle@pm@l_@vrAvTnQpFxj@l]`LvBnPbPzVh`@nW|RpMpc@f[vq@zGhCzG~J|TbChd@fWvIbe@`@|e@hErFhCpTpH|OrMdFkCnJrCxM~[~u@~UzW|Pp~@fVre@{A|d@oDbT`Jv|@nJ`e@tYdj@fQdP|Cd^tr@tt@`n@f}@|U~j@nP|P`eAlj@nIhNb[niArVt\\h{@jg@ttBlArb@bXvg@bm@xm@ja@`h@vM|l@~GjsAhc@nE|HmD~Ww@|r@hj@xzBlUflAjfA|mBb`@tS~CrSre@nd@nPp\\hIfg@fDrm@j\\bm@jRzt@pl@xeBpI~q@dEzx@qC`l@rLtV`Ah`@vEzG{GfIcOvCgBdd@dAfl@_D|Oy@xr@eOhp@uZfz@Ul]sGfb@vClaBmIjuCqEzj@gFzK{Y|DePv`@}Bd]zF|RfDr]aGtKmBdb@wCvP}H`Om@lTcUtGc\\ft@mH`FsMtYeClo@_Q|h@qRfW{Lly@s@`wAc]dCoLnIcq@fbAqSrMcvCpd@qFk@i{Dhk@qi@vEggBMB}VqtAd@mOmDidAOsMTIfJqt@OaAeJsIHaNkm@Eue@qE_LdCaC^iNlG}Kz@yKwC~BIsBzA_MzKoOCaJpEgKuAiDgBjC_@mH{H|C",
+   "lands": "US",
+   "fast": "S",
+   "instead": [
+    "泰奧加路 Tioga Road (CA-120)"
+   ]
+  },
+  {
+   "row": "greatbasin seq 705.4 752 - - qyxVjzudAoGeTnCgf@hQwGjYqm@`OqCj[gQf^sFlw@y]bFuHjgAgv@xNmR~i@csBl@sKoFsb@nq@qoCDkSsMsLUyI|f@okClDhAr@wCv^kS|[mCvi@}YfEEzc@hUtKC|L}F~HtArUlJpLbQ`SGpY|EzS~Lfk@HlLpJz`AhAzQtLbXdBxG|CvPle@pm@l_@vrAvTnQpFxj@l]`LvBnPbPzVh`@nW|RpMpc@f[vq@zGhCzG~J|TbChd@fWvIbe@`@|e@hErFhCpTpH|OrMdFkCnJrCxM~[~u@~UzW|Pp~@fVre@{A|d@oDbT`Jv|@nJ`e@tYdj@fQdP|Cd^tr@tt@`n@f}@|U~j@nP|P`eAlj@nIhNb[niArVt\\h{@jg@ttBlArb@bXvg@bm@xm@ja@`h@vM|l@~GjsAhc@nE|HmD~Ww@|r@hj@xzBlUflAjfA|mBb`@tS~CrSre@nd@nPp\\hIfg@fDrm@j\\bm@jRzt@pl@xeBpI~q@dEzx@qC`l@rLtV`Ah`@vEzG{GfIcOvCgBdd@dAfl@_D|Oy@xr@eOhp@uZfz@Ul]sGfb@vClaBmIjuCqEzj@gFzK{Y|DePv`@}Bd]zF|RfDr]aGtKmBdb@wCvP}H`Om@lTcUtGc\\ft@mH`FsMtYeClo@_Q|h@qRfW{Lly@s@`wAc]dCoSpQcn@x@uo@vFg]qBufAuRknCFiMaGwu@MuhAvi@g@hEyfAU]iXmPwTw[}OaBiL|Ds@m@cJrEkO}HtBuDiOkXaSyAuKyKkTaE}@uFcNcHaE{AqRoH~Bf@mCmDjDnBx@uDk@bA|BsIp@qBcI",
+   "lands": "US",
+   "fast": "P",
+   "instead": [
+    "泰奧加路 Tioga Road (CA-120)",
+    "將軍公路北段 Generals Highway"
+   ]
+  },
+  {
+   "row": "greatbasin yose 625.4 755 - - qyxVjzudAoGeTnCgf@ec@v]oGnOkBdP{Rlf@k@bLe]fd@cBpKlJzKxv@`ZhZjoAo@~HoKnItNvl@{NnTqbA~n@yGjKo[rTuVpKhClRgOx`@oIbCw_AtgAcLw@yHzRVpo@zk@~xAu@~J`FnTgT|V_HrWbCjP}QteBrAzRlHdIrClKnNz{AgJx\\y[@yTjNsGYiGxFi^jL{DdGkQbfA`Fhp@vXlqAlk@hzFfJfQfPhInOxs@iJn}@{_@p^sJnB{B|ZiBVwA|DdBCSdC{EnHc@fQfP~jCs[ll@oMpo@oKpKoHlQdAbk@bXreA~Xfq@pYnSdg@vN`s@n|@xB|GnNxzEw@vLxEfWkVr_Aud@zj@cTtv@qYvMsCh`@cHlO?vs@{NvKeAjSkNta@vGtb@zTbp@lNdMzH|_Ar~@xmDja@xy@dGpElKbA|DzFbG~l@dKvJzIrZp]tChBlNb_@`DnaDMhTd[bFdSsGrP|Ad]~V`LvIAnJjEqBlEx@hF|CDEjFcHn^lDtSaBvQjEtEhHwBjKtHlLbCvCn_@pB~Bq@rIbRzD~DhDfEvP`InBhB|R~FjKUzd@hG`Uz@~PnG`LBlKfPrTxPtGhDoAnFhI|Fz_@`OxUsGrLDxF~HtE`Ea@vMp[lAbT|FvItKiPnBoKxDeBbGbF^gPf_@vHvJsI|LqBhE_K~ViTlRcH`_@st@rM{FlIgNhGpCvGqDpIcSReRlNbDuA{GjFeGzE~AdExHtT|EfSuMlHqIrAwNzDuEzRsp@fViX|O_IhIwT~ZkSpAuHhG]~@gFzCvAdEqA|ExCpXsOsDPdBmBdUkEzZg[ZoJdDcEkBcE|AuQlGqNkNgJ_DcVaIe@sRrNkGpLeEiCeDhDgOqK[yD}JaLeIfDg@}LfGm@p@yEkEkKb@}NkFgEjDgNyG_\\l@aO{[wMvB__@eEu\\oJcL",
+   "lands": "US",
+   "fast": "0",
+   "instead": [
+    "泰奧加路 Tioga Road (CA-120)"
+   ]
+  },
+  {
+   "row": "grossglockner hallstatt 132.5 166 - - _wu[sxyFxDuKlRmH`HIrH_K~PuAxO{FjKnFrH|KvDb@|B_CvDqZoCcUsDoGaNgr@}CsDoBr@kHkDyEkGcBiy@zIa_@tImNpLeI~Gid@jU}[hAa`AmHyGyWuGoHkIkTsl@yPuJ_]RyO|M_MdBqJcAgIqHwLvOqWtp@wD|ScNfVm\\`F{FmBeRnHuKrJkl@k@mEiCmOjDqGtGgApW}CsIyd@mY_HmTySbF_LnPqAxEzAbAgFKaCci@}FmNP}UdDgNqFug@nBsHMmWzBuA`MfD",
+   "lands": "AT",
+   "fast": "E",
+   "instead": [
+    "大鐘山高山公路 Grossglockner High Alpine Road"
+   ],
+   "at": {
+    "grossglockner": "聖血鎮 Heiligenblut"
+   }
+  },
+  {
+   "row": "grossglockner innsbruck 133.2 186 - - _wu[sxyFxDuKlRmH`HIdHwJdc@uIlJjFpFtJnK~B_CrBnPzKbAnDfAiC}BfKjDsD~@tp@rMtEtEhJpZbqC[di@rLbdAcC~RzDrSgExx@qOdp@Z`S_FnCaA`N}HrLa@pQlGz[aEdb@iJfTUhi@iDl`@nAtKlLvLvHa@~FpP_Dp@iO~S{I~e@eHnByQzP}Qbr@}DNeKmJkPgEkIwFuKsQaOuGgHfDqFdOqF{CmM\\{HrLsEgAuLjG{SxBiQxSArFuMeCoIjFqNs@qBxK_H}J",
+   "lands": "AT47.5 IT61.4 AT24.3",
+   "fast": "A",
+   "instead": [
+    "大鐘山高山公路 Grossglockner High Alpine Road"
+   ],
+   "at": {
+    "grossglockner": "聖血鎮 Heiligenblut"
+   }
+  },
+  {
+   "row": "grossglockner ljubljana 134.2 152 - - _wu[sxyFxDuKlRmH`HIrH_K~PuAxO{FjKnFrH|KvDb@|B_CvDqZoCcUsDoGaNgr@}CsDoBr@kHkDyEkGcBiy@zIa_@tImNpLeI~Gid@jU}[dBc}@vJcVlIiAvFmNdTiTjd@kq@zHs_@~IaS`DkWt@aP{D_f@jGeKtLwHhMc\\ZuOfJuMnK}@vD_IvFyCvp@tWhYepAtl@ml@tNuq@`R}I`N_t@ld@wx@|F}FlHy@rNbEbLkB`ObJz\\qW",
+   "lands": "AT92.3 SI41.4",
+   "fast": "O",
+   "instead": [
+    "大鐘山高山公路 Grossglockner High Alpine Road"
+   ],
+   "at": {
+    "grossglockner": "聖血鎮 Heiligenblut"
+   }
+  },
+  {
+   "row": "grossglockner munich 159.0 213 - - _wu[sxyFxDuKlRmH`HIrH_K~PuAxO{FjKnFpFtJnK~B_CrBnPzKbAnDfAiC}BfKjDsDA~r@aDtPob@jp@wVnk@_PlMyc@rIgCjH}KnAiKwHaL^}HrMqHtCpAiC_^uR{XhNsI~KRzBiF}CiMvEkPwCoHpq@wU|@em@}KuYnWw@jQoI~GsOeCaBoDaC~@qFj{@bEj\\y@vGmHfKuFX}GfOsDiC_@zJuJqI_MiYuGo@mp@rYsl@~f@_JdBeI{AgJtzAdBtJeD`Ln@lH}S~\\sAl^oQzj@gg@vTeRvDof@xUkRvOmRvAcKjR",
+   "lands": "AT107.1 DE51.9",
+   "fast": "A",
+   "instead": [
+    "大鐘山高山公路 Grossglockner High Alpine Road"
+   ],
+   "at": {
+    "grossglockner": "聖血鎮 Heiligenblut"
+   }
+  },
+  {
+   "row": "grossglockner neuschwanstein 199.4 272 - - _wu[sxyFxDuKlRmH`HIdHwJdc@uIlJjFpFtJnK~B_CrBnPzKbAnDfAiC}BfKjDsD~@tp@rMtEtEhJpZbqC[di@rLbdAcC~RzDrSgExx@qOdp@Z`S_FnCaA`N}HrLa@pQlGz[aEdb@iJfTUhi@iDl`@nAtKlLvLvHa@~FpP_Dp@iO~S{I~e@eHnByQzP}Qbr@}DNeKmJkPgEkIwFuKsQaOuGgHfDqFdOqF{CmM\\{HrLsEgAuLjG{SxBiQxSArFuMeCoIjFaQDAv_@oFpOp@fj@cMla@_A`ScNh[zS~|AgEvAtAaBmEiDuD~ClB`TuEzYDdNvCj@aBt@nGxG{E[kOpNeIK}CsEVsFaChJkAwC`CsMwI}OaRnEuGlQFlYoJ|RaCbOoJbN}RyQeNzKgGhXmJlOuIiYMkLfFkO",
+   "lands": "AT47.5 IT61.4 AT85.3 DE4.6",
+   "fast": "A",
+   "instead": [
+    "大鐘山高山公路 Grossglockner High Alpine Road"
+   ],
+   "at": {
+    "grossglockner": "聖血鎮 Heiligenblut"
+   }
+  },
+  {
+   "row": "grossglockner piran 166.5 221 - - _wu[sxyFxDuKlRmH`HIrH_K~PuAxO{FjKnFpFtJnK~B_CrBnPzKbAnDfAiC{AbK`F}Ft@jBvC{AxGoRtIuElVgv@pDj@OiCn@`DIkBzHjChKkBfHoP`EmBlH`Bd@lInVzT@dCh@cEfCi@|@|BfGr@z@eFMnEnDc]bFkIpGx@hRgDxHjGtL`ArUaVxKkAtLfP|GhDfUwn@zEbF|GiAhHpEjH`@fP}BxNgUf^tCjH}GtNa]lPgLrHsOdY`GlMyCdIyF`JKl[cShq@}Yna@{xBb@eNtK{MxHu\\vO_NtAuUdH}Rla@ip@pA}_@`d@wYpCdCw@~NjL}UnJ~YvQxLdD[~CjFbG~TwBbP`BfQpHdNiCjPdGdPA|HiE`J",
+   "lands": "AT53.4 IT71.0 SI9.9 IT2.0 SI8.4 IT3.4 SI17.8",
+   "fast": "F",
+   "instead": [
+    "大鐘山高山公路 Grossglockner High Alpine Road"
+   ],
+   "at": {
+    "grossglockner": "聖血鎮 Heiligenblut"
+   }
+  },
+  {
+   "row": "grossglockner salzburg 137.1 157 - - _wu[sxyFxDuKlRmH`HIrH_K~PuAxO{FjKnFpFtJxFjA`HmS{Bg`@sDoGeJqi@yGiMoBr@kHkDyEkGcBiy@zIa_@tImNpLeI~Gid@jU}[`DybA_d@{MaHsHkTql@aWcMcXpA_OdM}LbBkJy@sCcF{EiA}Whh@cWty@qIzI{ZlEmFcBq`@nTaj@o@{GkCeUdIiCvVtCxSmEhLwDbh@{`@zZqN~Fm]q@gf@bXsNoAcOnG{G~HyQvE{H~WcG_KqUnDyE`L",
+   "lands": "AT",
+   "fast": "O",
+   "instead": [
+    "大鐘山高山公路 Grossglockner High Alpine Road"
+   ],
+   "at": {
+    "grossglockner": "聖血鎮 Heiligenblut"
+   }
+  },
+  {
+   "row": "grossglockner venice 176.5 219 - - _wu[sxyFxDuKlRmH`HIrH_K~PuAxO{FjKnFpFtJnK~B_CrBnPzKbAnDfAiC{AbK`F}Ft@jBvC{AxGoRtIuElVgv@pDj@OiCn@`DIkBzHjChKkBzL{SzI~Ad@lInVzT@dCh@cEfCi@|@|BfGr@z@eFMnEnDc]bFkIpGx@hRgDxHjGtL`ArUaVxKkAtLfP|GhDnGeUnGcHpB}MvEhDzIy@dHpEbH^hP{BhNeUx\\jDjIeGvOo^fPcLhG}N~Eo@xSrGvMaDjHoFnK]tXwQ~r@sX|InPx\\ryAzMp{AnB`t@zKbz@|Qja@|Obr@`o@xgBd^|z@ps@dvAdUbPb@wRhGgSbO_WX}G",
+   "lands": "AT46.0 IT129.6",
+   "fast": "L",
+   "instead": [
+    "大鐘山高山公路 Grossglockner High Alpine Road"
+   ],
+   "at": {
+    "grossglockner": "聖血鎮 Heiligenblut"
+   }
+  },
+  {
+   "row": "hachimantai ejp862 3.8 11 - - sujW_m`uA}DyF@yLuIsK",
+   "lands": "JP",
+   "fast": "0",
+   "timed": true,
+   "instead": [
+    "八幡平 Aspite Line（岩手秋田縣道 23 號）Hachimantai Aspite Line"
+   ],
+   "at": {
+    "hachimantai": "御在所 Gozaisho"
+   }
+  },
+  {
+   "row": "helena northcascades 701.1 705 - - {am[r|jcAwE``@pQ`o@`Bfr@uClOkDtC|Bf@rDpQpFbEfB`a@eCnH|BzTmMdmAuHfXaAh\\hBfPvCpD|HTbCbHnGMnCzEnJvoA}GzC}Kpb@yMxJmIhY_Dxn@uFlWmOdb@uNxRiEnYaIzKM|LyKze@@zM~KfU}C~K|DzUkDt\\pChPaHtNsGhg@q@dhAkc@hOoGt]ap@foAjGrm@u]bg@gRns@em@bgA{HtbAlHfN_AbOtR~VgEh_@iKhX`@`GhH~JE`R_Hpg@bCxl@oBvEiWbOkK~AsDhIk\\dHyb@~u@eHp[gQhb@fA|L{CtUkB`CoLr@_Tv]a@nNhC|MgD|[kEbFwArRyV|^}Mje@x@dNqI`Vg@bU}Mns@A|u@sF|J{@lPaErKuJ|Ar@|RoE|UrDtd@mGr^`@h\\_KnSKtJkHnKuCrU{IbPh@hR{In]Edt@bB~JuDz[tBz`@}Ize@qH`KrAxKsIl]gGnDaCtJsCL_B~Ep@v\\aEvRjC|`@gDlX{JhEaFvHG`ImGnBuKvMyHjoA`A|{@dZnoA_EvrAhAdQ~IpSvBrjAn`@teAlPpRfWrh@hv@nnArj@xy@bThThQrf@pDl]pWpa@|]j}Azv@roArC~JHjuBtGz_@F~c@nE`Vj@daDs@bpA}H`hBIvtIvKlXjm@fx@dBxIbc@uFfBxJ`Avf@kDx^jCnTwBvSAxk@sGnt@iG`V`@`fBcBxPyf@`p@sZ|cAkMbPuEvRsWvPaBpUuMxZeEx_@vFvp@sFzFkOd|@oYzg@gCbJWjVwO~JmZ`m@u[zIyGxMyLdC_BzDrDbNtIrAbCnMk@vo@oOr\\wB`W{FpPMjOoKzK_EbSQhWaXja@tCdg@mN`[cBrh@xAfHqFvIcTzu@aA`YoPdHke@]eSuC_LdE}UcBwNvFqGlOsG`D{K|QwWiJoNkQwS_JgTx@cTwNa`@rEaz@`A_P~AuGrDSqc@_EuDm@sHqMgIsFiX}V}g@zB}UcCc`@tB{OcDgXSkp@~DeUuA{l@`J{]qIoA{QiYqXoA_AeFaNNaEnGcGyA_K|BoWbUqDyByN|CkM}jA{ImJIcMw_@mNgGoRuLsGsJyVmXaa@K}MoGaDsF_V",
+   "lands": "US",
+   "fast": "Y",
+   "instead": [
+    "北瀑布公路 SR-20 North Cascades Highway"
+   ]
+  },
+  {
+   "row": "helena waterton 298.0 301 - - {am[r|jcAgESIiF_eAbAcGdB}HeA_JhI}IvAmNiRsDeAmM|EeN`QyGt^gM~RcE_DkOrFoUqZgGwCsJdBAwJiRoV{@wKiXoXgWoKgHa\\XgOqCcM{HYsAqOoOeEuHwMkMeGaNid@_PsCk`BcxBqTcvAgMqQcMhAaSrv@}Ib{@mVdUaYhLap@fn@}y@HcSbV_\\bFsr@r\\mWn^seB`lAmNqE}LjFmwAKq\\cPqM_N{[|@kTmDaW~bCw@fYml@zuBsBdEeEmFyy@@A|VoEnJyC~Wg]l^cVzb@kFfh@qAdo@aNxQeCr_@}j@dAwLlTm[F{@bxAxBfZgHpt@lFzKIp_@eh@|x@av@fl@gKjAAtj@nFte@fFpFxBpTlDzCpSzm@M`iAtD`X}E~MiA|\\|MdS`BrN|PvK`OzZ",
+   "lands": "US231.5 CA66.4",
+   "fast": "L",
+   "instead": [
+    "酋長山公路 Chief Mountain Highway"
+   ]
+  },
+  {
+   "row": "helena yellowstone 212.0 236 - - {am[r|jcAnB[M_n@vDsy@nL_k@hQse@zV_VfKkQ|jA}dA|cAyk@hd@wOhGbC~jA|iAxp@rPnb@BrUfJtVhp@~JbLxBbT~c@|IfVnLbMqBtTyR`Y{Mp[{UrT`EhLcGtK~DfT|SncAl@hIiRfJs@rTmJzqAk@l^sQncAI~JuB`KmO`VcHvY{VrR_^tEoYXyW{MaPkKqe@hj@eaAg@_g@rLcd@~X?tKeEhe@iApDoy@{@oFwFkAqAiGbKcM~Dae@eB}TbBv@xDiCfCdBfFuB`HyL|IGtEaH`K{ErHrFhBrIhF}Dd\\nShDaCr@sM",
+   "lands": "US",
+   "fast": "0",
+   "instead": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "over": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop"
+   ],
+   "at": {
+    "yellowstone": "老忠實 Old Faithful"
+   }
+  },
+  {
+   "row": "helena yellowstone 179.3 186 - - {am[r|jcAnB[M_n@vDsy@nL_k@hQse@zV_VfKkQ|jA}dA|cAyk@xe@_PxqAhnAxp@rPl^?NeY~HeNlQuzAlL}[zAeOda@o`AnKeIlNqj@rOi_@|J{GfEoTvI{GhFk`@~FgHlDkNyD__@{IqRUoNbFyRwB}TDs|@dJak@|M`DlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGpYnQnDaAbIiM|BwT~DcIvb@gZnU}HnQac@tJaD|G|CxM{A",
+   "lands": "US",
+   "fast": "@",
+   "instead": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "at": {
+    "yellowstone": "猛瑪溫泉 Mammoth Hot Springs"
+   }
+  },
+  {
+   "row": "interlaken milan 181.2 210 - - wyn[atxC~@gNcBiPi_@qhAaE}r@_EeL_CuAeElAoEiTuJfCkCiCoCx@aSaV{HcU}Jg@iZkQkOc@yLqSWyKpFsOuBso@fEcXKuYpPg\\b[sRJwLjPaIvGv@fQcE|D_J|WyDdFhKdGxB~Zf\\xUbBxf@|O|QsD~XkP|Gy{@~LcZhAiSpLq[vKgFdKeN|M}Eh`@q{@nLkHjo@aSdIwKtJaBlI|NlNzJvHbAfHbf@rEjC`OqFfMlEbG{CdMnA~EuAfVpGrG{IzKbCtGyW~DEdMgJhN`DfHuAfKdDhIiQn@wXrEPnIiJlJ~EjRn@nMzGd_@jHbgAnBne@ofA|FwAdUkd@",
+   "lands": "CH148.1 IT31.9",
+   "fast": "T",
+   "instead": [
+    "蘇斯滕山口 Susten Pass"
+   ]
+  },
+  {
+   "row": "jacksonhole yellowstone 158.4 217 - - }epYnirbA~BhOiClCaAzQ}FhAgAxG]z\\dEhMqB|EwDBbEjKyAvTqDtBwYdn@iJxFsObVe`CB_C`\\cG`AUdKonAKq@nJkH|CiAdm@pAxFgQz_@g@`p@iJ`@{AfGe]y@ArKyNG{`@uReHMgHhC}D`Hio@lNq^wHe[{^c[iPgTmDmi@gVsd@|Ccc@}@_TsNuMa\\UyZzLo`AbB?pCia@^u_@{@oFwFkAqAiGbKcM~Dae@eB}TbBv@xDiCfCdBfFuB`HyL|IGtEaH`K{ErHrFhBrIhF}Dd\\nShDaCr@sM",
+   "lands": "US",
+   "fast": "0",
+   "instead": [
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "over": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop"
+   ],
+   "at": {
+    "yellowstone": "老忠實 Old Faithful"
+   }
+  },
+  {
+   "row": "jacksonhole yellowstone 298.5 361 - - }epYnirbA~BhOiClCaAzQ}FhAgAxG]z\\dEhMqB|EwDBbEjK_AbRgb@dw@eHbDePfVs_C?_C`\\cG`AUdKonAKq@nJkH|CiAdm@pAxFgQz_@Itn@gKlA{AfGe]y@ArKyNG{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVsd@|Ccc@}@_TsNyNkc@LoSxM_iAcc@hAuKdE{[AoEwDkBdBiCiGaXyPgJmM{KjEqTa@qPfCaJ|JqZ|@qOvVmWfu@cr@lYoUiFsNjGg[n@}G}NgHkFkBcIqMeN}UsAmJ~@iAxJaTxW_T~AwLrRkKdAqQcLoX_a@wn@EmS}E?gaAwCqGIwZjJoi@~FgHlDkNyD__@{IqRUoNbFyRwB}TDs|@dJak@|M`DlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGpYnQnDaAbIiM|BwT~DcIvb@gZnU}HnQac@tJaD|G|CxM{A",
+   "lands": "US",
+   "fast": "4",
+   "instead": [
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "at": {
+    "yellowstone": "猛瑪溫泉 Mammoth Hot Springs"
+   }
+  },
+  {
+   "row": "jotunheimen preikestolen 479.3 721 - - wwvd@qhfDsH_c@e@cd@~Dw~As@}sAqKopBtVkeAtFiAzEgLlBac@~GkRiByg@xJmOzAcf@dIOjGaGbKbJlJmI~GbAdC~EfK_o@Meg@pSaTxMwBlGeH~Hke@tBkdAjGmW`Dsn@m@g\\xPg{@|[wRbLrC|DoIzFsAhEmKpJs@~FgFpCsPxIyKvZ_A~TmQxDiN@{YlP{^`E?`F}DrDf@jMdQtGaAjJpEhFwCxCh@~O}RrW~HbUyAzHaFtQqc@rIql@pIoXvRmU~GiDvLg@lNySbGQzVfOpOgNzDtZfIdHhDu@`H~FhLmCdJvIdL`DlEkDbIlIpFwA|DxCzHcBrFeVd]uJrS~@tFdLlLmAnDhBzO{EfTro@nKzGvLwI|FLjFcHnGzEdJsBxPmSt@lZhIf`@lGlJfEdW`KxN~EfUz@b_@pGtPh@jLpAnEfHXhA`FlIhGz@dNzNrRm@bMdFxQlOvKzInUfInDlT~d@d\\nQ~D[g@vB|\\`PzBnFtJlE|E`KvF_@|HbFjKmBlZdK`MuFr@kD|O|YnFjYdJnI~M|a@~M|OtNx{@lH_@lF|RkFvt@dBxXfDzAhGlVzLfdAA~NtHbEr@rKhDxFqL~r@uLxa@nB|V{Dla@oC|EXhb@_G`_@~Ar[gApb@pFtLxBhg@d`Afq@hHsBzIrb@pFlNrD?v@z`@lDxOaGhVmLpFsF|K|@~\\gHn_@pBxUy@hd@gDnOrExe@`AfChCa@hAfF|CxZeAtVvIjBvAmDHvHr@cGNn\\fDkNAdCbCuB`CbOha@x~@aFph@|HvQtJjg@kA|m@tCvOgB|x@rF|KnFLfEpGjIcAvFcFnCnGrIwGrI~LxDyFFcV|BaFtT|Gf_@eHlD|NvNpDnGpo@v@}CvJn\\pLhPvEhXpDni@eGlbApHpKsB~e@vAp_@jD`MgAtI`Ch@rCvS`VxFbGcDlH`@d@`EtJnFpEtMi@dHnDtFw@hGtElc@wGjOQbJpPbgAv\\fqAhTpoAbNbZ_D~UqG|JmUrz@Lv|@xG~[i@`GaH_C}C`F`Qpn@_CnaAtBSvGhJh@nNuXle@yHdDeHaD{Fb@mNxLwKyGoDiHsF~@oEiCyCiK{MvJ{DaEeMq]aRi{@p@wVfIsE|EiKTgu@zHaH|FePeAw`@tDgC",
+   "lands": "NO",
+   "fast": "2",
+   "instead": [
+    "松恩山路 Sognefjellet (Fv55)"
+   ]
+  },
+  {
+   "row": "kelowna northcascades 297.4 347 - - _fm]fx|gAiAzDrB~LcCjE|KdSn@rMvR`Vd@rK|LnKjB~QaJxr@{GrScO|TkGzTZha@cBhAqFqCsBhCw@rU{Hnc@rFjpAvH|Xh@lWxGd^{@dFqKhLkC~VlHhx@sQrc@{QtUj@bL{GvI`BhNqa@oDkFnHkIdCkOhSwWrJbDzi@tLnX|^fTlB~ZvZl\\rLgEdMfCbGcDdO}@~E|HtJFpDbFtWxMr`@ld@zo@~@dS}Fj]~r@uBt_@vAhNlK|JhYlMnSm@pC|YrV`HlKb]zJ|DlUt@n@fYpF}BlAlCgF~n@rCjIb@jw@rBnOni@bz@he@zHdFpDhQn_@lPja@lBdOE`z@fFz]O`_@jDj`@zGhOzSxOfQf]dN`b@v@pTlWIlOdEr@lT~CB`CvErg@FT{EvIBnFmLpEF@qMfIq\\dRgP`F\\xCrDh[j@bNGbIgEbL`IfVdC`RxI|HkDxn@ZaIiWyAmVvBmT{AcqAdCqLgJ}gAm@m`@~Dmg@dHqKhDo[rL_Uq@ik@aJ_s@{ImJIcMw_@mNgGoRuLsGsJyVmXaa@K}MoGaDsF_V",
+   "lands": "CA199.8 US97.1",
+   "fast": "N",
+   "instead": [
+    "北瀑布公路 SR-20 North Cascades Highway"
+   ]
+  },
+  {
+   "row": "kings seq 67.9 143 - - oqlUborgApGaDhApH|CwBCjHmDpFlAhDdB{FjEjKtDw@z@|@cBjDbEnBp^eErJtCnKkElBzCzHaBbHnGhOkIbKrEtTo@zKvE|_@uAfDrBhB}CuEyP|Ds@m@cJrEkO}HtBuDiOkXaSyAuKyKkTaE}@uFcNcHaE{AqRoH~Bf@mCmDjDnBx@uDk@bA|BsIp@qBcI",
+   "lands": "US",
+   "fast": "0",
+   "instead": [
+    "將軍公路北段 Generals Highway"
+   ]
+  },
+  {
+   "row": "lassen monterey 335.1 348 - - gxtWludiA|A|@`WyFnOnEhDdPyBh@vEnFzDzPoBdPdCbH[~cAuFz[xJxTsDpEt@zYjUvz@iBbr@vHfVrv@hn@xMlA`BrVtmAuDhz@cHxlElA~cAnEjQqJ~kBe@jVaFti@m@jmEk`CzR{S|Q[d|@lKhXcCjjBJt_@qE`s@bFbK~NfHfUtNdJ`Mf@~X|T~Sji@`OD|ZiP~VeC|HpAlQ~MzSqHjTc\\vTsItf@dJrG_KhTsM`MmShf@qPpc@yYdZuJzK_LdU{F`KJzOlXxGpCrJzNlm@i`@`a@gJxYaV`KvFtUuVpXuHhl@kdAvs@kp@||@o^tJl@jc@cFdJ|DhHCpPzKvA|JoAxLxCtGxUKnJjRrEpBnLvm@nHzLhRpObSjI~YrCb_@n_@t@hFqClH",
+   "lands": "US",
+   "fast": "X",
+   "instead": [
+    "拉森公園公路 Lassen Park Highway (CA-89)"
+   ],
+   "at": {
+    "lassen": "西南遊客中心 Kohm Yah-mah-nee Visitor Center"
+   }
+  },
+  {
+   "row": "lassen multnomah 513.8 556 - - gxtWludiA|A|@`WyFnOnEhDdPyBh@vEnFzDzPoBdPdCbH[~cAuFz[xJxTsDpEt@zYvCxLwE{AuKpGwVvf@LiD_J|DcF}CmFxJV`DoSuCyElAwFmDaBlCmCjMw@~i@oHzKgCtd@cGtMeEl`@~@fYgPph@q]xC{c@mMc]cR_G~CcRkGwEdGe\\fCkWh`@gQpAcGnNiFhAeDhM_Ge@uBrB_PaHsTsQ}Js@aMsReNiEkLkOaVsEuBeLwJp@eP}J{Pw@gKwIoXt^kZlNuWnXo[xDsErJs@xO{m@xYcPjBys@tViPtK{FxRkAzS{NtUeIvBcS_GcTe\\oLhB{IiIeL|Cc^eNumAld@yR}IuHjFiFsDuPp@{}@xi@g_@p~@}o@~x@qUnHiZhb@{P|sAjCtWtInNaBjHyKpKnFvUwBhVuDdJ[|PqKjJmPl]uv@rFyGhImOyEmOtDiHkFqS`J{KuP_DhCwNByL{TwJyk@_JgGsM~Cii@cMmNjUeQlLq@xTuEeBwDnFuHuBeOmQoGkAeFzSgKt@gC~FyObLyGWsCkFkGnDoXf@yJfD}EyFoIaCsJdCwa@kB{SgEeOyIiKDuHvDyLw@aSmL{K|EgIuDeK~GeTaKkFyJqOsF_`@yg@aH`B}]yLwLdCuCvGcBq@cUcYIif@kKg]i|@g^q~@UcNyBeDxFeRhG{@fHeCjAmg@oBme@xHghHp@qX_Eei@g@cf@eOaKcIgNp@{OmGmFcGmn@jBwMhEsn@_YojAokAit@uh@_e@Qag@iNmSCiHaJaJe]mHXiWcH_EsTdC}MaDqJrAyIaIcK`Dq_AoBy^bC{l@oAgl@mCs_@kM{YeAiP",
+   "lands": "US",
+   "fast": "\\",
+   "instead": [
+    "拉森公園公路 Lassen Park Highway (CA-89)"
+   ],
+   "at": {
+    "lassen": "西南遊客中心 Kohm Yah-mah-nee Visitor Center"
+   }
+  },
+  {
+   "row": "lassen napa 208.1 217 - - gxtWludiA|A|@`WyFnOnEhDdPyBh@vEnFzDzPoBdPdCbH[~cAuFz[xJxTsDpEt@zYjUvz@iBbr@vHfVrv@hn@xMlA`BrVtmAuDhz@cHxlElA~cAnEjQqJ~kBe@jVaFti@m@jmEk`CzR{SrVInw@zJhXcCjjBJh[oE~UDja@dFlS|d@tNdJ`Mf@~X|TxXbp@O~`@sGna@_P~F_W`BoDbF",
+   "lands": "US",
+   "fast": "S",
+   "instead": [
+    "拉森公園公路 Lassen Park Highway (CA-89)"
+   ],
+   "at": {
+    "lassen": "西南遊客中心 Kohm Yah-mah-nee Visitor Center"
+   }
+  },
+  {
+   "row": "lassen rainier 638.1 711 - - gxtWludiA|A|@`WyFnOnEhDdPyBh@vEnFzDzPoBdPdCbH[~cAuFz[xJxTsDpEt@zYvCxLwE{AuKpGwVvf@LiD_J|DcF}CmFxJV`DoSuCyElAwFmDaBlCmCjMw@~i@oHzKgCtd@cGtMeEl`@~@fYgPph@q]xC{c@mMc]cR_G~CcRkGwEdGe\\fCkWh`@gQpAcGnNiFhAeDhM_Ge@uBrB_PaHsTsQ}Js@aMsReNiEkLkOaVsEuBeLwJp@eP}J{Pw@gKwIoXt^kZlNuWnXo[xDsErJs@xO{m@xYcPjBys@tViPtK{FxRkAzS{NtUeIvBcS_GcTe\\oLhB{IiIeL|Cc^eNumAld@yR}IuHjFiFsDuPp@{}@xi@g_@p~@}o@~x@qUnHiZhb@{P|sAjCtWtInNaBjHyKpKjFtSSjKuGdW[|PqKjJ}KfYyGnDkr@hEyGhImOyEmOtDiHkFqS`J{KuP_DhCyO[wK{SwHsh@sHeH}CkAaLbDii@cMmNjUeQlLq@xTuEeBwDnFuHuBeOmQoGkAeFzSgKt@gC~FyObLyGWsCkFkGnDoXf@yJfD}EyFoIaCsJdCwa@kB{SgEeOyIiKDuHvDyLw@aSmL{K|EgIuDeK~GeTaKkFyJqOsF_`@yg@aH`B}]yLwLdCuCvGcBq@cUcYIif@kKg]i|@g^q~@UcNyBeDxFeRhG{@fHeCjAmg@oBme@xHghHp@qX_Eei@g@cf@eOaKcIgNp@{OmGmFcGmn@jBwMhEsn@_YojAokAit@uh@_e@Qag@iNmSCiHaJaJe]mHXuNyFiL]eIjG{]rBcXcMyPfBa[}Get@`N}l@xRcIvLg[lPsSx^cVdTid@rMuP|@_YdQwXnBiPsFq_@mDw]fP{JbAwn@}GmGwEks@_Gm`@[dAgn@dFw_@O{qAjKkWsBoImIaFx@i`@gEkYlEmf@cLss@^wPaI{CgDoIgLmI{L}B_EgIqLaFyOaBsN~@wLnKcKoLuJqB`Ecr@aCal@~Aew@jImVcAuM`DmH~@wWkMcK}L}RQlCoBwN`GtEoD}GdAmFyE{E",
+   "lands": "US",
+   "fast": "W",
+   "instead": [
+    "拉森公園公路 Lassen Park Highway (CA-89)"
+   ],
+   "at": {
+    "lassen": "西南遊客中心 Kohm Yah-mah-nee Visitor Center"
+   }
+  },
+  {
+   "row": "lassen redwood 234.8 295 - - gxtWludiA|A|@`WyFnOnEhDdPyBh@vEnFzDzPoBdPdCbH[~cAuFz[xJxTsDpEt@zYvCxLwE{AuKpGwVvf@LiD_J|DcF}CmFxJV`DoSuCyElAwFmDaBlCmCjMw@~i@oHzKgCtd@cGtMeEl`@`A~XmOhb@l@~t@wD`\\_T~_@gF~QqH~HX`WqEhCwEzMl@t\\lFPtMxUWtC_JhC{BlPsBpAj@dMyFrNh@j^dDzHbFdA_BpJfC`MaQ|@}BsE{MkDiNhJMnKyEvEhD~F@jHyAMtIj^mJfH{I|@qCnJtCxEmErPbUjj@{BvI~BjKaCvS_FbJkD?cBhMiCrBeBuA~AjMiEfBNpGsElAgCfWpIvQmCfGHxJeL|M{IvDsKmAaZbq@rArXa^|LiDtNxHvTtLvKb@t]nEnGwI|JgFl@?~J`B}H`EnHhD{@u@hLuDs@wEjFmBzM}GlGoA`MbLdAs@zEdQzBdI|UkA~[qIbQqAfKO|JzF`HiLnFyC~HeFdBuXX_]mEsPlKiD|GwZjGqMwAgDuFuE_AaKqSsNvDgKw@sIoN_T~GmLkC",
+   "lands": "US",
+   "fast": "5",
+   "instead": [
+    "拉森公園公路 Lassen Park Highway (CA-89)"
+   ],
+   "at": {
+    "lassen": "西南遊客中心 Kohm Yah-mah-nee Visitor Center"
+   }
+  },
+  {
+   "row": "lassen reno 150.9 177 - - gxtWludiAl^oDrVhJsG{Z|VkQbLi]vL`AdDuD`GuJXoI}@ofAo^oYw@k[vGiL_Hw\\bBad@gCg~@yLuNmI}TdAwEgDeFqGc^mTe_@{Hms@~C_GlA_PnJaHhMm]lLqJdE~@zDeHpGuAbTq_@j}@}|@tGoLnKkk@bg@utAn^m^lK_Dlj@_o@rWkGr`@`Q|YkDzk@~BbTsBp_@s_@bNy_@rK_s@~^yb@vI?jAhOpBO",
+   "lands": "US",
+   "fast": "6",
+   "instead": [
+    "拉森公園公路 Lassen Park Highway (CA-89)"
+   ],
+   "at": {
+    "lassen": "西南遊客中心 Kohm Yah-mah-nee Visitor Center"
+   }
+  },
+  {
+   "row": "lassen sf 235.9 245 - - gxtWludiA|A|@`WyFnOnEhDdPyBh@vEnFzDzPoBdPdCbH[~cAuFz[xJxTsDpEt@zYjUvz@iBbr@vHfVrv@hn@xMlA`BrVtmAuDhz@cHxlElA~cAnEjQqJ~kBe@jVaFti@m@jmEk`CzR{SrVInw@zJhXcCjjBJh[oE~UDn^vCvL~PxIrVlMbIlMn@xXzTtNhb@de@jr@`XdLnZ|@xN_Clb@bd@lFnQtPfH|F_CrDx@dXwJxh@cGnE`d@jZb`@SlF",
+   "lands": "US",
+   "fast": "W",
+   "instead": [
+    "拉森公園公路 Lassen Park Highway (CA-89)"
+   ],
+   "at": {
+    "lassen": "西南遊客中心 Kohm Yah-mah-nee Visitor Center"
+   }
+  },
+  {
+   "row": "lassen tahoe 206.4 243 - - gxtWludiAl^oDrVhJsG{Z|VkQbLi]vL`AdDuD`GuJXoI}@ofAo^oYw@k[vGiL_Hw\\bBad@gCg~@yLuNmI}TdAwEgDeFqGc^mTe_@{Hms@~C_GlA_PnJaHhMm]lLqJdE~@zDeHpGuAbTq_@x~@__AfFmJnKkk@`k@_zApZcYlK_Dxp@{r@fQoCr`@`Q|YkDzk@~BbTsBp_@s_@bNy_@pI}o@v_@sd@f_@kE`TpEzJyDxVqTnLhFdMaArGxQbKxL~RtJp{@}KhJ{]fLaJrYfDtGpWwDzXnDlWqB`DjAlFtDwB|B~PnGzApBtP~ZjCvRo@jArD~L}JdLfB",
+   "lands": "US",
+   "fast": "<",
+   "instead": [
+    "拉森公園公路 Lassen Park Highway (CA-89)"
+   ],
+   "at": {
+    "lassen": "西南遊客中心 Kohm Yah-mah-nee Visitor Center"
+   }
+  },
+  {
+   "row": "lassen yose 374.1 415 - - gxtWludiA|A|@`WyFnOnEhDdPyBh@vEnFzDzPoBdPdCbH[~cAuFz[xJxTsDpEt@zYjUvz@iBbr@vHfVrv@hn@xMlA`BrVtmAuDhz@cHxlElA~cAnEjQqJ~kBe@jVaFti@m@jmEk`CpoB_wBbD_NjJcI`AovB|BqF~h@iTjQxAjD{RcA_BlOf@tOqGjZ}Zbe@_Qx\\yYly@gZ|a@gUlm@gCppA@|_A_Vzl@eA~NuNbKgBjZ{i@tm@ex@lD[bLgObH}BpAwFbo@ev@nb@qQvMib@xh@yj@rz@ofDUu{Aog@cwAyTkSc_@ul@sGgAoHbBAsUoEwW`HkUeCi@kLtF_JkIyEcWgMpBsLzJkGpLeEiCeDhDgOqK[yD}JaLeIfDg@}LfGm@p@yEkEkKb@}NkFgEjDgNyG_\\l@aO{[wMvB__@eEu\\oJcL",
+   "lands": "US",
+   "fast": "Q",
+   "instead": [
+    "拉森公園公路 Lassen Park Highway (CA-89)"
+   ],
+   "at": {
+    "lassen": "西南遊客中心 Kohm Yah-mah-nee Visitor Center"
+   }
+  },
+  {
+   "row": "leh manali 261.9 501 - - sgzSmijn@vH`FxBfHkAnBtHdPkElZoIhRPzKySr[UtE~DtH|JvDh@fCwCbDeFuAtFlBdCoBWzF|KzOW|GdIxGiAlOzFjNbNhE`[gAbJdKhPmIxGtCvOyE|MjDlCfMxEvAeApGvIdYeA`c@{CdItPtm@gAhG`BpE_ElNdCbA`BvMzIdIpR_BfTfU`C}@rG|EbD}AlE`ArQyIve@{dAna@mUrEfB|G_EpE`E|AeB@zBrZfEfIfGhNtl@vGfDfAtG`GpA|NkBpGwFhDBpKkQlHyAjNlBbGeVfDaBr@rF~BmFbGo@pEgUt\\_`@lGeZsBiXvEd@fEwElQ{Bx_@w^|KkFbWlB`LeGpSoBlc@sLlWrI~AjSrN`C~DbFjE{A`XpL`L|XnHfFwA`Dz^_TpN_B|IwLxMwCpHmH~@uHj@xEhI_DxVp`@vNtGpHrLhIj[oGtSZzIqC`ChCWdMxOHhErIhEbFsBfFeJkB_NdTcdAlM}H|IuNhq@vThDaAm@dCzXaQlDaOrHtAjZyD",
+   "lands": "IN",
+   "fast": "0",
+   "instead": [
+    "馬納利—列城公路 Manali–Leh Highway (NH3)"
+   ],
+   "over": [
+    "新庫拉山口 Shinku La, Darcha–Padum road"
+   ]
+  },
+  {
+   "row": "lucerne zermatt 211.1 223 - - u~u[efaDiDlJoE_DmD~BaA`Q}[tZgXho@eExMMrPkJzN_D|PuA`a@{x@tc@}DlR^`u@dM~h@lPnPlHx^jNn]x]zInNc@fg@~IhKbHhHtOnKbDpD`NxOjJpB|FzHSzBjXzG`M~E~@rKnWpPjJx@d]lFlLnCdb@jL|\\~OhTnFj@|CfNxH~K|b@hBpGmCdEfBnGmBjF`HdOtEtOfS|Fhj@jJpPnOjKrc@tFxQjLu@|F`CtDb\\yg@zU_EzD~FhEt@tU_Ef`Ask@vNsCrLoHjWiDtRoZOkL_Wgg@gEcVq[{n@qGis@gYi|@iSouAiF_Lh@mbCxBiRrRyKpSxAzC~C^wA~Pt_@vOpK`L|DbLe@jPdF`VdBtZtO",
+   "lands": "CH",
+   "fast": "]",
+   "instead": [
+    "富爾卡山口 Furka Pass"
+   ]
+  },
+  {
+   "row": "lugano zermatt 119.2 203 - - msa[q`nD}CvQkQxCeMoAcGzCgMmE{LhGyGcDgDq_@cFcFrEtR]pg@oHdDuIdl@rBrHnJpJgGpRuA~[|Mx|@fFpErHt^}Cd{@~Ery@sDlLfCvGw@dCuO}AmFpAaCbOyMzGeDzOQbYfF`\\k@fUjGt[`C?d@ZwLlF}BxHiJ`GgB~IaJ}EwBcOyQjG}F{OFzXuCn@}HgHyFnBlDbBnGfP`Bva@xM|SdApN|V|BzC~C^wA~Pt_@vOpK`L|DbLe@jPdF`VdBtZtO",
+   "lands": "CH40.2 IT24.5 CH49.4",
+   "fast": "7",
+   "instead": [
+    "努芬嫩山口 Nufenen Pass"
+   ]
+  },
+  {
+   "row": "monterey seq 244.6 301 - - cziUdwkiApCmHu@iFc_@o_@_ZsCcSkIiRqOoH{LyKql@iFwCoJkRyUJyCuGLiUlLgZY{q@uWoOwL_CyEmReV_F}Ud@mIeIoDkP}JsJuGwWj@uKyWmk@y@mQyI{QrJ}KdQgj@r@eqFzByc@yBiXmGaK{Hc\\KemDt}@klAbrAgvAlf@sw@`[cVvBeGdtBa`Cj[ma@~JcT~iA}p@dJyBvJyKp@ajEkQeVw[}OwA_NrD@m@cJlFwMwI`AuDiOkXaSyAuKyKkTaE}@uFcNcHaE{AqRoH~Bf@mCmDjDnBx@uDk@bA|BsIp@qBcI",
+   "lands": "US",
+   "fast": "D",
+   "instead": [
+    "將軍公路北段 Generals Highway"
+   ]
+  },
+  {
+   "row": "northcascades waterton 744.6 835 - - odv\\~d~hArF~UnG`DJ|MlX`a@rJxVtLrGfGnRv_@lNHbMzIlJjM|jAxN}CpDxBnWcU~J}BbGxA`EoG`NO~@dFpXnAzQhYpInAaJz]tAzl@_EdURjp@bDfXuBzObCb`@{B|U|V|g@rFhXpMfIl@rH~DtDRpc@tGsD~O_B`z@aA``@sEbTvNfTy@vS~InNjQvWhJzK}QrGaDpGmOvNwF|UbB~KeEdStCpc@b@xNyDnBqB`AaYpDuNbV}p@yAgHbBsh@lNa[uCeg@`Xka@PiW~DcSnK{KLkOzFqPvBaWnOs\\j@wo@cCoMuIsAsDcN~A{DxLeCxGyMt[{IlZam@vO_KVkVfCcJnY{g@jOe|@rF{FwFwp@dEy_@tMyZ`BqUrWwPtEwRjMcPrZ}cAdf@qm@vBiSa@afBhGaVrGot@@yk@vBwSkCoTtCgq@sCc`@cc@tFeByIkm@gx@wKmXHwtI|HahBr@cpAk@eaDoEaVG_d@uG{_@u@e{Bcz@yuA}]k}AqWqa@qDm]iQsf@cTiTsj@yy@iv@onAgWsh@mPqRo`@ueAwBsjA_JqSiAeQ~DwrAeZooAcBaXdHwiB{kAaBew@au@em@w@sCeJ}QwRqUyBsn@gYm^iD}EsKgUsR_R[wKfFi|@wBiOoJqH{Pcz@m`@mRwVe_@gQ}JiNuNWmIaGoFYiMyOeB~AsEmE{C|BaRqLgWhEiJxRaJB}GxCsGkBuKlBeMvH{N{CcN}ZkKev@HgEdJyJg@cCyD_Dy\\|EeHvJaJkWoP{AsKuk@wUw[{SuPiF}@}GrCaLoJqMyy@sJcZaFg@iBsGeLeFqXg@_CaCgNk@{IfAaEbOmEhEqBLsCoF{L~N_GXsNy[}R{SkWib@qE}B_KwZaDkBd@oExZe`@rZcl@`EeObCo_@~g@y|@~CsTxImScAiN`EuK]{S`M}Ox]{VxDcNwAwJeCg@eBgGuCgc@kJqOgIsCe^vGoc@b\\qWhE{IuL}C\\cCqJwf@kr@c\\kYiWmPqVhAeJqGjAeOfV{SpCgO|GiJfDsUzEgGh@iPvKgGzAwR_DkMmBqs@`Bwg@zHkO`Oij@|TmZE}[kN{^iFeb@lEyv@|Oa\\|Sw`A`O@j@cFpNAhD{Evu@KpMeOlKrBzOgNNiGrEwEbBpAtt@m@fEsM`DsAvIdAdMnJzGVxG{EbTvP`OzZ",
+   "lands": "US528.2 CA216.0",
+   "fast": "H",
+   "instead": [
+    "北瀑布公路 SR-20 North Cascades Highway"
+   ]
+  },
+  {
+   "row": "ohrid transfagarasan 604.0 890 - - aabXehuKeNbXgVxG}w@mR_UeKqJxBqGyGgQeBeLcGmPzD{DeAOmEiBlC}JaCsF`HiEKoEmErBkYy@o_@oCgIaH}I}`@yEkLtFkMEiHzEcKpOyC`NwIfHe@fJk\\nL}Dy@u@tDwBwFuCvDoIkCkYgYiMwT}eB}XaLmQtFk_@Se^bPkVmKmd@vAgd@wEuWp@yJeQwOkVmDgAkEnAul@jKma@[kYlG}FxNl@oAm^pHoQ^qNk@kI}D_E_Y_KkReCaGaHaQlAaHuCuHbAoEeEeDx@ZgHsKsf@`Iyz@pHmQ_H}IxGke@uCo`@kPyi@\\kjAqJkc@qA_XmQyRrGmaAmRu`@{F_^uBeBdA{B}Eko@mEaX~OcvADyXrDiFaBeIiMaMfDuGuCg_@~Dgj@mTmNmTsB}H`Ac[}Mcs@~CuG_LuHkDec@hOmP}AuMiKoHdHmMmBgFsJ{MmFy@wSaKmU{[oUi^p]q^hL{SvYgRoFsDvC}@{AmPtBgJxOiO|AoA`DgDwJmJo@KfEyC@}I|JwGViFrD_OwGiD_Jx@wDkEvAfB}AeD}EBtEuFaBC_CErE_BKoFcGkRiCqWd@oPcK{DxBeZgC{McRuSkQkGwAkIjA_GlVj@|NcInQRzKqEnCeEnL{KnFkFwAaGhUg@t^mWta@qLhEcFxMeC~UiY`c@aHw@gDzNcIfDDnEqLtBqKn[mLqP_IhIeKgCaHlDuNmA}KiEeNkRcOIwO{EgD}Le[uNcGuGsInGeH`@}NiNeCyk@lS{K_E}FwCqWoFu_A}Om[_a@exAhBqOa\\esAKi{@kNcb@vBoE{Y_SsLeSR}_@kBoKqGsJyFLqBcDmPwFuAkGqMmGkB}FqGpDsAgp@gFaQhC_WkAwy@pDoIpBkb@sKih@oRgRiFeTaf@`BgS~Di^kFwf@vCaSuBgFjIiQJDcBgm@rHak@}@yWbG_g@i@i]sDoRcMe^cg@eSmQeZuAkL{EcNlFmMyF{KxR}D|@_GmDgb@bh@gDqA[bK_EwHmHnE_Di@yEtFr@eOwBqCwFlBkLcFiQ|F_OqHmEvHyD|@eJiB}FuFuDrK}E\\yBrEeVlBgD~HgQeFgIf@aB_CmItCoHiDaBfCwEk^yJeBjCyIsAiGyNaM}LiDqQ}j@kA{kA~UoAnHhC|Y{DgEeGzEgAHdBn@b@e@kBbEkEvJm@",
+   "lands": "MK183.9 BG190.9 RO3.4 BG3.9 RO222.0",
+   "fast": ":",
+   "instead": [
+    "川斯發格拉山公路 Transfăgărășan (DN7C)"
+   ],
+   "at": {
+    "transfagarasan": "伯利亞瀑布纜車站 Bâlea Cascadă"
+   }
+  },
+  {
+   "row": "parkcity yellowstone 381.5 383 - - yzxWfu`cAuPdLoF~MqXH}PtTrBxMiAtKdHx]_GnZrX~q@mDb^Krb@uM?sIfEgLeAcQhGeDkCoOi@iN_Ji|@sB{JhE_OlVc[zLuj@`g@y]cCaPmNmKzImZhHc^AmVbIkTI_XpHoe@oA_jAxQsf@`^sTbd@kM?y_@oKwVnC}XiEkh@n@aUhDiJbG_k@dN}_Aj@aQlHqSfAcj@yQ{c@|IcdAeb@gr@f@e_Br]}v@vE}GbLkAfn@zBxNuDhKaQ`Ugm@vRgQIwl@qRiZUcf@eJsb@qAmfBw|Amj@}k@mp@gaAgIi@s[ac@{oAex@oMaEwu@an@mH_DwYwBqJmXqRmSgWsReM_DwEwa@k\\kjAs^ke@cQO{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVsd@|C{a@q@gU_OcMkZkAmNtU{pB^u_@{@oFwFkAqAiGbKcM~Dae@eB}TbBv@xDiCfCdBfFuB`HyL|IGtEaH`K{ErHrFhBrIhF}Dd\\nShDaCr@sM",
+   "lands": "US",
+   "fast": "T",
+   "instead": [
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "over": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop"
+   ],
+   "at": {
+    "yellowstone": "老忠實 Old Faithful"
+   }
+  },
+  {
+   "row": "parkcity yellowstone 521.6 527 - - yzxWfu`cAuPdLoF~MqXH}PtTrBxMiAtKdHx]_GnZrX~q@mDb^Krb@uM?sIfEgLeAcQhGeDkCoOi@iN_Ji|@sB{JhE_OlVc[zLuj@`g@y]cCaPmNmKzImZhHc^AmVbIkTI_XpHoe@oA_jAxQsf@`^sTbd@kM?y_@oKwVnC}XiEkh@n@aUhDiJbG_k@dN}_Aj@aQlHqSfAcj@yQ{c@|IcdAeb@gr@f@e_Br]}v@vE}GbLkAfn@zBxNuDhKaQ`Ugm@vRgQIwl@qRiZUcf@eJsb@qAmfBw|Amj@}k@mp@gaAgIi@s[ac@{oAex@oMaEwu@an@mH_DwYwBqJmXqRmSgWsReM_DwEwa@k\\kjAs^ke@cQO{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVsd@|C{a@q@gU_OcMkZkAmN|NawAcc@hAuKdE{[AoEwDiC|AkBaGaXyPgJmM{KjEqTa@qPfCaJ|JqZ|@qOvVmWfu@cr@lYoUiFsNjGg[n@}G}NgHkFkBcIqMeN}UsAmJ~@iAxJaTxW_T~AwLrRkKdAqQcLoX_a@wn@EmS}E?gaAwCqGIwZjJoi@~FgHlDkNyD__@{IqRUoNbFyRwB}TDs|@dJak@|M`DlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGpYnQnDaAbIiM|BwT~DcIvb@gZnU}HnQac@tJaD|G|CxM{A",
+   "lands": "US",
+   "fast": "M",
+   "instead": [
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "at": {
+    "yellowstone": "猛瑪溫泉 Mammoth Hot Springs"
+   }
+  },
+  {
+   "row": "plovdiv transfagarasan 419.5 577 - - yavXkfbNqQQeZnF|Ay^qC_aAtAuy@aBkd@pM_aAOqaAmEw[aV}s@}DuVwY_a@aLei@eFkq@sGgVgz@pQoDcAeLzBeDlAoEvKwSnHkV~W{VZoG_WL{q@kFaOuHcx@mLvHQqCeOlMcK~CiDvPcj@zHgDvGsFxBd@zGiC]kE~IoMxHwIuE_a@mAqBbKeEp@aD}C}DpGsSXiLxFoAuIwCyAuOTaEcDgPnAyGsF}KrQ}RzAqG}C}UiAkMwH{SiCkcAhE}GeE_KTqV{OcExHaNkCiC{FY{i@{Nid@_IvBeReC{AaGqQkC}e@i]gOiDaKoPmQkF}GFk^~KmEiH}Q_J}I{OoKgBkL{`@sRxReWoAwDtCkWkEaPdKwqAkOgJv@wf@_XsNqBkD_Ie[qCcAvT{p@n{A}ErFePpE_L{IoBt@sCfw@xCnd@qIt]yIbt@s^hr@yRlV_PhIiGxH{Nj^kMjr@}P~d@aEjt@yZ|h@yPjv@m_BbjCoOnMcHDcRlNeJ~TyJdBwQ|MmPr@sCpEkF]{KpSIxSnCzFoAxJkNgCuJpEiNnA_H{BkNpKcFr[vCxPmIpNzA|HoSq@eGnCeImCaXzIeDrIl@b\\yIp\\_BkBiQ|F_OqHmEvHyD|@{R{I}CnK}E\\yBrEeVlBgD~HgQeFgIf@aB_CmItCoHiDoA`C}AgAkC}[yJeBjCyIsAiGyNaM}LiDqQ}j@iA}kA|UmAnHhC|Y{DgEeGzEgAHdBn@b@e@kBbEkEvJm@",
+   "lands": "BG198.9 RO220.6",
+   "fast": "B",
+   "instead": [
+    "川斯發格拉山公路 Transfăgărășan (DN7C)"
+   ],
+   "at": {
+    "transfagarasan": "伯利亞瀑布纜車站 Bâlea Cascadă"
+   }
+  },
+  {
+   "row": "preikestolen trondheim 597.2 850 - - yd_c@_~vBuDfCdAv`@}FdP{H`HUfu@}EhKgIrEq@vV`Rh{@dMp]zD`EzMwJxChKnEhCrF_AnDhHvKxGlNyLzFc@dH`DxHeDtXme@i@oNwGiJuBR~BoaAaQqn@|CaF`H~Bh@aGyG_\\Mw|@lUsz@pG}J~C_VcNcZiTqoAw\\gqAqPcgAPcJvGkOuEmc@v@iGoDuFh@eHqEuMuJoFe@aEmHa@cGbDaVyFsCwSaCi@fAuIkDaMwAq_@rB_f@qHqKdGmbAqDoi@wEiXqLiPwJo\\w@|CoGqo@wNqDmD}Ng_@dHuT}G}B`FGbVyDxFsI_MsIvGoCoGwFbFkIbAgEqGoFMsF}KfB}x@uCwOjA}m@uJkg@}HwQ`Fqh@ia@y~@aCcOcCtB@eCgDjNOo\\s@bGIwHwAlDwIkBdAuV}CyZiAgFiC`@aAgCsEye@fDoOx@id@qByUfHo_@}@_]rF}KlLqF`GiVmDyOw@{`@sD?qFmN{Isb@iHrBe`Agq@yBig@qFuLfAqb@_Bs[~Fa_@Yib@nC}EzDma@oB}VtLya@pLus@iDcFs@sKuHcE@_O{LgdAiGmVgD{AeByXfEox@iEeOmH^uNy{@}M{OcNeb@eJmImFiYsF}H~KmxBYqTnI}x@eXoZsDcKqLhDgCkBmKst@{C}o@cIsWkLmHyK}V_RgyAtLwy@cN_e@{Hyi@OgUkOy_@oIqGcCkQeSuXeCkNmSgb@kDeA_TxEcMsL{O~HoYsXiUnIeLoDcWf]oL}DuI_[oHiKwLhAmJ{CyHaM}FeCyY^_JsCeHrE{e@cF}K_IqSw[y|@nU{SiOiQmEqI`A}EnFaM|DyKgHoBs^uTi~@wEsa@cD|AsNyBcXtKu[nt@e]|^eMvBgT}JyGv@aBcBsYygAoJ}FeIlAeJ}DcGp@wSxJwZlVa\\bg@kJnDiG[uJxJ{Hv@sTtMcZlc@}ClKuNlLiP@yIuGsQbCiIfHec@R{BhAAdJyXgAy[td@un@dVwNrNyGn@}EzHiMpA{DxWiIhRwWxPcXl_@eCzOei@tl@mLlCoU|PyQzBwBsA_PtXgFyCeAaJ{GiIiFgEkAt@mN`VcIxDs[xp@Epz@kTfoAiN~KsWxA{QpGuDfFwG{AqYtViMr`@k\\z\\qUpr@uU|NyHh|@eOx^aDa@wBqEiL|ByO_\\gECuExOuXsJ@i_@aUwU}L_V_BmQyToNkOmYkEdE_KwDyJ{^wEcA}GnFiCrLeQtT}VmLmHsUyKcO_NlH}JcBgJtTaWgHwDhGiDLmPcPuC}[iJ_MkNsEmFzAaP{MeNjCkCgD",
+   "lands": "NO",
+   "fast": ":",
+   "instead": [
+    "松恩山路 Sognefjellet (Fv55)"
+   ]
+  },
+  {
+   "row": "reno seq 389.5 438 - - _acWrbchAgBdAhLnv@w@lH~BrJyAbX`BrInUD|QbHrJ|MpNsGbLj@pDpMiGnRBtHjJlMtBtMdTl`@FdSuCxQhA|YmGxFa@lKjIpYr@jXjE`TLlh@|CrKaOj^p^tmAdh@xg@`G|TdGhFp@tL`I|OzExAxOrc@`k@bSbWpEvc@lZhLtOvX|MbKbSjB`NrHtBt{@hkAlNjIx_AzeAtFdRnVbRtA~GhOdFzJO~PkH`YcZzm@aW`TwSly@gZ|a@gUlm@gCppA@|_A_Vzl@eA~NuNvLwCvXkh@tm@ex@lD[bLgObH}BpAwFbo@ev@nb@qQvMib@xh@yj@f~@mmDlyAsmBxYee@`I{Cv}@ulAprAwvAlf@sw@n[wVjBsFtuBy`C@oCtU{V`OqYj_B{}@bBwmEkQeVw[}OwA_NrD@m@cJlFwMwI`AuDiOkXaSyAuKyKkTaE}@uFcNcHaE{AqRoH~Bf@mCmDjDnBx@uDk@bA|BsIp@qBcI",
+   "lands": "US",
+   "fast": "\\",
+   "instead": [
+    "將軍公路北段 Generals Highway"
+   ]
+  },
+  {
+   "row": "reno yose 321.9 364 - - _acWrbchAgBdAhLnv@w@lH~BrJyAbX`BrInUD|QbHrJ|MpNsGbLj@pDpMiGnRBtHjJlMtBtMdTl`@FdSuCxQhA|YmGxFa@lKjIpYr@jXjE`TLlh@|CrKaOj^p^tmAdh@xg@`G|TdGhFp@tL`I|OzExAxOrc@`k@bSbWpEvc@lZhLtOvX|MbKbSjB`NrHtBt{@hkAlNjIx_AzeAtFdRnVbRtA~GhOdFzJO~PkH`YcZzm@aW`TwSly@gZ|a@gUlm@gCppA@|_A_V~o@gBzKsMvLwCbj@e_Ah\\ka@lD[bLgObH}BpAwFbo@ev@nb@qQvMib@xh@yj@fz@w_DImbBog@cwAyTkSc_@ul@sGgAoHbBAsUoEwW`H_Rc@yCmOxF_JkIyEcWgMpBsLzJkGpLeEiCeDhDgOqK[yD}JaLeIfDg@}LfGm@p@yEkEkKb@}NkFgEjDgNyG_\\l@aO{[wMvB__@eEu\\oJcL",
+   "lands": "US",
+   "fast": "V",
+   "instead": [
+    "泰奧加路 Tioga Road (CA-120)"
+   ]
+  },
+  {
+   "row": "rmnp yellowstone 640.8 713 - - qssWp{k_AiBaHpCiL}G_LHgRcJmImCm^cJ_PzBaYhF{QIcImD}ElGiMcDcV`FmOFeXcHfBacBKeZO_@_CmRbWxCvPiIrHyLaHqf@cB}GvGeMfCiB~NkF|Juf@rQsc@ll@gMtC{V~e@kUvJia@bq@ax@pp@mMdFw`@`AeTeEyGz@eD|J_UfBmEjNVxf@iG|h@aJnUkRtQoLb`@eF`k@kIhJgT|e@qP~GqRhWgFlZoRnc@y@jMeLbK{Mlp@kNz]gRlLeCrTgP|d@}J|NbJ|t@aAxMpDzn@qFpi@s@vaBmPhyASt[cC~EmDxk@|E|NmA`XxBn`@iF`j@vWtvBhC~w@|VvhBc@b`@nS|y@lY~{DoKnhENjs@gNxZ{KznAn@jUvKbPtAzXrQ~j@vCbY~Rtm@dBxSqIrLO~HsG`AoPqBkRjBw^d]kF~[uFzGcTyC_i@pDaZbI{\\``@kYb@wZ|Mw]Ri_AvXa\\{HqKrAwr@t_@iPzAq]`QgQ~@ws@f^k]jEugAl{@w]h@yY`a@qOxd@mHlG{WbFArf@wDfLaIxrAs~@xJkk@vj@wLO}P~FgHxHuDfOdAjGgHhKo@xt@cD~Rcf@rb@kLvRX|MmDxLeHfDqLhQ~Cdn@kHp[}IfMcDzZ}R}DcKlMoNbCaGpKqNrHiZtCyApS}FhAgAxG]z\\dEhMqB|EwDBbEjK_AbRc`@nt@iJxFePfVs_C?_C`\\cG`AUdKonAKq@nJkH|CiAdm@pAxFgQz_@Itn@gKlAiA~Fw]q@ArKyNG{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVsd@|C{a@q@gU_OcMkZkAmNtU{pB^u_@{@oFwFkAqAiGbKcM~Dae@eB}TbBv@xDiCfCdBfFuB`HyL|IGtEaH`K{ErHrFhBrIhF}Dd\\nShDaCr@sM",
+   "lands": "US",
+   "fast": "@",
+   "instead": [
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "over": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop"
+   ],
+   "at": {
+    "yellowstone": "老忠實 Old Faithful"
+   }
+  },
+  {
+   "row": "rmnp yellowstone 712.7 665 - - qssWp{k_AiBaHpCiL}G_LHgRcJmImCm^eJqPfJkk@oDmSdG}IcD{TtFsTu@g}A{cAYcZ|DirAY_h@iDegD_y@oN}GsOgRwV{@qMiFqaAUav@xPo~@vEqX~Ji\\n@{_Bsh@mGiA_HzCoMuCyMt@mDqMwIsIeKxAoc@bl@_LpGoYxc@uMrDqo@pHu\\TyMnKmUzGqd@nAaw@xZs|@o@{k@iFqFkCwNlBsRoCwVnKol@|`AuEfUaRvPyUdc@mPvs@MzUeCxE}FbBiAjHcJ~J_@|k@_FpVgDn}@kKzf@j@hTmJfbAwAtk@`Cp`@mB|d@\\l}AyIzr@_@z`@_EbFkr@kGidBxBs[sA}\\bOoJpIsTdGan@lFqd@wIof@[wKdNwEvUg_@tTwr@nq@oE~PcUlb@iWf@gNaImNsCeLhAiSuFucA~Q{v@Z{d@qGga@pBicAj\\yr@mAab@fEgbAlcAeX?{]bHcSrRqQzD{k@|`@_TlDeNzI_\\D{GtBwLbXq[lOmItM}Ehi@Jxg@}ElG}S|p@wMpUoLzAiPnKkEvHs\\~GuN}DsNpTqc@kIgPtCa[aLs^]ga@jN}YzE}d@s@oDjHai@`b@qu@jOqj@zf@mRnb@HpuCmT|jA{@vuAfCtw@aIns@kG|^mFzJyDba@tKbT~In^hSzHdDxm@~d@nlAxKja@jClRoA|Gfj@nyDyEfj@wMbUgNhh@}B|f@mIdQwG~DeEhMnKb^}DvXiItNbAd\\qCnRvAnNsOrr@Gdf@y[`_@y_@jy@hCbn@zc@~gAnS`wAjJrRnGa@rCxBU~WkJ`{@PnTnNxf@xXx]NnMfOnBlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGpYnQnDaAbIiM|BwT~DcIvb@gZnU}HnQac@tJaD|G|CxM{A",
+   "lands": "US",
+   "fast": "\\",
+   "instead": [
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "at": {
+    "yellowstone": "猛瑪溫泉 Mammoth Hot Springs"
+   }
+  },
+  {
+   "row": "seq tahoe 349.9 423 - - }ciU~wngApBbIrIq@cA}BxAhAzA]oBy@lDkDg@lCnH_CzApRbH`EtFbN`E|@xKjTxAtKjX`StDhOvIaAmFvMl@bJsDAvA~Mv[|OjQdVcBvmEk_Bz}@aOpYuUzVAnCuuBx`CkBrFo[vVmf@rw@qrAvvAw}@tlAaIzCyYde@myArmBg~@lmDyh@xj@eL``@ad@xSco@dv@qAvFcH|BcLfOmDZi\\ja@cj@d_AwLvC{KrM_p@fB}_A~U{|BnBad@|Umy@fZcJhK{aBmlBu\\QsMoHmEaMsOdCu@kd@wGg[~@qUwCyo@ePkS{Jwe@gLkMMek@sCyE_@{XrBkOaEoFYqSuLwj@pCo[kCqGV_IyEeIzC_JwC_X|Fs[IsUiEuM}Cgr@uDwOrAkTeLeLaA}H~DBKoDwMmc@`GaNwFSgItGsH}Q}S{FcMxAgI{M_HqAmGkT",
+   "lands": "US",
+   "fast": "Q",
+   "instead": [
+    "將軍公路北段 Generals Highway"
+   ]
+  },
+  {
+   "row": "seq yose 183.7 269 - - }ciU~wngApBbIrIq@cA}BxAhAzA]oBy@lDkDg@lCnH_CzApRbH`EtFbN`E|@xKjTxAtKjX`StDhOvIaAmFvMl@bJsDAvA~Mv[|OjQdVq@`jEwJxKeJxB_jA|p@_KbTk[la@ehBprBuZmDeG~D{k@?iFvBicBv@w`Amb@af@qDmHkBgF{GuYuAyBgBs@_MgD_E{CVaEmKiGj@eIhGaHaJyNS_B_H_FsAqGjDoOiD{E~F}DKeCbHsCwDeIXeJoGaQj@uE}HoJj`@sKrLwF{BYyDmFnFoDuCwLtCeImCqBv@p@fEcI`DgAdDmNk@oBkEyHvFcFcCnAcZgD}Gc@aPmBmG{IiG",
+   "lands": "US",
+   "fast": "@",
+   "instead": [
+    "將軍公路北段 Generals Highway"
+   ]
+  },
+  {
+   "row": "shoshone yellowstone 295.9 302 - - _}~XpkydAbJHBwUbHAP{d@qGaDUuCFuiGnCcMHcyDgUecFkHoYaC{ZqQyq@gNgP{Xgj@uj@_q@gUsb@kKyEuO}i@kV{zA_AaaAeRyAgh@mQiZUcf@eJu^[uPmLon@}g@stA_uAmp@gaAgIi@s[ac@{oAex@oMaEwu@an@mH_DwYwBqJmXqRmSgWsReM_DwEwa@k\\kjAs^ke@cQO{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVsd@|C{a@q@gU_OcMkZkAmNtU{pB^u_@{@oFwFkAqAiGbKcM~Dae@eB}TbBv@xDiCfCdBfFuB`HyL|IGtEaH`K{ErHrFhBrIhF}Dd\\nShDaCr@sM",
+   "lands": "US",
+   "fast": "P",
+   "instead": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "over": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop"
+   ],
+   "at": {
+    "yellowstone": "老忠實 Old Faithful"
+   }
+  },
+  {
+   "row": "shoshone yellowstone 436.0 447 - - _}~XpkydAbJHBwUbHAP{d@qGaDUuCFuiGnCcMHcyDgUecFkHoYaC{ZqQyq@gNgP{Xgj@uj@_q@gUsb@kKyEuO}i@kV{zA_AaaAeRyAgh@mQiZUcf@eJu^[uPmLon@}g@stA_uAmp@gaAgIi@s[ac@{oAex@oMaEwu@an@mH_DwYwBqJmXqRmSgWsReM_DwEwa@k\\kjAs^ke@cQO{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVsd@|C{a@q@gU_OcMkZkAmN|NawAcc@hAuKdE{[AoEwDiC|AkBaGaXyPgJmM{KjEqTa@qPfCaJ|JqZ|@qOvVmWfu@cr@lYoUiFsNjGg[n@}G}NgHkFkBcIqMeN}UsAmJ~@iAxJaTxW_T~AwLrRkKdAqQcLoX_a@wn@EmS}E?gaAwCqGIwZjJoi@~FgHlDkNyD__@{IqRUoNbFyRwB}TDs|@dJak@|M`DlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGpYnQnDaAbIiM|BwT~DcIvb@gZnU}HnQac@tJaD|G|CxM{A",
+   "lands": "US",
+   "fast": "H",
+   "instead": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "at": {
+    "yellowstone": "猛瑪溫泉 Mammoth Hot Springs"
+   }
+  },
+  {
+   "row": "shoshone yose 713.7 792 - - _}~XpkydAbJHK~o@fHRFty@zeER`Q`J~OnP~IvX~OpKhUlBfSyEfp@_DnXxClRxJdo@|Jfx@~ZrKrPb\\lWzK\\xg@oQfh@_J`LeGt`AmJxSnQpE~ItW~Lnl@zDhYbIhfAteAgF`u@fNduAH`p@df@~rAxJlNzTnNhE|IbEpd@RlcAxPr`@ti@~e@fJv[hX`b@~Srr@rRlNjGzLyGld@pEl|@xHjRnInHlM``@pNn}@}NlaAaRza@_CtTnOj_A|@xo@nHzVrVdWhCvKwAtq@aJb]oQvLetB|tCoh@puAcBpb@aDtHj@nHoKle@oVt_@mXzY~T|y@hE|\\xDjH|LhGfm@roBj\\vWrzAtu@~TxhApGdQlPvUt\\tPr~@bEtbAtNlw@~f@p_@d^jIfW|\\nX`FrIfg@pmAdXjObUzDxPfMr[veAxY~h@l_@vaAvpAjiArn@faA`DpD~E@CzM`q@eNfX}KtFtIrZl@ty@v_Dja@xy@dGpElKbA|DzFbG~l@xJbJhJh[n]rChBlNb_@`DpcDPfRdZrEfOi@zJyEtH|Ad]~V`LvIAnJjEqBlEx@hF|CDEjFcHn^lDtSaBvQjEtEhHwBjKtHlLbCvCn_@pB~Bq@rIbRzD~DhDfEvP`InBhB|R~FjKUzd@hG`Uz@~PnG`LBlKfPrTxPtGhDoAnFhI|Fz_@`OxUsGrLDxF~HtE`Ea@vMp[lAbT|FvItKiPnBoKxDeBbGbF^gPf_@vHvJsI|LqBhE_K~ViTlRcH`_@st@rM{FlIgNhGpCvGqDpIcSReRlNbDuA{GjFeGzE~AdExHtT|EfSuMlHqIrAwNzDuEzRsp@fViX|O_IhIwT~ZkSpAuHhG]~@gFzCvAdEqA|ExCpXsOsDPdBmBdUkEzZg[ZoJdDcEkBcE|AuQlGqNkNgJ_DcVaIe@sRrNkGpLeEiCeDhDgOqK[yD}JaLeIfDg@}LfGm@p@yEkEkKb@}NkFgEjDgNyG_\\l@aO{[wMvB__@eEu\\oJcL",
+   "lands": "US",
+   "fast": "F",
+   "instead": [
+    "泰奧加路 Tioga Road (CA-120)"
+   ]
+  },
+  {
+   "row": "sibiu transfagarasan 41.3 67 - - _p}ZwtvMdBgUmBqBnU{HjJbC~TaZhEaBbA{LiPah@[oPkEmHyLqi@iA}kA|UmAnHhC|Y{DgEeGzEgAHdBn@b@e@kBbEkEvJm@",
+   "lands": "RO",
+   "fast": "6",
+   "instead": [
+    "川斯發格拉山公路 Transfăgărășan (DN7C)"
+   ],
+   "at": {
+    "transfagarasan": "伯利亞瀑布纜車站 Bâlea Cascadă"
+   }
+  },
+  {
+   "row": "sighisoara transfagarasan 59.8 98 - - qte[mecNbLdOhQlDrMcOxAsVnGx@|JoNfPxGhShh@zEnYrVv\\hLzZCdFjKPfFjQjBuIpKpC~OgArJfBrZiIxIdSpCSdDcJhD`AdAiEzEDnE~R`ViAnHhC|Y{DgEeGzEgAHdBn@b@e@kBbEkEvJm@",
+   "lands": "RO",
+   "fast": "0",
+   "instead": [
+    "川斯發格拉山公路 Transfăgărășan (DN7C)"
+   ],
+   "at": {
+    "transfagarasan": "伯利亞瀑布纜車站 Bâlea Cascadă"
+   }
+  },
+  {
+   "row": "slc yellowstone 351.3 350 - - ob{WzjhcA?`MgL{@qOhGkGyC{M[iN_Ji|@sB{JhE_OlVc[zLuj@`g@y]cCaPmNmKzImZhHc^AmVbIkTI_XpHkc@uAoS~Eqg@rDaOjEsf@`^sTbd@kM?y_@oKwVnC}XiEkh@n@aUhDiJbG_k@dN}_Aj@aQlHqSfAcj@yQ{c@|Ie`Aca@y`@c@kTh@e_Br]gu@`EsIxL_@heAgTbZgm@vRwUm@gh@mQiZUcf@eJu^[e`Aku@ei@ah@mj@}k@mp@gaAgIi@s[ac@{oAex@oMaEwu@an@mH_DwYwBqJmXqRmSgWsReM_DwEwa@k\\kjAs^ke@cQO{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVsd@|C{a@q@gU_OcMkZkAmNtU{pB^u_@{@oFwFkAqAiGbKcM~Dae@eB}TbBv@xDiCfCdBfFuB`HyL|IGtEaH`K{ErHrFhBrIhF}Dd\\nShDaCr@sM",
+   "lands": "US",
+   "fast": "T",
+   "instead": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "over": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop"
+   ],
+   "at": {
+    "yellowstone": "老忠實 Old Faithful"
+   }
+  },
+  {
+   "row": "slc yellowstone 491.4 495 - - ob{WzjhcA?`MgL{@qOhGkGyC{M[iN_Ji|@sB{JhE_OlVc[zLuj@`g@y]cCaPmNmKzImZhHc^AmVbIkTI_XpHkc@uAoS~Eqg@rDaOjEsf@`^sTbd@kM?y_@oKwVnC}XiEkh@n@aUhDiJbG_k@dN}_Aj@aQlHqSfAcj@yQ{c@|Ie`Aca@y`@c@kTh@e_Br]gu@`EsIxL_@heAgTbZgm@vRwUm@gh@mQiZUcf@eJu^[e`Aku@ei@ah@mj@}k@mp@gaAgIi@s[ac@{oAex@oMaEwu@an@mH_DwYwBqJmXqRmSgWsReM_DwEwa@k\\kjAs^ke@cQO{`@uReHMgHhC}D`Hwq@nN}^oJyV}[a\\gQ{TwDmi@gVsd@|C{a@q@gU_OcMkZkAmN|NawAcc@hAuKdE{[AoEwDiC|AkBaGaXyPgJmM{KjEqTa@qPfCaJ|JqZ|@qOvVmWfu@cr@lYoUiFsNjGg[n@}G}NgHkFkBcIqMeN}UsAmJ~@iAxJaTxW_T~AwLrRkKdAqQcLoX_a@wn@EmS}E?gaAwCqGIwZjJoi@~FgHlDkNyD__@{IqRUoNbFyRwB}TDs|@dJak@|M`DlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGpYnQnDaAbIiM|BwT~DcIvb@gZnU}HnQac@tJaD|G|CxM{A",
+   "lands": "US",
+   "fast": "L",
+   "instead": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "at": {
+    "yellowstone": "猛瑪溫泉 Mammoth Hot Springs"
+   }
+  },
+  {
+   "row": "sofia transfagarasan 353.0 560 - - e}`YaofMiFMiCzF_YiFkMpn@mPtPq^hL{SvYgRoFsDvC}@{AmPtBgJxOiO|AoA`DgDwJmJo@KfEyC@}I|JwGViFrD_OwGiD_Jx@wDkEvAfB}AeD}EBtEuFaBC_CErE_BKoFcGkRiCqWd@oPcK{DxBeZgCqb@od@kGwAkIhA_GnVj@|NcInQRzKqEnCeEnL{KnFkFwAaGhUg@t^mWta@qLhEcFxMeC~UiY`c@aHw@gDzNcIfDDnEqLtBqKn[mLqP_IhIeKgCaHlDuNmA}KiEeNkRcOIwO{EgD}Le[uNcGuGsInGeH`@}NiNeCyk@lS{K_E}FwCqWoFu_A}Om[_a@exAhBqOa\\esAKi{@kNcb@vBoE{Y_SsLeSR}_@kBoKqGsJyFLqBcDmPwFuAkGqMmGkB}FqGpDsAgp@gFaQhC_WkAwy@pDoIpBkb@sKih@oRgRiFeTaf@`BgS~Di^kFwf@vCaSuBgFjIiQJDcBgm@rHak@}@yWbG_g@i@i]sDoRcMe^cg@eSmQeZuAkL{EcNlFmMyF{KxR}D|@_GmDgb@bh@gDqA[bK_EwHmHnE_Di@yEtFr@eOwBqCwFlBkLcFiQ|F_OqHmEvHyD|@eJiB}FuFuDrK}E\\yBrEeVlBgD~HgQeFgIf@aB_CmItCoHiDaBfCwEk^yJeBjCyIsAiGyNaM}LiDqQ}j@kA{kA~UoAnHhC|Y{DgEeGzEgAHdBn@b@e@kBbEkEvJm@",
+   "lands": "BG135.4 RO217.6",
+   "fast": "2",
+   "instead": [
+    "川斯發格拉山公路 Transfăgărășan (DN7C)"
+   ],
+   "at": {
+    "transfagarasan": "伯利亞瀑布纜車站 Bâlea Cascadă"
+   }
+  },
+  {
+   "row": "tahoe yose 225.9 322 - - q{wVxrehAlGjT~GpAfIzMbMyA|SzF~BdEfg@eHkEkMKcIhEcNkA{MbH[zEdLph@`NqBlEx@hF|CDEjFcHn^lDtSaBvQjEtEhHwBjKtHlLbCvCn_@pB~Bq@rIbRzD~DhDfEvP`InBhB|R~FjKUzd@hG`Uz@~PnG`LBlKfPrTxPtGhDoAnFhI|Fz_@`OxUsGrLDxF~HtE`Ea@vMp[lAbT|FvItKiPnBoKxDeBbGbF^gPf_@vHvJsI|LqBhE_K~ViTlRcH`_@st@rM{FlIgNhGpCvGqDpIcSReRlNbDuA{GjFeGzE~AdExHtT|EfSuMlHqIrAwNzDuEzRsp@fViX|O_IhIwT~ZkSpAuHhG]~@gFzCvAdEqA|ExCpXsOsDPdBmBdUkEzZg[ZoJdDcEkBcE|AuQlGqNkNgJ_DcVaIe@sRrNkGpLeEiCeDhDgOqK[yD}JaLeIfDg@}LfGm@p@yEkEkKb@}NkFgEjDgNyG_\\l@aO{[wMvB__@eEu\\oJcL",
+   "lands": "US",
+   "fast": "0",
+   "instead": [
+    "泰奧加路 Tioga Road (CA-120)"
+   ]
+  },
+  {
+   "row": "theodoreroosevelt yellowstone 506.9 504 - - yis[d_e~@iHzMS|VqI|YeC|z@lDzOr@|_AxEb]LnrA_Gvd@oS|W}ErRgIlh@g@ff@aOf^gZh_B_Q~h@xAl_@kK~YIj]hK~_@hrAj{@r`AhvChUfU`Sfz@fAd^xa@~lA~GjJtQdIb]nh@nd@`d@~KdRxDzP|IjH~Rrc@jKlGhUp^h\\xUrn@deBfId]mAdu@dRvf@jLbx@gC~c@ZjxE`GbWe@bc@rBz[Ahi@_Itu@~CxaDzDxEbb@tQzL`OvEjv@o@zQvKtd@xFvv@|Nf[|F~\\xLfWfMrz@vJzNhWjjBtLtc@tCnb@xOdi@vLtp@j]vbAd^jg@xL|c@lO`E`EzG~Avh@~d@nlAxKja@jClRoA|Gjj@rvD}Ebm@wMbUqO`m@sAdb@mIdQwG~DeEhMnKb^}DvXiItNbAd\\qCnRvAnNsOrr@Gdf@y[`_@i`@b|@zDpo@xb@xcAnS`wAjJrRnGa@hDpEwKhqAj@jXtM|b@xXx]NnMfOnBlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGzWbQdFu@bIiM|BwTfFoJna@{XlS_GpHqJ~ImYtJaD|G|CrJ}CjCzBlFq@|@|@iCl@rArArHv@nKnJjYQvGlCb_@sE|J~IdDuCbF`A|L_F|K{RbHIbIj\\d^FcAxJzElEsApYnAvQlD~G`EiCfCdBfFuB`HyL|IGtEaH`K{ErHrFhBrIhF}Dd\\nShDaCr@sM",
+   "lands": "US",
+   "fast": "W",
+   "instead": [
+    "大環路中段 Madison–Norris–Canyon–Mammoth",
+    "東口路 East Entrance Road (Sylvan Pass)",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "over": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "大環路中段 Madison–Norris–Canyon–Mammoth"
+   ],
+   "at": {
+    "yellowstone": "老忠實 Old Faithful"
+   }
+  },
+  {
+   "row": "theodoreroosevelt yellowstone 455.4 417 - - yis[d_e~@iHzMS|VqI|YeC|z@lDzOr@|_AxEb]LnrA_Gvd@oS|W}ErRgIlh@g@ff@aOf^gZh_B_Q~h@xAl_@kK~YIj]hK~_@hrAj{@r`AhvChUfU`Sfz@fAd^xa@~lA~GjJtQdIb]nh@nd@`d@~KdRxDzP|IjH~Rrc@jKlGhUp^h\\xUrn@deBfId]mAdu@dRvf@jLbx@gC~c@ZjxE`GbWe@bc@rBz[Ahi@_Itu@~CxaDzDxEbb@tQzL`OvEjv@o@zQvKtd@xFvv@|Nf[|F~\\xLfWfMrz@vJzNhWjjBtLtc@tCnb@xOdi@vLtp@j]vbAd^jg@xL|c@lO`E`EzG~Avh@~d@nlAxKja@jClRoA|Gjj@rvD}Ebm@wMbUqO`m@sAdb@mIdQwG~DeEhMnKb^}DvXiItNbAd\\qCnRvAnNsOrr@Gdf@y[`_@i`@b|@zDpo@xb@xcAnS`wAjJrRnGa@hDpEwKhqAj@jXtM|b@xXx]NnMfOnBlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGzWbQdFu@bIiM|BwT~DcIvb@gZnU}HnQac@tJaD|G|CxM{A",
+   "lands": "US",
+   "fast": "[",
+   "instead": [
+    "大環路中段 Madison–Norris–Canyon–Mammoth",
+    "東口路 East Entrance Road (Sylvan Pass)",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "at": {
+    "yellowstone": "猛瑪溫泉 Mammoth Hot Springs"
+   }
+  },
+  {
+   "row": "transfagarasan transylvania 70.6 123 - - cjzZcq_NwJl@cEjEd@jBy@iC{EfAfEdG}YzDsEiAgDyD[aWiKiXaA}QxQyCuEcTwIwC{Ec\\p@wZxUwNmEwo@pBi^yBwJhAyKwB{^sDk]_J}Z`F{FtH_^nCwB|\\eGxOmTrDnDbOuGrHkKxI{BxHaXoAeGrFyEzEmBhVfI",
+   "lands": "RO",
+   "fast": "0",
+   "instead": [
+    "川斯發格拉山公路 Transfăgărășan (DN7C)"
+   ],
+   "at": {
+    "transfagarasan": "伯利亞瀑布纜車站 Bâlea Cascadă"
+   }
+  },
+  {
+   "row": "transfagarasan velikotarnovo 292.3 416 - - cjzZcq_NwJl@cEjEd@jBy@iC{EfAfEdG}YzDoHiC}UlAhA|kApQ|j@|LhDxN`MrAhGkCxIxJdBjC|[|AfAnAaCnHhDlIuC`B~BfIg@fQdFfD_IdVmBxBsE|E]|CoKzRzIxD}@lEwH~NpHhQ}F~AjBxIq\\m@c\\dDsI`X{IdIlCdGoCnSp@{A}HlIqNwCyPbFs[jNqK~GzBhNoAtJqEjNfCnAyJoC{FHySzKqSjF\\rCqElPs@vQ}MxJeBdJ_UbRmNbHEnOoMl_BcjCxPkv@xZ}h@`Ekt@|P_e@jMkr@zNk^hGyH~OiIxRmVr^ir@xIct@pIu]yCod@rCgw@nBu@~KzIdPqE|EsFzp@o{AfCoRsAcAt[lCjD~HrNpBvf@~WfJw@vqAjO`PeKjWjEvDuCdWnArRyRjLz`@nKfB|IzO|Q~IlEhHj^_L|GGlQjF`KnPfOhD|e@h]pQjCzA`GdRdC~HwBzNhd@Xzi@|DxGlLlBbEyHpVzO~JU|GdEjcAiEzShCjMvH|UhAlG|C`S{A|KsQfDfI",
+   "lands": "RO220.6 BG71.0",
+   "fast": "A",
+   "instead": [
+    "川斯發格拉山公路 Transfăgărășan (DN7C)"
+   ],
+   "at": {
+    "transfagarasan": "伯利亞瀑布纜車站 Bâlea Cascadă"
+   }
+  },
+  {
+   "row": "transfagarasan yaremche 331.1 485 - - cjzZcq_NwJl@cEjEd@jBy@iC{EfAfEdG}YzDoHiC}UlAhA|kAxLpi@jElHZnPhP`h@_ArLm[j]kJcCqQtEaPfWoA`l@rLbR`If_@lCd^sG|HoQxj@yHfAeMaIuFpCuHnTeFpp@aKnZ}Atz@wJjOqMW{Gx\\_KbByDaBoIwTs]gN{]{GcZuWiQsVsa@kAwFwOsOmQiObGqEpJoEwCuHrDoOeQaGoTsG_FwSNeSfMgWeC_FiDwXhT}LfP{HlQKtBx@rJNvAv@j@iAeF_Cg@mO{Cka@`d@wJaGmCaKiDfI{AUiCoc@_FwBiMdL{@wDeF_BcBiF{DM}DkIoHqEuHs@w_@mSwItBwl@cS{MuSeNu^gV{K{JLy_@xR{WfDsL`JiKuImNk@oHuE{UjCcJbGqGcCwKlC_FkCiL_XiIsBgE~[wI|DiPeEaMkbAaFeNsFiEoS|EiLhHgGiDcTlFgHnUaMdJlBtBWv@cJlJU~IoCjBwFiN}JjAgBuIkIgA{IiLaCbJaGrC}J{L}[eB_MN_JxEmVIwD`G{IwAoMoNHtD{ALsJaFgF_YbLwZQiP~CiJnDmJpLsG[i^aIuBuIsJ}FMcBuFyEv@eCiCeGpCcHzO{DnA}D_B_GsFyQ{c@sFtAwFuIkFCcBsEgHGo@wDsGuC_LjAuU_TwEz@s@yCuF}AaC_ImGeFoFIeEmFM}_@iDg@_HmOuDuAaEeYcPyK]_k@wOfPi@iSsQuJ}HnCeBiBcCjBElPaDhOwHcH",
+   "lands": "RO259.5 UA9.2 RO2.3 UA60.2",
+   "fast": "?",
+   "instead": [
+    "川斯發格拉山公路 Transfăgărășan (DN7C)"
+   ],
+   "at": {
+    "transfagarasan": "伯利亞瀑布纜車站 Bâlea Cascadă"
+   }
+  },
+  {
+   "row": "windcave yellowstone 589.8 615 - - quqYf`d~@gGfBmH|O_M|Iu@nf@}ObFeN}FsTfIeYRmGpC_GmA`S`m@wEz[`B~gAhEAhA~LqAtOfCtv@kLn^oi@pf@cG~\\qN`S_B~n@sb@jz@oI~EqZna@sV~w@_Pf\\}IdLuN~Hkf@``Aol@bcBaMvToEjU_IfKgAy@kGp\\oBbtAuCbOoA~`BvCzYqBx`AnHnKJfOoGzPo@n^xZza@fDzT_Ax^rJbT~Gho@bTja@j@rR{IrPwN`q@FfdAdCnMoBhVnMxg@mLrSGvb@_Rtb@uFn[_@zRaPd|@c]jW_JrKiTfg@kYxRe^fb@eX?{]bHcSrRqQzD{k@|`@_TlDeNzIqb@bAaOzYg`@dS}ElNwDxd@Jxg@}ElG}S|p@wMpUoLzAiPnKkEvHs\\~G}OkDkM~Sqc@kIgPtCa[aLs^]ga@jN}YzE}d@s@oDjHai@`b@qu@jOqj@zf@mRnb@HpuCmT|jA{@vuAfCtw@aIns@kG|^mFzJyDba@tKbT~In^hSzHdDxm@~d@nlAxKja@jClRoA|Gfj@nyDyEfj@wMbUgNhh@}B|f@mIdQwG~DeEhMnKb^}DvXiItNbAd\\qCnRvAnNsOrr@Gdf@y[`_@i`@b|@zDpo@xb@xcAnS`wAjJrRnGa@hDpEwKhqAj@jXtK|^xZxa@NnMfOnBlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGzWbQdFu@bIiM|BwTfFoJna@{XlS_GpHqJ~ImYtJaD|G|CrJ}CjCzBlFq@|@|@iCl@rArArHv@nKnJjYQvGlCb_@sE|J~IdDuCbF`A|L_F|K{RbHIbIj\\d^FcAxJzElEsApYnAvQlD~G`EiCfCdBfFuB`HyL|IGtEaH`K{ErHrFhBrIhF}Dd\\nShDaCr@sM",
+   "lands": "US",
+   "fast": "P",
+   "instead": [
+    "東口路 East Entrance Road (Sylvan Pass)",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "over": [
+    "西口路與大環路西段 West Entrance Road / Grand Loop",
+    "大環路中段 Madison–Norris–Canyon–Mammoth"
+   ],
+   "at": {
+    "yellowstone": "老忠實 Old Faithful"
+   }
+  },
+  {
+   "row": "windcave yellowstone 538.3 527 - - quqYf`d~@gGfBmH|O_M|Iu@nf@}ObFeN}FsTfIeYRmGpC_GmA`S`m@wEz[`B~gAhEAhA~LqAtOfCtv@kLn^oi@pf@cG~\\qN`S_B~n@sb@jz@oI~EqZna@sV~w@_Pf\\}IdLuN~Hkf@``Aol@bcBaMvToEjU_IfKgAy@kGp\\oBbtAuCbOoA~`BvCzYqBx`AnHnKJfOoGzPo@n^xZza@fDzT_Ax^rJbT~Gho@bTja@j@rR{IrPwN`q@FfdAdCnMoBhVnMxg@mLrSGvb@_Rtb@uFn[_@zRaPd|@c]jW_JrKiTfg@kYxRe^fb@eX?{]bHcSrRqQzD{k@|`@_TlDeNzIqb@bAaOzYg`@dS}ElNwDxd@Jxg@}ElG}S|p@wMpUoLzAiPnKkEvHs\\~G}OkDkM~Sqc@kIgPtCa[aLs^]ga@jN}YzE}d@s@oDjHai@`b@qu@jOqj@zf@{Qp_@GnxCmT|jA{@vuAfCtw@aIns@kG|^mFzJyDba@tKbT~In^hSzHdDxm@~d@nlAxKja@jClRoA|Gjj@rvD}Ebm@wMbUqO`m@sAdb@mIdQwG~DeEhMnKb^}DvXiItNbAd\\qCnRvAnNsOrr@Gdf@y[`_@i`@b|@zDpo@xb@xcAnS`wAjJrRnGa@hDpEwKhqAj@jXtM|b@xXx]NnMfOnBlO_DdRjLlpA|[vKba@ti@pg@`Zzk@rN~OnUjGzWbQdFu@bIiM|BwT~DcIvb@gZnU}HnQac@tJaD|G|CxM{A",
+   "lands": "US",
+   "fast": "S",
+   "instead": [
+    "東口路 East Entrance Road (Sylvan Pass)",
+    "南口路與 Craig Pass South Entrance Road"
+   ],
+   "at": {
+    "yellowstone": "猛瑪溫泉 Mammoth Hot Springs"
+   }
+  },
+  {
+   "row": "yose zion 648.7 686 - - _f`V~x~gAzIhGlBlGb@`PfD|GoAbZbFbCxHwFnBjElNj@fAeDbIaDq@gEpBw@dIlCvLuCnDtClFoFXxDvFzBrKsLnJk`@tE|H`Qk@dJnGdIYrCvDdCcH|DJzE_GnOhDpGkD~ErA~A~GxNR`H`JdIiGhGk@`ElKzCWfD~Dr@~LxBfBtYtAfFzGlHjB`f@pDd`Afb@zcBq@hFwBzk@?dG_EjPj@nFzCxOkMdzA_eBj[ma@~JcT~iA}p@dJyBlSuQzz@_g@tc@h@pi@wE`sHqdA|e@}IhOyHju@agAnLoIb]eCr@awAzLmy@pRgW~P}h@dCmo@rMuYlHaFb\\gt@bUuGl@mT|HaOvCwPlBeb@`GuKgDs]{F}R|Be]dPw`@zY}DfF{KpE{j@lIkuCwCmaBrGgb@Tm]tZgz@dOip@x@yr@~C}OeAgl@fBed@bOwCzGgIwE{GaAi`@sLuVpCal@eE{x@qI_r@ql@yeBkR{t@k\\cm@gDsm@iIgg@oPq\\se@od@_DsSc`@uSkfA}mBmUglAij@yzBv@}r@bEcUeDwIa{Aqg@gg@yEah@wMym@ka@wg@cm@sb@cXutBmA_x@yd@}Yg_@c[oiAoIiNaeAmj@oP}P}U_k@an@g}@ur@ut@}Ce^gQePuYej@oJae@aJw|@nDcTzA}d@gVse@}Pq~@_V{W_\\_v@sCyMjCoJsMeFqH}OiCqTiEsFa@}e@wIce@id@gW}TcC{G_K{GiCg[wq@qMqc@oW}R{Vi`@sNeNbOwDlPU`C_I`GmDyHoJhIiGzBke@xDwRfOeZi@gSbEaK?cToWoR",
+   "lands": "US",
+   "fast": "X",
+   "instead": [
+    "泰奧加路 Tioga Road (CA-120)"
+   ]
+  },
+  {
+   "row": "zermatt zurich 219.5 235 - - iza[ejvCuZuOaVeBkPeFcLd@aL}DwOqK_Qu_@_@vA{C_DqSyAsRxKyBhRi@lbChF~KhSnuAfYh|@pGhs@p[zn@fEbV~Vfg@NjLuRnZkWhDsLnHwNrCg`Ark@uU~DiEu@{D_G{U~Dq\\~j@uBiHx@eFyQqLqc@uF_OwJqKqRaFch@kPkTyNkE_E{GgHfBcGaBwEfCyc@sBmHuKeDoNeFc@_PcT{K}ZcDod@kFcLu@c]yPwJuL}X{Ei@mGyMeBsVgHd@kGoKeKuEkEiO_KoCeHoOyIqGij@gKeLr@aZuFsFeGgQwf@wAsNiO_N}Ngk@m@}w@lDaRqI{Zi@sb@{Va]wCgNuKkPcFms@yOeReIoDyFmQcAaPjCwEWsKvMiRbL_v@zHyWv@wRzGyJ",
+   "lands": "CH",
+   "fast": "\\",
+   "instead": [
+    "富爾卡山口 Furka Pass"
+   ]
+  }
+ ]
+}
