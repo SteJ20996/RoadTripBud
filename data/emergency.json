@@ -7379,6 +7379,24 @@
    "note": "24小時；美國1-888-764-3326等12國有免付費號碼",
    "url": "https://cancilleria.gov.co/datos-de-contacto",
    "title": "Datos de Contacto | Cancillería"
+  },
+  {
+   "for": "PT",
+   "name": "葡萄牙外交部 領事緊急辦公室",
+   "tel": "+351961706472",
+   "show": "+351 96 170 64 72",
+   "note": "24小時；市話 +351 21 792 97 14",
+   "url": "https://www.gov.pt/servicos/registar-para-protecao-no-estrangeiro",
+   "title": "Registar para proteção no estrangeiro"
+  },
+  {
+   "for": "AE",
+   "name": "阿聯外交部 旅外國民緊急專線",
+   "tel": "+97180024",
+   "show": "+971 80024",
+   "note": "24小時；WhatsApp 80044444 是一般客服，不是緊急專線",
+   "url": "https://www.mofa.gov.ae/en/Emergency-communications-for-the-Emirati-traveler",
+   "title": "Emergency communications for the Emirati traveler"
   }
  ]
 }

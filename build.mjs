@@ -1,6 +1,6 @@
 // Assembles src/, data/ and vendor/ into one self-contained HTML file: node build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
-import { addStops, addAreas, addCampuses, addPorts, addRoads, addSights, markMedia, movePins } from './tools/add_stops.mjs';
+import { addStops, addAreas, addCampuses, addNames, addPorts, addRoads, addSights, markMedia, movePins } from './tools/add_stops.mjs';
 import { readTickets } from './tools/costs.mjs';
 import { setSightZooms, setZooms } from './tools/zoom_from.mjs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
@@ -161,6 +161,7 @@ const states = Object.fromEntries(read('data/states.txt').trim().split('\n').fil
 }));
 
 Object.assign(states, addAreas(data, rows('data/areas.txt')));
+addNames(data, states, rows('data/names_pt_ar.txt'));
 
 const font = (file, range) => `@font-face{font-family:Overpass;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,${b64(`vendor/overpass/${file}`)}) format("woff2");unicode-range:${range}}`;
 // U+00B7 is left to the system font: Overpass draws the middle dot too small for Korean text.
